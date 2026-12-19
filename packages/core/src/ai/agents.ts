@@ -7,6 +7,7 @@ export type ACPAgentID =
   | 'antigravity'
   | 'cursor'
   | 'grok-build'
+  | 'omp'
 
 export interface ACPAgentDef {
   id: ACPAgentID
@@ -100,6 +101,13 @@ export const ACP_AGENTS: ACPAgentDef[] = [
     command: 'grok',
     args: ['agent', 'stdio'],
     setupURL: 'https://docs.x.ai/build/overview'
+  },
+  {
+    id: 'omp',
+    name: 'omp',
+    command: 'omp',
+    args: ['acp'],
+    setupURL: 'https://github.com/can1357/oh-my-pi'
   }
 ]
 

@@ -20,6 +20,7 @@ pub enum Agent {
     Antigravity,
     Cursor,
     GrokBuild,
+    Omp,
 }
 
 impl Agent {
@@ -31,6 +32,7 @@ impl Agent {
             Self::Antigravity => "Antigravity",
             Self::Cursor => "Cursor",
             Self::GrokBuild => "Grok Build",
+            Self::Omp => "omp",
         }
     }
 
@@ -42,6 +44,7 @@ impl Agent {
             Self::Antigravity => ("agy", &["acp", "--process-per-session"]),
             Self::Cursor => ("cursor-agent", &["acp"]),
             Self::GrokBuild => ("grok", &["agent", "stdio"]),
+            Self::Omp => ("omp", &["acp"]),
         }
     }
 

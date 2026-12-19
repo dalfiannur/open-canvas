@@ -8,8 +8,14 @@ import type { missingGlyphOccurrences } from '#core/text/resolver'
 
 // Bound both the number of native paragraphs and the text retained by them. Source UTF-16 units
 // are a workload bound, not an estimate of native bytes. A page of a few thousand texts must fit,
-// or every record shapes them all again: the Preline CMS page holds 2,448.
-const MAX_PREPARED_PARAGRAPHS = 8192
+// or every record shapes them all again: the Preline CMS page holds 2,448. Recording walks every
+// text in order, so a page with more texts than the LRU holds misses on every one of them.
+//
+// A paragraph costs about 13 KB of the 2 GB WebAssembly heap plus about 190 bytes per character
+// (measured on the Skia CanvasKit build: 15 KB for an 11-character label, 85 KB for 380
+// characters), and 4 KB plus 15 bytes per character of JavaScript heap. Both limits together
+// keep the heap use under about 420 MB: 16,384 paragraphs of 64 characters on average.
+const MAX_PREPARED_PARAGRAPHS = 16_384
 const MAX_PREPARED_TEXT_UNITS = 1_048_576
 // Layout measures a text at a few widths; more than this means the widths are not repeating.
 const MAX_MEASURED_WIDTHS = 16

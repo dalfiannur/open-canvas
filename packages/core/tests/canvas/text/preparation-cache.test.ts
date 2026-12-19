@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import type { CanvasKit } from '@open-pencil/canvaskit'
 import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
 import { pixelLength } from '@open-pencil/scene-graph/text'
 import { expectDefined } from '@open-pencil/test-support/assert'
 import { repoPath } from '@open-pencil/test-support/paths'
@@ -353,6 +353,43 @@ describe('text preparation cache', () => {
       expect(f.built[1].isDeleted()).toBe(false)
       f.use('b')
       expect(f.built).toHaveLength(2)
+    } finally {
+      f.dispose()
+    }
+  })
+
+  test('keeps the first texts of a pass that walks more texts than the cache holds', async () => {
+    const f = await fixture(4)
+    const parent = expectDefined(f.node.parentId, 'text node parent')
+    const textNodes = (count: number) =>
+      Array.from({ length: count }, (_, i) =>
+        f.graph.createNode('TEXT', parent, { text: `Label ${i}`, width: 100, height: 30 })
+      )
+    const walk = (nodes: SceneNode[]) => {
+      f.cache.beginPass()
+      for (const node of nodes) {
+        f.cache.use(node, 'draw', 1, f.provider, f.build, ({ paragraph }) => paragraph.getHeight())
+      }
+    }
+    try {
+      const walked = textNodes(6)
+      walk(walked)
+      expect(f.built).toHaveLength(6)
+      // Four paragraphs stay, the two past the capacity are built, drawn and deleted.
+      expect(f.built.filter((paragraph) => !paragraph.isDeleted())).toHaveLength(4)
+      // Plain LRU would build all six again, each evicted just before it was needed.
+      walk(walked)
+      expect(f.built).toHaveLength(8)
+      walk(walked)
+      expect(f.built).toHaveLength(10)
+      expect(f.built.filter((paragraph) => !paragraph.isDeleted())).toHaveLength(4)
+
+      // Another set of texts replaces the first pass's paragraphs, which no longer count as used.
+      const other = textNodes(4)
+      walk(other)
+      expect(f.built).toHaveLength(14)
+      walk(other)
+      expect(f.built).toHaveLength(14)
     } finally {
       f.dispose()
     }

@@ -8,8 +8,8 @@ import type { missingGlyphOccurrences } from '#core/text/resolver'
 
 // Bound both the number of native paragraphs and the text retained by them. Source UTF-16 units
 // are a workload bound, not an estimate of native bytes. A page of a few thousand texts must fit,
-// or every record shapes them all again: the Preline CMS page holds 2,448. Recording walks every
-// text in order, so a page with more texts than the LRU holds misses on every one of them.
+// or every record shapes them all again: the Preline CMS page holds 2,448. A page with more texts
+// than this builds only the excess each pass (`beginPass`), not all of them.
 //
 // A paragraph costs about 13 KB of the 2 GB WebAssembly heap plus about 190 bytes per character
 // (measured on the Skia CanvasKit build: 15 KB for an 11-character label, 85 KB for 380
@@ -58,6 +58,8 @@ interface Entry extends PreparedText {
   nodeId: string
   inputs: PreparationInput[]
   units: number
+  /** The drawing pass (`beginPass`) that last used this paragraph. */
+  pass: number
 }
 
 export class TextPreparationCache {
@@ -75,6 +77,8 @@ export class TextPreparationCache {
   private readonly invalidatedShaping = new Set<string>()
   private generation = -1
   private provider: TypefaceFontProvider | null = null
+  // `null` until the first `beginPass`: the cache is then a plain LRU.
+  private pass: number | null = null
 
   constructor(
     private readonly maxEntries = MAX_PREPARED_PARAGRAPHS,
@@ -91,6 +95,29 @@ export class TextPreparationCache {
         entry.paragraph.delete()
       }
     })
+  }
+
+  /**
+   * Starts a drawing pass: a frame or export that walks the texts it shows once, in order.
+   *
+   * A pass that walks more texts than the cache holds misses on every one under plain LRU: each
+   * paragraph is evicted just before its next pass needs it. Once passes are declared, a
+   * paragraph used in the current pass is never evicted to make room for another text of the
+   * same pass. That text is built, drawn and deleted instead, so the cache keeps the first
+   * `capacity` texts of the walk and a pass over `n` texts builds `n - capacity` paragraphs
+   * rather than `n`.
+   */
+  beginPass(): void {
+    this.pass = (this.pass ?? 0) + 1
+  }
+
+  /** Whether a paragraph of `units` can be cached without evicting one the current pass used. */
+  private admits(units: number): boolean {
+    if (this.pass === null) return true
+    if (this.entries.size < this.maxEntries && units <= this.maxTextUnits - this.entries.weight)
+      return true
+    const oldest = this.entries.peekOldest()
+    return oldest === undefined || oldest.pass < this.pass
   }
 
   /** Borrowed paragraphs must not be retained, deleted or relaid out by drawing callers. */
@@ -121,12 +148,23 @@ export class TextPreparationCache {
       this.deleteNode(node.id, { keepShaping: true })
       entry = undefined
     }
-    if (!entry) {
+    if (entry) {
+      entry.pass = this.pass ?? 0
+    } else {
+      const paragraph = build()
+      if (!this.admits(node.text.length)) {
+        try {
+          return consume({ paragraph })
+        } finally {
+          paragraph.delete()
+        }
+      }
       entry = {
         nodeId: node.id,
         inputs: PARAGRAPH_INPUT_KEYS.map((prop) => node[prop]),
-        paragraph: build(),
-        units: node.text.length
+        paragraph,
+        units: node.text.length,
+        pass: this.pass ?? 0
       }
       this.entries.set(key, entry)
       const keys = this.nodeKeys.get(node.id) ?? new Set<string>()

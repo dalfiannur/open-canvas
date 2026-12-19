@@ -89,6 +89,11 @@ export class ResourceCache<K, V> {
     return this.newest === -1 ? undefined : this.slot(this.newest).value
   }
 
+  /** The entry the next eviction removes, without touching recency. */
+  peekOldest(): V | undefined {
+    return this.oldest === -1 ? undefined : this.slot(this.oldest).value
+  }
+
   get(key: K): V | undefined {
     const index = this.index.get(key)
     if (index === undefined) return undefined

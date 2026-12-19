@@ -57,12 +57,14 @@ export function renderSceneToCanvas(
     | 'invalidateNodePicture'
     | 'documentColorSpace'
     | 'useDocumentColorSpace'
+    | 'textPreparationCache'
   >,
   canvas: Canvas,
   graph: SceneGraph,
   pageId: string,
   overlays: RenderOverlays = {}
 ): void {
+  r.textPreparationCache.beginPass()
   r.nodePaths.releaseUncached()
   const prevViewport = r.worldViewport
   const previewMode = r.viewportImageRendering
@@ -362,6 +364,7 @@ export function render(
   // Every entry point draws in the profile of the graph it is given.
   r.useDocumentColorSpace(graph.documentColorSpace)
   r.recordPicturesIn(graph.documentColorSpace)
+  r.textPreparationCache.beginPass()
   r.editingTextId = overlays.editingTextId ?? null
   emitNavigationTrace('render:start', {
     layer,

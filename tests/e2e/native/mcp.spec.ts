@@ -3,6 +3,8 @@ import { readFileSync, renameSync } from 'node:fs'
 
 import * as v from 'valibot'
 
+import { getDiscoveryPath } from '@open-pencil/mcp/transport'
+
 import { invokeNative } from '#tests/helpers/tauri/invoke'
 
 const healthSchema = v.pipe(v.string(), v.parseJson(), v.object({ status: v.string() }))
@@ -13,7 +15,7 @@ const discoveryFileSchema = v.pipe(
   v.object({ httpPort: v.number(), authToken: v.string() })
 )
 
-const NOT_INSTALLED = 'MCP automation is not installed'
+const NOT_INSTALLED = 'MCP server is not installed'
 
 async function openMCPSettings(): Promise<void> {
   // The platform shortcut is how the existing native settings spec opens Settings.
@@ -138,9 +140,9 @@ describe('native MCP server lifecycle', () => {
     }
 
     await waitForStatus('Running')
-    const discoveryPath = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-    assert.ok(discoveryPath, 'discovery path missing from the wdio configuration')
-    const discovery = v.parse(discoveryFileSchema, readFileSync(discoveryPath, 'utf8'))
+    // The app keeps `OPENPENCIL_MCP_*` from the host environment away from the server, so an
+    // override cannot move the discovery file: it is at the platform default.
+    const discovery = v.parse(discoveryFileSchema, readFileSync(await getDiscoveryPath(), 'utf8'))
     assert.ok(discovery.authToken, 'discovery file omitted the auth token')
 
     // The spawned server serves the app: real port, real token.

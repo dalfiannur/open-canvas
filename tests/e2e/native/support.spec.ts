@@ -16,7 +16,9 @@ describe('native support facts', () => {
   it('reports the OS and WebView engine versions the support notice names', async () => {
     const { platform, version } = await nativeOSFacts()
     assert.ok(['macos', 'windows', 'linux'].includes(platform), `platform: ${platform}`)
-    assert.match(version, /^\d+(\.\d+)*/)
+    // Rolling distros (Arch, CachyOS) have no VERSION_ID and report a name such as "Rolling Release".
+    if (platform === 'linux') assert.ok(version.trim(), 'the Linux OS version is empty')
+    else assert.match(version, /^\d+(\.\d+)*/)
 
     const webviewVersion = await invokeNative<string | null>('webview_version')
     assert.ok(webviewVersion, 'webview_version returned nothing')

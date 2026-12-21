@@ -45,7 +45,7 @@ describe('native preferences', () => {
     })
     // Spec files share one app process, so select the section this test needs
     // instead of assuming the dialog opened on it.
-    await (await $('[data-test-id="settings-section-general"]')).click()
+    await (await $('[data-test-id="settings-section-editor"]')).click()
     await (await $('[data-test-id="settings-snap-objects"]')).waitForDisplayed({ timeout: 10_000 })
     await (await $('[data-test-id="settings-snap-objects"]')).click()
     await browser.waitUntil(

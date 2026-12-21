@@ -261,6 +261,14 @@ pub fn run() {
                 .on_new_window(system::opener::open_new_window_externally(
                     app.handle().clone(),
                 ));
+            // The WDIO service runs every script through `window.__wdio_original_core__`, which
+            // only the guest half of `tauri-plugin-wdio` defines; the embedded driver does not.
+            // Without it each `findElement`/`click` waits 5 s for the global before its focus check.
+            #[cfg(feature = "native-test")]
+            let builder = builder.initialization_script(
+                "Object.defineProperty(window, '__wdio_original_core__', \
+                 { configurable: true, get: () => window.__TAURI__ && window.__TAURI__.core });",
+            );
             // On macOS the tab bar is the title bar: the page runs under it and the traffic
             // lights sit centred in the bar's 38 px row (`src/app/shell/title-bar`). The y
             // is not their top or centre: tao makes AppKit's title-bar container 14 + y tall and

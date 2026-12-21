@@ -113,7 +113,8 @@ describe('recorded render chunks', () => {
       maxY: 10,
       nodeCount: 1,
       estimatedCost: 1,
-      backdropReach: 0
+      backdropReach: 0,
+      holdsText: false
     }
 
     expect(() => recordRenderChunk(renderer, graph, chunk)).toThrow('render failed')

@@ -55,7 +55,15 @@ function drawCachedThumbnail<T>(
   if (!someLevelHoldsPage(tiles, contentGeneration)) {
     return null
   }
-  const frame = thumbnailFrame(graph, pageId, size.width, size.height, size.fit)
+  const frame = thumbnailFrame(
+    graph,
+    pageId,
+    size.width,
+    size.height,
+    size.fit,
+    undefined,
+    renderer.renderedBounds
+  )
   const pageHasNothingToFrame = !frame
   if (pageHasNothingToFrame) {
     return null

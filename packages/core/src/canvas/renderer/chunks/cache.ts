@@ -9,6 +9,7 @@ import {
   samplingSlotsFor
 } from '#core/canvas/renderer/sampling-slots'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
+import type { RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 
 import { MAX_CHUNK_NODES, subtreeBounds } from './build'
 import type { RenderChunk } from './index'
@@ -27,14 +28,18 @@ function drewPreviews(renderer: Pick<SkiaRenderer, 'images'>): boolean {
 }
 
 /** What each visible layer of a subtree chunk draws, keyed by layer, as one recording drew it. */
-function layerBounds(graph: SceneGraph, rootId: string): Map<string, VisualBounds> {
+function layerBounds(
+  graph: SceneGraph,
+  rootId: string,
+  cache: RenderedBoundsCache
+): Map<string, VisualBounds> {
   const layers = new Map<string, VisualBounds>()
   const pending = [rootId]
   while (pending.length > 0) {
     const id = pending.pop()
     const node = id === undefined ? undefined : graph.getNode(id)
     if (!node?.visible) continue
-    const bounds = subtreeBounds(graph, node.id)
+    const bounds = subtreeBounds(graph, node.id, cache)
     if (bounds) layers.set(node.id, bounds)
     for (const childId of node.childIds) pending.push(childId)
   }
@@ -90,7 +95,7 @@ export class RenderChunkPictureCache {
     // A chunk is split past this many layers unless it draws as one, as under opacity or a mask;
     // recording every layer of a larger one would cost more than redrawing it whole.
     if (chunk.kind === 'subtree' && chunk.nodeCount <= MAX_CHUNK_NODES) {
-      this.drawnLayers.set(chunk.id, layerBounds(graph, chunk.nodeId))
+      this.drawnLayers.set(chunk.id, layerBounds(graph, chunk.nodeId, renderer.renderedBounds))
     } else {
       this.drawnLayers.delete(chunk.id)
     }

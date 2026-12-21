@@ -5,6 +5,7 @@ import { SceneGraph } from '@open-pencil/scene-graph'
 import { expectDefined } from '@open-pencil/test-support/assert'
 
 import { RenderChunkIndex } from '#core/canvas/renderer/chunks'
+import { RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 
 function graphWithNodes(count: number): { graph: SceneGraph; pageId: string } {
   const graph = new SceneGraph()
@@ -76,6 +77,19 @@ describe('render chunk spatial index', () => {
 
     expect(index.updateNode(graph, frame.id)).toBe(1)
     expect(index.getChunksForNode(frame.id)[0]?.minX).toBe(400)
+    index.dispose()
+  })
+
+  test('takes a subtree chunk the bounds a renderer keeps, and follows the layer as it moves', () => {
+    const { graph, pageId } = graphWithNodes(100)
+    const { index } = RenderChunkIndex.build(graph, pageId)
+    const frame = expectDefined(graph.getChildren(pageId)[0])
+    const cache = new RenderedBoundsCache()
+    for (const x of [400, 900]) {
+      graph.updateNode(frame.id, { x })
+      expect(index.updateNode(graph, frame.id, cache)).toBe(1)
+      expect(index.getChunksForNode(frame.id)[0]).toMatchObject({ minX: x, maxX: x + 100 * 20 })
+    }
     index.dispose()
   })
 

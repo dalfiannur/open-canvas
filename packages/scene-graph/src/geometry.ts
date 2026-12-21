@@ -413,6 +413,13 @@ function strokeExtent(
   return 0
 }
 
+/** Whether some segment of `network` lies on no closed region: its stroke has no side to take. */
+function hasOpenSegment(network: VectorNetwork): boolean {
+  if (network.regions.length === 0) return network.segments.length > 0
+  const enclosed = new Set(network.regions.flatMap((region) => region.loops.flat()))
+  return network.segments.some((_, index) => !enclosed.has(index))
+}
+
 export function strokeOverflow(
   strokes?: Stroke[],
   fallbackCap?: StrokeCap,
@@ -421,13 +428,13 @@ export function strokeOverflow(
 ): number {
   const line = shape?.type === 'LINE'
   // Open segments enclose nothing to take a side of, so their strokes draw centred; a network
-  // with closed regions still strokes those on their side.
-  const enclosed = new Set(network?.regions.flatMap((region) => region.loops.flat()))
-  const open = network?.segments.some((_, index) => !enclosed.has(index)) ?? false
+  // with closed regions still strokes those on their side. Only a visible stroke reads them.
+  let open: boolean | undefined
   const sided = !network || network.regions.length > 0
   let overflow = 0
   for (const stroke of strokes ?? []) {
     if (!stroke.visible) continue
+    open ??= network ? hasOpenSegment(network) : false
     const weight = strokeWeightOf(shape ?? {}, stroke)
     const extra = strokeExtent(weight, sided ? stroke.align : 'CENTER', line, open)
     const miter = network
@@ -551,13 +558,25 @@ export function readGeometryBlob(
   }
 }
 
-export function geometryBlobBounds(paths: Array<{ commandsBlob: Uint8Array }>): Rect | null {
-  const bounds = createBoundsAccumulator()
-  for (const path of paths) {
-    readGeometryBlob(path.commandsBlob, (_, coords) => {
-      for (let i = 0; i < coords.length; i += 2) includePoint(bounds, coords[i], coords[i + 1])
-    })
+/** Takes in every coordinate of a geometry blob, as `readGeometryBlob` reads it, without a visit. */
+function includeGeometryBlob(bounds: ReturnType<typeof createBoundsAccumulator>, blob: Uint8Array) {
+  const view = new DataView(blob.buffer, blob.byteOffset, blob.byteLength)
+  let offset = 0
+  while (offset < blob.length) {
+    const count = commandCoordCount(blob[offset])
+    if (count === null || offset + 1 + count * 8 > blob.length) return
+    offset += 1
+    for (let i = 0; i < count; i++, offset += 8) {
+      includePoint(bounds, view.getFloat32(offset, true), view.getFloat32(offset + 4, true))
+    }
   }
+}
+
+export function geometryBlobBounds(
+  paths: ReadonlyArray<{ commandsBlob: Uint8Array }>
+): Rect | null {
+  const bounds = createBoundsAccumulator()
+  for (const path of paths) includeGeometryBlob(bounds, path.commandsBlob)
 
   return bounds.minX === Infinity ? null : boundsToRect(bounds)
 }

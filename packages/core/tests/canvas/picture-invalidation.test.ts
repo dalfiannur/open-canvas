@@ -1,8 +1,11 @@
 import { expect, mock, test } from 'bun:test'
 
+import { SceneGraph } from '@open-pencil/scene-graph'
+
 import { EVERY_DETAIL } from '#core/canvas/images/sampling'
 import { SamplingSlots } from '#core/canvas/renderer/sampling-slots'
 import { invalidateAllPictures, invalidateNodePicture } from '#core/canvas/renderer/state'
+import { RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 import { TextPreparationCache } from '#core/canvas/text/preparation/cache'
 
 import { asRenderer } from './helpers'
@@ -28,7 +31,7 @@ test('full picture invalidation resets tiled font-dependent resources', () => {
     wholeScene: { pictures: slotsHolding(scenePicture), page: null, fontGeneration: 1 },
     nodePictures: new Map([['node', slotsHolding(nodePicture)]]),
     tiledScene: { invalidateStructure: mock() },
-    renderedBounds: { clear: mock() }
+    renderedBounds: { forgetTexts: mock() }
   })
 
   invalidateAllPictures(renderer)
@@ -37,7 +40,40 @@ test('full picture invalidation resets tiled font-dependent resources', () => {
   expect(renderer.tiledScene.invalidateStructure).toHaveBeenCalledTimes(1)
   expect(scenePicture.delete).toHaveBeenCalledTimes(1)
   expect(nodePicture.delete).toHaveBeenCalledTimes(1)
-  expect(renderer.renderedBounds.clear).toHaveBeenCalledTimes(1)
+  expect(renderer.renderedBounds.forgetTexts).toHaveBeenCalledTimes(1)
+})
+
+test('full picture invalidation keeps the bounds of layers that hold no text', () => {
+  const graph = new SceneGraph()
+  const page = graph.getPages()[0].id
+  const frame = graph.createNode('FRAME', page, { width: 10, height: 10, clipsContent: false })
+  const plain = graph.createNode('FRAME', frame.id, { y: 20, width: 10, height: 10 })
+  const label = graph.createNode('TEXT', frame.id, {
+    y: 40,
+    width: 30,
+    height: 10,
+    text: 'Hi',
+    derivedTextHeight: 10
+  })
+  const renderedBounds = new RenderedBoundsCache()
+  const renderer = asRenderer({
+    textPreparationCache: new TextPreparationCache(),
+    textFonts: { readiness: new Map() },
+    wholeScene: { pictures: new SamplingSlots(), page: null, fontGeneration: 1 },
+    nodePictures: new Map(),
+    tiledScene: { invalidateStructure: mock() },
+    renderedBounds
+  })
+  renderedBounds.ownAxes(graph, frame)
+  const kept = renderedBounds.ownAxes(graph, plain)
+  // As a text whose fonts are ready again would measure, without the graph hearing of a change.
+  label.derivedTextHeight = 154
+
+  invalidateAllPictures(renderer)
+
+  expect(renderedBounds.ownAxes(graph, plain)).toBe(kept)
+  expect(renderedBounds.ownAxes(graph, label).maxY).toBe(154)
+  expect(renderedBounds.ownAxes(graph, frame).maxY).toBe(194)
 })
 
 test('node picture invalidation removes the changed node picture and keeps its parent', () => {

@@ -3,7 +3,7 @@ import RBush from 'rbush'
 import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
 import { appendAll, maxOf, minOf } from '@open-pencil/std/arrays'
 
-import { backdropReach } from '#core/canvas/renderer/visual-bounds'
+import { backdropReach, type RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 
 import {
   buildChunks,
@@ -17,6 +17,7 @@ import {
   type RenderChunkBuildStats
 } from './build'
 import { type ChunkSearch, createChunkSearchCache } from './searches'
+import { UnmeasuredText } from './text-bounds'
 
 export { changeStaysWithinLayer, nodeRequiresAtomicChunk, subtreeBounds } from './build'
 export type {
@@ -39,6 +40,7 @@ export class RenderChunkIndex {
   private readonly chunkIdsByDependency = new Map<string, Set<string>>()
   private readonly dependenciesByChunk = new Map<string, string[]>()
   private readonly chunkIdsByTop = new Map<string, Set<string>>()
+  private readonly unmeasured = new UnmeasuredText()
   /** The bounds of every chunk, computed when asked and dropped when the chunks change. */
   private cachedBounds: Pick<RenderChunk, 'minX' | 'minY' | 'maxX' | 'maxY'> | null | undefined
   /** At least the largest backdrop reach of any chunk: it only grows until the index is reset. */
@@ -95,6 +97,7 @@ export class RenderChunkIndex {
 
   private register(chunk: RenderChunk, graph?: SceneGraph): void {
     this.chunks.set(chunk.id, chunk)
+    if (chunk.holdsText) this.unmeasured.add(chunk.id)
     this.maxBackdropReach = Math.max(this.maxBackdropReach, chunk.backdropReach)
     const ids = this.chunkIdsByNode.get(chunk.nodeId) ?? new Set<string>()
     ids.add(chunk.id)
@@ -108,6 +111,7 @@ export class RenderChunkIndex {
   private unregister(chunk: RenderChunk): void {
     this.removeFromTree(chunk)
     this.chunks.delete(chunk.id)
+    this.unmeasured.delete(chunk.id)
     this.chunkIdsByNode.get(chunk.nodeId)?.delete(chunk.id)
     this.chunkIdsByTop.get(chunk.topId)?.delete(chunk.id)
     for (const dependencyId of this.dependenciesByChunk.get(chunk.id) ?? []) {
@@ -392,6 +396,26 @@ export class RenderChunkIndex {
     this.paintOrderedSearches = new WeakMap()
   }
 
+  /** Whether some chunk's text bounds are still taken from its boxes (`measureText`). */
+  hasUnmeasuredText(): boolean {
+    return this.unmeasured.size > 0
+  }
+
+  /**
+   * Measures the ink of the text in chunks built from boxes, those in `viewport` first, within
+   * `budget`. Returns the chunks whose bounds the ink reaches past: their tiles may need them, so
+   * the caller applies a change to each.
+   */
+  measureText(
+    graph: SceneGraph,
+    viewport: Pick<RenderChunk, 'minX' | 'minY' | 'maxX' | 'maxY'>,
+    budget: { now: () => number; remainingMs: number }
+  ): RenderChunk[] {
+    if (this.unmeasured.size === 0) return []
+    const inView = this.searchUnordered(viewport).chunks
+    return this.unmeasured.measure(graph, inView, (id) => this.chunks.get(id), budget)
+  }
+
   /** The world bounds all chunks lie in, or null for an empty page. */
   bounds(): Pick<RenderChunk, 'minX' | 'minY' | 'maxX' | 'maxY'> | null {
     if (this.cachedBounds !== undefined) return this.cachedBounds
@@ -461,7 +485,7 @@ export class RenderChunkIndex {
       )
   }
 
-  updateNode(graph: SceneGraph, nodeId: string): number {
+  updateNode(graph: SceneGraph, nodeId: string, cache?: RenderedBoundsCache): number {
     const ids = this.chunkIdsByNode.get(nodeId)
     const node = graph.getNode(nodeId)
     if (!ids || !node) return 0
@@ -470,7 +494,9 @@ export class RenderChunkIndex {
       const chunk = this.chunks.get(id)
       if (!chunk) continue
       this.removeFromTree(chunk)
-      const bounds = indexableChunkBounds(graph, node, chunk.kind)
+      // Bounds taken now count the text's ink.
+      this.unmeasured.delete(chunk.id)
+      const bounds = indexableChunkBounds(graph, node, chunk.kind, cache)
       if (!bounds) {
         this.insertIntoTree(chunk)
         continue
@@ -555,6 +581,7 @@ export class RenderChunkIndex {
     this.chunkIdsByDependency.clear()
     this.dependenciesByChunk.clear()
     this.chunkIdsByTop.clear()
+    this.unmeasured.clear()
     this.cachedBounds = undefined
     this.maxBackdropReach = 0
   }

@@ -70,7 +70,8 @@ export function invalidateAllPictures(r: SkiaRenderer): void {
   invalidateScenePicture(r)
   r.tiledScene.invalidateStructure()
   clearNodePictures(r)
-  r.renderedBounds.clear()
+  // Only a text's bounds read what is reset here (its fonts' readiness and the shaping kept).
+  r.renderedBounds.forgetTexts()
   clearPatternTiles(r)
 }
 

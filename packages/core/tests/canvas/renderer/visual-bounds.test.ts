@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { computeContentBounds } from '@open-pencil/core/io/formats/raster'
+import {
+  computeContentBounds,
+  coverFrame,
+  thumbnailFrame
+} from '@open-pencil/core/io/formats/raster'
 import {
   SceneGraph,
   type Effect,
@@ -439,5 +443,144 @@ describe('RenderedBoundsCache', () => {
     expect(cache.ownAxes(graph, first).maxX).toBe(100)
     expect(cache.ownAxes(graph, second).maxX).toBe(10)
     expect(cache.ownAxes(graph, frame).maxX).toBe(100)
+  })
+
+  describe('on a font change', () => {
+    function pageWithText() {
+      const { graph, frame, first } = frameWithTwoChildren()
+      const label = graph.createNode('TEXT', frame.id, {
+        y: 20,
+        width: 30,
+        height: 10,
+        text: 'Hi',
+        derivedTextHeight: 10
+      })
+      const holder = graph.createNode('FRAME', frame.id, { y: 60, width: 10, height: 10 })
+      graph.createNode('FRAME', holder.id, { width: 10, height: 10 })
+      return { graph, frame, first, label, holder }
+    }
+
+    test('forgets a text and the layers that hold it, and keeps the rest', () => {
+      const { graph, frame, first, label } = pageWithText()
+      const cache = new RenderedBoundsCache()
+      expect(cache.ownAxes(graph, frame).maxY).toBe(70)
+      expect(cache.ownAxes(graph, label).maxY).toBe(10)
+      // As a font that sets the lines taller would, without the graph hearing of a change.
+      label.derivedTextHeight = 154
+      first.width = 100
+      cache.forgetTexts()
+      expect(cache.ownAxes(graph, label).maxY).toBe(154)
+      expect(cache.ownAxes(graph, frame).maxY).toBe(174)
+      expect(cache.ownAxes(graph, first).maxX).toBe(10)
+    })
+
+    test('keeps a layer with no text below it', () => {
+      const { graph, frame, holder } = pageWithText()
+      const cache = new RenderedBoundsCache()
+      cache.ownAxes(graph, frame)
+      const before = cache.ownAxes(graph, holder)
+      cache.forgetTexts()
+      expect(cache.ownAxes(graph, holder)).toBe(before)
+    })
+  })
+})
+
+describe('content bounds from a renderer cache', () => {
+  /** A page of nested layers that draw past their boxes, none of them turned. */
+  function drawingPage() {
+    const { graph, pageId } = emptyPage()
+    const frame = graph.createNode('FRAME', pageId, {
+      x: 100,
+      y: 50,
+      width: 200,
+      height: 100,
+      clipsContent: false
+    })
+    const card = graph.createNode('FRAME', frame.id, {
+      x: 20,
+      y: 10,
+      width: 80,
+      height: 60,
+      clipsContent: false,
+      effects: [shadow(8, { x: 4, y: 6 })]
+    })
+    const rect = graph.createNode('RECTANGLE', card.id, {
+      x: 5,
+      y: 5,
+      width: 30,
+      height: 20,
+      strokes: [stroke(6, 'OUTSIDE')]
+    })
+    const other = graph.createNode('RECTANGLE', pageId, { x: -40, y: 400, width: 10, height: 10 })
+    return { graph, pageId, frame, card, rect, other }
+  }
+
+  test('are those measured directly where no layer is turned', () => {
+    const { graph, pageId } = drawingPage()
+    const ids = graph.getChildren(pageId).map((node) => node.id)
+    const cache = new RenderedBoundsCache()
+    const direct = expectDefined(computeContentBounds(graph, ids))
+    close(computeContentBounds(graph, ids, cache), direct)
+    close(computeContentBounds(graph, ids, cache), direct)
+  })
+
+  test('follow a layer that changes after they were kept, and leave out one hidden', () => {
+    const { graph, pageId, rect, other } = drawingPage()
+    const ids = graph.getChildren(pageId).map((node) => node.id)
+    const cache = new RenderedBoundsCache()
+    computeContentBounds(graph, ids, cache)
+
+    graph.updateNode(rect.id, { width: 300 })
+    close(computeContentBounds(graph, ids, cache), expectDefined(computeContentBounds(graph, ids)))
+
+    graph.updateNode(other.id, { visible: false })
+    const withoutOther = expectDefined(computeContentBounds(graph, ids, cache))
+    close(withoutOther, expectDefined(computeContentBounds(graph, ids)))
+    expect(withoutOther.maxY).toBeLessThan(400)
+
+    for (const id of ids) graph.updateNode(id, { visible: false })
+    expect(computeContentBounds(graph, ids, cache)).toBeNull()
+  })
+
+  test('hold what turned layers draw, a little looser than measured directly at most', () => {
+    const { graph, pageId } = emptyPage()
+    const turned = graph.createNode('FRAME', pageId, {
+      x: 10,
+      y: 20,
+      width: 100,
+      height: 40,
+      rotation: 30,
+      clipsContent: false
+    })
+    const inner = graph.createNode('FRAME', turned.id, {
+      x: 10,
+      y: 5,
+      width: 60,
+      height: 20,
+      rotation: 25,
+      clipsContent: false
+    })
+    graph.createNode('RECTANGLE', inner.id, { x: 3, y: 2, width: 40, height: 10 })
+    const direct = expectDefined(computeContentBounds(graph, [turned.id]))
+    const kept = expectDefined(computeContentBounds(graph, [turned.id], new RenderedBoundsCache()))
+    const slack = 1e-6
+    expect(kept.minX).toBeLessThanOrEqual(direct.minX + slack)
+    expect(kept.minY).toBeLessThanOrEqual(direct.minY + slack)
+    expect(kept.maxX).toBeGreaterThanOrEqual(direct.maxX - slack)
+    expect(kept.maxY).toBeGreaterThanOrEqual(direct.maxY - slack)
+  })
+
+  test('frame a page the same as measuring it, for a thumbnail and a cover', () => {
+    const { graph, pageId } = drawingPage()
+    const cache = new RenderedBoundsCache()
+    expect(thumbnailFrame(graph, pageId, 300, 200, 'contain', undefined, cache)).toEqual(
+      thumbnailFrame(graph, pageId, 300, 200)
+    )
+    expect(thumbnailFrame(graph, pageId, 300, 200, 'letterbox', undefined, cache)).toEqual(
+      thumbnailFrame(graph, pageId, 300, 200, 'letterbox')
+    )
+    expect(coverFrame(graph, pageId, 300, 100, undefined, cache)).toEqual(
+      coverFrame(graph, pageId, 300, 100)
+    )
   })
 })

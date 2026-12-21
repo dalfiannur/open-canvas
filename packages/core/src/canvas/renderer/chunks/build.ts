@@ -12,10 +12,12 @@ import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
 import {
   backdropReach,
   computeContentBounds,
+  type RenderedBoundsCache,
   worldNodeVisualBounds
 } from '#core/canvas/renderer/visual-bounds'
 import { shadowIncludesChildren } from '#core/canvas/shadows/silhouette'
 import { isFiniteVisualBounds } from '#core/geometry/render-bounds'
+import { withTextInkMeasurer, type TextInkMeasurer } from '#core/text/ink'
 
 export type RenderChunkKind = 'self' | 'subtree'
 
@@ -52,6 +54,12 @@ export interface RenderChunk {
    * units, so a tile it draws into renders that much around itself; 0 for most chunks.
    */
   backdropReach: number
+  /**
+   * Whether a subtree chunk holds a visible text, whose bounds a build takes from its box:
+   * measuring the glyphs of every text before the first frame stalls a page of thousands of texts
+   * for seconds. `RenderChunkIndex.measureText` finds the ink later, a few chunks a frame.
+   */
+  holdsText: boolean
 }
 
 export interface RenderChunkBuildStats {
@@ -161,17 +169,24 @@ export function estimateCost(nodeCount: number, node: SceneNode): number {
   return nodeCount + visibleEffects * 8
 }
 
-export function subtreeBounds(graph: SceneGraph, nodeId: string) {
-  return computeContentBounds(graph, [nodeId])
+/**
+ * What `nodeId` and its visible descendants draw. With the renderer's `cache` they are the bounds
+ * it keeps, measured once for as long as the layers stay as they are, and, for a turned layer, a
+ * little looser than measured directly: fit to cull or to find the tiles a change touches. Text
+ * counts by its ink there, so nothing built from boxes alone (`buildChunks`) may take it.
+ */
+export function subtreeBounds(graph: SceneGraph, nodeId: string, cache?: RenderedBoundsCache) {
+  return computeContentBounds(graph, [nodeId], cache)
 }
 
 export function indexableChunkBounds(
   graph: SceneGraph,
   node: SceneNode,
-  kind: RenderChunkKind
+  kind: RenderChunkKind,
+  cache?: RenderedBoundsCache
 ): VisualBounds | null {
   if (kind === 'subtree') {
-    return subtreeBounds(graph, node.id)
+    return subtreeBounds(graph, node.id, cache)
   }
   const bounds = worldNodeVisualBounds(graph, node)
   return isFiniteVisualBounds(bounds) ? bounds : null
@@ -215,6 +230,18 @@ export function chunkContext(graph: SceneGraph, node: SceneNode): RenderChunkCon
   return { parentTransform: matrix, clipRect, ancestorClipIds }
 }
 
+/** Whether a visible text lies in `nodeId`'s subtree, itself included. */
+function subtreeHoldsText(graph: SceneGraph, nodeId: string): boolean {
+  const pending = [nodeId]
+  while (pending.length > 0) {
+    const node = graph.getNode(pending.pop() ?? '')
+    if (!node?.visible) continue
+    if (node.type === 'TEXT' && node.text.length > 0) return true
+    for (const childId of node.childIds) pending.push(childId)
+  }
+  return false
+}
+
 export function countDescendants(graph: SceneGraph, nodeIds: string[]) {
   const counts = new Map<string, number>()
   let visited = 0
@@ -240,9 +267,12 @@ export function countDescendants(graph: SceneGraph, nodeIds: string[]) {
   return { counts, visited }
 }
 
+/** A text's ink is not measured while chunks are built: its box stands in, as before its fonts load. */
+const textBoxOnly: TextInkMeasurer = () => undefined
+
 /**
  * The chunks of `rootId`'s subtree in draw order, each numbered by `order` from its position in
- * that order; `topId` is the page child the subtree lies under.
+ * that order; `topId` is the page child the subtree lies under. Texts count by their boxes.
  */
 export function buildChunks(
   graph: SceneGraph,
@@ -250,7 +280,19 @@ export function buildChunks(
   topId: string,
   topIndex: number,
   counts: Map<string, number>
-) {
+): RenderChunk[] {
+  return withTextInkMeasurer(textBoxOnly, () =>
+    buildChunksFromBoxes(graph, rootId, topId, topIndex, counts)
+  )
+}
+
+function buildChunksFromBoxes(
+  graph: SceneGraph,
+  rootId: string,
+  topId: string,
+  topIndex: number,
+  counts: Map<string, number>
+): RenderChunk[] {
   const chunks: RenderChunk[] = []
   let position = 0
   const stack = [rootId]
@@ -277,7 +319,8 @@ export function buildChunks(
         ...bounds,
         nodeCount,
         estimatedCost: estimateCost(nodeCount, node),
-        backdropReach: backdropReach(graph, node, !split)
+        backdropReach: backdropReach(graph, node, !split),
+        holdsText: !split && subtreeHoldsText(graph, nodeId)
       })
     }
     if (!split) continue

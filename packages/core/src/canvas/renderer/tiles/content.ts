@@ -8,6 +8,7 @@ import {
   type RenderChunk,
   type RenderChunkPictureCache
 } from '#core/canvas/renderer/chunks'
+import type { RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 
 import type { TileImageCache } from './cache'
 import {
@@ -18,9 +19,11 @@ import {
   type PendingStructureChange
 } from './structure'
 
-interface ContentResets {
+interface ContentSync {
   pageSwitched: () => void
   tooManyStructureChanges: () => void
+  /** What the layers' bounds are taken from, kept by the renderer; measured directly without. */
+  bounds?: RenderedBoundsCache
 }
 
 /**
@@ -67,7 +70,7 @@ export class TilePageContent {
    * Records that `nodeId` changed, with the bounds of the chunks that drew it; a change that
    * moves it between interruptible and atomic chunks reshapes them and counts as structural.
    */
-  invalidateNode(nodeId: string, graph?: SceneGraph): void {
+  invalidateNode(nodeId: string, graph?: SceneGraph, { textMeasured = false } = {}): void {
     const chunks = this.chunkIndex?.getChunksDependingOnNode(nodeId) ?? []
     const owningChunks = this.chunkIndex?.getChunksForNode(nodeId) ?? []
     const node = graph?.getNode(nodeId)
@@ -84,8 +87,29 @@ export class TilePageContent {
       nodeId,
       previousBounds:
         drawn ?? chunks.map(({ minX, minY, maxX, maxY }) => ({ minX, minY, maxX, maxY })),
-      layerOnly: drawn !== undefined
+      layerOnly: drawn !== undefined,
+      textMeasured
     })
+  }
+
+  /**
+   * Measures the ink of text the index took from its boxes, `viewport` first, within `budget`.
+   * A chunk the ink reaches past is changed like any edited layer, at the next sync; true when
+   * there is one.
+   */
+  measureText(
+    graph: SceneGraph,
+    viewport: VisualBounds,
+    budget: { now: () => number; remainingMs: number }
+  ): boolean {
+    const grown = this.chunkIndex?.measureText(graph, viewport, budget) ?? []
+    for (const chunk of grown) this.invalidateNode(chunk.nodeId, graph, { textMeasured: true })
+    return grown.length > 0
+  }
+
+  /** Whether the index still holds text it has not measured. */
+  hasUnmeasuredText(): boolean {
+    return this.chunkIndex?.hasUnmeasuredText() ?? false
   }
 
   /**
@@ -126,7 +150,7 @@ export class TilePageContent {
     graph: SceneGraph,
     pageId: string | null,
     contentGeneration: number,
-    resets: ContentResets
+    resets: ContentSync
   ): void {
     // Node changes arrive through invalidateNode() and structural ones through
     // invalidateStructure(), so a new content generation on its own is a redraw request (every
@@ -140,7 +164,7 @@ export class TilePageContent {
       this.page === pageId &&
       (this.contentGeneration !== contentGeneration || this.pendingInvalidations.length > 0)
     ) {
-      this.applyPendingInvalidations(graph, contentGeneration)
+      this.applyPendingInvalidations(graph, contentGeneration, resets.bounds)
     }
     if (this.chunkIndex && this.page !== pageId) resets.pageSwitched()
     // Without an index nothing can be shown, so a page that arrives mid-gesture builds its index
@@ -161,11 +185,17 @@ export class TilePageContent {
     this.pendingStructure = []
   }
 
-  private applyPendingInvalidations(graph: SceneGraph, contentGeneration: number): void {
+  private applyPendingInvalidations(
+    graph: SceneGraph,
+    contentGeneration: number,
+    cache?: RenderedBoundsCache
+  ): void {
     const page = this.pageTiles()
     if (!page) return
-    applyInvalidations(page, graph, this.pendingInvalidations, contentGeneration)
-    if (this.pendingInvalidations.length > 0) this.changedAt = this.now()
+    applyInvalidations(page, graph, this.pendingInvalidations, contentGeneration, cache)
+    if (this.pendingInvalidations.some((invalidation) => !invalidation.textMeasured)) {
+      this.changedAt = this.now()
+    }
     this.pendingInvalidations = []
     this.contentGeneration = contentGeneration
   }

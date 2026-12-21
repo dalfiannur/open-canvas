@@ -42,7 +42,11 @@ export function useMinimapPage(
     measured = true
     const { graph } = store
     const { currentPageId } = view()
-    const bounds = computeContentBounds(graph, graph.getNode(currentPageId)?.childIds ?? [])
+    const bounds = computeContentBounds(
+      graph,
+      graph.getNode(currentPageId)?.childIds ?? [],
+      store.renderer?.renderedBounds
+    )
     empty = bounds === null
     const drawsNothing =
       bounds !== null && (bounds.maxX <= bounds.minX || bounds.maxY <= bounds.minY)

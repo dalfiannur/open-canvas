@@ -62,6 +62,8 @@ const ZOOM_PAUSE_MS = 100
  * rebuilt once the content has been still for this long.
  */
 const BACKGROUND_QUIET_MS = 300
+/** What a frame spends measuring the ink of text the chunk index took from its boxes. */
+const TEXT_MEASURE_BUDGET_MS = 3
 
 function isVisibleJob(job: TileJob): boolean {
   return job.priority !== 'overscan'
@@ -149,11 +151,15 @@ export class TiledSceneController {
 
   /**
    * Whether invalidations recorded since the last frame still await it. Unlike the renderer's
-   * settlement flags, this is current between frames; queued background jobs do not count, as
-   * settlement means the visible tiles.
+   * settlement flags, this is current between frames; queued background jobs do not count.
    */
   hasPendingWork(): boolean {
     return this.content.hasPendingWork()
+  }
+
+  /** Whether the page's texts await measuring, a few chunks a frame. */
+  hasUnmeasuredText(): boolean {
+    return this.content.hasUnmeasuredText()
   }
 
   /**
@@ -209,6 +215,11 @@ export class TiledSceneController {
     }
     const index = this.content.index
     if (!index || !renderer.pageId) return this.emptyResult()
+    // A moving view has no time for it. A chunk the ink reaches past changes before the frame plans.
+    const budget = { now: this.now, remainingMs: TEXT_MEASURE_BUDGET_MS }
+    if (!this.navigationActive && this.content.measureText(graph, viewport, budget)) {
+      this.prepareGeneration(renderer, graph, contentGeneration, navigationGeneration)
+    }
 
     // A zoom in motion changes the exact level every frame, and a tile rendered at it is obsolete
     // within a few frames, so while the level moves the frame renders the quantized step at or
@@ -312,7 +323,8 @@ export class TiledSceneController {
       covered,
       pending: visiblePending || !covered,
       backgroundPending:
-        !this.navigationActive && (this.scheduler.pending() > 0 || this.backgroundWaiting),
+        !this.navigationActive &&
+        (this.scheduler.pending() > 0 || this.backgroundWaiting || this.hasUnmeasuredText()),
       metrics,
       fallbackTileCount: presentation.fallback.length,
       uncoveredAreaCount: presentation.uncovered,
@@ -396,7 +408,8 @@ export class TiledSceneController {
     this.cancelledJobs += this.scheduler.setGeneration(navigationGeneration, contentGeneration)
     this.content.sync(graph, renderer.pageId, contentGeneration, {
       pageSwitched: () => this.redrawFromScratch(),
-      tooManyStructureChanges: () => this.invalidate()
+      tooManyStructureChanges: () => this.invalidate(),
+      bounds: renderer.renderedBounds
     })
   }
 

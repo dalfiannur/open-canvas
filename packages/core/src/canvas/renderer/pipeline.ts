@@ -558,7 +558,9 @@ function recordScenePicture(
   r.worldViewport = { x: -1e6, y: -1e6, w: 2e6, h: 2e6 }
   try {
     const pageNode = graph.getNode(r.pageId ?? graph.rootId)
-    const sceneContentBounds = pageNode ? computeContentBounds(graph, pageNode.childIds) : null
+    const sceneContentBounds = pageNode
+      ? computeContentBounds(graph, pageNode.childIds, r.renderedBounds)
+      : null
     const sceneBounds = sceneContentBounds
       ? {
           x: sceneContentBounds.minX,

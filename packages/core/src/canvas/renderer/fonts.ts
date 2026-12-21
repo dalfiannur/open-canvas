@@ -99,7 +99,7 @@ export function resolveLabelFontCoverage(
 export function syncFontGeneration(r: SkiaRenderer): void {
   const generation = fontManager.generation()
   if (generation !== r.fontGeneration) {
-    r.renderedBounds.clear()
+    r.renderedBounds.forgetTexts()
   }
   r.fontGeneration = generation
 }

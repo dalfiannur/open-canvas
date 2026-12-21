@@ -9,6 +9,7 @@ import {
   type RenderChunkIndex,
   type RenderChunkPictureCache
 } from '#core/canvas/renderer/chunks'
+import type { RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 
 import type { TileImageCache } from './cache'
 import type { TileWorldBounds } from './geometry'
@@ -25,6 +26,11 @@ export interface PendingInvalidation {
   nodeId: string
   previousBounds: TileWorldBounds[]
   layerOnly: boolean
+  /**
+   * The change is the text's ink reaching past the bounds its chunk was built with, not an edit:
+   * the content is as it was, so it does not interrupt the quiet spell the background stages wait for.
+   */
+  textMeasured?: boolean
 }
 
 /** A layer added, removed, or moved, with the parent that reported it. */
@@ -63,7 +69,8 @@ export function applyInvalidations(
   page: PageTiles,
   graph: SceneGraph,
   invalidations: readonly PendingInvalidation[],
-  contentGeneration: number
+  contentGeneration: number,
+  cache?: RenderedBoundsCache
 ): void {
   const { index, pictureCache, tileCache } = page
   tileCache.advanceGeneration(contentGeneration)
@@ -71,9 +78,9 @@ export function applyInvalidations(
     const before = invalidation.previousBounds
     const chunks = index.getChunksDependingOnNode(invalidation.nodeId)
     for (const chunk of chunks) pictureCache.invalidate(chunk.id)
-    for (const chunk of chunks) index.updateNode(graph, chunk.nodeId)
+    for (const chunk of chunks) index.updateNode(graph, chunk.nodeId, cache)
     const after = invalidation.layerOnly
-      ? compact([subtreeBounds(graph, invalidation.nodeId)])
+      ? compact([subtreeBounds(graph, invalidation.nodeId, cache)])
       : index.getChunksDependingOnNode(invalidation.nodeId)
     for (const bounds of [...before, ...after]) invalidateTiles(page, bounds, contentGeneration)
   }

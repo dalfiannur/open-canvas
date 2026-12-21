@@ -42,17 +42,24 @@ export function subtreeVisualBounds(
 
 /**
  * What the layers and their visible descendants draw, in page coordinates, as far as the canvas
- * draws their effects; null when none is visible.
+ * draws their effects; null when none is visible. With a renderer's `cache` each layer's bounds
+ * are the ones it keeps, measured once and kept until the layer changes; a layer turned off the
+ * axes holds a box around its turned parts, so it can reach a little past what is measured
+ * directly. Only a caller that frames or culls takes them, never one that exports.
  */
 export function computeContentBounds(
   graph: SceneGraph,
-  nodeIds: readonly string[]
+  nodeIds: readonly string[],
+  cache?: RenderedBoundsCache
 ): VisualBounds | null {
   let bounds: VisualBounds | null = null
   for (const nodeId of nodeIds) {
     const node = graph.getNode(nodeId)
     if (!node?.visible) continue
-    const drawn = subtreeVisualBounds(graph, node, getWorldMatrix(node, graph))
+    const matrix = getWorldMatrix(node, graph)
+    const drawn = cache
+      ? mapVisualBounds(matrix, cache.ownAxes(graph, node))
+      : subtreeVisualBounds(graph, node, matrix)
     if (isFiniteVisualBounds(drawn)) {
       bounds = unionVisualBounds(bounds, drawn)
     }
@@ -134,17 +141,44 @@ function forgetIn(entry: GraphRenderedBounds, nodeId: string): void {
   }
 }
 
+function holdsText(graph: SceneGraph, node: SceneNode, memo: Map<string, boolean>): boolean {
+  const known = memo.get(node.id)
+  if (known !== undefined) return known
+  let holds = node.type === 'TEXT'
+  if (!holds) {
+    for (const childId of node.childIds) {
+      const child = graph.getNode(childId)
+      if (child && holdsText(graph, child, memo)) {
+        holds = true
+        break
+      }
+    }
+  }
+  memo.set(node.id, holds)
+  return holds
+}
+
+/** Drops the bounds of every node that is a text or holds one, a node the graph lost with them. */
+function forgetTextsIn(entry: GraphRenderedBounds): void {
+  const memo = new Map<string, boolean>()
+  for (const id of entry.byNode.keys()) {
+    const node = entry.graph.getNode(id)
+    if (!node || holdsText(entry.graph, node, memo)) entry.byNode.delete(id)
+  }
+  entry.previewed = null
+}
+
 const NOTHING_DRAWN: VisualBounds = { minX: 0, minY: 0, maxX: 0, maxY: 0 }
 
 /**
  * Each node's rendered bounds in its own axes, kept per graph, a parent's made from its
  * children's. When the graph reports a node about to change, added, or previewed, that node and
  * its ancestors are measured again and the rest are kept; the renderer forgets a redrawn node and
- * its ancestors the same way, as when a text's fonts resolve, and everything on a new font
- * generation. A rotation preview turns one layer without telling the graph, and only its
- * ancestors' bounds hold that turn, so theirs are kept apart for the preview. A node object the
- * graph does not hold, such as a placeholder drawn in a layer's place, is measured apart from the
- * layer it shares an id with.
+ * its ancestors the same way, as when a text's fonts resolve, and on a new font generation every
+ * layer that holds a text, the only ones a font reaches. A rotation preview turns one layer
+ * without telling the graph, and only its ancestors' bounds hold that turn, so theirs are kept
+ * apart for the preview. A node object the graph does not hold, such as a placeholder drawn in a
+ * layer's place, is measured apart from the layer it shares an id with.
  */
 export class RenderedBoundsCache {
   private readonly graphs = new WeakMap<SceneGraph, GraphRenderedBounds>()
@@ -174,8 +208,17 @@ export class RenderedBoundsCache {
     return own ?? NOTHING_DRAWN
   }
 
-  clear(): void {
-    this.generation++
+  /**
+   * A font or what a text is drawn with changed: forgets the bounds of every layer that is a text
+   * or holds one, which the text's ink is measured from, and keeps those of layers without a text
+   * below them.
+   */
+  forgetTexts(): void {
+    for (const ref of this.observed) {
+      const entry = ref.deref()
+      // A graph already stale is dropped whole on its next use.
+      if (entry && entry.generation === this.generation) forgetTextsIn(entry)
+    }
   }
 
   /** Forgets `nodeId`'s bounds and those of its ancestors, which hold them, in every graph. */

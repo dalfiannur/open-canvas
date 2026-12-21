@@ -65,6 +65,20 @@ describe('tab preview of a page', () => {
     expect(fromScene).not.toHaveBeenCalled()
   })
 
+  test('waits while the tiles are still measuring the page text, then draws from them', () => {
+    const { store, renderer } = shownTab()
+    drawTiles(renderer, store.graph)
+    const measuring = spyOn(renderer.tiledScene, 'hasUnmeasuredText').mockReturnValue(true)
+    cleanups.push(() => measuring.mockRestore())
+
+    expect(refreshTabPreview(store)).toBe(true)
+    expect(tabPreviewURL(store)).toBeNull()
+
+    measuring.mockReturnValue(false)
+    expect(refreshTabPreview(store)).toBe(false)
+    expect(tabPreviewURL(store)).toStartWith('blob:')
+  })
+
   test('draws a page too large for the tiles from the scene', () => {
     const { store } = shownTab({ width: TOO_WIDE_FOR_TILES })
     expect(refreshTabPreview(store)).toBe(false)

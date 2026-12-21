@@ -12,6 +12,7 @@ import { asDouble } from '@open-pencil/test-support/doubles'
 
 import { NodePathCaches } from '#core/canvas/paths/cache'
 import { renderSceneToCanvas } from '#core/canvas/renderer/pipeline'
+import { TextPreparationCache } from '#core/canvas/text/preparation/cache'
 import { prepareSelectionRenderGraph } from '#core/io/formats/raster/render'
 import { extractExportGraph } from '#core/io/subgraph'
 let ck: Awaited<ReturnType<typeof getCanvasKit>>
@@ -56,6 +57,7 @@ describe('raster export', () => {
       viewportImageRendering: true,
       worldViewport: viewport,
       nodePaths: new NodePathCaches(),
+      textPreparationCache: new TextPreparationCache(),
       renderNode() {
         expect(this.viewportImageRendering).toBe(false)
         throw new Error('drawing failed')
@@ -86,6 +88,7 @@ describe('raster export', () => {
       viewportImageRendering: false,
       worldViewport: { x: 0, y: 0, w: 1, h: 1 },
       nodePaths: new NodePathCaches(),
+      textPreparationCache: new TextPreparationCache(),
       renderNode() {
         seen.push(this.editingTextId)
       }

@@ -4,7 +4,7 @@ import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
 import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas'
-import { computeContentBounds } from '#core/canvas/renderer/visual-bounds'
+import { computeContentBounds, type RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 import { getPageColor } from '#core/figma-api/page-backgrounds'
 import { extractExportGraph } from '#core/io/subgraph'
 
@@ -29,7 +29,8 @@ export type ThumbnailFit = 'contain' | 'letterbox'
 
 /**
  * The page region a thumbnail of `width` by `height` pixels shows, and its size: `nodeIds` whole,
- * by default everything on the page. `renderThumbnail` then draws only those layers.
+ * by default everything on the page. `renderThumbnail` then draws only those layers. A renderer's
+ * `cache` answers what the layers draw without measuring them again (`computeContentBounds`).
  */
 export function thumbnailFrame(
   graph: SceneGraph,
@@ -37,13 +38,14 @@ export function thumbnailFrame(
   width: number,
   height: number,
   fit: ThumbnailFit = 'contain',
-  nodeIds?: readonly string[]
+  nodeIds?: readonly string[],
+  cache?: RenderedBoundsCache
 ): ThumbnailFrame | null {
   const page = graph.getNode(pageId)
   const content = nodeIds ?? page?.childIds ?? []
   if (!page || content.length === 0) return null
 
-  const bounds = computeContentBounds(graph, content)
+  const bounds = computeContentBounds(graph, content, cache)
   if (!bounds) return null
 
   const contentW = bounds.maxX - bounds.minX
@@ -87,18 +89,19 @@ export function coverFrame(
   pageId: string,
   width: number,
   height: number,
-  nodeIds?: readonly string[]
+  nodeIds?: readonly string[],
+  cache?: RenderedBoundsCache
 ): ThumbnailFrame | null {
-  if (nodeIds) return thumbnailFrame(graph, pageId, width, height, 'letterbox', nodeIds)
+  if (nodeIds) return thumbnailFrame(graph, pageId, width, height, 'letterbox', nodeIds, cache)
   const page = graph.getNode(pageId)
-  const bounds = page ? computeContentBounds(graph, page.childIds) : null
+  const bounds = page ? computeContentBounds(graph, page.childIds, cache) : null
   if (!bounds) return null
   const contentW = bounds.maxX - bounds.minX
   if (contentW <= 0) return null
   const sliceH = (contentW * height) / width
   // Content no taller than the cover's shape fits whole.
   if (bounds.maxY - bounds.minY <= sliceH) {
-    return thumbnailFrame(graph, pageId, width, height, 'letterbox')
+    return thumbnailFrame(graph, pageId, width, height, 'letterbox', undefined, cache)
   }
   return {
     bounds: { ...bounds, maxY: bounds.minY + sliceH },

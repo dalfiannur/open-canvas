@@ -169,10 +169,11 @@ function ownPaint(node: SceneNode, reach: EffectReach): VisualBounds | null {
     ? grownBySides(shape, strokeSideReach(node))
     : grown(shape, stroke)
   const outside = node.strokes.some((stroke) => stroke.visible && stroke.align !== 'INSIDE')
-  const geometry = geometryBlobBounds([
-    ...node.fillGeometry,
-    ...(outside ? node.strokeGeometry : [])
-  ])
+  const geometry = geometryBlobBounds(
+    outside && node.strokeGeometry.length > 0
+      ? [...node.fillGeometry, ...node.strokeGeometry]
+      : node.fillGeometry
+  )
   if (!geometry) return drawn
   const paths = rectToVisualBounds(geometry)
   return unionVisualBounds(drawn, strokedWithoutSavedPaths(node, paths, stroke, reach)) ?? drawn

@@ -2,7 +2,11 @@ import { onScopeDispose, shallowRef, type ShallowRef } from 'vue'
 
 import { resolveEditorProfile } from '@open-pencil/core'
 import { documentThumbnailSubject } from '@open-pencil/core/io/formats/fig'
-import { thumbnailFrame, tilesCanHoldPage } from '@open-pencil/core/io/formats/raster'
+import {
+  thumbnailFrame,
+  tilesCanHoldPage,
+  type ThumbnailFrame
+} from '@open-pencil/core/io/formats/raster'
 import { documentThumbnailId } from '@open-pencil/scene-graph/thumbnail'
 
 import type { EditorStore } from '@/app/editor/session'
@@ -77,11 +81,12 @@ function setPreview(preview: ShallowRef<TabPreview>, next: TabPreview): void {
 
 /**
  * What the document's cover shows: `pending` while what it shows is still in the file, not loaded,
- * so nothing here can draw it; `empty` with nothing on it to frame; otherwise `shown`. A layer
- * chosen as the thumbnail that is not found may be on a page not loaded yet, so the cover waits
- * while any page is; once all are, the layer is gone and the cover page stands in.
+ * so nothing here can draw it; `empty` with nothing on it to frame; otherwise the frame it shows,
+ * found once for the checks that follow. A layer chosen as the thumbnail that is not found may be
+ * on a page not loaded yet, so the cover waits while any page is; once all are, the layer is gone
+ * and the cover page stands in.
  */
-function coverState(store: PreviewDocument): 'pending' | 'empty' | 'shown' {
+function coverState(store: PreviewDocument): 'pending' | 'empty' | ThumbnailFrame {
   const { graph } = store
   const chosen = documentThumbnailId(graph)
   const pagesPending = () => graph.getPages().some((page) => store.isPagePending(page.id))
@@ -89,8 +94,9 @@ function coverState(store: PreviewDocument): 'pending' | 'empty' | 'shown' {
   const subject = documentThumbnailSubject(graph)
   if (!subject) return 'empty'
   if (store.isPagePending(subject.pageId)) return 'pending'
-  const frame = thumbnailFrame(graph, subject.pageId, 1, 1, 'contain', subject.nodeIds)
-  return frame ? 'shown' : 'empty'
+  // What the canvas keeps of each layer's bounds spares measuring the whole page at every try.
+  const cache = store.renderer?.renderedBounds
+  return thumbnailFrame(graph, subject.pageId, 1, 1, 'contain', subject.nodeIds, cache) ?? 'empty'
 }
 
 /** Which of the documents the tab has shown its preview is for, changing as another opens. */
@@ -106,16 +112,15 @@ export function tabPreviewURL(store: PreviewDocument): string | null {
 /**
  * Whether the canvas's tiles never hold the cover on its own: a layer chosen as the thumbnail is
  * drawn without its neighbours, a board's tiles carry its dot grid, and a page can be too large
- * for them.
+ * for them. `frame` is the cover page's, framed whole.
  */
-function tilesNeverHoldCover(store: PreviewDocument): boolean {
+function tilesNeverHoldCover(store: PreviewDocument, frame: ThumbnailFrame): boolean {
   const subject = documentThumbnailSubject(store.graph)
   if (!subject) return false
   if (subject.nodeIds !== undefined || resolveEditorProfile(store.state).dotGrid !== null) {
     return true
   }
-  const frame = thumbnailFrame(store.graph, subject.pageId, 1, 1)
-  return frame !== null && !tilesCanHoldPage(frame.bounds)
+  return !tilesCanHoldPage(frame.bounds)
 }
 
 /**
@@ -131,6 +136,9 @@ export function refreshTabPreview(store: PreviewDocument): boolean {
   const preview = previewOf(store)
   const version = store.state.canvasVersion
   if (!preview || preview.value.version === version) return false
+  // The tiles measure the page's text a few chunks a frame. A cover framed before they are done
+  // would measure all of it at once, holding up the window for seconds over thousands of texts.
+  if (store.canvasRenderers.some((canvas) => canvas.tiledScene.hasUnmeasuredText())) return true
   const state = coverState(store)
   // A cover page not loaded yet keeps whatever the preview has, such as the file's own cover.
   if (state === 'pending') return false
@@ -139,7 +147,7 @@ export function refreshTabPreview(store: PreviewDocument): boolean {
     setPreview(preview, { ...preview.value, url: null, version })
     return false
   }
-  const cover = tilesNeverHoldCover(store)
+  const cover = tilesNeverHoldCover(store, state)
     ? drawHomeCardCover(store, renderer)
     : homeCardCoverFromTiles(store)
   if (!cover) return documentThumbnailSubject(store.graph)?.pageId === store.state.currentPageId

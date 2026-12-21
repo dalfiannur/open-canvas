@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { isVisibleNonZeroStroke, strokeOverflow } from '@open-pencil/scene-graph/geometry'
+import {
+  GeometryCommand,
+  geometryBlobBounds,
+  isVisibleNonZeroStroke,
+  strokeOverflow
+} from '@open-pencil/scene-graph/geometry'
 import {
   straightSegment,
   triangleAroundASplitEdge
@@ -37,6 +42,12 @@ describe('strokeOverflow at mitered corners', () => {
       5 / Math.sin((20 * Math.PI) / 180),
       6
     )
+  })
+
+  test('reads a visible stroke after a hidden one the same as alone', () => {
+    const hidden = { ...stroke, visible: false, weight: 40 }
+    expect(strokeOverflow([hidden, stroke], 'NONE', chevron, { strokeJoin: 'ROUND' })).toBe(5)
+    expect(strokeOverflow([hidden], 'NONE', chevron, { strokeJoin: 'ROUND' })).toBe(0)
   })
 
   test('stays at half the weight for round joins and past the miter limit', () => {
@@ -126,6 +137,65 @@ describe('strokeOverflow at a junction of regions', () => {
     expect(
       strokeOverflow([centred], 'NONE', openY, { strokeJoin: 'MITER', strokeMiterLimit: 4 })
     ).toBe(10)
+  })
+})
+
+describe('geometryBlobBounds', () => {
+  /** Commands as a Figma blob lays them out: a byte, then each coordinate as x, y float32 pairs. */
+  function blob(commands: Array<[number, ...number[]]>, trailing: number[] = []): Uint8Array {
+    const size = commands.reduce((sum, [, ...coords]) => sum + 1 + coords.length * 4, 0)
+    const bytes = new Uint8Array(size + trailing.length)
+    const view = new DataView(bytes.buffer)
+    let offset = 0
+    for (const [command, ...coords] of commands) {
+      bytes[offset++] = command
+      for (const value of coords) {
+        view.setFloat32(offset, value, true)
+        offset += 4
+      }
+    }
+    bytes.set(trailing, offset)
+    return bytes
+  }
+
+  const path = blob([
+    [GeometryCommand.MOVE, 0, 0],
+    [GeometryCommand.LINE, 10, 5],
+    [GeometryCommand.QUAD, 20, -5, 30, 2],
+    [GeometryCommand.CUBIC, 31, 3, 32, 4, 33, 6],
+    [GeometryCommand.CLOSE]
+  ])
+
+  test('takes in the points of every command and of every path', () => {
+    expect(geometryBlobBounds([{ commandsBlob: path }])).toEqual({
+      x: 0,
+      y: -5,
+      width: 33,
+      height: 11
+    })
+    const other = blob([[GeometryCommand.MOVE, -4, 40]])
+    expect(geometryBlobBounds([{ commandsBlob: path }, { commandsBlob: other }])).toEqual({
+      x: -4,
+      y: -5,
+      width: 37,
+      height: 45
+    })
+  })
+
+  test('stops at a command cut short or unknown, keeping what it read', () => {
+    const point = { x: 1, y: 2, width: 0, height: 0 }
+    const cutShort = blob([[GeometryCommand.MOVE, 1, 2]], [GeometryCommand.CUBIC, 0, 0, 0, 0])
+    expect(geometryBlobBounds([{ commandsBlob: cutShort }])).toEqual(point)
+    const unknown = blob([
+      [GeometryCommand.MOVE, 1, 2],
+      [99, 500, 500]
+    ])
+    expect(geometryBlobBounds([{ commandsBlob: unknown }])).toEqual(point)
+  })
+
+  test('is null for no points', () => {
+    expect(geometryBlobBounds([])).toBeNull()
+    expect(geometryBlobBounds([{ commandsBlob: blob([[GeometryCommand.CLOSE]]) }])).toBeNull()
   })
 })
 

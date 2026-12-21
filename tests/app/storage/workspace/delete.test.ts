@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
+import { asDouble } from '@open-pencil/test-support/doubles'
+
+import {
+  resetStorageProviderRegistryForTests,
+  StorageProviderRegistry,
+  type StorageAdapter
+} from '@/app/integrations/storage'
 import { recentDocuments, rememberRecentStorageDocument } from '@/app/recent-files'
 import { createMemoryLocalCanvasStore, type LocalCanvasStore } from '@/app/storage/local-store'
 import { resetLocalCanvasStoreForTests } from '@/app/storage/local-store/store'
@@ -8,9 +15,34 @@ import { deleteStoredDocument } from '@/app/storage/workspace/delete'
 import { onStorageWorkspaceEvent } from '@/app/storage/workspace/events'
 import { closeTab, createTab, getTabsSnapshot } from '@/app/tabs'
 
+import { settle } from '#tests/helpers/async'
+
 const BUCKET = { providerId: 's3-compatible' }
 const CLOUD = { providerId: 'cloud', profileId: 'server', containerId: 'workspace' }
 const POSTER = { id: 'poster', name: 'Poster', updatedAt: '2026-10-01T00:00:00.000Z' }
+
+/**
+ * A provider whose deletion waits until the test is over. A queued deletion wakes the sync engine,
+ * which would otherwise reach a real provider on its own time and write its failure into the store
+ * of whichever test runs by then.
+ */
+let releaseDeletions: () => void
+function deletionProviders(): StorageProviderRegistry {
+  const gate = new Promise<void>((resolve) => {
+    releaseDeletions = resolve
+  })
+  const adapter = asDouble<StorageAdapter>({ deleteDocument: () => gate })
+  return new StorageProviderRegistry(
+    [BUCKET.providerId, CLOUD.providerId].map((id) => ({
+      id,
+      label: id,
+      description: '',
+      preferenceFields: [],
+      credentialFields: [],
+      createAdapter: () => adapter
+    }))
+  )
+}
 
 let store: LocalCanvasStore
 let recentBefore: typeof recentDocuments.value
@@ -27,9 +59,15 @@ beforeEach(() => {
   store = createMemoryLocalCanvasStore()
   resetLocalCanvasStoreForTests(store)
   resetOutboxForTests(createMemoryOutbox())
+  resetStorageProviderRegistryForTests(deletionProviders())
 })
 
-afterEach(() => {
+afterEach(async () => {
+  // Lets the engine finish the deletion it started, against this test's store and queue.
+  releaseDeletions()
+  while ((await getOutbox().list()).length > 0) await Bun.sleep(0)
+  await settle()
+  resetStorageProviderRegistryForTests()
   recentDocuments.value = recentBefore
   resetLocalCanvasStoreForTests()
   resetOutboxForTests()

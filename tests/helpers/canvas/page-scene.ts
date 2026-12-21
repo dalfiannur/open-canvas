@@ -180,3 +180,14 @@ export function pageScene<Module>(page: () => Page, moduleURL: string) {
     }
   }
 }
+
+/** Shows a scene at 200% with its top-left 100 px into the canvas, its node selected. */
+export async function showScene(
+  page: Page,
+  build: () => Promise<{ nodeId: string }>
+): Promise<string> {
+  await showView(page, { zoom: 2, panX: 100, panY: 100 })
+  const { nodeId } = await build()
+  await page.evaluate((id) => window.openPencil?.getStore?.().select([id]), nodeId)
+  return nodeId
+}

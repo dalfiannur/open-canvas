@@ -2,20 +2,7 @@ import type { Page } from '@playwright/test'
 
 import type { Color } from '@open-pencil/scene-graph/primitives'
 
-import { hexColor, toolDriver } from './tool-driver'
-
-export interface StickyNoteState {
-  id: string
-  name: string
-  x: number
-  y: number
-  width: number
-  height: number
-  /** The note's colour as `#rrggbb`. */
-  fill: string
-  body: { text: string; fontSize: number }
-  author: { text: string; visible: boolean }
-}
+import { showView } from '#tests/helpers/canvas/page-scene'
 
 export interface StickyNoteSetup {
   x: number
@@ -26,11 +13,16 @@ export interface StickyNoteSetup {
   authorVisible?: boolean
 }
 
+/** The canvas point the page's origin is shown at, at 100%. */
+const ORIGIN = 100
+
 /** Sticky notes on a page shown at 100% with its origin 100 px into the canvas. */
 export function stickyDriver(page: () => Page) {
-  const tools = toolDriver(page, 'STICKY', 'Show Sticky note')
   return {
-    ...tools,
+    /** Setup: shows the page's origin at a known canvas point. */
+    showOrigin() {
+      return showView(page(), { zoom: 1, panX: ORIGIN, panY: ORIGIN })
+    },
 
     /** Setup: notes centred on page points, for specs whose subject is how notes look. */
     add(notes: StickyNoteSetup[]) {
@@ -48,21 +40,6 @@ export function stickyDriver(page: () => Page) {
         }
         store.clearSelection()
       }, notes)
-    },
-
-    /** Probe: the page's notes, the last placed last. */
-    async notes(): Promise<StickyNoteState[]> {
-      return (await tools.layers()).map(({ node: sticky, children: [body, author] }) => ({
-        id: sticky.id,
-        name: sticky.name,
-        x: sticky.x,
-        y: sticky.y,
-        width: sticky.width,
-        height: sticky.height,
-        fill: hexColor(sticky.fills[0]?.color),
-        body: { text: body.text, fontSize: body.fontSize },
-        author: { text: author.text, visible: author.visible }
-      }))
     }
   }
 }

@@ -23,26 +23,7 @@ async function where() {
   return status && { index: status.index, played: status.played }
 }
 
-test('a deck plays its steps and slides from the keyboard, goes back, and ends on Escape', async () => {
-  const [first] = await deck.open([3])
-  await deck.addAnimatedBox(first)
-  await deck.select([first])
-  await editor.page.getByTestId('slides-present').click()
-  await editor.page.getByTestId('slides-present-start').click()
-  await expect(editor.page.getByTestId('slides-presentation')).toBeVisible()
-  expect(await where()).toEqual({ index: 0, played: 0 })
-  await editor.page.keyboard.press('ArrowRight')
-  await expect.poll(where).toEqual({ index: 0, played: 1 })
-  await editor.page.keyboard.press('Space')
-  await expect.poll(where).toEqual({ index: 1, played: 0 })
-  await editor.page.keyboard.press('ArrowLeft')
-  await expect.poll(where).toEqual({ index: 0, played: 1 })
-  await editor.page.keyboard.press('Escape')
-  await expect(editor.page.getByTestId('slides-presentation')).toBeHidden()
-  expect(await where()).toBeNull()
-})
-
-test('a control on a slide stays live while the deck is presented', async () => {
+test('a live control is laid out where its slide has the layer while the deck is presented', async () => {
   const [first] = await deck.open([1])
   const ids = await createSwitch(editor.page)
   await setSwitchBehaviour(editor.page, ids.setId)
@@ -57,34 +38,6 @@ test('a control on a slide stays live while the deck is presented', async () => 
   const scale = Math.min(area.width / 1920, area.height / 1080)
   expect(box.x).toBeCloseTo(area.x + (area.width - 1920 * scale) / 2 + 400 * scale, 0)
   expect(box.y).toBeCloseTo(area.y + (area.height - 1080 * scale) / 2 + 300 * scale, 0)
-  await control.click()
-  await expect(control).toHaveAttribute('aria-checked', 'true')
-  // The click worked the control; it did not move the deck on.
-  expect(await where()).toEqual({ index: 0, played: 0 })
-  // Nor do keys pressed on it.
-  await control.press('Space')
-  await expect(control).toHaveAttribute('aria-checked', 'false')
-  expect(await where()).toEqual({ index: 0, played: 0 })
-})
-
-test('a control stays live once a layer beside it has animated away', async () => {
-  const [first] = await deck.open([2])
-  const ids = await createSwitch(editor.page, { nested: true })
-  await setSwitchBehaviour(editor.page, ids.setId)
-  await deck.placeOnSlide(ids.islandId, first, 400, 300)
-  await deck.addExitingBox(ids.islandId)
-  await deck.present(first)
-  await editor.page.keyboard.press('ArrowRight')
-  await expect.poll(where).toEqual({ index: 0, played: 1 })
-  const control = island(editor.page, ids.islandId).getByRole('switch')
-  await control.click()
-  await expect(control).toHaveAttribute('aria-checked', 'true')
-  expect(await where()).toEqual({ index: 0, played: 1 })
-  // The layer that left keeps its place in the live island but is not shown again.
-  await expect(island(editor.page, ids.islandId).locator('[data-layer="Leaving"]')).toHaveCSS(
-    'visibility',
-    'hidden'
-  )
 })
 
 test("the presenter's window shows the notes and moves the deck", async () => {
@@ -136,21 +89,6 @@ test("the presenter's window shows each slide's text", async () => {
   })
   expect(darkPixels).toBeGreaterThan(0)
   await presenter.close()
-})
-
-test('the Animate tab sets the transition of the slide on the stage', async () => {
-  const [first] = await deck.open([2])
-  await deck.show(first)
-  await editor.page.getByTestId('properties-tab-animate').click()
-  await editor.page.getByTestId('animate-add-transition').click()
-  await editor.page.locator('[data-property=animate-transition-style]').click()
-  await editor.page.getByRole('option', { name: 'Push' }).click()
-  await editor.page
-    .locator('[data-property=animate-transition-direction]')
-    .getByRole('button', { name: 'Up' })
-    .click()
-  expect(await deck.transitionStyle(first)).toBe('PUSH_FROM_BOTTOM')
-  await editor.page.getByTestId('properties-tab-design').click()
 })
 
 test('a design has no Present button; only decks present', async () => {

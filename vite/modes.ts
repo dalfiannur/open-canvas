@@ -54,7 +54,9 @@ const BUILD_MODES = {
     sourcemaps: true,
     automation: true,
     cloudSite: false,
-    plugins: () => [openPencilPwaPlugin()]
+    // The editor ships inside the desktop app, which has no service worker or web manifest; the
+    // plugin's modules stay for the code that registers a worker in a browser.
+    plugins: () => [openPencilPwaPlugin({ disable: true })]
   },
   // `--mode cloud`: what a Cloud server serves on its own address, the editor and the server's
   // own pages (`pages/cloud.html`).

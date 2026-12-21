@@ -8,7 +8,6 @@ import { pageScene } from './page-scene'
 /** A frame to add: its size and layout, and the rectangles inside it. */
 interface FrameSetup {
   name: string
-  layoutMode?: 'HORIZONTAL' | 'VERTICAL'
   width: number
   height: number
   children: { name: string; x?: number; y?: number; width?: number; height?: number }[]
@@ -67,15 +66,6 @@ export function layerDriver(page: () => Page) {
       })
     },
 
-    /** Probe: the types of the current page's top-level layers, in order. */
-    types(): Promise<string[]> {
-      return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
-        return store.graph.getChildren(store.state.currentPageId).map((node) => node.type)
-      })
-    },
-
     /** Setup: a layer named `name` with modes in four collections, and one with a single mode. */
     layersWithModes(name: string) {
       return modeScenes.build('createLayersWithModes', name)
@@ -115,46 +105,6 @@ export function layerDriver(page: () => Page) {
         x: (x + width / 2) * view.zoom + view.panX,
         y: (y + height / 2) * view.zoom + view.panY
       }
-    },
-
-    /**
-     * Where the bottom-right handle of the one selected, upright layer shows on the canvas, in
-     * canvas-element pixels.
-     */
-    selectedCorner(): Promise<Vector> {
-      return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
-        const [id] = store.state.selectedIds
-        const layer = id ? store.graph.getNode(id) : undefined
-        if (!layer) throw new Error('No layer selected')
-        const position = store.graph.getAbsolutePosition(id)
-        const { zoom, panX, panY } = store.state
-        return {
-          x: (position.x + layer.width) * zoom + panX,
-          y: (position.y + layer.height) * zoom + panY
-        }
-      })
-    },
-
-    /**
-     * Driver: an auto layout frame on the current page with a rectangle per name in its flow,
-     * expanded in the layers panel by selecting its first item.
-     */
-    async autoLayoutWithItems(
-      name: string,
-      layoutMode: 'HORIZONTAL' | 'VERTICAL',
-      itemNames: readonly string[]
-    ): Promise<{ frame: string; items: string[] }> {
-      const { frame, children: items } = await addFrame({
-        name,
-        layoutMode,
-        width: 400,
-        height: 120,
-        children: itemNames.map((itemName) => ({ name: itemName, width: 80, height: 80 }))
-      })
-      await page().evaluate((first) => window.openPencil?.getStore?.().select([first]), items[0])
-      return { frame, items }
     },
 
     /** Driver: a frame on the current page with `count` rectangles named `Child 1` and on. */

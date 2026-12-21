@@ -1,13 +1,8 @@
 import type { Page } from '@playwright/test'
 
-/** The Position section's isometric menu and Skew field, and the selected layer's turn. */
+/** The Position section's isometric menu items, and the selected layer's turn. */
 export function skewDriver(page: () => Page) {
-  const button = () => page().getByRole('button', { name: 'Isometric' })
-
   return {
-    field: () => page().locator('[data-property="skew"]'),
-    openMenu: () => button().click(),
-    face: (name: string) => page().getByRole('menuitemradio', { name }),
     action: (name: string) => page().getByRole('menuitem', { name }),
 
     /** The selected layer's rotation and skew, in degrees. */

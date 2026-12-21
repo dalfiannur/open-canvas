@@ -157,12 +157,6 @@ export class CanvasHelper extends CanvasPointer {
     await this.waitForRender()
   }
 
-  async drawEllipse(x: number, y: number, width: number, height: number) {
-    await this.pressKey('o')
-    await this.drag(x, y, x + width, y + height)
-    await this.waitForRender()
-  }
-
   async drawSection(x: number, y: number, width: number, height: number) {
     await this.pressKey('Shift+KeyS')
     await this.drag(x, y, x + width, y + height)
@@ -191,12 +185,12 @@ export class CanvasHelper extends CanvasPointer {
   }
 
   async undo() {
-    await this.pressKey('Meta+z')
+    await this.pressKey('ControlOrMeta+z')
     await this.waitForRender()
   }
 
   async redo() {
-    await this.pressKey('Meta+Shift+z')
+    await this.pressKey('ControlOrMeta+Shift+z')
     await this.waitForRender()
   }
 
@@ -206,46 +200,17 @@ export class CanvasHelper extends CanvasPointer {
   }
 
   async selectAll() {
-    await this.pressKey('Meta+a')
+    await this.pressKey('ControlOrMeta+a')
   }
 
   async duplicate() {
-    await this.pressKey('Meta+d')
-    await this.waitForRender()
-  }
-
-  async marquee(x1: number, y1: number, x2: number, y2: number, steps = 10) {
-    await this.drag(x1, y1, x2, y2, steps)
+    await this.pressKey('ControlOrMeta+d')
     await this.waitForRender()
   }
 
   async hover(x: number, y: number) {
     const box = await this.canvasBounds()
     await this.page.mouse.move(box.x + x, box.y + y)
-    await this.waitForRender()
-  }
-
-  /** Point `locator` at the outer NumberField container, not the inner `<input>`. */
-  async dragNumberField(locator: Locator, deltaX: number) {
-    await locator.scrollIntoViewIfNeeded()
-    const box = await locator.boundingBox()
-    if (!box) throw new Error('dragNumberField: element has no bounding box')
-    const cx = box.x + box.width / 2
-    const cy = box.y + box.height / 2
-    await this.page.mouse.move(cx, cy)
-    await this.page.mouse.down()
-    await this.page.mouse.move(cx + deltaX, cy, { steps: 10 })
-    await this.page.mouse.up()
-    await this.waitForRender()
-  }
-
-  async altDrag(fromX: number, fromY: number, toX: number, toY: number) {
-    await this.dragWith('Alt', fromX, fromY, toX, toY)
-    await this.waitForRender()
-  }
-
-  async shiftDrag(fromX: number, fromY: number, toX: number, toY: number) {
-    await this.dragWith('Shift', fromX, fromY, toX, toY)
     await this.waitForRender()
   }
 

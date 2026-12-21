@@ -23,7 +23,8 @@ test.beforeEach(async () => {
   await canvas.clearCanvas()
 })
 
-test('variants in a component set go unnamed, so a click above one selects nothing', async () => {
+// A click above a variant selects nothing: tests/app/canvas/labels.test.ts.
+test('variants in a component set go unnamed', async () => {
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
     if (!store) throw new Error('OpenPencil store not initialized')
@@ -68,14 +69,5 @@ test('variants in a component set go unnamed, so a click above one selects nothi
     maxDiffPixels: 0,
     threshold: 0
   })
-  await page.mouse.click(box.x + componentLeftX + 24, box.y + componentTopY - 12)
-  await canvas.waitForRender()
-
-  const selected = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
-    return [...store.state.selectedIds]
-  })
-  expect(selected).toEqual([])
   canvas.assertNoErrors()
 })

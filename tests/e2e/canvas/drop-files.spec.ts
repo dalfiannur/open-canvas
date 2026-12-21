@@ -41,7 +41,8 @@ async function dispatchMixedFileDrop() {
   })
 }
 
-test('mixed SVG and raster drops share placement, selection, and undo', async () => {
+// What a drop places, selects and undoes is checked in tests/app/editor/canvas/drop-files.test.ts.
+test('a dropped SVG draws its colours', async () => {
   expect(await dispatchMixedFileDrop()).toBe(true)
 
   await expect
@@ -52,47 +53,7 @@ test('mixed SVG and raster drops share placement, selection, and undo', async ()
       })
     )
     .toBe(2)
-
-  const placed = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
-    return {
-      nodes: store.graph
-        .getChildren(store.state.currentPageId)
-        .map((node) => ({ name: node.name, type: node.type })),
-      selected: store.state.selectedIds.size,
-      undoLabel: store.undo.undoLabel
-    }
-  })
-  expect(placed).toEqual({
-    nodes: [
-      { name: 'mark', type: 'FRAME' },
-      { name: 'photo', type: 'RECTANGLE' }
-    ],
-    selected: 2,
-    undoLabel: 'Place files'
-  })
   await editor.canvas.waitForRender()
   expect(await editor.canvas.screenshotCanvasRegion()).toMatchSnapshot('dropped-svg-multicolor.png')
-
-  await editor.page.evaluate(() => window.openPencil?.getStore?.().undoAction())
-  await expect
-    .poll(() =>
-      editor.page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        return store?.graph.getChildren(store.state.currentPageId).length ?? 0
-      })
-    )
-    .toBe(0)
-
-  await editor.page.evaluate(() => window.openPencil?.getStore?.().redoAction())
-  await expect
-    .poll(() =>
-      editor.page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        return store?.graph.getChildren(store.state.currentPageId).length ?? 0
-      })
-    )
-    .toBe(2)
   editor.canvas.assertNoErrors()
 })

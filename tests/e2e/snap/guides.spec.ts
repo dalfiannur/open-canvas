@@ -1,7 +1,5 @@
 import type { Page } from '@playwright/test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-
 import { test, expect, openPage } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
 
@@ -35,21 +33,6 @@ async function createRects() {
   await canvas.waitForRender()
 }
 
-async function selectedPosition(): Promise<Vector> {
-  return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
-    const id = store.state.selectedIds.values().next().value
-    const node = id ? store.graph.getNode(id) : undefined
-    if (!node) throw new Error('Selected node not found')
-    return { x: node.x, y: node.y }
-  })
-}
-
-async function snapGuides() {
-  return page.evaluate(() => window.openPencil?.getStore?.().state.snapGuides ?? [])
-}
-
 // Snap guide visual tests compare the canvas at a snap position vs a non-snap position
 // during the same drag. The snap position produces a guide line overlay; non-snap does not.
 // Skipped on Linux CI due to X11 Alt+drag interference and rendering differences.
@@ -70,13 +53,9 @@ test('edge snap guide: canvas differs at snap vs non-snap position', async () =>
   const nonSnapShot = await canvas.screenshotCanvas()
 
   await page.mouse.move(box.x + 222, box.y + 140, { steps: 15 })
-  expect(await selectedPosition()).toEqual({ x: 180, y: 100 })
-  expect(await snapGuides()).toContainEqual({ axis: 'x', position: 180, from: 100, to: 180 })
   const snapShot = await canvas.screenshotCanvas()
 
   await page.mouse.up()
-  expect(await selectedPosition()).toEqual({ x: 180, y: 100 })
-  expect(await snapGuides()).toEqual([])
 
   // At snap position the guide line overlay should make the canvas visually different
   expect(
@@ -101,13 +80,9 @@ test('center snap guide: canvas differs at snap vs non-snap position', async () 
   const nonSnapShot = await canvas.screenshotCanvas()
 
   await page.mouse.move(box.x + 142, box.y + 140, { steps: 15 })
-  expect(await selectedPosition()).toEqual({ x: 100, y: 100 })
-  expect(await snapGuides()).toContainEqual({ axis: 'x', position: 140, from: 100, to: 180 })
   const snapShot = await canvas.screenshotCanvas()
 
   await page.mouse.up()
-  expect(await selectedPosition()).toEqual({ x: 100, y: 100 })
-  expect(await snapGuides()).toEqual([])
 
   expect(
     Buffer.compare(nonSnapShot, snapShot),
@@ -116,7 +91,9 @@ test('center snap guide: canvas differs at snap vs non-snap position', async () 
   canvas.assertNoErrors()
 })
 
-test('pixel snapping preference controls fractional object movement', async () => {
+// The positions this drag lands on are checked in `tests/app/canvas/snapping.test.ts`; the
+// picture of the rulers and the rounded rectangle is what needs a real canvas.
+test('pixel rounding looks as it did', async () => {
   await canvas.clearCanvas()
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
@@ -137,7 +114,6 @@ test('pixel snapping preference controls fractional object movement', async () =
   const first = at(166, 147)
   await page.mouse.move(first.x, first.y, { steps: 5 })
   await page.mouse.up()
-  expect(await selectedPosition()).toEqual({ x: 126.25, y: 107.25 })
 
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
@@ -148,7 +124,6 @@ test('pixel snapping preference controls fractional object movement', async () =
   await page.mouse.down()
   const second = at(173, 155)
   await page.mouse.move(second.x, second.y, { steps: 5 })
-  expect(await snapGuides()).toEqual([])
   if (process.platform === 'darwin') {
     // The rulers and the moved rectangle, apart from how wide the panels beside the canvas are.
     expect(await canvas.screenshotCanvasRegion(600, 500)).toMatchSnapshot(
@@ -156,31 +131,5 @@ test('pixel snapping preference controls fractional object movement', async () =
     )
   }
   await page.mouse.up()
-  expect(await selectedPosition()).toEqual({ x: 133, y: 115 })
-  canvas.assertNoErrors()
-})
-
-test('Control bypasses object and pixel snapping during a real pointer drag', async () => {
-  await canvas.clearCanvas()
-  await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
-    store.state.snappingPreferences = { geometry: true, objects: true, pixelGrid: true }
-    store.createShape('RECTANGLE', 100, 100, 80, 80)
-    const id = store.createShape('RECTANGLE', 300, 100, 80, 80)
-    store.select([id])
-  })
-  const box = await page.getByTestId('canvas-element').boundingBox()
-  if (!box) throw new Error('No canvas')
-
-  await page.mouse.move(box.x + 340, box.y + 140)
-  await page.mouse.down()
-  await page.keyboard.down('Control')
-  await page.mouse.move(box.x + 222.4, box.y + 147.3, { steps: 10 })
-  expect(await selectedPosition()).toEqual({ x: 182, y: 107 })
-  expect(await snapGuides()).toEqual([])
-  await page.keyboard.up('Control')
-  await page.mouse.up()
-  expect(await selectedPosition()).toEqual({ x: 182, y: 107 })
   canvas.assertNoErrors()
 })

@@ -25,12 +25,6 @@ export function findDriver(page: () => Page) {
       await field().fill(query)
     },
 
-    /** Chooses an item of the options menu. */
-    async choose(role: 'menuitemradio' | 'menuitemcheckbox', name: string) {
-      await panel().getByRole('button', { name: 'Find options' }).click()
-      await page().getByRole(role, { name }).click()
-    },
-
     /** Closes Find and empties it: a document keeps its search, and these specs share one. */
     reset() {
       return page().evaluate(() => {
@@ -48,13 +42,6 @@ export function findDriver(page: () => Page) {
 
     selectedIds() {
       return page().evaluate(() => [...(window.openPencil?.getStore?.().state.selectedIds ?? [])])
-    },
-
-    textsOf(ids: string[]) {
-      return page().evaluate((nodeIds) => {
-        const graph = window.openPencil?.getStore?.().graph
-        return nodeIds.map((id) => graph?.getNode(id)?.text)
-      }, ids)
     }
   }
 }

@@ -81,7 +81,6 @@ Current commands:
 | Quick unit, parallel           | `bun run test:unit:quick`    |
 | Quick unit, per-file isolation | `bun run test:unit:isolated` |
 | App browser E2E                | `bun run test`               |
-| Storybook browser              | `bun run test:storybook`     |
 | Figma acceptance               | `bun run test:figma`         |
 | Native WebView                 | `bun run test:native`        |
 | Load every browser spec        | `bun run check:specs`        |
@@ -114,12 +113,12 @@ A few local results need a second look before they count:
 
 ## Server ownership and worktrees
 
-The canonical `playwright.config.ts` owns app, Figma and Storybook projects. The `test`, `test:update`, `test:real-llm` and `test:figma` scripts select only the app server; `test:storybook` selects Storybook on port `6017`. Direct Playwright commands start both servers by default. Set `OPENPENCIL_TEST_SERVER=app`, `storybook` or `all`; `--project` selects tests, not servers.
+The canonical `playwright.config.ts` owns the app and Figma projects and starts the app server for them. Story play functions run in `bun test` (`tests/app/storybook/plays.test.ts`), not in a browser.
 
 App tests build the editor once (`bun run build:e2e`: development mode, so the test hooks behind `import.meta.env.DEV` stay, and no service worker) and serve it with `vite preview`, which also starts the MCP companion and serves `tests/fixtures`. A bundled page loads in about a second, so spec files run in parallel on Playwright's default workers; tests inside a file run in order. Specs about the development server itself, its updates and restarts, are named `*.dev-server.spec.ts` and run in the `openpencil-dev-server` project against Vite's development server, on the app and MCP ports plus one. Reuse is off by default and always off in CI. Default ports are app `1420` and MCP `7600`; concurrent worktrees need distinct free pairs at least two apart:
 
 ```sh
-OPENPENCIL_TEST_SERVER=app OPENPENCIL_TEST_PORT=1482 OPENPENCIL_TEST_MCP_PORT=7682 \
+OPENPENCIL_TEST_PORT=1482 OPENPENCIL_TEST_MCP_PORT=7682 \
   bunx playwright test tests/e2e/properties/effects/panel.spec.ts --project=openpencil
 ```
 

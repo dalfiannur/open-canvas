@@ -23,7 +23,6 @@ body:
     attributes:
       label: Platform
       options:
-        - Web (app.openpencil.dev)
         - Web (self-hosted or other address)
         - macOS (Tauri)
         - Windows (Tauri)

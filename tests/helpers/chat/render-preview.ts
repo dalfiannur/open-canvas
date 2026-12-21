@@ -58,20 +58,3 @@ export async function documentState(page: Page, pageId?: string) {
     }
   }, pageId)
 }
-
-/** Add a page without switching to it; returns the page on screen and the new page. */
-export async function addPage(page: Page, name: string) {
-  return page.evaluate((pageName) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('Editor unavailable')
-    return { current: store.state.currentPageId, added: store.graph.addPage(pageName).id }
-  }, name)
-}
-
-export async function switchPage(page: Page, pageId: string) {
-  await page.evaluate(async (id) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('Editor unavailable')
-    await store.switchPage(id)
-  }, pageId)
-}

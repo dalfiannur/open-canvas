@@ -6,30 +6,12 @@ import { propertySection } from '#tests/helpers/properties'
 
 let page: Page
 let canvas: CanvasHelper
-let firstId = ''
-let secondId = ''
 
 async function chooseBlend(sectionName: string, option: string) {
   const section = propertySection(page, sectionName)
   await section.getByRole('combobox', { name: 'Blend mode' }).click()
   await page.getByRole('option', { name: option, exact: true }).click()
   await canvas.waitForRender()
-}
-
-async function nodeState(id: string) {
-  return page.evaluate((nodeId) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
-    const node = store.graph.getNode(nodeId)
-    return node
-      ? {
-          fillBlend: node.fills[0]?.blendMode ?? 'NORMAL',
-          effectBlend: node.effects[0]?.blendMode ?? 'NORMAL',
-          fillStyleId: node.fillStyleId,
-          effectStyleId: node.effectStyleId
-        }
-      : null
-  }, id)
 }
 
 test.describe.configure({ mode: 'serial' })
@@ -39,7 +21,7 @@ test.beforeAll(async ({ browser }) => {
   await page.goto('/?test')
   canvas = new CanvasHelper(page)
   await canvas.waitForInit()
-  ;[firstId, secondId] = await page.evaluate(() => {
+  await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
     if (!store) throw new Error('OpenPencil store not initialized')
     const props = {
@@ -74,14 +56,7 @@ test.beforeAll(async ({ browser }) => {
       x: 160,
       y: 160
     })
-    const second = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
-      ...structuredClone(props),
-      name: 'Blend second',
-      x: 360,
-      y: 160
-    })
     store.select([first.id])
-    return [first.id, second.id]
   })
   await canvas.waitForRender()
 })
@@ -90,36 +65,11 @@ test.afterAll(async () => {
   await page.close()
 })
 
-test('edits fill and effect blend modes with style detachment and undo', async () => {
-  await chooseBlend('Fill', 'Multiply')
-  expect(await nodeState(firstId)).toMatchObject({ fillBlend: 'MULTIPLY', fillStyleId: null })
-  await canvas.pressKey('Meta+z')
-  await canvas.waitForRender()
-  expect(await nodeState(firstId)).toMatchObject({ fillBlend: 'NORMAL', fillStyleId: '1:10' })
-
+// The blend mode edits are covered by tests/app/properties/blend-modes.test.ts; only how the
+// expanded effect settings paint needs a real browser.
+test('effect blend mode settings render', async () => {
   const effects = propertySection(page, 'Effects')
   await effects.getByRole('button', { name: 'Expand effect settings' }).click()
   await chooseBlend('Effects', 'Screen')
-  expect(await nodeState(firstId)).toMatchObject({ effectBlend: 'SCREEN', effectStyleId: null })
   await expect(effects).toHaveScreenshot('effect-blend-mode.png')
-})
-
-test('batches fill blend modes across a compatible selection', async () => {
-  await page.evaluate(
-    ([first, second]) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
-      store.select([first, second])
-    },
-    [firstId, secondId]
-  )
-  await canvas.waitForRender()
-  await chooseBlend('Fill', 'Overlay')
-  expect(await nodeState(firstId)).toMatchObject({ fillBlend: 'OVERLAY' })
-  expect(await nodeState(secondId)).toMatchObject({ fillBlend: 'OVERLAY' })
-
-  await canvas.pressKey('Meta+z')
-  await canvas.waitForRender()
-  expect(await nodeState(firstId)).toMatchObject({ fillBlend: 'NORMAL' })
-  expect(await nodeState(secondId)).toMatchObject({ fillBlend: 'NORMAL' })
 })

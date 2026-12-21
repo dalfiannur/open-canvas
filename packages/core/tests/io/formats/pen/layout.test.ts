@@ -1,10 +1,13 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 
+import { IORegistry, penFormat } from '@open-pencil/core/io'
 import { layoutAuthoredNodes } from '@open-pencil/core/layout'
 import { parsePenFile, type PenDocument, type PenIconSource, type PenNode } from '@open-pencil/pen'
 import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
 import Matrix from '@open-pencil/scene-graph/matrix'
 import { maxOf } from '@open-pencil/std/arrays'
+import { repoPath } from '@open-pencil/test-support/paths'
 
 function parseLayoutDocument(
   children: PenNode[],
@@ -509,5 +512,27 @@ describe('parsePenFile — icons sized by layout', () => {
       'lucide/zap/24x24',
       'lucide/zap/40x40'
     ])
+  })
+})
+
+describe('penFormat.readDocument — Pen layout defaults fixture', () => {
+  test('lays out Pen frames whose default horizontal layout is omitted', async () => {
+    const { graph } = await new IORegistry([penFormat]).readDocument({
+      name: 'pen-layout-defaults.pen',
+      data: readFileSync(repoPath('tests/fixtures/pen-layout-defaults.pen'))
+    })
+
+    const section = graph.getNode('section')
+    const fixed = graph.getNode('fixed-child')
+    const fill = graph.getNode('fill-child')
+    expect({
+      section: { layoutMode: section?.layoutMode, width: section?.width, height: section?.height },
+      fixed: { x: fixed?.x, y: fixed?.y, width: fixed?.width, height: fixed?.height },
+      fill: { x: fill?.x, y: fill?.y, width: fill?.width, height: fill?.height }
+    }).toEqual({
+      section: { layoutMode: 'HORIZONTAL', width: 1440, height: 564 },
+      fixed: { x: 80, y: 72, width: 620, height: 420 },
+      fill: { x: 756, y: 72, width: 604, height: 420 }
+    })
   })
 })

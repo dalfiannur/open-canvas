@@ -1,9 +1,7 @@
-import { once } from 'node:events'
 import { readFile } from 'node:fs/promises'
-import { createServer } from 'node:http'
 import { join } from 'node:path'
 
-import type { Locator, Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
 
 import { FIXTURES } from '@open-pencil/test-support/paths'
 
@@ -14,6 +12,7 @@ import { getPageChildren, getPageColor, getPageTexts } from '#tests/helpers/stor
 const SITE = 'https://site.example.test'
 /** Lets the app's own origin read the fake site, as a site that allows other sites does. */
 const OPEN = { 'access-control-allow-origin': '*' }
+// The dialog's validation, refusals and picture opens are in tests/app/document/open-url.test.ts.
 
 async function openFromURL(page: Page, address: string) {
   await page.getByTestId('menubar-file').click()
@@ -26,13 +25,6 @@ async function openFromURL(page: Page, address: string) {
 
 /** The notices on screen that report a failure. */
 const failureNotices = (page: Page) => page.locator('[data-slot="toast"][data-tone="error"]')
-
-/** The dialog stays open with an alert saying why, and no document was opened. */
-async function expectRefused(page: Page, dialog: Locator) {
-  await expect(dialog.getByRole('alert')).toBeVisible()
-  await expect(dialog.getByRole('textbox', { name: 'Address' })).toBeEditable()
-  await expect(page.getByTestId('tabbar-tab')).toHaveCount(1)
-}
 
 test('a web page opens as layers with the stylesheet and pictures it links', async ({ page }) => {
   const png = await readFile(join(FIXTURES, 'absolute-constraint-figma.png'))
@@ -103,38 +95,7 @@ test('a web page opens as layers with the stylesheet and pictures it links', asy
   )
 })
 
-test('an address that holds a picture opens it in a new design', async ({ page }) => {
-  const png = await readFile(join(FIXTURES, 'absolute-constraint-figma.png'))
-  await page.route(`${SITE}/**`, (route) =>
-    route.fulfill({ headers: { ...OPEN, 'content-type': 'image/png' }, body: png })
-  )
-  await page.goto('/?test')
-  await new CanvasHelper(page).waitForInit()
-
-  const dialog = await openFromURL(page, `${SITE}/photo.png`)
-
-  await expect(dialog).toHaveCount(0)
-  await expect
-    .poll(async () => (await getPageChildren(page)).map(({ fillTypes }) => fillTypes))
-    .toEqual([['IMAGE']])
-})
-
-test('a picture that cannot be read leaves no empty design behind', async ({ page }) => {
-  await page.route(`${SITE}/**`, (route) =>
-    route.fulfill({ headers: { ...OPEN, 'content-type': 'image/svg+xml' }, body: 'not an svg' })
-  )
-  await page.goto('/?test')
-  await new CanvasHelper(page).waitForInit()
-
-  const dialog = await openFromURL(page, `${SITE}/broken.svg`)
-
-  // The address was read, so the dialog closed; the open failed after, which a notice says.
-  await expect(dialog).toHaveCount(0)
-  await expect(failureNotices(page)).toHaveCount(1)
-  await expect(page.getByTestId('tabbar-tab')).toHaveCount(1)
-})
-
-test('a page opens in the window size the dialog chose, which it remembers', async ({ page }) => {
+test('a page opens in the window size the dialog chose', async ({ page }) => {
   await page.route(`${SITE}/**`, (route) =>
     route.fulfill({
       headers: { ...OPEN, 'content-type': 'text/html' },
@@ -154,9 +115,6 @@ test('a page opens in the window size the dialog chose, which it remembers', asy
   await expect
     .poll(async () => (await getPageChildren(page)).map(({ type, width }) => ({ type, width })))
     .toEqual([{ type: 'FRAME', width: 390 }])
-  await page.getByTestId('menubar-file').click()
-  await page.getByRole('menuitem', { name: 'Open from URL…' }).click()
-  await expect(dialog.getByRole('button', { name: 'Mobile' })).toHaveAttribute('data-state', 'on')
 })
 
 test('the tab shows the page loading its files, and closing it cancels the open', async ({
@@ -221,52 +179,4 @@ test('the tab shows the page loading its files, and closing it cancels the open'
     expect.objectContaining({ text: 'Slow page' })
   )
   await expect(failureNotices(page)).toHaveCount(0)
-})
-
-test('an address that holds a PDF says it cannot be opened yet', async ({ page }) => {
-  await page.route(`${SITE}/**`, (route) =>
-    route.fulfill({ headers: { ...OPEN, 'content-type': 'application/pdf' }, body: '%PDF-1.7\n' })
-  )
-  await page.goto('/?test')
-  await new CanvasHelper(page).waitForInit()
-
-  const dialog = await openFromURL(page, `${SITE}/report.pdf`)
-
-  await expectRefused(page, dialog)
-})
-
-test('a site that does not let other sites read it points to the desktop app', async ({ page }) => {
-  // A real server on another origin, as the browser checks cross-origin reads of real responses.
-  const server = createServer((_request, response) => {
-    response.writeHead(200, { 'content-type': 'text/html' }).end('<p>Hi</p>')
-  })
-  server.listen(0, '127.0.0.1')
-  await once(server, 'listening')
-  const address = server.address()
-  if (!address || typeof address === 'string') throw new Error('The test server has no port')
-  const { port } = address
-  try {
-    await page.goto('/?test')
-    await new CanvasHelper(page).waitForInit()
-
-    const dialog = await openFromURL(page, `http://127.0.0.1:${port}/`)
-
-    await expectRefused(page, dialog)
-  } finally {
-    server.close()
-  }
-})
-
-test('the dialog asks for a web address', async ({ page }) => {
-  await page.goto('/?test')
-  await new CanvasHelper(page).waitForInit()
-
-  const dialog = await openFromURL(page, 'mailto:someone@example.com')
-
-  // The field is marked for correction, and nothing was fetched or opened.
-  await expect(dialog.getByRole('textbox', { name: 'Address' })).toHaveAttribute(
-    'aria-invalid',
-    'true'
-  )
-  await expect(page.getByTestId('tabbar-tab')).toHaveCount(1)
 })

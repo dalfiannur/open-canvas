@@ -28,13 +28,6 @@ export abstract class CanvasPointer {
     await this.page.mouse.up()
   }
 
-  /** A drag with `modifier` held from before the press until after the release. */
-  async dragWith(modifier: string, fromX: number, fromY: number, toX: number, toY: number) {
-    await this.page.keyboard.down(modifier)
-    await this.drag(fromX, fromY, toX, toY)
-    await this.page.keyboard.up(modifier)
-  }
-
   async pressKey(key: string) {
     await this.page.keyboard.press(key)
   }

@@ -36,17 +36,12 @@ function kitGraph(): SceneGraph {
   return graph
 }
 
-/**
- * Answers for the official Cloud server's community gallery, publishing `shadcn-ui` with one
- * component, as anyone reads it: no account, and any origin. Returns the requests it had no
- * answer for, which a test expects to be only those of Cloud's other features.
- */
-export async function serveCommunityLibrary(page: Page): Promise<{ unanswered: string[] }> {
-  const origin = new URL(OFFICIAL_CLOUD_URL).origin
-  const discovery = {
-    ...cloudDiscoveryFixture(origin),
-    community: { workspaceId: crypto.randomUUID() }
-  }
+/** The gallery's one library, `shadcn-ui`: its file's bytes and checksum, and its listing. */
+export async function communityKit(): Promise<{
+  bytes: Uint8Array
+  checksum: string
+  library: CommunityLibrary
+}> {
   const revision = await createLibraryRevision({
     libraryId: 'shadcn-ui',
     name: 'shadcn/ui',
@@ -66,6 +61,26 @@ export async function serveCommunityLibrary(page: Page): Promise<{ unanswered: s
     available: true,
     license: 'MIT'
   }
+  return { bytes, checksum, library }
+}
+
+/** The path under the API the gallery serves the kit's file from, by its version and checksum. */
+export function communityObjectsPath(api: string): string {
+  return `${api}/community/${GALLERY_DOCUMENT}/objects`
+}
+
+/**
+ * Answers for the official Cloud server's community gallery, publishing `shadcn-ui` with one
+ * component, as anyone reads it: no account, and any origin. Returns the requests it had no
+ * answer for, which a test expects to be only those of Cloud's other features.
+ */
+export async function serveCommunityLibrary(page: Page): Promise<{ unanswered: string[] }> {
+  const origin = new URL(OFFICIAL_CLOUD_URL).origin
+  const discovery = {
+    ...cloudDiscoveryFixture(origin),
+    community: { workspaceId: crypto.randomUUID() }
+  }
+  const { bytes, checksum, library } = await communityKit()
   const api = new URL(discovery.apiURL).pathname
   const answers: Record<string, () => unknown> = {
     [CLOUD_DISCOVERY_PATH]: () => discovery,
@@ -87,7 +102,7 @@ export async function serveCommunityLibrary(page: Page): Promise<{ unanswered: s
   await page.route(`${origin}/**`, async (route) => {
     const url = new URL(route.request().url())
     if (
-      url.pathname === `${api}/community/${GALLERY_DOCUMENT}/objects` &&
+      url.pathname === communityObjectsPath(api) &&
       url.searchParams.get('checksum') === checksum &&
       url.searchParams.get('version') === GALLERY_VERSION
     ) {
@@ -101,16 +116,4 @@ export async function serveCommunityLibrary(page: Page): Promise<{ unanswered: s
     return route.fulfill({ headers, json: answer() })
   })
   return { unanswered }
-}
-
-/** The components the page's instances are of, by name, in the order the graph holds them. */
-export function instanceComponentNames(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
-    return [...store.graph.getAllNodes()].flatMap((node) => {
-      if (node.type !== 'INSTANCE' || !node.componentId) return []
-      return [store.graph.getNode(node.componentId)?.name ?? '']
-    })
-  })
 }

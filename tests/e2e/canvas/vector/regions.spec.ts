@@ -2,6 +2,8 @@ import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 
 const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 
+// Which region is picked and hovered is checked in
+// tests/app/editor/canvas/input/vector-regions.test.ts.
 // Figma desktop 126: in vector edit mode the region under the pointer is hatched with 45° lines,
 // and so is a picked one.
 test('vector edit mode hatches the hovered and the picked region', async () => {
@@ -58,11 +60,6 @@ test('vector edit mode hatches the hovered and the picked region', async () => {
   await editor.page.mouse.move(box.x + 295, box.y + 180)
   await editor.canvas.waitForRender()
 
-  const regions = await editor.page.evaluate(() => {
-    const edit = window.openPencil?.getStore?.().getNodeEditState?.()
-    return { picked: [...(edit?.selectedRegions ?? [])], hovered: edit?.hoveredRegion ?? null }
-  })
-  expect(regions).toEqual({ picked: [0], hovered: 1 })
   editor.canvas.assertNoErrors()
   expect(await editor.canvas.screenshotCanvasRegion()).toMatchSnapshot('region-hatch.png')
 })

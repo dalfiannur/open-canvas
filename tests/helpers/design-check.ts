@@ -1,7 +1,5 @@
 import type { Page } from '@playwright/test'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-
 import type * as ApplyModule from '@/app/settings/preferences/apply'
 
 import { pageModule } from '#tests/helpers/runner/browser/handle'
@@ -19,17 +17,4 @@ export async function setDesignIssuesOnCanvas(page: Page, show: boolean) {
   await applyModule.evaluate(async ({ setDesignIssuesOnCanvas }, enabled) => {
     setDesignIssuesOnCanvas(enabled)
   }, show)
-}
-
-/** Changes a layer as an edit would, then runs the design check without waiting for its pause. */
-export async function editLayerAndCheck(page: Page, nodeId: string, changes: Partial<SceneNode>) {
-  await page.evaluate(
-    ({ id, update }) => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
-      store.updateNode(id, update)
-      store.designCheck.checkNow()
-    },
-    { id: nodeId, update: changes }
-  )
 }

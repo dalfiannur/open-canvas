@@ -1,11 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
 import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-
-import { toolbarToolTestId } from '#tests/helpers/test-ids'
-
-import { hexColor, toolDriver } from './tool-driver'
 
 type RGB = readonly [number, number, number]
 
@@ -26,28 +21,9 @@ export interface ShapeWithTextSetup {
   strokeWeight?: number
 }
 
-export interface ShapeWithTextState {
-  id: string
-  name: string
-  kind: ShapeWithTextType
-  x: number
-  y: number
-  width: number
-  height: number
-  fill: string
-  stroke: string
-  strokeWeight: number
-  /** Whether it keeps its height and truncates its label, as once its height was set. */
-  truncates: boolean
-  label: { text: string; fontSize: number; truncation: string } | null
-}
-
 /** Places shapes with text as the editor draws them, each with its label laid out inside. */
 export function shapeWithTextDriver(page: () => Page) {
-  const tools = toolDriver(page, 'SHAPE_WITH_TEXT', 'Show Shape')
   return {
-    ...tools,
-
     place(shapes: readonly ShapeWithTextSetup[]) {
       return page().evaluate((setups) => {
         const store = window.openPencil?.getStore?.()
@@ -87,34 +63,6 @@ export function shapeWithTextDriver(page: () => Page) {
         store.clearSelection()
         store.requestRender()
       }, shapes)
-    },
-
-    /** Probe: the page's shapes with text, the last placed last. */
-    async shapes(): Promise<ShapeWithTextState[]> {
-      // A paint the shape lacks reads as no colour.
-      const hex = (color: Color | undefined) => (color ? hexColor(color) : '')
-      return (await tools.layers()).map(({ node, children: [label] }) => ({
-        id: node.id,
-        name: node.name,
-        kind: node.shapeWithTextType,
-        x: node.x,
-        y: node.y,
-        width: node.width,
-        height: node.height,
-        fill: hex(node.fills.at(0)?.color),
-        stroke: hex(node.strokes.at(0)?.color),
-        strokeWeight: node.strokes.at(0)?.weight ?? 0,
-        truncates: node.shapeTruncates,
-        label: label
-          ? { text: label.text, fontSize: label.fontSize, truncation: label.textTruncation }
-          : null
-      }))
-    },
-
-    /** Driver: opens the shape tool's kinds and picks one by its name. */
-    async pickKind(name: string) {
-      await page().getByTestId(toolbarToolTestId('SHAPE_WITH_TEXT')).click()
-      await page().getByRole('option', { name, exact: true }).click()
     }
   }
 }

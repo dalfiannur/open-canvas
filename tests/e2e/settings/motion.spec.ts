@@ -1,36 +1,8 @@
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
 
-for (const appearance of [undefined, null, { animations: 'invalid' }]) {
-  test.describe(`legacy animation preferences ${JSON.stringify(appearance)}`, () => {
-    test.use({
-      storageState: async ({ baseURL }, use) => {
-        if (!baseURL) throw new Error('Browser test baseURL is required')
-        await use({
-          cookies: [],
-          origins: [
-            {
-              origin: new URL(baseURL).origin,
-              localStorage: [
-                {
-                  name: 'open-pencil:preferences:v1',
-                  value: JSON.stringify({ version: 1, appearance })
-                }
-              ]
-            }
-          ]
-        })
-      }
-    })
-    test('normalizes the preference', async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: 'no-preference' })
-      await page.goto('/?test')
-      await new CanvasHelper(page).waitForInit()
-      await expect(page.locator('html')).toHaveAttribute('data-motion', 'full')
-    })
-  })
-}
-
+// Reading legacy preferences and choosing Off are tests/app/settings/motion.test.ts and
+// appearance.test.ts; the system's live changes, the reload and the CSS need the real page.
 test('animation preference follows live system changes and persists the Off override', async ({
   page
 }) => {

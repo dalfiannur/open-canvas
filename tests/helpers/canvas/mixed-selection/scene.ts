@@ -108,3 +108,6 @@ export function createMixedSelectionScene(graph: SceneGraph, pageId: string) {
     textB: textB.id
   }
 }
+
+/** A layer of the scene, by the name `createMixedSelectionScene` gives its id. */
+export type MixedLayer = keyof ReturnType<typeof createMixedSelectionScene>

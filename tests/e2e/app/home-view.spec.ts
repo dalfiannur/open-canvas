@@ -33,45 +33,15 @@ test.use({
   }
 })
 
-for (const width of [390, 1280]) {
-  test(`home view selection remains selected and persists at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 })
-    await page.goto('/?recent-files')
-    const home = page.getByTestId('recent-files-home')
-    await expect(home).toBeVisible()
-    const grid = home.getByRole('button', { name: 'Grid view', exact: true })
-    const list = home.getByRole('button', { name: 'List view', exact: true })
-    await expect(grid).toHaveCount(1)
-    await expect(grid).toHaveAttribute('aria-pressed', 'true')
-    await grid.click()
-    await expect(grid).toHaveAttribute('aria-pressed', 'true')
-    await list.click()
-    await expect(list).toHaveAttribute('aria-pressed', 'true')
-    await page.reload()
-    await expect(list).toHaveAttribute('aria-pressed', 'true')
-  })
-}
-
-test.describe('on a phone', () => {
-  // A touch screen the size of an iPhone 12 to 15 in CSS pixels, so Home draws touch-sized controls.
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
-
-  test('shows the place, actions, and what to create above the files without overflow', async ({
-    page
-  }) => {
-    await page.goto('/?recent-files')
-    const header = page.getByTestId('home-phone-header')
-    await expect(header).toBeVisible()
-    for (const kind of ['design', 'board', 'slides']) {
-      await expect(header.getByTestId(`home-new-${kind}`)).toBeInViewport()
-    }
-    await expect(header.getByRole('button', { name: 'Recent' })).toBeVisible()
-    await expect(page.getByRole('searchbox')).toHaveCount(0)
-    await header.getByTestId('home-search-open').click()
-    await expect(page.getByRole('searchbox')).toBeFocused()
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
-    )
-    expect(overflow).toBeLessThanOrEqual(0)
-  })
+// The view switch's states are in tests/app/home/home-view.test.ts; only the page reload, which
+// needs real storage, is checked here.
+test('the chosen home view persists across a reload', async ({ page }) => {
+  await page.goto('/?recent-files')
+  const home = page.getByTestId('recent-files-home')
+  await expect(home).toBeVisible()
+  const list = home.getByRole('button', { name: 'List view', exact: true })
+  await list.click()
+  await expect(list).toHaveAttribute('aria-pressed', 'true')
+  await page.reload()
+  await expect(list).toHaveAttribute('aria-pressed', 'true')
 })

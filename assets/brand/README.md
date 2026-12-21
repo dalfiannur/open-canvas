@@ -30,6 +30,6 @@ Preparation fingerprints the artwork, generator code/settings, lockfile and runt
 
 ## Review
 
-Use the **Brand/Mark** Storybook stories for main, micro, dark, and monochrome appearances. `tests/e2e/brand/icons.spec.ts` checks the browser assets, app theme selection, and the main mark's visual baseline. Review intentional changes before updating its snapshot. Run at actual 16/24/32 pixel sizes as well as large sizes.
+Use the **Brand/Mark** Storybook stories for main, micro, dark, and monochrome appearances. Run at actual 16/24/32 pixel sizes as well as large sizes.
 
 Do not mechanically replace generic pencil/tool icons or historical screenshots. Social artwork, external profile avatars, and Apple Icon Composer layered icons are separate design/export tasks.

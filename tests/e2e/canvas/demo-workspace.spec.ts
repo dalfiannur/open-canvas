@@ -103,92 +103,29 @@ test('the tour opens on its first chapter, the rest below it', async ({ page, to
   })
 })
 
-test('the tour follows the app theme without becoming an edit', async ({ page, tour }) => {
+// The modes the theme picks, the page colour and that the theme is no edit are checked in
+// tests/app/demo/theme.test.ts, and that tokens and main-component edits undo in
+// packages/core/tests/editor/components/main-edits-undo.test.ts.
+test('the tour draws in the light and in the dark app theme', async ({ page, tour }) => {
   const canvas = await openDemo(page, tour)
-  const read = () =>
+  const themeMode = () =>
     page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
       if (!store) throw new Error('Editor unavailable')
       const pageId = store.state.currentPageId
-      const modeOf = (name: string) => {
-        const collection = [...store.graph.variableCollections.values()].find(
-          (item) => item.name === name
-        )
-        const modeId = collection && store.graph.getNodeVariableModeId(pageId, collection.id)
-        return collection?.modes.find((mode) => mode.modeId === modeId)?.name
-      }
-      return {
-        theme: modeOf('Theme'),
-        chrome: modeOf('App chrome'),
-        page: store.state.pageColor,
-        unsaved: store.hasUnsavedChanges(),
-        undo: store.undo.canUndo
-      }
+      const collection = [...store.graph.variableCollections.values()].find(
+        (item) => item.name === 'Theme'
+      )
+      const modeId = collection && store.graph.getNodeVariableModeId(pageId, collection.id)
+      return collection?.modes.find((mode) => mode.modeId === modeId)?.name
     })
   await setAppTheme(page, 'light')
-  await expect.poll(async () => (await read()).theme).toBe('Light')
-  const light = await read()
-  expect(light).toMatchObject({ chrome: 'Light', unsaved: false, undo: false })
-  expect(light.page.r).toBeGreaterThan(0.9)
+  await expect.poll(themeMode).toBe('Light')
   await waitForSettledScene(page)
   expect(await canvas.screenshotCanvasRegion(1200, 900)).toMatchSnapshot('demo-tour-light.png', {
     maxDiffPixels: 100
   })
 
   await setAppTheme(page, 'dark')
-  await expect.poll(async () => (await read()).theme).toBe('Dark')
-  expect((await read()).page.r).toBeLessThan(0.1)
-})
-
-test('tour tokens and main-component edits survive undo', async ({ page, tour }) => {
-  await openDemo(page, tour)
-  const result = await page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('Editor unavailable')
-    const graph = store.graph
-    // The tour is opened from `.fig`, which gives variables and modes ids of its own.
-    const collection = [...graph.variableCollections.values()].find((item) => item.name === 'Theme')
-    const token = [...graph.variables.values()].find(
-      (item) => item.name === 'Accent' && item.collectionId === collection?.id
-    )
-    if (!collection || !token) throw new Error('Accent token unavailable')
-    const mode = collection.defaultModeId
-    const original = structuredClone(token.valuesByMode[mode])
-    store.updateVariableValue(token.id, mode, { r: 0.05, g: 0.55, b: 0.5, a: 1 })
-    const changed = structuredClone(token.valuesByMode[mode])
-    store.undoAction()
-    const restored = structuredClone(token.valuesByMode[mode])
-
-    const component = Array.from(graph.getAllNodes()).find(
-      (node) => node.type === 'COMPONENT' && node.name === 'Player'
-    )
-    if (!component) throw new Error('Player component unavailable')
-    const artist = (owner: string) => {
-      const track = graph.getChildren(owner).find((node) => node.name === 'Track')
-      return track && graph.getChildren(track.id).find((node) => node.name === 'Artist')
-    }
-    const headline = artist(component.id)
-    if (!headline) throw new Error('Artist text unavailable')
-    // Instances that leave Artist at the component's value follow its edits.
-    const following = Array.from(graph.getAllNodes()).filter(
-      (node) =>
-        node.type === 'INSTANCE' &&
-        node.componentId === component.id &&
-        Object.keys(node.componentPropertyAssignments).length === 0
-    )
-    // The edit renames the layer, since its name follows its text, so read the layers by id.
-    const artistIds = following.map((instance) => artist(instance.id)?.id)
-    const artists = () => artistIds.map((id) => (id ? graph.getNode(id)?.text : undefined))
-    store.updateNodeWithUndo(headline.id, { text: 'Lumen & friends' }, 'Edit tour artist')
-    await store.loadFontsForNodes([component.id])
-    const edited = artists()
-    store.undoAction()
-    await store.loadFontsForNodes([component.id])
-    return { original, changed, restored, count: following.length, edited, reverted: artists() }
-  })
-  expect(result.changed).not.toEqual(result.original)
-  expect(result.restored).toEqual(result.original)
-  expect(result.count).toBeGreaterThan(1)
-  expect(new Set(result.edited)).toEqual(new Set(['Lumen & friends']))
-  expect(new Set(result.reverted)).toEqual(new Set(['Lumen']))
+  await expect.poll(themeMode).toBe('Dark')
 })

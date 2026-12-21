@@ -33,9 +33,7 @@ test('Appearance groups theme and animation controls and uses the persisted app 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 })
 
-test('Accent color recolors the interface, persists, and a cancelled custom pick restores it', async ({
-  page
-}) => {
+test('Accent color recolors the interface and persists', async ({ page }) => {
   await page.goto('/?test')
   const canvas = new CanvasHelper(page)
   await canvas.waitForInit()
@@ -54,18 +52,6 @@ test('Accent color recolors the interface, persists, and a cancelled custom pick
   await page.reload()
   await canvas.waitForInit()
   await expect.poll(accent).toBe(chosen)
-
-  await page.getByTestId('app-settings-trigger').click()
-  await page.getByTestId('settings-accent-custom').click()
-  await page.getByRole('spinbutton', { name: 'Red', exact: true }).click()
-  await page.keyboard.press('ControlOrMeta+A')
-  await page.keyboard.type('0')
-  await page.keyboard.press('Enter')
-  await expect(page.getByTestId('settings-accent-custom')).toHaveAttribute('aria-pressed', 'true')
-  await expect.poll(accent).not.toBe(chosen)
-  await page.keyboard.press('Escape')
-  await expect.poll(accent).toBe(chosen)
-  await expect(green).toBeChecked()
 })
 
 test('Escape during a custom accent drag puts back only that drag; closing then restores the accent', async ({

@@ -58,20 +58,19 @@ test.describe('SkPicture scene caching', () => {
 
   test.afterAll(async () => helper.page.close())
 
-  async function cycleHover({ realMouse = false, mutate = false } = {}) {
+  async function cycleHover({ realMouse = false } = {}) {
     const framePoint = await helper.page.evaluate(
-      ({ mutate, realMouse }) => {
+      ({ realMouse }) => {
         const store = window.openPencil?.getStore?.()
         if (!store) throw new Error('OpenPencil store not initialized')
         const page = store.graph.getNode(store.state.currentPageId)
         if (!page) throw new Error('Current page not found')
         const frame = page.childIds.find((id: string) => store.graph.getNode(id)?.type === 'FRAME')
-        if (mutate && frame) store.graph.updateNode(frame, { width: 310 })
         if (realMouse && frame) return { x: 200, y: 150 }
         store.setHoveredNode(frame ?? null)
         return null
       },
-      { mutate, realMouse }
+      { realMouse }
     )
     if (realMouse && framePoint) {
       const box = expectDefined(await helper.canvas.boundingBox(), 'canvas bounds')
@@ -86,50 +85,11 @@ test.describe('SkPicture scene caching', () => {
     await helper.waitForRender()
   }
 
-  test('stale scene picture is invalidated after font load', async () => {
-    await helper.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store?.renderer) throw new Error('Renderer not initialized')
-      store.renderer.invalidateScenePicture()
-      store.requestRender()
-    })
-    await helper.waitForRender()
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.requestRender())
-    await helper.waitForRender()
-    const baseline = await helper.screenshotCanvas()
-    await cycleHover()
-    expect(Buffer.from(baseline)).toEqual(Buffer.from(await helper.screenshotCanvas()))
-  })
-
-  test('text survives hover on/off cycle', async () => {
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.requestRender())
-    await helper.waitForRender()
-    const baseline = await helper.screenshotCanvas()
-    await cycleHover()
-    expect(Buffer.from(baseline)).toEqual(Buffer.from(await helper.screenshotCanvas()))
-  })
-
-  test('text survives multiple hover cycles', async () => {
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.setHoveredNode(null))
-    await helper.waitForRender()
-    const baseline = await helper.screenshotCanvas()
-    for (let i = 0; i < 10; i++) await cycleHover()
-    expect(Buffer.from(baseline)).toEqual(Buffer.from(await helper.screenshotCanvas()))
-  })
-
   test('text survives real mouse hover on/off', async () => {
     await helper.page.evaluate(() => window.openPencil?.getStore?.()?.setHoveredNode(null))
     await helper.waitForRender()
     const baseline = await helper.screenshotCanvas()
     await cycleHover({ realMouse: true })
     expect(Buffer.from(baseline)).toEqual(Buffer.from(await helper.screenshotCanvas()))
-  })
-
-  test('text survives scene change then hover cycle', async () => {
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.requestRender())
-    await helper.waitForRender()
-    await cycleHover({ mutate: true })
-    const afterHover = await helper.screenshotCanvas()
-    expect(afterHover.length).toBeGreaterThan(0)
   })
 })

@@ -5,8 +5,6 @@ import type { Size, Vector } from '@open-pencil/scene-graph/primitives'
 
 import { showView } from '#tests/helpers/canvas/page-scene'
 
-import { hexColor, toolDriver } from './tool-driver'
-
 /** The fill of the boxes connectors attach to. */
 const BOX_FILL = {
   type: 'SOLID' as const,
@@ -79,35 +77,21 @@ export function connectorDriver(page: () => Page) {
     )
   }
 
-  const tools = toolDriver(page, 'CONNECTOR', 'Show Connector')
   return {
-    ...tools,
-
-    addBoxes,
     /** Probe: the page's connectors, the last drawn last. */
-    async connectors(): Promise<ConnectorState[]> {
-      return (await tools.layers()).map(({ node: connector, children }) => ({
-        id: connector.id,
-        start: connector.connectorStart,
-        end: connector.connectorEnd,
-        label: children[2]?.text ?? ''
-      }))
-    },
-
-    /** A point on a connector's line, midway along its first piece, in page coordinates. */
-    linePoint(id: string) {
-      return page().evaluate((connectorId) => {
+    connectors(): Promise<ConnectorState[]> {
+      return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
         if (!store) throw new Error('OpenPencil store not initialized')
-        const connector = store.graph.getNode(connectorId)
-        const line = connector && store.graph.getChildren(connector.id)[0]
-        const [a, b] = line?.vectorNetwork?.vertices ?? []
-        if (!connector || !line || !a || !b) throw new Error(`No route for ${connectorId}`)
-        return {
-          x: connector.x + line.x + (a.x + b.x) / 2,
-          y: connector.y + line.y + (a.y + b.y) / 2
-        }
-      }, id)
+        const onPage = (node: { type: string; parentId: string | null }) =>
+          node.type === 'CONNECTOR' && node.parentId === store.state.currentPageId
+        return [...store.graph.getAllNodes()].filter(onPage).map((connector) => ({
+          id: connector.id,
+          start: connector.connectorStart,
+          end: connector.connectorEnd,
+          label: store.graph.getChildren(connector.id)[2]?.text ?? ''
+        }))
+      })
     },
 
     /**
@@ -210,43 +194,6 @@ export function connectorDriver(page: () => Page) {
         store.state.panY = 0
         store.requestRender()
       }, BOX_FILL)
-    },
-
-    /** Driver: selects one connector, as clicking its line would. */
-    select(id: string) {
-      return page().evaluate((connectorId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
-        store.select([connectorId])
-      }, id)
-    },
-
-    /** A connector's line type and end caps, as the Connector section sets them. */
-    style(id: string) {
-      return page().evaluate((connectorId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
-        const node = store.graph.getNode(connectorId)
-        if (!node) throw new Error(`No connector ${connectorId}`)
-        return {
-          line: node.connectorLineType,
-          startCap: node.connectorStartCap,
-          endCap: node.connectorEndCap
-        }
-      }, id)
-    },
-
-    /** Probe: how a connector's line is stroked: its colour as `#rrggbb`, weight and dash. */
-    async lineStroke(id: string) {
-      const stroke = await page().evaluate((connectorId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
-        const [line] = store.graph.getChildren(connectorId)
-        const stroke = line?.strokes[0]
-        if (!stroke) throw new Error(`No line stroke on ${connectorId}`)
-        return { color: stroke.color, weight: stroke.weight, dash: stroke.dashPattern ?? [] }
-      }, id)
-      return { ...stroke, color: hexColor(stroke.color) }
     }
   }
 }

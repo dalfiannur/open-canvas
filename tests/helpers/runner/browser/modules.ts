@@ -6,17 +6,13 @@
  * path from the repository root or a package name below; a module missing here fails by name.
  */
 const SOURCES = import.meta.glob([
-  '/packages/core/src/geometry/gradient.ts',
   '/packages/core/src/text/font/manager.ts',
   '/packages/core/src/text/index.ts',
   '/packages/core/src/text/resolver/index.ts',
   '/packages/dom-css/src/runtime/browser.ts',
-  '/src/app/ai/chat/document.ts',
   '/src/app/ai/chat/history/idb.ts',
   '/src/app/ai/chat/metadata.ts',
   '/src/app/ai/models/index.ts',
-  '/src/app/ai/transports/tool-loop.ts',
-  '/src/app/automation/bridge/server.ts',
   '/src/app/cloud/community/tour.ts',
   '/src/app/code/sandbox/evaluate.ts',
   '/src/app/demo/document.ts',
@@ -39,11 +35,11 @@ const SOURCES = import.meta.glob([
   '/tests/helpers/canvas/boolean/scene.ts',
   '/tests/helpers/canvas/bound-size/scene.ts',
   '/tests/helpers/canvas/cached-cover/scene.ts',
-  '/tests/helpers/canvas/click-depth/scene.ts',
   '/tests/helpers/canvas/color-space/scene.ts',
   '/tests/helpers/canvas/component-sets/scene.ts',
   '/tests/helpers/canvas/constraint-indicators/scene.ts',
   '/tests/helpers/canvas/corners/scene.ts',
+  '/tests/helpers/canvas/deck-store.ts',
   '/tests/helpers/canvas/dither/scene.ts',
   '/tests/helpers/canvas/effects/scene.ts',
   '/tests/helpers/canvas/figma-shader-paints/scene.ts',
@@ -60,7 +56,6 @@ const SOURCES = import.meta.glob([
   '/tests/helpers/canvas/masks/scene.ts',
   '/tests/helpers/canvas/mesh/scene.ts',
   '/tests/helpers/canvas/minimap/scene.ts',
-  '/tests/helpers/canvas/mixed-selection/scene.ts',
   '/tests/helpers/canvas/motion/scene.ts',
   '/tests/helpers/canvas/nested-selection/scene.ts',
   '/tests/helpers/canvas/panel-decimals/scene.ts',
@@ -70,7 +65,6 @@ const SOURCES = import.meta.glob([
   '/tests/helpers/canvas/preview-layout/scene.ts',
   '/tests/helpers/canvas/range-fills/scene.ts',
   '/tests/helpers/canvas/saved-glyph-layer/scene.ts',
-  '/tests/helpers/canvas/section-clicks/scene.ts',
   '/tests/helpers/canvas/shader-effects/scene.ts',
   '/tests/helpers/canvas/skew/scene.ts',
   '/tests/helpers/canvas/stacking/scene.ts',
@@ -82,12 +76,9 @@ const SOURCES = import.meta.glob([
   '/tests/helpers/canvas/text-selection/scene.ts',
   '/tests/helpers/canvas/text-stroke-sides/scene.ts',
   '/tests/helpers/canvas/tiled-edits/scene.ts',
-  '/tests/helpers/canvas/vector-edit/scene.ts',
-  '/tests/helpers/canvas/zoom-tool/scene.ts',
   '/tests/helpers/chat/render-stream/browser.ts',
-  '/tests/helpers/collab/agent/browser.ts',
-  '/tests/helpers/find/scene.ts',
-  '/tests/helpers/libraries/browser/scene.ts'
+  '/tests/helpers/components/island-scenes.ts',
+  '/tests/helpers/find/scene.ts'
 ])
 
 const PACKAGES: Record<string, () => Promise<unknown>> = {

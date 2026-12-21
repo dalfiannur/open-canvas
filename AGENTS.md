@@ -1,6 +1,6 @@
 # OpenPencil
 
-Vue 3 + CanvasKit (Skia WASM) + Taffy WASM design editor. Tauri v2 desktop, also runs in browser. Bun workspace monorepo.
+Vue 3 + CanvasKit (Skia WASM) + Taffy WASM design editor. A Tauri v2 desktop app; the browser build remains only for Cloud's own site and for tests while the move to desktop only proceeds. Bun workspace monorepo.
 
 This file holds the repository map and the rules that apply everywhere. Rules for one folder live in that folder's `AGENTS.md`. **Before changing files under a mapped path, read this file and that path's guide.** Paths in every guide are repository-relative. Process for humans (setup, PRs, commits) is in `CONTRIBUTING.md`, and work that needs write access (fork runs, the merge queue, stacks) in `MAINTAINING.md`; product direction and Figma gaps are in `packages/docs/development/roadmap.md`.
 
@@ -54,7 +54,7 @@ This file holds the repository map and the rules that apply everywhere. Rules fo
 - A fresh worktree needs `bun install` and `bun run build:packages` before docs, Storybook, or any workflow that resolves workspace subpath exports; without the package builds those resolve to missing `packages/*/dist` targets.
 - `bun run check` — complete build, lint, type, architecture, docs, package, dependency, security, tooling, and duplication gate.
 - `bun run format` — format and sort imports; `.oxfmtrc.jsonc` names what it leaves alone. `bun run lint` — Oxlint over the repository except `oxlint.json`'s `ignorePatterns`, then type-aware rules over `src` and `packages/*/src`; tests and `test-support` are type-checked by `check:test-types`.
-- `bun run test:unit` / `bun run test` / `bun run test:storybook` — engine/unit, app Playwright, and Storybook Playwright suites. See `tests/AGENTS.md` for server selection and worktree ports.
+- `bun run test:unit` / `bun run test` — engine/unit (story play functions included) and app Playwright suites. See `tests/AGENTS.md` for worktree ports.
 - `bun open-pencil --help` — current CLI command list.
 
 Before a PR run `bun run check`, `bun run format`, `bun run test:unit`, and `bun run test`.

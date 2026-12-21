@@ -2,8 +2,8 @@ import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 import { pixelGridDriver } from '#tests/helpers/canvas/pixel-grid/driver'
 
 // Figma desktop 126: the pixel grid shows once a document pixel covers 8 device pixels (800% at
-// 1×, 400% at 2×), Shift+' toggles it, and
-// Shift+⌘' toggles snapping to it.
+// 1×, 400% at 2×) and Shift+' toggles it. Shift+⌘' toggles snapping to it, which
+// tests/app/editor/canvas/view-toggles.test.ts covers.
 
 const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 
@@ -37,13 +37,4 @@ test('just below 8 device pixels per document pixel the canvas has no grid', asy
   await editor.canvas.waitForRender()
   expect(await editor.canvas.screenshotCanvasRegion(480, 320)).toEqual(before)
   await editor.page.keyboard.press('Shift+Quote')
-})
-
-test('Shift+Cmd+quote toggles snapping to the pixel grid', async () => {
-  await zoomTo(1)
-  expect(await grid.snapsToPixelGrid()).toBe(true)
-  await editor.page.keyboard.press('ControlOrMeta+Shift+Quote')
-  await expect.poll(() => grid.snapsToPixelGrid()).toBe(false)
-  await editor.page.keyboard.press('ControlOrMeta+Shift+Quote')
-  await expect.poll(() => grid.snapsToPixelGrid()).toBe(true)
 })

@@ -6,14 +6,8 @@ import { CanvasHelper } from '#tests/helpers/canvas'
 
 /** Two-browser collaboration: a local WebSocket relay and peers connected through it. */
 export const ROOM_ID = 'e2ecollaborationroom000000000000'
-/** A second room, for a peer in two rooms at once. */
-export const SECOND_ROOM_ID = 'e2ecollaborationroom111111111111'
-
 export type TestRelay = {
   url: string
-  pause: () => void
-  resume: () => void
-  queuedCount: () => number
   close: () => Promise<void>
 }
 
@@ -32,8 +26,6 @@ function senderOf(text: string): string | undefined {
 export async function startRelay(): Promise<TestRelay> {
   const rooms = new Map<string, Set<WebSocket>>()
   const sockets = new Map<WebSocket, { room: Set<WebSocket>; peerId: string | null }>()
-  const queuedMessages: Array<{ sender: WebSocket; room: Set<WebSocket>; text: string }> = []
-  let paused = false
   const server = new WebSocketServer({ host: '127.0.0.1', port: 0 })
   server.on('connection', (socket, request) => {
     const roomId = new URL(request.url ?? '/', 'ws://127.0.0.1').searchParams.get('roomId') ?? ''
@@ -49,10 +41,6 @@ export async function startRelay(): Promise<TestRelay> {
       const state = sockets.get(socket)
       const senderId = senderOf(text)
       if (state && senderId) state.peerId = senderId
-      if (paused) {
-        queuedMessages.push({ sender: socket, room, text })
-        return
-      }
       for (const peer of room) {
         if (peer !== socket && peer.readyState === peer.OPEN) peer.send(text)
       }
@@ -74,18 +62,6 @@ export async function startRelay(): Promise<TestRelay> {
   if (typeof address === 'string' || address === null) throw new Error('Test relay unavailable')
   return {
     url: `ws://127.0.0.1:${address.port}`,
-    pause: () => {
-      paused = true
-    },
-    resume: () => {
-      paused = false
-      for (const message of queuedMessages.splice(0)) {
-        for (const peer of message.room) {
-          if (peer !== message.sender && peer.readyState === peer.OPEN) peer.send(message.text)
-        }
-      }
-    },
-    queuedCount: () => queuedMessages.length,
     close: async () => {
       for (const room of rooms.values()) for (const socket of room) socket.terminate()
       await new Promise<void>((resolve, reject) => {
@@ -109,32 +85,19 @@ export function relayURLFor(path: string, relayURL: string): string {
   return `${path}?test&collabTransport=test&collabRelay=${encodeURIComponent(relayURL)}`
 }
 
-export function roomLinkPath(roomId = ROOM_ID): string {
-  return `/rooms/${roomId}`
-}
-
-/**
- * A browser with the app open at `path`: `/` by default, or a share link. A share link shows the
- * room's screen instead of a canvas until the room's document arrives, so only `/` waits for the
- * canvas.
- */
-export async function createPeer(
-  browser: Browser,
-  name: string,
-  relayURL: string,
-  { path = '/' }: { path?: string } = {}
-): Promise<Peer> {
+/** A browser with the app open, its collaboration through the relay. */
+export async function createPeer(browser: Browser, name: string, relayURL: string): Promise<Peer> {
   const context = await openContext(browser, { viewport: { width: 1280, height: 800 } })
   try {
     const page = await context.newPage()
-    await page.goto(relayURLFor(path, relayURL))
+    await page.goto(relayURLFor('/', relayURL))
     await page.waitForFunction(() => window.openPencil?.test?.collab !== undefined)
     await page.evaluate(
       (localName) => window.openPencil?.test?.collab?.setLocalName(localName),
       name
     )
     const canvas = new CanvasHelper(page)
-    if (path === '/') await canvas.waitForInit()
+    await canvas.waitForInit()
     canvas.errors.length = 0
     return { context, page, canvas }
   } catch (error) {
@@ -163,9 +126,4 @@ export async function share(peer: Peer, roomId = ROOM_ID) {
     if (!collab) throw new Error('Collaboration bridge unavailable')
     collab.share(id)
   }, roomId)
-}
-
-/** The active tab's room status, from the test bridge. */
-export function roomStatus(peer: Peer) {
-  return peer.page.evaluate(() => window.openPencil?.test?.collab?.status() ?? null)
 }

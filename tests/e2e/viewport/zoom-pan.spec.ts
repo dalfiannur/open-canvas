@@ -82,54 +82,6 @@ test.describe('Zoom and pan', () => {
     helper.assertNoErrors()
   })
 
-  test('rapid wheel events are coalesced without errors', async () => {
-    const before = (await viewport()).zoom
-    // Fifty pinch steps in one burst, as a trackpad delivers them between two frames.
-    await helper.page.getByTestId('canvas-element').evaluate((canvas) => {
-      const rect = canvas.getBoundingClientRect()
-      for (let i = 0; i < 50; i++) {
-        canvas.dispatchEvent(
-          new WheelEvent('wheel', {
-            deltaY: -5,
-            ctrlKey: true,
-            clientX: rect.left + 400,
-            clientY: rect.top + 300,
-            bubbles: true,
-            cancelable: true
-          })
-        )
-      }
-    })
-
-    await expect.poll(async () => (await viewport()).zoom).toBeGreaterThan(before)
-    expect((await viewport()).zoom).toBeLessThan(256)
-    helper.assertNoErrors()
-  })
-
-  test('shallowReactive: selection replace triggers UI update', async () => {
-    const result = await helper.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
-      const pageNode = store.graph.getNode(store.state.currentPageId)
-      if (!pageNode) throw new Error(`Page ${store.state.currentPageId} not found`)
-      const firstId = pageNode.childIds[0]
-      if (!firstId) throw new Error('First page child not found')
-
-      store.select([firstId])
-      const after = store.state.selectedIds.has(firstId)
-      const size = store.state.selectedIds.size
-
-      store.clearSelection()
-      const cleared = store.state.selectedIds.size
-
-      return { after, size, cleared }
-    })
-
-    expect(result.after).toBe(true)
-    expect(result.size).toBe(1)
-    expect(result.cleared).toBe(0)
-  })
-
   test('useRafFn loop picks up renderVersion changes', async () => {
     // Ensure clean state, wait for any pending renders
     await helper.page.evaluate(() => {

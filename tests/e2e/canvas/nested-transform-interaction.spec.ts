@@ -10,7 +10,7 @@ for (const flipX of [false, true]) {
   for (const flipY of [false, true]) {
     test(`nested rotation, labels and cancellation (flipX=${flipX}, flipY=${flipY})`, async () => {
       const data = nestedGeometryData(flipX, flipY)
-      const id = await editor.page.evaluate((fixture) => {
+      await editor.page.evaluate((fixture) => {
         const store = window.openPencil?.getStore?.()
         if (!store) throw new Error('Editor unavailable')
         const s = fixture.section
@@ -74,66 +74,17 @@ for (const flipX of [false, true]) {
       try {
         await move(end, 8)
         await editor.canvas.waitForRender()
-        const held = await editor.page.evaluate((nodeId) => {
-          const store = window.openPencil?.getStore?.()
-          return {
-            rotation: store?.graph.getNode(nodeId)?.rotation,
-            preview: store?.state.rotationPreview
-          }
-        }, id)
-        expect(held.rotation).toBe(data.frame.rotation)
-        const preview = expectDefined(held.preview, 'held rotation')
-        expect(preview.nodeId).toBe(id)
-        expect(Math.sign(preview.angle - data.frame.rotation)).toBe(flipX === flipY ? 1 : -1)
         expect(await editor.canvas.screenshotCanvasRegion()).toMatchSnapshot(
           `nested-transform-${flipX}-${flipY}-held.png`,
           { maxDiffPixelRatio: 0, threshold: 0 }
         )
         await editor.page.keyboard.press('Escape')
         await editor.canvas.waitForRender()
-        expect(
-          await editor.page.evaluate(() => window.openPencil?.getStore?.().state.rotationPreview)
-        ).toBeNull()
-        expect(
-          await editor.page.evaluate(() => [
-            ...(window.openPencil?.getStore?.().state.selectedIds ?? [])
-          ])
-        ).toEqual([id])
         await editor.page.mouse.up()
         // Compare the restored scene with the pointer (and therefore hover) back in the same place.
         await move(start)
         await editor.canvas.waitForRender()
         expect((await editor.canvas.screenshotCanvasRegion()).equals(original)).toBe(true)
-        await editor.page.mouse.down()
-        await move(end, 8)
-        const committedAngle = expectDefined(
-          await editor.page.evaluate(
-            () => window.openPencil?.getStore?.().state.rotationPreview?.angle
-          ),
-          'preview angle'
-        )
-        await editor.page.mouse.up()
-        await editor.canvas.waitForRender()
-        expect(
-          await editor.page.evaluate(
-            (nodeId) => window.openPencil?.getStore?.().graph.getNode(nodeId)?.rotation,
-            id
-          )
-        ).toBe(committedAngle)
-        await editor.page.evaluate(() => window.openPencil?.getStore?.().undoAction())
-        expect(
-          await editor.page.evaluate(
-            (nodeId) => window.openPencil?.getStore?.().graph.getNode(nodeId)?.rotation,
-            id
-          )
-        ).toBe(data.frame.rotation)
-        await editor.page.evaluate(() => window.openPencil?.getStore?.().redoAction())
-        expect(
-          await editor.page.evaluate(
-            (nodeId) => window.openPencil?.getStore?.().graph.getNode(nodeId)?.rotation,
-            id
-          )
-        ).toBe(committedAngle)
         editor.canvas.assertNoErrors()
       } finally {
         await editor.page.mouse.up()

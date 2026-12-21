@@ -46,12 +46,6 @@ export function boardDriver(page: () => Page) {
       await expect.poll(() => canvasFillsWindow(page())).toBe(!designPanels)
     },
 
-    /** Shows the panels a board hides, from the canvas's button, once the canvas has made room. */
-    async showPanels() {
-      await page().getByTestId('editor-show-ui').click()
-      await expect.poll(() => canvasFillsWindow(page())).toBe(false)
-    },
-
     /** Shows the board at `zoom` with the canvas origin at the view's top-left corner. */
     async showAt(zoom: number) {
       await page().evaluate((zoom) => {
@@ -64,52 +58,6 @@ export function boardDriver(page: () => Page) {
       }, zoom)
     },
 
-    /** Setup: a checklist text at canvas `x`,`y`, its boxes hung outside it when `hanging`. */
-    async addChecklist(x: number, y: number, hanging: boolean): Promise<string> {
-      return page().evaluate(
-        ({ x, y, hanging }) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
-          const text = store.graph.createNode('TEXT', store.state.currentPageId, {
-            x,
-            y,
-            width: 200,
-            height: 48,
-            fontSize: 16,
-            text: 'Pay\nShip',
-            hangingList: hanging,
-            textParagraphs: [
-              { listType: 'CHECKLIST', indentation: 1 },
-              { listType: 'CHECKLIST', indentation: 1 }
-            ]
-          })
-          store.requestRender()
-          return text.id
-        },
-        { x, y, hanging }
-      )
-    },
-
-    /** Probe: whether each item of a checklist text is ticked. */
-    async ticks(id: string): Promise<boolean[]> {
-      return page().evaluate((id) => {
-        const node = window.openPencil?.getStore?.().graph.getNode(id)
-        if (!node) throw new Error(`Missing text ${id}`)
-        return node.textParagraphs.map((paragraph) => paragraph.checked === true)
-      }, id)
-    },
-
-    /** Probe: the words of the text being typed into, and each paragraph's list style. */
-    async editedText() {
-      return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        const id = store?.state.editingTextId
-        const node = id ? store.graph.getNode(id) : undefined
-        if (!node) throw new Error('No text is being edited')
-        return { text: node.text, paragraphs: node.textParagraphs }
-      })
-    },
-
     /** Adds a rectangle, which a board keeps though its tools draw none. */
     async addRectangle(x: number, y: number, width: number, height: number) {
       await page().evaluate(
@@ -118,46 +66,6 @@ export function boardDriver(page: () => Page) {
         },
         { x, y, width, height }
       )
-    },
-
-    /** Adds a text layer or a section at canvas `x`,`y` and selects it. */
-    async addSelected(
-      type: 'TEXT' | 'SECTION',
-      x: number,
-      y: number,
-      width: number,
-      height: number
-    ) {
-      await page().evaluate(
-        ({ type, x, y, width, height }) => {
-          const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
-          const id = store.createShape(type, x, y, width, height)
-          if (type === 'TEXT') store.graph.updateNode(id, { text: 'Board text' })
-          store.select([id])
-          store.requestRender()
-        },
-        { type, x, y, width, height }
-      )
-    },
-
-    /** Selects every layer on the board's page. */
-    async selectAll() {
-      await page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
-        store.select(store.graph.getChildren(store.state.currentPageId).map((node) => node.id))
-      })
-    },
-
-    /** The first fill of the selected layer as 0–255 RGB, or null when it has none. */
-    async selectedFill() {
-      return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        const id = store ? [...store.state.selectedIds][0] : undefined
-        const color = id ? store?.graph.getNode(id)?.fills[0]?.color : undefined
-        return color ? [color.r, color.g, color.b].map((c) => Math.round(c * 255)) : null
-      })
     }
   }
 }

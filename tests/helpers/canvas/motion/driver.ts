@@ -48,28 +48,9 @@ export function motionDriver(page: () => Page) {
       return scenes.build('createMorphingFrame')
     },
 
-    /** Builds a second animated frame beside the first, and returns its ID. */
-    addSecondFrame(): Promise<string> {
-      return addFrame(scenes.build('createSecondFrame'))
-    },
-
     /** Builds a frame of `count` keyed dots beside the first, and returns its ID. */
     addCrowdedFrame(count: number): Promise<string> {
       return addFrame(scenes.build('createCrowdedFrame', count))
-    },
-
-    /** The frame the playhead stands on, or null outside Motion. */
-    async playheadFrame(): Promise<string | null> {
-      return page().evaluate(
-        () => window.openPencil?.getStore?.().state.motionPlayhead?.frameId ?? null
-      )
-    },
-
-    /** Where the playhead stands, in seconds, or null outside Motion. */
-    async playhead(): Promise<number | null> {
-      return page().evaluate(
-        () => window.openPencil?.getStore?.().state.motionPlayhead?.time ?? null
-      )
     },
 
     /** Where preview is on a frame's timeline, or null outside preview. */
@@ -99,34 +80,9 @@ export function motionDriver(page: () => Page) {
       return id
     },
 
-    /** Where a layer stands on its parent's x axis. */
-    async x(id: string): Promise<number | undefined> {
-      return page().evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.x, id)
-    },
-
     /** When a layer's keyframes on `address` play, in seconds, to the millisecond. */
     async keyframeTimes(id: string, address: string): Promise<number[] | undefined> {
       return (await keyframes(id, address))?.map((keyframe) => keyframe.time)
-    },
-
-    /** The values a layer's keyframes on `address` hold, for number tracks. */
-    async keyframeValues(id: string, address: string): Promise<(number | null)[] | undefined> {
-      return (await keyframes(id, address))?.map((keyframe) => keyframe.value)
-    },
-
-    /** Where each of a layer's presets starts and how long it plays, to the millisecond. */
-    async presets(id: string): Promise<{ offset: number; duration: unknown }[] | undefined> {
-      return page().evaluate(
-        (id) =>
-          window.openPencil
-            ?.getStore?.()
-            .graph.getNode(id)
-            ?.motionPresets.map((p) => ({
-              offset: Math.round(p.offset * 1000) / 1000,
-              duration: p.settings.duration
-            })),
-        id
-      )
     },
 
     /** Puts the playhead of the frame's timeline at `seconds`. */
@@ -170,34 +126,6 @@ export function motionDriver(page: () => Page) {
     /** Leaves the Motion timeline, the frames kept, so the canvas draws them at rest. */
     async clearPlayhead(): Promise<void> {
       await page().evaluate(() => window.openPencil?.getStore?.().clearMotionPlayhead())
-    },
-
-    /** Takes the last step back. */
-    async undo(): Promise<void> {
-      await page().evaluate(() => window.openPencil?.getStore?.().undo.undo())
-    },
-
-    /** The selected layers' IDs. */
-    async selection(): Promise<string[]> {
-      return page().evaluate(() => [...(window.openPencil?.getStore?.().state.selectedIds ?? [])])
-    },
-
-    /** Where a layer stands on its parent's y axis. */
-    async y(id: string): Promise<number | undefined> {
-      return page().evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.y, id)
-    },
-
-    /** A layer's own width. */
-    async width(id: string): Promise<number | undefined> {
-      return page().evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.width, id)
-    },
-
-    /** A layer's own rotation, in degrees. */
-    async rotation(id: string): Promise<number | undefined> {
-      return page().evaluate(
-        (id) => window.openPencil?.getStore?.().graph.getNode(id)?.rotation,
-        id
-      )
     },
 
     /** Selects layers, as a click on the canvas would. */

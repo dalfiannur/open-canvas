@@ -1,31 +1,7 @@
 import { test, expect } from '#tests/helpers/chat/fixture'
-import { finishReasoning, installReasoningTransport } from '#tests/helpers/chat/reasoning'
 
-test('expand while thinking auto-collapses but preserves manual opening', async ({
-  configuredChat: chat,
-  page
-}) => {
-  await chat.openModelSettings()
-  await page.getByRole('combobox', { name: 'Reasoning display' }).click()
-  await page.getByRole('option', { name: 'Expand while thinking', exact: true }).click()
-  await page.getByTestId('app-settings-done').click()
-  await installReasoningTransport(page)
-  await chat.submit('Inspect the layout')
-  const trigger = page.locator('[data-slot="chat-reasoning-trigger"]').last()
-  await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-  await finishReasoning(page)
-  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-  await chat.submit('Inspect it again')
-  await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-  await trigger.click()
-  await trigger.click()
-  // Time the auto-close instead of sleeping past it.
-  await page.clock.install()
-  await finishReasoning(page)
-  await expect(chat.assistantMessage()).toContainText('Finished inspecting')
-  await page.clock.runFor(1500)
-  await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-})
+// Which preference opens a block, and when it closes, is tested in tests/app/ai/chat/reasoning.test.ts;
+// these two need the engine's CSS animations and scrolling.
 
 test.describe('with reduced motion', () => {
   // From the start: switched on as the fixture's Settings dialog fades out, the fade stops short
@@ -70,14 +46,12 @@ test.describe('with reduced motion', () => {
   })
 })
 
-test('reasoning preferences use AI settings and persist across reload', async ({
+test('closing reasoning plays the collapsible animation', async ({
   configuredChat: chat,
   page
 }) => {
   await chat.openModelSettings()
-  const display = page.getByRole('combobox', { name: 'Reasoning display' })
-  await expect(display).toContainText('Collapsed by default')
-  await display.click()
+  await page.getByRole('combobox', { name: 'Reasoning display' }).click()
   await page.getByRole('option', { name: 'Expanded by default', exact: true }).click()
   await page.getByTestId('app-settings-done').click()
   await chat.submit('Show your reasoning')
@@ -93,8 +67,4 @@ test('reasoning preferences use AI settings and persist across reload', async ({
     )
     .toBe('collapsible-up')
   await expect(page.locator('[data-slot="chat-reasoning-content"]')).toBeHidden()
-  await page.reload()
-  await chat.chatTab.click()
-  await chat.openModelSettings()
-  await expect(display).toContainText('Expanded by default')
 })

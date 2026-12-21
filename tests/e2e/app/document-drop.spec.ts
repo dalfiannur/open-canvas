@@ -1,8 +1,4 @@
-import { readFile } from 'node:fs/promises'
-
 import type { Page } from '@playwright/test'
-
-import { repoPath } from '@open-pencil/test-support/paths'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
@@ -26,46 +22,7 @@ async function dropOnCanvas(page: Page, files: Array<{ name: string; bytes: numb
   }, files)
 }
 
-test('a document dropped on the canvas opens in a new tab', async ({ page }) => {
-  await page.goto('/?test')
-  await new CanvasHelper(page).waitForInit()
-  const tabs = page.getByRole('tablist').filter({ has: page.getByTestId('tabbar-tab') })
-
-  const bytes = [...(await readFile(repoPath('tests/fixtures/circle-text.fig')))]
-  await dropOnCanvas(page, [{ name: 'circle-text.fig', bytes }])
-
-  await expect(tabs.getByRole('tab').last()).toContainText('circle-text')
-  await expect(tabs.getByRole('tab').last()).toHaveAttribute('aria-selected', 'true')
-})
-
-test('a dropped file that is neither a document nor an image reports that it cannot open', async ({
-  page
-}) => {
-  await page.goto('/?test')
-  await new CanvasHelper(page).waitForInit()
-  const tabs = page.getByRole('tablist').filter({ has: page.getByTestId('tabbar-tab') })
-
-  await dropOnCanvas(page, [{ name: 'notes.txt', bytes: [...new TextEncoder().encode('hello')] }])
-
-  await expect(page.getByText('Could not open “notes.txt”', { exact: false })).toBeVisible()
-  await expect(tabs.getByRole('tab')).toHaveCount(1)
-})
-
-test('a design token file dropped on the canvas opens the variables import', async ({ page }) => {
-  await page.goto('/?test')
-  await new CanvasHelper(page).waitForInit()
-  const tokens = { color: { $type: 'color', brand: { $value: '#2563eb' } } }
-
-  await dropOnCanvas(page, [
-    { name: 'brand.tokens.json', bytes: [...new TextEncoder().encode(JSON.stringify(tokens))] }
-  ])
-
-  await expect(page.getByRole('dialog', { name: 'Import design tokens' })).toBeVisible()
-  await expect(page.getByText('Could not open', { exact: false })).toHaveCount(0)
-  // The modal dialog hides the tab bar from the accessibility tree, so tabs are counted by id.
-  await expect(page.getByTestId('tabbar-tab')).toHaveCount(1)
-})
-
+// Routing by file kind (documents, tokens, unsupported files) is in tests/app/shell/document-drop.test.ts.
 test('an SVG dropped on the canvas is placed, not opened as a document', async ({ page }) => {
   await page.goto('/?test')
   await new CanvasHelper(page).waitForInit()

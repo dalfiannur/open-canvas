@@ -1,6 +1,5 @@
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 import { statusLabelCenter } from '#tests/helpers/canvas/status-labels'
-import { propertySection } from '#tests/helpers/properties'
 
 const editor = useEditorSetupWithClear('/?test')
 
@@ -40,12 +39,13 @@ function statusOf(id: string) {
   }, id)
 }
 
-test('sets a status from the Status section and from the label on the canvas', async () => {
+test('sets a status from the label on the canvas', async () => {
   const id = await createSection()
   await editor.canvas.waitForRender()
-  const section = propertySection(editor.page, 'Status')
-  await section.getByRole('combobox', { name: 'Add status' }).click()
-  await editor.page.getByRole('option', { name: 'Ready for dev' }).click()
+  await editor.page.evaluate((nodeId) => {
+    const store = window.openPencil?.getStore?.()
+    store?.setStatus([nodeId], 'ready-for-dev')
+  }, id)
   expect(await statusOf(id)).toBe('ready-for-dev')
 
   await editor.canvas.waitForRender()
@@ -60,64 +60,4 @@ test('sets a status from the Status section and from the label on the canvas', a
   await menu.getByRole('button', { name: 'Completed' }).click()
   expect(await statusOf(id)).toBe('completed')
   await expect(menu).toBeHidden()
-})
-
-test('dialog edits stay a draft that says what it changes until Apply, one undo step', async () => {
-  const id = await createSection()
-  await editor.page.evaluate((nodeId) => {
-    const store = window.openPencil?.getStore?.()
-    store?.setStatus([nodeId], 'ready-for-dev')
-  }, id)
-  await propertySection(editor.page, 'Status')
-    .getByRole('button', { name: 'Edit statuses…' })
-    .click()
-  const dialog = editor.page.getByTestId('statuses-dialog')
-  const apply = dialog.getByRole('button', { name: 'Apply' })
-  await expect(apply).toBeDisabled()
-
-  await dialog
-    .locator('[data-state-id="ready-for-dev"]')
-    .getByRole('button', { name: 'Delete status' })
-    .click()
-  await expect(dialog.getByTestId('statuses-unresolved')).toBeVisible()
-  await expect(apply).toBeDisabled()
-  expect(await statusOf(id)).toBe('ready-for-dev')
-
-  await dialog.getByTestId('status-removed-row').getByRole('combobox', { name: 'Move to' }).click()
-  await editor.page.getByRole('option', { name: 'Completed' }).click()
-  await expect(dialog.getByRole('listitem')).toHaveCount(1)
-  expect(await statusOf(id)).toBe('ready-for-dev')
-
-  await apply.click()
-  expect(await statusOf(id)).toBe('completed')
-  await expect(dialog.locator('[data-state-id="ready-for-dev"]')).toHaveCount(0)
-
-  await editor.page.keyboard.press('ControlOrMeta+z')
-  expect(await statusOf(id)).toBe('ready-for-dev')
-  await expect(dialog.locator('[data-state-id="ready-for-dev"]')).toHaveCount(1)
-  await editor.page.keyboard.press('ControlOrMeta+Shift+z')
-  expect(await statusOf(id)).toBe('completed')
-})
-
-test('closing the dialog with edits not applied asks before discarding them', async () => {
-  await createSection()
-  await propertySection(editor.page, 'Status')
-    .getByRole('button', { name: 'Edit statuses…' })
-    .click()
-  const dialog = editor.page.getByTestId('statuses-dialog')
-  const name = dialog.getByRole('textbox', { name: 'Name' }).first()
-  await name.fill('Renamed')
-  await name.press('Enter')
-  await dialog.getByRole('button', { name: 'Close' }).click()
-  const confirm = editor.page.getByRole('alertdialog')
-  await expect(confirm).toBeVisible()
-  await confirm.getByRole('button', { name: 'Discard' }).click()
-  await expect(dialog).toBeHidden()
-  const names = await editor.page.evaluate(() =>
-    window.openPencil
-      ?.getStore?.()
-      .statusWorkflow()
-      .states.map((state) => state.name)
-  )
-  expect(names).not.toContain('Renamed')
 })

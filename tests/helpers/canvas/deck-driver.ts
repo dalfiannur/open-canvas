@@ -1,31 +1,24 @@
 import type { Page } from '@playwright/test'
 
+import type * as DeckStore from '#tests/helpers/canvas/deck-store'
+import { pageModule } from '#tests/helpers/runner/browser/handle'
+
 import { showView } from './page-scene'
 
 /** A deck in the open document: its slides by section, the view it shows, and its removal. */
 export function deckDriver(page: () => Page) {
+  /** The deck builders and probes the page runs on its own editor store. */
+  const decks = () => pageModule<typeof DeckStore>(page(), '/tests/helpers/canvas/deck-store.ts')
   return {
     /**
      * Makes the open document a deck whose sections hold `sections` slides each, as New slides
      * starts one and Shift+S adds to it, and returns the slides' IDs in the deck's order.
      */
     async open(sections: readonly number[]): Promise<string[]> {
-      return page().evaluate((sections) => {
+      return (await decks()).evaluate((module, sections) => {
         const store = window.openPencil?.getStore?.()
         if (!store) throw new Error('OpenPencil store not initialized')
-        store.setDocumentKind('slides')
-        const ids: string[] = []
-        for (const [index, count] of sections.entries()) {
-          for (let slide = 0; slide < count; slide++) {
-            const id = store.addSlide(ids.at(-1))
-            if (!id) throw new Error('No slide added')
-            if (index > 0 && slide === 0) store.moveSlides([id], { type: 'section', before: null })
-            ids.push(id)
-          }
-        }
-        store.select([])
-        store.focusSlide(null)
-        return ids
+        return module.openDeckSlides(store, sections)
       }, sections)
     },
 
@@ -88,47 +81,11 @@ export function deckDriver(page: () => Page) {
       }, slideId)
     },
 
-    /** The slide on the stage, or null in Grid view. */
-    async staged(): Promise<string | null> {
-      return page().evaluate(() => window.openPencil?.getStore?.().state.focusedSlideId ?? null)
-    },
-
-    /** The deck's slide IDs by section, in order. */
     async order(): Promise<string[][]> {
-      return page().evaluate(() => {
+      return (await decks()).evaluate((module) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) return []
-        const grid = store.graph
-          .getChildren(store.state.currentPageId)
-          .find((node) => node.type === 'SLIDE_GRID')
-        if (!grid) return []
-        return store.graph.getChildren(grid.id).map((row) => [...row.childIds])
+        return store ? module.slideOrder(store) : []
       })
-    },
-
-    /** A slide's speaker notes. */
-    async notes(slideId: string): Promise<string> {
-      return page().evaluate(
-        (id) => window.openPencil?.getStore?.().graph.getNode(id)?.slide?.notes ?? '',
-        slideId
-      )
-    },
-
-    /** A slide's width and height. */
-    async size(slideId: string): Promise<{ width: number; height: number } | null> {
-      return page().evaluate((id) => {
-        const node = window.openPencil?.getStore?.().graph.getNode(id)
-        return node ? { width: node.width, height: node.height } : null
-      }, slideId)
-    },
-
-    /** The deck's slide names by section, which are their numbers. */
-    async names(): Promise<string[][]> {
-      const order = await this.order()
-      return page().evaluate((order) => {
-        const graph = window.openPencil?.getStore?.().graph
-        return order.map((row) => row.map((id) => graph?.getNode(id)?.name ?? ''))
-      }, order)
     },
 
     /** Writes `text` large and black across a slide, and returns the text layer's ID. */
@@ -156,24 +113,12 @@ export function deckDriver(page: () => Page) {
       )
     },
 
-    /** Animates a new box onto a slide on a click, and returns its ID. */
     async addAnimatedBox(slideId: string, name = 'Box'): Promise<string> {
-      return page().evaluate(
-        ({ slideId, name }) => {
+      return (await decks()).evaluate(
+        (module, { slideId, name }) => {
           const store = window.openPencil?.getStore?.()
           if (!store) throw new Error('OpenPencil store not initialized')
-          const box = store.graph.createNode('ELLIPSE', slideId, {
-            name,
-            x: 200,
-            y: 200,
-            width: 300,
-            height: 300,
-            fills: [
-              { type: 'SOLID', color: { r: 0.2, g: 0.5, b: 1, a: 1 }, opacity: 1, visible: true }
-            ]
-          })
-          store.addLayerAnimations([box.id])
-          return box.id
+          return module.animateNewBox(store, slideId, name)
         },
         { slideId, name }
       )
@@ -304,28 +249,11 @@ export function deckDriver(page: () => Page) {
       return page().evaluate(() => Boolean(window.openPencil?.getStore?.().state.buildPreview))
     },
 
-    /** A slide's build in play order: each animated layer's name, style, and trigger. */
     async animations(slideId: string): Promise<{ name: string; style: string; trigger: string }[]> {
-      return page().evaluate((slideId) => {
-        const graph = window.openPencil?.getStore?.().graph
-        if (!graph) throw new Error('OpenPencil store not initialized')
-        const found: { name: string; style: string; trigger: string; order: number }[] = []
-        const visit = (id: string) => {
-          for (const child of graph.getChildren(id)) {
-            if (child.animation)
-              found.push({
-                name: child.name,
-                style: child.animation.style,
-                trigger: child.animation.trigger,
-                order: child.animation.order
-              })
-            visit(child.id)
-          }
-        }
-        visit(slideId)
-        return found
-          .sort((a, b) => a.order - b.order)
-          .map(({ name, style, trigger }) => ({ name, style, trigger }))
+      return (await decks()).evaluate((module, slideId) => {
+        const store = window.openPencil?.getStore?.()
+        if (!store) throw new Error('OpenPencil store not initialized')
+        return module.slideBuild(store, slideId)
       }, slideId)
     },
 
@@ -350,14 +278,6 @@ export function deckDriver(page: () => Page) {
       )
     },
 
-    /** The style of a slide's transition, or undefined without one. */
-    async transitionStyle(slideId: string): Promise<string | undefined> {
-      return page().evaluate(
-        (id) => window.openPencil?.getStore?.().graph.getNode(id)?.slide?.transition?.style,
-        slideId
-      )
-    },
-
     /** Presents the deck from a slide, or from its start. */
     async present(slideId?: string) {
       await page().evaluate((id) => window.openPencil?.getStore?.().present(id), slideId)
@@ -376,24 +296,6 @@ export function deckDriver(page: () => Page) {
           ? { index: status.index, played: status.played, slideIds: [...status.slideIds] }
           : null
       })
-    },
-
-    /** Animates a new box out of `parentId` on a click, and returns its ID. */
-    async addExitingBox(parentId: string): Promise<string> {
-      return page().evaluate((parentId) => {
-        const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
-        const box = store.graph.createNode('RECTANGLE', parentId, {
-          name: 'Leaving',
-          x: 120,
-          y: 0,
-          width: 40,
-          height: 40
-        })
-        store.addLayerAnimations([box.id])
-        store.setLayerAnimations([box.id], (current) => ({ ...current, phase: 'OUT' }))
-        return box.id
-      }, parentId)
     },
 
     /** A white glow inside `parentId` that fades out and back over the first second of the loop. */

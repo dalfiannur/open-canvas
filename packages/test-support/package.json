@@ -36,6 +36,8 @@
     "./sketch/archive": "./src/sketch/archive.ts",
     "./undo": "./src/undo.ts",
     "./vue/renderer": "./src/vue/renderer.ts",
+    "./vue/document": "./src/vue/document.ts",
+    "./vue/icons": "./src/vue/icons.ts",
     "./vue/sfc": "./src/vue/sfc.ts"
   },
   "devDependencies": {

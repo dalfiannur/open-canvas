@@ -5,8 +5,7 @@ import { DEFAULT_THEME } from '@/app/settings/theme'
 import { setAppTheme } from '@/app/shell/theme'
 import { createDocumentTab, getTabsSnapshot } from '@/app/tabs'
 
-import { removeAllTabs } from '#tests/helpers/components/app/shell'
-import { wait } from '#tests/helpers/components/interact'
+import { removeAllTabs, until } from '#tests/helpers/components/app/shell'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 
 // Recorded in Figma desktop 126: a page made in the dark theme is #1E1E1E, in the light one #F5F5F5.
@@ -27,8 +26,7 @@ describe('the page background a new document starts with', () => {
     expect(store.state.pageColor.r).toBeCloseTo(DARK, 3)
 
     const pageId = store.addPage()
-    await wait(20)
-    expect(store.state.currentPageId).toBe(pageId)
+    await until(() => store.state.currentPageId === pageId)
     expect(store.state.pageColor.r).toBeCloseTo(DARK, 3)
   })
 
@@ -38,8 +36,7 @@ describe('the page background a new document starts with', () => {
     expect(store.state.pageColor.r).toBeCloseTo(LIGHT, 3)
 
     const pageId = store.addPage()
-    await wait(20)
-    expect(store.state.currentPageId).toBe(pageId)
+    await until(() => store.state.currentPageId === pageId)
     expect(store.state.pageColor.r).toBeCloseTo(LIGHT, 3)
   })
 

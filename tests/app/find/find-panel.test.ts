@@ -15,6 +15,7 @@ import {
   wait
 } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
+import { settleUntil } from '#tests/helpers/components/settings-dialog'
 import { createTextCard } from '#tests/helpers/find/scene'
 
 beforeAll(installDom)
@@ -147,14 +148,15 @@ test('replaces one match and goes to the next, or all of them in one undo step',
   typeIntoInput(replacement, 'pen')
   await settleFully(find.panel)
 
+  // A press while a replacement is still running is ignored, so each one waits for the last.
+  const finished = (last: string) => () =>
+    !find.store.find.replaceRunning.value && texts()[1] === last
   pressMouse(find.buttonNamed('Replace'))
-  await wait(400)
-  await settleFully(find.panel)
+  await settleUntil(find.panel, finished('a PENCIL'))
   expect(texts()).toEqual(['Pen and pencil', 'a PENCIL'])
 
   pressMouse(find.buttonNamed('Replace all'))
-  await wait(400)
-  await settleFully(find.panel)
+  await settleUntil(find.panel, finished('a PEN'))
   expect(texts()).toEqual(['Pen and pen', 'a PEN'])
 
   find.store.undo.undo()

@@ -8,7 +8,7 @@ import { createEditorStore } from '@/app/editor/session/create'
 import { closeTab } from '@/app/tabs'
 import CanvasSplitNode from '@/components/canvas/CanvasSplitNode.vue'
 
-import { mountAppKeyboard, type AppKeyboard } from '#tests/helpers/components/app-keyboard'
+import { mountAppKeyboard, type AppKeyboard } from '#tests/helpers/components/app/keyboard'
 import { pressMouse, settleFully, wait } from '#tests/helpers/components/interact'
 import {
   installDom,
@@ -37,7 +37,7 @@ const mounted: MountedComponent[] = []
 let tabId: string | undefined
 afterEach(async () => {
   for (const panel of mounted.splice(0)) panel.unmount()
-  if (tabId) void closeTab(tabId)
+  if (tabId) void closeTab(tabId, 'discard')
   tabId = undefined
   // Reka's focus and presence callbacks run on timers; let them end while the page still exists.
   await wait(30)

@@ -15,7 +15,7 @@ import { toast } from '@/app/shell/ui'
 import { activeTab, getTabsSnapshot } from '@/app/tabs'
 
 import { settle } from '#tests/helpers/automation/handlers'
-import { removeAllTabs, until } from '#tests/helpers/components/app-shell'
+import { removeAllTabs, until } from '#tests/helpers/components/app/shell'
 import { wait } from '#tests/helpers/components/interact'
 import {
   installDom,

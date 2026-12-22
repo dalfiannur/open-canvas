@@ -21,7 +21,7 @@ let tabId: string | undefined
 afterEach(async () => {
   banner?.unmount()
   banner = undefined
-  if (tabId) void closeTab(tabId)
+  if (tabId) void closeTab(tabId, 'discard')
   tabId = undefined
   await wait(30)
 })

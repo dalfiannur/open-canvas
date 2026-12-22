@@ -9,10 +9,10 @@ import {
   addBehaviour,
   bindValue,
   behaviourSection
-} from '#tests/helpers/components/behaviour-panel'
+} from '#tests/helpers/components/behaviour/panel'
 import { enterNumberField } from '#tests/helpers/components/interact'
-import { createSwitch } from '#tests/helpers/components/island-scenes'
-import { byText, island, layer, startPreview } from '#tests/helpers/components/islands'
+import { byText, island, layer, startPreview } from '#tests/helpers/components/island/islands'
+import { createSwitch } from '#tests/helpers/components/island/scenes'
 import {
   installDom,
   mountInStore,

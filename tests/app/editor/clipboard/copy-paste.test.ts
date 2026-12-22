@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
 
-import { mountAppKeyboard, type AppKeyboard } from '#tests/helpers/components/app-keyboard'
+import { mountAppKeyboard, type AppKeyboard } from '#tests/helpers/components/app/keyboard'
 import { installDom, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'
 
 beforeAll(installDom)

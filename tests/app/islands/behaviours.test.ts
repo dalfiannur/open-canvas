@@ -8,8 +8,7 @@ import { createEditorStore } from '@/app/editor/session/create'
 import DesignPanel from '@/components/DesignPanel.vue'
 
 import { paint, solid } from '#tests/helpers/canvas/paints'
-import { addBehaviour, bindValue, comboboxText } from '#tests/helpers/components/behaviour-panel'
-import { createAccordion, createSwitch } from '#tests/helpers/components/island-scenes'
+import { addBehaviour, bindValue, comboboxText } from '#tests/helpers/components/behaviour/panel'
 import {
   allByRole,
   backgroundOf,
@@ -26,7 +25,8 @@ import {
   previewing,
   startPreview,
   typeInto
-} from '#tests/helpers/components/islands'
+} from '#tests/helpers/components/island/islands'
+import { createAccordion, createSwitch } from '#tests/helpers/components/island/scenes'
 import {
   installDom,
   mountInStore,

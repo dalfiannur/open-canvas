@@ -1,5 +1,5 @@
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
-import { createPopover, island, startPreview } from '#tests/helpers/components/behaviours'
+import { createPopover, island, startPreview } from '#tests/helpers/components/behaviour/behaviours'
 
 const editor = useEditorSetupWithClear('/?test&no-rulers')
 

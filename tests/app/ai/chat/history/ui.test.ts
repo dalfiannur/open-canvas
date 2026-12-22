@@ -11,7 +11,7 @@ import {
   unmountChat,
   waitFor,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 import { openPopup, settleFully, typeIntoInput } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 import { button, popupEntry } from '#tests/helpers/components/query'

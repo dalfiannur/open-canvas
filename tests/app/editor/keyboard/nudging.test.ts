@@ -9,7 +9,7 @@ import { createEditorStore } from '@/app/editor/session/create'
 import DesignPanel from '@/components/DesignPanel.vue'
 import StatusLabelMenu from '@/components/statuses/StatusLabelMenu.vue'
 
-import { mountAppKeyboard } from '#tests/helpers/components/app-keyboard'
+import { mountAppKeyboard } from '#tests/helpers/components/app/keyboard'
 import { openPopup, pressKey, settleFully, wait } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'
 import { comboboxNamed, section } from '#tests/helpers/components/query'

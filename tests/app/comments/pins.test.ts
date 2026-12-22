@@ -8,7 +8,7 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 import { useComments } from '@/app/comments/use'
 import { appPreferences } from '@/app/settings/preferences/store'
 
-import { removeAllTabs, until } from '#tests/helpers/components/app-shell'
+import { removeAllTabs, until } from '#tests/helpers/components/app/shell'
 import { installCanvasDom } from '#tests/helpers/components/canvas-input'
 import {
   clusters,

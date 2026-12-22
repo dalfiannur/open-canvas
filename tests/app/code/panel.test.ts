@@ -2,8 +2,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
 import { reactive } from 'vue'
 
-import { until } from '#tests/helpers/components/app-shell'
-import { cursorToEnd, typeText } from '#tests/helpers/components/code-editor'
+import { until } from '#tests/helpers/components/app/shell'
+import { cursorToEnd, typeText } from '#tests/helpers/components/code/editor'
 import {
   chooseSource,
   installCodeDom,
@@ -18,7 +18,7 @@ import {
   previewLinks,
   replaceCode,
   useCodePanels
-} from '#tests/helpers/components/code-panel'
+} from '#tests/helpers/components/code/panel'
 import { pressKey } from '#tests/helpers/components/interact'
 import { uninstallDom } from '#tests/helpers/components/mount'
 import { maybeTestId, testId } from '#tests/helpers/components/settings-dialog'

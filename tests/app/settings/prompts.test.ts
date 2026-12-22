@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { expectDefined } from '@open-pencil/test-support/assert'
 
-import { cursorToEnd, editorViewNamed, typeText } from '#tests/helpers/components/code-editor'
+import { cursorToEnd, editorViewNamed, typeText } from '#tests/helpers/components/code/editor'
 import { pressMouse, settleFully, wait } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'
 import { button } from '#tests/helpers/components/query'

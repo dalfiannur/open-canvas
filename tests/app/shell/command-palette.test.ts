@@ -9,7 +9,7 @@ import { createTab } from '@/app/tabs'
 import CommandPalette from '@/components/commands/CommandPalette.vue'
 
 import { settle } from '#tests/helpers/automation/handlers'
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 import { settleFully } from '#tests/helpers/components/interact'
 import {
   installDom,

@@ -5,7 +5,7 @@ import { DEFAULT_THEME } from '@/app/settings/theme'
 import { setAppTheme } from '@/app/shell/theme'
 import { createDocumentTab, getTabsSnapshot } from '@/app/tabs'
 
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 import { wait } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 

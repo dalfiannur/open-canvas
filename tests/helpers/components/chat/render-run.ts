@@ -27,7 +27,7 @@ import {
   unmountChat,
   waitFor,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 
 /**
  * Loaded before a test installs its DOM: with a `document`, CanvasKit looks for its wasm on a
@@ -186,7 +186,7 @@ export function useStreamingChat() {
   let stream: RenderStream | undefined
   afterEach(() => {
     stream?.dispose()
-    if (tabId) closeTab(tabId)
+    if (tabId) closeTab(tabId, 'discard')
     if (chat) unmountChat(chat)
     chat = undefined
     tabId = undefined

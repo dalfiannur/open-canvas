@@ -7,7 +7,7 @@ import { roomForStore, shareDocument } from '@/app/collab/rooms'
 import { createTab } from '@/app/tabs'
 import MobileHud from '@/components/MobileHud/MobileHud.vue'
 
-import { byTestId } from '#tests/helpers/components/chat-panel'
+import { byTestId } from '#tests/helpers/components/chat/panel'
 import { mountWithCollab, nameThisPerson, useMemoryRooms } from '#tests/helpers/components/collab'
 import { openPopup, pressKey, settleFully } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'

@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { createEditorStore } from '@/app/editor/session/create'
 
-import { mountAppKeyboard } from '#tests/helpers/components/app-keyboard'
-import { until } from '#tests/helpers/components/app-shell'
+import { mountAppKeyboard } from '#tests/helpers/components/app/keyboard'
+import { until } from '#tests/helpers/components/app/shell'
 import { pressKey } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'
 

@@ -14,7 +14,7 @@ import {
   unmountChat,
   waitFor,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 import { chooseOption, settleFully, wait } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 import { closeSettings, openSettings } from '#tests/helpers/components/settings-dialog'

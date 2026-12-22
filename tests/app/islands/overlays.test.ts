@@ -8,14 +8,6 @@ import DesignPanel from '@/components/DesignPanel.vue'
 
 import { chooseOption, settleFully } from '#tests/helpers/components/interact'
 import {
-  createOverlay,
-  createSwitch,
-  moveIntoOverlayContent,
-  setSwitchBehaviour,
-  variantLayerId,
-  type OverlayKind
-} from '#tests/helpers/components/island-scenes'
-import {
   allByRole,
   byRole,
   byText,
@@ -28,7 +20,15 @@ import {
   resetPointer,
   startPreview,
   textShown
-} from '#tests/helpers/components/islands'
+} from '#tests/helpers/components/island/islands'
+import {
+  createOverlay,
+  createSwitch,
+  moveIntoOverlayContent,
+  setSwitchBehaviour,
+  variantLayerId,
+  type OverlayKind
+} from '#tests/helpers/components/island/scenes'
 import {
   installDom,
   mountInStore,

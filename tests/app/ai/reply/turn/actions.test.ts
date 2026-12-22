@@ -17,8 +17,8 @@ import {
   unmountChat,
   waitFor,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
-import { installScriptedToolLoop, storeWithCanvas } from '#tests/helpers/components/chat-render-run'
+} from '#tests/helpers/components/chat/panel'
+import { installScriptedToolLoop, storeWithCanvas } from '#tests/helpers/components/chat/render-run'
 import { settleFully, wait } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 import { button } from '#tests/helpers/components/query'

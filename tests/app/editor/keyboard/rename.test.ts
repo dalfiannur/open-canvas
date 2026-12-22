@@ -5,7 +5,7 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 import { createEditorStore } from '@/app/editor/session/create'
 import RenameSelectionDialog from '@/components/selection/RenameSelectionDialog.vue'
 
-import { mountAppKeyboard } from '#tests/helpers/components/app-keyboard'
+import { mountAppKeyboard } from '#tests/helpers/components/app/keyboard'
 import { pressKey, settleFully, typeIntoInput, wait } from '#tests/helpers/components/interact'
 import {
   mountLayers,

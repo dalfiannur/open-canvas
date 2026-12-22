@@ -403,6 +403,8 @@ const noPropertyPanelInternalsOutsidePanel = createImportRule(
     if (!resolved?.startsWith('src/components/properties/')) return null
     if (sourceRel.startsWith('src/components/properties/')) return null
     if (sourceRel === 'src/components/DesignPanel.vue') return null
+    // The unit tests of a section mount it on its own.
+    if (sourceRel.startsWith('tests/')) return null
     return 'Property-panel internals must stay inside the property panel. Extract app-neutral UI before reusing elsewhere.'
   }
 )

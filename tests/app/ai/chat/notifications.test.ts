@@ -14,7 +14,7 @@ import {
   waitFor,
   allByTestId,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 import { clearToasts } from '#tests/helpers/toasts'
 
@@ -82,7 +82,7 @@ beforeEach(() => {
 afterEach(() => {
   if (chat) unmountChat(chat)
   chat = undefined
-  for (const id of tabIds) closeTab(id)
+  for (const id of tabIds) closeTab(id, 'discard')
   tabIds = []
   clearToasts()
 })

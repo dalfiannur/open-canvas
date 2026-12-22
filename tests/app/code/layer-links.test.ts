@@ -7,7 +7,7 @@ import type { SceneNode } from '@open-pencil/scene-graph'
 import type { EditorStore } from '@/app/editor/session'
 import { setDesignIssuesOnCanvas } from '@/app/settings/preferences/apply'
 
-import { until } from '#tests/helpers/components/app-shell'
+import { until } from '#tests/helpers/components/app/shell'
 import {
   activeTags,
   afterPreview,
@@ -24,7 +24,7 @@ import {
   replaceWord,
   warningTexts,
   useCodePanels
-} from '#tests/helpers/components/code-panel'
+} from '#tests/helpers/components/code/panel'
 import { uninstallDom } from '#tests/helpers/components/mount'
 import { testId } from '#tests/helpers/components/settings-dialog'
 

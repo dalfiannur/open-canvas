@@ -9,8 +9,8 @@ import { getActiveStore, getTabsSnapshot, createTab, switchTab } from '@/app/tab
 import CollabPanel from '@/components/collab-panel/CollabPanel.vue'
 import ActiveRoomOverlay from '@/components/collab-room/ActiveRoomOverlay.vue'
 
-import { until } from '#tests/helpers/components/app-shell'
-import { byTestId } from '#tests/helpers/components/chat-panel'
+import { until } from '#tests/helpers/components/app/shell'
+import { byTestId } from '#tests/helpers/components/chat/panel'
 import { mountWithCollab, useMemoryRooms } from '#tests/helpers/components/collab'
 import {
   openPopup,

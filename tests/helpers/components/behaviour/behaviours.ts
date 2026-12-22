@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test'
 import type { BehaviourTransition } from '@open-pencil/scene-graph/behaviours'
 
 import { expect } from '#tests/e2e/fixtures'
-import type * as IslandScenes from '#tests/helpers/components/island-scenes'
+import type * as IslandScenes from '#tests/helpers/components/island/scenes'
 import { propertySection } from '#tests/helpers/properties'
 import { pageModule } from '#tests/helpers/runner/browser/handle'
 

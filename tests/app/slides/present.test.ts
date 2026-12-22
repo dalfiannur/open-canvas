@@ -18,8 +18,8 @@ import {
   placeOnSlide
 } from '#tests/helpers/components/deck'
 import { openPopup, pressKey, settleFully, wait } from '#tests/helpers/components/interact'
-import { createSwitch, setSwitchBehaviour } from '#tests/helpers/components/island-scenes'
-import { byRole, click, island, press } from '#tests/helpers/components/islands'
+import { byRole, click, island, press } from '#tests/helpers/components/island/islands'
+import { createSwitch, setSwitchBehaviour } from '#tests/helpers/components/island/scenes'
 import { until } from '#tests/helpers/components/libraries'
 import { mountInStore, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'
 import { attachCanvas } from '#tests/helpers/libraries/pixels'

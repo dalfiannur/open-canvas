@@ -13,7 +13,7 @@ import { provideTabEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
 
-import { captureAppState } from '#tests/helpers/components/app-state'
+import { captureAppState } from '#tests/helpers/components/app/state'
 
 /** Globals the window shadows even where Bun has its own: DOM nodes dispatch the window's events. */
 const SHADOWED = new Set([

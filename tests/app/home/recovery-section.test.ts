@@ -13,8 +13,8 @@ import { createHomeTab, getTabsSnapshot } from '@/app/tabs'
 import { refreshRecoverableSnapshots, recoverable } from '@/app/tabs/recovery'
 import RecoverySection from '@/components/home/recovery/RecoverySection.vue'
 
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
-import { waitFor } from '#tests/helpers/components/chat-panel'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
+import { waitFor } from '#tests/helpers/components/chat/panel'
 import { pressMouse, settleFully, wait } from '#tests/helpers/components/interact'
 import {
   installDom,

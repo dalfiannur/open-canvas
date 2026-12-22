@@ -19,7 +19,7 @@ import {
   unmountChat,
   waitFor,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 import { openPopup, settleFully } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 import { button, optionMatching, optionTexts, popupEntry } from '#tests/helpers/components/query'

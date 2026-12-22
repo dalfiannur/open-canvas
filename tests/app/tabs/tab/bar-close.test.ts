@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'bun:te
 
 import { activeTab, createHomeTab, createTab } from '@/app/tabs'
 
-import { removeAllTabs, tabCloseButton, tabItem } from '#tests/helpers/components/app-shell'
+import { removeAllTabs, tabCloseButton, tabItem } from '#tests/helpers/components/app/shell'
 import { HomeWindow, isHidden } from '#tests/helpers/components/home'
 import { pressKey, pressMouse, settleFully, wait } from '#tests/helpers/components/interact'
 import {
@@ -11,7 +11,7 @@ import {
   uninstallDom,
   type MountedComponent
 } from '#tests/helpers/components/mount'
-import { testId } from '#tests/helpers/components/settings-dialog'
+import { settleUntil, testId } from '#tests/helpers/components/settings-dialog'
 
 beforeAll(installDom)
 afterAll(async () => {
@@ -53,7 +53,7 @@ test('keyboard switches document tabs and middle-click closes an inactive tab', 
   tabItem(first).dispatchEvent(
     new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 1 })
   )
-  await settleFully(window)
+  await settleUntil(window, () => tabs().length === 2)
   expect(tabs()).toHaveLength(2)
   expect(isHidden(testId('recent-files-home'))).toBe(false)
 })
@@ -63,7 +63,7 @@ test('closing an inactive document tab does not select it', async () => {
   expect(tabs().at(-1)?.getAttribute('aria-selected')).toBe('true')
 
   pressMouse(tabCloseButton(tabs()[1]))
-  await settleFully(window)
+  await settleUntil(window, () => tabs().length === 2)
 
   expect(tabs()).toHaveLength(2)
   expect(activeTab.value?.kind).toBe('new-file')

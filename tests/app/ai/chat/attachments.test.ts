@@ -13,7 +13,7 @@ import {
   dragOntoChat,
   dropOverlay,
   imageFile
-} from '#tests/helpers/components/chat-attachments'
+} from '#tests/helpers/components/chat/attachments'
 import {
   allByTestId,
   byTestId,
@@ -25,7 +25,7 @@ import {
   waitFor,
   writeComposer,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 import { button } from '#tests/helpers/components/query'
 import { clearToasts } from '#tests/helpers/toasts'

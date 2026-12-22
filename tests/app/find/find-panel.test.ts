@@ -5,7 +5,7 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 import { createEditorStore } from '@/app/editor/session/create'
 import FindPanel from '@/components/find/FindPanel.vue'
 
-import { mountAppKeyboard, type AppKeyboard } from '#tests/helpers/components/app-keyboard'
+import { mountAppKeyboard, type AppKeyboard } from '#tests/helpers/components/app/keyboard'
 import {
   openPopup,
   pressKey,

@@ -7,7 +7,7 @@ import { createEditorStore } from '@/app/editor/session/create'
 import { appPreferences } from '@/app/settings/preferences/store'
 import { closeTab } from '@/app/tabs'
 
-import { mountAppKeyboard } from '#tests/helpers/components/app-keyboard'
+import { mountAppKeyboard } from '#tests/helpers/components/app/keyboard'
 import { closeCanvases, installCanvasDom, openCanvas } from '#tests/helpers/components/canvas-input'
 import { show } from '#tests/helpers/components/canvas-view'
 import { settleFully, wait } from '#tests/helpers/components/interact'
@@ -30,7 +30,7 @@ let tabId: string | undefined
 afterEach(async () => {
   for (const panel of mounted.splice(0)) panel.unmount()
   closeCanvases()
-  if (tabId) void closeTab(tabId)
+  if (tabId) void closeTab(tabId, 'discard')
   tabId = undefined
   appPreferences.value.editing.snapping.pixelGrid = true
   // Reka's focus and presence callbacks run on timers; let them end while the page still exists.

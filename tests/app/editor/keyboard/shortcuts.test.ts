@@ -9,7 +9,7 @@ import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
 import SelectionToolbar from '@/components/figjam/SelectionToolbar.vue'
 
-import { mountAppKeyboard } from '#tests/helpers/components/app-keyboard'
+import { mountAppKeyboard } from '#tests/helpers/components/app/keyboard'
 import { modKey } from '#tests/helpers/components/canvas-input'
 import { pressKey, settleFully } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'

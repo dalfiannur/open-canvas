@@ -44,17 +44,21 @@ inputs:
 runs:
   using: composite
   steps:
+    # The checkouts keep no credentials, and this repository's LFS storage needs the job's token.
     - name: Pull LFS files
       if: inputs.lfs == 'true' && inputs.lfs-include == ''
       shell: bash
-      run: git lfs install --force && git lfs pull
+      env:
+        LFS_TOKEN: ${{ github.token }}
+      run: git config lfs.url "https://x-access-token:${LFS_TOKEN}@github.com/${GITHUB_REPOSITORY}.git/info/lfs" && git lfs install --force && git lfs pull
 
     - name: Pull the included LFS files
       if: inputs.lfs == 'true' && inputs.lfs-include != ''
       shell: bash
       env:
         LFS_INCLUDE: ${{ inputs.lfs-include }}
-      run: git lfs install --force && git lfs pull --include="$LFS_INCLUDE"
+        LFS_TOKEN: ${{ github.token }}
+      run: git config lfs.url "https://x-access-token:${LFS_TOKEN}@github.com/${GITHUB_REPOSITORY}.git/info/lfs" && git lfs install --force && git lfs pull --include="$LFS_INCLUDE"
 
     - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:

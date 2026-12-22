@@ -71,6 +71,9 @@ export async function createTestService() {
           options
         )
     }),
+    // Not the wrangler default: a variable of the same name in the process, such as the one GitHub
+    // Actions sets to the repository a run belongs to, replaces the configured value.
+    GITHUB_REPOSITORY: 'open-pencil/open-pencil',
     POSTHOG_HOST: 'https://eu.i.posthog.com',
     POSTHOG_KEY: 'phc_test',
     GITHUB_TOKEN: 'github-token',

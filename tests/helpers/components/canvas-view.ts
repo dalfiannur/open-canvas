@@ -1,15 +1,10 @@
+import type { ViewportTransform } from '@open-pencil/core/geometry'
 import type { Vector } from '@open-pencil/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/session'
 
-export interface CanvasView {
-  zoom: number
-  panX: number
-  panY: number
-}
-
 /** Shows the page at `view`: `panX`, `panY` is where the page's origin sits in the canvas. */
-export function show(store: EditorStore, view: CanvasView): void {
+export function show(store: EditorStore, view: ViewportTransform): void {
   store.state.zoom = view.zoom
   store.state.panX = view.panX
   store.state.panY = view.panY

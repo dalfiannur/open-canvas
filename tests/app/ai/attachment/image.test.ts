@@ -56,9 +56,19 @@ describe('image attachment analysis', () => {
   })
 
   test('fails with a controlled error without browser image APIs', async () => {
-    await expect(
-      prepareImageAttachment(new File(['png'], 'image.png', { type: 'image/png' }))
-    ).rejects.toThrow('Image attachments are unavailable in this environment.')
+    // A page an earlier file of the shard left installed would give it an `Image` that never loads.
+    const saved = ['Image', 'document'].map(
+      (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const
+    )
+    for (const [name] of saved) Reflect.deleteProperty(globalThis, name)
+    try {
+      await expect(
+        prepareImageAttachment(new File(['png'], 'image.png', { type: 'image/png' }))
+      ).rejects.toThrow('Image attachments are unavailable in this environment.')
+    } finally {
+      for (const [name, descriptor] of saved)
+        if (descriptor) Object.defineProperty(globalThis, name, descriptor)
+    }
   })
 
   test('sends all bounded images only to Vision and returns text findings', async () => {

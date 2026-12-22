@@ -329,7 +329,7 @@ jobs:
   native-wdio:
     name: Native app WebDriver
     needs: changes
-    if: (needs.changes.outputs.scope == 'code' || needs.changes.outputs.scope == 'cloud') && needs.changes.outputs.rust == 'true'
+    if: needs.changes.outputs.scope == 'code' || needs.changes.outputs.scope == 'cloud'
     # Compiles the app with Tauri's dependencies, minutes on a cold cache, then drives it.
     timeout-minutes: 45
     runs-on: ubuntu-24.04
@@ -360,13 +360,11 @@ jobs:
       - name: Build the native-test app
         run: bun run build:native-test
 
-      # The runner has no GPU, so WebKitGTK renders in software; its sandbox needs unprivileged user
-      # namespaces, which Ubuntu 24.04 can restrict, and stays off for the app's own test pages.
+      # The runner has no GPU, so WebKitGTK renders in software.
       - name: Run the native specs in a headless compositor
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           WEBKIT_DISABLE_DMABUF_RENDERER: '1'
-          WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: '1'
         run: bun run test:native:headless
 
   rust-crates:

@@ -17,11 +17,6 @@ const RUST_SHARED_INPUTS = [
   'assets/brand/',
   'tools/generate/brand/',
   'tools/dev/rust-mutants/',
-  // The native app's WebDriver specs, and the compositor they run in.
-  'wdio.conf.ts',
-  'tests/e2e/native/',
-  'tests/helpers/tauri/',
-  'tools/dev/native-headless/',
   'tools/release/package-artifacts/src/wasm.ts',
   // The fig crate's tests open this fixture, and its model is generated from the Kiwi schema.
   'tests/fixtures/circle-text.fig',

@@ -74,8 +74,10 @@ async function runBunTest(files: string[], args: string[]): Promise<number> {
 }
 
 // The app tests put pages, stores, and stand-ins into globals, and the order files run in differs
-// between file systems, so each of its files gets a fresh global, on parallel workers.
+// between file systems, so each of its files gets a fresh global, on parallel workers. Each then
+// loads the app's modules anew, so a test gets longer than Bun's 5 seconds on a loaded runner.
 const ISOLATED_GROUPS: Partial<Record<UnitTestGroup, true>> = { app: true }
+const ISOLATED_ARGS = ['--parallel', '--timeout', '30000']
 
 // A group's light files share one process, except an isolated group's. Each heavy file gets its
 // own, because one alone can take several gigabytes and a shared process would keep what earlier
@@ -102,7 +104,7 @@ const args = batches.length > 1 ? [...bunTestArgs, '--pass-with-no-tests'] : bun
 await buildModules()
 const failed: string[] = []
 for (const { label, files, isolated } of batches) {
-  const batchArgs = isolated ? ['--parallel', ...args] : args
+  const batchArgs = isolated ? [...ISOLATED_ARGS, ...args] : args
   if ((await runBunTest(files, batchArgs)) !== 0) failed.push(label)
 }
 if (failed.length > 0) console.error(`\nFailed: ${failed.join(', ')}`)

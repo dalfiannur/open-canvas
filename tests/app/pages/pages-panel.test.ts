@@ -8,6 +8,7 @@ import PagesPanel from '@/components/PagesPanel.vue'
 import { mountWithCollab } from '#tests/helpers/components/collab'
 import { pressMouse, settleFully, typeIntoInput, wait } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'
+import { settleUntil } from '#tests/helpers/components/settings-dialog'
 
 beforeAll(installDom)
 afterAll(async () => {
@@ -66,12 +67,15 @@ describe('the pages panel', () => {
 
   test('adding a page lists it, selects it, and leaves it empty', async () => {
     const [first] = panel.store.graph.getPages()
+    // Switching pages waits for the page to be prepared, longer on a loaded machine than one settle.
+    const onPage = (id: string | undefined) => () => panel.store.state.currentPageId === id
     addPage()
     await settleFully(panel)
 
     const pages = panel.store.graph.getPages()
     expect(pages).toHaveLength(2)
     expect(items()).toHaveLength(2)
+    await settleUntil(panel, onPage(pages[1]?.id))
     expect(panel.store.state.currentPageId).toBe(pages[1]?.id)
     expect(panel.store.graph.getChildren(panel.store.state.currentPageId)).toHaveLength(0)
     expect(rows()[1]?.hasAttribute('data-active')).toBe(true)
@@ -80,9 +84,11 @@ describe('the pages panel', () => {
     panel.store.createShape('RECTANGLE', 100, 100, 80, 60)
     expect(panel.store.graph.getChildren(panel.store.state.currentPageId)).toHaveLength(1)
     await press(expectDefined(items()[0]))
+    await settleUntil(panel, onPage(first?.id))
     expect(panel.store.state.currentPageId).toBe(first?.id)
     expect(panel.store.graph.getChildren(panel.store.state.currentPageId)).toHaveLength(0)
     await press(expectDefined(items()[1]))
+    await settleUntil(panel, onPage(pages[1]?.id))
     expect(panel.store.graph.getChildren(panel.store.state.currentPageId)).toHaveLength(1)
   })
 

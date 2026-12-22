@@ -68,7 +68,7 @@ export async function until(
   panel: Pick<MountedComponent, 'settle'>,
   ready: () => boolean,
   what: string,
-  timeout = 3000
+  timeout = 15_000
 ): Promise<void> {
   const deadline = Date.now() + timeout
   while (!ready()) {

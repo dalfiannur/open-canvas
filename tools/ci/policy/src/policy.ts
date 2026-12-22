@@ -88,7 +88,7 @@ export const CODE_JOBS = [
   'feedback-tests'
 ] as const
 /** Code jobs that run only when a change reaches the Rust inputs (`touchesRust`). */
-export const RUST_JOBS = ['native-test-contracts', 'rust-crates'] as const
+export const RUST_JOBS = ['native-test-contracts', 'native-wdio', 'rust-crates'] as const
 export const CLOUD_JOBS = ['cloud-tests', 'cloud-storage'] as const
 export const DOCS_JOB = 'documentation'
 export const ALWAYS_JOBS = ['commit-messages'] as const

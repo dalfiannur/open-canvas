@@ -83,6 +83,7 @@ Current commands:
 | App browser E2E                | `bun run test`               |
 | Figma acceptance               | `bun run test:figma`         |
 | Native WebView                 | `bun run test:native`        |
+| Native WebView, headless Linux | `bun run test:native:headless` |
 | Load every browser spec        | `bun run check:specs`        |
 
 During implementation, run the affected unit files or one representative browser scenario. Inspect discovery changes without executing the whole suite when reorganizing files; `bun run check:specs` lists every spec and fails when one cannot load, such as on an import only a bundler reads. Use the final CI gate after integration; do not rerun full suites for each edit. Report commands actually run, and distinguish focused coverage from full acceptance.

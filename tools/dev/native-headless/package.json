@@ -1,0 +1,11 @@
+{
+  "name": "@open-pencil/native-headless-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test tests"
+  },
+  "devDependencies": {
+    "valibot": "^1.5.0"
+  }
+}

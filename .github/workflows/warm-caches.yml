@@ -131,6 +131,31 @@ jobs:
         working-directory: packages/scene-graph
         run: bun run build:wasm
 
+  native-wdio:
+    name: Native app WebDriver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the app's libraries and the headless compositor
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends build-essential libappindicator3-dev librsvg2-dev libwayland-bin libwayland-dev libwebkit2gtk-4.1-dev libxkbcommon-dev pkg-config sway
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: . -> target
+          shared-key: native-wdio
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+
+      - uses: ./.github/actions/setup/workspace
+        with:
+          cache-save: 'false'
+
+      - name: Build the native-test app
+        run: bun run build:native-test
+
   native-test-contracts:
     name: Desktop crate
     runs-on: ubuntu-24.04

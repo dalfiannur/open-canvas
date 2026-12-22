@@ -12,6 +12,9 @@ test('Rust inputs follow the Cargo workspace and the packages that build its cra
   expect(inputs).toContain('packages/fig/package.json')
   expect(inputs).toContain('packages/scene-graph/scripts/')
   expect(inputs).toContain('Cargo.lock')
+  // The native app's WebDriver job reads its specs and the compositor they run in.
+  expect(inputs).toContain('tests/e2e/native/')
+  expect(inputs).toContain('tools/dev/native-headless/')
   expect(inputs).not.toContain('packages/fig/src/')
   expect(inputs).not.toContain('bun.lock')
 })

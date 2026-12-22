@@ -1131,6 +1131,12 @@
         "es-toolkit": "^1.53.2",
       },
     },
+    "tools/dev/native-headless": {
+      "name": "@open-pencil/native-headless-tools",
+      "devDependencies": {
+        "valibot": "^1.5.0",
+      },
+    },
     "tools/dev/navigation-benchmark": {
       "name": "@open-pencil/navigation-benchmark-tools",
     },
@@ -2237,6 +2243,8 @@
     "@open-pencil/mermaid": ["@open-pencil/mermaid@workspace:packages/mermaid"],
 
     "@open-pencil/mermaid-sources-tools": ["@open-pencil/mermaid-sources-tools@workspace:tools/generate/mermaid-sources"],
+
+    "@open-pencil/native-headless-tools": ["@open-pencil/native-headless-tools@workspace:tools/dev/native-headless"],
 
     "@open-pencil/navigation-benchmark-tools": ["@open-pencil/navigation-benchmark-tools@workspace:tools/dev/navigation-benchmark"],
 

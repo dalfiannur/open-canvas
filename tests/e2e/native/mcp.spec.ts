@@ -16,6 +16,7 @@ const discoveryFileSchema = v.pipe(
 )
 
 const NOT_INSTALLED = 'MCP server is not installed'
+const MAX_HIDDEN_COPIES = 5
 
 async function openMCPSettings(): Promise<void> {
   // The platform shortcut is how the existing native settings spec opens Settings.
@@ -153,17 +154,27 @@ describe('native MCP server lifecycle', () => {
     assert.equal(v.parse(healthSchema, await health.text()).status, 'ok')
 
     // Hiding the resolved binary must report the missing install, and restoring
-    // it must recover without relaunching the app.
-    const hidden = `${lookup.path}.native-test-hidden`
-    renameSync(lookup.path, hidden)
+    // it must recover without relaunching the app. The lookup falls through to the
+    // next copy on the PATH, such as a global install behind the workspace's own
+    // `node_modules/.bin`, so every copy it finds is hidden.
+    const hidden: { path: string; moved: string }[] = []
     try {
+      for (
+        let found = lookup;
+        found.available && found.path && hidden.length < MAX_HIDDEN_COPIES;
+        found = await invokeNative<typeof lookup>('mcp_lookup')
+      ) {
+        const moved = `${found.path}.native-test-hidden`
+        renameSync(found.path, moved)
+        hidden.push({ path: found.path, moved })
+      }
       await clickRestart()
       await browser.waitUntil(async () => (await mcpAlert()) === NOT_INSTALLED, {
         timeout: 30_000,
-        timeoutMsg: `MCP failure alert was: ${await mcpAlert()}`
+        timeoutMsg: `MCP failure alert was not "${NOT_INSTALLED}" after hiding ${hidden.map((copy) => copy.path).join(', ')}`
       })
     } finally {
-      renameSync(hidden, lookup.path)
+      for (const { path, moved } of hidden.toReversed()) renameSync(moved, path)
     }
 
     await clickRestart()

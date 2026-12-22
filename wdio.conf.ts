@@ -7,6 +7,8 @@ const root = dirname(fileURLToPath(import.meta.url))
 const binaryName = process.platform === 'win32' ? 'OpenPencil.exe' : 'OpenPencil'
 const appBinary = join(root, 'target', 'debug', binaryName)
 
+// `bun run test:native` opens the app's windows on the screen; on Linux, `bun run test:native:headless`
+// runs the same specs in a private headless compositor (tools/dev/native-headless).
 const capability: TauriCapabilities = {
   browserName: 'tauri',
   'tauri:options': { application: appBinary }

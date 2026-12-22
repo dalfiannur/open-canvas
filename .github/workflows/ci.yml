@@ -447,7 +447,9 @@ jobs:
   unit-tests:
     needs: changes
     if: needs.changes.outputs.scope == 'code' || needs.changes.outputs.scope == 'cloud'
-    timeout-minutes: 10
+    # The app shard runs about 4,400 tests, minutes on a 4-core runner, after a setup that builds
+    # what a cold cache lacks.
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true

@@ -21,6 +21,7 @@ import ChatPanel from '@/components/chat/ChatPanel.vue'
 import { mockChatTransport } from '#tests/helpers/chat/mock-transport'
 import { settleFully, wait } from '#tests/helpers/components/interact'
 import { mountInStore, type MountedComponent } from '#tests/helpers/components/mount'
+import { button } from '#tests/helpers/components/query'
 
 /** Makes OpenRouter the Design model, with a key saved, as the settings dialog does. */
 export async function configureChat(key = 'sk-or-test-key-12345'): Promise<void> {
@@ -158,6 +159,36 @@ export async function waitFor<T>(
     if (Date.now() > deadline) throw new Error('Timed out waiting for the chat')
     await wait(10)
   }
+}
+
+/**
+ * Opens the conversation history. Its trigger takes no press while the history loads, which a
+ * chat mounted without a provider does not wait for.
+ */
+export async function openChatHistory(chat: MountedComponent): Promise<void> {
+  await waitFor(chat, () => {
+    const trigger = button(chat.root, 'Conversation history')
+    if (trigger.getAttribute('aria-expanded') === 'true') return true
+    if (!trigger.disabled) trigger.click()
+    return false
+  })
+  await settleFully(chat)
+}
+
+/**
+ * Widens the open history to every document's chats and returns the row of `title` once the
+ * list, read from storage, shows it.
+ */
+export async function chatInAllDocuments(
+  chat: MountedComponent,
+  title: string
+): Promise<HTMLElement> {
+  button(document.body, 'All documents').click()
+  return waitFor(chat, () =>
+    [
+      ...document.body.querySelectorAll<HTMLElement>('[aria-label="Conversation history"] button')
+    ].find((row) => row.textContent.includes(title))
+  )
 }
 
 /** Writes `text` and presses Enter. */

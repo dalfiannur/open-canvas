@@ -7,7 +7,9 @@ import { setAPIKey } from '@/app/ai/chat/storage'
 
 import {
   allByTestId,
+  chatInAllDocuments,
   mountChat,
+  openChatHistory,
   submitComposer,
   unmountChat,
   waitFor,
@@ -82,27 +84,10 @@ test('deleting a conversation asks in a confirmation dialog', async () => {
   unmountChat(chat)
   await setAPIKey('')
   chat = await mountChat({ configured: false })
-  // The trigger takes no press while the history loads, which this chat does not wait for.
-  await waitFor(chat, () => {
-    const trigger = button(chat.root, 'Conversation history')
-    if (trigger.getAttribute('aria-expanded') === 'true') return true
-    if (!trigger.disabled) trigger.click()
-    return false
-  })
-  const all = await waitFor(chat, () =>
-    [...document.body.querySelectorAll('button')].find(
-      (candidate) => candidate.textContent?.trim() === 'All documents'
-    )
-  )
-  all.click()
-  // The history is read from storage after the list opens.
-  const rows = await waitFor(chat, () => {
-    const listed = [
-      ...document.body.querySelectorAll('[aria-label="Conversation history"] button')
-    ].map((row) => row.textContent ?? '')
-    return listed.some((row) => row.includes('Conversation to keep')) && listed
-  })
-  expect(rows.some((row) => row.includes('Conversation to delete'))).toBe(false)
+  await openChatHistory(chat)
+  await chatInAllDocuments(chat, 'Conversation to keep')
+  const rows = [...document.body.querySelectorAll('[aria-label="Conversation history"] button')]
+  expect(rows.some((row) => row.textContent.includes('Conversation to delete'))).toBe(false)
 })
 
 const traceSchema = v.pipe(

@@ -15,7 +15,7 @@ import {
 } from '@/app/settings/preferences/store'
 import { createHomeTab, getTabsSnapshot } from '@/app/tabs'
 
-import { removeAllTabs, tabCloseButton } from '#tests/helpers/components/app-shell'
+import { removeAllTabs, tabCloseButton } from '#tests/helpers/components/app/shell'
 import { HomeWindow, isHidden } from '#tests/helpers/components/home'
 import {
   chooseOption,

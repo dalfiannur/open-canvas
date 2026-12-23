@@ -3,13 +3,13 @@ import { afterAll, beforeAll, expect, test } from 'bun:test'
 
 import type { EditorStore } from '@/app/editor/session'
 
-import { waitFor } from '#tests/helpers/components/chat-panel'
+import { waitFor } from '#tests/helpers/components/chat/panel'
 import {
   documentState,
   previewKey,
   storeWithCanvas,
   useStreamingChat
-} from '#tests/helpers/components/chat-render-run'
+} from '#tests/helpers/components/chat/render-run'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 
 beforeAll(installDom)

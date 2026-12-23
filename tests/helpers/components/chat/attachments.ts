@@ -1,6 +1,6 @@
 import { expectDefined } from '@open-pencil/test-support/assert'
 
-import { byTestId } from '#tests/helpers/components/chat-panel'
+import { byTestId } from '#tests/helpers/components/chat/panel'
 import { settleFully } from '#tests/helpers/components/interact'
 import type { MountedComponent } from '#tests/helpers/components/mount'
 

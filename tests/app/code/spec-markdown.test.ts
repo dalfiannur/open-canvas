@@ -8,8 +8,8 @@ import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
 import SpecSection from '@/components/spec/SpecSection.vue'
 
-import { until } from '#tests/helpers/components/app-shell'
-import { cursorToEnd, typeText } from '#tests/helpers/components/code-editor'
+import { until } from '#tests/helpers/components/app/shell'
+import { cursorToEnd, typeText } from '#tests/helpers/components/code/editor'
 import {
   caretOn,
   codeView,
@@ -18,7 +18,7 @@ import {
   panelError,
   replaceCode,
   useCodePanels
-} from '#tests/helpers/components/code-panel'
+} from '#tests/helpers/components/code/panel'
 import { mountInStore, uninstallDom } from '#tests/helpers/components/mount'
 import { testId } from '#tests/helpers/components/settings-dialog'
 

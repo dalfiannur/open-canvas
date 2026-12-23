@@ -57,7 +57,7 @@ test('the View menu opens the variables dialog', async () => {
   } finally {
     await closeMenus(menu)
     menu.unmount()
-    void closeTab(tabId)
+    void closeTab(tabId, 'discard')
   }
 })
 

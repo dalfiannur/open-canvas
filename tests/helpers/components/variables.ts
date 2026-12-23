@@ -11,7 +11,7 @@ import VariablesDialog from '@/components/variables/VariablesDialog.vue'
 
 import { fillInput } from '#tests/helpers/components/authoring'
 import { modKey } from '#tests/helpers/components/canvas-input'
-import { editorViewNamed } from '#tests/helpers/components/code-editor'
+import { editorViewNamed } from '#tests/helpers/components/code/editor'
 import { pressKey, settleFully, wait } from '#tests/helpers/components/interact'
 import {
   installDom,

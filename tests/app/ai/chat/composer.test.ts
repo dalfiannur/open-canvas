@@ -12,7 +12,7 @@ import {
   waitFor,
   writeComposer,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 
 let chat: MountedChat

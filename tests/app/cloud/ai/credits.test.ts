@@ -18,7 +18,7 @@ import {
   unmountChat,
   waitFor,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 import { openPopup } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 import { clearToasts } from '#tests/helpers/toasts'

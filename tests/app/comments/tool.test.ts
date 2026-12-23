@@ -10,7 +10,7 @@ import { useComments } from '@/app/comments/use'
 import { appPreferences } from '@/app/settings/preferences/store'
 import CommandPalette from '@/components/commands/CommandPalette.vue'
 
-import { removeAllTabs, until } from '#tests/helpers/components/app-shell'
+import { removeAllTabs, until } from '#tests/helpers/components/app/shell'
 import { installCanvasDom, modKey } from '#tests/helpers/components/canvas-input'
 import {
   commentTool,

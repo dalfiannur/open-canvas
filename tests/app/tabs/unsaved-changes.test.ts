@@ -8,7 +8,7 @@ import { createEditorStore } from '@/app/editor/session/create'
 import { createHomeTab, createTab, getTabsSnapshot } from '@/app/tabs'
 import UnsavedChangesDialog from '@/components/document/UnsavedChangesDialog.vue'
 
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 import { HomeWindow, isHidden } from '#tests/helpers/components/home'
 import { pressMouse, settleFully, wait } from '#tests/helpers/components/interact'
 import {
@@ -18,7 +18,12 @@ import {
   type MountedComponent
 } from '#tests/helpers/components/mount'
 import { button } from '#tests/helpers/components/query'
-import { controlNamed, controlsNamed, testId } from '#tests/helpers/components/settings-dialog'
+import {
+  controlNamed,
+  controlsNamed,
+  settleUntil,
+  testId
+} from '#tests/helpers/components/settings-dialog'
 
 beforeAll(installDom)
 afterAll(async () => {
@@ -33,6 +38,8 @@ const Window = defineComponent({
 let mounted: MountedComponent | undefined
 let store: ReturnType<typeof createEditorStore>
 beforeEach(async () => {
+  // Files that ran before leave their tabs behind, and the close button pressed below is the first.
+  removeAllTabs()
   createHomeTab()
   store = createEditorStore()
   createTab(store)
@@ -53,7 +60,11 @@ const dirtyMarks = () => document.querySelectorAll('[role=img][aria-label="Unsav
 async function closeDirtyTab(): Promise<HTMLElement> {
   const panel = expectDefined(mounted)
   pressMouse(expectDefined(panel.root.querySelector('[data-test-id=tabbar-close]')))
-  await settleFully(panel)
+  // Closing writes the recovery copy first, which takes the fake database a few timers.
+  await settleUntil(
+    panel,
+    () => controlsNamed('alertdialog', /Save changes to/, document.body, false).length > 0
+  )
   return controlNamed('alertdialog', /Save changes to/, document.body, false)
 }
 

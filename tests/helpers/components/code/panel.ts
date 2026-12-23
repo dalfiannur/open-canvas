@@ -11,12 +11,12 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 import { codeStyling } from '@/app/code/styling'
 import type { EditorStore } from '@/app/editor/session'
 
-import { until } from '#tests/helpers/components/app-shell'
+import { until } from '#tests/helpers/components/app/shell'
 import {
   stubSandboxFrame,
   stubScriptImports,
   type SandboxFrames
-} from '#tests/helpers/components/code-sandbox'
+} from '#tests/helpers/components/code/sandbox'
 import { settleFully } from '#tests/helpers/components/interact'
 import { installDom, mountInStore, type MountedComponent } from '#tests/helpers/components/mount'
 import { button, popupEntry } from '#tests/helpers/components/query'

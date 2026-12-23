@@ -5,7 +5,7 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 import { createTab } from '@/app/tabs'
 import TabBar from '@/components/tabs/TabBar.vue'
 
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 import { wait } from '#tests/helpers/components/interact'
 import {
   installDom,

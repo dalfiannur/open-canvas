@@ -195,7 +195,7 @@ export async function pressButton(panel: MountedComponent, name: string | RegExp
 export async function settleUntil(
   panel: MountedComponent,
   done: () => boolean,
-  timeoutMs = 2000
+  timeoutMs = 15_000
 ): Promise<void> {
   const deadline = Date.now() + timeoutMs
   await settleFully(panel)

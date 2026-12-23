@@ -10,6 +10,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 # hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends \
+        build-essential \
         ca-certificates \
         curl \
         git \

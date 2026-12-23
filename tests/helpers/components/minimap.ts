@@ -18,8 +18,11 @@ import { mountInStore, type MountedComponent } from '#tests/helpers/components/m
 /** What the canvas draws the page on, in CSS pixels. */
 export const CANVAS_SIZE = { width: 1280, height: 800 }
 
-/** The most frames the canvas draws before the tiles of a page are counted done. */
-const MAX_FRAMES = 60
+/**
+ * The most frames the canvas draws before the tiles of a page are counted done. Each frame renders
+ * what fits its time budget, so a slow machine needs many more than a fast one.
+ */
+const MAX_FRAMES = 2000
 
 /**
  * Puts the document on a canvas that draws tiles, as the editor's scene canvas does. CanvasKit

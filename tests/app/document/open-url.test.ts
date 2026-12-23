@@ -13,7 +13,7 @@ import { activeTab, createTab, getTabsSnapshot } from '@/app/tabs'
 import OpenURLDialog from '@/components/document/open-url/OpenURLDialog.vue'
 import AppMenu from '@/components/shell/AppMenu.vue'
 
-import { fetchAnswering, removeAllTabs, until } from '#tests/helpers/components/app-shell'
+import { fetchAnswering, removeAllTabs, until } from '#tests/helpers/components/app/shell'
 import { PNG } from '#tests/helpers/components/images'
 import { pressMouse, settleFully, typeIntoInput, wait } from '#tests/helpers/components/interact'
 import { installLibraryDom } from '#tests/helpers/components/libraries'

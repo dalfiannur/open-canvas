@@ -8,8 +8,8 @@ import CommentDeleteDialog from '@/components/comments/CommentDeleteDialog.vue'
 import CommentsPanel from '@/components/comments/CommentsPanel.vue'
 import EditorToolbar from '@/components/toolbar/EditorToolbar.vue'
 
-import { mountAppKeyboard, type AppKeyboard } from '#tests/helpers/components/app-keyboard'
-import { until } from '#tests/helpers/components/app-shell'
+import { mountAppKeyboard, type AppKeyboard } from '#tests/helpers/components/app/keyboard'
+import { until } from '#tests/helpers/components/app/shell'
 import { stubPointerCapture } from '#tests/helpers/components/canvas-input'
 import {
   mountEditorCanvas,

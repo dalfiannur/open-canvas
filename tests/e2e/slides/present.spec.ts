@@ -7,7 +7,11 @@ import {
   withHeldClock
 } from '#tests/e2e/fixtures'
 import { deckDriver } from '#tests/helpers/canvas/deck-driver'
-import { createSwitch, island, setSwitchBehaviour } from '#tests/helpers/components/behaviours'
+import {
+  createSwitch,
+  island,
+  setSwitchBehaviour
+} from '#tests/helpers/components/behaviour/behaviours'
 
 const editor = useEditorSetup('/?test', { clock: true })
 const deck = deckDriver(() => editor.page)

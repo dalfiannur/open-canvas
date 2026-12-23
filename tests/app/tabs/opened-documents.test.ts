@@ -9,7 +9,7 @@ import { closePrompt } from '@/app/document/close/prompt'
 import { allTabs, closeTab, getActiveStore, getTabsSnapshot, openFileInNewTab } from '@/app/tabs'
 
 import { settle, useAutomationHandlerGlobals } from '#tests/helpers/automation/handlers'
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 
 useAutomationHandlerGlobals()
 // The handlers' globals skip layout, which is what these documents are opened to have computed.

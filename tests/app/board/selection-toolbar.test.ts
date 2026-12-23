@@ -33,7 +33,7 @@ afterEach(() => {
   toolbar?.panel.unmount()
   input?.unmount()
   input?.store.dispose()
-  if (tabId) void closeTab(tabId)
+  if (tabId) void closeTab(tabId, 'discard')
   toolbar = input = tabId = undefined
 })
 

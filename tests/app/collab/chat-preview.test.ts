@@ -1,13 +1,13 @@
 import 'fake-indexeddb/auto'
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 
-import { waitFor } from '#tests/helpers/components/chat-panel'
+import { waitFor } from '#tests/helpers/components/chat/panel'
 import {
   documentState,
   previewKey,
   storeWithCanvas,
   useStreamingChat
-} from '#tests/helpers/components/chat-render-run'
+} from '#tests/helpers/components/chat/render-run'
 import { useMemoryRooms } from '#tests/helpers/components/collab'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 

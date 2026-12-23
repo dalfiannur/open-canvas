@@ -273,7 +273,7 @@ jobs:
     timeout-minutes: 30
     runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/open-pencil/native-contracts-ci@sha256:64e6b1b50a988c1cefe2b69ac9d58076fd743b18391fa2dbd1d153eba2be9521
+      image: ghcr.io/dalfiannur/native-contracts-ci@sha256:312cc8aee2facebe4e54b7e2cc810c48ac19217033bf206494c2c10c4bd0a629
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -447,7 +447,9 @@ jobs:
   unit-tests:
     needs: changes
     if: needs.changes.outputs.scope == 'code' || needs.changes.outputs.scope == 'cloud'
-    timeout-minutes: 10
+    # The app shard runs about 4,400 tests, minutes on a 4-core runner, after a setup that builds
+    # what a cold cache lacks.
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true

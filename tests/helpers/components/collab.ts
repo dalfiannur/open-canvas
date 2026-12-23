@@ -15,7 +15,7 @@ import { PEER_COLORS } from '@/constants'
 
 import { settle } from '#tests/helpers/async'
 import { partitionable } from '#tests/helpers/collab/partition'
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 import { mountInStore, type MountedComponent } from '#tests/helpers/components/mount'
 
 /** The collaboration UI's context over the active tab, as the workspace provides it. */

@@ -16,7 +16,7 @@ import {
   unmountChat,
   waitFor,
   type MountedChat
-} from '#tests/helpers/components/chat-panel'
+} from '#tests/helpers/components/chat/panel'
 import { settleFully } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'
 import { button } from '#tests/helpers/components/query'
@@ -44,7 +44,7 @@ let tabId: string | undefined
 afterEach(() => {
   settings?.unmount()
   settings = undefined
-  if (tabId) closeTab(tabId)
+  if (tabId) closeTab(tabId, 'discard')
   tabId = undefined
   if (chat) unmountChat(chat)
   chat = undefined

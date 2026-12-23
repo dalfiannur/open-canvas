@@ -7,7 +7,7 @@ import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
 import { toast } from '@/app/shell/ui'
 
-import { mountAppKeyboard } from '#tests/helpers/components/app-keyboard'
+import { mountAppKeyboard } from '#tests/helpers/components/app/keyboard'
 import {
   chooseFromCopyPasteAs,
   dispatchClipboardEvent,

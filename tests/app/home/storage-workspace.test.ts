@@ -7,12 +7,10 @@ import { homeLocation } from '@/app/home/location'
 import { writeStoragePreference } from '@/app/integrations/storage'
 import { documentFigKey, documentMetaKey } from '@/app/integrations/storage/namespace'
 import { appRuntimeConfig } from '@/app/runtime/config'
-import { appCredentialServices } from '@/app/settings/credentials/app'
-import { credentialRef } from '@/app/settings/credentials/reference'
 import { settingsDialogOpen, settingsDialogSection } from '@/app/settings/dialog'
 import { createHomeTab } from '@/app/tabs'
 
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 import { HomeWindow } from '#tests/helpers/components/home'
 import { openPopup, pressMouse, settleFully, wait } from '#tests/helpers/components/interact'
 import {
@@ -25,9 +23,11 @@ import { button, popupEntry } from '#tests/helpers/components/query'
 import {
   installStorage,
   resetSettingsState,
+  settleUntil,
   uninstallStorage
 } from '#tests/helpers/components/settings-dialog'
 import { installMemoryBucket, type MemoryBucket } from '#tests/helpers/storage/bucket'
+import { forgetBucketKeys, saveBucketKeys } from '#tests/helpers/storage/credentials'
 import { clearToasts } from '#tests/helpers/toasts'
 
 /**
@@ -61,11 +61,12 @@ beforeEach(() => {
   ;({ bucket, restore } = installMemoryBucket())
   homeLocation.value = { kind: 'storage' }
 })
-afterEach(() => {
+afterEach(async () => {
   mounted?.unmount()
   mounted = undefined
   removeAllTabs()
   restore()
+  await forgetBucketKeys()
   homeLocation.value = { kind: 'recent' }
   for (const field of ['endpoint', 'bucket', 'region'])
     writeStoragePreference('s3-compatible', field, '')
@@ -78,8 +79,7 @@ async function connectBucket(): Promise<void> {
   const fields = { endpoint: 'https://s3.example.com', bucket: 'designs', region: 'auto' }
   for (const [field, value] of Object.entries(fields))
     writeStoragePreference('s3-compatible', field, value)
-  for (const field of ['access-key-id', 'secret-access-key'])
-    await appCredentialServices.manager.set(credentialRef('s3-compatible', field, 'default'), 'key')
+  await saveBucketKeys()
 }
 
 async function showWorkspace() {
@@ -106,6 +106,8 @@ async function listedAfterLoad(home: MountedComponent, count: number): Promise<(
 test('an unconfigured storage workspace directs the person to Settings', async () => {
   const home = await showWorkspace()
 
+  // The workspace reads the saved connection before it knows none is configured.
+  await settleUntil(home, () => home.root.textContent.includes('Configure storage before'))
   expect(home.root.textContent).toContain('Configure storage before using this workspace.')
   expect(listed(home)).toEqual([])
   expect(bucket.requests).toEqual([])

@@ -51,7 +51,7 @@ const mounted: MountedComponent[] = []
 let tabId: string | undefined
 afterEach(async () => {
   for (const panel of mounted.splice(0)) panel.unmount()
-  if (tabId) void closeTab(tabId)
+  if (tabId) void closeTab(tabId, 'discard')
   tabId = undefined
   appPreferences.value.navigation.showMinimap = true
   // Reka's focus and presence callbacks run on timers; let them end while the page still exists.

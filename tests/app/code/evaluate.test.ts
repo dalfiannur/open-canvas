@@ -3,12 +3,12 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import type { evaluateDesignJSX } from '@/app/code/sandbox/evaluate'
 import { SANDBOX_RESULT } from '@/app/code/sandbox/schema'
 
-import { until } from '#tests/helpers/components/app-shell'
+import { until } from '#tests/helpers/components/app/shell'
 import {
   stubSandboxFrame,
   stubScriptImports,
   type SandboxFrames
-} from '#tests/helpers/components/code-sandbox'
+} from '#tests/helpers/components/code/sandbox'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 
 type Evaluate = typeof evaluateDesignJSX

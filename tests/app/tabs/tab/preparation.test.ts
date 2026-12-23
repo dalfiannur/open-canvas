@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import { createTab, getActiveStore } from '@/app/tabs'
 import TabBar from '@/components/tabs/TabBar.vue'
 
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 import { settleFully, wait } from '#tests/helpers/components/interact'
 import {
   installDom,

@@ -38,8 +38,8 @@ jobs:
           context: tools/ci/images/native-contracts
           push: true
           tags: |
-            ghcr.io/open-pencil/native-contracts-ci:ubuntu-24.04
-            ghcr.io/open-pencil/native-contracts-ci:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/native-contracts-ci:ubuntu-24.04
+            ghcr.io/${{ github.repository_owner }}/native-contracts-ci:${{ github.sha }}
           # No layer cache: each build installs the packages current that day, which is how a rebuild
           # brings their security updates.
           no-cache: true

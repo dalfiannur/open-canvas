@@ -75,6 +75,9 @@ export async function mountCanvasMenu(store: EditorStore): Promise<CanvasMenuHar
       await settleFully(panel)
     },
     async choose(testId) {
+      // The menu opens on a timer, which a busy machine delays past the settle that follows the click.
+      const deadline = Date.now() + 15_000
+      while (!item(testId) && Date.now() < deadline) await settleFully(panel)
       const target = item(testId)
       if (!target) throw new Error(`No menu item "${testId}"`)
       pressMouse(target)

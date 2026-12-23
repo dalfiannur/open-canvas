@@ -24,7 +24,7 @@ import {
   useAutomationHandlerGlobals,
   type AutomationResponse
 } from '#tests/helpers/automation/handlers'
-import { fetchAnswering, removeAllTabs, until } from '#tests/helpers/components/app-shell'
+import { fetchAnswering, removeAllTabs, until } from '#tests/helpers/components/app/shell'
 
 // Before the globals' own hook: closing a tab cancels the frames it waits for.
 afterEach(removeAllTabs)

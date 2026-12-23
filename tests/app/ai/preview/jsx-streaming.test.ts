@@ -6,13 +6,13 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 import type { EditorStore } from '@/app/editor/session'
 import { presenceByPage } from '@/app/presence/registry'
 
-import { byTestId, waitFor } from '#tests/helpers/components/chat-panel'
+import { byTestId, waitFor } from '#tests/helpers/components/chat/panel'
 import {
   documentState,
   previewKey,
   storeWithCanvas,
   useStreamingChat
-} from '#tests/helpers/components/chat-render-run'
+} from '#tests/helpers/components/chat/render-run'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 
 beforeAll(installDom)

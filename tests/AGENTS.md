@@ -5,6 +5,7 @@
 ## Placement
 
 - Package-local tests mirror source domains under `packages/<owner>/tests/`; central app tests mirror `src/app/**` under `tests/app/`; `tests/integration/` requires a genuinely cross-owner contract; E2E under `tests/e2e/` follows user workflows; native and Figma acceptance are explicit exceptions.
+- The runner gives each file of the `app` shard a fresh global (`bun test --parallel`): app tests install pages and stand-ins into globals, and CI runs files in another order than a local run does. A test there never relies on what an earlier file left.
 - `tools/dev/unit-tests/src/shards.ts` lists each owner's canonical home; a unit test anywhere else under `tests/` belongs to no shard and fails the shard map's test (`tools/dev/unit-tests/tests/shards.test.ts`).
 - Address a package's source by `#<pkg>/*` and its own helpers by `#<pkg>-tests/*` (`#core-tests/*`, `#fig-tests/*`); never drill with `../../`. Registering a new alias means `imports` in the package manifest and `PACKAGE_ALIASES`/`PACKAGE_ALIAS_OWNERS` in `tools/checks/architecture/src/steiger-rules/support.ts`.
 - Reach repository files, such as `tests/fixtures`, through `repoPath`/`testPath` in `tests/helpers/paths.ts`, or a package helper's `workspaceRoot()`, which finds the root by its lockfile; never climb from `import.meta` (`@open-pencil/imports/no-deep-parent-relative-paths`).

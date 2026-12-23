@@ -4,7 +4,7 @@ import {
   island,
   setSwitchBehaviour,
   startPreview
-} from '#tests/helpers/components/behaviours'
+} from '#tests/helpers/components/behaviour/behaviours'
 
 const editor = useEditorSetupWithClear('/?test&no-rulers')
 

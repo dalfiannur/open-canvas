@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'bun:te
 import { recentDocuments } from '@/app/recent-files'
 import { createHomeTab } from '@/app/tabs'
 
-import { removeAllTabs } from '#tests/helpers/components/app-shell'
+import { removeAllTabs } from '#tests/helpers/components/app/shell'
 import { HomeWindow } from '#tests/helpers/components/home'
 import { pressMouse, settleFully, wait } from '#tests/helpers/components/interact'
 import { installDom, mountInStore, uninstallDom } from '#tests/helpers/components/mount'

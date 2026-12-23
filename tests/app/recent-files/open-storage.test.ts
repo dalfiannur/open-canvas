@@ -9,13 +9,12 @@ import { StorageDocumentNotFoundError, writeStoragePreference } from '@/app/inte
 import { documentFigKey } from '@/app/integrations/storage/namespace'
 import { recentDocuments, type RecentStorageDocument } from '@/app/recent-files'
 import { openRecentDocument } from '@/app/recent-files/workspace'
-import { appCredentialServices } from '@/app/settings/credentials/app'
-import { credentialRef } from '@/app/settings/credentials/reference'
 import { toast } from '@/app/shell/ui'
 import { closeTab, createHomeTab, getActiveStore, getTabsSnapshot } from '@/app/tabs'
 
 import { settle, useAutomationHandlerGlobals } from '#tests/helpers/automation/handlers'
 import { installMemoryBucket, type MemoryBucket } from '#tests/helpers/storage/bucket'
+import { forgetBucketKeys, saveBucketKeys } from '#tests/helpers/storage/credentials'
 import { clearToasts } from '#tests/helpers/toasts'
 
 useAutomationHandlerGlobals()
@@ -36,8 +35,7 @@ beforeEach(async () => {
   const fields = { endpoint: 'https://s3.example.com', bucket: 'designs', region: 'auto' }
   for (const [field, value] of Object.entries(fields))
     writeStoragePreference('s3-compatible', field, value)
-  for (const field of ['access-key-id', 'secret-access-key'])
-    await appCredentialServices.manager.set(credentialRef('s3-compatible', field, 'default'), 'key')
+  await saveBucketKeys()
   // This device keeps the copies it downloads, so each test's document is its own.
   DOCUMENT_ID = `cancelled-open-${++uploads}`
   entry = {
@@ -55,6 +53,7 @@ beforeEach(async () => {
 
 afterEach(async () => {
   restore()
+  await forgetBucketKeys()
   recentDocuments.value = recentBefore
   for (const tab of getTabsSnapshot()) await closeTab(tab.id, 'discard')
   clearToasts()

@@ -11,7 +11,7 @@ import { appShortcuts } from '@/app/shell/keyboard/registry'
 import ChatPanel from '@/components/chat/ChatPanel.vue'
 
 import { freshInstallModelSettings } from '#tests/helpers/ai/settings'
-import { byTestId } from '#tests/helpers/components/chat-panel'
+import { byTestId } from '#tests/helpers/components/chat/panel'
 import { chooseOption, settleFully } from '#tests/helpers/components/interact'
 import {
   installDom,

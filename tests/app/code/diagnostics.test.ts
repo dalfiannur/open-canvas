@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 
-import { until } from '#tests/helpers/components/app-shell'
+import { until } from '#tests/helpers/components/app/shell'
 import {
   openCodePanel,
   replaceCode,
   useCodePanels,
   warningTexts
-} from '#tests/helpers/components/code-panel'
+} from '#tests/helpers/components/code/panel'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 
 beforeAll(installDom)

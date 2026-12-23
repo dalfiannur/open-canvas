@@ -14,7 +14,7 @@ import {
 import { settingsDialogOpen, settingsDialogSection } from '@/app/settings/dialog'
 import { toast } from '@/app/shell/ui'
 
-import { chatStoreWithCanvas } from '#tests/helpers/components/chat-panel'
+import { chatStoreWithCanvas } from '#tests/helpers/components/chat/panel'
 import { installDom, uninstallDom } from '#tests/helpers/components/mount'
 import { clearToasts } from '#tests/helpers/toasts'
 

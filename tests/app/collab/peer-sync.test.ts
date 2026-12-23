@@ -4,7 +4,7 @@ import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 
-import { until } from '#tests/helpers/components/app-shell'
+import { until } from '#tests/helpers/components/app/shell'
 import { useMemoryRooms } from '#tests/helpers/components/collab'
 
 const rooms = useMemoryRooms()

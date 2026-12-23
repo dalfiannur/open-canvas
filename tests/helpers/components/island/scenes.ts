@@ -4,7 +4,7 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 
-import { solid } from '../canvas/paints'
+import { solid } from '#tests/helpers/canvas/paints'
 
 const slot = (propertyId: string): ComponentPropertyReference[] => [
   { propertyId, field: 'SLOT_CONTENT' }

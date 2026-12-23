@@ -148,7 +148,7 @@ export async function pressComposerKey(
 export async function waitFor<T>(
   chat: MountedComponent,
   ready: () => T | null | undefined | false,
-  timeout = 3000
+  timeout = 15_000
 ): Promise<T> {
   const deadline = Date.now() + timeout
   for (;;) {

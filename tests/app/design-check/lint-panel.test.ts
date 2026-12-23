@@ -14,7 +14,7 @@ import DesignCheckPanel from '@/components/design-check/DesignCheckPanel.vue'
 import IssueMarkerTooltip from '@/components/design-check/IssueMarkerTooltip.vue'
 import PagesPanel from '@/components/PagesPanel.vue'
 
-import { installCodeDom } from '#tests/helpers/components/code-panel'
+import { installCodeDom } from '#tests/helpers/components/code/panel'
 import { mountWithCollab } from '#tests/helpers/components/collab'
 import {
   openPopup,
@@ -56,7 +56,7 @@ let previous: typeof appPreferences.value | undefined
 let tabId: string | undefined
 afterEach(async () => {
   for (const panel of mounted.splice(0)) panel.unmount()
-  if (tabId) void closeTab(tabId)
+  if (tabId) void closeTab(tabId, 'discard')
   tabId = undefined
   for (const store of stores.splice(0)) store.dispose()
   if (previous) appPreferences.value = previous

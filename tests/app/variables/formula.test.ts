@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { createEditorStore } from '@/app/editor/session/create'
 
-import { typeText } from '#tests/helpers/components/code-editor'
+import { typeText } from '#tests/helpers/components/code/editor'
 import { openPopup, pressKey, pressMouse, wait } from '#tests/helpers/components/interact'
 import { button, dialogNamed, optionTexts } from '#tests/helpers/components/query'
 import {

@@ -3,7 +3,7 @@ name: Build native contracts CI image
 on:
   workflow_dispatch:
   push:
-    branches: [master]
+    branches: [master, ci/native-wdio-probe]
     paths:
       - 'tools/ci/images/native-contracts/Dockerfile'
       - '.github/workflows/image-native-contracts.yml'

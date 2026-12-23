@@ -161,7 +161,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:
-      image: ghcr.io/dalfiannur/native-contracts-ci@sha256:943c513f0642f9281e23ff32b5052c07546b57d827cfa646ab5bd2f26e978389
+      image: ghcr.io/dalfiannur/native-contracts-ci@sha256:312cc8aee2facebe4e54b7e2cc810c48ac19217033bf206494c2c10c4bd0a629
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}

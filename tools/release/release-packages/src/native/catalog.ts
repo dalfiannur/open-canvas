@@ -2,7 +2,7 @@ import { isNightlyVersion, releaseVersionSchema } from '#release/version'
 import * as v from 'valibot'
 
 /**
- * The Linux build's environment: Ubuntu 22.04 with the libraries the bundles link and the Rust
+ * The Linux build's environment: Ubuntu 24.04 with the libraries the bundles link and the Rust
  * toolchain, pinned to the digest `image-native-release.yml` built and bundled the app in, so a
  * release downloads none of them (`tools/ci/images/native-release`).
  */
@@ -32,7 +32,7 @@ export const desktopBuilds = [
   },
   {
     target: 'x86_64-unknown-linux-gnu',
-    platform: 'ubuntu-22.04',
+    platform: 'ubuntu-24.04',
     label: 'linux-x64',
     saveBunCache: true,
     container: LINUX_RELEASE_IMAGE

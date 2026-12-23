@@ -1,8 +1,10 @@
 # syntax=docker/dockerfile:1
-# The Linux desktop release build's environment (build.yml): Ubuntu 22.04, whose glibc the .deb,
+# The Linux desktop release build's environment (build.yml): Ubuntu 24.04, whose glibc the .deb,
 # .rpm, and AppImage then run on, with the libraries the Tauri app links and the AppImage bundles,
-# and the pinned Rust toolchain, so a release downloads none of them.
-FROM ubuntu:22.04@sha256:076e7bf82319619f28dd0aa9c02ab34b055ad37100395b4f49a2ffba04fb5e11
+# and the pinned Rust toolchain, so a release downloads none of them. Not an older Ubuntu: the
+# AppImage must bundle WebKitGTK 2.52 or later, the first to read the IndexedDB format newer
+# builds write, and 22.04 stays on 2.50.
+FROM ubuntu:24.04@sha256:561618e2c15bf2397621dd04f96926663a3b5616c189cf7e38db7e82f5c538ea
 
 ARG DEBIAN_FRONTEND=noninteractive
 # The channel rust-toolchain.toml pins; bun run check:dockerfiles fails when they differ.

@@ -14,7 +14,7 @@ Open Canvas is an independent fork of [OpenPencil](https://github.com/open-penci
 
 ## Installation
 
-Download an installer from the [releases page](https://github.com/dalfiannur/open-canvas/releases): `.AppImage`, `.deb`, or `.rpm` for Linux, `-setup.exe` for Windows. Requires Windows 10 or later, or Linux with WebKitGTK 2.40+.
+Download an installer from the [releases page](https://github.com/dalfiannur/open-canvas/releases): `.AppImage`, `.deb`, or `.rpm` for Linux, `-setup.exe` for Windows. Requires Windows 10 or later, or Linux with glibc 2.39 or later (Ubuntu 24.04, Debian 13, Fedora 40) and, for the `.deb` and `.rpm`, WebKitGTK 2.40+.
 
 Official builds send no pings, usage stats, or error reports.
 

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { classifyAsset, filesFor } from '#docs-config/theme/landing/download/releases'
 import { chromiumAssets, chromiumTargets } from '#release/chromium/catalog'
-import { desktopAssets, desktopTargets } from '#release/native/catalog'
+import { desktopAssets, desktopTargets, MACOS_TARGETS } from '#release/native/catalog'
 
 const VERSION = '0.15.0'
 
@@ -10,7 +10,9 @@ function asset(name: string) {
   return { name, url: `https://example.com/${name}`, size: 1 }
 }
 
-const published = desktopTargets.flatMap((target) => desktopAssets(target, VERSION))
+// Releases built here carry no macOS files, but the page lists those of releases that do.
+const targets = [...MACOS_TARGETS, ...desktopTargets]
+const published = targets.flatMap((target) => desktopAssets(target, VERSION))
 
 test('the download page lists every installer a release publishes', () => {
   const installers = published.filter((file) => !file.name.endsWith('.app.tar.gz'))
@@ -29,9 +31,7 @@ test('the download page lists every installer a release publishes', () => {
 })
 
 test('the download page lists every installer a nightly publishes', () => {
-  const nightly = desktopTargets.flatMap((target) =>
-    desktopAssets(target, '0.18.0-nightly.20261123')
-  )
+  const nightly = targets.flatMap((target) => desktopAssets(target, '0.18.0-nightly.20261123'))
   const installers = nightly.filter((file) => !file.name.endsWith('.app.tar.gz'))
   const files = installers.map((file) => classifyAsset(asset(file.name)))
   expect(files.map((file) => file && `${file.platform}/${file.arch}/${file.format}`)).toEqual([

@@ -110,7 +110,6 @@ export function useAppMenu() {
     'open-tour': 'openTour',
     diagnostics: 'diagnostics',
     'report-problem': 'reportProblem',
-    'support-openpencil': 'supportOpenPencil',
     'help-docs': 'documentation',
     'help-shortcuts': 'keyboardShortcuts',
     'help-whats-new': 'whatsNew',

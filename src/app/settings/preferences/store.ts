@@ -91,14 +91,6 @@ export interface SharingPreferences {
 export const AI_SETUP_STATES = ['pending', 'done'] as const
 export type AISetupState = (typeof AI_SETUP_STATES)[number]
 
-/**
- * When the donation question may show again, as a time in milliseconds; `null` before it was ever
- * due. Builds before campaigns kept it; the campaigns carry it over once and clear it.
- */
-export interface DonationPreferences {
-  promptAfter: number | null
-}
-
 /** What one campaign was answered with, as times in milliseconds, kept on the device. */
 export interface CampaignRecordPreferences {
   /** When the person chose Not now or closed it. */
@@ -218,7 +210,6 @@ export interface AppPreferences {
     aiSetup: AISetupState
   }
   sharing: SharingPreferences
-  donation: DonationPreferences
   campaigns: CampaignPreferences
   notifications: NotificationPreferences
   updates: UpdatePreferences
@@ -263,7 +254,6 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
   toolbarDock: { ...DEFAULT_TOOLBAR_DOCK },
   onboarding: { aiSetup: 'pending' },
   sharing: { dailyPing: true, usageStats: 'unset' },
-  donation: { promptAfter: null },
   campaigns: { installedAt: null, lastPromptAt: null, records: {} },
   notifications: {
     agentNeedsInput: true,
@@ -382,12 +372,6 @@ const appPreferencesSchema = section({
     dailyPing: v.fallback(v.boolean(), defaults.sharing.dailyPing),
     usageStats: v.fallback(v.picklist(USAGE_STATS_CONSENTS), defaults.sharing.usageStats)
   }),
-  donation: section({
-    promptAfter: v.fallback(
-      v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0))),
-      defaults.donation.promptAfter
-    )
-  }),
   campaigns: section({
     installedAt: v.fallback(v.nullable(timeSchema), defaults.campaigns.installedAt),
     lastPromptAt: v.fallback(v.nullable(timeSchema), defaults.campaigns.lastPromptAt),
@@ -474,13 +458,6 @@ export function updateSharingPreferences(changes: Partial<SharingPreferences>): 
   appPreferences.value = {
     ...stored(),
     sharing: { ...stored().sharing, ...changes }
-  }
-}
-
-export function updateDonationPreferences(changes: Partial<DonationPreferences>): void {
-  appPreferences.value = {
-    ...stored(),
-    donation: { ...stored().donation, ...changes }
   }
 }
 

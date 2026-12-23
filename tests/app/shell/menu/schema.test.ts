@@ -68,8 +68,7 @@ describe('APP_MENU_SCHEMA', () => {
       'report-problem',
       'diagnostics',
       'help-community',
-      'help-github',
-      'support-openpencil'
+      'help-github'
     ])
   })
 
@@ -104,8 +103,7 @@ describe('APP_MENU_SCHEMA', () => {
       'report-problem',
       'diagnostics',
       'help-community',
-      'help-github',
-      'support-openpencil'
+      'help-github'
     ])
     const fileMenu = APP_MENU_SCHEMA.find((group) => group.label === 'File')
     const fileIds = (fileMenu ? actionItems(fileMenu.items) : []).map((entry) =>

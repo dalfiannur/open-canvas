@@ -206,7 +206,6 @@ ja:menu.exportSelectionAsPNG
 ja:menu.exportSelectionAsDrawIO
 ja:menu.exportSelectionAsPPTX
 ja:menu.exportSelectionAsSVG
-ja:menu.supportOpenPencil
 ja:menu.community
 ja:menu.documentation
 ja:menu.github
@@ -456,7 +455,6 @@ zh-cn:menu.exportSelectionAsPNG
 zh-cn:menu.exportSelectionAsDrawIO
 zh-cn:menu.exportSelectionAsPPTX
 zh-cn:menu.exportSelectionAsSVG
-zh-cn:menu.supportOpenPencil
 zh-cn:menu.community
 zh-cn:menu.documentation
 zh-cn:menu.github
@@ -647,8 +645,6 @@ ja:diagnostics.reportErrorDescription
 ja:diagnostics.reportPanic
 ja:diagnostics.reportProblemDescription
 ja:diagnostics.reportUnexpectedError
-ja:diagnostics.supportDescription
-ja:diagnostics.supportTitle
 zh-cn:ai.skillsDescription
 zh-cn:ai.notificationsHint
 zh-cn:ai.notificationsAllowHint
@@ -679,8 +675,6 @@ zh-cn:diagnostics.reportErrorDescription
 zh-cn:diagnostics.reportPanic
 zh-cn:diagnostics.reportProblemDescription
 zh-cn:diagnostics.reportUnexpectedError
-zh-cn:diagnostics.supportDescription
-zh-cn:diagnostics.supportTitle
 ja:email.openCloud
 ja:email.footer
 ja:email.documentInvitationView

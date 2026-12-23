@@ -16,7 +16,6 @@ export const menuMessageDefaults = {
   openTour: 'Open the Tour',
   diagnostics: 'Diagnostics…',
   reportProblem: 'Report a problem…',
-  supportOpenPencil: 'Support OpenPencil…',
   documentation: 'Open Canvas documentation',
   keyboardShortcuts: 'Keyboard shortcuts',
   whatsNew: 'What’s new',

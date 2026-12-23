@@ -836,11 +836,6 @@
       {
         "id": "help-github",
         "label": "Open Canvas on GitHub"
-      },
-      {
-        "id": "support-openpencil",
-        "label": "Support OpenPencil…",
-        "feature": "donation"
       }
     ]
   }

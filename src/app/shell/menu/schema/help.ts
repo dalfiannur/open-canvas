@@ -61,13 +61,6 @@ export const HELP_MENU: AppMenuGroupSchema = {
       label: 'Open Canvas on GitHub',
       handler: 'shell',
       palette: { keywords: ['github', 'source', 'code', 'repository'] }
-    },
-    {
-      id: 'support-openpencil',
-      feature: 'donation',
-      label: 'Support OpenPencil…',
-      handler: 'shell',
-      palette: { keywords: ['donate', 'donation', 'sponsor', 'fund', 'tip'] }
     }
   ]
 }

@@ -198,12 +198,6 @@ Open Canvas is the alternative: open source (MIT), local-first, reads .fig files
 
 See the [roadmap](https://openpencil.dev/development/roadmap) for product direction and current Figma compatibility gaps.
 
-## Support
-
-OpenPencil is free and open source, built full-time without investors. Donations decide how long that can continue and how fast it moves: they pay for the AI models, API tokens, and servers it is built and run with. Monthly support helps most, because it makes the work plannable.
-
-**[Support OpenPencil on Ko-fi →](https://ko-fi.com/dannote)**
-
 ## Contributing
 
 ```sh

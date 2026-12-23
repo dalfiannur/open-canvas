@@ -4,7 +4,6 @@ import { computed, watch } from 'vue'
 import { resolveEditorProfile } from '@open-pencil/core'
 
 import { isCloudBinding } from '@/app/cloud/integration'
-import { DONATION_URL } from '@/app/donation'
 import { useEditorStore } from '@/app/editor/active-store'
 import { showsDocument } from '@/app/tabs'
 import { canSelfUpdate } from '@/app/tauri/capabilities'
@@ -21,7 +20,6 @@ const available: Record<AppMenuFeature, () => boolean> = {
   'local-file': () => store.hasWritableSource() && !store.getStorageBinding(),
   // Version history lives on the Cloud server that keeps the document.
   'cloud-document': () => isCloudBinding(store.getStorageBinding()),
-  donation: () => DONATION_URL !== null,
   // The browser and packages a store or package manager updates have no updater to open.
   'self-update': () => canSelfUpdate(),
   // A deck moves slide by slide from its filmstrip, so it has no minimap to show or hide.

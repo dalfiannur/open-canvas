@@ -6,23 +6,20 @@ import { toRaw } from 'vue'
 import { campaignSchema, type Campaign } from '@open-pencil/feedback/contract'
 
 import {
+  actOnCampaign,
   campaignNote,
   campaigns,
-  campaignsFor,
   dismissCampaign,
   offerCampaignPrompt,
   promptCampaign,
   promptedThisLaunch,
-  recordCampaignAction,
   startCampaignClock
 } from '@/app/campaigns'
 import { receiveCampaigns } from '@/app/campaigns/served'
 import { appPreferences, DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'
 
 const DAY = 24 * 60 * 60 * 1000
-const URL = 'https://ko-fi.com/openpencil'
 const FIRST_RUN = Date.UTC(2026, 10, 3)
-const OWN = campaignsFor([], URL)
 
 /** A new launch: the prompt has not shown, and nothing is on screen. */
 function launch() {
@@ -30,7 +27,7 @@ function launch() {
   promptCampaign.value = null
 }
 
-async function promptAt(now: number, available = OWN) {
+async function promptAt(now: number, available: Campaign[]) {
   launch()
   await offerCampaignPrompt(now, available)
   return promptCampaign.value?.id ?? null
@@ -53,58 +50,35 @@ beforeEach(() => {
 })
 
 describe('campaigns in the app', () => {
-  test('a build without a donation page has no donation ask of its own', () => {
-    expect(campaignsFor([], null)).toEqual([])
-    expect(OWN.map((campaign) => campaign.id)).toEqual(['donation'])
-  })
-
-  test('the donation ask waits three days after the first run', async () => {
+  test('Not now keeps a campaign away until it repeats, and its action for longer', async () => {
     startCampaignClock(FIRST_RUN)
-    expect(await promptAt(FIRST_RUN + 3 * DAY - 1)).toBeNull()
-    expect(await promptAt(FIRST_RUN + 3 * DAY)).toBe('donation')
-  })
-
-  test('Not now keeps it away two weeks, and Donate, from anywhere, a year', async () => {
-    startCampaignClock(FIRST_RUN)
+    const offer = served({ timing: { repeatAfterDays: 14, afterActionDays: 365 } })
     const shown = FIRST_RUN + 3 * DAY
-    await promptAt(shown)
-    const ask = promptCampaign.value
-    if (!ask) throw new Error('The donation ask shows')
-    dismissCampaign(ask, 'prompt', shown)
+    await promptAt(shown, [offer])
+    dismissCampaign(offer, 'prompt', shown)
     expect(promptCampaign.value).toBeNull()
-    expect(await promptAt(shown + 14 * DAY - 1)).toBeNull()
-    expect(await promptAt(shown + 14 * DAY)).toBe('donation')
+    expect(await promptAt(shown + 14 * DAY - 1, [offer])).toBeNull()
+    expect(await promptAt(shown + 14 * DAY, [offer])).toBe('try-cloud')
 
-    const donated = shown + 14 * DAY
-    recordCampaignAction('donation', donated)
-    expect(await promptAt(donated + 364 * DAY)).toBeNull()
-    expect(await promptAt(donated + 365 * DAY)).toBe('donation')
-  })
-
-  test('carries the clock of builds before campaigns over, then clears it', async () => {
-    const due = FIRST_RUN + 20 * DAY
-    appPreferences.value.donation.promptAfter = due
-    expect(await promptAt(due - 1)).toBeNull()
-    expect(appPreferences.value.donation.promptAfter).toBeNull()
-    expect(await promptAt(due)).toBe('donation')
+    const acted = shown + 14 * DAY
+    actOnCampaign(offer, 'prompt', offer.content.en, acted)
+    expect(promptCampaign.value).toBeNull()
+    expect(await promptAt(acted + 364 * DAY, [offer])).toBeNull()
+    expect(await promptAt(acted + 365 * DAY, [offer])).toBe('try-cloud')
   })
 
   test('shows one prompt a launch, and a week passes between prompts', async () => {
     startCampaignClock(FIRST_RUN)
     const cloud = served({ priority: 1 })
-    const both = [...OWN, cloud]
+    const release = served({ id: 'release', kind: 'release' })
+    const both = [release, cloud]
     const now = FIRST_RUN + 10 * DAY
     expect(await promptAt(now, both)).toBe('try-cloud')
     // The same launch shows nothing more.
     await offerCampaignPrompt(now, both)
     expect(promptCampaign.value?.id).toBe('try-cloud')
-    expect(await promptAt(now + 7 * DAY - 1, OWN)).toBeNull()
-    expect(await promptAt(now + 7 * DAY, OWN)).toBe('donation')
-  })
-
-  test('a served campaign with the donation ask’s ID replaces it', () => {
-    const replacement = served({ id: 'donation', kind: 'donation' })
-    expect(campaignsFor([replacement], URL)).toEqual([replacement])
+    expect(await promptAt(now + 7 * DAY - 1, [release])).toBeNull()
+    expect(await promptAt(now + 7 * DAY, [release])).toBe('release')
   })
 
   test('shows served campaigns only while the daily ping is on', () => {
@@ -118,19 +92,21 @@ describe('campaigns in the app', () => {
   test('two offers at once show one prompt', async () => {
     startCampaignClock(FIRST_RUN)
     const now = FIRST_RUN + 10 * DAY
-    await Promise.all([offerCampaignPrompt(now, [served({})]), offerCampaignPrompt(now, OWN)])
+    await Promise.all([
+      offerCampaignPrompt(now, [served({})]),
+      offerCampaignPrompt(now, [served({ id: 'release', kind: 'release' })])
+    ])
     expect(promptCampaign.value?.id).toBe('try-cloud')
   })
 
   test('keeps the preferences plain, so they can be cloned and saved', async () => {
     startCampaignClock(FIRST_RUN)
     const shown = FIRST_RUN + 3 * DAY
-    await promptAt(shown)
-    const ask = promptCampaign.value
-    if (!ask) throw new Error('The donation ask shows')
-    dismissCampaign(ask, 'prompt', shown)
-    recordCampaignAction('other', shown)
-    await promptAt(shown + 30 * DAY)
+    const offer = served({})
+    await promptAt(shown, [offer])
+    dismissCampaign(offer, 'prompt', shown)
+    dismissCampaign(served({ id: 'release', kind: 'release' }), 'prompt', shown)
+    await promptAt(shown + 30 * DAY, [offer])
     expect(() => structuredClone(toRaw(appPreferences.value))).not.toThrow()
   })
 
@@ -138,9 +114,9 @@ describe('campaigns in the app', () => {
     startCampaignClock(FIRST_RUN)
     const now = FIRST_RUN + 10 * DAY
     const note = served({ id: 'cloud-models', placement: 'settings-models' })
-    const available = [...OWN, note]
+    const available = [served({}), note]
     await offerCampaignPrompt(now, available)
-    expect(promptCampaign.value?.id).toBe('donation')
+    expect(promptCampaign.value?.id).toBe('try-cloud')
 
     expect((await campaignNote('settings-models', now, available))?.id).toBe('cloud-models')
     expect(await campaignNote('settings-cloud', now, available)).toBeNull()
@@ -149,11 +125,5 @@ describe('campaigns in the app', () => {
     expect((await campaignNote('settings-models', now + 31 * DAY, available))?.id).toBe(
       'cloud-models'
     )
-  })
-
-  test("a note never shows the app's own campaigns", async () => {
-    startCampaignClock(FIRST_RUN)
-    const own = OWN.map((campaign) => ({ ...campaign, placement: 'share' }))
-    expect(await campaignNote('share', FIRST_RUN + 10 * DAY, own)).toBeNull()
   })
 })

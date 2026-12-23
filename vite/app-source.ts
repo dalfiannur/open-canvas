@@ -10,7 +10,6 @@ import { openPencil } from '@open-pencil/core/node/vite'
 
 import rootManifest from '../package.json' with { type: 'json' }
 import { createOpenPencilAliases } from './aliases.ts'
-import { donationDefine } from './funding.ts'
 import { aiIconCollection } from './icons.ts'
 import { inlineScriptPlugin } from './inline-script.ts'
 
@@ -64,7 +63,6 @@ export function appSourceConfig(): AppSourceConfig {
     alias: [...createOpenPencilAliases(REPO_ROOT)],
     define: {
       __OPENPENCIL_APP_VERSION__: JSON.stringify(rootManifest.version),
-      ...donationDefine(REPO_ROOT),
       __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__: JSON.stringify(''),
       __OPENPENCIL_LOCAL_AUTOMATION_URL__: JSON.stringify(''),
       __OPENPENCIL_LOCAL_AUTOMATION_HTTP_URL__: JSON.stringify('')

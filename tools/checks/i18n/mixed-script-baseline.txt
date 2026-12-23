@@ -6,10 +6,7 @@ ja:ai.aiSetupAccessChatGPT
 ja:ai.aiSetupAccessServerDescription
 ja:ai.aiSetupAgentAdapterMismatch
 ja:ai.aiSetupAgentDescription
-ja:ai.aiSetupAgentInstallMCP
-ja:ai.aiSetupAgentMCP
 ja:ai.aiSetupAgentMCPInstall
-ja:ai.aiSetupAgentMCPStartFailed
 ja:ai.aiSetupAgentNeedsAdapter
 ja:ai.aiSetupAgentNeedsAdmin
 ja:ai.aiSetupAgentNeedsNpm
@@ -17,8 +14,6 @@ ja:ai.aiSetupAgentPromptHint
 ja:ai.aiSetupAgentTools
 ja:ai.aiSetupAgentToolsFailed
 ja:ai.aiSetupAgentToolsHint
-ja:ai.aiSetupAgentToolsInstallMCP
-ja:ai.aiSetupAgentToolsUpdateMCP
 ja:ai.aiSetupChatGPTCallbackCancelled
 ja:ai.aiSetupChatGPTCallbackSignedIn
 ja:ai.aiSetupChatGPTCallbackStale
@@ -58,7 +53,6 @@ ja:ai.aiSetupPiCompanion
 ja:ai.aiSetupPiModel
 ja:ai.aiSetupPiNoModel
 ja:ai.aiSetupPiSignIn
-ja:ai.aiSetupAgentUpdateMCP
 ja:ai.apiKey
 ja:ai.apiType
 ja:ai.baseURL
@@ -85,7 +79,6 @@ ja:ai.modelRoleDesignDescription
 ja:ai.provider
 ja:ai.chatPiCompanionMissing
 ja:ai.chatPiCompanionOutdated
-ja:ai.chatMCPOutdated
 ja:ai.chatPiSignIn
 ja:ai.chatPiModel
 ja:ai.piModelHint
@@ -118,8 +111,6 @@ ja:automation.enableConnection
 ja:automation.localServerDesktopOnly
 ja:automation.mcpFailureExited
 ja:automation.mcpFailureMalformed
-ja:automation.mcpFailureNotInstalled
-ja:automation.mcpFailureNotInstalledHint
 ja:automation.mcpFailureOutdated
 ja:automation.mcpFailureOutdatedHint
 ja:automation.mcpFailurePermission
@@ -260,10 +251,7 @@ zh-cn:ai.aiSetupAccessChatGPT
 zh-cn:ai.aiSetupAccessServerDescription
 zh-cn:ai.aiSetupAgentAdapterMismatch
 zh-cn:ai.aiSetupAgentDescription
-zh-cn:ai.aiSetupAgentInstallMCP
-zh-cn:ai.aiSetupAgentMCP
 zh-cn:ai.aiSetupAgentMCPInstall
-zh-cn:ai.aiSetupAgentMCPStartFailed
 zh-cn:ai.aiSetupAgentNeedsAdapter
 zh-cn:ai.aiSetupAgentNeedsAdmin
 zh-cn:ai.aiSetupAgentNeedsNpm
@@ -271,8 +259,6 @@ zh-cn:ai.aiSetupAgentPromptHint
 zh-cn:ai.aiSetupAgentTools
 zh-cn:ai.aiSetupAgentToolsFailed
 zh-cn:ai.aiSetupAgentToolsHint
-zh-cn:ai.aiSetupAgentToolsInstallMCP
-zh-cn:ai.aiSetupAgentToolsUpdateMCP
 zh-cn:ai.aiSetupChatGPTCallbackCancelled
 zh-cn:ai.aiSetupChatGPTCallbackSignedIn
 zh-cn:ai.aiSetupChatGPTCallbackStale
@@ -312,7 +298,6 @@ zh-cn:ai.aiSetupPiCompanion
 zh-cn:ai.aiSetupPiModel
 zh-cn:ai.aiSetupPiNoModel
 zh-cn:ai.aiSetupPiSignIn
-zh-cn:ai.aiSetupAgentUpdateMCP
 ja:variables/panel.copyAsCSS
 ja:variables/panel.copyAsTailwindTheme
 ja:variables/panel.copyAsDesignMarkdown
@@ -342,7 +327,6 @@ zh-cn:ai.modelRoleDesignDescription
 zh-cn:ai.provider
 zh-cn:ai.chatPiCompanionMissing
 zh-cn:ai.chatPiCompanionOutdated
-zh-cn:ai.chatMCPOutdated
 zh-cn:ai.chatPiSignIn
 zh-cn:ai.chatPiModel
 zh-cn:ai.piModelHint
@@ -375,8 +359,6 @@ zh-cn:automation.enableConnection
 zh-cn:automation.localServerDesktopOnly
 zh-cn:automation.mcpFailureExited
 zh-cn:automation.mcpFailureMalformed
-zh-cn:automation.mcpFailureNotInstalled
-zh-cn:automation.mcpFailureNotInstalledHint
 zh-cn:automation.mcpFailureOutdated
 zh-cn:automation.mcpFailureOutdatedHint
 zh-cn:automation.mcpFailurePermission

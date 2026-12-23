@@ -285,8 +285,6 @@ export const aiMessageDefaults = {
   chatPiCompanionMissing: 'Pi needs the Harness companion. Run guided setup to install it.',
   chatPiCompanionOutdated:
     'The Harness companion doesn’t match this version of OpenPencil. Run guided setup to update it.',
-  chatMCPOutdated:
-    'OpenPencil’s MCP server doesn’t match this version of OpenPencil. Run guided setup to update it.',
   chatPiSignIn:
     'Pi isn’t signed in to a provider. Run pi in a terminal and type /login, or add an AI Gateway key.',
   chatPiModel:
@@ -345,7 +343,6 @@ export const aiMessageDefaults = {
   aiSetupAgentChecking: 'Checking this computer…',
   aiSetupAgentInstalled: 'installed',
   aiSetupAgentNotFound: 'not found',
-  aiSetupAgentMCP: 'OpenPencil MCP server',
   aiSetupAgentMCPInstall:
     'Coding agents reach the canvas through OpenPencil’s MCP server. Install it with:',
   aiSetupAgentPromptHint: params(
@@ -353,8 +350,6 @@ export const aiMessageDefaults = {
   ),
   aiSetupAgentNeedsAdapter: 'installed · OpenPencil adapter missing',
   aiSetupAgentInstallAdapter: 'Install adapter',
-  aiSetupAgentInstallMCP: 'Install MCP server',
-  aiSetupAgentUpdateMCP: 'Update MCP server',
   aiSetupAgentOutdated: 'update needed',
   aiSetupAgentInstalling: 'Installing…',
   aiSetupAgentGetCLI: params('Install {agent}'),
@@ -364,8 +359,6 @@ export const aiMessageDefaults = {
     'Installing needs administrator rights, because npm keeps global packages in a protected folder. Run the command below in a terminal, or let your agent set up a folder you own.',
   aiSetupAgentInstallFailed:
     'The installation didn’t finish. Check your connection, or run the command yourself.',
-  aiSetupAgentMCPStartFailed:
-    'The MCP server is installed but didn’t start. Restart OpenPencil, then check again.',
   aiSetupAgentLookupFailed: 'Couldn’t check this computer. Try again.',
   aiSetupAgentCopyPrompt: 'Copy setup prompt',
   aiSetupAgentCheckAgain: 'Check again',
@@ -394,8 +387,6 @@ export const aiMessageDefaults = {
   ),
   aiSetupAgentToolsHint:
     'Check that OpenPencil’s MCP server is running in Settings → MCP, then press Check again.',
-  aiSetupAgentToolsInstallMCP: 'Install OpenPencil’s MCP server, then press Check again.',
-  aiSetupAgentToolsUpdateMCP: 'Update OpenPencil’s MCP server, then press Check again.',
   aiSetupAgentAdapterMismatch: params(
     'OpenPencil found {path}, another adapter it doesn’t support. Install the supported one, then remove this one or move it later on your PATH.'
   ),

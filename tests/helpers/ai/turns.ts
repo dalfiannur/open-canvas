@@ -99,7 +99,6 @@ export function useTurnTestEditor() {
           agentSetup: {
             'companion-missing': '',
             'companion-outdated': '',
-            'mcp-outdated': '',
             'pi-sign-in': '',
             'pi-model': ''
           }

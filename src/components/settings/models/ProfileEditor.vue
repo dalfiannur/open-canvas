@@ -201,7 +201,6 @@ async function remove() {
               :setup="codingAgent.state.value"
               @check="codingAgent.check()"
               @install-agent="codingAgent.install()"
-              @install-bridge="codingAgent.installBridge()"
               @sign-in="codingAgent.signIn()"
               @cancel-sign-in="codingAgent.cancelSignIn()"
               @submit-sign-in-code="codingAgent.submitSignInCode($event)"
@@ -213,7 +212,6 @@ async function remove() {
               :setup="pi.state.value"
               @check="pi.refresh()"
               @install-companion="pi.installCompanion()"
-              @install-bridge="pi.installBridge()"
             />
           </div>
 

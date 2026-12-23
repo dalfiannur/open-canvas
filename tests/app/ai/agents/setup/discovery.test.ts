@@ -13,7 +13,6 @@ import {
 import type { AgentLookup } from '@/app/ai/agents/setup/native'
 import { AgentNotInstalledError } from '@/app/ai/agents/setup/readiness'
 const COMPANION_PACKAGES: Record<string, string> = {
-  'openpencil-mcp-http': '@open-pencil/mcp',
   'openpencil-harness': '@open-pencil/harness'
 }
 
@@ -31,120 +30,27 @@ function lookup(...commands: string[]): AgentLookup {
 }
 
 describe('local agent discovery', () => {
-  test('installs the canvas companion once, discovers it, and restarts the bridge', async () => {
-    let installed = false
-    const pending = createDeferred<undefined>()
-    const installBridge = mock(async () => {
-      await pending.promise
-      installed = true
-    })
-    const restartBridge = mock(async () => undefined)
-    const discovery = createAgentDiscovery({
-      enabled: true,
-      lookup: async () => lookup('gemini', 'npm', ...(installed ? ['openpencil-mcp-http'] : [])),
-      install: async () => undefined,
-      installBridge,
-      restartBridge
-    })
-    await discovery.refresh()
-    expect(installBridge).not.toHaveBeenCalled()
-    const setup = discovery.setupCanvasBridge()
-    await discovery.setupCanvasBridge()
-    expect(installBridge).toHaveBeenCalledTimes(1)
-    pending.resolve(undefined)
-    await setup
-    expect(discovery.canvasBridgeAvailable.value).toBe(true)
-    expect(restartBridge).toHaveBeenCalledTimes(1)
-    expect(discovery.error.value).toBeNull()
-  })
-
-  test('updates a server installed with Bun through Bun, even without npm', async () => {
-    let version = '0.15.1'
-    const installBridge = mock(async () => {
-      version = '0.0.0-test'
-    })
-    const discovery = createAgentDiscovery({
-      enabled: true,
-      lookup: async () => ({
-        searchPath: '/home/test/.bun/bin',
-        versions: { '@open-pencil/mcp': version },
-        executables: {
-          bun: '/home/test/.bun/bin/bun',
-          'openpencil-mcp-http': '/home/test/.bun/bin/openpencil-mcp-http'
-        }
-      }),
-      install: async () => undefined,
-      installBridge,
-      restartBridge: async () => undefined
-    })
-    await discovery.refresh()
-    expect(discovery.canvasBridgeOutdated.value).toBe(true)
-    await discovery.setupCanvasBridge()
-    // npm would install beside the Bun copy, which stays first on PATH.
-    expect(installBridge).toHaveBeenCalledWith('bun')
-    expect(discovery.error.value).toBeNull()
-  })
-
-  test('installs a new server with Bun when npm would need administrator rights', async () => {
-    const installBridge = mock(async () => undefined)
-    const discovery = createAgentDiscovery({
-      enabled: true,
-      lookup: async () => ({
-        ...lookup('npm', 'bun'),
-        npmGlobalWritable: false
-      }),
-      install: async () => undefined,
-      installBridge,
-      restartBridge: async () => undefined
-    })
-    await discovery.refresh()
-    expect(discovery.canvasBridgeNeedsAdmin.value).toBe(false)
-    await discovery.setupCanvasBridge()
-    expect(installBridge).toHaveBeenCalledWith('bun')
-  })
-
   test('never runs an npm install that needs administrator rights', async () => {
-    const installBridge = mock(async () => undefined)
+    const installHarness = mock(async () => undefined)
     const install = mock(async () => undefined)
     const discovery = createAgentDiscovery({
       enabled: true,
       lookup: async () => ({ ...lookup('npm', 'claude'), npmGlobalWritable: false }),
       install,
-      installBridge,
-      restartBridge: async () => undefined
+      installHarness
     })
     await discovery.refresh()
-    expect(discovery.canvasBridgeNeedsAdmin.value).toBe(true)
+    expect(discovery.harnessNeedsAdmin.value).toBe(true)
     // Outside Windows the command an administrator runs goes through sudo.
-    expect(discovery.canvasBridgeCommand.value).toStartWith('sudo npm i -g @open-pencil/mcp@')
-    await discovery.setupCanvasBridge()
-    expect(installBridge).not.toHaveBeenCalled()
+    expect(discovery.harnessCommand.value).toStartWith('sudo npm i -g @open-pencil/harness@')
+    await discovery.setupHarness()
+    expect(installHarness).not.toHaveBeenCalled()
     expect(discovery.error.value).toBe('npm-admin')
     await discovery.install('claude-code')
     expect(install).not.toHaveBeenCalled()
     expect(discovery.error.value).toBe('npm-admin')
   })
 
-  test('retries bridge startup without reinstalling a successfully installed companion', async () => {
-    const installBridge = mock(async () => undefined)
-    const restartBridge = mock(async (): Promise<void> => {
-      throw new Error('Cannot start')
-    })
-    const discovery = createAgentDiscovery({
-      enabled: true,
-      lookup: async () => lookup('gemini', 'openpencil-mcp-http'),
-      install: async () => undefined,
-      installBridge,
-      restartBridge
-    })
-    await discovery.refresh()
-    await discovery.setupCanvasBridge()
-    expect(discovery.error.value).toBe('canvas-start')
-    restartBridge.mockImplementation(async () => undefined)
-    await discovery.setupCanvasBridge()
-    expect(installBridge).not.toHaveBeenCalled()
-    expect(discovery.error.value).toBeNull()
-  })
   test('distinguishes native CLIs, adapters, and absent agents without starting them', () => {
     const agents = detectedAgents(lookup('claude', 'codex-acp'))
     expect(agents.map((agent) => [agent.definition.id, agent.status])).toEqual([
@@ -356,74 +262,64 @@ describe('Harness companion setup', () => {
     expect(discovery.error.value).toBeNull()
   })
 
-  test('restarts a server that failed as outdated once a matching copy is installed', async () => {
+  test('updates a companion installed with Bun through Bun, even without npm', async () => {
     let version = '0.12.0'
-    let needsInstall = true
-    const restartBridge = mock(async () => {
-      needsInstall = false
+    const installHarness = mock(async () => {
+      version = '0.0.0'
     })
     const discovery = createAgentDiscovery({
       enabled: true,
       lookup: async () => ({
-        ...lookup('npm', 'openpencil-mcp-http'),
-        versions: { '@open-pencil/mcp': version }
+        searchPath: '/home/test/.bun/bin',
+        versions: { '@open-pencil/harness': version },
+        executables: {
+          bun: '/home/test/.bun/bin/bun',
+          'openpencil-harness': '/home/test/.bun/bin/openpencil-harness'
+        }
       }),
       install: async () => undefined,
-      restartBridge,
-      bridgeNeedsInstall: () => needsInstall
+      installHarness
     })
     await discovery.refresh()
-    // Still outdated: a restart would start the same old copy.
-    await discovery.restartInstalledBridge()
-    expect(restartBridge).not.toHaveBeenCalled()
-
-    // Installed by hand, outside the app.
-    version = '0.0.0'
-    await discovery.refresh(true)
-    await discovery.restartInstalledBridge()
-    expect(restartBridge).toHaveBeenCalledTimes(1)
-    // A server that started needs no further restarts.
-    await discovery.restartInstalledBridge()
-    expect(restartBridge).toHaveBeenCalledTimes(1)
+    await discovery.setupHarness()
+    // npm would install beside the Bun copy, which stays first on PATH.
+    expect(installHarness).toHaveBeenCalledWith('bun')
     expect(discovery.error.value).toBeNull()
   })
 
-  test('leaves a server alone when its failure is not one installing fixes', async () => {
-    const restartBridge = mock(async () => undefined)
+  test('installs a new companion with Bun when npm would need administrator rights', async () => {
+    const installHarness = mock(async () => undefined)
     const discovery = createAgentDiscovery({
       enabled: true,
-      lookup: async () => lookup('npm', 'openpencil-mcp-http'),
+      lookup: async () => ({ ...lookup('npm', 'bun'), npmGlobalWritable: false }),
       install: async () => undefined,
-      restartBridge,
-      bridgeNeedsInstall: () => false
+      installHarness
     })
     await discovery.refresh()
-    await discovery.restartInstalledBridge()
-    expect(restartBridge).not.toHaveBeenCalled()
+    expect(discovery.harnessNeedsAdmin.value).toBe(false)
+    await discovery.setupHarness()
+    expect(installHarness).toHaveBeenCalledWith('bun')
   })
 
   test('never updates a Bun copy through npm, which would leave it first on the path', async () => {
-    const installBridge = mock(async () => undefined)
-    const restartBridge = mock(async () => undefined)
+    const installHarness = mock(async () => undefined)
     const discovery = createAgentDiscovery({
       enabled: true,
       lookup: async () => ({
         searchPath: '/test/bin',
-        executables: { npm: '/test/bin/npm', 'openpencil-mcp-http': '/home/me/.bun/bin/mcp' },
-        versions: { '@open-pencil/mcp': '0.12.0' }
+        executables: { npm: '/test/bin/npm', 'openpencil-harness': '/home/me/.bun/bin/harness' },
+        versions: { '@open-pencil/harness': '0.12.0' }
       }),
       install: async () => undefined,
-      installBridge,
-      restartBridge
+      installHarness
     })
     await discovery.refresh()
     // The app cannot find Bun, but the person's terminal may; the command keeps Bun.
-    expect(discovery.canvasBridgeCommand.value).toStartWith('bun add -g @open-pencil/mcp@')
-    expect(discovery.canvasBridgeInstallable.value).toBe(false)
-    await discovery.setupCanvasBridge()
-    expect(installBridge).not.toHaveBeenCalled()
-    expect(restartBridge).not.toHaveBeenCalled()
-    expect(discovery.error.value).toBe('canvas-install')
+    expect(discovery.harnessCommand.value).toStartWith('bun add -g @open-pencil/harness@')
+    expect(discovery.harnessInstallable.value).toBe(false)
+    await discovery.setupHarness()
+    expect(installHarness).not.toHaveBeenCalled()
+    expect(discovery.error.value).toBe('harness-install')
   })
 
   test('needs npm and reports a failed install without raw errors', async () => {

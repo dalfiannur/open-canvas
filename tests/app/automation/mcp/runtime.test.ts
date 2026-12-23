@@ -92,14 +92,14 @@ describe('MCP runtime service', () => {
     const { service } = setup({
       spawn: async () => null,
       readHealth: async () => null,
-      getStartupFailure: () => ({ code: 'not-installed', detail: '@open-pencil/mcp@0.15.0' })
+      getStartupFailure: () => ({ code: 'port-in-use', detail: '7600' })
     })
 
     await service.start(getStore)
 
     expect(service.state.failure).toEqual({
-      code: 'not-installed',
-      detail: '@open-pencil/mcp@0.15.0'
+      code: 'port-in-use',
+      detail: '7600'
     })
   })
 

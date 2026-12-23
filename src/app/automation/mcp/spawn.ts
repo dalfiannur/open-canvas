@@ -7,9 +7,7 @@ import * as v from 'valibot'
 
 import { createDeferred } from '@open-pencil/std/async'
 import { errorMessage, toError } from '@open-pencil/std/errors'
-import { SECOND_MS } from '@open-pencil/std/timing'
 
-import { companionPackageManager, globalInstallCommand } from '@/app/ai/agents/setup/companions'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
 import { startHostProgram, type HostChild, type HostClose } from '@/app/tauri/host'
@@ -25,7 +23,6 @@ import {
   classifySpawnFailure,
   failureFromError,
   mcpFailure,
-  MCP_INSTALL_TARGET,
   MCPStartupError,
   type MCPFailure
 } from './failure'
@@ -64,23 +61,16 @@ const DEV_AUTOMATION_AUTH_TOKEN =
     : null
 const MAX_STARTUP_STDERR_LENGTH = 8_192
 
-interface MCPLookup {
-  available: boolean
-  path: string | null
-  searched: string[]
-}
 // While no app is attached, the spawned server waits this long for a register
 // or reconnect before closing itself and removing its discovery file. This
 // prevents a server that outlives a crashed/reloaded app from squatting the
 // port forever while still allowing brief renderer reloads (issue #488). The
 // desktop app passes it as `OPENPENCIL_MCP_APP_TIMEOUT_MS` (`desktop/src/host/program.rs`).
 const MCP_APP_ATTACH_TIMEOUT_MS = 30_000
-// A server started from a cold npm shim can take longer than a few seconds to answer (14.8 s on
-// a Windows VM, issue #1167). The app waits this long for it, leaving the rest of the attach
-// grace above for the app to connect once it does.
+// A cold start can take longer than a few seconds to answer (14.8 s on a Windows VM, issue
+// #1167). The app waits this long for it, leaving the rest of the attach grace above for the
+// app to connect once it does.
 const MCP_STARTUP_HEALTH_DEADLINE_MS = MCP_APP_ATTACH_TIMEOUT_MS - 10_000
-// A server killed for failing the version check exits at once; this bounds the wait for it.
-const MCP_EXIT_AFTER_KILL_MS = 2 * SECOND_MS
 
 /** Delays used while a spawned server comes up; tests shorten them. */
 export interface MCPStartupTiming {
@@ -101,8 +91,6 @@ let runtimeAutomationAuthToken: string | null = DEV_AUTOMATION_AUTH_TOKEN
 let runtimeClientToken: string | null = null
 let runtimeAutomationStartupError: Error | null = null
 let runtimeAutomationStartupFailure: MCPFailure | null = null
-// How many folders the last launch gave its server, which a server must be able to read as a list.
-let launchedFolderCount = 1
 
 /**
  * The startup failure recorded by the most recent spawn attempt. Settings uses
@@ -135,23 +123,14 @@ export function getAutomationStartupFailure(): MCPFailure | null {
   return runtimeAutomationStartupFailure
 }
 
-/** Why this app cannot use the server that answered health, judged as its launch would judge it. */
+/** Why this app cannot use a server the person runs. */
 export function automationCompatibilityFailure(health: AutomationHealth): MCPFailure | null {
   try {
-    assertCompatibleMCPVersion(health, undefined, launchedFolderCount)
+    assertCompatibleMCPVersion(health)
     return null
   } catch (error) {
     return failureFromError(error)
   }
-}
-
-function missingMCPError(searched: string[] = []): Error {
-  return new MCPStartupError(
-    `MCP automation is not installed. Install ${MCP_INSTALL_TARGET} globally with your package manager, then restart OpenPencil.`,
-    searched.length > 0
-      ? mcpFailure('not-installed', searched.join(', '))
-      : mcpFailure('not-installed')
-  )
 }
 
 function rememberStartupError(error: unknown): null {
@@ -334,9 +313,6 @@ async function confirmTrust(directories: MCPDirectory[]): Promise<MCPDirectory[]
 }
 
 async function launchMCPServer(timing: MCPStartupTiming): Promise<AutomationServerHandle | null> {
-  const lookup = await invoke<MCPLookup>('mcp_lookup')
-  if (!lookup.available) return rememberStartupError(missingMCPError(lookup.searched))
-
   const directories = mcpDirectories.value ?? [
     { path: await resolveTauriHomeDir(), trusted: false }
   ]
@@ -347,7 +323,6 @@ async function launchMCPServer(timing: MCPStartupTiming): Promise<AutomationServ
   }
   const [first] = directories
   const confirmed = await confirmTrust(directories)
-  launchedFolderCount = confirmed.length
   let startupStderr = ''
   // The tokens this launch stored, which its server's end forgets.
   let owned: EditorTokens | null = null
@@ -427,34 +402,20 @@ async function launchMCPServer(timing: MCPStartupTiming): Promise<AutomationServ
   )
 
   if (health) {
-    try {
-      // The manager that installed this copy updates it; another would install a second copy.
-      assertCompatibleMCPVersion(
-        health,
-        globalInstallCommand(MCP_INSTALL_TARGET, companionPackageManager(lookup.path)),
-        confirmed.length
-      )
-      runtimeAutomationAuthToken = tokens.appToken
-      runtimeClientToken = tokens.clientToken
-      owned = tokens
-      runtimeAutomationStartupError = null
-      runtimeAutomationStartupFailure = null
-      return {
-        disconnect: async () => {
-          await child.kill().catch((e) => {
-            console.error('[MCP] Failed to kill server:', e)
-          })
-          forgetDesktopTokens(tokens)
-        },
-        authToken: tokens.appToken,
-        managed: true
-      }
-    } catch (err) {
-      // Killing only signals the child; wait for it to exit so its port is free for the next start.
-      await child.kill().catch(() => undefined)
-      await Promise.race([childClosed, promiseTimeout(MCP_EXIT_AFTER_KILL_MS)])
-      forgetDesktopTokens(tokens)
-      throw err
+    runtimeAutomationAuthToken = tokens.appToken
+    runtimeClientToken = tokens.clientToken
+    owned = tokens
+    runtimeAutomationStartupError = null
+    runtimeAutomationStartupFailure = null
+    return {
+      disconnect: async () => {
+        await child.kill().catch((e) => {
+          console.error('[MCP] Failed to kill server:', e)
+        })
+        forgetDesktopTokens(tokens)
+      },
+      authToken: tokens.appToken,
+      managed: true
     }
   }
 

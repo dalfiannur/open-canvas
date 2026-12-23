@@ -4,9 +4,9 @@
   "version": "0.19.0-beta.1",
   "identifier": "net.dannote.open-pencil",
   "build": {
-    "beforeDevCommand": "bun run generate:icons --target desktop && bun run generate:tauri-menu && bun run dev",
+    "beforeDevCommand": "bun run generate:icons --target desktop && bun run generate:mcp-sidecar && bun run generate:tauri-menu && bun run dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "bun run generate:icons --target desktop && bun run generate:tauri-menu && bun run build",
+    "beforeBuildCommand": "bun run generate:icons --target desktop && bun run generate:mcp-sidecar && bun run generate:tauri-menu && bun run build",
     "frontendDist": "../dist"
   },
   "app": {
@@ -45,6 +45,8 @@
     "category": "GraphicsAndDesign",
     "targets": "all",
     "createUpdaterArtifacts": true,
+    "externalBin": ["binaries/openpencil-mcp-runtime"],
+    "resources": { "binaries/mcp-server/": "mcp-server/" },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

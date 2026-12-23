@@ -303,6 +303,10 @@ jobs:
       - name: Generate native brand assets
         run: bun run generate:icons --target desktop
 
+      # Tauri needs the bundled MCP server's binary for every Cargo command on the desktop crate.
+      - name: Compile the MCP server sidecar
+        run: bun run generate:mcp-sidecar
+
       - name: Compile native-test Tauri feature
         run: cargo check --manifest-path desktop/Cargo.toml --features native-test
 

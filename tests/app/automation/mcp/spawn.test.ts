@@ -23,11 +23,6 @@ import {
 const DISCOVERY_PATH = '/mock/home/.openpencil/mcp.json'
 /** The tokens the desktop app makes for the server it runs, and its port (`mcp_tokens`). */
 const DESKTOP_TOKENS = { appToken: 'app-token', clientToken: 'client-token', port: 7600 }
-const MCP_LOOKUP = {
-  available: true,
-  path: '/mock/bin/openpencil-mcp-http',
-  searched: ['/mock/bin']
-}
 
 function installDesktop(platform: string, userAgent = platform) {
   installTauriMockWindow()
@@ -49,7 +44,6 @@ function forbidHostProcesses() {
 /** Answers the commands a desktop MCP launch makes besides the host's own. */
 function desktopLaunch(tokens: unknown = DESKTOP_TOKENS, refusedTrust: string[] = []) {
   return (cmd: string) => {
-    if (cmd === 'mcp_lookup') return MCP_LOOKUP
     if (cmd === 'mcp_tokens') return tokens
     if (cmd === 'mcp_trust_directories') return refusedTrust
     if (cmd === 'plugin:path|resolve_directory') return '/mock/home'
@@ -64,8 +58,7 @@ function healthyResponse() {
     version: '0.0.0-test',
     authRequired: true,
     discoveryPath: DISCOVERY_PATH,
-    clientTokens: true,
-    rootList: true
+    clientTokens: true
   })
 }
 
@@ -159,26 +152,6 @@ describe('Tauri MCP spawning', () => {
     expect(getAutomationStartupFailure()).toMatchObject({ code: 'permission-denied' })
   })
 
-  test('retains a language-independent missing executable diagnostic', async () => {
-    installDesktop('MacIntel', 'Macintosh')
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('', { status: 404 }))
-    await mockTauriIPC((cmd) => {
-      if (cmd === 'plugin:path|resolve_directory') return '/mock/home'
-      if (cmd === 'plugin:fs|exists') return false
-      if (cmd === 'mcp_lookup')
-        return { available: false, path: null, searched: ['/usr/local/bin', '/mock/home/.bun/bin'] }
-      return null
-    })
-
-    expect(await spawnMCPIfNeeded()).toBeNull()
-    expect(getAutomationAuthToken()).rejects.toThrow('MCP automation is not installed')
-    expect(getAutomationStartupFailure()).toMatchObject({
-      code: 'not-installed',
-      // The searched directories let a report show where the app looked.
-      detail: expect.stringContaining('/mock/home/.bun/bin')
-    })
-  })
-
   test('reports an older running server as outdated with the install command for this app', async () => {
     installDesktop('MacIntel', 'Macintosh')
     forbidHostProcesses()
@@ -223,58 +196,6 @@ describe('Tauri MCP spawning', () => {
     expect(getAutomationStartupFailure()).toEqual({ code: 'outdated', detail: '0.0.0-beta.1' })
     const error = await getAutomationAuthToken().catch((reason: unknown) => reason)
     expect(String(error)).toContain('npm i -g @open-pencil/mcp@0.0.0-test')
-  })
-
-  test('reports a server of the same minor as outdated when it would read several folders as one', async () => {
-    installDesktop('MacIntel', 'Macintosh')
-    vi.spyOn(globalThis, 'fetch').mockImplementation(
-      fetchStub(async () =>
-        Response.json({ status: 'ok', version: '0.0.0-test', clientTokens: true })
-      )
-    )
-    const host = await mockHost({ otherwise: desktopLaunch() })
-    try {
-      mcpDirectories.value = [
-        { path: '/work', trusted: false },
-        { path: '/other', trusted: false }
-      ]
-      expect(await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5 })).toBeNull()
-      expect(host.calls).toContainEqual({ cmd: 'host_kill', args: { id: 1 } })
-      expect(getAutomationStartupFailure()).toEqual({ code: 'outdated', detail: '0.0.0-test' })
-      // One folder is all such a server needs to read.
-      mcpDirectories.value = [{ path: '/work', trusted: false }]
-      expect(await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5 })).not.toBeNull()
-      expect(getAutomationStartupFailure()).toBeNull()
-    } finally {
-      mcpDirectories.value = null
-    }
-  })
-
-  test('names the package manager that installed an outdated server it launched', async () => {
-    installDesktop('MacIntel', 'Macintosh')
-    let serverRuns = true
-    vi.spyOn(globalThis, 'fetch').mockImplementation(
-      fetchStub(async () => {
-        if (!serverRuns) throw new TypeError('connection refused')
-        return Response.json({ status: 'ok', version: '0.15.1', clientTokens: true })
-      })
-    )
-    const launch = desktopLaunch()
-    const host = await mockHost({
-      otherwise: (cmd) =>
-        cmd === 'mcp_lookup'
-          ? { ...MCP_LOOKUP, path: '/mock/home/.bun/bin/openpencil-mcp-http' }
-          : launch(cmd)
-    })
-
-    expect(await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5 })).toBeNull()
-    expect(host.calls).toContainEqual({ cmd: 'host_kill', args: { id: 1 } })
-    serverRuns = false
-    expect(getAutomationStartupFailure()).toEqual({ code: 'outdated', detail: '0.15.1' })
-    // npm would install a second copy behind the Bun one, which stays first on PATH.
-    const error = await getAutomationAuthToken().catch((reason: unknown) => reason)
-    expect(String(error)).toContain('bun add -g @open-pencil/mcp@0.0.0-test')
-    expect(String(error)).not.toContain('npm i -g')
   })
 
   test('starts the MCP server through the desktop app and uses the tokens it hands over', async () => {

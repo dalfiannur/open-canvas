@@ -13,15 +13,11 @@ Coding agents need the [desktop app](/download): the browser can't start program
 ## Set Up an Agent
 
 1. Install the agent's connector, as its section below shows. Claude Code and Codex need no other program.
-2. Install OpenPencil's MCP server, which gives the agent the canvas tools:
+2. Open **Settings → Models → Run guided setup** and choose the agent under **Coding agents on this computer**.
+3. Check that the agent shows as installed. **Install adapter** installs the connector for you.
+4. If the agent isn't signed in, click **Sign in**. Guided setup shows the account the agent uses, such as its plan and email.
 
-   ```sh
-   npm install -g @open-pencil/mcp
-   ```
-
-3. Open **Settings → Models → Run guided setup** and choose the agent under **Coding agents on this computer**.
-4. Check that the agent and the MCP server show as installed. **Install adapter** installs the connector for you.
-5. If the agent isn't signed in, click **Sign in**. Guided setup shows the account the agent uses, such as its plan and email.
+The MCP server that gives the agent the canvas tools is built into the app, so there's nothing else to install.
 
 **OpenPencil tools** shows whether the agent can reach the canvas tools. **Check again** looks again after you install something or sign in.
 
@@ -125,8 +121,8 @@ Pi can't read images. After Pi or OpenPencil restarts, a conversation goes on in
 ## Troubleshooting
 
 - **Not found after installing.** Apps started from the Dock or Start menu don't see every folder your terminal does. OpenPencil looks in the usual folders for npm, Bun, Volta, mise, and Homebrew. If yours is elsewhere, add it to your login shell's `PATH` and restart OpenPencil.
-- **Update needed.** The MCP server or Pi's companion doesn't match the app's version. Click the update button, or run the command guided setup shows, then **Check again**.
-- **The agent can't reach OpenPencil's tools** or can't edit the canvas. Check that the MCP server shows as installed in guided setup and is running in **Settings → MCP**. Codex skips OpenPencil's server when its own `config.toml` has a server named `open-pencil`: remove that entry.
+- **Update needed.** Pi's companion doesn't match the app's version. Click the update button, or run the command guided setup shows, then **Check again**.
+- **The agent can't reach OpenPencil's tools** or can't edit the canvas. Check that the MCP server is running in **Settings → MCP**. Codex skips OpenPencil's server when its own `config.toml` has a server named `open-pencil`: remove that entry.
 - **The agent asks you to sign in.** Click **Sign in** in guided setup, or sign in with the agent's own command, then send your message again.
 
 The agent works in a folder of its own in OpenPencil's app data, so it doesn't pick up project settings from your home folder. It still uses its own settings, such as the MCP servers and rules in `~/.codex` or `~/.claude`.

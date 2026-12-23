@@ -16,7 +16,7 @@ import AgentSetupItem from './AgentSetupItem.vue'
 import { useSetupProblemMessage } from './problem'
 
 const { setup } = defineProps<{ setup: PiSetupState }>()
-const emit = defineEmits<{ check: []; installCompanion: []; installBridge: [] }>()
+const emit = defineEmits<{ check: []; installCompanion: [] }>()
 const ai = useMessages('ai')
 const common = useMessages('common')
 const styles = tv(theme)()
@@ -30,14 +30,13 @@ function state(check: CompanionCheck): string {
   return check.ready ? ai.value.aiSetupAgentInstalled : ai.value.aiSetupAgentNotFound
 }
 
-/** The button that installs or updates a companion, while one-click installation can help. */
-function actionLabel(
-  check: CompanionCheck,
-  labels: { install: string; update: string }
-): string | undefined {
+/** The button that installs or updates the companion, while one-click installation can help. */
+function actionLabel(check: CompanionCheck): string | undefined {
   if (!check.action) return undefined
   if (check.installing) return ai.value.aiSetupAgentInstalling
-  return check.action === 'update' ? labels.update : labels.install
+  return check.action === 'update'
+    ? ai.value.aiSetupPiUpdateCompanion
+    : ai.value.aiSetupPiInstallCompanion
 }
 </script>
 
@@ -54,31 +53,12 @@ function actionLabel(
   <ul v-else :class="styles.list()">
     <AgentSetupItem
       :ready="view.companion.ready"
-      :action="
-        actionLabel(view.companion, {
-          install: ai.aiSetupPiInstallCompanion,
-          update: ai.aiSetupPiUpdateCompanion
-        })
-      "
+      :action="actionLabel(view.companion)"
       :loading="view.companion.installing"
       :disabled="view.busy"
       @action="emit('installCompanion')"
     >
       {{ ai.aiSetupPiCompanion }} · {{ state(view.companion) }}
-    </AgentSetupItem>
-    <AgentSetupItem
-      :ready="view.bridge.ready"
-      :action="
-        actionLabel(view.bridge, {
-          install: ai.aiSetupAgentInstallMCP,
-          update: ai.aiSetupAgentUpdateMCP
-        })
-      "
-      :loading="view.bridge.installing"
-      :disabled="view.busy"
-      @action="emit('installBridge')"
-    >
-      {{ ai.aiSetupAgentMCP }} · {{ state(view.bridge) }}
     </AgentSetupItem>
     <AgentSetupItem :ready="Boolean(setup.defaultModel)">
       {{

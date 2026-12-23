@@ -36,6 +36,11 @@ export const DESKTOP_NOTICES: readonly DesktopNotices[] = [
     source: `desktop/${DESKTOP_RUST_NOTICES}`,
     bundled: 'licenses/THIRD-PARTY-NOTICES-RUST.md',
     producer: 'desktop/deny.toml'
+  },
+  {
+    source: 'desktop/generated/THIRD-PARTY-NOTICES-MCP.md',
+    bundled: 'licenses/THIRD-PARTY-NOTICES-MCP.md',
+    producer: 'tools/generate/mcp-sidecar/src/generate.ts'
   }
 ]
 

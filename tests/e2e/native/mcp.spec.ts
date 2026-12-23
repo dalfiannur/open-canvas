@@ -1,11 +1,9 @@
 import { strict as assert } from 'node:assert'
-import { readFileSync, renameSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 
 import * as v from 'valibot'
 
 import { getDiscoveryPath } from '@open-pencil/mcp/transport'
-
-import { invokeNative } from '#tests/helpers/tauri/invoke'
 
 const healthSchema = v.pipe(v.string(), v.parseJson(), v.object({ status: v.string() }))
 
@@ -14,9 +12,6 @@ const discoveryFileSchema = v.pipe(
   v.parseJson(),
   v.object({ httpPort: v.number(), authToken: v.string() })
 )
-
-const NOT_INSTALLED = 'MCP server is not installed'
-const MAX_HIDDEN_COPIES = 5
 
 async function openMCPSettings(): Promise<void> {
   // The platform shortcut is how the existing native settings spec opens Settings.
@@ -110,35 +105,12 @@ describe('native MCP server lifecycle', () => {
     )
   })
 
-  it('uses the server it resolves, or reports why it cannot', async () => {
+  it('runs the server it carries, and again after a restart', async () => {
     await browser.waitUntil(
       async () => browser.execute(() => Boolean(window.openPencil?.getStore?.())),
       { timeout: 30_000, timeoutMsg: 'OpenPencil editor did not initialize' }
     )
     await openMCPSettings()
-
-    // The app resolves the binary through the PATH it derives from the login
-    // shell, so assert what it resolved rather than injecting a fixture.
-    const lookup = await invokeNative<{ available: boolean; path: string | null }>('mcp_lookup')
-
-    if (!lookup.available || !lookup.path) {
-      // Without a global install the reason must be the install itself.
-      await waitForStatus('Error')
-      assert.equal(await mcpAlert(), NOT_INSTALLED)
-      return
-    }
-
-    // A resolvable binary either becomes healthy, or is refused with a reason.
-    await browser.waitUntil(async () => (await mcpStatus()) !== 'Starting', { timeout: 30_000 })
-    if ((await mcpStatus()) === 'Error') {
-      const detail = await mcpFailureDetail()
-      assert.match(
-        detail ?? '',
-        /requires @open-pencil\/mcp|major\.minor compatibility/,
-        `resolved ${lookup.path} but failed without a version explanation: ${detail}`
-      )
-      return
-    }
 
     await waitForStatus('Running')
     // The app keeps `OPENPENCIL_MCP_*` from the host environment away from the server, so an
@@ -152,30 +124,6 @@ describe('native MCP server lifecycle', () => {
     })
     assert.equal(health.status, 200)
     assert.equal(v.parse(healthSchema, await health.text()).status, 'ok')
-
-    // Hiding the resolved binary must report the missing install, and restoring
-    // it must recover without relaunching the app. The lookup falls through to the
-    // next copy on the PATH, such as a global install behind the workspace's own
-    // `node_modules/.bin`, so every copy it finds is hidden.
-    const hidden: { path: string; moved: string }[] = []
-    try {
-      for (
-        let found = lookup;
-        found.available && found.path && hidden.length < MAX_HIDDEN_COPIES;
-        found = await invokeNative<typeof lookup>('mcp_lookup')
-      ) {
-        const moved = `${found.path}.native-test-hidden`
-        renameSync(found.path, moved)
-        hidden.push({ path: found.path, moved })
-      }
-      await clickRestart()
-      await browser.waitUntil(async () => (await mcpAlert()) === NOT_INSTALLED, {
-        timeout: 30_000,
-        timeoutMsg: `MCP failure alert was not "${NOT_INSTALLED}" after hiding ${hidden.map((copy) => copy.path).join(', ')}`
-      })
-    } finally {
-      for (const { path, moved } of hidden.toReversed()) renameSync(moved, path)
-    }
 
     await clickRestart()
     await waitForStatus('Running')

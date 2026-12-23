@@ -94,6 +94,9 @@ jobs:
         run: bun run generate:icons --target desktop
       - name: Generate the native menu
         run: bun run generate:tauri-menu
+      # For the notices of what the bundled MCP server compiles in, the same for every target.
+      - name: Compile the MCP server sidecar for its notices
+        run: bun run generate:mcp-sidecar
       # VITE_OPENPENCIL_FEEDBACK stays unset: the ping, usage stats and error reports it turns on go
       # to the upstream project's services.
       - name: Build shared desktop frontend and package outputs
@@ -217,6 +220,9 @@ jobs:
         run: bun .pipeline/tools/release/release-packages/src/native/frontend.ts
       - name: Extract shared frontend, icons and menu
         run: tar -xf frontend.tar
+      - name: Compile the MCP server sidecar
+        shell: bash
+        run: bun run generate:mcp-sidecar --target "$RELEASE_TARGET"
       - name: Verify Node and Tauri startup
         timeout-minutes: 1
         run: node --version && node node_modules/@tauri-apps/cli/tauri.js --version

@@ -12,7 +12,7 @@ import type { AgentTurnUsage } from '@/app/ai/agents/acp/usage'
 import type { HarnessAuth } from '@/app/ai/agents/pi/process'
 import { readPiAccount } from '@/app/ai/agents/pi/settings'
 import { agentWorkspace } from '@/app/ai/agents/setup/native'
-import { AgentSetupError, assertAgentReady } from '@/app/ai/agents/setup/readiness'
+import { AgentSetupError, assertPiReady } from '@/app/ai/agents/setup/readiness'
 import { noteReplyEnded } from '@/app/ai/chat/attention'
 import { classifyAIChatError, type AIChatFailure } from '@/app/ai/chat/failure'
 import { notifyPermissionWaiting, notifyReplyEnded } from '@/app/ai/chat/notifications'
@@ -266,7 +266,6 @@ export function createChatSessionManager({
     // Awaited below; a teardown that fails first must not leave its rejection unhandled.
     starting.catch(() => undefined)
     await destroyAgentTransports()
-    await assertAgentReady('acp')
     const runtime = await starting
     const profileRuns = runtime?.kind === 'acp' && runtime.role.connection.providerID === provider
     const profileModel = profileRuns ? runtime.model : ''
@@ -306,7 +305,7 @@ export function createChatSessionManager({
     await destroyAgentTransports()
     const runtime = await createAIModelRuntime('design')
     if (runtime?.kind !== 'harness') throw new Error('The Design agent is not configured for Pi')
-    await assertAgentReady('pi')
+    await assertPiReady()
     // A saved key is an AI Gateway key; without one, Pi uses the CLI's own sign-in.
     const apiKey = await resolveModelConnectionAPIKey(runtime.role.connection.id)
     const account = apiKey ? null : await readPiAccount()

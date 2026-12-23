@@ -63,6 +63,8 @@ storybook-static/
 # UI kits' sources as their CLIs install them, by tools/generate/kits
 /.cache/kits/
 /desktop/icons/
+/desktop/binaries/
+/desktop/generated/THIRD-PARTY-NOTICES-MCP.md
 
 # Documentation build/cache output
 packages/docs/.vitepress/cache/

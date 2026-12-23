@@ -235,6 +235,35 @@ fn from_editor<R: Runtime>(
     Ok(())
 }
 
+/// The MCP server the app carries (`tools/generate/mcp-sidecar`): its runtime, which
+/// `bundle.externalBin` puts beside the app's executable, and the arguments that run the server
+/// from the app's resources with no configuration or `.env` file from anywhere else.
+fn bundled_mcp_server<R: Runtime>(app: &AppHandle<R>) -> Result<(PathBuf, Vec<String>), String> {
+    let runtime = std::env::current_exe()
+        .map_err(|e| e.to_string())?
+        .with_file_name(format!(
+            "openpencil-mcp-runtime{}",
+            std::env::consts::EXE_SUFFIX
+        ));
+    let server = app
+        .path()
+        .resource_dir()
+        .map_err(|e| e.to_string())?
+        .join("mcp-server");
+    let script = server.join("index.js");
+    for file in [&runtime, &script] {
+        if !file.is_file() {
+            return Err(format!("{} is missing from the app.", file.display()));
+        }
+    }
+    let args = vec![
+        "--no-env-file".to_owned(),
+        format!("--config={}", server.join("bunfig.toml").display()),
+        script.display().to_string(),
+    ];
+    Ok((runtime, args))
+}
+
 /// Starts a program from the table and returns its handle; what it sends arrives on `events`.
 #[tauri::command]
 pub async fn host_start<R: Runtime>(
@@ -289,9 +318,15 @@ pub async fn host_start<R: Runtime>(
     // Found here, by its full path, so a program left in the working folder never runs in its
     // place, as `cmd` would find one there first on Windows.
     // Absolute, since a relative `PATH` entry would otherwise resolve against the program's folder.
-    let executable = which::which_in(launch.program, Some(&search_path), &cwd)
-        .map_err(|_| format!("{} is not installed.", launch.program))
-        .and_then(|found| std::path::absolute(found).map_err(|e| e.to_string()))?;
+    // The MCP server ships with the app, so no program on `PATH` stands in for it.
+    let (executable, args) = if is_mcp {
+        bundled_mcp_server(&app)?
+    } else {
+        let found = which::which_in(launch.program, Some(&search_path), &cwd)
+            .map_err(|_| format!("{} is not installed.", launch.program))
+            .and_then(|found| std::path::absolute(found).map_err(|e| e.to_string()))?;
+        (found, launch.args)
+    };
     let tokens = if is_mcp {
         Some(mcp::McpTokens::generate()?)
     } else {
@@ -312,16 +347,20 @@ pub async fn host_start<R: Runtime>(
         }
     }
     // The host's environment, not the Linux AppImage's bundled search paths. The MCP server reads
-    // its settings from the environment: only the app's may reach it.
+    // its settings from the environment: only the app's may reach it, and its runtime takes none
+    // of the person's `BUN_` options, which could load code into it.
     let inherited = crate::system::env::host_env()
         .into_iter()
-        .filter(|(key, _)| !(is_mcp && key.to_string_lossy().starts_with("OPENPENCIL_MCP_")));
+        .filter(|(key, _)| {
+            let key = key.to_string_lossy();
+            !(is_mcp && (key.starts_with("OPENPENCIL_MCP_") || key.starts_with("BUN_")))
+        });
     let mut command = app
         .shell()
         .command(executable)
         .env_clear()
         .envs(inherited)
-        .args(&launch.args)
+        .args(&args)
         .env("PATH", &search_path)
         .envs(launch.env.iter().map(|(key, value)| (*key, value.as_str())))
         .set_raw_out(true);

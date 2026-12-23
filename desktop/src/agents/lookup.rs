@@ -16,17 +16,13 @@ const EXECUTABLES: &[&str] = &[
     "cursor-agent",
     "grok",
     "omp",
-    "openpencil-mcp-http",
     "openpencil-harness",
     "npm",
     "bun",
 ];
 
 // OpenPencil's own companions, whose installed version must match the app.
-const PACKAGES: &[(&str, &str)] = &[
-    ("openpencil-mcp-http", "@open-pencil/mcp"),
-    ("openpencil-harness", "@open-pencil/harness"),
-];
+const PACKAGES: &[(&str, &str)] = &[("openpencil-harness", "@open-pencil/harness")];
 
 #[derive(serde::Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -223,7 +219,7 @@ mod tests {
         let result = lookup_with(
             agent_dir.to_string_lossy().into_owned(),
             |command| match command {
-                "claude" | "npm" | "openpencil-mcp-http" => Some(agent_dir.join(command)),
+                "claude" | "npm" | "openpencil-harness" => Some(agent_dir.join(command)),
                 _ => None,
             },
             |_| Some("0.15.1".to_owned()),
@@ -236,10 +232,9 @@ mod tests {
         );
         assert_eq!(result.executables["claude-agent-acp"], None);
         assert_eq!(
-            result.versions["@open-pencil/mcp"],
+            result.versions["@open-pencil/harness"],
             Some("0.15.1".to_owned())
         );
-        assert_eq!(result.versions["@open-pencil/harness"], None);
     }
 
     #[test]

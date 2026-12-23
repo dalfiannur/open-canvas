@@ -13,15 +13,11 @@ Les agents de code nécessitent l’[app de bureau](/fr/download) : le navigate
 ## Configurer un agent
 
 1. Installez le connecteur de l’agent, comme l’indique sa section ci-dessous. Claude Code et Codex n’ont besoin d’aucun autre programme.
-2. Installez le serveur MCP d’OpenPencil, qui donne à l’agent les outils du canevas :
+2. Ouvrez **Paramètres → Modèles → Lancer la configuration guidée** et choisissez l’agent sous **Agents de code sur cet ordinateur**.
+3. Vérifiez que l’agent apparaît comme installé. **Installer l’adaptateur** installe le connecteur pour vous.
+4. Si l’agent n’est pas connecté, cliquez sur **Se connecter**. La configuration guidée affiche le compte utilisé par l’agent, par exemple son abonnement et son adresse e-mail.
 
-   ```sh
-   npm install -g @open-pencil/mcp
-   ```
-
-3. Ouvrez **Paramètres → Modèles → Lancer la configuration guidée** et choisissez l’agent sous **Agents de code sur cet ordinateur**.
-4. Vérifiez que l’agent et le serveur MCP apparaissent comme installés. **Installer l’adaptateur** installe le connecteur pour vous.
-5. Si l’agent n’est pas connecté, cliquez sur **Se connecter**. La configuration guidée affiche le compte utilisé par l’agent, par exemple son abonnement et son adresse e-mail.
+Le serveur MCP qui donne à l’agent les outils du canevas est intégré à l’app : il n’y a rien d’autre à installer.
 
 **Outils d’OpenPencil** indique si l’agent peut accéder aux outils du canevas. **Vérifier à nouveau** relance la vérification après une installation ou une connexion.
 
@@ -119,8 +115,8 @@ Pi ne sait pas lire les images. Après un redémarrage de Pi ou d’OpenPencil, 
 ## Dépannage
 
 - **Introuvable après l’installation.** Les apps lancées depuis le Dock ou le menu Démarrer ne voient pas tous les dossiers que voit votre terminal. OpenPencil cherche dans les dossiers habituels de npm, Bun, Volta, mise et Homebrew. Si le vôtre est ailleurs, ajoutez-le au `PATH` de votre shell de connexion et redémarrez OpenPencil.
-- **Mise à jour nécessaire.** Le serveur MCP ou le compagnon de Pi ne correspond pas à la version de l’app. Cliquez sur le bouton de mise à jour, ou lancez la commande affichée par la configuration guidée, puis sur **Vérifier à nouveau**.
-- **L’agent n’accède pas aux outils d’OpenPencil** ou ne peut pas modifier le canevas. Vérifiez que le serveur MCP apparaît comme installé dans la configuration guidée et qu’il tourne dans **Paramètres → MCP**. Codex ignore le serveur d’OpenPencil quand son propre `config.toml` contient un serveur nommé `open-pencil` : supprimez cette entrée.
+- **Mise à jour nécessaire.** Le compagnon de Pi ne correspond pas à la version de l’app. Cliquez sur le bouton de mise à jour, ou lancez la commande affichée par la configuration guidée, puis sur **Vérifier à nouveau**.
+- **L’agent n’accède pas aux outils d’OpenPencil** ou ne peut pas modifier le canevas. Vérifiez que le serveur MCP tourne dans **Paramètres → MCP**. Codex ignore le serveur d’OpenPencil quand son propre `config.toml` contient un serveur nommé `open-pencil` : supprimez cette entrée.
 - **L’agent vous demande de vous connecter.** Cliquez sur **Se connecter** dans la configuration guidée, ou connectez-vous avec la commande propre à l’agent, puis renvoyez votre message.
 
 L’agent travaille dans un dossier qui lui est propre, dans les données de l’app OpenPencil : il ne récupère donc pas les réglages de projet de votre dossier personnel. Il utilise toutefois ses propres réglages, comme les serveurs MCP et les règles de `~/.codex` ou `~/.claude`.

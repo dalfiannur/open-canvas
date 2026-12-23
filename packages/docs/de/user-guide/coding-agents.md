@@ -13,15 +13,11 @@ Coding-Agenten brauchen die [Desktop-App](/de/download): Der Browser kann keine 
 ## Einen Agenten einrichten
 
 1. Installiere den Connector des Agenten, wie es sein Abschnitt unten zeigt. Claude Code und Codex brauchen kein weiteres Programm.
-2. Installiere den MCP-Server von OpenPencil, der dem Agenten die Werkzeuge für die Arbeitsfläche gibt:
+2. Öffne **Einstellungen → Modelle → Geführte Einrichtung starten** und wähle den Agenten unter **Coding-Agenten auf diesem Computer**.
+3. Prüfe, ob der Agent als installiert angezeigt wird. **Adapter installieren** installiert den Connector für dich.
+4. Ist der Agent nicht angemeldet, klicke auf **Anmelden**. Die geführte Einrichtung zeigt das Konto, das der Agent verwendet, etwa seinen Tarif und seine E-Mail-Adresse.
 
-   ```sh
-   npm install -g @open-pencil/mcp
-   ```
-
-3. Öffne **Einstellungen → Modelle → Geführte Einrichtung starten** und wähle den Agenten unter **Coding-Agenten auf diesem Computer**.
-4. Prüfe, ob der Agent und der MCP-Server als installiert angezeigt werden. **Adapter installieren** installiert den Connector für dich.
-5. Ist der Agent nicht angemeldet, klicke auf **Anmelden**. Die geführte Einrichtung zeigt das Konto, das der Agent verwendet, etwa seinen Tarif und seine E-Mail-Adresse.
+Der MCP-Server, der dem Agenten die Werkzeuge für die Arbeitsfläche gibt, ist in die App eingebaut; mehr musst du nicht installieren.
 
 **OpenPencil-Werkzeuge** zeigt, ob der Agent die Werkzeuge für die Arbeitsfläche erreicht. **Erneut prüfen** sieht noch einmal nach, nachdem du etwas installiert oder dich angemeldet hast.
 
@@ -119,8 +115,8 @@ Pi kann keine Bilder lesen. Nach einem Neustart von Pi oder OpenPencil geht eine
 ## Fehlerbehebung
 
 - **Nach der Installation nicht gefunden.** Apps, die über das Dock oder das Startmenü gestartet werden, sehen nicht jeden Ordner, den dein Terminal sieht. OpenPencil sucht in den üblichen Ordnern von npm, Bun, Volta, mise und Homebrew. Liegt deiner woanders, füge ihn zum `PATH` deiner Login-Shell hinzu und starte OpenPencil neu.
-- **Aktualisierung nötig.** Der MCP-Server oder das Begleitprogramm von Pi passt nicht zur Version der App. Klicke auf den Aktualisierungs-Button oder führe den Befehl aus, den die geführte Einrichtung zeigt, und dann **Erneut prüfen**.
-- **Der Agent erreicht die Werkzeuge von OpenPencil nicht** oder kann die Arbeitsfläche nicht bearbeiten. Prüfe, ob der MCP-Server in der geführten Einrichtung als installiert angezeigt wird und unter **Einstellungen → MCP** läuft. Codex überspringt den Server von OpenPencil, wenn seine eigene `config.toml` einen Server namens `open-pencil` enthält: Entferne diesen Eintrag.
+- **Aktualisierung nötig.** Das Begleitprogramm von Pi passt nicht zur Version der App. Klicke auf den Aktualisierungs-Button oder führe den Befehl aus, den die geführte Einrichtung zeigt, und dann **Erneut prüfen**.
+- **Der Agent erreicht die Werkzeuge von OpenPencil nicht** oder kann die Arbeitsfläche nicht bearbeiten. Prüfe, ob der MCP-Server unter **Einstellungen → MCP** läuft. Codex überspringt den Server von OpenPencil, wenn seine eigene `config.toml` einen Server namens `open-pencil` enthält: Entferne diesen Eintrag.
 - **Der Agent bittet dich, dich anzumelden.** Klicke in der geführten Einrichtung auf **Anmelden** oder melde dich mit dem eigenen Befehl des Agenten an und sende deine Nachricht dann erneut.
 
 Der Agent arbeitet in einem eigenen Ordner in den App-Daten von OpenPencil, daher übernimmt er keine Projekteinstellungen aus deinem Home-Ordner. Er verwendet aber weiterhin seine eigenen Einstellungen, etwa die MCP-Server und Regeln in `~/.codex` oder `~/.claude`.

@@ -1,0 +1,1 @@
+- The desktop app carries OpenPencil's MCP server and the runtime it runs on, so agents reach the canvas without installing `@open-pencil/mcp` from npm. The installer is about 40 MB larger.

@@ -4,7 +4,6 @@ import { computed, ref, watch } from 'vue'
 import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
 import { useMessages } from '@open-pencil/vue/i18n'
 
-import { useMCPServerSetup } from '@/app/ai/agents/setup/use'
 import { restartFixesMCPFailure } from '@/app/automation/mcp/failure'
 import {
   isMCPPort,
@@ -16,7 +15,6 @@ import {
 } from '@/app/automation/mcp/preferences'
 import { localMCPAvailable, mcpRuntime } from '@/app/automation/mcp/runtime'
 import { useMCPSettings } from '@/app/automation/mcp/settings/use'
-import { needsMCPInstall } from '@/app/automation/mcp/setup-prompt'
 import { openToolAccessSettings, toolAccessCounts } from '@/app/automation/tool-access/settings/use'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
@@ -74,10 +72,6 @@ const portValid = computed(() => isMCPPort(Number(portDraft.value)))
 function commitPort() {
   if (portValid.value) mcpPort.value = Number(portDraft.value)
 }
-// Checked only while the failure is one an install fixes.
-const serverSetup = useMCPServerSetup(() =>
-  Boolean(mcpRuntime.failure && needsMCPInstall(mcpRuntime.failure))
-)
 </script>
 
 <template>
@@ -209,12 +203,9 @@ const serverSetup = useMCPServerSetup(() =>
       <MCPFailureAlert
         v-if="mcpRuntime.failure"
         :failure="mcpRuntime.failure"
-        :setup="serverSetup.state.value"
         :restarting="restarting"
         :externally-managed="mcpRuntime.externallyManaged"
-        @install="serverSetup.install"
         @restart="restart"
-        @check="serverSetup.check"
       />
     </template>
   </SettingsSection>

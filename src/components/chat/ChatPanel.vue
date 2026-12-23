@@ -99,7 +99,6 @@ const submission = useChatSubmission({
     agentSetup: {
       'companion-missing': ai.value.chatPiCompanionMissing,
       'companion-outdated': ai.value.chatPiCompanionOutdated,
-      'mcp-outdated': ai.value.chatMCPOutdated,
       'pi-sign-in': ai.value.chatPiSignIn,
       'pi-model': ai.value.chatPiModel
     }

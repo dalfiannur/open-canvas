@@ -6,7 +6,6 @@ export { AgentNotInstalledError } from './not-installed'
 export type AgentSetupProblem =
   | 'companion-missing'
   | 'companion-outdated'
-  | 'mcp-outdated'
   | 'pi-sign-in'
   | 'pi-model'
 
@@ -20,30 +19,17 @@ export class AgentSetupError extends Error {
 
 type AgentDiscovery = Pick<
   typeof agentDiscovery,
-  | 'supported'
-  | 'refresh'
-  | 'error'
-  | 'harnessAvailable'
-  | 'harnessOutdated'
-  | 'canvasBridgeOutdated'
+  'supported' | 'refresh' | 'error' | 'harnessAvailable' | 'harnessOutdated'
 >
 
 /**
- * Checks the companions an agent chat starts, so a missing or mismatched one fails with a fix
+ * Checks the Harness companion a Pi chat starts, so a missing or mismatched one fails with a fix
  * instead of an opaque process error. A failed lookup does not block the chat.
  */
-export async function assertAgentReady(
-  agent: 'acp' | 'pi',
-  discovery: AgentDiscovery = agentDiscovery
-): Promise<void> {
+export async function assertPiReady(discovery: AgentDiscovery = agentDiscovery): Promise<void> {
   if (!discovery.supported) return
   await discovery.refresh(true)
   if (discovery.error.value === 'lookup') return
-  if (agent === 'pi' && !discovery.harnessAvailable.value) {
-    throw new AgentSetupError('companion-missing')
-  }
-  if (agent === 'pi' && discovery.harnessOutdated.value) {
-    throw new AgentSetupError('companion-outdated')
-  }
-  if (discovery.canvasBridgeOutdated.value) throw new AgentSetupError('mcp-outdated')
+  if (!discovery.harnessAvailable.value) throw new AgentSetupError('companion-missing')
+  if (discovery.harnessOutdated.value) throw new AgentSetupError('companion-outdated')
 }

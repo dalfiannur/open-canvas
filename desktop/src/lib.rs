@@ -178,7 +178,6 @@ pub fn run() {
             credential_status,
             credential_store_availability,
             credential_write,
-            agents::mcp::mcp_lookup,
             agents::skills::skill_folders,
             agents::skills::project_skill_folders,
             agents::skills::skill_folder_file,

@@ -189,6 +189,9 @@ jobs:
       - name: Generate native brand assets
         run: bun run generate:icons --target desktop
 
+      - name: Compile the MCP server sidecar
+        run: bun run generate:mcp-sidecar
+
       - name: Compile native-test Tauri feature
         run: cargo check --manifest-path desktop/Cargo.toml --features native-test
 

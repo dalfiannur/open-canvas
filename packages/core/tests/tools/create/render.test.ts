@@ -9,6 +9,7 @@ import type { SceneGraph } from '@open-pencil/scene-graph'
 import { expectDefined } from '@open-pencil/test-support/assert'
 
 import { captureDocumentChange } from '#core/editor/history/document-change'
+import { CROWDED_PAGE_LAYERS } from '#core/tools/create/render'
 
 const render = expectDefined(
   ALL_TOOLS.find((tool) => tool.name === 'render'),
@@ -141,4 +142,63 @@ describe('render', () => {
     expect(editor.graph.getNode(row.id)?.childIds).toEqual([left.id, placeholder.id])
     expect(isEmptyDocumentChange(change)).toBe(true)
   })
+})
+
+describe('render on a crowded page', () => {
+  const SCREEN = '<Frame name="Screen" w={100} h={100} />'
+
+  /** A page holding `layers` layers, most of them nested in one frame. */
+  function pageWith(layers: number) {
+    const fixture = setup()
+    const { graph } = fixture.editor
+    const frame = graph.createNode('FRAME', fixture.pageId, { width: 100, height: 100 })
+    // `setup` leaves one layer on the page already, and the frame is another.
+    for (let index = 2; index < layers; index++) graph.createNode('RECTANGLE', frame.id, {})
+    return { ...fixture, frame }
+  }
+
+  test('asks for a new page once a new screen lands on a page past the limit', async () => {
+    const { figma } = pageWith(CROWDED_PAGE_LAYERS)
+
+    const response = await render.execute(figma, { jsx: SCREEN })
+
+    expect(response).toMatchObject({ notice: expect.stringContaining('create_page') })
+  })
+
+  test('says nothing while the page is within the limit', async () => {
+    const { figma } = pageWith(CROWDED_PAGE_LAYERS - 1)
+
+    const response = await render.execute(figma, { jsx: SCREEN })
+
+    expect(response).not.toHaveProperty('notice')
+  })
+
+  test('says nothing about work inside a frame or in place of a layer', async () => {
+    const { figma, frame } = pageWith(CROWDED_PAGE_LAYERS + 1)
+
+    const inside = await render.execute(figma, { jsx: SCREEN, parent_id: frame.id })
+    const replaced = await render.execute(figma, { jsx: SCREEN, replace_id: frame.id })
+
+    expect(inside).not.toHaveProperty('notice')
+    expect(replaced).not.toHaveProperty('notice')
+  })
+})
+
+test('a new page takes screens rendered into it, leaving the current page as it was', async () => {
+  const { editor, pageId, figma } = setup()
+  const createPage = expectDefined(
+    ALL_TOOLS.find((tool) => tool.name === 'create_page'),
+    'create_page tool'
+  )
+  const before = pageLayers(editor.graph, pageId)
+
+  const page = (await createPage.execute(figma, { name: 'Checkout' })) as { id: string }
+  const screen = (await render.execute(figma, {
+    jsx: '<Frame name="Cart" w={100} h={100} />',
+    parent_id: page.id
+  })) as { id: string }
+
+  expect(editor.graph.pageOf(screen.id)).toBe(page.id)
+  expect(figma.currentPageId).toBe(pageId)
+  expect(pageLayers(editor.graph, pageId)).toEqual(before)
 })

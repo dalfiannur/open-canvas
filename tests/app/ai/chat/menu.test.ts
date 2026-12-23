@@ -83,15 +83,19 @@ test('deleting a conversation asks in a confirmation dialog', async () => {
   await setAPIKey('')
   chat = await mountChat({ configured: false })
   await openPopup(chat, button(chat.root, 'Conversation history'))
-  const all = [...document.body.querySelectorAll('button')].find(
-    (candidate) => candidate.textContent?.trim() === 'All documents'
+  const all = await waitFor(chat, () =>
+    [...document.body.querySelectorAll('button')].find(
+      (candidate) => candidate.textContent?.trim() === 'All documents'
+    )
   )
-  all?.click()
-  await settleFully(chat)
-  const rows = [
-    ...document.body.querySelectorAll('[aria-label="Conversation history"] button')
-  ].map((row) => row.textContent ?? '')
-  expect(rows.some((row) => row.includes('Conversation to keep'))).toBe(true)
+  all.click()
+  // The history is read from storage after the list opens.
+  const rows = await waitFor(chat, () => {
+    const listed = [
+      ...document.body.querySelectorAll('[aria-label="Conversation history"] button')
+    ].map((row) => row.textContent ?? '')
+    return listed.some((row) => row.includes('Conversation to keep')) && listed
+  })
   expect(rows.some((row) => row.includes('Conversation to delete'))).toBe(false)
 })
 

@@ -23,6 +23,7 @@ import { button, popupEntry } from '#tests/helpers/components/query'
 import {
   installStorage,
   resetSettingsState,
+  settleUntil,
   uninstallStorage
 } from '#tests/helpers/components/settings-dialog'
 import { installMemoryBucket, type MemoryBucket } from '#tests/helpers/storage/bucket'
@@ -105,6 +106,8 @@ async function listedAfterLoad(home: MountedComponent, count: number): Promise<(
 test('an unconfigured storage workspace directs the person to Settings', async () => {
   const home = await showWorkspace()
 
+  // The workspace reads the saved connection before it knows none is configured.
+  await settleUntil(home, () => home.root.textContent.includes('Configure storage before'))
   expect(home.root.textContent).toContain('Configure storage before using this workspace.')
   expect(listed(home)).toEqual([])
   expect(bucket.requests).toEqual([])

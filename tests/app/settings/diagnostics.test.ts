@@ -47,6 +47,7 @@ import {
   pageText,
   pressButton,
   resetSettingsState,
+  settleUntil,
   settingsRow,
   spinbuttonIn,
   testId,
@@ -159,6 +160,7 @@ test('Settings exports correlated chat telemetry without conversation content', 
   const panel = await openSettings('diagnostics')
   mounted = panel
   await pressButton(panel, 'Copy diagnostics')
+  await settleUntil(panel, () => findButton('Copied') !== undefined)
   expect(findButton('Copied')).toBeDefined()
   const text = clipboard.read()
   const { environment, events } = v.parse(reportSchema, text)
@@ -254,8 +256,7 @@ test('uncaught errors are listed with their stack and can be filtered and copied
   window.dispatchEvent(new ErrorEvent('error', { error: new TypeError(message), message }))
   const panel = await openSettings('diagnostics')
   mounted = panel
-  await wait(20)
-  await settleFully(panel)
+  await settleUntil(panel, () => findButton(/Error: TypeError/) !== undefined)
 
   const events = expectDefined(
     document.querySelector<HTMLElement>('[data-slot=diagnostics-events]'),
@@ -281,6 +282,7 @@ test('uncaught errors are listed with their stack and can be filtered and copied
   expect(failure()).toBeDefined()
 
   await pressButton(panel, 'Copy diagnostics')
+  await settleUntil(panel, () => clipboard.read().includes('runtime.error'))
   expect(findButton('Copied')).toBeDefined()
   const report = v.parse(reportSchema, clipboard.read())
   const runtime = report.events.find((event) => event.name === 'runtime.error')

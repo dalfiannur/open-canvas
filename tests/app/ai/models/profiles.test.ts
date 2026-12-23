@@ -184,6 +184,8 @@ test('a key replaced in Settings is used when asking again', async () => {
   await configureChat('sk-or-expired')
   // The real transport asks OpenRouter, not the mock.
   overrideDocumentChatTransports(null)
+  // The field takes no Enter until the conversation history has loaded.
+  await waitFor(chat, () => chat?.root.querySelector('.cm-content:not([aria-disabled])'))
 
   await submitComposer(chat, 'Say hello')
   const failed = await waitFor(chat, () => toast.toasts.value.find((entry) => entry.action))

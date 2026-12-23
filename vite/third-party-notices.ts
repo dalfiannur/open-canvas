@@ -147,8 +147,14 @@ function serviceWorkerPackages(outDir: string): NoticeEntry[] {
 /** The license and notice files a package directory carries. */
 function packageNotice(directory: string, name: string): NoticeEntry {
   const manifest = readManifest(directory)
+  // Files only, such as `LICENSE` beside a `LICENSES/` folder, in a fixed order: Bun lists a
+  // directory in the filesystem's.
+  const files = readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name)
+    .toSorted(compareCodeUnits)
   const text = (pattern: RegExp) => {
-    const file = readdirSync(directory).find((entry) => pattern.test(entry))
+    const file = files.find((entry) => pattern.test(entry))
     return file ? readFileSync(join(directory, file), 'utf8') : null
   }
   return {

@@ -14,9 +14,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { parseArgs } from 'node:util'
 
-import * as v from 'valibot'
-
 import { bundledNotices } from '#vite-config/third-party-notices'
+import * as v from 'valibot'
 
 import { resolveWorkspaceRoot, runCommand } from '@open-pencil/package-artifacts-tools'
 

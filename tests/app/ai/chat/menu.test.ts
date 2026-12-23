@@ -82,7 +82,13 @@ test('deleting a conversation asks in a confirmation dialog', async () => {
   unmountChat(chat)
   await setAPIKey('')
   chat = await mountChat({ configured: false })
-  await openPopup(chat, button(chat.root, 'Conversation history'))
+  // The trigger takes no press while the history loads, which this chat does not wait for.
+  await waitFor(chat, () => {
+    const trigger = button(chat.root, 'Conversation history')
+    if (trigger.getAttribute('aria-expanded') === 'true') return true
+    if (!trigger.disabled) trigger.click()
+    return false
+  })
   const all = await waitFor(chat, () =>
     [...document.body.querySelectorAll('button')].find(
       (candidate) => candidate.textContent?.trim() === 'All documents'

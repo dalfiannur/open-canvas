@@ -1,16 +1,14 @@
 name: Build
 
 on:
-  # Tonight's nightly of master, skipped when master has not moved since the last one
-  # (tools/release/release-packages/src/nightly).
-  schedule:
-    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       tag:
         description: Existing release tag to rebuild without moving it (vX.Y.Z or vX.Y.Z-beta.N); empty for a nightly.
         required: false
         type: string
+      # Skipped when master has not moved since the last nightly
+      # (tools/release/release-packages/src/nightly).
       nightly:
         description: Build a nightly of master instead of a release.
         type: boolean
@@ -23,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: release-${{ (github.event_name == 'schedule' || inputs.nightly) && 'nightly' || inputs.tag || github.ref_name }}
+  group: release-${{ inputs.nightly && 'nightly' || inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 env:
@@ -51,7 +49,8 @@ jobs:
         name: Resolve immutable source and native matrix
         env:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
-          NIGHTLY: ${{ github.event_name == 'schedule' || inputs.nightly }}
+          NIGHTLY: ${{ inputs.nightly }}
+          PUBLISH_PACKAGES: ${{ vars.PUBLISH_PACKAGES }}
           GH_TOKEN: ${{ github.token }}
         run: bun tools/release/release-packages/src/native/resolve.ts
 
@@ -95,24 +94,18 @@ jobs:
         run: bun run generate:icons --target desktop
       - name: Generate the native menu
         run: bun run generate:tauri-menu
+      # VITE_OPENPENCIL_FEEDBACK stays unset: the ping, usage stats and error reports it turns on go
+      # to the upstream project's services.
       - name: Build shared desktop frontend and package outputs
-        env:
-          # Official releases only: lets the app send its daily ping and, with consent, usage stats.
-          VITE_OPENPENCIL_FEEDBACK: "on"
         run: bun run build
-      - name: Upload source maps for error reports
-        env:
-          POSTHOG_CLI_API_KEY: ${{ secrets.POSTHOG_CLI_API_KEY }}
-          POSTHOG_CLI_PROJECT_ID: "267806"
-          POSTHOG_CLI_HOST: https://eu.posthog.com
-        run: bun .pipeline/tools/release/release-packages/src/sourcemaps/publish.ts --archive
       # The licenses of the Rust crates compiled into shipped binaries, which their packages carry.
       - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           tool: cargo-about@0.9.3
       - name: Write third-party notices
         run: bun .pipeline/tools/release/release-packages/src/cli.ts notices
-      # A nightly publishes its packages too, so the desktop app has an MCP server of its version.
+      # Packed for the release manifest; publishing them also gives the desktop app an MCP server of
+      # its version (`PUBLISH_PACKAGES`, below).
       - name: Prepare npm packages
         run: bun .pipeline/tools/release/release-packages/src/cli.ts prepare
       - name: Pack and validate npm tarballs
@@ -137,7 +130,6 @@ jobs:
           path: |
             frontend.tar
             release-notes.md
-            OpenPencil_*_sourcemaps.tar.gz
           if-no-files-found: error
           compression-level: 0
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -309,12 +301,14 @@ jobs:
           pattern: native-*
           path: native-artifacts
       - name: Resume npm versions this tag already published
-        if: needs.plan.outputs.kind == 'release'
+        if: needs.plan.outputs.kind == 'release' && vars.PUBLISH_PACKAGES == 'true'
         run: bun .pipeline/tools/release/release-packages/src/cli.ts resume
       - name: Verify all targets, digests and updater signatures
         run: bun .pipeline/tools/release/release-packages/src/native/assemble.ts
       - name: Refuse published releases or moved tags
         if: needs.plan.outputs.kind == 'release'
+        env:
+          PUBLISH_PACKAGES: ${{ vars.PUBLISH_PACKAGES }}
         run: bun .pipeline/tools/release/release-packages/src/native/publish.ts check
       - name: Attest the complete binary set and source/workflow manifest
         id: provenance
@@ -326,11 +320,14 @@ jobs:
           ATTESTATION_BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
         run: bun .pipeline/tools/release/release-packages/src/native/attestations.ts
       # A nightly's go under the `nightly` dist-tag, before the nightly release names its version.
+      # npm and the MCP Registry stay off until the repository variable PUBLISH_PACKAGES is `true`:
+      # the `@open-pencil/*` names and `dev.openpencil/mcp` belong to the upstream project.
       - name: Publish verified npm artifacts with provenance
+        if: vars.PUBLISH_PACKAGES == 'true'
         run: bun .pipeline/tools/release/release-packages/src/cli.ts publish
       # After npm has the version the entry names; skips betas and an unset key.
       - name: List the MCP server in the MCP Registry
-        if: needs.plan.outputs.kind == 'release'
+        if: needs.plan.outputs.kind == 'release' && vars.PUBLISH_PACKAGES == 'true'
         env:
           MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
         run: bun .pipeline/tools/release/release-packages/src/mcp-registry/publish.ts

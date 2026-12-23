@@ -404,7 +404,7 @@ export const fr: LandingMessages = {
     nightly: {
       badge: 'Nightly',
       title: 'Essayez la suite',
-      lede: 'Les nightlies sont compilées chaque nuit à partir du code le plus récent : les nouveautés arrivent dès qu’elles sont prêtes.',
+      lede: 'Les nightlies sont compilées à partir du code le plus récent : les nouveautés arrivent dès qu’elles sont prêtes.',
       caveats: [
         'Une nightly ne passe pas les tests d’une version et peut casser ; sauvegardez votre travail.',
         'Vous avez déjà l’app ? Choisissez Nightly dans Paramètres → Mises à jour → Canal de mise à jour au lieu de la télécharger.',

@@ -3,12 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { classifyAsset } from '#docs-config/theme/landing/download/releases'
-import {
-  assertInjectedChunks,
-  listSourceMaps,
-  sourceMapsAssetName
-} from '#release/sourcemaps/bundle'
+import { assertInjectedChunks, listSourceMaps } from '#release/sourcemaps/bundle'
 
 const CHUNK_ID = '\n//# chunkId=849ab7be-6ab8-5c38-8851-ee4992cad3e5\n'
 
@@ -86,9 +81,4 @@ test.each([
     expect(error).toBeInstanceOf(Error)
     expect(String(error)).toMatch(message)
   })
-})
-
-test('the download page does not offer the source maps archive', () => {
-  const name = sourceMapsAssetName('0.17.0')
-  expect(classifyAsset({ name, url: `https://example.com/${name}`, size: 1 })).toBeNull()
 })

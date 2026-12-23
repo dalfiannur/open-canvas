@@ -28,7 +28,7 @@
   "checkOnStartup": "시작 시 업데이트 확인",
   "checkOnStartupDescription": "데스크톱 앱이 열린 직후 새 버전을 확인합니다. 이 옵션을 꺼도 메뉴의 ‘업데이트 확인’은 그대로 작동합니다.",
   "channel": "업데이트 채널",
-  "channelDescription": "Nightly 빌드는 매일 밤 최신 코드로 만들어지며 불안정할 수 있습니다. 안정판으로 되돌리면 다음 확인 시 현재 안정판 릴리스가 설치됩니다.",
+  "channelDescription": "Nightly 빌드는 최신 코드로 만들어지며 불안정할 수 있습니다. 안정판으로 되돌리면 다음 확인 시 현재 안정판 릴리스가 설치됩니다.",
   "channelStable": "안정판",
   "channelNightly": "Nightly"
 }

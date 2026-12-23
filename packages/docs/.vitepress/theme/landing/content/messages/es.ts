@@ -400,7 +400,7 @@ export const es: LandingMessages = {
     nightly: {
       badge: 'Nocturna',
       title: 'Prueba lo que viene',
-      lede: 'Las versiones nocturnas se compilan cada noche con el código más reciente, así que las novedades llegan en cuanto están listas.',
+      lede: 'Las versiones nocturnas se compilan con el código más reciente, así que las novedades llegan en cuanto están listas.',
       caveats: [
         'Una versión nocturna no pasa las pruebas de una versión final y puede fallar; guarda copia de tu trabajo.',
         '¿Ya tienes la app? Elige Nocturna en Ajustes → Actualizaciones → Canal de actualizaciones en lugar de descargarla.',

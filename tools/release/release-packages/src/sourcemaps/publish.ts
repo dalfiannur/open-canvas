@@ -12,15 +12,9 @@ import {
   runCommand
 } from '@open-pencil/package-artifacts-tools'
 
-import {
-  assertInjectedChunks,
-  listSourceMaps,
-  POSTHOG_RELEASE_NAME,
-  sourceMapsAssetName
-} from './bundle.ts'
+import { assertInjectedChunks, listSourceMaps, POSTHOG_RELEASE_NAME } from './bundle.ts'
 
 const POSTHOG_TIMEOUT_MS = 10 * 60_000
-const ARCHIVE_TIMEOUT_MS = 5 * 60_000
 
 const credentialsSchema = v.object({
   POSTHOG_CLI_API_KEY: v.pipe(v.string(), v.minLength(1)),
@@ -35,17 +29,14 @@ export type SourceMapsOptions = {
   dist?: string
   /** The PostHog release the chunks belong to; the app's, at the workspace version, by default. */
   release?: { name: string; version: string }
-  /** Also archive the maps as the release asset. */
-  archive?: boolean
   /** Leave the maps and their links in place, for a build whose code is never served. */
   linked?: boolean
 }
 
 /**
  * Prepares a build for error reports: injects the chunk IDs and release that PostHog symbolicates
- * stack frames by, uploads the source maps, and optionally archives them as the release asset. A
- * build that ships to people then loses its maps, so neither the web deploy nor the desktop bundle
- * carries them; a `linked` one, such as the Cloud Worker, is never served and may keep them.
+ * stack frames by, and uploads the source maps. A build that ships to people then loses its maps;
+ * a `linked` one, such as the Cloud Worker, is never served and may keep them.
  */
 export async function publishSourceMaps(root: string, options: SourceMapsOptions = {}) {
   v.parse(credentialsSchema, process.env)
@@ -72,14 +63,6 @@ export async function publishSourceMaps(root: string, options: SourceMapsOptions
   await assertInjectedChunks(dist, maps, { linked: options.linked })
   await posthog('sourcemap', 'upload', '--directory', dist, ...release)
 
-  if (options.archive) {
-    await runCommand({
-      command: 'tar',
-      args: ['-czf', join(root, sourceMapsAssetName(version)), '-C', dist, ...maps],
-      cwd: root,
-      timeoutMs: ARCHIVE_TIMEOUT_MS
-    })
-  }
   if (!options.linked) {
     await Promise.all(maps.map((map) => rm(join(dist, map))))
     if ((await listSourceMaps(dist)).length > 0) throw new Error('Source maps left in dist')
@@ -96,7 +79,6 @@ if (import.meta.main) {
         dist: { type: 'string', description: 'The build to publish, instead of the app’s dist' },
         'release-name': { type: 'string', description: 'PostHog release name, with its version' },
         'release-version': { type: 'string', description: 'PostHog release version' },
-        archive: { type: 'boolean', description: 'Also archive the maps as the release asset' },
         linked: { type: 'boolean', description: 'Keep the maps linked beside unserved code' }
       },
       async run({ args }) {
@@ -108,7 +90,6 @@ if (import.meta.main) {
         await publishSourceMaps(await resolveWorkspaceRoot(process.cwd(), args.root), {
           dist: args.dist,
           release: name && version ? { name, version } : undefined,
-          archive: args.archive,
           linked: args.linked
         })
       }

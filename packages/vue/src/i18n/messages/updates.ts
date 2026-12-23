@@ -32,7 +32,7 @@ export const updatesMessageDefaults = {
     'Looks for a new version shortly after the desktop app opens. Check for Updates in the menu still runs when this is off.',
   channel: 'Update channel',
   channelDescription:
-    'Nightly builds come from the newest code every night and can break. Switching back to Stable installs the current stable release at the next check.',
+    'Nightly builds come from the newest code and can break. Switching back to Stable installs the current stable release at the next check.',
   channelStable: 'Stable',
   channelNightly: 'Nightly'
 } as const

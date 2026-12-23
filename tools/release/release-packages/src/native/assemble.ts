@@ -2,7 +2,6 @@ import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promi
 import { join } from 'node:path'
 
 import { readReleaseNotes, releaseChangelogPath } from '#release/release-notes/read'
-import { sourceMapsAssetName } from '#release/sourcemaps/bundle'
 import { isEqual } from 'es-toolkit'
 import { decode } from 'js-base64'
 import * as v from 'valibot'
@@ -85,10 +84,6 @@ for (const [index, manifest] of manifests.entries()) {
     }
   }
 }
-
-// The frontend job archived the source maps PostHog symbolicates error reports with.
-const sourceMaps = sourceMapsAssetName(version)
-await copyFile(join(paths.root, sourceMaps), join(output, sourceMaps))
 
 const pubDate = new Date().toISOString()
 await writeFile(

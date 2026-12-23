@@ -18,9 +18,9 @@ use url::Url;
 use crate::capabilities::DesktopCapabilities;
 
 const STABLE_FEED: &str =
-    "https://github.com/open-pencil/open-pencil/releases/latest/download/latest.json";
+    "https://github.com/dalfiannur/open-canvas/releases/latest/download/latest.json";
 const NIGHTLY_FEED: &str =
-    "https://github.com/open-pencil/open-pencil/releases/download/nightly/latest.json";
+    "https://github.com/dalfiannur/open-canvas/releases/download/nightly/latest.json";
 /// How long the feed request may take. The plugin sets no timeout of its own, so a request that
 /// connects and never answers would keep the Software Update window checking forever. Downloads
 /// are not covered: the plugin gives the update it returns no timeout.

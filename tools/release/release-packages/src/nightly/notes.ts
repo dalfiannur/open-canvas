@@ -12,7 +12,7 @@ export function nightlyNotes(version: string, source: string, repository: string
   return [
     `Nightly build ${version} of [\`${source.slice(0, 10)}\`](https://github.com/${repository}/commit/${source}) on master.`,
     '',
-    'Nightlies are built every night from the newest code and can break. To go back, choose Stable in Settings → Updates → Update channel.',
+    'Nightlies are built from the newest code and can break. To go back, choose Stable in Settings → Updates → Update channel.',
     ''
   ].join('\n')
 }

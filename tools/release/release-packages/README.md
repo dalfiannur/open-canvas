@@ -29,6 +29,8 @@ The workflow leaves the GitHub Release **draft**. After successful verification,
 
 ## Artifact policy and provenance
 
+No release builds macOS for now, since signing it needs an Apple certificate this repository does not have; what follows about macOS signing and the cask applies when its builds are back in `desktopBuilds`.
+
 `native/catalog.ts` is OpenPencil's required asset/naming policy, not a replacement for Tauri artifact discovery. Collection consumes `tauri-action`'s `artifactPaths` output and refuses missing, duplicate, unexpected, empty, or escaping files. The macOS `.app` directory is ignored in favor of its required signed archive. Stable architecture-qualified macOS archive names are preserved.
 
 GitHub's default provenance identifies the **workflow execution revision**, which can differ from the tagged application source in a manual rebuild. The independently attested `release-manifest.json` records both commits, the workflow run/attempt, shared frontend digest, target file digests, and npm tarball digests. Do not describe the default workflow provenance alone as proof of the application's checked-out source. npm also emits its own provenance from the same workflow execution; the signed manifest binds its exact tarballs to the application source.

@@ -9,22 +9,13 @@ import * as v from 'valibot'
 export const LINUX_RELEASE_IMAGE =
   'ghcr.io/dalfiannur/native-release-ci@sha256:8fc4ac665a67d53eaad04bba2b97d42b388b8e8e5484d05e28ded2b25454e4ab'
 
-/** Each desktop build; `container` is the image it runs in, or empty to run on the runner itself. */
+/**
+ * Each desktop build; `container` is the image it runs in, or empty to run on the runner itself.
+ * macOS is not built: signing it needs an Apple certificate this repository does not have. Its
+ * assets stay described below; to build it again, add its two builds back here and its targets
+ * to `desktop/deny.toml`.
+ */
 export const desktopBuilds = [
-  {
-    target: 'aarch64-apple-darwin',
-    platform: 'macos-latest',
-    label: 'macos-arm64',
-    saveBunCache: true,
-    container: ''
-  },
-  {
-    target: 'x86_64-apple-darwin',
-    platform: 'macos-latest',
-    label: 'macos-x64',
-    saveBunCache: false,
-    container: ''
-  },
   {
     target: 'x86_64-pc-windows-msvc',
     platform: 'windows-latest',
@@ -50,7 +41,10 @@ export const desktopBuilds = [
 
 export const desktopTargets = desktopBuilds.map((build) => build.target)
 
-export type DesktopTarget = (typeof desktopTargets)[number]
+/** The macOS targets the catalog names assets for, though no release builds them now. */
+export const MACOS_TARGETS = ['aarch64-apple-darwin', 'x86_64-apple-darwin'] as const
+
+export type DesktopTarget = (typeof desktopTargets)[number] | (typeof MACOS_TARGETS)[number]
 
 export interface DesktopAsset {
   source: string

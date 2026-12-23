@@ -1,0 +1,1 @@
+- Releases are built for Linux and Windows. macOS is not built for now.

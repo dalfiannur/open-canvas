@@ -6,7 +6,9 @@ import { setAPIKey } from '@/app/ai/chat/storage'
 import {
   allByTestId,
   byTestId,
+  chatInAllDocuments,
   mountChat,
+  openChatHistory,
   submitComposer,
   unmountChat,
   waitFor,
@@ -45,10 +47,6 @@ async function newChat(): Promise<void> {
   await waitFor(chat, () => !button(chat.root, 'New chat').disabled)
 }
 
-async function openHistory(): Promise<void> {
-  await openPopup(chat, button(chat.root, 'Conversation history'))
-}
-
 function titles(): string[] {
   return [...document.body.querySelectorAll('[aria-label="Conversation history"] button')]
     .map((row) => row.textContent?.trim() ?? '')
@@ -67,7 +65,7 @@ test('multiple conversations preserve messages and manual titles', async () => {
   expect(chat.root.querySelector('[role=checkbox][aria-label="All chats"]')).toBeNull()
   await converse('Create the second dashboard')
 
-  await openHistory()
+  await openChatHistory(chat)
   const search = document.body.querySelector<HTMLInputElement>(
     'input[aria-label="Search conversations…"]'
   )
@@ -97,18 +95,10 @@ test('saved transcripts remain readable after reload without provider setup', as
   await setAPIKey('')
   chat = await mountChat({ configured: false })
 
-  await openHistory()
+  await openChatHistory(chat)
   // Only this document's chats are listed until the scope widens.
   expect(titles().some((title) => title.includes('A durable conversation'))).toBe(false)
-  const all = [...document.body.querySelectorAll('button')].find(
-    (candidate) => candidate.textContent?.trim() === 'All documents'
-  )
-  all?.click()
-  await settleFully(chat)
-  const saved = [...document.body.querySelectorAll('button')].find((candidate) =>
-    candidate.textContent?.includes('A durable conversation')
-  )
-  if (!saved) throw new Error('The saved conversation is not listed')
+  const saved = await chatInAllDocuments(chat, 'A durable conversation')
   saved.click()
   await waitFor(chat, () => lastUser().includes('A durable conversation'))
   expect(allByTestId(chat.root, 'chat-message-assistant').length).toBeGreaterThan(0)

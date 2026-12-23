@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { desktopAssets, desktopTargets } from '#release/native/catalog'
+import { desktopAssets, desktopTargets, MACOS_TARGETS } from '#release/native/catalog'
 
 test('a release ships the NSIS installer and the MSI, the MSI answering the platform key', () => {
   expect(
@@ -33,7 +33,7 @@ test('a nightly ships Windows through NSIS alone, which answers the platform key
 })
 
 test('a nightly names its files without the version, so their links last from night to night', () => {
-  const names = desktopTargets.flatMap((target) =>
+  const names = [...MACOS_TARGETS, ...desktopTargets].flatMap((target) =>
     desktopAssets(target, '0.17.0-nightly.20261116').map(({ name }) => name)
   )
   expect(names).toEqual([

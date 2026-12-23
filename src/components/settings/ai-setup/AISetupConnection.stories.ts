@@ -119,7 +119,7 @@ export const OpenRouterWaiting = meta.story({
 })
 export const OpenRouterVerifying = meta.story({ args: { signInStatus: 'verifying' } })
 export const OpenRouterSignedIn = meta.story({
-  args: { account: { label: 'OpenPencil', freeTier: false } },
+  args: { account: { label: 'Open Canvas', freeTier: false } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('status')).toHaveTextContent('Signed in to OpenRouter')
@@ -128,7 +128,7 @@ export const OpenRouterSignedIn = meta.story({
   }
 })
 export const OpenRouterSignedInWithoutCredits = meta.story({
-  args: { account: { label: 'OpenPencil', freeTier: true } }
+  args: { account: { label: 'Open Canvas', freeTier: true } }
 })
 export const OpenRouterPopupBlocked = meta.story({ args: { signInStatus: 'blocked' } })
 export const OpenRouterFailed = meta.story({ args: { signInStatus: 'failed' } })
@@ -214,7 +214,7 @@ export const CodingAgentSignedIn = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText(/Claude Max · ada@example\.com/)).toBeVisible()
-    await expect(canvas.getByText(/OpenPencil tools · connected/)).toBeVisible()
+    await expect(canvas.getByText(/Open Canvas tools · connected/)).toBeVisible()
     await expect(canvas.queryByRole('button', { name: 'Sign in' })).toBeNull()
   }
 })
@@ -230,15 +230,15 @@ export const CodingAgentToolsUnreachable = meta.story({
         tools: {
           connected: false,
           reason:
-            '[codex-acp] MCP server `open-pencil` was not started, because the Codex config already defines an MCP server with this name.'
+            '[codex-acp] MCP server `open-canvas` was not started, because the Codex config already defines an MCP server with this name.'
         }
       })
     })
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByText(/OpenPencil tools · not reachable/)).toBeVisible()
-    await expect(canvas.getByText(/Codex can’t reach OpenPencil’s tools/)).toBeVisible()
+    await expect(canvas.getByText(/Open Canvas tools · not reachable/)).toBeVisible()
+    await expect(canvas.getByText(/Codex can’t reach Open Canvas’s tools/)).toBeVisible()
     await expect(canvas.getByText(/running in Settings → MCP/)).toBeVisible()
     // The agent's own English error stays under Details, in monospace.
     await expect(canvas.queryByText(/already defines an MCP server/)).toBeNull()

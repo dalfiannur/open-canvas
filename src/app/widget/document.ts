@@ -37,7 +37,7 @@ function toolJSON<T extends v.GenericSchema>(result: unknown, schema: T): v.Infe
  */
 export function useDocumentWidget() {
   const app = new App(
-    { name: 'OpenPencil', version: '1' },
+    { name: 'Open Canvas', version: '1' },
     { availableDisplayModes: ['inline', 'fullscreen'] }
   )
   const context = shallowRef<HostContext>()

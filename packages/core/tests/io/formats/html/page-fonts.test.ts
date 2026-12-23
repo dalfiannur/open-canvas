@@ -258,26 +258,26 @@ describe('a page’s font split into subsets, read with the HTML engine', () => 
   }
 
   test('sets its text in the subset that holds it, whichever subset loads first', async () => {
-    const whole = await wordWidth('OpenPencil Whole', ['fonts/latin.ttf'])
+    const whole = await wordWidth('Open Canvas Whole', ['fonts/latin.ttf'])
     expect(whole.layer).toBeGreaterThan(0)
     expect(
-      await wordWidth('OpenPencil Latin First', ['fonts/latin.ttf', 'fonts/arabic.ttf'])
+      await wordWidth('Open Canvas Latin First', ['fonts/latin.ttf', 'fonts/arabic.ttf'])
     ).toEqual(whole)
     expect(
-      await wordWidth('OpenPencil Arabic First', ['fonts/arabic.ttf', 'fonts/latin.ttf'])
+      await wordWidth('Open Canvas Arabic First', ['fonts/arabic.ttf', 'fonts/latin.ttf'])
     ).toEqual(whole)
   })
 
   test('lays out with a subset a later page loads for a face an earlier page loaded', async () => {
-    const family = 'OpenPencil Later Subset'
-    const whole = await wordWidth('OpenPencil Latin Alone', ['fonts/latin.ttf'])
+    const family = 'Open Canvas Later Subset'
+    const whole = await wordWidth('Open Canvas Latin Alone', ['fonts/latin.ttf'])
     await wordWidth(family, ['fonts/arabic.ttf'])
     expect(await wordWidth(family, ['fonts/arabic.ttf', 'fonts/latin.ttf'])).toEqual(whole)
   })
 
   test('takes its first rule’s file as its own, though another of its files loads first', async () => {
-    const family = 'OpenPencil Arabic Late'
-    const whole = await wordWidth('OpenPencil Latin Only', ['fonts/latin.ttf'])
+    const family = 'Open Canvas Arabic Late'
+    const whole = await wordWidth('Open Canvas Latin Only', ['fonts/latin.ttf'])
     const split: (keyof typeof fonts)[] = ['fonts/arabic.ttf', 'fonts/latin.ttf']
     expect(await wordWidth(family, split, 'fonts/arabic.ttf')).toEqual(whole)
     const size = async (file: keyof typeof fonts) => (await Bun.file(fonts[file]).bytes()).length

@@ -109,7 +109,7 @@ pub struct HostProcesses {
     /// How many times the editor's page reloaded, so a start that spans a reload is undone.
     page: AtomicU32,
     /// The port of the MCP server recorded in `mcp`, 0 while none is; ACP sessions take only that
-    /// server under OpenPencil's name.
+    /// server under Open Canvas's name.
     mcp_port: Arc<AtomicU16>,
 }
 
@@ -227,7 +227,7 @@ fn from_editor<R: Runtime>(
     capabilities: &DesktopCapabilities,
 ) -> Result<(), String> {
     if !capabilities.host_processes {
-        return Err("This package of OpenPencil does not start other programs.".to_owned());
+        return Err("This package of Open Canvas does not start other programs.".to_owned());
     }
     if webview.label() != EDITOR_WINDOW {
         return Err("Only the editor starts programs.".to_owned());
@@ -242,7 +242,7 @@ fn bundled_mcp_server<R: Runtime>(app: &AppHandle<R>) -> Result<(PathBuf, Vec<St
     let runtime = std::env::current_exe()
         .map_err(|e| e.to_string())?
         .with_file_name(format!(
-            "openpencil-mcp-runtime{}",
+            "open-canvas-mcp-runtime{}",
             std::env::consts::EXE_SUFFIX
         ));
     let server = app

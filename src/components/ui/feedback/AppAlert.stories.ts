@@ -42,7 +42,7 @@ export const Error = meta.story({
   }
 })
 
-/** An alert in each tone, as OpenPencil's own UI kit draws it (`parameters.openpencil`). */
+/** An alert in each tone, as Open Canvas's own UI kit draws it (`parameters.openpencil`). */
 export const Variants = meta.story({
   args: {
     heading: 'Fonts are missing',

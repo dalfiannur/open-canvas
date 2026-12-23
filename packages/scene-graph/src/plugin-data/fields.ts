@@ -182,7 +182,7 @@ const sourceLibraryPublicationSchema: v.GenericSchema<unknown, SourceLibraryPubl
 )
 
 /**
- * Every plugin-data entry OpenPencil writes under {@link OPEN_PENCIL_PLUGIN_ID}: state Figma's
+ * Every plugin-data entry Open Canvas writes under {@link OPEN_PENCIL_PLUGIN_ID}: state Figma's
  * format has no field for. Add a key here, never as a string elsewhere, so reading and writing
  * it share one schema.
  */
@@ -318,7 +318,7 @@ export const OPEN_PENCIL_PLUGIN_DATA = {
   shaderFrame: jsonPluginDataField('shaderFrame', 'format', v.literal(true))
 } satisfies Record<string, PluginDataKey>
 
-/** OpenPencil's `content` fields: what a layer is or draws, which only plugin data keeps. */
+/** Open Canvas's `content` fields: what a layer is or draws, which only plugin data keeps. */
 export const CONTENT_PLUGIN_DATA: readonly PluginDataKey[] = Object.values(
   OPEN_PENCIL_PLUGIN_DATA
 ).filter((field) => field.role === 'content')
@@ -328,7 +328,7 @@ const NOT_CONTENT = Object.values(OPEN_PENCIL_PLUGIN_DATA).filter(
 )
 
 /**
- * A node's plugin data that is part of its content, in a stable order: OpenPencil's content
+ * A node's plugin data that is part of its content, in a stable order: Open Canvas's content
  * fields and every other plugin's entries, which the node carries wherever it goes. Format
  * copies of node fields and bookkeeping are left out. English collation, never code units: library
  * content hashes were published in this order.

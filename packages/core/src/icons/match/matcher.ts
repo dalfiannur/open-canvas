@@ -69,7 +69,7 @@ export async function fetchIconIndex(
 }
 
 /**
- * An SVG drawn as OpenPencil draws it, at the largest size that fits `width` by `height`, on
+ * An SVG drawn as Open Canvas draws it, at the largest size that fits `width` by `height`, on
  * transparency: what whaticon hashes and compares. Null when the SVG has no size to draw; throws
  * when the renderer draws no image of it, which the matcher tries again later.
  */
@@ -120,7 +120,7 @@ async function previewsBySet(
 
 /**
  * Names the icons SVG draws with whaticon's matcher, drawing each SVG and candidate icon as
- * OpenPencil draws it and taking candidates from `icons`. What could not be loaded or drawn, as
+ * Open Canvas draws it and taking candidates from `icons`. What could not be loaded or drawn, as
  * offline, leaves its SVG unnamed, is tried again by the next call, and is warned about once.
  */
 export function createIconMatcher(services: IconMatcherServices): IconMatcher {

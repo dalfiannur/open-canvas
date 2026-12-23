@@ -5,7 +5,7 @@ const editor = useEditorSetup()
 function getZoom() {
   return editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     return store.state.zoom
   })
 }
@@ -14,7 +14,7 @@ function getZoom() {
 test('Figma plus and minus shortcuts zoom around the active canvas center', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.zoomTo100()
     store.splitPane(store.activePaneId.value, 'horizontal')
   })
@@ -42,7 +42,7 @@ test('Figma plus and minus shortcuts zoom around the active canvas center', asyn
   const readCenter = () =>
     editor.page.evaluate(() => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Open Canvas store not initialized')
       const center = store.viewportCanvasCenter()
       return { center, canvasPoint: store.screenToCanvas(center.x, center.y) }
     })
@@ -71,7 +71,7 @@ test('Figma plus and minus shortcuts zoom around the active canvas center', asyn
   if (!inactivePaneId) throw new Error('Expected inactive canvas pane')
   await editor.page.evaluate((paneId) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.closePane(paneId)
   }, inactivePaneId)
   await expect(editor.page.locator('[data-active-pane]')).toHaveCount(1)

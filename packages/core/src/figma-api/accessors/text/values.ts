@@ -92,7 +92,7 @@ export function lengthOrAuto(
 
 /**
  * A range's fills, checked as `fills` checks them. A range takes Figma's shaders the document
- * holds, as Figma does; OpenPencil's own fill whole layers only.
+ * holds, as Figma does; Open Canvas's own fill whole layers only.
  */
 export function fillsFromPaints(method: string, value: unknown, graph: SceneGraph): Fill[] {
   return parseFigmaPaints(value, method, 'value', { writes: { graph, shaders: [] } })

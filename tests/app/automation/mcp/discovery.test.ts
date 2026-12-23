@@ -11,8 +11,8 @@ import { clearTauriMocks, mockTauriIPC } from '#tests/helpers/tauri/mocks'
 
 const HOME = '/home/user'
 const RUNTIME = '/run/user/1000'
-const HOME_DISCOVERY = `${HOME}/.openpencil/mcp.json`
-const RUNTIME_DISCOVERY = `${RUNTIME}/openpencil/mcp.json`
+const HOME_DISCOVERY = `${HOME}/.open-canvas/mcp.json`
+const RUNTIME_DISCOVERY = `${RUNTIME}/open-canvas/mcp.json`
 
 function useLinux(): void {
   Object.defineProperty(globalThis, 'navigator', {
@@ -47,7 +47,7 @@ afterEach(async () => {
 })
 
 describe('Linux MCP discovery path', () => {
-  test('uses $XDG_RUNTIME_DIR/openpencil/mcp.json when the runtime directory is set', async () => {
+  test('uses $XDG_RUNTIME_DIR/open-canvas/mcp.json when the runtime directory is set', async () => {
     useLinux()
     await mockDiscoveryPaths(() => RUNTIME)
 
@@ -62,7 +62,7 @@ describe('Linux MCP discovery path', () => {
       }
     ],
     ['blank', () => ' \t ']
-  ])('uses ~/.openpencil/mcp.json when the runtime directory is %s', async (_label, runtime) => {
+  ])('uses ~/.open-canvas/mcp.json when the runtime directory is %s', async (_label, runtime) => {
     useLinux()
     await mockDiscoveryPaths(runtime)
 

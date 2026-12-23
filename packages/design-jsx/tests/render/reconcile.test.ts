@@ -232,7 +232,7 @@ describe('effects JSX does not write', () => {
     visible: true
   }
   const blur: Effect = { ...shadow, type: 'LAYER_BLUR', offset: { x: 0, y: 0 } }
-  // A Figma shader, which OpenPencil keeps for Figma and JSX has no helper for.
+  // A Figma shader, which Open Canvas keeps for Figma and JSX has no helper for.
   const figmaShader: Effect = {
     ...blur,
     type: 'SHADER',

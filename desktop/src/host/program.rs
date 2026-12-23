@@ -9,7 +9,7 @@ use serde::Deserialize;
 
 use super::directories::Directory;
 
-/// The ACP agents OpenPencil starts, as `ACP_AGENTS` in `packages/core/src/ai/providers.ts` names
+/// The ACP agents Open Canvas starts, as `ACP_AGENTS` in `packages/core/src/ai/providers.ts` names
 /// them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -76,7 +76,7 @@ pub enum PackageManager {
     Bun,
 }
 
-/// What an install puts in place: an agent's ACP adapter, or one of OpenPencil's companions at
+/// What an install puts in place: an agent's ACP adapter, or one of Open Canvas's companions at
 /// the version the editor runs.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
@@ -115,7 +115,7 @@ pub enum ProgramRequest {
         manager: PackageManager,
         package: Package,
     },
-    /// OpenPencil's MCP server, with tokens the app makes (`super::mcp`).
+    /// Open Canvas's MCP server, with tokens the app makes (`super::mcp`).
     McpServer {
         /// Where it listens, from Settings › MCP; `OPENPENCIL_MCP_PORT` overrides it.
         port: u16,

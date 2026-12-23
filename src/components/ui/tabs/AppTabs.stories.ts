@@ -66,7 +66,7 @@ export const ManualActivation = meta.story({ args: { activationMode: 'manual' } 
 type TabArgs = { selected: boolean; disabled: boolean }
 
 /**
- * A tab on its own, chosen and not, as OpenPencil's own UI kit draws it: tabs of its own that draw
+ * A tab on its own, chosen and not, as Open Canvas's own UI kit draws it: tabs of its own that draw
  * no box hold it, and it is a `Tabs.Tab`, a trigger with a chosen look of its own
  * (`parameters.openpencil`).
  */
@@ -103,7 +103,7 @@ export const Tab = meta.type<{ args: TabArgs }>().story({
 })
 
 /**
- * Tabs with their panels, as OpenPencil's own UI kit draws them, each trigger an instance of the
+ * Tabs with their panels, as Open Canvas's own UI kit draws them, each trigger an instance of the
  * Tab set, chosen as its tabs choose it (`parameters.openpencil`).
  */
 export const Tabs = meta.story({

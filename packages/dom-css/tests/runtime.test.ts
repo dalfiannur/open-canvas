@@ -10,7 +10,7 @@ import { cardDocument, simpleCardDocument } from '@open-pencil/test-support/dom-
 describe('@open-pencil/dom-css runtime', () => {
   it('serializes DesignDOM as HTML', () => {
     expect(serializeHTML(cardDocument)).toContain('<article class="card">')
-    expect(serializeHTML(cardDocument)).toContain('OpenPencil')
+    expect(serializeHTML(cardDocument)).toContain('Open Canvas')
   })
 
   it('keeps attributes without a value, which selectors such as scoped styles match', () => {
@@ -49,14 +49,14 @@ describe('@open-pencil/dom-css runtime', () => {
               gap: '8px',
               'background-color': 'white'
             },
-            children: [{ type: 'text', text: 'OpenPencil' }]
+            children: [{ type: 'text', text: 'Open Canvas' }]
           }
         ]
       },
       { style: 'tailwind' }
     )
 
-    expect(html).toBe('<section class="card flex p-4 gap-2 bg-white">OpenPencil</section>')
+    expect(html).toBe('<section class="card flex p-4 gap-2 bg-white">Open Canvas</section>')
   })
 
   it('exports standalone HTML documents when requested', async () => {
@@ -65,7 +65,7 @@ describe('@open-pencil/dom-css runtime', () => {
 
     expect(html).toContain('<!doctype html>')
     expect(html).toContain('data-open-pencil-html="standalone"')
-    expect(html).toContain('OpenPencil')
+    expect(html).toContain('Open Canvas')
     expect(html).not.toContain('@tailwindcss/browser@4')
   })
 
@@ -85,7 +85,7 @@ describe('@open-pencil/dom-css runtime', () => {
 describe('@open-pencil/dom-css', () => {
   it('serializes DesignDOM as HTML', () => {
     expect(serializeHTML(simpleCardDocument)).toBe(
-      '<div class="card" data-id="node-1">OpenPencil</div>'
+      '<div class="card" data-id="node-1">Open Canvas</div>'
     )
   })
 
@@ -104,14 +104,14 @@ describe('@open-pencil/dom-css', () => {
               gap: '8px',
               'background-color': 'white'
             },
-            children: [{ type: 'text', text: 'OpenPencil' }]
+            children: [{ type: 'text', text: 'Open Canvas' }]
           }
         ]
       },
       { style: 'tailwind' }
     )
 
-    expect(html).toBe('<section class="card flex p-4 gap-2 bg-white">OpenPencil</section>')
+    expect(html).toBe('<section class="card flex p-4 gap-2 bg-white">Open Canvas</section>')
   })
 
   it('exports standalone HTML documents when requested', async () => {
@@ -120,7 +120,7 @@ describe('@open-pencil/dom-css', () => {
 
     expect(html).toContain('<!doctype html>')
     expect(html).toContain('data-open-pencil-html="standalone"')
-    expect(html).toContain('OpenPencil')
+    expect(html).toContain('Open Canvas')
     expect(html).not.toContain('@tailwindcss/browser@4')
   })
 

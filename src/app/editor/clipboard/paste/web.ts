@@ -15,7 +15,7 @@ import { rememberWebClipboard } from '../memory'
 import { readWebClipboard } from '../read'
 import { pasteClipboardHTML, pastePoint } from './content'
 
-/** What a copy from outside OpenPencil holds: its text and, from a web page, its HTML. */
+/** What a copy from outside Open Canvas holds: its text and, from a web page, its HTML. */
 export interface WebClipboard {
   html: string
   text: string
@@ -201,7 +201,7 @@ export async function pasteHTMLAsLayers(
 }
 
 /**
- * Pastes a copy from outside OpenPencil as text, as Figma does. When its HTML lays boxes out, a
+ * Pastes a copy from outside Open Canvas as text, as Figma does. When its HTML lays boxes out, a
  * notice offers to paste it as layers instead, taking the text back first.
  */
 export async function pasteWebClipboard(

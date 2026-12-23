@@ -21,7 +21,7 @@ type Layer = { type: string; text: string; links: string[]; children: Layer[] }
 function pageLayers() {
   return editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const describe = (id: string): Layer => {
       const node = store.graph.getNode(id)
       if (!node) throw new Error(`Missing layer ${id}`)

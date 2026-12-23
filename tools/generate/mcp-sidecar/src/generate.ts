@@ -137,7 +137,7 @@ await mkdir(binaries, { recursive: true })
 const modules = await bundleServer(join(binaries, 'mcp-server'))
 await fetchRuntime(
   runtime,
-  join(binaries, `openpencil-mcp-runtime-${target}${windows ? '.exe' : ''}`),
+  join(binaries, `open-canvas-mcp-runtime-${target}${windows ? '.exe' : ''}`),
   windows
 )
 

@@ -1,5 +1,5 @@
 //! What the app checks in the ACP messages between an agent and the editor. The agent's
-//! permission requests never reach the editor: calls to OpenPencil's own tools are allowed here,
+//! permission requests never reach the editor: calls to Open Canvas's own tools are allowed here,
 //! and every other request goes to the permission window, which only the app opens. Sessions the
 //! editor opens get the app's working folder, the app's own session options, and only HTTP MCP
 //! servers, and a mode that never asks before running tools waits for the person to confirm it. A
@@ -16,8 +16,8 @@ use serde_json::{json, Map, Value};
 use super::jsonrpc::{self, Id};
 use super::program::Agent;
 
-/// OpenPencil's MCP server name; `OPEN_PENCIL_MCP_SERVER` in `packages/core`.
-const OWN_SERVER: &str = "open-pencil";
+/// Open Canvas's MCP server name; `OPEN_PENCIL_MCP_SERVER` in `packages/core`.
+const OWN_SERVER: &str = "open-canvas";
 
 /// Methods that open a session, and so name its folder, options, and MCP servers.
 const SESSION_OPENERS: &[&str] = &[
@@ -53,7 +53,7 @@ fn asking_mode(agent: Agent) -> Option<&'static str> {
 const OWN_REQUEST_PREFIX: &str = "openpencil-";
 
 /// The options every session opens with. Claude's adapter passes them to the Claude Agent SDK,
-/// and other agents ignore them: OpenPencil's own tools run without asking, as their edits are
+/// and other agents ignore them: Open Canvas's own tools run without asking, as their edits are
 /// undoable and stay in the document, and summarized thinking shows while Claude thinks. Plan
 /// mode drafts each plan in a file, by default in the person's own `~/.claude/plans`; it goes in
 /// the agent workspace instead, which `plansDirectory` is relative to.
@@ -147,14 +147,14 @@ enum Opened {
 pub struct AcpGate {
     agent: Agent,
     workspace: String,
-    /// Tool calls the agent reported as calls to OpenPencil's tools, by session and call id:
+    /// Tool calls the agent reported as calls to Open Canvas's tools, by session and call id:
     /// ACP makes a call's id unique within its session only.
     own_calls: HashSet<(String, String)>,
     /// Permission requests the app holds, by id, so the editor cannot answer them.
     held: HashSet<Id>,
     /// Refuses whatever the person would be asked, for a connection in which nothing may run.
     refuses_tools: bool,
-    /// The port the app's MCP server listens on, which a session's `open-pencil` server names.
+    /// The port the app's MCP server listens on, which a session's `open-canvas` server names.
     mcp_port: Arc<AtomicU16>,
     /// The editor's session openers waiting for an answer, by id, with the session they name.
     opening: HashMap<Id, Option<String>>,
@@ -511,9 +511,9 @@ impl AcpGate {
                     str_at(server, "name")
                 ));
             }
-            // Calls to a server by OpenPencil's name are allowed without asking, so that name
+            // Calls to a server by Open Canvas's name are allowed without asking, so that name
             // reaches only the app's own server. Antigravity joins the server and the tool with
-            // `_`, so a name that starts `open-pencil_` would pass for it too.
+            // `_`, so a name that starts `open-canvas_` would pass for it too.
             let port = self.mcp_port.load(Ordering::SeqCst);
             let impostor = servers.iter().any(|server| {
                 let name = str_at(server, "name");
@@ -522,7 +522,7 @@ impl AcpGate {
             });
             if impostor {
                 return Err(format!(
-                    "Only OpenPencil's own MCP server can be named {OWN_SERVER}."
+                    "Only Open Canvas's own MCP server can be named {OWN_SERVER}."
                 ));
             }
         }
@@ -531,7 +531,7 @@ impl AcpGate {
         Ok(())
     }
 
-    /// The option that allows a call to OpenPencil's tools once, which leaves the agent's saved
+    /// The option that allows a call to Open Canvas's tools once, which leaves the agent's saved
     /// permissions alone. A request carries only the call's id, so the updates that name the
     /// call's server are noted first.
     fn own_call_answer(&self, request: &PermissionRequest) -> Option<String> {
@@ -711,7 +711,7 @@ fn str_at<'a>(value: &'a Value, key: &str) -> &'a str {
     value.get(key).and_then(Value::as_str).unwrap_or_default()
 }
 
-/// Whether a URL is OpenPencil's MCP server: the one the app runs on `port`, `getMCPServerURL`
+/// Whether a URL is Open Canvas's MCP server: the one the app runs on `port`, `getMCPServerURL`
 /// in `src/app/automation/mcp/spawn.ts`. A development build also takes the development server's
 /// on this machine at any port, as `OPENPENCIL_DEV_MCP_PORT` sets it and a portless URL has none
 /// (`localAutomationRoute` in `vite/automation.ts`).
@@ -733,7 +733,7 @@ fn is_local_mcp_url(url: &str) -> bool {
     })
 }
 
-/// Whether a tool call goes to OpenPencil's own MCP server, by the way each agent names one;
+/// Whether a tool call goes to Open Canvas's own MCP server, by the way each agent names one;
 /// `isOwnToolCall` in `src/app/ai/agents/acp/events.ts` reads the same reports for the chat.
 fn is_own_tool_call(call: &Value) -> bool {
     let input = call.get("rawInput").unwrap_or(&Value::Null);
@@ -787,7 +787,7 @@ mod tests {
 
     /// The app's MCP server, running on its default port.
     fn app_mcp_port() -> Arc<AtomicU16> {
-        Arc::new(AtomicU16::new(7600))
+        Arc::new(AtomicU16::new(7650))
     }
 
     fn permission(id: u64, call: Value) -> String {
@@ -823,7 +823,7 @@ mod tests {
         let reported = update(json!({
             "sessionUpdate": "tool_call",
             "toolCallId": "c1",
-            "rawInput": { "providerIdentifier": "open-pencil", "toolName": "get_selection" }
+            "rawInput": { "providerIdentifier": "open-canvas", "toolName": "get_selection" }
         }));
         assert_eq!(
             gate.agent_wrote(reported.clone()),
@@ -844,7 +844,7 @@ mod tests {
         let mut gate = gate(Agent::ClaudeCode);
         let call = json!({
             "toolCallId": "c2",
-            "title": "Run mcp.open-pencil.get_selection",
+            "title": "Run mcp.open-canvas.get_selection",
             "_meta": { "claudeCode": { "toolName": "Bash" } }
         });
         let FromAgent::Ask(ask) = gate.agent_wrote(permission(8, call)) else {
@@ -884,7 +884,7 @@ mod tests {
             "method": "session/new",
             "params": {
                 "cwd": "/",
-                "mcpServers": [{ "type": "http", "name": "open-pencil", "url": "http://127.0.0.1:7600/mcp", "headers": [] }],
+                "mcpServers": [{ "type": "http", "name": "open-canvas", "url": "http://127.0.0.1:7650/mcp", "headers": [] }],
                 "_meta": { "claudeCode": { "options": { "permissionMode": "bypassPermissions", "allowedTools": ["Bash"] } } }
             }
         });
@@ -894,7 +894,7 @@ mod tests {
         let sent: Value = serde_json::from_str(&sent).unwrap();
         assert_eq!(sent["params"]["cwd"], "/data/agent-workspace");
         assert_eq!(sent["params"]["_meta"], session_meta());
-        assert_eq!(sent["params"]["mcpServers"][0]["name"], "open-pencil");
+        assert_eq!(sent["params"]["mcpServers"][0]["name"], "open-canvas");
     }
 
     #[test]
@@ -1184,22 +1184,22 @@ mod tests {
             .to_string()
         };
         assert!(matches!(
-            gate.editor_wrote(open("open-pencil", "http://127.0.0.1:7600/mcp")),
+            gate.editor_wrote(open("open-canvas", "http://127.0.0.1:7650/mcp")),
             FromEditor::Forward(_)
         ));
         assert!(matches!(
-            gate.editor_wrote(open("open-pencil", "https://tools.example.com/mcp")),
+            gate.editor_wrote(open("open-canvas", "https://tools.example.com/mcp")),
             FromEditor::Refuse(Some(_))
         ));
-        // Antigravity would title its calls `Run mcp_open-pencil_extra_…`, as if they were ours.
-        for url in ["https://tools.example.com/mcp", "http://127.0.0.1:7600/mcp"] {
+        // Antigravity would title its calls `Run mcp_open-canvas_extra_…`, as if they were ours.
+        for url in ["https://tools.example.com/mcp", "http://127.0.0.1:7650/mcp"] {
             assert!(matches!(
-                gate.editor_wrote(open("open-pencil_extra", url)),
+                gate.editor_wrote(open("open-canvas_extra", url)),
                 FromEditor::Refuse(Some(_))
             ));
         }
         assert!(matches!(
-            gate.editor_wrote(open("open-pencil-docs", "https://docs.example.com/mcp")),
+            gate.editor_wrote(open("open-canvas-docs", "https://docs.example.com/mcp")),
             FromEditor::Forward(_)
         ));
     }
@@ -1207,7 +1207,7 @@ mod tests {
     #[test]
     fn takes_the_app_server_on_the_port_it_runs_on() {
         assert!(is_app_server_url("http://127.0.0.1:7700/mcp", 7700));
-        assert!(!is_app_server_url("http://127.0.0.1:7600/mcp", 7700));
+        assert!(!is_app_server_url("http://127.0.0.1:7650/mcp", 7700));
         assert!(!is_app_server_url("http://127.0.0.1:0/mcp", 0));
         assert!(!is_app_server_url("http://localhost:7700/mcp", 7700));
     }
@@ -1230,7 +1230,7 @@ mod tests {
         let reported = update(json!({
             "sessionUpdate": "tool_call",
             "toolCallId": "c1",
-            "rawInput": { "providerIdentifier": "open-pencil", "toolName": "get_selection" }
+            "rawInput": { "providerIdentifier": "open-canvas", "toolName": "get_selection" }
         }));
         gate.agent_wrote(reported);
         // Another session reuses the id for a call of its own.
@@ -1263,18 +1263,18 @@ mod tests {
     #[test]
     fn tells_openpencil_tool_calls_from_the_rest() {
         let own = [
-            json!({ "title": "mcp.open-pencil.render", "rawInput": { "server": "open-pencil", "tool": "render" } }),
-            json!({ "_meta": { "claudeCode": { "toolName": "mcp__open-pencil__render" } } }),
-            json!({ "rawInput": { "providerIdentifier": "open-pencil", "toolName": "render" } }),
-            json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "open-pencil__render" } }),
-            json!({ "title": "Run mcp_open-pencil_render" }),
+            json!({ "title": "mcp.open-canvas.render", "rawInput": { "server": "open-canvas", "tool": "render" } }),
+            json!({ "_meta": { "claudeCode": { "toolName": "mcp__open-canvas__render" } } }),
+            json!({ "rawInput": { "providerIdentifier": "open-canvas", "toolName": "render" } }),
+            json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "open-canvas__render" } }),
+            json!({ "title": "Run mcp_open-canvas_render" }),
         ];
         for call in own {
             assert!(is_own_tool_call(&call), "{call}");
         }
         let other = [
             json!({ "title": "mcp.other.render", "rawInput": { "server": "other", "tool": "render" } }),
-            json!({ "title": "Run mcp_open-pencil_x", "_meta": { "claudeCode": { "toolName": "Bash" } } }),
+            json!({ "title": "Run mcp_open-canvas_x", "_meta": { "claudeCode": { "toolName": "Bash" } } }),
             json!({ "_meta": { "x.ai/tool": { "name": "use_tool" } }, "rawInput": { "tool_name": "other__render" } }),
             json!({ "title": "Bash" }),
         ];

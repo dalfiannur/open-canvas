@@ -11,8 +11,8 @@ export interface SkillDefinition {
 }
 
 /**
- * Where skills come from: uploaded to OpenPencil, the folders around the open document, the
- * shared Agent Skills folder, Claude Code's, and the ones OpenPencil ships.
+ * Where skills come from: uploaded to Open Canvas, the folders around the open document, the
+ * shared Agent Skills folder, Claude Code's, and the ones Open Canvas ships.
  */
 export type SkillSourceID = 'openpencil' | 'project' | 'agents' | 'claude' | 'builtin'
 

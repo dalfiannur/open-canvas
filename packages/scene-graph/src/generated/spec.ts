@@ -7,7 +7,7 @@ import type { Effect, Fill, SceneNode, Stroke } from '../types'
 import type { GeneratedFrameKind } from './kind'
 
 /**
- * A spec as OpenPencil draws it: a white page of fixed width that grows to fit its blocks, one
+ * A spec as Open Canvas draws it: a white page of fixed width that grows to fit its blocks, one
  * sublayer per block of its Markdown, stacked by a vertical auto layout.
  */
 export const SPEC_WIDTH = 720

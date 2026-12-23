@@ -32,7 +32,7 @@ export async function executeClipboardCommand(
 
 /**
  * Paste from the system clipboard, saying why when nothing was pasted: the clipboard could not
- * be read, or it holds nothing OpenPencil pastes, such as a document or a file of another kind.
+ * be read, or it holds nothing Open Canvas pastes, such as a document or a file of another kind.
  */
 export async function pasteFromClipboard(
   store: EditorStore,

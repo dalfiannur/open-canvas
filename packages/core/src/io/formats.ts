@@ -84,7 +84,7 @@ export function documentKindOfFile(name: string): DocumentKind | undefined {
 
 export const figFormat: IOFormatAdapter<'fig'> = {
   id: 'fig',
-  label: 'OpenPencil Document',
+  label: 'Open Canvas Document',
   role: 'native-document',
   category: 'document',
   extensions: Object.values(DOCUMENT_EXTENSIONS),

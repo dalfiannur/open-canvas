@@ -20,7 +20,7 @@ const MESH = uniformMesh(3, 2, (column) => ({ r: column / 2, g: 0.2, b: 1 - colu
 
 /**
  * A mesh paint is an image paint of its still frame with the mesh in plugin data, so a `.fig`
- * archive keeps both: Figma draws the frame, and OpenPencil reads the mesh back under the frame's
+ * archive keeps both: Figma draws the frame, and Open Canvas reads the mesh back under the frame's
  * SHA-1, which Figma names images by.
  */
 const PNG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1])
@@ -52,7 +52,7 @@ async function readMeshLayer(bytes: Uint8Array) {
 
 /**
  * A mesh paint is an image paint of its still frame with the mesh in plugin data, so a `.fig`
- * archive keeps both: Figma draws the frame, and OpenPencil reads the mesh back under the frame's
+ * archive keeps both: Figma draws the frame, and Open Canvas reads the mesh back under the frame's
  * SHA-1, which Figma names images by.
  */
 test('a mesh fill keeps its frame and mesh through a .fig archive', async () => {

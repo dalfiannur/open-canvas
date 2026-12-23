@@ -80,7 +80,7 @@ test('a fresh install offers guided AI setup once and remembers skipping it', as
   expect(offerAISetupOnFirstRun({ inTour: false })).toBe(true)
   await settleFully(panel)
   const setup = maybeTestId('ai-setup-dialog')
-  expect(setup?.querySelector('h2')?.textContent).toBe('Welcome to OpenPencil')
+  expect(setup?.querySelector('h2')?.textContent).toBe('Welcome to Open Canvas')
   button(setup ?? document.body, 'Start designing').click()
   await settleFully(panel)
   expect(maybeTestId('ai-setup-dialog')).toBeNull()

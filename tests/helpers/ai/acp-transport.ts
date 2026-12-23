@@ -57,7 +57,7 @@ export interface FakeAgentOptions {
   updates?: { session?: string; update: SessionUpdate }[]
   /** What the agent offers for choosing its model; none when absent. */
   configOptions?: SessionConfigOption[]
-  /** Options the agent reports on its own while OpenPencil's tools connect. */
+  /** Options the agent reports on its own while Open Canvas's tools connect. */
   startupOptions?: SessionConfigOption[]
   /** True to keep option changes waiting until `answerChoices`, as a slow agent does. */
   choicesWait?: boolean

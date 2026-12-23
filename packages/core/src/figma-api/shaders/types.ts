@@ -49,7 +49,7 @@ export interface ShaderFieldSite extends ShaderSite {
 }
 
 /**
- * The document a list of paints or effects a script sets goes into, and the entries of OpenPencil's
+ * The document a list of paints or effects a script sets goes into, and the entries of Open Canvas's
  * shaders it brings with it.
  */
 export interface ShaderWrites {

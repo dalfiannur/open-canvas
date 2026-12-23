@@ -86,9 +86,9 @@ describe('exportStorybook', () => {
 
     expect(files.map((file) => file.path)).toEqual(['Button.stories.ts'])
     const content = String(files[0]?.content)
-    expect(content).toContain('openpencil://open?file=design%2Fui%20kit.fig&node=Button')
+    expect(content).toContain('opencanvas://open?file=design%2Fui%20kit.fig&node=Button')
     // Variant layers named `Size=Small` are unique here, so each story links to its own.
-    expect(content).toContain('openpencil://open?file=design%2Fui%20kit.fig&node=Size%3DLarge')
+    expect(content).toContain('opencanvas://open?file=design%2Fui%20kit.fig&node=Size%3DLarge')
 
     const story = await importStory(content)
     expect(story.default.title).toBe('Library/Button')

@@ -26,11 +26,11 @@ import { cloudGuestLinkTabs, openCloudShareLink } from './sharing/link'
 /**
  * An invitation, `/invitations/:id#token`, or a document shared by link, `/share/:id#secret`, on
  * the server they belong to. The desktop app gets the same link as
- * `openpencil://cloud?url=<link>#secret`.
+ * `opencanvas://cloud?url=<link>#secret`.
  */
 export type CloudLink = { kind: CloudLinkKind; id: string; server: string; secret: string }
 
-/** Desktop events and commands for `openpencil://cloud` links (`desktop/src/launch/mod.rs`). */
+/** Desktop events and commands for `opencanvas://cloud` links (`desktop/src/launch/mod.rs`). */
 const CLOUD_LINKS_EVENT = 'open-cloud-links'
 const TAKE_PENDING_CLOUD_LINKS = 'take_pending_cloud_links'
 

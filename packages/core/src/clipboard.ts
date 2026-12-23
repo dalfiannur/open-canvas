@@ -74,7 +74,7 @@ export function importClipboardNodes(
 /**
  * The document as the clipboard writes it. Figma names the variables and collections a paste
  * uses by key, and keeps a binding to one it knows only by key as a remote variable, as it does
- * for its own clipboard; variables made in OpenPencil have no key, so they take one derived from
+ * for its own clipboard; variables made in Open Canvas have no key, so they take one derived from
  * their ID here, for this copy only. Figma keeps the first value it pasted for a key and version,
  * so the version follows their content and an edited variable pastes with its new value.
  */

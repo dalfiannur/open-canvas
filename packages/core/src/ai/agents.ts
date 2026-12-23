@@ -1,4 +1,4 @@
-/** The ACP coding agents OpenPencil can run, and how to start each one. */
+/** The ACP coding agents Open Canvas can run, and how to start each one. */
 
 export type ACPAgentID =
   | 'claude-code'
@@ -37,7 +37,7 @@ export interface ACPAgentDef {
   /**
    * Whether the agent holds back MCP tools past a total schema size and tells its model to call
    * them through a `call_mcp_tool` tool it does not provide over ACP, as Antigravity CLI does.
-   * OpenPencil's MCP server then provides that tool for the agent's sessions.
+   * Open Canvas's MCP server then provides that tool for the agent's sessions.
    */
   defersMCPTools?: boolean
 }

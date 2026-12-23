@@ -1,7 +1,6 @@
 import type { Ref } from 'vue'
 
 import { openTourFromMenu } from '@/app/demo/document'
-import { donate } from '@/app/donation'
 import { openReportDialog, REPORTS_ENABLED } from '@/app/reports/state'
 import { APP_VERSION } from '@/app/runtime/version'
 import { openSettingsDialog } from '@/app/settings/dialog'
@@ -59,7 +58,6 @@ export function createHelpMenuActions(updates: Ref<UpdaterMessages>): Record<str
     'report-problem': reportProblem,
     diagnostics: () => openSettingsDialog('diagnostics'),
     'help-community': () => open(COMMUNITY_URL),
-    'help-github': () => open(REPOSITORY_URL),
-    'support-openpencil': () => donate('menu')
+    'help-github': () => open(REPOSITORY_URL)
   }
 }

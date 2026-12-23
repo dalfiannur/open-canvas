@@ -139,7 +139,7 @@ function meshPoint(point: NonNullable<PenMeshGradientPaint['points']>[number]): 
 }
 
 /**
- * A mesh gradient paint, kept as OpenPencil keeps one: an image paint of its still frame, with the
+ * A mesh gradient paint, kept as Open Canvas keeps one: an image paint of its still frame, with the
  * mesh in the node's plugin data. pen.dev draws nothing for a mesh without points or colours, or
  * whose counts do not match its grid, and neither does this. Colours bound to variables take
  * their values, as a mesh's colours cannot be bound.

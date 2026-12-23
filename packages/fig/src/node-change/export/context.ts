@@ -65,7 +65,7 @@ export function buildStyleReferences(graph: SceneGraph): ReadonlyMap<string, Sty
 
 /**
  * The GUID a layer names a style with: the record written for the local style of that ID, or
- * the GUID the ID spells. Styles made in OpenPencil, by token import or by pasting from another
+ * the GUID the ID spells. Styles made in Open Canvas, by token import or by pasting from another
  * document, have IDs that spell no GUID, so only their records can name them.
  */
 export function styleReferenceGuid(
@@ -256,7 +256,7 @@ export function getOrCreateNodeGuid(
 
 /**
  * A property read from a file keeps its GUID, past 31 bits too (`parseGuidOrNull`). One made
- * in OpenPencil ("prop:abc123") spells none, so it gets a stable synthetic GUID from the shared
+ * in Open Canvas ("prop:abc123") spells none, so it gets a stable synthetic GUID from the shared
  * node-id counter, memoized so every def/ref/assignment/variantPropSpec pointing at the same
  * property ID round-trips consistently. Both writers fill `propertyIdToGuid` before they write a
  * layer (`assignComponentPropertyGuids` in Core), claiming the GUIDs properties keep.
@@ -387,7 +387,7 @@ export function bindKiwiEffects(
  * texture a grain.
  */
 export function createEffects(context: SceneNodeToKiwiContext, node: SceneNode): KiwiEffect[] {
-  // OpenPencil's Shader effect has no Figma form; its frame stands in for the layer instead
+  // Open Canvas's Shader effect has no Figma form; its frame stands in for the layer instead
   // (`shaderEffectFrameRecord`). Effects bind by their place in the layer's own list, so they
   // are bound before it is left out. Figma's own shader effects are written back as they came.
   const bound = bindKiwiEffects(
@@ -421,7 +421,7 @@ export const KIWI_EFFECT_TYPE: Record<Effect['type'], KiwiEffect['type']> = {
   GLASS: 'GLASS',
   NOISE: 'NOISE',
   TEXTURE: 'GRAIN',
-  // Written for Figma's shader effects only: `createEffects` leaves OpenPencil's out.
+  // Written for Figma's shader effects only: `createEffects` leaves Open Canvas's out.
   SHADER: 'CUSTOM'
 }
 

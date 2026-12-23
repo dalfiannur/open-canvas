@@ -19,7 +19,7 @@ export function showOpenURLDialog(): void {
 }
 
 /**
- * Reads the address the dialog was given, and once it holds something OpenPencil opens, opens it
+ * Reads the address the dialog was given, and once it holds something Open Canvas opens, opens it
  * in a tab of its own with the size and scripts setting the dialog last chose; that tab shows how
  * far the open has got, and closing it cancels the open. Resolves with why the address could not
  * be read or opened, for the dialog to show, or null once the open has started. When `signal`

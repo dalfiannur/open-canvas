@@ -49,7 +49,7 @@
   "drawsAsSaved": "wygląda jak zapisany; edycja przełącza na {family}",
   "drawsAsSavedNoSubstitute": "wygląda jak zapisany; przy edycji brak zamiennika",
   "unsupportedFormatShort": "nieobsługiwany format",
-  "unsupportedFormat": "Zainstalowany, ale w formacie, którego OpenPencil jeszcze nie obsługuje",
+  "unsupportedFormat": "Zainstalowany, ale w formacie, którego Open Canvas jeszcze nie obsługuje",
   "settingsDesktopDescription": "Uzyskaj dostęp do czcionek systemowych, dostawców online, pakietów zapasowych i pobranych plików w pamięci podręcznej.",
   "settingsBrowserDescription": "Zezwól przeglądarce na dostęp do lokalnych czcionek i zarządzaj dostawcami czcionek online.",
   "providerEnabled": "Włączono {provider}.",

@@ -62,7 +62,7 @@ export const ConditionalTrailing = meta.story({
 export const Default = meta.story()
 
 /**
- * One field in each size, empty and filled, as OpenPencil's own UI kit draws it: a set with every
+ * One field in each size, empty and filled, as Open Canvas's own UI kit draws it: a set with every
  * interaction state that behaves as a text field, its text one Value property drawn as the
  * placeholder while empty (`parameters.openpencil`).
  */

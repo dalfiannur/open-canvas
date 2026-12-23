@@ -17,7 +17,7 @@ import {
 import { includedStrokeWeights } from './strokes'
 
 /**
- * How a layer sizes along one axis as OpenPencil shows it: Figma's fixed, hug, or fill, or a
+ * How a layer sizes along one axis as Open Canvas shows it: Figma's fixed, hug, or fill, or a
  * share of its parent or the viewport. Figma reads a relative axis as fixed at the size it last
  * laid out at, which is what a `.fig` file saves.
  */

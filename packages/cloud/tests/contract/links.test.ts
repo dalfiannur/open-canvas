@@ -78,7 +78,7 @@ test('link paths name their kind and decoded ID', () => {
 
 test('desktop links carry the web link under the app scheme, with the secret in the fragment', () => {
   const url = new URL(cloudDesktopLinkURL('invitations', 'invitation-id', server, 'secret'))
-  expect(url.protocol).toBe('openpencil:')
+  expect(url.protocol).toBe('opencanvas:')
   expect(url.host).toBe('cloud')
   expect(url.searchParams.get('url')).toBe('https://company.example/invitations/invitation-id')
   expect(url.hash).toBe('#secret')
@@ -86,7 +86,7 @@ test('desktop links carry the web link under the app scheme, with the secret in 
 
 test('community desktop links carry the editor link and the version it asks for', () => {
   const url = new URL(cloudCommunityDesktopLinkURL('doc-id', server, 'v1'))
-  expect(url.protocol).toBe('openpencil:')
+  expect(url.protocol).toBe('opencanvas:')
   expect(url.host).toBe('cloud')
   expect(url.searchParams.get('url')).toBe(
     'https://company.example/community/doc-id/open?version=v1'

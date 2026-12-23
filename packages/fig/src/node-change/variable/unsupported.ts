@@ -58,7 +58,7 @@ const dataSchema: v.GenericSchema<VariableDataEntry> = v.lazy(() =>
 type Alias = NonNullable<NonNullable<VariableDataEntry['value']>['alias']>
 
 /**
- * Walk the aliases and mode keys of an expression OpenPencil does not evaluate, always in the same
+ * Walk the aliases and mode keys of an expression Open Canvas does not evaluate, always in the same
  * order, without reading the function. `alias` gets each alias with its position and may return a
  * replacement; `mode` does the same for each mode key. Changes `entry` in place.
  */

@@ -51,7 +51,7 @@ export interface ReplyCall {
   toolCallId: string
 }
 
-/** One call of an OpenPencil tool, from the built-in chat, a coding agent, or another client. */
+/** One call of an Open Canvas tool, from the built-in chat, a coding agent, or another client. */
 export interface EditorToolCall {
   store: EditorStore
   figma: FigmaAPI
@@ -196,7 +196,7 @@ async function editAndRecord(
 }
 
 /**
- * Runs one call of an OpenPencil tool. An edit runs alone in its document, is recorded as one
+ * Runs one call of an Open Canvas tool. An edit runs alone in its document, is recorded as one
  * undo entry, and, for a call that belongs to a chat reply, joins the reply's run so the reply
  * can revert it and the transcript shows what it changed.
  */

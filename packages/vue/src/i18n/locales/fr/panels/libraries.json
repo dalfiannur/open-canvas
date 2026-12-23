@@ -80,7 +80,7 @@
     "one": "Impossible de lire {count} bibliothèque. Ses composants sont dessinés à partir des copies de ce fichier.",
     "many": "Impossible de lire {count} bibliothèques. Leurs composants sont dessinés à partir des copies de ce fichier."
   },
-  "libraryProblemAccess": "OpenPencil a besoin de votre autorisation pour lire {file}",
+  "libraryProblemAccess": "Open Canvas a besoin de votre autorisation pour lire {file}",
   "libraryProblemMissing": "{file} n’est pas là où ce fichier l’attend",
   "libraryProblemUnplaced": "Ce fichier n’indique pas où se trouve la bibliothèque",
   "libraryProblemGone": "La bibliothèque n’est plus là où ce fichier l’attend",

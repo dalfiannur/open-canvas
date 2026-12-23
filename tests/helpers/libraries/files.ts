@@ -12,7 +12,7 @@ export async function saveToOriginFile(page: Page, name: string): Promise<void> 
       (await navigator.storage.getDirectory()).getFileHandle(fileName, { create: true })
     try {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Open Canvas store not initialized')
       if (!(await store.saveFigFileAs())) throw new Error(`Could not save ${fileName}`)
     } finally {
       window.showSaveFilePicker = original

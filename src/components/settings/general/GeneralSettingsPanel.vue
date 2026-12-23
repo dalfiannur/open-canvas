@@ -28,7 +28,6 @@ import CredentialSettingsSection from '@/components/settings/credentials/Credent
 import AccentColorPicker from '@/components/settings/general/AccentColorPicker.vue'
 import CacheSettingsSection from '@/components/settings/general/CacheSettingsSection.vue'
 import CollaborationNameSection from '@/components/settings/general/CollaborationNameSection.vue'
-import SupportSettingsSection from '@/components/settings/general/SupportSettingsSection.vue'
 import UpdatesSettingsSection from '@/components/settings/general/UpdatesSettingsSection.vue'
 import SettingsGroup from '@/components/settings/layout/SettingsGroup.vue'
 import SettingsRow from '@/components/settings/layout/SettingsRow.vue'
@@ -271,7 +270,5 @@ const interfaceScaleOptions = computed(() => {
     <CacheSettingsSection />
 
     <CredentialSettingsSection />
-
-    <SupportSettingsSection />
   </section>
 </template>

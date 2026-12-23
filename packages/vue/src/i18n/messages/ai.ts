@@ -3,18 +3,18 @@ import { params } from '@nanostores/i18n'
 export const aiMessageDefaults = {
   jumpToLatest: 'Jump to latest',
   chatSettings: 'Chat',
-  notificationsHint: 'Sent only while OpenPencil is in the background or shows another document.',
+  notificationsHint: 'Sent only while Open Canvas is in the background or shows another document.',
   notifyNeedsInput: 'An agent needs you',
   notifyNeedsInputHint: 'A permission request has waited a few seconds without an answer.',
   notifyFinished: 'A reply finished',
   notifyFailed: 'A reply failed',
   notificationsAllow: 'Allow notifications',
-  notificationsAllowHint: 'Your browser asks once whether OpenPencil may show notifications.',
+  notificationsAllowHint: 'Your browser asks once whether Open Canvas may show notifications.',
   notificationsBlocked:
     'Notifications are blocked for this site. Allow them in the browser’s site settings.',
   notificationsUnsupported: 'This browser cannot show notifications.',
   notificationsSystemHint:
-    'If none appear, allow OpenPencil in your system’s notification settings.',
+    'If none appear, allow Open Canvas in your system’s notification settings.',
   tabAgentWorking: 'Agent working',
   tabAgentFinished: 'Agent finished',
   tabAgentFailed: 'Agent stopped with an error',
@@ -192,7 +192,7 @@ export const aiMessageDefaults = {
   modelSignedOut: 'Signed out',
   modelToolsUnreachable: 'Tools unreachable',
   thinkingLevel: 'Thinking level',
-  /** What a coding agent may do outside OpenPencil without asking, such as Codex's Full access. */
+  /** What a coding agent may do outside Open Canvas without asking, such as Codex's Full access. */
   agentAccess: 'Access',
   thinkingLevelDescription:
     'How much the model reasons before answering. You can change it for each message in the chat.',
@@ -254,7 +254,8 @@ export const aiMessageDefaults = {
   chatOutputLimit:
     'The model ran out of output tokens while reasoning. Raise Max output tokens or lower reasoning effort.',
   chatModelNotFound: 'The selected model is unavailable. Choose another model in Settings.',
-  chatNetworkFailed: 'OpenPencil could not reach the provider. Check your connection and endpoint.',
+  chatNetworkFailed:
+    'Open Canvas could not reach the provider. Check your connection and endpoint.',
   chatRateLimited: 'The provider rate limit was reached. Wait a moment and try again.',
   chatRequestFailed: 'The model request failed. Check the provider settings and try again.',
   chatAgentNotInstalled:
@@ -284,14 +285,14 @@ export const aiMessageDefaults = {
   visionModelUnavailable: 'Choose a Vision model in Settings before attaching images.',
   chatPiCompanionMissing: 'Pi needs the Harness companion. Run guided setup to install it.',
   chatPiCompanionOutdated:
-    'The Harness companion doesn’t match this version of OpenPencil. Run guided setup to update it.',
+    'The Harness companion doesn’t match this version of Open Canvas. Run guided setup to update it.',
   chatPiSignIn:
     'Pi isn’t signed in to a provider. Run pi in a terminal and type /login, or add an AI Gateway key.',
   chatPiModel:
     'Pi has no model to use. Run pi in a terminal and type /model, or choose one in Settings.',
   completions: 'Completions',
   responses: 'Responses',
-  aiSetupWelcomeTitle: 'Welcome to OpenPencil',
+  aiSetupWelcomeTitle: 'Welcome to Open Canvas',
   aiSetupWelcomeDescription:
     'Create and edit designs on an open canvas. Import Figma files and make them your own.',
   aiSetupWelcomeAITitle: 'Design with AI',
@@ -321,9 +322,9 @@ export const aiMessageDefaults = {
   aiSetupAccessAgents: 'Coding agents on this computer',
   aiSetupAccessAgentsDescription:
     'Use your existing subscription. Pick one of the agent’s models, or leave the choice to it.',
-  aiSetupAccessAgentsDesktop: 'Coding agents are available in the OpenPencil desktop app.',
+  aiSetupAccessAgentsDesktop: 'Coding agents are available in the Open Canvas desktop app.',
   aiSetupAccessAgentsSandboxed:
-    'This install of OpenPencil can’t start coding agents. The download from GitHub can.',
+    'This install of Open Canvas can’t start coding agents. The download from GitHub can.',
   modelProviderSetUp: 'Set up',
   aiSetupAccessAPI: 'API accounts',
   aiSetupAccessServer: 'Local model or company server',
@@ -336,7 +337,7 @@ export const aiMessageDefaults = {
   aiSetupConnectTitle: 'Connect your AI',
   aiSetupNothingDescription: 'Go back to choose other access, or set up AI in advanced settings.',
   aiSetupAgentDescription: params(
-    'OpenPencil starts {agent} when you send a message, with the account {agent} is signed in to.'
+    'Open Canvas starts {agent} when you send a message, with the account {agent} is signed in to.'
   ),
   aiSetupAgentInstall: 'If it is not installed yet, run:',
   aiSetupAgentInstallSupported: 'Install the supported adapter:',
@@ -344,11 +345,11 @@ export const aiMessageDefaults = {
   aiSetupAgentInstalled: 'installed',
   aiSetupAgentNotFound: 'not found',
   aiSetupAgentMCPInstall:
-    'Coding agents reach the canvas through OpenPencil’s MCP server. Install it with:',
+    'Coding agents reach the canvas through Open Canvas’s MCP server. Install it with:',
   aiSetupAgentPromptHint: params(
-    'Already using {agent} or another coding agent? Copy the setup prompt and paste it there; it installs what OpenPencil needs.'
+    'Already using {agent} or another coding agent? Copy the setup prompt and paste it there; it installs what Open Canvas needs.'
   ),
-  aiSetupAgentNeedsAdapter: 'installed · OpenPencil adapter missing',
+  aiSetupAgentNeedsAdapter: 'installed · Open Canvas adapter missing',
   aiSetupAgentInstallAdapter: 'Install adapter',
   aiSetupAgentOutdated: 'update needed',
   aiSetupAgentInstalling: 'Installing…',
@@ -379,19 +380,19 @@ export const aiMessageDefaults = {
   aiSetupAgentSignInCode: 'Code from the sign-in page, if it shows one',
   aiSetupAgentSignInSubmitCode: 'Submit code',
   aiSetupAgentSignInFailed: params('Couldn’t sign in to {agent}. Try again.'),
-  aiSetupAgentTools: 'OpenPencil tools',
+  aiSetupAgentTools: 'Open Canvas tools',
   aiSetupAgentToolsConnected: 'connected',
   aiSetupAgentToolsUnreachable: 'not reachable',
   aiSetupAgentToolsFailed: params(
-    '{agent} can’t reach OpenPencil’s tools, so chats with it won’t start.'
+    '{agent} can’t reach Open Canvas’s tools, so chats with it won’t start.'
   ),
   aiSetupAgentToolsHint:
-    'Check that OpenPencil’s MCP server is running in Settings → MCP, then press Check again.',
+    'Check that Open Canvas’s MCP server is running in Settings → MCP, then press Check again.',
   aiSetupAgentAdapterMismatch: params(
-    'OpenPencil found {path}, another adapter it doesn’t support. Install the supported one, then remove this one or move it later on your PATH.'
+    'Open Canvas found {path}, another adapter it doesn’t support. Install the supported one, then remove this one or move it later on your PATH.'
   ),
   aiSetupPiDescription:
-    'OpenPencil runs Pi through its Harness companion and uses the providers you signed in to in Pi.',
+    'Open Canvas runs Pi through its Harness companion and uses the providers you signed in to in Pi.',
   aiSetupPiCompanion: 'Harness companion',
   aiSetupPiInstallCompanion: 'Install companion',
   aiSetupPiUpdateCompanion: 'Update companion',
@@ -429,10 +430,15 @@ export const aiMessageDefaults = {
   aiSetupSignInReopen: 'Open again',
   aiSetupOpenRouterOrKey: 'Or paste an API key',
   aiSetupOpenRouterBlocked:
-    'Your browser blocked the sign-in window. Allow pop-ups for OpenPencil and try again.',
+    'Your browser blocked the sign-in window. Allow pop-ups for Open Canvas and try again.',
   aiSetupSignInCancelled: 'Sign-in was cancelled.',
   aiSetupSignInExpired: 'Sign-in took too long. Try again.',
   aiSetupOpenRouterFailed: 'Couldn’t sign in to OpenRouter. Try again or paste an API key.',
+  aiSetupOpenRouterCallbackSignedIn:
+    'Signed in to OpenRouter. You can close this tab and return to Open Canvas.',
+  aiSetupOpenRouterCallbackCancelled: 'OpenRouter sign-in was cancelled. You can close this tab.',
+  aiSetupOpenRouterCallbackStale:
+    'This sign-in link belongs to an earlier attempt. Start again from Open Canvas.',
   aiSetupOpenRouterSignedInTitle: 'Signed in to OpenRouter',
   aiSetupOpenRouterKeyLabel: params('· key “{label}”'),
   aiSetupOpenRouterVerifying: 'Checking your OpenRouter key…',
@@ -441,7 +447,7 @@ export const aiMessageDefaults = {
   aiSetupSignInChange: 'Use a different account',
   aiSetupSignOut: 'Sign out',
   aiSetupAccessSubscriptions: 'Subscriptions',
-  aiSetupAccessChatGPT: 'Use your ChatGPT plan’s models in OpenPencil’s own agent.',
+  aiSetupAccessChatGPT: 'Use your ChatGPT plan’s models in Open Canvas’s own agent.',
   aiSetupChatGPTSignIn: 'Sign in with ChatGPT',
   aiSetupChatGPTWaiting: 'Finish signing in to ChatGPT in your browser.',
   aiSetupChatGPTSignedInTitle: 'Signed in to ChatGPT',
@@ -449,10 +455,10 @@ export const aiMessageDefaults = {
   aiSetupChatGPTPortInUse:
     'Another sign-in, such as `codex login`, is using port 1455. Finish or close it, then try again.',
   aiSetupChatGPTCallbackSignedIn:
-    'Signed in to ChatGPT. You can close this tab and return to OpenPencil.',
+    'Signed in to ChatGPT. You can close this tab and return to Open Canvas.',
   aiSetupChatGPTCallbackCancelled: 'ChatGPT sign-in was cancelled. You can close this tab.',
   aiSetupChatGPTCallbackStale:
-    'This sign-in link belongs to an earlier attempt. Start again from OpenPencil.',
+    'This sign-in link belongs to an earlier attempt. Start again from Open Canvas.',
   aiSetupChatGPTUsage: 'Replies count toward your ChatGPT plan’s usage limits.',
   aiSetupSavedSignInHint: 'Your saved sign-in will be used.',
   aiSetupUseRecommended: 'Use recommended setup',
@@ -490,7 +496,7 @@ export const aiMessageDefaults = {
   skillsUploadSeveral: 'The archive holds more than one skill. Upload them one at a time.',
   skillsUploadUnreadable: 'Choose a ZIP archive or a SKILL.md text file.',
   skillsDelete: 'Delete skill',
-  skillsDeleteDescription: params('“{name}” will be removed from OpenPencil.'),
+  skillsDeleteDescription: params('“{name}” will be removed from Open Canvas.'),
   skillsLocation: 'Location',
   skillsFiles: 'Files',
   skillsInstructions: 'Instructions',
@@ -549,14 +555,14 @@ export const aiMessageDefaults = {
   reviewEmpty: 'There is nothing on this page to review.',
   reviewUnsupported: 'Pi cannot review designs. Assign another model to Review in Settings.',
   promptDesignDescription:
-    'Your own instructions for the chat, after OpenPencil’s or in their place. The design JSX reference always follows.',
+    'Your own instructions for the chat, after Open Canvas’s or in their place. The design JSX reference always follows.',
   promptDesignMode: 'Your instructions',
   promptDesignPlaceholder:
     'For example: Use our 8px spacing scale and the brand colors from the Tokens page.',
-  promptDesignAdd: 'Add to OpenPencil’s',
-  promptDesignReplace: 'Replace OpenPencil’s',
-  promptDesignStart: 'Start from OpenPencil’s',
-  promptDesignReplaced: 'OpenPencil’s instructions are off',
+  promptDesignAdd: 'Add to Open Canvas’s',
+  promptDesignReplace: 'Replace Open Canvas’s',
+  promptDesignStart: 'Start from Open Canvas’s',
+  promptDesignReplaced: 'Open Canvas’s instructions are off',
   promptDesignReplaceWarning:
     'Without them the model may use its tools poorly. Reset brings them back.',
   promptReviewDescription: 'What the Review model is told for /review and Review this change.',
@@ -576,7 +582,7 @@ export const aiMessageDefaults = {
   promptPreview: 'Preview with sample values',
   promptUnknownVariable: params('{name} is not a variable of this prompt, so it stays empty.'),
   promptErrors: 'This prompt has errors',
-  promptErrorsHint: 'OpenPencil’s is used until they are fixed.',
+  promptErrorsHint: 'Open Canvas’s is used until they are fixed.',
   promptErrorAt: params('Line {line}: {message}.'),
   tokenUsage: 'Token usage',
   tokenUsageHint: "Shows each reply's tokens.",

@@ -21,7 +21,6 @@ import {
 } from './vite/automation'
 import { bootSplashPlugin } from './vite/boot-splash'
 import { browserTestPlugin } from './vite/e2e'
-import { donationDefine } from './vite/funding'
 import { aiIconCollection } from './vite/icons'
 import { inlineScriptPlugin } from './vite/inline-script'
 import { buildMode } from './vite/modes'
@@ -52,7 +51,6 @@ export default defineConfig(async ({ command, mode }) => {
       __OPENPENCIL_APP_VERSION__: JSON.stringify(packageJson.version),
       __OPENPENCIL_CLOUD__: JSON.stringify(cloud),
       __OPENPENCIL_CLOUD_SITE__: JSON.stringify(cloudSite),
-      ...donationDefine(__dirname),
       __OPENPENCIL_OFFICIAL_CLOUD_URL__: JSON.stringify(
         env.VITE_OPENPENCIL_OFFICIAL_CLOUD_URL ?? null
       ),

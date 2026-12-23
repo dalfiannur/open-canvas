@@ -26,7 +26,7 @@ import { cliIO, editDocument } from '#cli/headless'
 import { openHeadlessFigma } from '#cli/tool-data'
 
 /**
- * A document the Markdown names: the path of a `.fig`, `.pen`, or any other file OpenPencil
+ * A document the Markdown names: the path of a `.fig`, `.pen`, or any other file Open Canvas
  * opens, from `root`, and where the page's visitors fetch it, for a `::canvas` of it.
  */
 export type OpenPencilDocument = string | { path: string; url?: string }
@@ -182,11 +182,11 @@ async function inlineSpecs(
 }
 
 /**
- * The Comark plugins that render OpenPencil documents in Markdown: a spec's syntax, and each
+ * The Comark plugins that render Open Canvas documents in Markdown: a spec's syntax, and each
  * `::instance`, `:token`, `::tokens`, or `::spec` that names a document with `doc` drawn from it
  * when the Markdown is parsed, as an image, a value, a table, or the spec, which any Comark
  * renderer shows. A `::canvas` becomes an `open-pencil-canvas` element for a live canvas. Parse
- * in Node, at build time or on a server: the documents open with OpenPencil's engine, and a
+ * in Node, at build time or on a server: the documents open with Open Canvas's engine, and a
  * document is read again only once its file changes.
  *
  * ```md

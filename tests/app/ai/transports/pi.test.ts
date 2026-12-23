@@ -267,13 +267,13 @@ test('text after a tool call starts a new part, and a stopped turn closes its te
   companion.event(turn, {
     type: 'tool-call',
     toolCallId: 'call-1',
-    toolName: 'mcp_open-pencil_get_page_tree',
+    toolName: 'mcp_open-canvas_get_page_tree',
     input: {}
   })
   companion.event(turn, {
     type: 'tool-result',
     toolCallId: 'call-1',
-    toolName: 'mcp_open-pencil_get_page_tree',
+    toolName: 'mcp_open-canvas_get_page_tree',
     output: {}
   })
   companion.text(turn, 'Done')

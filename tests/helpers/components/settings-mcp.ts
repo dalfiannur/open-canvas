@@ -3,8 +3,8 @@ import { mcpRuntime } from '@/app/automation/mcp/runtime'
 
 /** What the dev server defines for the page it serves, which the local MCP server's address comes from. */
 const DEV_DEFINES = {
-  __OPENPENCIL_LOCAL_AUTOMATION_HTTP_URL__: 'http://127.0.0.1:7600',
-  __OPENPENCIL_LOCAL_AUTOMATION_URL__: 'ws://127.0.0.1:7600'
+  __OPENPENCIL_LOCAL_AUTOMATION_HTTP_URL__: 'http://127.0.0.1:7650',
+  __OPENPENCIL_LOCAL_AUTOMATION_URL__: 'ws://127.0.0.1:7650'
 }
 
 /**

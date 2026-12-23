@@ -39,7 +39,7 @@ import { attachCanvas, loadCanvasResources } from '#tests/helpers/libraries/pixe
 import { clearToasts } from '#tests/helpers/toasts'
 
 const BLOCKED = 'Clipboard access is blocked in this browser context.'
-const NOTHING_TO_PASTE = 'The clipboard holds nothing OpenPencil can paste.'
+const NOTHING_TO_PASTE = 'The clipboard holds nothing Open Canvas can paste.'
 
 beforeAll(async () => {
   await loadCanvasResources()

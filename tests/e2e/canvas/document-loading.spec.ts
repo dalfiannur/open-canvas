@@ -9,7 +9,7 @@ const editor = useEditorSetup('/?test&no-chrome&no-rulers')
 test('draws the loading brand mark in both appearances', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.preparationController.begin({
       kind: 'document-open',
       phase: 'resolving-fonts',

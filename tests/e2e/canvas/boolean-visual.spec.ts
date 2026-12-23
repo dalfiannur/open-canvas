@@ -18,7 +18,7 @@ async function expectCanvas(
 test('boolean operations', async () => {
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
     const operations = ['UNION', 'SUBTRACT', 'INTERSECT', 'EXCLUDE'] as const
     const colors = [
@@ -95,7 +95,7 @@ test('a gradient spans the result of a boolean an operand edit widens', async ()
   const cutterId = await scenes.showGradientRefit()
   await editor.page.evaluate((id) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.updateNodeWithUndo(id, { cornerRadius: 60 }, 'Round cutter')
     store.clearSelection()
   }, cutterId)

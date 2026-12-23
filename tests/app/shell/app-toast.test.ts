@@ -46,7 +46,7 @@ const bar = (toast: HTMLElement) => toast.querySelector('[role=progressbar]')
 
 test('determinate progress exposes its value and bar width', async () => {
   const toast = await showToast({
-    message: 'Downloading OpenPencil 0.15.2',
+    message: 'Downloading Open Canvas 0.15.2',
     progress: { value: 10_100_000, max: 24_000_000 },
     progressLabel: '42% · 9.6 MiB of 22.9 MiB',
     duration: 0
@@ -65,7 +65,7 @@ test('determinate progress exposes its value and bar width', async () => {
 
 test('progress without a known total stays indeterminate', async () => {
   const toast = await showToast({
-    message: 'Downloading OpenPencil 0.15.2',
+    message: 'Downloading Open Canvas 0.15.2',
     progress: { value: 4_400_000 },
     progressLabel: '4.2 MiB downloaded',
     duration: 0
@@ -108,7 +108,7 @@ function lifecycle() {
   })
   const component = inProvider(() =>
     h(AppToast, {
-      message: 'Downloading OpenPencil 0.15.2',
+      message: 'Downloading Open Canvas 0.15.2',
       progress: progress.value,
       progressLabel: `${downloaded.value}`,
       duration: 0

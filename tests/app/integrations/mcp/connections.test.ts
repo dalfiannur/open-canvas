@@ -56,7 +56,7 @@ describe('MCP connections', () => {
           },
           {
             id: 'mcp-reserved',
-            name: 'Open-Pencil',
+            name: 'Open-Canvas',
             enabled: true,
             transport: { type: 'streamable-http', url: 'https://reserved.example.com/mcp' },
             authentication: { type: 'none' }
@@ -128,7 +128,7 @@ describe('MCP connections', () => {
     duplicate.name = 'github'
     duplicate.url = 'https://other.example.com/mcp'
     expect(() => saveMCPConnectionDraft(duplicate)).toThrow('unique')
-    duplicate.name = 'open-pencil'
+    duplicate.name = 'open-canvas'
     expect(() => saveMCPConnectionDraft(duplicate)).toThrow('reserved')
 
     duplicate.id = 'mcp-../../unsafe' as typeof duplicate.id
@@ -148,7 +148,7 @@ describe('MCP connections', () => {
       expect(await buildACPMCPServers({ authorizationToken: 'built-in-token' })).toEqual([
         {
           type: 'http',
-          name: 'open-pencil',
+          name: 'open-canvas',
           url: expect.stringContaining('/mcp'),
           headers: [
             { name: MCP_AGENT_HEADER, value: 'acp' },
@@ -200,7 +200,7 @@ describe('MCP connections', () => {
     expect(await captureACPSessionMCPServers()).toEqual([
       {
         type: 'http',
-        name: 'open-pencil',
+        name: 'open-canvas',
         url: expect.stringContaining('/mcp'),
         headers: [
           { name: MCP_AGENT_HEADER, value: 'acp' },

@@ -24,8 +24,8 @@ type StdioRPCBridgeOptions = {
 
 // 35s gives a 5s margin over the worst case (10s app wait + 20s RPC timeout = 30s)
 const DISCONNECTED_MESSAGE =
-  'OpenPencil app is not connected. ' +
-  'STOP and tell the user: "The OpenPencil desktop app is not running or no document is open. ' +
+  'Open Canvas app is not connected. ' +
+  'STOP and tell the user: "The Open Canvas desktop app is not running or no document is open. ' +
   'Please start the app and open a document, then try again." ' +
   'Do NOT attempt to start the app yourself or retry automatically.'
 
@@ -396,7 +396,7 @@ export function createStdioRPCBridge({
           health.data.stdioSessionPolicy !== true
         ) {
           policyToken = undefined
-          throw new Error('Update the OpenPencil MCP HTTP server to use the stdio bridge')
+          throw new Error('Update the Open Canvas MCP HTTP server to use the stdio bridge')
         }
         policyToken = token
         break

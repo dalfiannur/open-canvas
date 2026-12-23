@@ -58,7 +58,7 @@ export async function createStdioClient(socketPath: string, authToken: string | 
         // Buffer stderr so the readiness marker is not missed if it
         // straddles a chunk boundary.
         stderrBuffer += chunk.toString()
-        if (stderrBuffer.includes('Connected to OpenPencil')) {
+        if (stderrBuffer.includes('Connected to Open Canvas')) {
           clearTimeout(timer)
           resolve()
         }

@@ -91,14 +91,6 @@ export interface SharingPreferences {
 export const AI_SETUP_STATES = ['pending', 'done'] as const
 export type AISetupState = (typeof AI_SETUP_STATES)[number]
 
-/**
- * When the donation question may show again, as a time in milliseconds; `null` before it was ever
- * due. Builds before campaigns kept it; the campaigns carry it over once and clear it.
- */
-export interface DonationPreferences {
-  promptAfter: number | null
-}
-
 /** What one campaign was answered with, as times in milliseconds, kept on the device. */
 export interface CampaignRecordPreferences {
   /** When the person chose Not now or closed it. */
@@ -114,7 +106,7 @@ export interface CampaignPreferences {
   records: Record<string, CampaignRecordPreferences>
 }
 
-/** Which events send a system notification while OpenPencil is out of view. */
+/** Which events send a system notification while Open Canvas is out of view. */
 export interface NotificationPreferences {
   /** An agent waits on a permission request. */
   agentNeedsInput: boolean
@@ -134,12 +126,12 @@ export interface NotificationPreferences {
   cloudStorageFull: boolean
 }
 
-/** How the person's Design instructions meet OpenPencil's: added after them, or in their place. */
+/** How the person's Design instructions meet Open Canvas's: added after them, or in their place. */
 export const DESIGN_PROMPT_MODES = ['add', 'replace'] as const
 export type DesignPromptMode = (typeof DESIGN_PROMPT_MODES)[number]
 
 /**
- * The prompts the person wrote in place of OpenPencil's; null keeps the built-in one. The Design
+ * The prompts the person wrote in place of Open Canvas's; null keeps the built-in one. The Design
  * prompt is plain Markdown, which adds to the built-in instructions or replaces them; the others
  * are Knap templates (`src/app/ai/prompts/`).
  */
@@ -218,7 +210,6 @@ export interface AppPreferences {
     aiSetup: AISetupState
   }
   sharing: SharingPreferences
-  donation: DonationPreferences
   campaigns: CampaignPreferences
   notifications: NotificationPreferences
   updates: UpdatePreferences
@@ -263,7 +254,6 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
   toolbarDock: { ...DEFAULT_TOOLBAR_DOCK },
   onboarding: { aiSetup: 'pending' },
   sharing: { dailyPing: true, usageStats: 'unset' },
-  donation: { promptAfter: null },
   campaigns: { installedAt: null, lastPromptAt: null, records: {} },
   notifications: {
     agentNeedsInput: true,
@@ -382,12 +372,6 @@ const appPreferencesSchema = section({
     dailyPing: v.fallback(v.boolean(), defaults.sharing.dailyPing),
     usageStats: v.fallback(v.picklist(USAGE_STATS_CONSENTS), defaults.sharing.usageStats)
   }),
-  donation: section({
-    promptAfter: v.fallback(
-      v.nullable(v.pipe(v.number(), v.integer(), v.minValue(0))),
-      defaults.donation.promptAfter
-    )
-  }),
   campaigns: section({
     installedAt: v.fallback(v.nullable(timeSchema), defaults.campaigns.installedAt),
     lastPromptAt: v.fallback(v.nullable(timeSchema), defaults.campaigns.lastPromptAt),
@@ -474,13 +458,6 @@ export function updateSharingPreferences(changes: Partial<SharingPreferences>): 
   appPreferences.value = {
     ...stored(),
     sharing: { ...stored().sharing, ...changes }
-  }
-}
-
-export function updateDonationPreferences(changes: Partial<DonationPreferences>): void {
-  appPreferences.value = {
-    ...stored(),
-    donation: { ...stored().donation, ...changes }
   }
 }
 

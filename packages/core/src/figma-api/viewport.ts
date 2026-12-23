@@ -22,7 +22,7 @@ export interface FigmaViewportHost {
   fit(pageId: string, bounds: Rect): void
 }
 
-/** A node a script passes: one of the API's, typed as Figma's or as OpenPencil's proxy. */
+/** A node a script passes: one of the API's, typed as Figma's or as Open Canvas's proxy. */
 type ViewportNode = BaseNode | FigmaNodeProxy
 
 /** Figma's `figma.viewport`, checked against its `ViewportAPI` in `compatibility.ts`. */

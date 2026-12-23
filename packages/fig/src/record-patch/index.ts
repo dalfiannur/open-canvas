@@ -59,7 +59,7 @@ export interface FigArchiveRecordInfo {
   /** The document record's GUID, as `session:local`. */
   documentId: string | null
   /**
-   * Variable records the reader leaves out of the document, such as one of a type OpenPencil does
+   * Variable records the reader leaves out of the document, such as one of a type Open Canvas does
    * not model; a save writes them back as they are.
    */
   unreadVariables: FigUnreadVariable[]

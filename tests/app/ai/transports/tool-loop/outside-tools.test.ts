@@ -148,7 +148,7 @@ test('an allowed MCP call is refused once its connection changed, though the age
   expect(fake.calls).toEqual([])
 })
 
-test('an MCP call asked before OpenPencil restarted is refused, as nothing says what was shown', async () => {
+test('an MCP call asked before Open Canvas restarted is refused, as nothing says what was shown', async () => {
   const fake = fakeMCPConnector()
   const source = createMCPToolSource(() => [mcpConnection('linear')], fake.connect)
   // The call was asked by an earlier run of the app, which kept no record of it.

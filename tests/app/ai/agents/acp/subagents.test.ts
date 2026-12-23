@@ -23,7 +23,7 @@ function call(id: string, status: 'pending' | 'completed' = 'pending'): SessionU
   return { sessionUpdate: 'tool_call_update', toolCallId: id, title: TOOL, status }
 }
 
-/** The subagent a tool call of the chat's agent belongs to, as OpenPencil's MCP server sees it. */
+/** The subagent a tool call of the chat's agent belongs to, as Open Canvas's MCP server sees it. */
 function subagentOf(id: string, chat = CHAT): string | undefined {
   return withSubagent({ session: 'session-1', kind: 'acp', chat, call: id }).subagent
 }

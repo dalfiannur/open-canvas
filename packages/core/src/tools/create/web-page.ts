@@ -141,7 +141,7 @@ export const importWebPage = defineTool({
     if (!importer) {
       return {
         error:
-          'Importing web pages needs the OpenPencil app, which reads the page. ' +
+          'Importing web pages needs the Open Canvas app, which reads the page. ' +
           'Ask the user to open the page with File › Open from URL instead.'
       }
     }
@@ -175,7 +175,7 @@ export const importWebPage = defineTool({
     }
     // An empty page is refused before a slot's content is claimed for it.
     const content = importedContent(source)
-    const nothing = { error: `${url.href} showed nothing OpenPencil can import.` }
+    const nothing = { error: `${url.href} showed nothing Open Canvas can import.` }
     if (content.roots.length === 0) return nothing
     // The parent may have been removed or changed while the page loaded.
     const late = insertionRefusal(graph, parentId, 'import_web_page')

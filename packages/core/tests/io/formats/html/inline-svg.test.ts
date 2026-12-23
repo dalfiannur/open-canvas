@@ -7,7 +7,7 @@ import { readHTMLDocument } from '#core/io/formats/html/import'
 import { fontManager } from '#core/text/font/manager'
 
 /** A family the tests give the font manager a font for, so which text finds a font does not depend on the machine. */
-const TEST_FAMILY = 'OpenPencil Test Sans'
+const TEST_FAMILY = 'Open Canvas Test Sans'
 
 beforeAll(async () => {
   const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).arrayBuffer()

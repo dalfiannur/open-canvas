@@ -165,7 +165,7 @@ export type NodeType =
   | 'SPEC'
   /**
    * A Figma shader's definition on the internal page, which a shader paint names: its library key,
-   * version and property definitions. OpenPencil keeps it for Figma and never draws it.
+   * version and property definitions. Open Canvas keeps it for Figma and never draws it.
    */
   | 'CODE_COMPONENT'
 
@@ -220,7 +220,7 @@ export interface LibraryAssetRef {
 /**
  * The Figma shader a paint or effect applies: its definition, by the Figma ID of the definition's
  * node in the file or by its library key and version, and the values set on its properties, as
- * `.fig` writes them. OpenPencil keeps them for Figma and draws none.
+ * `.fig` writes them. Open Canvas keeps them for Figma and draws none.
  */
 export interface FigmaShaderFields {
   customEffectId?: string
@@ -378,7 +378,7 @@ export interface ShaderEffectParams {
 }
 
 /**
- * An effect. A `SHADER` effect is OpenPencil's, its frame in `shader`, or Figma's, which names its
+ * An effect. A `SHADER` effect is Open Canvas's, its frame in `shader`, or Figma's, which names its
  * shader with the `FigmaShaderFields` and draws the layer as it is.
  */
 export interface Effect extends FigmaShaderFields {
@@ -667,7 +667,7 @@ export interface PluginRelaunchDataEntry {
 
 /**
  * One derived glyph outline for display (path text / missing-font fidelity).
- * Figma import is one producer; OpenPencil editing and reflow can regenerate it.
+ * Figma import is one producer; Open Canvas editing and reflow can regenerate it.
  * commandsBlob is in font units; paint multiplies by fontSize (and scaleX/Y).
  */
 export interface TextPathData {
@@ -1018,7 +1018,7 @@ export interface SceneNode {
   maxHeight: number | null
   /**
    * A width that follows a share of its parent or of the viewport, as CSS `%` and `vw` do, kept
-   * by OpenPencil beside the width it last laid out at, which Figma reads as fixed. Null is a
+   * by Open Canvas beside the width it last laid out at, which Figma reads as fixed. Null is a
    * width of the layer's own.
    */
   relativeWidth: RelativeSize | null
@@ -1309,7 +1309,7 @@ export interface VariableFormula {
   value: VariableFormulaNode
 }
 /**
- * An imported expression OpenPencil cannot evaluate, kept as the file wrote it so saving writes it
+ * An imported expression Open Canvas cannot evaluate, kept as the file wrote it so saving writes it
  * back. `references` holds one entry per alias in `value`, in the order the format walks them, and
  * `null` where the alias names a variable this document does not have. `modes` holds the mode id of
  * each mode key in `value`, in the same walk order.

@@ -182,7 +182,7 @@ describe('signInWithAgent', () => {
   })
 })
 
-/** A link to OpenPencil's tools that reports the given outcome once the session exists. */
+/** A link to Open Canvas's tools that reports the given outcome once the session exists. */
 function toolsProbe(outcome: OwnToolsOutcome) {
   const linked: string[] = []
   const probe: ToolsProbe = {
@@ -192,7 +192,7 @@ function toolsProbe(outcome: OwnToolsOutcome) {
       return {
         chat: '0123456789abcdef',
         mcpServers: [
-          { type: 'http', name: 'open-pencil', url: 'http://127.0.0.1:7600/mcp', headers: [] }
+          { type: 'http', name: 'open-canvas', url: 'http://127.0.0.1:7650/mcp', headers: [] }
         ],
         noteUpdate: () => undefined,
         outcome: async () => outcome,
@@ -203,7 +203,7 @@ function toolsProbe(outcome: OwnToolsOutcome) {
   return { probe, linked }
 }
 
-describe("checking a signed-in agent reaches OpenPencil's tools", () => {
+describe("checking a signed-in agent reaches Open Canvas's tools", () => {
   test('starts a session as a chat does, sends no prompt, and reports the outcome', async () => {
     const agent = fakeAgent({ status: SIGNED_IN, startsSessions: true })
     const { probe } = toolsProbe({ connected: true })
@@ -212,7 +212,7 @@ describe("checking a signed-in agent reaches OpenPencil's tools", () => {
     expect(agent.sessions).toHaveLength(1)
     expect(agent.sessions[0]).toMatchObject({
       cwd: '/workspace',
-      mcpServers: [{ name: 'open-pencil' }]
+      mcpServers: [{ name: 'open-canvas' }]
     })
     await agent.closed
   })

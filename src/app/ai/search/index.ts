@@ -8,7 +8,7 @@ import { resolveExaKey } from '@/app/settings/credentials/media'
 import { exaWebSearch } from './exa'
 
 /**
- * Where `search_web` goes, for the built-in chat and for agents reaching OpenPencil's tools
+ * Where `search_web` goes, for the built-in chat and for agents reaching Open Canvas's tools
  * alike: the person's own Exa key when one is saved, in the desktop app; otherwise Cloud's
  * services when the Design model runs there; otherwise nowhere.
  */

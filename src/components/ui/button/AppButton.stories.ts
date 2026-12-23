@@ -114,7 +114,7 @@ export const Sizes = meta.story({
 })
 
 /**
- * One button in each colour, variant, and size, as OpenPencil's own UI kit draws it: a set with
+ * One button in each colour, variant, and size, as Open Canvas's own UI kit draws it: a set with
  * every interaction state, which behaves as a Reka button (`parameters.openpencil`).
  */
 export const Variants = meta.story({

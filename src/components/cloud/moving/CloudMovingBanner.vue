@@ -10,7 +10,7 @@ import AppBanner from '@/components/ui/feedback/AppBanner.vue'
 import { OFFICIAL_CLOUD_URL } from '@/constants'
 
 /**
- * On the web app's old address only: OpenPencil is moving to the official Cloud site, files kept
+ * On the web app's old address only: Open Canvas is moving to the official Cloud site, files kept
  * in this browser stay behind, and the same page opens there. It stays until the address
  * redirects, so nobody loses files to a notice they closed once.
  */

@@ -96,7 +96,7 @@ export function typographyValue(
   }
 }
 
-/** A text style as a typography token; its own fields ride along so OpenPencil reads it back exactly. */
+/** A text style as a typography token; its own fields ride along so Open Canvas reads it back exactly. */
 function typographyToken(
   graph: SceneGraph,
   node: SceneNode,
@@ -190,7 +190,7 @@ function effectReferences(node: SceneNode, references: TokenReferences): ShadowR
 
 /**
  * An effect style's shadows as a shadow token. Effects a shadow token cannot express, such as
- * blurs or hidden shadows, ride along whole in OpenPencil's extension, in the plugin API's shape;
+ * blurs or hidden shadows, ride along whole in Open Canvas's extension, in the plugin API's shape;
  * a style with no visible shadow has no token.
  */
 function shadowToken(
@@ -270,7 +270,7 @@ export function styleTokens(
   return { tokens, issues }
 }
 
-/** Keeps a name the token path could not hold, such as one with a `.`, in OpenPencil's extension. */
+/** Keeps a name the token path could not hold, such as one with a `.`, in Open Canvas's extension. */
 export function withOriginalName(
   token: DesignToken,
   name: string,

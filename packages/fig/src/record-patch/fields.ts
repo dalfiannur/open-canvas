@@ -21,7 +21,7 @@ export interface FigEntryListPatch {
 
 /**
  * Fields an edit changed in a record the archive holds. The rest of the record stays as the
- * archive saved it, fields OpenPencil does not model included.
+ * archive saved it, fields Open Canvas does not model included.
  */
 export interface FigRecordFieldPatch {
   guid: GUID

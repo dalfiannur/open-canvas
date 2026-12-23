@@ -1,5 +1,5 @@
 /**
- * Alignment values as a record is written with them. OpenPencil has no `SPACE_EVENLY`, and Figma
+ * Alignment values as a record is written with them. Open Canvas has no `SPACE_EVENLY`, and Figma
  * models cross-axis stretch on each child, not on the frame's `stackCounterAlignItems`.
  */
 export function normalizeStackJustify(value: string | undefined): string | undefined {

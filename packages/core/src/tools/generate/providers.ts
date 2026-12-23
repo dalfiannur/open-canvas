@@ -2,7 +2,7 @@
 export type AspectRatio = `${number}:${number}`
 
 /**
- * The longest prompt a generation takes, in characters: what OpenPencil's services accept
+ * The longest prompt a generation takes, in characters: what Open Canvas's services accept
  * (`MAX_PROMPT_LENGTH` in `@open-pencil/cloud/contract`).
  */
 export const MAX_GENERATION_PROMPT_LENGTH = 4_000

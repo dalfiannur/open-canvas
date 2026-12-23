@@ -6,7 +6,7 @@ import type { FigBlobTable } from '../node-change/blobs'
 import { forEachImageReference, nameImagesForFigma } from '../node-change/images'
 
 /**
- * Clipboard recipients cannot fetch images from an OpenPencil source file, so the images the
+ * Clipboard recipients cannot fetch images from an Open Canvas source file, so the images the
  * pasted records use travel with them as blobs, each once, under the name Figma reads them by.
  */
 export function embedClipboardImages(

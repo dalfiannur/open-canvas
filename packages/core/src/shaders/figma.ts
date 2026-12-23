@@ -10,12 +10,12 @@ export interface ShaderReference {
 }
 
 /**
- * One key for a shader's library key and version, for matching definitions inside OpenPencil. Not
+ * One key for a shader's library key and version, for matching definitions inside Open Canvas. Not
  * the id scripts see, which `heldShaderId` writes.
  */
 export const shaderAssetKey = (key: string, version = ''): string => `${key}\n${version}`
 
-/** A string field of a Figma record that OpenPencil keeps as it came. */
+/** A string field of a Figma record that Open Canvas keeps as it came. */
 export function rawString(node: SceneNode, field: string): string | undefined {
   const value = effectiveFigmaRawNodeFields(node)[field]
   return typeof value === 'string' ? value : undefined

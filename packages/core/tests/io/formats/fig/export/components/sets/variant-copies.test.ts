@@ -43,7 +43,7 @@ setDefaultTimeout(60_000)
  * the property. Its scripts see the set's property alone, whichever variant shows.
  */
 describe("a set's properties as each variant's linked copy", () => {
-  test('a set made in OpenPencil writes a copy per variant, which its layers and instances name', async () => {
+  test('a set made in Open Canvas writes a copy per variant, which its layers and instances name', async () => {
     const graph = await dotSet()
 
     const records = parseFigBuffer(
@@ -188,7 +188,7 @@ describe("a set's properties as each variant's linked copy", () => {
 
   // A duplicate of a variant carries its original's saved copies; the original keeps their
   // GUIDs, which its untouched layers name, and the duplicate gets copies of its own.
-  // An older OpenPencil saved a variant's properties on the variant itself, and a graph can still
+  // An older Open Canvas saved a variant's properties on the variant itself, and a graph can still
   // hold one. Figma keeps every variant's properties on its set (desktop 126), so a save writes
   // them there and gives each variant a copy, which the variant's bound layers name.
   test('a property a variant defines itself is saved as its set’s', async () => {
@@ -328,7 +328,7 @@ describe("a set's properties as each variant's linked copy", () => {
     }
   })
 
-  // A file OpenPencil wrote keeps copies under GUIDs from its own counter, which a later full
+  // A file Open Canvas wrote keeps copies under GUIDs from its own counter, which a later full
   // save must not mint again for a new property's copy.
   test('a full save mints new copies past the copies the file saved', async () => {
     const graph = await open(await exportFigFile(await dotSet()))

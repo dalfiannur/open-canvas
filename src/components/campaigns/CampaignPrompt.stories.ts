@@ -14,12 +14,6 @@ const cloudOffer: CampaignContent = {
   action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
 }
 
-const donationAsk: CampaignContent = {
-  title: 'Support OpenPencil',
-  body: 'Enjoying OpenPencil? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
-  action: { label: 'Donate', url: 'https://openpencil.dev/donate' }
-}
-
 const disallowedLink: CampaignContent = {
   title: 'Try OpenPencil Cloud',
   body: 'Read more on [our partner’s site](https://example.com), or at https://example.com/cloud. Only [openpencil.dev](https://openpencil.dev/pricing) opens as a link.',
@@ -59,17 +53,12 @@ export const CloudOffer = meta.story({
   }
 })
 
-/** The donation ask, sent as a campaign rather than built into the app. */
-export const DonationAsk = meta.story({
-  args: { content: donationAsk, kind: 'donation' }
-})
-
 /** A campaign without an action offers only Not now. */
 export const WithoutAction = meta.story({
   args: {
     content: {
-      title: 'OpenPencil 2.0 is out',
-      body: 'Variables, *auto layout* everywhere, and a faster canvas. Thanks for using OpenPencil.'
+      title: 'Open Canvas 2.0 is out',
+      body: 'Variables, *auto layout* everywhere, and a faster canvas. Thanks for using Open Canvas.'
     },
     kind: 'release'
   }

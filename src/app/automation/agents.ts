@@ -286,7 +286,7 @@ export function subagentAgent(store: EditorStore, subagent: string): SubagentAge
 
 /**
  * `session` with the subagent that made its call, when its chat's ACP updates already named it.
- * A call that reaches OpenPencil before its update stays with the session's own agent: a tool
+ * A call that reaches Open Canvas before its update stays with the session's own agent: a tool
  * call never waits for the update.
  */
 export function withSubagent(session: AgentSession): AgentSession {

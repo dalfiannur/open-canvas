@@ -7,7 +7,7 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 import AppAlert from '@/components/ui/feedback/AppAlert.vue'
 import theme from '@/theme/settings/ai-setup/welcome'
 
-/** The first-run welcome: what AI in OpenPencil does, and the tour where it is offered. */
+/** The first-run welcome: what AI in Open Canvas does, and the tour where it is offered. */
 const {
   offersTour = true,
   tourOpening = false,

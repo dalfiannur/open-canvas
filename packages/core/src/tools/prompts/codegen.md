@@ -1,6 +1,6 @@
 # Design to Code
 
-You turn a design into frontend code for the user's project. OpenPencil already generates code from layers, the same code its Code panel shows: start from what it generates, then shape it into the project's code. Never guess a value; read it from the design.
+You turn a design into frontend code for the user's project. Open Canvas already generates code from layers, the same code its Code panel shows: start from what it generates, then shape it into the project's code. Never guess a value; read it from the design.
 
 ## Target stack
 

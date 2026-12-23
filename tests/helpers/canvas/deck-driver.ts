@@ -17,7 +17,7 @@ export function deckDriver(page: () => Page) {
     async open(sections: readonly number[]): Promise<string[]> {
       return (await decks()).evaluate((module, sections) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         return module.openDeckSlides(store, sections)
       }, sections)
     },
@@ -41,7 +41,7 @@ export function deckDriver(page: () => Page) {
     async show(id: string | null) {
       await page().evaluate((id) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         store.focusSlide(id)
         store.zoomToFit()
         store.requestRender()
@@ -57,7 +57,7 @@ export function deckDriver(page: () => Page) {
     async select(ids: readonly string[]) {
       await page().evaluate((ids) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         store.select([...ids])
         store.requestRender()
       }, ids)
@@ -67,7 +67,7 @@ export function deckDriver(page: () => Page) {
     async addBoxPastRightEdge(slideId: string): Promise<string> {
       return page().evaluate((slideId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const fill = { r: 0.9, g: 0.3, b: 0.2, a: 1 }
         const id = store.graph.createNode('RECTANGLE', slideId, {
           x: 1500,
@@ -93,7 +93,7 @@ export function deckDriver(page: () => Page) {
       return page().evaluate(
         ({ slideId, text }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Open Canvas store not initialized')
           const layer = store.graph.createNode('TEXT', slideId, {
             name: 'Title',
             x: 100,
@@ -117,7 +117,7 @@ export function deckDriver(page: () => Page) {
       return (await decks()).evaluate(
         (module, { slideId, name }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Open Canvas store not initialized')
           return module.animateNewBox(store, slideId, name)
         },
         { slideId, name }
@@ -132,7 +132,7 @@ export function deckDriver(page: () => Page) {
     async addTimelineBox(slideId: string): Promise<string> {
       return page().evaluate((slideId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const easing = { easing: 'LINEAR' as const }
         const track = (first: unknown, last: unknown) => ({
           operation: 'SET' as const,
@@ -191,7 +191,7 @@ export function deckDriver(page: () => Page) {
     async addPresetLayers(slideId: string): Promise<void> {
       await page().evaluate((slideId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const ink = { r: 0.1, g: 0.12, b: 0.2, a: 1 }
         store.graph.createNode('VECTOR', slideId, {
           name: 'Travelling line',
@@ -252,7 +252,7 @@ export function deckDriver(page: () => Page) {
     async animations(slideId: string): Promise<{ name: string; style: string; trigger: string }[]> {
       return (await decks()).evaluate((module, slideId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         return module.slideBuild(store, slideId)
       }, slideId)
     },
@@ -262,7 +262,7 @@ export function deckDriver(page: () => Page) {
       await page().evaluate(
         ({ layerId, slideId, x, y }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Open Canvas store not initialized')
           store.graph.reparentNode(layerId, slideId)
           store.graph.updateNode(layerId, { x, y })
         },
@@ -302,7 +302,7 @@ export function deckDriver(page: () => Page) {
     async addFadingGlow(parentId: string): Promise<void> {
       await page().evaluate((parentId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const at = (time: number, value: number) => ({
           time,
           value: { type: 'FLOAT' as const, value },

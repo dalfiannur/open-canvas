@@ -34,7 +34,7 @@ const {
   name: string
   /** The room's link, which Copy link copies. */
   link: string
-  /** An `openpencil://join` link, offered in desktop browsers. */
+  /** An `opencanvas://join` link, offered in desktop browsers. */
   desktopLink?: string | null
   /** Where to get the desktop app, offered beside `desktopLink`. */
   downloadURL?: string | null

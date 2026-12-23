@@ -408,7 +408,7 @@ function indexDocument(records: ReaderRecords): DocumentIndex {
   }
 }
 
-/** OpenPencil marks its sets in plugin data, which a header leaves out, so a candidate is read whole. */
+/** Open Canvas marks its sets in plugin data, which a header leaves out, so a candidate is read whole. */
 function indexComponentSets(records: ReaderRecords): Map<string, string[]> {
   const wholeRecord = records.scope()
   return indexComponentSetVariants(

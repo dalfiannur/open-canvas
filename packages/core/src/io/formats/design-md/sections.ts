@@ -10,7 +10,7 @@ export const DESIGN_MD_SECTIONS = ['colors', 'typography', 'rounded', 'spacing',
 
 export type DesignSection = (typeof DESIGN_MD_SECTIONS)[number]
 
-/** The spec version DESIGN.md files OpenPencil writes declare. */
+/** The spec version DESIGN.md files Open Canvas writes declare. */
 export const DESIGN_MD_VERSION = 'alpha'
 
 /** The one mode a DESIGN.md's collection has, named as a new collection's first mode is. */

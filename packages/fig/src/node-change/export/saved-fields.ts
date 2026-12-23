@@ -16,7 +16,7 @@ import {
 /**
  * How a field a layer's file saved combines with the one the layer writes from its own state.
  * A saved field no rule names fills in where the layer wrote nothing, which is what keeps the
- * fields OpenPencil does not model.
+ * fields Open Canvas does not model.
  *
  * - `layer`: the layer's own, never the file's.
  * - `saved`: the file's, which replaces the layer's until an edit makes it stale
@@ -94,7 +94,7 @@ const SAVED_FIELD_RULES: Readonly<Record<string, SavedFieldRule>> = {
 
   fillPaints: { rule: 'saved', imported: true, replay: replayPaints('fillPaints') },
   strokePaints: { rule: 'saved', imported: true, replay: replayPaints('strokePaints') },
-  // Saved effects keep what OpenPencil does not model, and take the layer's bindings.
+  // Saved effects keep what Open Canvas does not model, and take the layer's bindings.
   effects: {
     rule: 'saved',
     imported: true,

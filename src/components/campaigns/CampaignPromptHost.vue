@@ -3,30 +3,19 @@ import { useStore } from '@nanostores/vue'
 import { computed } from 'vue'
 
 import type { CampaignContent } from '@open-pencil/feedback/contract'
-import { locale, useMessages } from '@open-pencil/vue/i18n'
+import { locale } from '@open-pencil/vue/i18n'
 
-import { actOnCampaign, dismissCampaign, isBuiltInCampaign, promptCampaign } from '@/app/campaigns'
+import { actOnCampaign, dismissCampaign, promptCampaign } from '@/app/campaigns'
 import { campaignContent } from '@/app/campaigns/schedule'
-import { DONATION_URL } from '@/app/donation'
 
 import CampaignPrompt from './CampaignPrompt.vue'
 
-/**
- * The corner prompt, when a campaign is due this launch: a served campaign in the app's language,
- * or the app's own donation ask in its own translations.
- */
-const diagnostics = useMessages('diagnostics')
+/** The corner prompt, when a campaign is due this launch, in the app's language. */
 const language = useStore(locale)
 
 const content = computed<CampaignContent | null>(() => {
   const campaign = promptCampaign.value
-  if (!campaign) return null
-  if (!isBuiltInCampaign(campaign)) return campaignContent(campaign, language.value)
-  return {
-    title: diagnostics.value.supportTitle,
-    body: diagnostics.value.supportDescription,
-    action: DONATION_URL ? { label: diagnostics.value.supportDonate, url: DONATION_URL } : undefined
-  }
+  return campaign ? campaignContent(campaign, language.value) : null
 })
 </script>
 

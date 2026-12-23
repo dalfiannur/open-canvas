@@ -11,7 +11,7 @@ import { toolNumber, defineTool } from '#core/tools/schema'
 
 /**
  * Imports SVG markup as layers under `parentId` (the current page by default), as `import_svg`
- * does, or `null` when it has nothing OpenPencil can draw. Loading the style engine and fonts
+ * does, or `null` when it has nothing Open Canvas can draw. Loading the style engine and fonts
  * waits outside the caller's edit, so the layers come in one step.
  */
 export async function importSVGLayers(

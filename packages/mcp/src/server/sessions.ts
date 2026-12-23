@@ -217,7 +217,7 @@ export function createMCPSessionManager({
 
     const promise = (async () => {
       const server = new McpServer(
-        { name: 'open-pencil', version: serverVersion },
+        { name: 'open-canvas', version: serverVersion },
         { instructions: MCP_SERVER_INSTRUCTIONS }
       )
       const { restrictions, ...agentDetails } = opener

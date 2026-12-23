@@ -30,7 +30,7 @@ describe('opening a community document', () => {
     const location = page()
     openCommunityInDesktop({ documentId: DOCUMENT, versionId: VERSION }, location)
     const link = new URL(location.visited[0] ?? '')
-    expect(link.protocol).toBe('openpencil:')
+    expect(link.protocol).toBe('opencanvas:')
     expect(link.searchParams.get('url')).toBe(
       `https://cloud.example/community/${DOCUMENT}/open?version=${VERSION}`
     )

@@ -12,7 +12,7 @@ import { createReplyStream, type ReplyToolCall } from '@/app/ai/reply/stream'
 type ToolCallReport = Extract<SessionUpdate, { sessionUpdate: 'tool_call' | 'tool_call_update' }>
 
 /**
- * How a tool call shows in the chat. OpenPencil's own MCP tools take their plain names, input,
+ * How a tool call shows in the chat. Open Canvas's own MCP tools take their plain names, input,
  * and result, as the built-in chat's do; another server's tools keep the MCP `mcp__server__tool`
  * form and result.
  */
@@ -28,7 +28,7 @@ interface ToolIdentity {
 const OWN_PREFIX = `mcp__${OPEN_PENCIL_MCP_SERVER}__`
 const GROK_OWN_PREFIX = `${OPEN_PENCIL_MCP_SERVER}__`
 const ANTIGRAVITY_OWN_TITLE = `Run mcp_${OPEN_PENCIL_MCP_SERVER}_`
-/** The tool OpenPencil's MCP server gives agents that defer tools; see `ACPAgentDef.defersMCPTools`. */
+/** The tool Open Canvas's MCP server gives agents that defer tools; see `ACPAgentDef.defersMCPTools`. */
 const CALL_TOOL = 'call_mcp_tool'
 const callToolInputSchema = v.object({
   toolName: v.string(),
@@ -126,7 +126,7 @@ function grokIdentity(update: ToolCallReport): ToolIdentity | null {
 
 /**
  * Antigravity CLI titles an MCP call `Run mcp_<server>_<tool>` and adds a `toolSummary` of its own
- * to the input. Server and tool names may hold underscores, so only OpenPencil's server, whose
+ * to the input. Server and tool names may hold underscores, so only Open Canvas's server, whose
  * name is known, splits off; another server's calls keep the agent's title.
  */
 function antigravityIdentity(update: ToolCallReport): ToolIdentity | null {
@@ -152,7 +152,7 @@ function identify(update: ToolCallReport): ToolIdentity {
   )
 }
 
-/** Whether a tool call goes to OpenPencil's own MCP server. */
+/** Whether a tool call goes to Open Canvas's own MCP server. */
 export function isOwnToolCall(update: ToolCallReport): boolean {
   return identify(update).kind === 'own'
 }
@@ -185,7 +185,7 @@ function blockText(blocks: unknown[]): string | undefined {
 }
 
 /**
- * An OpenPencil tool's result as the built-in chat holds it: the JSON object the tool returned,
+ * An Open Canvas tool's result as the built-in chat holds it: the JSON object the tool returned,
  * with an exported image as `base64` and `mimeType`.
  */
 function ownToolOutput(blocks: unknown[]): unknown {
@@ -205,7 +205,7 @@ function ownToolOutput(blocks: unknown[]): unknown {
   return output
 }
 
-/** An OpenPencil tool reports a failure as `{ "error": … }` text. */
+/** An Open Canvas tool reports a failure as `{ "error": … }` text. */
 function ownToolError(blocks: unknown[]): string | undefined {
   const text = blockText(blocks)
   if (text === undefined) return undefined
@@ -280,7 +280,7 @@ export function createUpdateMapper(idPrefix: string) {
   const unnamed = new Map<string, string | undefined>()
 
   function callOf(id: string, identity: ToolIdentity, title: string | undefined): ReplyToolCall {
-    // The agent's own tools keep its title; OpenPencil's are named by the tool.
+    // The agent's own tools keep its title; Open Canvas's are named by the tool.
     return { id, name: identity.name, title: identity.kind === 'agent' ? title : undefined }
   }
 

@@ -99,7 +99,7 @@ const KIND_PREFIX = 'motion.preset_name.'
 /**
  * A preset as the scene graph keeps it: the kind its definition names, the definition's
  * defaults with the instance's settings over them, and its start on the timeline. Null for
- * records of a preset OpenPencil does not know.
+ * records of a preset Open Canvas does not know.
  */
 export function motionPresetFromRecords({
   instance,

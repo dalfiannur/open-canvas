@@ -1,54 +1,22 @@
-<p align="center">
-  <img src="https://openpencil.dev/brand/app-icon.svg" width="72" height="72" alt="">
-</p>
-
-<h1 align="center">OpenPencil</h1>
+<h1 align="center">Open Canvas</h1>
 
 <p align="center">
-  Open-source design editor. Opens <code>.fig</code>, <code>.pen</code>, and <code>.sketch</code> design files, includes built-in AI,<br>
-  and ships as a programmable toolkit with a headless Vue SDK for building custom editors.
+  Open-source desktop design editor for Linux and Windows. Opens <code>.fig</code>, <code>.pen</code>, and <code>.sketch</code> design files and includes built-in AI.
 </p>
 
 <p align="center">
-  <a href="https://cloud.openpencil.dev/demo"><b>Try it online →</b></a> ·
-  <a href="https://github.com/open-pencil/open-pencil/releases/latest">Download</a> ·
-  <a href="https://openpencil.dev">Documentation</a> ·
-  <a href="https://openpencil.dev/development/roadmap">Roadmap</a> ·
-  <a href="https://openpencil.dev/llms.txt">llms.txt</a>
+  <a href="https://github.com/dalfiannur/open-canvas/releases">Download</a>
 </p>
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-  <a href="https://www.npmjs.com/package/@open-pencil/cli"><img src="https://img.shields.io/npm/v/@open-pencil/cli?label=%40open-pencil%2Fcli" alt="npm"></a>
-  <a href="https://discord.gg/4wXc9fuZfm"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
-  <a href="https://github.com/open-pencil/open-pencil/discussions"><img src="https://img.shields.io/github/discussions/open-pencil/open-pencil?logo=github&label=Discussions" alt="GitHub Discussions"></a>
-  <a href="https://ko-fi.com/dannote"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
-</p>
+Open Canvas is an independent fork of [OpenPencil](https://github.com/open-pencil/open-pencil) by Danila Poyarkov, under the same [MIT license](LICENSE). It installs beside OpenPencil: its own application ID, data folders, `opencanvas://` links, and MCP port (7650). The `@open-pencil/*` npm packages and the guides at [openpencil.dev](https://openpencil.dev) are OpenPencil's.
 
-<p align="center">
-  <a href="https://www.producthunt.com/posts/openpencil-2"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1335159&theme=dark&period=daily" alt="OpenPencil - #4 Product of the Day on Product Hunt" width="250" height="54"></a>
-</p>
-
-<p align="center">
-  <b>OpenPencil is independent and funded by its users.</b> Donations keep development going and make it faster.<br>
-  <a href="https://ko-fi.com/dannote"><b>Support OpenPencil on Ko-fi →</b></a>
-</p>
-
-![OpenPencil](packages/docs/public/screenshot.png)
+![Open Canvas](packages/docs/public/screenshot.png)
 
 ## Installation
 
-**macOS (Homebrew):**
+Download an installer from the [releases page](https://github.com/dalfiannur/open-canvas/releases): `.AppImage`, `.deb`, or `.rpm` for Linux, `-setup.exe` for Windows. Requires Windows 10 or later, or Linux with WebKitGTK 2.40+.
 
-```sh
-brew install --cask openpencil
-```
-
-Or download from the [releases page](https://github.com/open-pencil/open-pencil/releases/latest), or [use the web app](https://cloud.openpencil.dev) — no install needed.
-
-Requires macOS 13 or later with current Safari updates, Windows 10 or later, or Linux with WebKitGTK 2.40+; the web app needs Chrome 111, Edge 111, Firefox 128, or Safari 16.4 or later. See [system requirements](https://openpencil.dev/getting-started#system-requirements).
-
-Official builds send one anonymous ping a day and share usage stats only if you agree. The [privacy page](https://openpencil.dev/overview/privacy) lists every field, everything else the app sends, and how to turn it off.
+Official builds send no pings, usage stats, or error reports.
 
 ## What it does
 
@@ -226,21 +194,9 @@ Share a link to co-edit in real time. No server, no account — peers connect di
 
 Figma is a closed platform that resists programmatic access: its MCP server is read-only, and automation outside the Plugin API breaks when it ships a point release. Your design files are in a proprietary binary format that only its software can fully read.
 
-OpenPencil is the alternative: open source (MIT), local-first, reads .fig files natively, and every operation is scriptable.
+Open Canvas is the alternative: open source (MIT), local-first, reads .fig files natively, and every operation is scriptable.
 
 See the [roadmap](https://openpencil.dev/development/roadmap) for product direction and current Figma compatibility gaps.
-
-## Community
-
-- **[Discord](https://discord.gg/4wXc9fuZfm)** — chat, quick questions, and showing a problem live
-- **[GitHub Discussions](https://github.com/open-pencil/open-pencil/discussions)** — [Q&A](https://github.com/open-pencil/open-pencil/discussions/categories/q-a) for help, [Ideas](https://github.com/open-pencil/open-pencil/discussions/categories/ideas) for feature proposals, [Show and tell](https://github.com/open-pencil/open-pencil/discussions/categories/show-and-tell) for what you built; maintainers post [Announcements](https://github.com/open-pencil/open-pencil/discussions/categories/announcements) there
-- **[Issues](https://github.com/open-pencil/open-pencil/issues)** — reproducible bugs; report security problems through a [private advisory](https://github.com/open-pencil/open-pencil/security/advisories/new)
-
-## Support
-
-OpenPencil is free and open source, built full-time without investors. Donations decide how long that can continue and how fast it moves: they pay for the AI models, API tokens, and servers it is built and run with. Monthly support helps most, because it makes the work plannable.
-
-**[Support OpenPencil on Ko-fi →](https://ko-fi.com/dannote)**
 
 ## Contributing
 

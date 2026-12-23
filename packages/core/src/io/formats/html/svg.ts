@@ -138,7 +138,7 @@ function svgMarkup(
   return serializeNode({ ...painted, children })
 }
 
-/** An icon name a page gave the SVG, as OpenPencil's HTML export and Iconify write it. */
+/** An icon name a page gave the SVG, as Open Canvas's HTML export and Iconify write it. */
 function iconName(element: DesignElement): { prefix: string; name: string } | null {
   const attrs: Partial<Record<string, string>> = element.attrs
   const named = attrs['data-icon']

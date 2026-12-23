@@ -31,7 +31,7 @@ let refresh = 0
 /**
  * Points `generate_image` and `generate_vector` at what the Design model's provider generates
  * with: Cloud's services when its catalog offers them, the person's ChatGPT plan for images, and
- * otherwise nothing, for the built-in chat and for agents reaching OpenPencil's tools alike.
+ * otherwise nothing, for the built-in chat and for agents reaching Open Canvas's tools alike.
  */
 export async function refreshGenerators(connection: GeneratorConnection | null): Promise<void> {
   const current = ++refresh

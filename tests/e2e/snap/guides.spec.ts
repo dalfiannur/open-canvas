@@ -24,7 +24,7 @@ async function createRects() {
   await canvas.clearCanvas()
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.state.snappingPreferences = { geometry: true, objects: true, pixelGrid: false }
     store.createShape('RECTANGLE', 100, 100, 80, 80)
     const b = store.createShape('RECTANGLE', 300, 100, 80, 80)
@@ -97,7 +97,7 @@ test('pixel rounding looks as it did', async () => {
   await canvas.clearCanvas()
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.state.snappingPreferences = { geometry: true, objects: false, pixelGrid: false }
     const id = store.createShape('RECTANGLE', 120.25, 100.25, 80, 80)
     store.select([id])
@@ -117,7 +117,7 @@ test('pixel rounding looks as it did', async () => {
 
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.state.snappingPreferences.pixelGrid = true
   })
   await page.mouse.move(first.x, first.y)

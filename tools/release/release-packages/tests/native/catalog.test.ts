@@ -9,9 +9,9 @@ test('a release ships the NSIS installer and the MSI, the MSI answering the plat
       updaterKeys
     }))
   ).toEqual([
-    { name: 'OpenPencil_0.17.0-beta.5_x64-setup.exe', updaterKeys: ['windows-x86_64-nsis'] },
+    { name: 'OpenCanvas_0.17.0-beta.5_x64-setup.exe', updaterKeys: ['windows-x86_64-nsis'] },
     {
-      name: 'OpenPencil_0.17.0-beta.5_x64_en-US.msi',
+      name: 'OpenCanvas_0.17.0-beta.5_x64_en-US.msi',
       updaterKeys: ['windows-x86_64', 'windows-x86_64-msi']
     }
   ])
@@ -24,7 +24,7 @@ test('a nightly ships Windows through NSIS alone, which answers the platform key
     )
   ).toEqual([
     {
-      name: 'OpenPencil_nightly_arm64-setup.exe',
+      name: 'OpenCanvas_nightly_arm64-setup.exe',
       updaterKeys: ['windows-aarch64', 'windows-aarch64-nsis']
     }
   ])
@@ -37,15 +37,15 @@ test('a nightly names its files without the version, so their links last from ni
     desktopAssets(target, '0.17.0-nightly.20261116').map(({ name }) => name)
   )
   expect(names).toEqual([
-    'OpenPencil_nightly_aarch64.dmg',
-    'OpenPencil_aarch64.app.tar.gz',
-    'OpenPencil_nightly_x64.dmg',
-    'OpenPencil_x64.app.tar.gz',
-    'OpenPencil_nightly_x64-setup.exe',
-    'OpenPencil_nightly_arm64-setup.exe',
-    'OpenPencil_nightly_amd64.AppImage',
-    'OpenPencil_nightly_amd64.deb',
-    'OpenPencil-nightly-1.x86_64.rpm'
+    'OpenCanvas_nightly_aarch64.dmg',
+    'OpenCanvas_aarch64.app.tar.gz',
+    'OpenCanvas_nightly_x64.dmg',
+    'OpenCanvas_x64.app.tar.gz',
+    'OpenCanvas_nightly_x64-setup.exe',
+    'OpenCanvas_nightly_arm64-setup.exe',
+    'OpenCanvas_nightly_amd64.AppImage',
+    'OpenCanvas_nightly_amd64.deb',
+    'OpenCanvas-nightly-1.x86_64.rpm'
   ])
 })
 

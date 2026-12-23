@@ -11,7 +11,7 @@ import type { Size } from '../primitives'
 import type { Fill, SceneNode } from '../types'
 
 /**
- * Paints OpenPencil draws itself, such as shaders and mesh gradients, kept as an image fill of
+ * Paints Open Canvas draws itself, such as shaders and mesh gradients, kept as an image fill of
  * their still frame, so `.fig` files, the Figma clipboard, and every format that reads images
  * show them. What draws the frame is plugin data on the layer, one entry per paint, matched to
  * the paint by the frame's image hash. A paint whose image is replaced, as in Figma, then draws
@@ -139,7 +139,7 @@ const STILL_PAINT_RENAMERS = [
 ]
 
 /**
- * The stored value of OpenPencil plugin-data entry `key` with the still frame it names renamed by
+ * The stored value of Open Canvas plugin-data entry `key` with the still frame it names renamed by
  * `rename`, so the paint is found under its image's new name; null when the entry names no still
  * frame or its name stays.
  */

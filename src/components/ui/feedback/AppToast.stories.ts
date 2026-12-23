@@ -90,7 +90,7 @@ export const RepeatedMessage = meta.story({
 
 export const DownloadProgress = meta.story({
   args: {
-    message: 'Downloading OpenPencil 0.15.2',
+    message: 'Downloading Open Canvas 0.15.2',
     progress: { value: 10_100_000, max: 24_000_000 },
     progressLabel: '42% · 9.6 MiB of 22.9 MiB'
   }
@@ -98,7 +98,7 @@ export const DownloadProgress = meta.story({
 
 export const DownloadProgressUnknownTotal = meta.story({
   args: {
-    message: 'Downloading OpenPencil 0.15.2',
+    message: 'Downloading Open Canvas 0.15.2',
     progress: { value: 4_400_000 },
     progressLabel: '4.2 MiB downloaded'
   }
@@ -161,7 +161,7 @@ export const ProgressLifecycle = meta.story({
         <AppButton @click="stopReporting">Clear progress</AppButton>
       </div>
       <AppToast
-        message="Downloading OpenPencil 0.15.2"
+        message="Downloading Open Canvas 0.15.2"
         :progress="progress"
         :progress-label="progressLabel"
         :duration="duration"

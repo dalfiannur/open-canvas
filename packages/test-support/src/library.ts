@@ -42,7 +42,7 @@ export function addLibraryFillStyle(
 export const LIBRARY_RED: Color = { r: 1, g: 0, b: 0, a: 1 }
 
 /**
- * A document as OpenPencil 0.17 saved one after the same library style and variable were pasted
+ * A document as Open Canvas 0.17 saved one after the same library style and variable were pasted
  * into it twice (#2441): each paste brought its own copy of the style, the variable, and its
  * collection, all keeping the library's key and version. Layers `Pasted 0`/`1` use the styles,
  * `Bound 0`/`1` the variables.

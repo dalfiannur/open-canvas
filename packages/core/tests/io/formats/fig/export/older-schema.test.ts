@@ -15,7 +15,7 @@ import { releaseFigArchive } from '#core/kiwi/fig/session/archive/access'
 
 beforeAll(initCodec)
 
-/** OpenPencil's schema without `StackJustify.SPACE_BETWEEN`, as a file saved before Figma had it. */
+/** Open Canvas's schema without `StackJustify.SPACE_BETWEEN`, as a file saved before Figma had it. */
 function olderSchema(): Uint8Array {
   const schema = decodeBinarySchema(getSchemaBytes())
   const justify = expectDefined(schema.definitions.find((d) => d.name === 'StackJustify'))

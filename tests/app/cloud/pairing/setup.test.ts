@@ -13,7 +13,7 @@ describe('agent pairing setup', () => {
     expect(setup.instructions).toContain(url)
     expect(setup.instructions).toContain(`Authorization: Bearer ${token}`)
     expect(setup.claudeCode).toBe(
-      `claude mcp add --transport http openpencil ${url} --header "Authorization: Bearer ${token}"`
+      `claude mcp add --transport http open-canvas ${url} --header "Authorization: Bearer ${token}"`
     )
     expect(
       v.parse(
@@ -22,7 +22,7 @@ describe('agent pairing setup', () => {
           v.parseJson(),
           v.object({
             mcpServers: v.object({
-              openpencil: v.object({
+              'open-canvas': v.object({
                 url: v.string(),
                 headers: v.object({ Authorization: v.string() })
               })
@@ -30,13 +30,13 @@ describe('agent pairing setup', () => {
           })
         ),
         setup.config
-      ).mcpServers.openpencil
+      ).mcpServers['open-canvas']
     ).toEqual({ url, headers: { Authorization: `Bearer ${token}` } })
   })
 
   test('adds the server with no token for an agent that signs in', () => {
     expect(agentSignInCommand('https://cloud.example.com')).toBe(
-      `claude mcp add --transport http openpencil ${url}`
+      `claude mcp add --transport http open-canvas ${url}`
     )
   })
 })

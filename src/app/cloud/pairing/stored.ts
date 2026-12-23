@@ -13,7 +13,7 @@ const storedPairingSchema = v.object({
 export type StoredPairing = v.InferOutput<typeof storedPairingSchema>
 
 /**
- * The pairing of this browser's editor with an agent, kept so closing OpenPencil only pauses it. Every
+ * The pairing of this browser's editor with an agent, kept so closing Open Canvas only pauses it. Every
  * window shares it, and the pairing page writes it before the editor opens.
  */
 export const storedPairing = useLocalStorage<StoredPairing | null>(

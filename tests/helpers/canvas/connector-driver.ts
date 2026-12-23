@@ -30,7 +30,7 @@ export function connectorDriver(page: () => Page) {
     return page().evaluate(
       ({ pairs, boxSize, fill }) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const pageId = store.state.currentPageId
         const box = (at: Vector) =>
           store.graph.createNode('RECTANGLE', pageId, { ...at, ...boxSize, fills: [fill] })
@@ -60,7 +60,7 @@ export function connectorDriver(page: () => Page) {
     return page().evaluate(
       ({ specs, fill }) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const ids: Record<string, string> = {}
         for (const spec of specs) {
           const node = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
@@ -82,7 +82,7 @@ export function connectorDriver(page: () => Page) {
     connectors(): Promise<ConnectorState[]> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const onPage = (node: { type: string; parentId: string | null }) =>
           node.type === 'CONNECTOR' && node.parentId === store.state.currentPageId
         return [...store.graph.getAllNodes()].filter(onPage).map((connector) => ({
@@ -118,7 +118,7 @@ export function connectorDriver(page: () => Page) {
       await page().evaluate(
         ({ ids, capList, targetId }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Open Canvas store not initialized')
           ids.forEach((id, row) => {
             store.setConnectorCap([id], 'start', capList[row])
             store.setConnectorCap([id], 'end', capList[row])
@@ -151,7 +151,7 @@ export function connectorDriver(page: () => Page) {
       await page().evaluate(
         ({ ids, styleList }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Open Canvas store not initialized')
           ids.forEach((id, row) => {
             const style = styleList[row]
             store.setConnectorColor([id], style.color)
@@ -172,7 +172,7 @@ export function connectorDriver(page: () => Page) {
     showPinnedEnds() {
       return page().evaluate((fill) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const page = store.state.currentPageId
         const fills = [fill]
         store.graph.createNode('SECTION', page, { x: 400, y: 40, width: 360, height: 320, fills })

@@ -69,7 +69,7 @@ function applyRangeReferences(
     if (id !== styleRefId(text[field])) style[key] = id
   }
   const boundVariables = {
-    // Bindings Figma has no field for, which OpenPencil keeps on the text's own record.
+    // Bindings Figma has no field for, which Open Canvas keeps on the text's own record.
     ...readNodeChangePluginData(text, OPEN_PENCIL_PLUGIN_DATA.textRunBindings)?.[
       String(override.styleID)
     ],

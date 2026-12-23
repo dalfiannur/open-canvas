@@ -337,7 +337,7 @@ export class FigmaAPI extends FigmaStructureMethods implements NodeProxyHost {
 
   /**
    * The axis tags a variable family takes in `variationSettings`, or `null` for a static family.
-   * Figma answers for any family it lists; OpenPencil reads the axes from a file the family has
+   * Figma answers for any family it lists; Open Canvas reads the axes from a file the family has
    * loaded, so a family has to be loaded first.
    */
   getFontFamilyVariationAxes(family: string): string[] | null {
@@ -383,8 +383,8 @@ export class FigmaAPI extends FigmaStructureMethods implements NodeProxyHost {
 
   /**
    * The shaders a script can apply: Figma's whose definitions the document holds, by their library
-   * key and version, and OpenPencil's own, the `shaders` library's components, as
-   * `openpencil.<Type>`. OpenPencil's are ready to apply once this or `importShaderById` has loaded
+   * key and version, and Open Canvas's own, the `shaders` library's components, as
+   * `openpencil.<Type>`. Open Canvas's are ready to apply once this or `importShaderById` has loaded
    * them.
    */
   listAvailableShaders(): Promise<FigmaShader[]> {

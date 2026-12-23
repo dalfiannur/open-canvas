@@ -177,7 +177,7 @@ export interface DecodedVariable {
   value: DecodedValue
   unit?: TokenUnit
   expression?: string
-  /** OpenPencil's formula for the mode, with `{path}` naming tokens; the value is its result. */
+  /** Open Canvas's formula for the mode, with `{path}` naming tokens; the value is its result. */
   formula?: string
   /**
    * The collection and variable each formula reference names, in order, when one is remote, with
@@ -189,7 +189,7 @@ export interface DecodedVariable {
   hiddenFromPublishing?: boolean
   description?: string
   /**
-   * Whether the token carries OpenPencil's own fields. Its unit, scopes, and code syntax then
+   * Whether the token carries Open Canvas's own fields. Its unit, scopes, and code syntax then
    * replace a variable's, missing ones included; other tools' tokens leave them as they are.
    */
   own: boolean
@@ -305,7 +305,7 @@ function impliedScopes(token: ReadToken): VariableScope[] | undefined {
   return undefined
 }
 
-/** A token as a variable value and OpenPencil's own token fields. */
+/** A token as a variable value and Open Canvas's own token fields. */
 export function decodeVariableToken(
   token: ReadToken,
   profile: ColorProfile
@@ -314,7 +314,7 @@ export function decodeVariableToken(
   if (tokenType === 'unsupported-type' || tokenType === 'invalid-value') return tokenType
   const own = v.safeParse(ownFieldsSchema, token.extensions[OPENPENCIL_EXTENSION])
   const fields = own.success ? own.output : {}
-  // A duration is a timing, unless OpenPencil wrote it for a number kept in ms or s.
+  // A duration is a timing, unless Open Canvas wrote it for a number kept in ms or s.
   const type = token.type === 'duration' && !fields.unit ? 'TIMING' : tokenType
   const reference = referencePath(token.value)
   let value: DecodedValue

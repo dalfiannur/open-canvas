@@ -22,7 +22,7 @@ const SPEC_TOOLS = new Set(['create_spec', 'get_spec', 'set_spec', 'edit_spec'])
 
 /**
  * Whether Plan mode offers a tool: one that changes nothing in the document, or one of the spec
- * tools the plan is written with. A tool outside OpenPencil's own, such as a skill's, changes no
+ * tools the plan is written with. A tool outside Open Canvas's own, such as a skill's, changes no
  * layers, so it stays.
  */
 export function offeredWhilePlanning(name: string, defs: ReadonlyMap<string, ToolDef>): boolean {

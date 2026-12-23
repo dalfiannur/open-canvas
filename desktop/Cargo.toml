@@ -1,8 +1,8 @@
 [package]
 name = "open_pencil"
 version = "0.19.0-beta.1"
-description = "OpenPencil desktop app"
-authors = ["Danila Poyarkov"]
+description = "Open Canvas desktop app"
+authors = ["dalfiannur"]
 edition = "2021"
 license.workspace = true
 publish.workspace = true
@@ -14,7 +14,7 @@ native-test = ["dep:tauri-plugin-wdio-webdriver"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [[bin]]
-name = "OpenPencil"
+name = "open-canvas"
 path = "src/main.rs"
 
 [lib]

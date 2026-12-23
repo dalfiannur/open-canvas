@@ -25,7 +25,7 @@ type GenerationClient = (
 const REFUSALS: Partial<Record<ServiceErrorCode, string>> = {
   invalid_request: 'The prompt was refused. Rephrase it, or ask the user what they want instead.',
   insufficient_credits:
-    'The workspace is out of OpenPencil credits, so generating fails until they renew or more are added.',
+    'The workspace is out of Open Canvas credits, so generating fails until they renew or more are added.',
   rate_limited: 'Too many requests at once. Try again shortly.',
   capability_unavailable: "This Cloud's services no longer offer this kind of generation."
 }
@@ -76,7 +76,7 @@ export async function cloudGenerators(
   try {
     catalog = await services.catalog()
   } catch (error) {
-    console.warn('Could not read the OpenPencil services catalog', error)
+    console.warn('Could not read the Open Canvas services catalog', error)
     return none
   }
   const imageModel = catalog.images?.models.find(

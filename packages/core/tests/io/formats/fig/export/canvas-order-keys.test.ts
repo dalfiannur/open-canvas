@@ -103,7 +103,7 @@ test('a page added or moved among Figma-numbered pages keeps its place', async (
     'Added'
   ])
 
-  // Moved in OpenPencil, a page is saved where it now is, not where its old key put it.
+  // Moved in Open Canvas, a page is saved where it now is, not where its old key put it.
   const trace = graph.getPages().find((page) => page.name === 'Trace')
   graph.insertChildAt(trace?.id ?? '', graph.rootId, 1)
   expect(savedPageOrder(await exportFigFile(graph))).toEqual([

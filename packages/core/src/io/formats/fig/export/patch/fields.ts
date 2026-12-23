@@ -178,7 +178,7 @@ function changedFields(saved: NodeChange, record: NodeChange): FigRecordFieldPat
 /**
  * Narrow written records the archive holds to the fields the edits changed in them. Each is
  * compared with the record the document as the archive holds it writes, so a field differs only
- * where the document does, and the rest of the record, fields OpenPencil does not model among
+ * where the document does, and the rest of the record, fields Open Canvas does not model among
  * them, stays as the archive saved it. A record whose untouched copy is unavailable is written
  * whole, as before.
  *

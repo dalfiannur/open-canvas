@@ -14,7 +14,7 @@ const STROKE_FIELDS = [
   'dashPattern'
 ] as const satisfies readonly (keyof Stroke)[]
 
-/** What a paint drawn by OpenPencil keeps of the paint it replaced, for switching back. */
+/** What a paint drawn by Open Canvas keeps of the paint it replaced, for switching back. */
 const KEPT_PAINT_FIELDS = ['color', 'gradientStops', 'gradientTransform', 'blendMode'] as const
 
 const replaceAt = <T>(items: readonly T[], index: number, item: T) =>

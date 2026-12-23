@@ -284,7 +284,7 @@ function alias(modeId: string) {
   return row.values.find((value) => value.modeId === modeId)?.alias
 }
 
-/** A function from the file OpenPencil cannot evaluate; that mode's value is read-only. */
+/** A function from the file Open Canvas cannot evaluate; that mode's value is read-only. */
 function unsupported(modeId: string) {
   return row.values.find((value) => value.modeId === modeId)?.unsupported
 }

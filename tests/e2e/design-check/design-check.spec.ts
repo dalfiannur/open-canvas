@@ -26,7 +26,7 @@ function buildScene(page: Page): Promise<Scene> {
   return page.evaluate(
     ({ card, close }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Open Canvas store not initialized')
       store.state.zoom = 1
       store.state.panX = 0
       store.state.panY = 0
@@ -211,7 +211,7 @@ test('Issues off screen are pinned to the canvas edge and lead to the nearest mo
   const panX = -1000
   await editor.page.evaluate((x) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.state.panX = x
     store.requestRender()
   }, panX)
@@ -245,7 +245,7 @@ const NOTE = { columns: 6, gapX: 100, gapY: 50, width: 40, height: 10, left: 40,
 function addNotes(page: Page): Promise<string[]> {
   return page.evaluate((note) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.state.zoom = 1
     store.state.panX = 0
     store.state.panY = 0

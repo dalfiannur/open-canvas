@@ -91,7 +91,7 @@ export function useSkillsSettings() {
         },
         (entry) => entry.source === id
       )
-    // Uploads, the document's folders, the user's, then OpenPencil's own: the order a repeated
+    // Uploads, the document's folders, the user's, then Open Canvas's own: the order a repeated
     // name resolves in.
     return [
       source('openpencil', null),

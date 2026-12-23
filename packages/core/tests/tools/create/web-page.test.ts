@@ -145,7 +145,7 @@ describe('import_web_page tool', () => {
     const { importPage } = setup()
     setWebPageImporter({ import: async () => new SceneGraph() })
     expect(await importPage({ url: 'example.com' })).toEqual({
-      error: 'https://example.com/ showed nothing OpenPencil can import.'
+      error: 'https://example.com/ showed nothing Open Canvas can import.'
     })
   })
 
@@ -161,7 +161,7 @@ describe('import_web_page tool', () => {
     const finish = captureDocumentChange(graph, figma.currentPage.id)
 
     expect(await importPage({ url: 'example.com', parent_id: slotCopy.id })).toEqual({
-      error: 'https://example.com/ showed nothing OpenPencil can import.'
+      error: 'https://example.com/ showed nothing Open Canvas can import.'
     })
     expect(isEmptyDocumentChange(finish())).toBe(true)
   })
@@ -178,7 +178,7 @@ describe('import_web_page tool', () => {
     const { importPage } = setup()
     setWebPageImporter(null)
     expect(await importPage({ url: 'example.com' })).toEqual({
-      error: expect.stringContaining('needs the OpenPencil app')
+      error: expect.stringContaining('needs the Open Canvas app')
     })
   })
 })

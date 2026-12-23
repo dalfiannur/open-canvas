@@ -403,7 +403,7 @@ describe('lists', () => {
 
 describe('fonts of HTML styled in a browser', () => {
   test('sets text in the first family of its list there is a font for', async () => {
-    const family = 'OpenPencil Stack Test'
+    const family = 'Open Canvas Stack Test'
     const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).arrayBuffer()
     await fontManager.markLoaded(family, 'Regular', font)
     // A browser on a system with neither of the first two falls through to the third.

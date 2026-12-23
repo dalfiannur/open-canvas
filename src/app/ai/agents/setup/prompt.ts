@@ -24,7 +24,7 @@ export function codingAgentGuideURL(agentID: ACPAgentID): string {
 
 /**
  * Markdown to paste into a coding agent the person already uses, asking it to install what
- * OpenPencil needs to start it. `builtInServer` says the app runs its own MCP server, so the
+ * Open Canvas needs to start it. `builtInServer` says the app runs its own MCP server, so the
  * agent installs none. Written for the agent, so it stays in English.
  */
 export function codingAgentSetupPrompt(
@@ -49,18 +49,18 @@ export function codingAgentSetupPrompt(
     ...(builtInServer
       ? []
       : [
-          `If \`openpencil-mcp-http\` is not on my PATH, install OpenPencil's MCP server: \`${MCP_INSTALL_COMMAND}\``
+          `If \`openpencil-mcp-http\` is not on my PATH, install Open Canvas's MCP server: \`${MCP_INSTALL_COMMAND}\``
         ]),
     'If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example `npm config set prefix ~/.npm-global` and add `~/.npm-global/bin` to my PATH) and install again; use sudo only if I agree.',
     `Confirm ${builtInServer ? 'the command is' : 'both commands are'} found, for example with ${lookups} (\`where\` on Windows). If a global npm folder is missing from my PATH, tell me how to add it.`,
     SIGN_IN[agentID]
   ]
-  const intro = `Help me connect ${agent.name} to OpenPencil, an open-source design editor. OpenPencil starts ${agent.name} through the Agent Client Protocol and gives it canvas tools through OpenPencil's local MCP server, ${needs}`
+  const intro = `Help me connect ${agent.name} to Open Canvas, an open-source design editor. Open Canvas starts ${agent.name} through the Agent Client Protocol and gives it canvas tools through Open Canvas's local MCP server, ${needs}`
   return [
     intro,
     'Please do this for me:',
     steps.map((step, index) => `${index + 1}. ${step}`).join('\n'),
-    'Then tell me what you installed and anything I still need to do myself. I will press "Check again" in OpenPencil\'s AI setup afterwards.',
+    'Then tell me what you installed and anything I still need to do myself. I will press "Check again" in Open Canvas\'s AI setup afterwards.',
     `Setup guide: ${codingAgentGuideURL(agentID)}`
   ].join('\n\n')
 }

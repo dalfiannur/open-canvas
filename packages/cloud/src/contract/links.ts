@@ -160,7 +160,7 @@ export function parseCloudEmbedPath(pathname: string): { kind: CloudEmbedKind; i
 }
 
 /**
- * The desktop app's form of a Cloud link, `openpencil://cloud?url=<link>#secret`: the web link,
+ * The desktop app's form of a Cloud link, `opencanvas://cloud?url=<link>#secret`: the web link,
  * whose address names the server, with its secret kept in the fragment.
  * `desktop/src/launch/links.rs` validates it before the editor sees it.
  */
@@ -171,11 +171,11 @@ export function cloudDesktopLinkURL(
   secret: string
 ): string {
   const link = serverLink(serverURL, `/${kind}/${encodeParam(id)}`)
-  return withFragment(withQuery('openpencil://cloud', { url: link }), secret)
+  return withFragment(withQuery('opencanvas://cloud', { url: link }), secret)
 }
 
 /**
- * The desktop app's form of a community document's link, `openpencil://cloud?url=<link>`: the
+ * The desktop app's form of a community document's link, `opencanvas://cloud?url=<link>`: the
  * editor's address for it, with the named version it asks for, if any. It carries no secret.
  */
 export function cloudCommunityDesktopLinkURL(
@@ -183,7 +183,7 @@ export function cloudCommunityDesktopLinkURL(
   serverURL: string,
   versionId: string | null = null
 ): string {
-  return withQuery('openpencil://cloud', {
+  return withQuery('opencanvas://cloud', {
     url: cloudCommunityURL(serverURL, documentId, versionId)
   })
 }

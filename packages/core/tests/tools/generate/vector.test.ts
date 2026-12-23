@@ -128,7 +128,7 @@ describe('generate_vector tool', () => {
     expect(await draw({ prompt: 'a crane' })).toEqual({ error: 'The prompt was refused.' })
     setVectorGenerator({ aspectRatios: ['1:1'], generate: async () => 'not svg' })
     expect(await draw({ prompt: 'a crane' })).toEqual({
-      error: 'The drawing had nothing OpenPencil can import.'
+      error: 'The drawing had nothing Open Canvas can import.'
     })
     expect(figma.currentPage.children).toHaveLength(0)
   })

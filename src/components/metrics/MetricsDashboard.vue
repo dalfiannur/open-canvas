@@ -496,7 +496,7 @@ const sharingNote = computed(() => {
           </MetricsCard>
           <!-- The pings' retention stands without PostHog, so the card stays when it fails. -->
           <div :class="ui.row()">
-            <MetricsCard heading="Retention" note="How many installs keep using OpenPencil">
+            <MetricsCard heading="Retention" note="How many installs keep using Open Canvas">
               <StepReturns :entries="snapshot.stepEntries" :end="snapshot.end" />
               <RetentionChart v-if="usage" :cohorts="usage.retention" />
             </MetricsCard>

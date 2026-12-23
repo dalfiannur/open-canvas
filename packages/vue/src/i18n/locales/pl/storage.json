@@ -7,7 +7,7 @@
   "loadingWorkspace": "Ładowanie obszaru przechowywania…",
   "notConfigured": "Skonfiguruj przechowywanie przed użyciem tego obszaru.",
   "providerS3": "Bucket S3",
-  "notAServer": "Dokumenty i biblioteki są przechowywane w Twoim buckecie, bez serwera pośrodku. Aby hostować OpenPencil dla zespołu, uruchom OpenPencil Cloud.",
+  "notAServer": "Dokumenty i biblioteki są przechowywane w Twoim buckecie, bez serwera pośrodku. Aby hostować Open Canvas dla zespołu, uruchom OpenPencil Cloud.",
   "providerR2": "Cloudflare R2",
   "providerAmazonS3": "Amazon S3",
   "providerBackblaze": "Backblaze B2",

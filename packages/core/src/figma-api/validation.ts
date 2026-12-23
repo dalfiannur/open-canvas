@@ -2,7 +2,7 @@ import { uniq } from 'es-toolkit/array'
 import * as v from 'valibot'
 
 // Figma's plugin API validates arguments with Zod 4 and words what it refuses in its own way
-// (Figma desktop 126). OpenPencil checks them with Valibot; this module words the issues as Figma
+// (Figma desktop 126). Open Canvas checks them with Valibot; this module words the issues as Figma
 // does, so a script sees the message it would see in Figma.
 
 /** Figma's message for a value its schema rejects. */

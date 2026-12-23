@@ -18,7 +18,7 @@ export async function readFigDocument(file: File, signal?: AbortSignal) {
   return graph
 }
 
-/** Names the variables whose expressions OpenPencil cannot evaluate, which draw as saved. */
+/** Names the variables whose expressions Open Canvas cannot evaluate, which draw as saved. */
 function warnUnsupportedVariableExpressions(graph: SceneGraph) {
   const names = graph
     .getLiveVariables()

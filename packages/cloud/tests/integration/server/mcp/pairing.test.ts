@@ -117,7 +117,9 @@ describe('MCP for an agent paired with an editor tab', () => {
   test('answers the design JSX reference while no tab is paired', async () => {
     await withAgent(token, async (client) => {
       const result = await client.callTool({ name: 'get_authoring_reference', arguments: {} })
-      expect(v.parse(textSchema, result).content[0].text).toContain('# OpenPencil design authoring')
+      expect(v.parse(textSchema, result).content[0].text).toContain(
+        '# Open Canvas design authoring'
+      )
     })
   })
 

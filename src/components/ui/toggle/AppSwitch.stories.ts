@@ -20,5 +20,5 @@ export const Default = meta.story({ play: turnsOn('switch', 'Snap to pixel grid'
 export const DisabledOff = meta.story({ args: { disabled: true } })
 export const DisabledOn = meta.story({ args: { checked: true, disabled: true } })
 
-/** A switch off and on, as OpenPencil's own UI kit draws it, behaving as a Reka switch. */
+/** A switch off and on, as Open Canvas's own UI kit draws it, behaving as a Reka switch. */
 export const Variants = meta.story({ parameters: checkedKitSet('Switch') })

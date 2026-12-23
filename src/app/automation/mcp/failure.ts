@@ -8,7 +8,7 @@ import { APP_VERSION } from '@/app/runtime/version'
  */
 export const MCP_PACKAGE_NAME = '@open-pencil/mcp'
 
-/** Installs OpenPencil's MCP server at the version that matches the app. */
+/** Installs Open Canvas's MCP server at the version that matches the app. */
 export const MCP_INSTALL_COMMAND = `npm i -g ${MCP_PACKAGE_NAME}@${APP_VERSION}`
 
 /**

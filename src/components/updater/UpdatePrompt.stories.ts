@@ -11,7 +11,7 @@ const release: ReleaseInfo = {
 
 - Configure built-in AI and local MCP tool access independently on a **Tool access** page, including optional extended AI tools and per-target defaults (#584).
 - Set the built-in AI's maximum steps per message in Chat settings (#573).
-- Open documents and jump to a named layer from \`openpencil://open?file=&node=\` links.
+- Open documents and jump to a named layer from \`opencanvas://open?file=&node=\` links.
 
 ### Changed
 

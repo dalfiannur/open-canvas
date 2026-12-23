@@ -25,7 +25,7 @@ const meta = preview.type<{ args: Args }>().meta({
 
 export const Command = meta.story()
 export const Plain = meta.story({
-  args: { value: 'http://127.0.0.1:7600/mcp', look: 'plain' }
+  args: { value: 'http://127.0.0.1:7650/mcp', look: 'plain' }
 })
 export const Code = meta.story({
   args: { value: 'WDJB-MJHT', look: 'code' }

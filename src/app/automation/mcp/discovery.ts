@@ -61,16 +61,16 @@ export async function computeExpectedDiscoveryPath(): Promise<string> {
   // fallback matches the server in the common case. A custom LOCALAPPDATA still
   // reaches resolveDiscoveryPath()'s /health fallback.
   if (isMac) {
-    return join(home, 'Library', 'Application Support', 'OpenPencil', 'mcp.json')
+    return join(home, 'Library', 'Application Support', 'OpenCanvas', 'mcp.json')
   }
   if (isWindows) {
-    return join(home, 'AppData', 'Local', 'OpenPencil', 'mcp.json')
+    return join(home, 'AppData', 'Local', 'OpenCanvas', 'mcp.json')
   }
-  // Linux and other Unix: $XDG_RUNTIME_DIR/openpencil/mcp.json, else ~/.openpencil/mcp.json.
+  // Linux and other Unix: $XDG_RUNTIME_DIR/open-canvas/mcp.json, else ~/.open-canvas/mcp.json.
   // That directory sits outside home, which the /health fallback refuses.
   const runtime = await xdgRuntimeDir()
-  if (runtime) return join(runtime, 'openpencil', 'mcp.json')
-  return join(home, '.openpencil', 'mcp.json')
+  if (runtime) return join(runtime, 'open-canvas', 'mcp.json')
+  return join(home, '.open-canvas', 'mcp.json')
 }
 
 /**

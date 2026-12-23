@@ -29,7 +29,7 @@ export interface AgentAccount {
   signInURL: string | null
   /** The sign-in reads a code pasted from its page. */
   acceptsCode: boolean
-  /** Whether a session reached OpenPencil's tools; null until a signed-in check says. */
+  /** Whether a session reached Open Canvas's tools; null until a signed-in check says. */
   tools: AgentAuthCheck['tools']
   error: 'check' | 'sign-in' | null
 }
@@ -173,7 +173,7 @@ export function createAgentAccounts(options: {
   return { supported: options.enabled, account, check, signIn, cancelSignIn, submitCode, report }
 }
 
-/** Starts a session as a chat does: in the agent workspace, linked to OpenPencil's tools. */
+/** Starts a session as a chat does: in the agent workspace, linked to Open Canvas's tools. */
 const chatTools: ToolsProbe = {
   cwd: agentWorkspace,
   link: async () => linkOwnTools(await getMCPClientToken())

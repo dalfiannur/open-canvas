@@ -1,11 +1,6 @@
-import { listen } from '@tauri-apps/api/event'
-import * as v from 'valibot'
-
 import { IS_TAURI } from '@open-pencil/core/constants'
 import { createDeferred } from '@open-pencil/std/async'
-
-import { openExternalLink } from '@/app/shell/ui'
-import { WEB_APP_ORIGIN } from '@/constants'
+import { messageStores } from '@open-pencil/vue/i18n'
 
 import {
   callbackOutcome,
@@ -15,6 +10,7 @@ import {
   type SignInCallback,
   type SignInFailure
 } from '../sign-in/attempt'
+import { loopbackCallback } from '../sign-in/loopback'
 import {
   exchangeOpenRouterCode,
   openRouterAuthorizationURL,
@@ -24,10 +20,6 @@ import {
 /** Served from `public/`; it relays the redirect to the editor over this channel. */
 export const OPENROUTER_CALLBACK_PATH = '/oauth/openrouter.html'
 export const OPENROUTER_CALLBACK_CHANNEL = 'open-pencil:openrouter-oauth'
-/** Served from `public/` on the web app; it hands the redirect to the desktop app's deep link. */
-export const OPENROUTER_DESKTOP_CALLBACK_PATH = '/oauth/openrouter-desktop.html'
-/** Emitted by the desktop shell for an `openpencil://oauth/<provider>?…` link. */
-const OAUTH_CALLBACK_EVENT = 'oauth-callback'
 const POPUP_NAME = 'open-pencil-openrouter'
 const POPUP_FEATURES = 'popup,width=520,height=720'
 
@@ -39,9 +31,6 @@ export interface OpenRouterSignInOptions {
   /** Prefills the name of the key OpenRouter creates. */
   keyLabel: string
 }
-
-/** What the desktop shell forwards from an `openpencil://oauth/<provider>?…` link. */
-const oauthCallbackSchema = v.object({ provider: v.string(), query: v.string() })
 
 /** A redirect that resolves once, or as expired when the code's lifetime passes. */
 function pendingRedirect() {
@@ -79,26 +68,15 @@ function popupCallback(state: string): Promise<SignInCallback | { failure: 'bloc
   })
 }
 
-/**
- * The system browser, whose hosted callback page opens an `openpencil://oauth/openrouter` link;
- * the desktop shell forwards its query as an `oauth-callback` event.
- */
-async function deepLinkCallback(state: string): Promise<SignInCallback> {
-  const { received, stop } = pendingRedirect()
-  const unlisten = await listen<unknown>(OAUTH_CALLBACK_EVENT, (event) => {
-    const callback = v.safeParse(oauthCallbackSchema, event.payload)
-    if (callback.success && callback.output.provider === 'openrouter') {
-      received.resolve(callbackOutcome(callback.output.query, state))
-    }
+/** The system browser, which redirects to a port the desktop shell listens on. */
+function desktopCallback(state: string) {
+  const ai = messageStores.ai.get()
+  // The browser shows these after the redirect, so they come in the app's language.
+  return loopbackCallback('openrouter', state, {
+    signedIn: ai.aiSetupOpenRouterCallbackSignedIn,
+    cancelled: ai.aiSetupOpenRouterCallbackCancelled,
+    stale: ai.aiSetupOpenRouterCallbackStale
   })
-  return {
-    open: openExternalLink,
-    wait: () => received.promise,
-    close: () => {
-      stop()
-      unlisten()
-    }
-  }
 }
 
 /** Signs in to OpenRouter with OAuth PKCE and returns a new API key for this app. */
@@ -106,12 +84,19 @@ export function signInWithOpenRouter({
   signal,
   keyLabel
 }: OpenRouterSignInOptions): OpenRouterSignIn {
-  const callbackURL = IS_TAURI
-    ? new URL(OPENROUTER_DESKTOP_CALLBACK_PATH, WEB_APP_ORIGIN).href
-    : new URL(OPENROUTER_CALLBACK_PATH, window.location.origin).href
+  // On desktop the port is only known once the shell listens.
+  let callbackURL = ''
   return startSignIn({
     signal,
-    callback: IS_TAURI ? deepLinkCallback : popupCallback,
+    callback: async (state) => {
+      if (!IS_TAURI) {
+        callbackURL = new URL(OPENROUTER_CALLBACK_PATH, window.location.origin).href
+        return popupCallback(state)
+      }
+      const callback = await desktopCallback(state)
+      callbackURL = callback.redirectURL
+      return callback
+    },
     authorizationURL: (pkce) => openRouterAuthorizationURL(callbackURL, pkce, keyLabel),
     exchange: (code, verifier) => exchangeOpenRouterCode(code, verifier)
   })

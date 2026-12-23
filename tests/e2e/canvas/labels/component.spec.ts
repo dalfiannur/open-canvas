@@ -27,7 +27,7 @@ test.beforeEach(async () => {
 test('variants in a component set go unnamed', async () => {
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const graph = store.graph
     const pageId = graph.getPages()[0].id
     const set = graph.createNode('COMPONENT_SET', pageId, {

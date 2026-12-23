@@ -25,7 +25,7 @@ export const openCodeGoAdapter: ModelProviderAdapter = {
       baseURL: OPENCODE_GO_BASE_URL,
       fetch: runtime.fetch,
       headers: {
-        'User-Agent': `OpenPencil/${APP_VERSION}`,
+        'User-Agent': `OpenCanvas/${APP_VERSION}`,
         [OPENCODE_SESSION_HEADER]: openCodeGoSessionID()
       },
       // Token counts stream only on request; compaction and usage records need them.

@@ -82,8 +82,8 @@ function webAddress(input: string | undefined): URL | null {
 const KIND_NAMES: Record<Exclude<RemoteFileKind, 'html'>, string> = {
   svg: 'an SVG image',
   image: 'an image',
-  document: 'a design document; open it in OpenPencil instead',
-  pdf: 'a PDF, which OpenPencil cannot read yet',
+  document: 'a design document; open it in Open Canvas instead',
+  pdf: 'a PDF, which Open Canvas cannot read yet',
   unsupported: 'not an HTML page'
 }
 
@@ -165,7 +165,7 @@ async function writeOutput(args: ImportArgs, title: string, { styled, graph }: R
 export default defineCommand({
   meta: {
     description:
-      'Import HTML/CSS/Tailwind, from a file or a web address, into an OpenPencil document'
+      'Import HTML/CSS/Tailwind, from a file or a web address, into an Open Canvas document'
   },
   args: {
     file: {

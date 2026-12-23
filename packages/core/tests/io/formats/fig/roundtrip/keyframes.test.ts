@@ -119,7 +119,7 @@ test('a file saved before Figma Motion takes its tracks with a schema that can w
   for (const definition of schema.definitions)
     if (definition.name === 'NodeType')
       definition.fields = definition.fields.filter((field) => !field.name.startsWith('KEYFRAME'))
-  // It also has a field OpenPencil's lacks, which its records may hold.
+  // It also has a field Open Canvas's lacks, which its records may hold.
   const nodeChange = expectDefined(schema.definitions.find((d) => d.name === 'NodeChange'))
   const fileOnly = {
     ...expectDefined(nodeChange.fields.find((field) => field.type === 'string')),

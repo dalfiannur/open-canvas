@@ -796,7 +796,7 @@
     "items": [
       {
         "id": "help-docs",
-        "label": "OpenPencil Documentation"
+        "label": "Open Canvas Documentation"
       },
       {
         "id": "help-shortcuts",
@@ -835,7 +835,7 @@
       },
       {
         "id": "help-github",
-        "label": "OpenPencil on GitHub"
+        "label": "Open Canvas on GitHub"
       },
       {
         "id": "support-openpencil",

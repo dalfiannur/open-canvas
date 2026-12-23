@@ -50,7 +50,7 @@ export function reportAction(exceptions: ReportException[]): ToastAction {
 
 /**
  * The Report action for an uncaught error's notice, or none when this build sends nothing or the
- * error came from an extension or a page script rather than OpenPencil. The stack is read now,
+ * error came from an extension or a page script rather than Open Canvas. The stack is read now,
  * while the code that threw is still the code running.
  */
 export function reportErrorAction(

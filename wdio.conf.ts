@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import type { TauriCapabilities } from '@wdio/tauri-service'
 
 const root = dirname(fileURLToPath(import.meta.url))
-const binaryName = process.platform === 'win32' ? 'OpenPencil.exe' : 'OpenPencil'
+const binaryName = process.platform === 'win32' ? 'open-canvas.exe' : 'open-canvas'
 const appBinary = join(root, 'target', 'debug', binaryName)
 
 // `bun run test:native` opens the app's windows on the screen; on Linux, `bun run test:native:headless`

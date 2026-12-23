@@ -58,7 +58,7 @@ const TEXT_BINDING_FIELDS: readonly TextBindingField[] = [
   'lineHeight'
 ]
 
-/** The collection and variable a bound style field points at, as OpenPencil records them. */
+/** The collection and variable a bound style field points at, as Open Canvas records them. */
 const bindingTargetSchema = v.object({
   targetVariableSetName: v.string(),
   targetVariableName: v.string()
@@ -127,7 +127,7 @@ const pixels = (value: unknown) =>
   typeof value === 'number' ? value : (decodeDimension(value)?.value ?? null)
 
 /**
- * OpenPencil's own fields for a style token, while its `$value` still says what they would write.
+ * Open Canvas's own fields for a style token, while its `$value` still says what they would write.
  * Other tools keep extensions they do not read, so a `$value` edited there no longer matches, and
  * the edit wins over the exact fields.
  */
@@ -138,7 +138,7 @@ function ownText(token: ReadToken) {
   return { ...own.output, current: isEqual(token.value, typographyValue(text, bindings)) }
 }
 
-/** A typography token as text style fields, preferring the exact fields OpenPencil wrote. */
+/** A typography token as text style fields, preferring the exact fields Open Canvas wrote. */
 function textFields(token: ReadToken, resolve: Resolve): Partial<SceneNode> | null {
   const own = ownText(token)
   if (own?.current) return { ...own.text }
@@ -194,7 +194,7 @@ function textStyle(
   return fields && { fields, bindings: textBindings(token, alias) }
 }
 
-/** Text style fields bound to variables: OpenPencil's recorded bindings, or the token's references. */
+/** Text style fields bound to variables: Open Canvas's recorded bindings, or the token's references. */
 function textBindings(token: ReadToken, alias: Alias): PlannedStyle['bindings'] {
   const own = ownText(token)
   let references: Record<string, unknown> = {}
@@ -211,7 +211,7 @@ function textBindings(token: ReadToken, alias: Alias): PlannedStyle['bindings'] 
 }
 
 /**
- * The variable OpenPencil recorded for a bound field, while the field still holds the reference
+ * The variable Open Canvas recorded for a bound field, while the field still holds the reference
  * it wrote; another tool's edit to the reference goes by its path.
  */
 function recordedTarget(
@@ -297,7 +297,7 @@ function shadowList(
 }
 
 /**
- * Shadows edited in another tool, in place of the visible shadows OpenPencil wrote. Effects
+ * Shadows edited in another tool, in place of the visible shadows Open Canvas wrote. Effects
  * `$value` cannot hold, such as blurs and hidden shadows, keep their places; extra shadows go last.
  * Also gives the position each new shadow lands at, and each kept effect's new position.
  */
@@ -379,7 +379,7 @@ function effectStyle(
 }
 
 /**
- * The bindings OpenPencil recorded for effects `$value` cannot hold, such as a bound blur, moved
+ * The bindings Open Canvas recorded for effects `$value` cannot hold, such as a bound blur, moved
  * to where `kept` puts each of those effects now.
  */
 function keptBindings(

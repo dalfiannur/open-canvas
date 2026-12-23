@@ -16,7 +16,7 @@ test('the library browser draws a component live, and every variant on one canva
 
   const setId = await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const set = store.graph.createNode('COMPONENT_SET', store.state.currentPageId, {
       name: 'Button',
       x: 80,
@@ -85,7 +85,7 @@ test('an asset dragged onto the canvas inserts an instance of its component', as
 
   const componentId = await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.state.panX = 0
     store.state.panY = 0
     store.state.zoom = 1
@@ -110,7 +110,7 @@ test('an asset dragged onto the canvas inserts an instance of its component', as
 
   const inserted = await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const selected = store.graph.getNode([...store.state.selectedIds][0] ?? '')
     return { type: selected?.type, componentId: selected?.componentId }
   })
@@ -136,7 +136,7 @@ test('demo exposes component set assets', async ({ page }) => {
   )
   const listed = await page.evaluate((ids) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     return ids.map((id) => {
       const node = store.graph.getNode(id)
       const parent = node?.parentId ? store.graph.getNode(node.parentId) : undefined

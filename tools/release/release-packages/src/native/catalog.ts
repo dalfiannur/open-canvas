@@ -60,7 +60,7 @@ export interface DesktopAsset {
 export const NIGHTLY_BUNDLES = ['app', 'dmg', 'nsis', 'appimage', 'deb', 'rpm'] as const
 
 /**
- * Required OpenPencil release outputs, not a discovery or packaging implementation. A nightly's
+ * Required Open Canvas release outputs, not a discovery or packaging implementation. A nightly's
  * files say `nightly` where a release's say the version, so the rolling release keeps the same
  * download links from one night to the next and the download page can link to them.
  */
@@ -74,14 +74,14 @@ export function desktopAssets(target: DesktopTarget, version: string): DesktopAs
     const platform = arch === 'x64' ? 'darwin-x86_64' : 'darwin-aarch64'
     return [
       {
-        source: `OpenPencil_${version}_${arch}.dmg`,
-        name: `OpenPencil_${label}_${arch}.dmg`,
+        source: `Open Canvas_${version}_${arch}.dmg`,
+        name: `OpenCanvas_${label}_${arch}.dmg`,
         updaterKeys: [],
         signed: false
       },
       {
-        source: 'OpenPencil.app.tar.gz',
-        name: `OpenPencil_${arch}.app.tar.gz`,
+        source: 'Open Canvas.app.tar.gz',
+        name: `OpenCanvas_${arch}.app.tar.gz`,
         updaterKeys: [platform, `${platform}-app`],
         signed: true
       }
@@ -91,8 +91,8 @@ export function desktopAssets(target: DesktopTarget, version: string): DesktopAs
     const arch = target.startsWith('aarch64') ? 'arm64' : 'x64'
     const platform = target.startsWith('aarch64') ? 'windows-aarch64' : 'windows-x86_64'
     const nsis = {
-      source: `OpenPencil_${version}_${arch}-setup.exe`,
-      name: `OpenPencil_${label}_${arch}-setup.exe`,
+      source: `Open Canvas_${version}_${arch}-setup.exe`,
+      name: `OpenCanvas_${label}_${arch}-setup.exe`,
       // Without an MSI, a nightly's NSIS installer also answers the platform's own updater key.
       updaterKeys: nightly ? [platform, `${platform}-nsis`] : [`${platform}-nsis`],
       signed: true
@@ -101,8 +101,8 @@ export function desktopAssets(target: DesktopTarget, version: string): DesktopAs
     return [
       nsis,
       {
-        source: `OpenPencil_${version}_${arch}_en-US.msi`,
-        name: `OpenPencil_${label}_${arch}_en-US.msi`,
+        source: `Open Canvas_${version}_${arch}_en-US.msi`,
+        name: `OpenCanvas_${label}_${arch}_en-US.msi`,
         updaterKeys: [platform, `${platform}-msi`],
         signed: true
       }
@@ -110,20 +110,20 @@ export function desktopAssets(target: DesktopTarget, version: string): DesktopAs
   }
   return [
     {
-      source: `OpenPencil_${version}_amd64.AppImage`,
-      name: `OpenPencil_${label}_amd64.AppImage`,
+      source: `Open Canvas_${version}_amd64.AppImage`,
+      name: `OpenCanvas_${label}_amd64.AppImage`,
       updaterKeys: ['linux-x86_64', 'linux-x86_64-appimage'],
       signed: true
     },
     {
-      source: `OpenPencil_${version}_amd64.deb`,
-      name: `OpenPencil_${label}_amd64.deb`,
+      source: `Open Canvas_${version}_amd64.deb`,
+      name: `OpenCanvas_${label}_amd64.deb`,
       updaterKeys: ['linux-x86_64-deb'],
       signed: true
     },
     {
-      source: `OpenPencil-${version}-1.x86_64.rpm`,
-      name: `OpenPencil-${label}-1.x86_64.rpm`,
+      source: `Open Canvas-${version}-1.x86_64.rpm`,
+      name: `OpenCanvas-${label}-1.x86_64.rpm`,
       updaterKeys: ['linux-x86_64-rpm'],
       signed: true
     }

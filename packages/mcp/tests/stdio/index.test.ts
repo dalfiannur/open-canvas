@@ -395,7 +395,7 @@ describe('MCP stdio readiness without an open document', () => {
       const result = await client.callTool({ name: 'get_current_page', arguments: {} })
       expect(result.isError).toBe(true)
       const message = textContent(result.content)
-      expect(message).toContain('OpenPencil app is not connected')
+      expect(message).toContain('Open Canvas app is not connected')
       expect(message).toContain('no document is open')
     } finally {
       await client?.close().catch(() => undefined)

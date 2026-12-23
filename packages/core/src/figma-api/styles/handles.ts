@@ -30,7 +30,7 @@ import { variableAlias, type FigmaVariableAlias } from '#core/figma-api/variable
 
 import { releaseUsers, restyleUsers, styleConsumers, type LayerUpdate } from './apply'
 
-/** The kinds of style OpenPencil keeps: Figma's, apart from custom animations. */
+/** The kinds of style Open Canvas keeps: Figma's, apart from custom animations. */
 export type FigmaStyleType = Exclude<StyleType, 'CUSTOM_ANIMATION'>
 
 export const STYLE_TYPES: Record<FigmaStyleType, SharedStyleType> = {

@@ -286,7 +286,7 @@ describe('createMCPToolSource', () => {
     await tool.execute({}, options)
     expect(fake.calls).toHaveLength(1)
 
-    // A call still waiting in the history was asked before OpenPencil last started.
+    // A call still waiting in the history was asked before Open Canvas last started.
     const waiting = {
       toolCallId: 'call_2',
       messages: [

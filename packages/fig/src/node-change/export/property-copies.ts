@@ -12,7 +12,7 @@ import { claimNewGuid, getOrCreatePropertyGuid, type SceneNodeToKiwiContext } fr
  * Figma reads a set's boolean, text, instance swap, and slot properties through each variant's
  * own copy of them, linked by `parentPropDefId`: the variant's layers bind to the copy, and an
  * instance of the variant assigns it. A set without the copies opens with instances that lack
- * those properties (desktop 126). OpenPencil keeps the set's properties alone, and writes the
+ * those properties (desktop 126). Open Canvas keeps the set's properties alone, and writes the
  * copies from them, under the GUIDs the file gave them or new ones.
  */
 
@@ -31,7 +31,7 @@ const setPropertiesByExport = new WeakMap<
 
 /**
  * The properties a set is written with: its own, then any its variants define themselves, as
- * an older OpenPencil saved them. Figma keeps every variant's properties on its set (desktop 126),
+ * an older Open Canvas saved them. Figma keeps every variant's properties on its set (desktop 126),
  * so the set writes them all and each variant writes a copy of each but the variant properties.
  */
 export function writtenSetProperties(

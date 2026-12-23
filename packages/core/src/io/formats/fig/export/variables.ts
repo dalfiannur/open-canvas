@@ -100,7 +100,7 @@ export function assignVariableGuids(
 
 /**
  * Where Figma lists each mode: where the file saved it, and a new mode after the rest. A
- * collection made in OpenPencil lists its modes in their order.
+ * collection made in Open Canvas lists its modes in their order.
  */
 function modeSortPositions(modes: readonly VariableCollectionMode[]) {
   if (modes.every((mode) => !mode.sortPosition))

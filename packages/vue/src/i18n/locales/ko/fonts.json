@@ -17,7 +17,7 @@
   "drawsAsSaved": "저장된 모양대로 표시됨. 편집하면 {family}(으)로 바뀝니다",
   "drawsAsSavedNoSubstitute": "저장된 모양대로 표시됨. 편집 시 대체 글꼴이 없습니다",
   "unsupportedFormatShort": "지원되지 않는 형식",
-  "unsupportedFormat": "설치되어 있지만 OpenPencil에서 아직 렌더링할 수 없는 형식입니다",
+  "unsupportedFormat": "설치되어 있지만 Open Canvas에서 아직 렌더링할 수 없는 형식입니다",
   "affectedLayer": "영향받는 레이어 1개",
   "affectedLayerCount": {
     "many": "영향받는 레이어 {count}개"

@@ -31,7 +31,7 @@ export type AppTargetRPCArgs = {
 export const appTargetOptions = {
   'document-id': {
     type: 'string',
-    description: 'Target OpenPencil document/tab ID when connected to the running app',
+    description: 'Target Open Canvas document/tab ID when connected to the running app',
     required: false
   },
   'page-id': {

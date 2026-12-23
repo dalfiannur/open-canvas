@@ -19,7 +19,7 @@ import {
 import { boundEffectCopy, type FigmaEffect } from '#core/figma-api/effects'
 import type { FigmaRectangleNode } from '#core/figma-api/node-types'
 
-/** An effect as a layer's `effects` holds it, Figma's typings and OpenPencil's read-back alike. */
+/** An effect as a layer's `effects` holds it, Figma's typings and Open Canvas's read-back alike. */
 type FigmaNodeEffect = FigmaRectangleNode['effects'][number]
 
 import { FIGMA_DEFAULT_VALUES, variableAlias, type FigmaVariableAlias } from './values'

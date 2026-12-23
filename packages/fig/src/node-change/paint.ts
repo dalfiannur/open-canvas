@@ -310,7 +310,7 @@ const MODELED_EFFECT_TYPES: Partial<Record<KiwiEffect['type'], Effect['type']>> 
   GLASS: 'GLASS',
   NOISE: 'NOISE',
   GRAIN: 'TEXTURE',
-  // A Figma shader effect, kept for Figma; OpenPencil draws the layer as it is.
+  // A Figma shader effect, kept for Figma; Open Canvas draws the layer as it is.
   CUSTOM: 'SHADER'
 }
 

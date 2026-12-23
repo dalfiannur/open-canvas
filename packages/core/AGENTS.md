@@ -3,7 +3,7 @@
 Renderer, layout, editor, Figma API, tools, clipboard, vector conversion, and document I/O. Depends on scene-graph, pen, kiwi, and fig. Framework-neutral: no Vue, no app imports, no browser DOM; guard browser globals explicitly.
 
 - The root entry is the editor (`createEditor` and its types); every other domain is a subpath listed in `packages/core/package.json` `exports`. Add a subpath there rather than deep-importing, and never re-export another package's names.
-- CanvasKit is `@open-pencil/canvaskit`, OpenPencil's build of CanvasKit's full variant with Skia's PDF backend (`packages/canvaskit`). Runtime loading is centralized in `@open-pencil/core/canvaskit` (`getCanvasKit`), whose one instance headless export also draws with; elsewhere `import type` and pass CanvasKit in (`packages/core/tests/io/formats/raster/pixels.test.ts`).
+- CanvasKit is `@open-pencil/canvaskit`, Open Canvas's build of CanvasKit's full variant with Skia's PDF backend (`packages/canvaskit`). Runtime loading is centralized in `@open-pencil/core/canvaskit` (`getCanvasKit`), whose one instance headless export also draws with; elsewhere `import type` and pass CanvasKit in (`packages/core/tests/io/formats/raster/pixels.test.ts`).
 - Start a worker module with `new Worker(new URL('./worker.js', import.meta.url), { type: 'module' })`: the `.js` spelling reaches the `.ts` source under Vite and Bun and the built file in `dist`, where a `.ts` URL has nothing to load (`packages/core/src/layout/arrange/elk.ts`).
 - Node-only helpers live under `@open-pencil/core/node/*`, which nothing browser code imports. Files the CLI, MCP server, and harness replace are written with `writeFileAtomic` from `@open-pencil/core/node/fs` rather than a hand-rolled temporary file and rename; only a document saved in place follows a symlink (`packages/core/tests/node/fs.test.ts`).
 - Drawing and input share preview-aware geometry through `@open-pencil/core/geometry`, built on Scene Graph matrices. Use it for world/screen transforms, inverses, bounds, and handle placement.
@@ -50,7 +50,7 @@ Renderer, layout, editor, Figma API, tools, clipboard, vector conversion, and do
 - Shared scene-authoring guidance and tested examples live under `packages/design-jsx/src/reference/`; `reference/index.ts` combines them with renderer metadata. The app chat/ACP prompt and the MCP server's `get_authoring_reference` tool serve that reference rather than copying it; the codegen prompt under `packages/core/src/tools/prompts/` leaves it out, since turning a design into code does not need it. Run `bun run generate:authoring-reference` after changes; `check:authoring-reference` (part of `check:docs`) verifies the committed skill/docs copies. Do not edit generated reference files.
 - A numeric layout argument is declared with `layoutPosition`, `layoutLength`, `layoutSpacing`, `layoutFactor`, `layoutAngle`, or `layoutFontSize` from `packages/core/src/tools/schema.ts`, which states in the description the same bound it enforces, so a call outside it fails and names the tool and the argument (`packages/core/tests/tools/schema.test.ts`).
 - The installable agent skill is maintained in `skills/open-pencil/`. Changes to agent-facing APIs, CLI/MCP behavior, or design authoring must update affected skill examples, prompts, and public documentation in the same change. Keep examples valid in their actual execution environment; do not advertise library exports as scripting globals unless exposed there. Prefer runtime discovery and canonical references over duplicated API/tool inventories.
-- A tool that refuses an argument names the corrected one in its error, so an agent can retry without guessing: saving to `x.pen` fails and names `x.fig`, since `.pen` is read-only and OpenPencil has no `.pen` writer (`documentPathFor` in `src/app/document/io/names.ts`).
+- A tool that refuses an argument names the corrected one in its error, so an agent can retry without guessing: saving to `x.pen` fails and names `x.fig`, since `.pen` is read-only and Open Canvas has no `.pen` writer (`documentPathFor` in `src/app/document/io/names.ts`).
 - MCP-only tools and transports: `packages/mcp/AGENTS.md`. WebMCP registration and app completion: `src/AGENTS.md`.
 
 ## Editor
@@ -73,9 +73,9 @@ Renderer, layout, editor, Figma API, tools, clipboard, vector conversion, and do
 - Renderer interaction policy uses explicit `beginInteractiveEdit()` leases and `isInteractiveEditing()`, not undo batching. Release leases on every terminal path. Keep live queries callable across app facades that spread editor actions.
 - `packages/core/src/editor/history/atomic-tool.ts` owns synchronous property/variable transactions for AI, MCP, and WebMCP tools; see Tools above.
 
-## OpenPencil API
+## Open Canvas API
 
-`OpenPencilAPI` (`packages/core/src/openpencil-api/`) is what OpenPencil adds to the Plugin API, exposed to scripts as the `openpencil` global next to `figma`.
+`OpenPencilAPI` (`packages/core/src/openpencil-api/`) is what Open Canvas adds to the Plugin API, exposed to scripts as the `openpencil` global next to `figma`.
 
 - Put OpenPencil-only features on `openpencil`, in the same style as `figma`: methods and node-like handles with getters and setters, not parallel helper functions. `figma` stays Figma's (Figma API, Shape follows Figma).
 - Script runners get both globals only through `compileScript` (`packages/core/src/tools/analyze/eval/wrap.ts`); the `eval` tool, `openpencil eval`, and app automation must not build their own `AsyncFunction`.

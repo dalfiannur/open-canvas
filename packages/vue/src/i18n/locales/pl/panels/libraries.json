@@ -83,7 +83,7 @@
     "few": "Nie można odczytać {count} bibliotek. Ich komponenty są rysowane z kopii w tym pliku.",
     "many": "Nie można odczytać {count} bibliotek. Ich komponenty są rysowane z kopii w tym pliku."
   },
-  "libraryProblemAccess": "OpenPencil potrzebuje Twojej zgody, aby odczytać {file}",
+  "libraryProblemAccess": "Open Canvas potrzebuje Twojej zgody, aby odczytać {file}",
   "libraryProblemMissing": "{file} nie znajduje się tam, gdzie oczekuje tego ten plik",
   "libraryProblemUnplaced": "Ten plik nie podaje, gdzie jest biblioteka",
   "libraryProblemGone": "Biblioteki nie ma już tam, gdzie oczekuje jej ten plik",

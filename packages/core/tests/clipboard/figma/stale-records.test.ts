@@ -194,7 +194,7 @@ test('a paste keeps a binding to a deleted variable the copy carries, as Figma d
   expect(operation.diagnostics).toEqual([])
 })
 
-// A COLOR variable can carry an expression OpenPencil does not model that aliases a PAINT
+// A COLOR variable can carry an expression Open Canvas does not model that aliases a PAINT
 // variable, a type it does not read. The reader keeps the COLOR variable and its reference to the
 // PAINT id, and leaves the PAINT variable out. The transfer marks that reference unresolved, as the reader
 // marks one it could not resolve, rather than fail the whole paste on a missing mapping.
@@ -265,9 +265,9 @@ test('a paste keeps a retained variable that aliases a skipped one, and does not
 })
 
 // Opening a file keeps a binding to a variable the file lacks, so that saving writes it back. A
-// copy of that layer in OpenPencil carries the binding without the variable; pasting it into
+// copy of that layer in Open Canvas carries the binding without the variable; pasting it into
 // another document lets the binding go and keeps the layer's value.
-test('pasting an OpenPencil copy bound to a variable its file lacks keeps the value', async () => {
+test('pasting an Open Canvas copy bound to a variable its file lacks keeps the value', async () => {
   await initCodec()
   const source = new SceneGraph()
   const box = source.createNode('RECTANGLE', source.getPages()[0].id, {

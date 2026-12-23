@@ -13,7 +13,7 @@ import { readDiscoveryFile } from '#mcp/transport/discovery'
 const VALID = {
   pid: 4242,
   socketPath: '/tmp/open-pencil.sock',
-  httpPort: 7600,
+  httpPort: 7650,
   authRequired: true,
   authToken: 'token',
   version: '1.0.0',

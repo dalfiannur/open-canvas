@@ -1,8 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "OpenPencil",
+  "productName": "Open Canvas",
+  "mainBinaryName": "open-canvas",
   "version": "0.19.0-beta.1",
-  "identifier": "net.dannote.open-pencil",
+  "identifier": "io.github.dalfiannur.open-canvas",
   "build": {
     "beforeDevCommand": "bun run generate:icons --target desktop && bun run generate:mcp-sidecar && bun run generate:tauri-menu && bun run dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "OpenPencil",
+        "title": "Open Canvas",
         "width": 1280,
         "height": 800,
         "dragDropEnabled": false,
@@ -45,7 +46,7 @@
     "category": "GraphicsAndDesign",
     "targets": "all",
     "createUpdaterArtifacts": true,
-    "externalBin": ["binaries/openpencil-mcp-runtime"],
+    "externalBin": ["binaries/open-canvas-mcp-runtime"],
     "resources": { "binaries/mcp-server/": "mcp-server/" },
     "icon": [
       "icons/32x32.png",
@@ -115,32 +116,31 @@
     "linux": {
       "appimage": {
         "files": {
-          "/usr/share/metainfo/net.dannote.open-pencil.metainfo.xml": "linux/net.dannote.open-pencil.metainfo.xml"
+          "/usr/share/metainfo/io.github.dalfiannur.open-canvas.metainfo.xml": "linux/io.github.dalfiannur.open-canvas.metainfo.xml"
         }
       },
       "deb": {
         "desktopTemplate": "linux/main.desktop",
         "files": {
-          "/usr/share/metainfo/net.dannote.open-pencil.metainfo.xml": "linux/net.dannote.open-pencil.metainfo.xml"
+          "/usr/share/metainfo/io.github.dalfiannur.open-canvas.metainfo.xml": "linux/io.github.dalfiannur.open-canvas.metainfo.xml"
         }
       },
       "rpm": {
         "desktopTemplate": "linux/main.desktop",
         "files": {
-          "/usr/share/metainfo/net.dannote.open-pencil.metainfo.xml": "linux/net.dannote.open-pencil.metainfo.xml"
+          "/usr/share/metainfo/io.github.dalfiannur.open-canvas.metainfo.xml": "linux/io.github.dalfiannur.open-canvas.metainfo.xml"
         }
       }
     },
     "macOS": {
       "minimumSystemVersion": "13.0",
-      "signingIdentity": "Developer ID Application: Danila Poyarkov (N7D7M3Q3CD)",
       "entitlements": "Entitlements.plist"
     }
   },
   "plugins": {
     "fs": { "requireLiteralLeadingDot": true },
     "deep-link": {
-      "desktop": { "schemes": ["openpencil"] }
+      "desktop": { "schemes": ["opencanvas"] }
     },
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDJFMTNCMDA5RTU2QjUzQjQKUldTMFUydmxDYkFUTGpQVmwwYzVZbHJXSEphZ2dMQ0pRL0V0YUt5cnhrYW5DODdWMjBmc2ZIRlEK",

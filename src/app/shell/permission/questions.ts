@@ -10,7 +10,7 @@ const optionSchema = v.object({ optionId: v.string(), name: v.string(), kind: v.
 /**
  * What an agent asks the person, as the desktop app holds it (`desktop/src/host/permission.rs`):
  * to run a tool, with ACP's `toolCall` and its options, to switch to a mode in which it runs
- * tools without asking, or for an OpenPencil tool to read or write a file it named.
+ * tools without asking, or for an Open Canvas tool to read or write a file it named.
  */
 const questionSchema = v.variant('kind', [
   v.object({

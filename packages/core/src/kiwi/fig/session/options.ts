@@ -41,7 +41,7 @@ function report(sink: FigReaderDiagnostic[], entry: FigReaderDiagnostic): void {
  * a file skips those records, keeps such instances childless, and reports both, including a
  * swap whose target layer is gone. An instance whose component would contain itself is left
  * out, as Figma leaves it out, and reported. A slot whose assigned content frame is gone keeps its
- * component's content. A variable of a type OpenPencil does not model, such as PAINT, stays out
+ * component's content. A variable of a type Open Canvas does not model, such as PAINT, stays out
  * of the graph and in the file, and is reported. An ambiguous address means the path is wrong,
  * not stale, and still fails.
  */

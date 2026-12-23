@@ -42,7 +42,7 @@ export function asPageNode(page: FigmaNodeProxy): FigmaNodeProxy & PageNode {
 }
 
 /**
- * A solid paint that satisfies both the OpenPencil `Fill` and the Figma `SolidPaint` shape, as the
+ * A solid paint that satisfies both the Open Canvas `Fill` and the Figma `SolidPaint` shape, as the
  * node proxies expose the intersection of the two.
  */
 /** A solid paint both the scene graph and the plugin API take: it carries no transform. */

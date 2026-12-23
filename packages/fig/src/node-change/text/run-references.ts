@@ -36,7 +36,7 @@ function runBindingRef(ref: string, ids?: ReadonlyMap<string, GUID>): string {
 
 /**
  * A range's bindings Figma has no parameter or paint for, such as the characters a spec's token
- * shows, by the GUID of the variable each names: OpenPencil keeps them in its plugin data on the
+ * shows, by the GUID of the variable each names: Open Canvas keeps them in its plugin data on the
  * range's style override, as it keeps a layer's.
  */
 function openPencilRunBindings(
@@ -108,7 +108,7 @@ export function applyTextRunReferences(
     const bound = openPencilRunBindings(style.boundVariables ?? {}, context.varIdToGuid)
     if (!isEmptyObject(bound)) own[String(override.styleID)] = bound
   }
-  // On the text's own record, where OpenPencil keeps what Figma has no field for.
+  // On the text's own record, where Open Canvas keeps what Figma has no field for.
   node.pluginData = withPluginData(
     node.pluginData,
     OPEN_PENCIL_PLUGIN_DATA.textRunBindings,

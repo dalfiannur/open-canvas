@@ -23,7 +23,7 @@ test.beforeAll(async ({ browser }) => {
   await canvas.waitForInit()
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
     const iconA = store.graph.createNode('COMPONENT', pageId, { name: 'Icon A' })
     store.graph.createNode('RECTANGLE', iconA.id, { name: 'A shape' })

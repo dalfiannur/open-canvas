@@ -30,7 +30,7 @@ function linkRuns(links: readonly PastedTextLink[]): StyleRun[] {
   }))
 }
 
-/** Text and web pages pasted from outside OpenPencil, as Figma pastes them, and as layers. */
+/** Text and web pages pasted from outside Open Canvas, as Figma pastes them, and as layers. */
 export function createClipboardWebActions(ctx: EditorContext, deps: WebPasteDependencies) {
   /**
    * Pastes text as one text layer in the default text style, sized to its content and centred on

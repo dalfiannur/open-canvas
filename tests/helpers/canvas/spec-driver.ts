@@ -8,7 +8,7 @@ export function specDriver(page: () => Page) {
       return page().evaluate(
         async ({ markdown, x, y }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Open Canvas store not initialized')
           await store.placeSpecMarkdown(store.state.currentPageId, { x, y }, markdown)
           store.clearSelection()
         },
@@ -20,7 +20,7 @@ export function specDriver(page: () => Page) {
     blockSizes(): Promise<[string, number][] | null> {
       return page().evaluate(() => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         const spec = store.graph
           .getChildren(store.state.currentPageId)
           .find((node) => node.type === 'SPEC')

@@ -22,7 +22,7 @@ test('a recovered spec draws its blocks at the sizes they had, though its fonts 
   // face loaded, then ready on the canvas, and the sizes the same twice running.
   const textIds = await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     return [...store.graph.getAllNodes()]
       .filter((node) => node.type === 'TEXT')
       .map((node) => node.id)

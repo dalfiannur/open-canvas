@@ -72,7 +72,7 @@ let requests = 0
 /**
  * Reads uploaded skills and the skill folders again. A repeated name resolves to the first:
  * uploads, then the document's folders, nearest first, then the user's own, as project skills
- * win over personal ones in Claude Code and pi, and OpenPencil's built-in skills last.
+ * win over personal ones in Claude Code and pi, and Open Canvas's built-in skills last.
  */
 export function refreshSkills(): Promise<void> {
   // A caller that arrives mid-read, such as one that just saved an upload, gets a read that

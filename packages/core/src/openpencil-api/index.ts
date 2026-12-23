@@ -68,7 +68,7 @@ export {
 } from './comments'
 
 /**
- * What OpenPencil adds to the Figma Plugin API for scripts, as the `openpencil` global next to
+ * What Open Canvas adds to the Figma Plugin API for scripts, as the `openpencil` global next to
  * `figma`: features Figma has no API for, in the same style. It edits the same document as the
  * `figma` it is made for.
  */
@@ -117,7 +117,7 @@ export class OpenPencilAPI {
 
   /**
    * Bind a layer field to a variable from `figma.variables`, as the layer panel does:
-   * fields by OpenPencil's names, such as `'text'`, `'visible'`, `'opacity'` or `'fills/0/color'`.
+   * fields by Open Canvas's names, such as `'text'`, `'visible'`, `'opacity'` or `'fills/0/color'`.
    * Text content takes a text or number variable, a number shown as text; visibility takes a
    * boolean, or text that shows the layer unless it is empty or reads false, no or off.
    */

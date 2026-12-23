@@ -62,7 +62,7 @@ describe('OpenCode Go adapter', () => {
     expect(first.url).toBe('https://opencode.ai/inference/go/openai/v1/chat/completions')
     expect(first.body).toMatchObject({ model: 'kimi-k3.1-pro' })
     expect(first.headers.get('authorization')).toBe('Bearer test-key')
-    expect(first.headers.get('user-agent')).toStartWith('OpenPencil/')
+    expect(first.headers.get('user-agent')).toStartWith('OpenCanvas/')
     const session = first.headers.get('x-opencode-session')
     expect(session).toMatch(/^ses_[0-9a-f]{32}$/)
     expect(second.headers.get('x-opencode-session')).toBe(session)

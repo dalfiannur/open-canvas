@@ -52,7 +52,7 @@ const NATIVE_EXPORT_FORMATS: Record<string, ExportFormatId> = {
   DOTLOTTIE: 'dotlottie'
 }
 
-/** An OpenPencil plugin-data value on a record read from a `.fig` file. */
+/** An Open Canvas plugin-data value on a record read from a `.fig` file. */
 export function readNodeChangePluginData<T>(
   nc: Pick<NodeChange, 'pluginData'>,
   field: PluginDataField<T>

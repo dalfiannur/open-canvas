@@ -36,7 +36,7 @@ export function dotLottieArchive(animation: LottieFile): Uint8Array {
   })
   const manifest = {
     version: '2',
-    generator: 'OpenPencil',
+    generator: 'Open Canvas',
     animations: [{ id: DOTLOTTIE_ANIMATION_ID }]
   }
   files['manifest.json'] = strToU8(JSON.stringify(manifest))

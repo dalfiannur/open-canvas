@@ -3,6 +3,8 @@ import * as v from 'valibot'
 import { useForm } from 'vee-validate'
 import { computed, reactive, ref, watch, type Ref } from 'vue'
 
+import { OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
+
 import {
   createMCPConnectionDraft,
   validateMCPConnectionURL,
@@ -35,7 +37,7 @@ export function useMCPConnectionForm(
           v.check(
             (name) =>
               name.length <= MCP_CONNECTION_NAME_MAX_LENGTH &&
-              name.toLowerCase() !== 'open-pencil' &&
+              name.toLowerCase() !== OPEN_PENCIL_MCP_SERVER &&
               !mcpConnectionSettings.value.connections.some(
                 (connection) =>
                   connection.id !== id.value && connection.name.toLowerCase() === name.toLowerCase()

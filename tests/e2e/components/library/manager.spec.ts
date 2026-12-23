@@ -12,7 +12,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
 
   const source = await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const pageNode = store.graph.getNode(store.state.currentPageId)
     if (!pageNode) throw new Error('Current page missing')
     const component = store.graph.createNode('COMPONENT', pageNode.id, {
@@ -84,7 +84,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
 
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const instances = [...store.graph.getAllNodes()].filter((node) => node.type === 'INSTANCE')
     if (instances.some((instance) => !instance.componentId))
       throw new Error('Inserted instance missing')
@@ -98,7 +98,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
   await page.getByTestId('tabbar-tab').nth(0).click()
   await page.evaluate(({ buttonId, cardId }) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.graph.updateNode(buttonId, {
       width: 144,
       height: 48,
@@ -139,7 +139,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
   await page.getByTestId('left-panel-assets-tab').click()
   await page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     const ids = [...store.graph.getAllNodes()]
       .filter((node) => {
         if (node.type !== 'INSTANCE' || !node.componentId) return false

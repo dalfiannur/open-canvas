@@ -41,7 +41,7 @@
   "drawsAsSaved": "保存時の見た目で表示中。編集すると {family} に切り替わります",
   "drawsAsSavedNoSubstitute": "保存時の見た目で表示中。編集時の代替フォントはありません",
   "unsupportedFormatShort": "未対応の形式",
-  "unsupportedFormat": "インストール済みですが、OpenPencil がまだ描画できない形式です",
+  "unsupportedFormat": "インストール済みですが、Open Canvas がまだ描画できない形式です",
   "settingsDesktopDescription": "システムフォント、オンラインプロバイダー、フォールバックパック、キャッシュ済みダウンロードにアクセスします。",
   "settingsBrowserDescription": "ローカルフォントへのブラウザーアクセスを許可し、オンラインフォントプロバイダーを管理します。",
   "providerEnabled": "{provider} を有効にしました。",

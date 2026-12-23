@@ -64,7 +64,7 @@ export const Waiting = meta.story()
 
 export const WaitingInDesktopBrowser = meta.story({
   args: {
-    desktopLink: 'openpencil://join?room=abcdefghijklmnopqrstuvwxyz012345',
+    desktopLink: 'opencanvas://join?room=abcdefghijklmnopqrstuvwxyz012345',
     downloadURL: 'https://github.com/open-pencil/open-pencil/releases/latest'
   }
 })

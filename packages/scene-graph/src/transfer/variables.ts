@@ -62,7 +62,7 @@ export function prepareVariableTransfer(
   assertUniqueMappings(references.modes, 'mode')
   const value = (input: VariableValue): VariableValue =>
     mapVariableValueReferences(
-      // An expression OpenPencil keeps unread can name a variable left out of the copy, such as a
+      // An expression Open Canvas keeps unread can name a variable left out of the copy, such as a
       // PAINT one; that reference becomes unresolved, as the reader marks one it cannot resolve.
       isUnsupportedVariableValue(input)
         ? {

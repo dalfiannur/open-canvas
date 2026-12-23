@@ -18,7 +18,7 @@ export type AIProviderID =
   | 'harness:pi'
   | `acp:${ACPAgentID}`
 
-/** How OpenPencil reaches a provider's models: its API, an ACP coding agent, or the Harness companion. */
+/** How Open Canvas reaches a provider's models: its API, an ACP coding agent, or the Harness companion. */
 export type AIProviderKind = 'api' | 'acp' | 'harness'
 
 /** The kind of a provider, which its ID's prefix names. */

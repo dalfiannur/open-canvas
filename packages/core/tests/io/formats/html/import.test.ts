@@ -11,7 +11,7 @@ import { readHTMLDocument } from '#core/io/formats/html/import'
 import { fontManager } from '#core/text/font/manager'
 
 /** A family the tests give the font manager a font for, so which text finds a font does not depend on the machine. */
-const TEST_FAMILY = 'OpenPencil Test Sans'
+const TEST_FAMILY = 'Open Canvas Test Sans'
 
 beforeAll(async () => {
   const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).arrayBuffer()
@@ -454,7 +454,7 @@ describe('reading HTML', () => {
   })
 
   test('draws text in the font its page loads with @font-face', async () => {
-    const family = 'OpenPencil Page Brand'
+    const family = 'Open Canvas Page Brand'
     const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).bytes()
     const { graph } = await readHTMLDocument(
       `<style>@font-face { font-family: '${family}'; src: url(fonts/brand.ttf) }</style>
@@ -468,7 +468,7 @@ describe('reading HTML', () => {
   })
 
   test('takes a family for the face its text asks for, not only the regular one', async () => {
-    const bold = 'OpenPencil Bold Only'
+    const bold = 'Open Canvas Bold Only'
     await fontManager.markLoaded(
       bold,
       'Bold',
@@ -485,18 +485,18 @@ describe('reading HTML', () => {
   test('matches a page font by name without regard to case, as CSS does', async () => {
     const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).bytes()
     const { graph } = await readHTMLDocument(
-      `<style>@font-face { font-family: 'OpenPencil Cased'; src: url(cased.ttf) }</style>
-      <p style="font-family: 'openpencil cased', sans-serif">Cased</p>`,
+      `<style>@font-face { font-family: 'Open Canvas Cased'; src: url(cased.ttf) }</style>
+      <p style="font-family: 'open canvas cased', sans-serif">Cased</p>`,
       { readAsset: async (path) => (path === 'cased.ttf' ? font : null) }
     )
     const text = graph.flattenTree(graph.getPages()[0].id).find(({ node }) => node.type === 'TEXT')
 
-    expect(text?.node.fontFamily).toBe('OpenPencil Cased')
+    expect(text?.node.fontFamily).toBe('Open Canvas Cased')
   })
 
   test('styles a page twice from the same stylesheets', async () => {
     // A family the engine has not been given, so the page is styled a second time with it.
-    const family = 'OpenPencil Second Pass'
+    const family = 'Open Canvas Second Pass'
     await fontManager.markLoaded(
       family,
       'Regular',

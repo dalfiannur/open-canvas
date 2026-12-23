@@ -504,7 +504,7 @@ test('a token whose removal failed is removed on a later save, after a restart t
     }
   }
   mcpConnectionSettings.value.connections = [bearer]
-  // Each settings page opens its own workflow, as after OpenPencil restarts.
+  // Each settings page opens its own workflow, as after Open Canvas restarts.
   const open = () =>
     useMCPConnectionSettings(
       ref(createMCPConnectionDraft()),

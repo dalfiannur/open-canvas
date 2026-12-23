@@ -149,7 +149,7 @@ export function createToolLoopTransport({
   const modelSkills = () => skills.enabled().filter((skill) => skill.modelInvocable)
   let offeredSkills = modelSkills()
   // The outside tools this message offers. They join the catalog, which the agent reads them from
-  // and which keeps those offered before for validating history; OpenPencil's keep their names.
+  // and which keeps those offered before for validating history; Open Canvas's keep their names.
   const ownNames = new Set(Object.keys(tools))
   let externalNames: string[] = []
   async function loadExternalTools(signal?: AbortSignal): Promise<void> {

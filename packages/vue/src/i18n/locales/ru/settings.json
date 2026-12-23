@@ -60,7 +60,7 @@
   "animationsSystem": "Как в системе",
   "animationsOff": "Выключены",
   "windowFrame": "Заголовок окна",
-  "windowFrameDescription": "В компактном режиме вкладки занимают заголовок окна, а кнопки окна рисует OpenPencil.",
+  "windowFrameDescription": "В компактном режиме вкладки занимают заголовок окна, а кнопки окна рисует Open Canvas.",
   "windowFrameCompact": "Компактный",
   "windowFrameSystem": "Системный",
   "accentColor": "Акцентный цвет",

@@ -7,7 +7,7 @@ export function shaderEffectsDriver(page: () => Page) {
     drawSolidFrames(color: string) {
       return page().evaluate((fill) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         store.setShaderRasterizer({
           render: async (_preset, size) => {
             const canvas = new OffscreenCanvas(size.width, size.height)
@@ -25,7 +25,7 @@ export function shaderEffectsDriver(page: () => Page) {
     settle() {
       return page().evaluate(async () => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         await store.settleShaderFrames()
       })
     }

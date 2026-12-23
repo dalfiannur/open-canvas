@@ -9,9 +9,9 @@ import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
  * and the discovery JSON file.
  *
  * Socket directory layout (overridable via OPENPENCIL_MCP_SOCKET):
- *   macOS:   ~/Library/Application Support/OpenPencil/
- *   Linux:   $XDG_RUNTIME_DIR/openpencil/  (fallback: ~/.openpencil/)
- *   Windows: %LOCALAPPDATA%\OpenPencil\  (fallback: ~\AppData\Local\OpenPencil\)
+ *   macOS:   ~/Library/Application Support/OpenCanvas/
+ *   Linux:   $XDG_RUNTIME_DIR/open-canvas/  (fallback: ~/.open-canvas/)
+ *   Windows: %LOCALAPPDATA%\OpenCanvas\  (fallback: ~\AppData\Local\OpenCanvas\)
  *
  * On Windows, Unix domain sockets are unavailable — the server uses TCP only.
  *
@@ -31,8 +31,8 @@ import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
  * OPENPENCIL_MCP_SOCKET is set, the discovery file stays at getPlatformDir().
  */
 
-const DIR_NAME_UNIX = 'openpencil'
-const DIR_NAME_MACOS = 'OpenPencil'
+const DIR_NAME_UNIX = 'open-canvas'
+const DIR_NAME_MACOS = 'OpenCanvas'
 /** The name a server's runtime files share: `mcp`, or `mcp-<port>` off the default port. */
 function runtimeName(port: number): string {
   return port > 0 && port !== AUTOMATION_HTTP_PORT ? `mcp-${port}` : 'mcp'

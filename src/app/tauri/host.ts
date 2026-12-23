@@ -6,7 +6,7 @@ import type { ACPAgentID } from '@open-pencil/core/constants'
 import type { MCPDirectory } from '@/app/automation/mcp/preferences'
 
 /**
- * A package the desktop app installs globally: an agent's ACP adapter, or one of OpenPencil's
+ * A package the desktop app installs globally: an agent's ACP adapter, or one of Open Canvas's
  * companions pinned to a release version.
  */
 export type HostPackage =

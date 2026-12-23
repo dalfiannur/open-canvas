@@ -277,7 +277,7 @@ describe('an image paint', () => {
         imageHash: HASH
       }
     ])
-    // The renderer reads OpenPencil's names, so the image draws fitted and turned.
+    // The renderer reads Open Canvas's names, so the image draws fitted and turned.
     expect(graph.getNode(rectangle.id)?.fills[0]).toMatchObject({
       imageScaleMode: 'FIT',
       imageRotation: 90
@@ -326,7 +326,7 @@ describe('an image paint', () => {
     expect(fill).not.toHaveProperty('rotation')
   })
 
-  test('refuses a missing or unknown scale mode, OpenPencil names, and a missing hash', () => {
+  test('refuses a missing or unknown scale mode, Open Canvas names, and a missing hash', () => {
     const rectangle = api().figma.createRectangle()
     const scaleMode = 'Invalid option: expected one of "FILL"|"FIT"|"CROP"|"TILE" at [0].scaleMode'
     expect(() => setFills(rectangle, [{ type: 'IMAGE', imageHash: HASH }])).toThrow(

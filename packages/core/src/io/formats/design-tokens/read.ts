@@ -17,7 +17,7 @@ export interface DesignTokenSourceFile {
 export interface ReadToken {
   /** Placed path, `$root` included, as references name it. */
   path: string[]
-  /** Layer-panel name: the original OpenPencil kept, or the path joined with `/`. */
+  /** Layer-panel name: the original Open Canvas kept, or the path joined with `/`. */
   name: string
   type: string | undefined
   value: unknown
@@ -105,7 +105,7 @@ function extensionsOf(node: Record<string, unknown>): Record<string, unknown> {
   return isPlainObject(node.$extensions) ? node.$extensions : {}
 }
 
-/** The collection and mode a file says it holds, which OpenPencil writes into each mode file. */
+/** The collection and mode a file says it holds, which Open Canvas writes into each mode file. */
 function modeInfo(parsed: Record<string, unknown> | undefined) {
   const own = v.safeParse(modeExtensionSchema, parsed && extensionsOf(parsed)[OPENPENCIL_EXTENSION])
   return own.success ? own.output : {}
@@ -345,7 +345,7 @@ function splitComposites(collections: readonly ReadCollection[]) {
 
 /**
  * Reads token files into collections and modes. A resolver document, a Tokens Studio `$themes`
- * file, or OpenPencil's mode extension says how files combine; otherwise each file is a mode of a
+ * file, or Open Canvas's mode extension says how files combine; otherwise each file is a mode of a
  * collection named after its folder, as Figma imports one mode per file. `documents` are token
  * documents already read, which join the files.
  */

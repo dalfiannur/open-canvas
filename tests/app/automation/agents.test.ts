@@ -190,7 +190,7 @@ describe("the app's own ACP and Pi chats", () => {
   })
 })
 
-describe("a chat's agent reaching OpenPencil's tools", () => {
+describe("a chat's agent reaching Open Canvas's tools", () => {
   test('the chat goes on once the server says its own agent opened a session', async () => {
     const watch = watchChatAgent('0123456789abcdef')
     let connected = false
@@ -399,7 +399,7 @@ describe("a coding agent's subagents", () => {
     subagentFinished(CHAT, 'subagent-a')
     expect(agents()).toEqual([])
 
-    // An inner call that reaches OpenPencil after its subagent finished is the chat's own agent's.
+    // An inner call that reaches Open Canvas after its subagent finished is the chat's own agent's.
     expect(withSubagent({ ...acp, call: 'toolu_a1' }).subagent).toBeUndefined()
     const own = work('toolu_a1')
     expect(agents()).toHaveLength(1)

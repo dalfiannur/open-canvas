@@ -10,7 +10,7 @@ test('renders imported .pen variable colors and fonts like literal values', asyn
   await editor.canvas.waitForInit()
   await editor.page.evaluate(() => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.state.zoom = 1
     store.state.panX = 0
     store.state.panY = 0

@@ -431,7 +431,7 @@ describe.skipIf(!isUnix)('MCP stdio authentication', () => {
       if (status === 401) await writeMockDiscovery(TEST_SOCKET, 'rotated')
       await expect(
         bridge.forwardMCP({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, {})
-      ).rejects.toThrow('Update the OpenPencil MCP HTTP server')
+      ).rejects.toThrow('Update the Open Canvas MCP HTTP server')
       expect(replacementPosts).toBe(1)
     }
   )

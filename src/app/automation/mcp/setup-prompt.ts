@@ -11,7 +11,7 @@ import { MCP_INSTALL_COMMAND, type MCPFailure } from './failure'
  */
 export function mcpServerSetupPrompt(failure: MCPFailure): string {
   return dedent`
-    Help me update OpenPencil's MCP server so you can work on my designs in OpenPencil, an open-source design editor. This build of OpenPencil cannot start programs, so I run the server myself from its npm package, and its version must match the app. OpenPencil found version ${failure.detail ?? 'an older version'} running, which does not match.
+    Help me update Open Canvas's MCP server so you can work on my designs in Open Canvas, an open-source design editor. This build of Open Canvas cannot start programs, so I run the server myself from its npm package, and its version must match the app. Open Canvas found version ${failure.detail ?? 'an older version'} running, which does not match.
 
     Please do this for me:
 
@@ -19,6 +19,6 @@ export function mcpServerSetupPrompt(failure: MCPFailure): string {
     2. Confirm that \`openpencil-mcp-http --version\` prints ${APP_VERSION}. If the command is not found, check that the global npm folder is on my PATH and tell me how to add it.
     3. Stop the old server if it is still running, and start \`openpencil-mcp-http\`.
 
-    Then tell me what you did. I will press "Restart MCP server" in OpenPencil's Settings → MCP afterwards.
+    Then tell me what you did. I will press "Restart MCP server" in Open Canvas's Settings → MCP afterwards.
   `
 }

@@ -45,7 +45,7 @@ function fetchFailure(error: unknown): string {
   return errorMessage(error)
 }
 
-/** What a web address holds that OpenPencil opens: a page, a design document, or a picture. */
+/** What a web address holds that Open Canvas opens: a page, a design document, or a picture. */
 export type OpenableRemoteFile = RemoteFile & {
   kind: 'html' | 'document' | 'svg' | 'image'
   /**
@@ -77,7 +77,7 @@ export interface WebPageOpenOptions {
 
 /**
  * Reads what a web address holds. Throws, with words for the person, when it cannot be read or
- * holds nothing OpenPencil opens, so the address can be corrected before anything opens.
+ * holds nothing Open Canvas opens, so the address can be corrected before anything opens.
  */
 export async function fetchWebAddress(url: URL, signal?: AbortSignal): Promise<OpenableRemoteFile> {
   const files = messageStores.files.get()

@@ -19,7 +19,7 @@ import type { MCPConnection, MCPConnectionID } from './types'
 const TOOL_NAME_LIMIT = 64
 /** The most of a tool's name its server's part takes, so a long connection name leaves room. */
 const SERVER_PART_LIMIT = 24
-const CLIENT_INFO = { name: 'OpenPencil', version: '1.0.0' }
+const CLIENT_INFO = { name: 'Open Canvas', version: '1.0.0' }
 
 /** One open session with an outside MCP server. */
 export interface MCPToolSession {
@@ -148,7 +148,7 @@ type AskedCall = { connection: MCPConnection; tool: string }
 
 /**
  * What each waiting call was asked for, by conversation and then call, as providers number calls
- * within a reply; `null` for a call asked before OpenPencil last started, which nothing ties to
+ * within a reply; `null` for a call asked before Open Canvas last started, which nothing ties to
  * what the person was shown. An allowed call runs only when its name still means the same tool on
  * the same connection, and is refused otherwise. It outlives the chat, which a reopened
  * conversation makes anew.
@@ -217,7 +217,7 @@ export function mcpTools(
         calls.delete(toolCallId)
         if (!shown || !isEqual(shown, asked)) {
           throw new MCPToolError(
-            `OpenPencil cannot confirm that ${name} on the ${connection.name} connection is what this call was allowed for, as the connection or its tools changed since or OpenPencil restarted, so the call was not sent. Call the tool again to ask the person.`
+            `Open Canvas cannot confirm that ${name} on the ${connection.name} connection is what this call was allowed for, as the connection or its tools changed since or Open Canvas restarted, so the call was not sent. Call the tool again to ask the person.`
           )
         }
         try {

@@ -102,7 +102,7 @@ function semanticDiagnostics(view: EditorView): Diagnostic[] {
           from: node.from,
           to: node.to,
           severity: 'warning',
-          message: `Unknown OpenPencil property “${name}”.`
+          message: `Unknown Open Canvas property “${name}”.`
         })
         return
       }
@@ -117,7 +117,7 @@ function semanticDiagnostics(view: EditorView): Diagnostic[] {
           from: node.from,
           to: node.to,
           severity: 'warning',
-          message: `Unknown OpenPencil element <${name}>.`
+          message: `Unknown Open Canvas element <${name}>.`
         })
       }
     }

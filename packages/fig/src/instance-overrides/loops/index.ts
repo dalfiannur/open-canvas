@@ -176,7 +176,7 @@ function repair(sources: ComponentLoopSources): Set<string> {
 
 /**
  * The document's component loops. Which records could reach one is known once the document
- * opens, so a read of a document without loops, as Figma and OpenPencil write them, pays a
+ * opens, so a read of a document without loops, as Figma and Open Canvas write them, pays a
  * set lookup. The first read that could reach one repairs every loop before it expands what
  * the repair could change, so every read agrees with it.
  */

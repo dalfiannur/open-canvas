@@ -102,7 +102,7 @@ describe('HTML and CSS through the HTML engine', () => {
     const document = sceneGraphToDesignDocument(graph)
     const html = serializeHTML(document)
 
-    expect(html).toContain('OpenPencil')
+    expect(html).toContain('Open Canvas')
     expect(html).toContain('box-shadow')
   })
 

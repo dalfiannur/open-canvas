@@ -45,7 +45,7 @@
   "drawsAsSaved": "sieht aus wie gespeichert; Bearbeiten wechselt zu {family}",
   "drawsAsSavedNoSubstitute": "sieht aus wie gespeichert; beim Bearbeiten gibt es keinen Ersatz",
   "unsupportedFormatShort": "nicht unterstütztes Format",
-  "unsupportedFormat": "Installiert, aber in einem Format, das OpenPencil noch nicht darstellen kann",
+  "unsupportedFormat": "Installiert, aber in einem Format, das Open Canvas noch nicht darstellen kann",
   "settingsDesktopDescription": "Auf Systemschriften, Online-Anbieter, Fallback-Pakete und zwischengespeicherte Downloads zugreifen.",
   "settingsBrowserDescription": "Browserzugriff auf lokale Schriften erlauben und Online-Schriftanbieter verwalten.",
   "providerEnabled": "{provider} aktiviert.",

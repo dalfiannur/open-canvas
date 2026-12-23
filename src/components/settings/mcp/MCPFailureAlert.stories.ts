@@ -7,7 +7,7 @@ import preview from '#storybook/preview'
 import MCPFailureAlert from './MCPFailureAlert.vue'
 
 /** One representative failure per reason, mirroring what each path records. */
-const TIMEOUT_DETAIL = 'no health response from http://127.0.0.1:7600/health'
+const TIMEOUT_DETAIL = 'no health response from http://127.0.0.1:7650/health'
 
 const reasons: Record<MCPFailureCode, MCPFailure> = {
   outdated: { code: 'outdated', detail: '0.15.1' },
@@ -16,11 +16,11 @@ const reasons: Record<MCPFailureCode, MCPFailure> = {
     detail: 'shell command openpencil-mcp-http not allowed by ACL'
   },
   exited: { code: 'exited', detail: 'code=1 signal=null Error: Cannot find module' },
-  'port-in-use': { code: 'port-in-use', detail: '7600' },
+  'port-in-use': { code: 'port-in-use', detail: '7650' },
   timeout: { code: 'timeout', detail: TIMEOUT_DETAIL },
   rejected: { code: 'rejected', detail: 'HTTP 401' },
   malformed: { code: 'malformed', detail: 'HTTP 200' },
-  unreachable: { code: 'unreachable', detail: 'http://127.0.0.1:7600/mcp' },
+  unreachable: { code: 'unreachable', detail: 'http://127.0.0.1:7650/mcp' },
   unknown: { code: 'unknown', detail: 'Failed to fetch' }
 }
 

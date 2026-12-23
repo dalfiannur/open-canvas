@@ -59,7 +59,7 @@ afterEach(() => {
 })
 
 // whaticon's own tests cover how the matcher shortlists, compares, keeps, and retries; these
-// cover it drawing with OpenPencil's renderer and icons.
+// cover it drawing with Open Canvas's renderer and icons.
 describe('naming icons by how they draw', () => {
   test('names an icon a page draws at its own size, in its own color, with rounded numbers', async () => {
     const match = createIconMatcher({ index: testIndex, icons: testIcons(), draw })

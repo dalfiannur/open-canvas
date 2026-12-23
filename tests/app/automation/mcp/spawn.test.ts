@@ -20,9 +20,9 @@ import {
   mockTauriIPC
 } from '#tests/helpers/tauri/mocks'
 
-const DISCOVERY_PATH = '/mock/home/.openpencil/mcp.json'
+const DISCOVERY_PATH = '/mock/home/.open-canvas/mcp.json'
 /** The tokens the desktop app makes for the server it runs, and its port (`mcp_tokens`). */
-const DESKTOP_TOKENS = { appToken: 'app-token', clientToken: 'client-token', port: 7600 }
+const DESKTOP_TOKENS = { appToken: 'app-token', clientToken: 'client-token', port: 7650 }
 
 function installDesktop(platform: string, userAgent = platform) {
   installTauriMockWindow()
@@ -216,7 +216,7 @@ describe('Tauri MCP spawning', () => {
     expect(host.started.map((start) => start.program)).toEqual([
       {
         kind: 'mcpServer',
-        port: 7600,
+        port: 7650,
         tokenlessClients: expect.any(Boolean),
         root: '/mock/home',
         directories: [{ path: '/mock/home', trusted: false }],
@@ -404,7 +404,7 @@ describe('Tauri MCP spawning', () => {
         queueMicrotask(() => {
           emit({
             type: 'stderr',
-            data: 'Error: listen EADDRINUSE: address already in use 127.0.0.1:7600\n'
+            data: 'Error: listen EADDRINUSE: address already in use 127.0.0.1:7650\n'
           })
           emit({ type: 'close', code: 1, signal: null })
         }),
@@ -412,7 +412,7 @@ describe('Tauri MCP spawning', () => {
     })
 
     expect(await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5 })).toBeNull()
-    expect(getAutomationStartupFailure()).toEqual({ code: 'port-in-use', detail: '7600' })
+    expect(getAutomationStartupFailure()).toEqual({ code: 'port-in-use', detail: '7650' })
   })
 
   test('points back at the Settings port once a launch on another one fails', async () => {
@@ -424,7 +424,7 @@ describe('Tauri MCP spawning', () => {
     })
 
     expect(await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5 })).toBeNull()
-    expect(getMCPServerURL()).toBe('http://127.0.0.1:7600/mcp')
+    expect(getMCPServerURL()).toBe('http://127.0.0.1:7650/mcp')
   })
 
   test('does not blame the port for a taken socket', async () => {
@@ -435,7 +435,7 @@ describe('Tauri MCP spawning', () => {
         queueMicrotask(() => {
           emit({
             type: 'stderr',
-            data: 'Error: listen EADDRINUSE: address already in use /tmp/OpenPencil/mcp.sock\n'
+            data: 'Error: listen EADDRINUSE: address already in use /tmp/Open Canvas/mcp.sock\n'
           })
           emit({ type: 'close', code: 1, signal: null })
         }),

@@ -74,7 +74,7 @@ describe('text units in the plugin API', () => {
   })
 
   // Plugin typings allow only the object; untyped eval scripts may still pass a number.
-  test('a bare number still sets pixels and null automatic, as earlier OpenPencil scripts wrote them', () => {
+  test('a bare number still sets pixels and null automatic, as earlier Open Canvas scripts wrote them', () => {
     const { node, raw } = text()
     Reflect.set(node, 'lineHeight', 18)
     Reflect.set(node, 'letterSpacing', 1)

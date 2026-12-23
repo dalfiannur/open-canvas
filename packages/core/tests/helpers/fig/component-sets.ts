@@ -131,12 +131,12 @@ export async function wideBooleanArchive(): Promise<Uint8Array> {
   return encodeArchive(parsed)
 }
 
-/** The ID a property made in OpenPencil has, which spells no GUID. */
+/** The ID a property made in Open Canvas has, which spells no GUID. */
 export const FRESH_PROPERTY = 'prop:fresh'
 
 /**
  * A card saved under `cardId`, whose Wide boolean keeps the GUID `wideId` past 31 bits beside
- * Fresh, made in OpenPencil, with an instance that sets both and, unless `variables` is false, a
+ * Fresh, made in Open Canvas, with an instance that sets both and, unless `variables` is false, a
  * variable collection, which takes an internal canvas.
  */
 export function wideCard(cardId: string, wideId: string, { variables = true } = {}): SceneGraph {

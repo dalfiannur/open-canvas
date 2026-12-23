@@ -107,7 +107,7 @@ export async function createPeer(browser: Browser, name: string, relayURL: strin
 }
 
 export function collaborationErrors(peer: Peer): string[] {
-  return peer.canvas.errors.filter((error) => !error.includes('127.0.0.1:7600'))
+  return peer.canvas.errors.filter((error) => !error.includes('127.0.0.1:7650'))
 }
 
 /** Joins the room in a tab of its own, as pasting its link does. */

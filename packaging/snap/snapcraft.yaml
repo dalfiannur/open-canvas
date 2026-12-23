@@ -1,10 +1,10 @@
-# Packs the release .deb, built for the snap's architecture and copied here as openpencil.deb.
+# Packs the release .deb, built for the snap's architecture and copied here as open-canvas.deb.
 # Run `snapcraft pack` in this folder; packaging/AGENTS.md has the rules.
-name: openpencil
+name: open-canvas
 base: core24
 # Version from the .deb; title, summary, description, license, and links from the AppStream
-# metainfo it installs (desktop/linux/net.dannote.open-pencil.metainfo.xml).
-adopt-info: openpencil
+# metainfo it installs (desktop/linux/io.github.dalfiannur.open-canvas.metainfo.xml).
+adopt-info: open-canvas
 grade: stable
 confinement: strict
 
@@ -13,9 +13,9 @@ platforms:
   arm64:
 
 apps:
-  openpencil:
-    command: usr/bin/OpenPencil
-    desktop: usr/share/applications/OpenPencil.desktop
+  open-canvas:
+    command: usr/bin/open-canvas
+    desktop: usr/share/applications/Open Canvas.desktop
     extensions: [gnome]
     environment:
       # The Snap Store delivers updates, and the sandbox cannot start host programs
@@ -38,19 +38,19 @@ slots:
   single-instance:
     interface: dbus
     bus: session
-    name: net.dannote.open-pencil.SingleInstance
+    name: io.github.dalfiannur.open-canvas.SingleInstance
 
 parts:
-  openpencil:
+  open-canvas:
     plugin: nil
     source: .
-    parse-info: [usr/share/metainfo/net.dannote.open-pencil.metainfo.xml]
+    parse-info: [usr/share/metainfo/io.github.dalfiannur.open-canvas.metainfo.xml]
     override-build: |
-      dpkg-deb -x openpencil.deb "$CRAFT_PART_INSTALL"
-      craftctl set version="$(dpkg-deb -f openpencil.deb Version)"
+      dpkg-deb -x open-canvas.deb "$CRAFT_PART_INSTALL"
+      craftctl set version="$(dpkg-deb -f open-canvas.deb Version)"
       # Snap desktop files name their icon by path inside the snap.
-      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/128x128/apps/OpenPencil.png|' \
-        "$CRAFT_PART_INSTALL/usr/share/applications/OpenPencil.desktop"
+      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/128x128/apps/open-canvas.png|' \
+        "$CRAFT_PART_INSTALL/usr/share/applications/Open Canvas.desktop"
       # The store icon is the metainfo's stock icon at the theme's largest size, but snapcraft
       # compares sizes as text, so 32x32 would win, and it skips Tauri's 256x256@2 folder. The
       # desktop entry above names its icon by path, so the snap needs neither folder.
@@ -58,4 +58,4 @@ parts:
       mv "$icons/256x256@2" "$icons/256x256"
       rm -r "$icons/32x32"
     prime:
-      - -openpencil.deb
+      - -open-canvas.deb

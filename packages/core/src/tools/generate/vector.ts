@@ -86,7 +86,7 @@ export const generateVector = defineTool({
       // The drawing carries its own background when it wants one.
       transparentFrame: true
     })
-    if (!created) return { error: 'The drawing had nothing OpenPencil can import.' }
+    if (!created) return { error: 'The drawing had nothing Open Canvas can import.' }
     return {
       id: created.id,
       name: created.name,

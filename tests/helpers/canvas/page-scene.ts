@@ -42,7 +42,7 @@ export async function waitForSettledScene(page: Page) {
     () =>
       new Promise<void>((resolve) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         store.requestRepaint()
         const requested = store.state.renderVersion
         const stop = store.onEditorEvent('render:presented', ({ renderVersion }) => {
@@ -138,7 +138,7 @@ export async function waitForCanvasToFitArea(page: Page) {
 export function showView(page: Page, view: ViewportTransform) {
   return page.evaluate((next) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.state.zoom = next.zoom
     store.state.panX = next.panX
     store.state.panY = next.panY
@@ -165,7 +165,7 @@ export function pageScene<Module>(page: () => Page, moduleURL: string) {
       const built = await scenes.evaluate(
         async (scenes, { url, builder, builderArgs }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Open Canvas store not initialized')
           const scene = scenes[builder]
           if (!scene) throw new Error(`${url} has no scene ${builder}`)
           const built = await scene(store.graph, store.state.currentPageId, ...builderArgs)

@@ -26,7 +26,7 @@ describe('@open-pencil/dom-css conversion', () => {
 
     const title = card ? graph.getChildren(card.id)[0] : undefined
     expect(title?.type).toBe('TEXT')
-    expect(title?.text).toBe('OpenPencil')
+    expect(title?.text).toBe('Open Canvas')
     expect(title?.fontSize).toBe(24)
     expect(title?.fontWeight).toBe(700)
   })

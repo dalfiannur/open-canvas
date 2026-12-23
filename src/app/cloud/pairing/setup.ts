@@ -1,7 +1,7 @@
 import { cloudMCPResource } from '@open-pencil/cloud/contract'
 
 /** The name an agent gives the connection, which its tools appear under. */
-const SERVER_NAME = 'openpencil'
+const SERVER_NAME = 'open-canvas'
 
 /**
  * What a person gives their agent to pair it with this browser: instructions it can follow on its own,
@@ -12,8 +12,8 @@ export function agentPairingSetup(mcpURL: string, token: string) {
   const header = `Authorization: Bearer ${token}`
   return {
     instructions: [
-      `Connect to OpenPencil: add an MCP server named "${SERVER_NAME}" over Streamable HTTP at ${mcpURL}, sending the header "${header}".`,
-      'Its tools work on the documents open in OpenPencil in my browser, which I am watching. Start with list_documents, and create_document if none is open.'
+      `Connect to Open Canvas: add an MCP server named "${SERVER_NAME}" over Streamable HTTP at ${mcpURL}, sending the header "${header}".`,
+      'Its tools work on the documents open in Open Canvas in my browser, which I am watching. Start with list_documents, and create_document if none is open.'
     ].join(' '),
     claudeCode: `claude mcp add --transport http ${SERVER_NAME} ${mcpURL} --header "${header}"`,
     config: JSON.stringify(

@@ -80,7 +80,7 @@
     "one": "{count} Bibliothek kann nicht gelesen werden. Ihre Komponenten werden aus den Kopien in dieser Datei gezeichnet.",
     "many": "{count} Bibliotheken können nicht gelesen werden. Ihre Komponenten werden aus den Kopien in dieser Datei gezeichnet."
   },
-  "libraryProblemAccess": "OpenPencil braucht deine Erlaubnis, um {file} zu lesen",
+  "libraryProblemAccess": "Open Canvas braucht deine Erlaubnis, um {file} zu lesen",
   "libraryProblemMissing": "{file} liegt nicht dort, wo diese Datei sie erwartet",
   "libraryProblemUnplaced": "Diese Datei sagt nicht, wo die Bibliothek liegt",
   "libraryProblemGone": "Die Bibliothek ist nicht mehr dort, wo diese Datei sie erwartet",
@@ -92,7 +92,7 @@
   "libraryFileIsAnother": "Diese Datei veröffentlicht eine andere Bibliothek: {name}",
   "libraryFileNameTaken": "Dieser Browser verwendet für diese Bibliothek bereits eine andere Datei {name}. Benenne eine davon um und versuche es erneut.",
   "communityLibraries": "Community",
-  "communityLibrariesDescription": "Von der OpenPencil-Cloud-Galerie für jedes Dokument veröffentlicht. Neue Versionen, die die Galerie veröffentlicht, erscheinen als Aktualisierungen.",
+  "communityLibrariesDescription": "Von der Open-Canvas-Cloud-Galerie für jedes Dokument veröffentlicht. Neue Versionen, die die Galerie veröffentlicht, erscheinen als Aktualisierungen.",
   "preferLibrary": "Diese Bibliothek bevorzugen",
   "viewLibraryInCommunity": "Bibliothek in der Community ansehen",
   "libraryPublishedNotSaved": "Die Bibliothek ist veröffentlicht, aber die Datei konnte nicht gespeichert werden. Speichere sie, um die Version in der Datei zu behalten.",

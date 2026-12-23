@@ -67,7 +67,7 @@ export interface DocumentAssemblyOptions extends InterpretInstanceOptions {
   /** Explicitly preserve expression-valued variables without evaluating them. */
   onUnsupportedVariableExpression?: (diagnostic: UnsupportedVariableExpressionDiagnostic) => void
   /**
-   * A variable of a type OpenPencil does not model, such as PAINT: left out, and kept in the file
+   * A variable of a type Open Canvas does not model, such as PAINT: left out, and kept in the file
    * by a save that has the archive. Without it, such a variable refuses the file.
    */
   onUnsupportedVariableType?: (resource: NodeChange) => void
@@ -191,7 +191,7 @@ function createImportedGraph(
 }
 
 /**
- * The root's id: the one OpenPencil saved it under, or else the document record's GUID, which
+ * The root's id: the one Open Canvas saved it under, or else the document record's GUID, which
  * Figma always saves as `0:0`.
  */
 function documentRootId(document: NodeChange, recordIds: ReadonlySet<string>): string | undefined {

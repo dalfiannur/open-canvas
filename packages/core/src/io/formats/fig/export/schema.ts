@@ -7,8 +7,8 @@ import type { SceneGraph } from '@open-pencil/scene-graph'
 
 /**
  * The schema a write encodes with and embeds. A document from a .fig file keeps that file's own:
- * Figma's has more types and fields than OpenPencil's, and the records it keeps read as they were
- * saved. When the file predates values OpenPencil writes, such as Figma Motion's keyframe records,
+ * Figma's has more types and fields than Open Canvas's, and the records it keeps read as they were
+ * saved. When the file predates values Open Canvas writes, such as Figma Motion's keyframe records,
  * it takes them beside its own (`figWriteSchema`).
  */
 export function exportSchema(graph: SceneGraph): {

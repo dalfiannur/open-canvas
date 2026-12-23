@@ -8,7 +8,7 @@ function noFiles(path: string): Promise<string> {
 }
 
 /**
- * Skills OpenPencil ships: guidance only some requests need, loaded when one does instead of
+ * Skills Open Canvas ships: guidance only some requests need, loaded when one does instead of
  * sitting in every chat's instructions. They come last, so a skill the user added under the
  * same name is the one used.
  */

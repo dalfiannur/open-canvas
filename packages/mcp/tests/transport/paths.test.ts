@@ -44,20 +44,20 @@ describe('transport/paths', () => {
       try {
         const dir = await getSocketDir()
         if (process.platform === 'darwin') {
-          expect(dir).toContain('Library/Application Support/OpenPencil')
+          expect(dir).toContain('Library/Application Support/OpenCanvas')
         } else if (process.platform === 'win32') {
           const localAppData = process.env.LOCALAPPDATA
           if (localAppData) {
             expect(dir.toLowerCase()).toContain(localAppData.toLowerCase())
           }
-          expect(dir.toLowerCase()).toContain('openpencil')
+          expect(dir.toLowerCase()).toContain('open-canvas')
         } else {
           // Linux / other Unix
           const xdg = process.env.XDG_RUNTIME_DIR
           if (xdg) {
             expect(dir).toContain(xdg)
           } else {
-            expect(dir).toContain('.openpencil')
+            expect(dir).toContain('.open-canvas')
           }
         }
       } finally {
@@ -158,14 +158,14 @@ describe('transport/paths', () => {
       delete process.env.OPENPENCIL_MCP_PORT
       try {
         expect(await getDiscoveryPath(AUTOMATION_HTTP_PORT)).toMatch(/[/\\]mcp\.json$/)
-        expect(await getDiscoveryPath(7650)).toMatch(/[/\\]mcp-7650\.json$/)
-        expect(await getSocketPath(7650)).toMatch(/[/\\]mcp-7650\.sock$/)
+        expect(await getDiscoveryPath(7660)).toMatch(/[/\\]mcp-7660\.json$/)
+        expect(await getSocketPath(7660)).toMatch(/[/\\]mcp-7660\.sock$/)
         // A server without TCP has no port of its own.
         expect(await getSocketPath(0)).toMatch(/[/\\]mcp\.sock$/)
         // A client reaches the server its OPENPENCIL_MCP_PORT names.
         expect(mcpFilesPort()).toBe(AUTOMATION_HTTP_PORT)
-        process.env.OPENPENCIL_MCP_PORT = '7650'
-        expect(await getDiscoveryPath()).toMatch(/[/\\]mcp-7650\.json$/)
+        process.env.OPENPENCIL_MCP_PORT = '7660'
+        expect(await getDiscoveryPath()).toMatch(/[/\\]mcp-7660\.json$/)
         process.env.OPENPENCIL_MCP_PORT = 'not-a-port'
         expect(mcpFilesPort()).toBe(AUTOMATION_HTTP_PORT)
       } finally {

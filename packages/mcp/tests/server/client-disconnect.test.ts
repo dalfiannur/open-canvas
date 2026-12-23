@@ -12,7 +12,7 @@ import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
 import { startServer } from '#mcp/server'
 
 const AUTH_TOKEN = 'test-auth-token'
-// Its own socket, so the test runs beside an OpenPencil that has the default one.
+// Its own socket, so the test runs beside an Open Canvas that has the default one.
 const SOCKET_PATH =
   process.platform === 'win32'
     ? null

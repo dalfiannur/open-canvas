@@ -59,7 +59,7 @@ import type { EditorStore } from '@/app/editor/active-store'
 
 /** What starting an agent reaches outside the transport, which tests replace. */
 export interface ACPStartup extends AgentLaunch {
-  /** The token the agent reaches OpenPencil's MCP server with. */
+  /** The token the agent reaches Open Canvas's MCP server with. */
   toolsToken: typeof getMCPClientToken
   linkTools: typeof linkOwnTools
 }
@@ -512,7 +512,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
       })
     )
 
-    // The agent must reach OpenPencil's tools before it gets a prompt. An outside MCP connection
+    // The agent must reach Open Canvas's tools before it gets a prompt. An outside MCP connection
     // whose credential cannot be read fails here.
     const linking = this.startup.linkTools(toolsToken, {
       defersTools: this.agentDef.defersMCPTools === true

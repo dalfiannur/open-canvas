@@ -53,7 +53,7 @@ function reopen(bytes: Uint8Array) {
   }
 }
 
-test('a used main component deleted in OpenPencil saves as Figma keeps one', async () => {
+test('a used main component deleted in Open Canvas saves as Figma keeps one', async () => {
   await initCodec()
   const { graph, button } = buttonDocument()
   deleteWithEditor(graph, [button])

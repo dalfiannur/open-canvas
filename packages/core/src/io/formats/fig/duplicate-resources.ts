@@ -14,7 +14,7 @@ export function madeDuplicateResourcesLocal(graph: SceneGraph): boolean {
 
 /**
  * Makes the document's own the extra copies it holds of one library style, variable, or
- * collection, as `duplicateResourceIds` in `@open-pencil/fig` names them: OpenPencil 0.17 saved
+ * collection, as `duplicateResourceIds` in `@open-pencil/fig` names them: Open Canvas 0.17 saved
  * one each time a paste brought in a library resource the document already had. References by
  * key read the first copy, so the others lose only their library key and version, and the next
  * save writes them without, which leaves the file as Figma would write it. Remove in 0.19.

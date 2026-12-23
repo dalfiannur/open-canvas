@@ -26,8 +26,8 @@ const MODEL_PROVIDER_ADAPTERS = {
         apiKey: config.apiKey,
         fetch: runtime.fetch,
         headers: {
-          'X-OpenRouter-Title': 'OpenPencil',
-          'HTTP-Referer': 'https://github.com/open-pencil/open-pencil'
+          'X-OpenRouter-Title': 'Open Canvas',
+          'HTTP-Referer': 'https://github.com/dalfiannur/open-canvas'
         }
       })
       return provider(profileModelID(config))

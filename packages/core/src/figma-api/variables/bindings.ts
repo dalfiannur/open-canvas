@@ -206,7 +206,7 @@ const LAYER_TEXT_FIELDS: ReadonlySet<string> = new Set([
 /**
  * Binds a text style field on the text layer: on text with no characters, as Figma keeps it for
  * the characters typed later, and on text one style covers, whose style wins while attached.
- * OpenPencil keeps only some of those fields on a layer.
+ * Open Canvas keeps only some of those fields on a layer.
  */
 export function setLayerTextBinding(
   graph: SceneGraph,
@@ -216,7 +216,7 @@ export function setLayerTextBinding(
 ): void {
   if (!LAYER_TEXT_FIELDS.has(field)) {
     throw new Error(
-      `in setBoundVariable: OpenPencil binds ${field} only on text that has characters`
+      `in setBoundVariable: Open Canvas binds ${field} only on text that has characters`
     )
   }
   if (variable) graph.bindVariable(node.id, field, variable.id)

@@ -21,7 +21,7 @@ function matching(
 }
 
 /**
- * A record's relative sizes. Figma keeps only the size, as fixed; OpenPencil's plugin data keeps
+ * A record's relative sizes. Figma keeps only the size, as fixed; Open Canvas's plugin data keeps
  * the share beside the size it laid out at. A share counts while the record's size still is that
  * size; once someone resized the layer in Figma, the size is its own.
  */

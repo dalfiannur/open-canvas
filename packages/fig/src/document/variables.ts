@@ -313,7 +313,7 @@ export function collectionModeIds(
 
 /**
  * The collection a variable record names: by its reference, or else as its parent. A key that
- * names more than one collection, as OpenPencil 0.17 saved a library collection pasted twice,
+ * names more than one collection, as Open Canvas 0.17 saved a library collection pasted twice,
  * names the one whose modes the variable's values are for. Remove that case in 0.19.
  */
 export function variableCollectionId(
@@ -379,7 +379,7 @@ export interface VariableResourceReporters {
   onUnsupported?: (resource: NodeChange) => void
   onUnsupportedExpression?: ExpressionReporter
   /**
-   * A variable of a type OpenPencil does not model, such as PAINT. It is left out of the graph
+   * A variable of a type Open Canvas does not model, such as PAINT. It is left out of the graph
    * and the file keeps its record; without a reporter it refuses the file like any other.
    */
   onUnsupportedType?: (resource: NodeChange) => void
@@ -438,7 +438,7 @@ const MODELED_VARIABLE_TYPES = new Set<string>([
   'TIMING'
 ] satisfies VariableType[])
 
-/** Whether OpenPencil models variables of this type; one it does not, such as PAINT, is not read. */
+/** Whether Open Canvas models variables of this type; one it does not, such as PAINT, is not read. */
 export function isModeledVariableType(
   type: NodeChange['variableResolvedType']
 ): type is VariableType {

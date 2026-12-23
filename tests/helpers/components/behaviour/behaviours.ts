@@ -40,7 +40,7 @@ export async function createSwitch(page: Page, { nested = false } = {}) {
   const module = await scenes(page)
   return module.evaluate((scenes, nested) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     return scenes.createSwitch(store, { nested })
   }, nested)
 }
@@ -55,7 +55,7 @@ export async function setSwitchBehaviour(
   await module.evaluate(
     (scenes, { setId, options }) => {
       const store = window.openPencil?.getStore?.()
-      if (!store) throw new Error('OpenPencil store not initialized')
+      if (!store) throw new Error('Open Canvas store not initialized')
       scenes.setSwitchBehaviour(store, setId, options)
     },
     { setId, options }
@@ -67,7 +67,7 @@ export async function createPopover(page: Page) {
   const module = await scenes(page)
   return module.evaluate((scenes) => {
     const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    if (!store) throw new Error('Open Canvas store not initialized')
     return scenes.createOverlay(store, 'popover')
   })
 }

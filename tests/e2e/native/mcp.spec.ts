@@ -108,7 +108,7 @@ describe('native MCP server lifecycle', () => {
   it('runs the server it carries, and again after a restart', async () => {
     await browser.waitUntil(
       async () => browser.execute(() => Boolean(window.openPencil?.getStore?.())),
-      { timeout: 30_000, timeoutMsg: 'OpenPencil editor did not initialize' }
+      { timeout: 30_000, timeoutMsg: 'Open Canvas editor did not initialize' }
     )
     await openMCPSettings()
 

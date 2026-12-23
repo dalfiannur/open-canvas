@@ -1,4 +1,4 @@
-//! OpenPencil's MCP server as the app runs it. The app makes its tokens: the server's own, which
+//! Open Canvas's MCP server as the app runs it. The app makes its tokens: the server's own, which
 //! opens everything and stays with the app and the discovery file that other programs read; the
 //! client token for agents and MCP clients; and an app token that only registers the editor. The
 //! editor gets the last two. The server asks the app over its standard streams before a tool
@@ -159,7 +159,7 @@ mod tests {
                 mime_type: None,
             })
         );
-        assert_eq!(consent_request("OpenPencil MCP server"), None);
+        assert_eq!(consent_request("Open Canvas MCP server"), None);
         assert_eq!(consent_request(r#"{"type":"other","id":1}"#), None);
         assert_eq!(
             consent_answer(3, true),

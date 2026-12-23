@@ -114,7 +114,7 @@ export interface CampaignPreferences {
   records: Record<string, CampaignRecordPreferences>
 }
 
-/** Which events send a system notification while OpenPencil is out of view. */
+/** Which events send a system notification while Open Canvas is out of view. */
 export interface NotificationPreferences {
   /** An agent waits on a permission request. */
   agentNeedsInput: boolean
@@ -134,12 +134,12 @@ export interface NotificationPreferences {
   cloudStorageFull: boolean
 }
 
-/** How the person's Design instructions meet OpenPencil's: added after them, or in their place. */
+/** How the person's Design instructions meet Open Canvas's: added after them, or in their place. */
 export const DESIGN_PROMPT_MODES = ['add', 'replace'] as const
 export type DesignPromptMode = (typeof DESIGN_PROMPT_MODES)[number]
 
 /**
- * The prompts the person wrote in place of OpenPencil's; null keeps the built-in one. The Design
+ * The prompts the person wrote in place of Open Canvas's; null keeps the built-in one. The Design
  * prompt is plain Markdown, which adds to the built-in instructions or replaces them; the others
  * are Knap templates (`src/app/ai/prompts/`).
  */

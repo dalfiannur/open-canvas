@@ -155,7 +155,7 @@ export function registerAIChatEffects(mark: { transport: () => void; harness: ()
     markTransportDirty()
   })
   // `search_web` follows the saved Exa key and the Design model's Cloud workspace, and image and
-  // vector generation the workspace alone, for the chat and for agents reaching OpenPencil's tools.
+  // vector generation the workspace alone, for the chat and for agents reaching Open Canvas's tools.
   watch(
     () =>
       [

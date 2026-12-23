@@ -64,7 +64,7 @@ export const Toggles = meta.story({
 })
 
 /**
- * A section closed and open, as OpenPencil's own UI kit draws it, which behaves as a Reka
+ * A section closed and open, as Open Canvas's own UI kit draws it, which behaves as a Reka
  * collapsible (`parameters.openpencil`).
  */
 export const Variants = meta.type<{ args: { open: boolean } }>().story({

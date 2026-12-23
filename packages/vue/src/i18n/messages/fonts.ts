@@ -21,7 +21,7 @@ export const fontsMessageDefaults = {
   drawsAsSaved: params('looks as saved; edits switch to {family}'),
   drawsAsSavedNoSubstitute: 'looks as saved; edits have no substitute',
   unsupportedFormatShort: 'unsupported format',
-  unsupportedFormat: 'Installed, but in a format OpenPencil can’t draw yet',
+  unsupportedFormat: 'Installed, but in a format Open Canvas can’t draw yet',
   affectedLayer: '1 affected layer',
   affectedLayerCount: count({ one: '{count} affected layer', many: '{count} affected layers' }),
   settingsDesktopDescription:

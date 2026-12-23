@@ -15,7 +15,7 @@ import PromptTemplateSection from './PromptTemplateSection.vue'
 
 /**
  * The prompts a person can write their own of: the Design agent's instructions, added to
- * OpenPencil's or in their place, and the Knap templates for reviews, chat titles, and
+ * Open Canvas's or in their place, and the Knap templates for reviews, chat titles, and
  * compaction summaries.
  */
 const ai = useMessages('ai')

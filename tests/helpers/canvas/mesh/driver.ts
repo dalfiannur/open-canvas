@@ -16,7 +16,7 @@ export function meshDriver(page: () => Page) {
     edit(nodeId: string) {
       return page().evaluate((nodeId) => {
         const store = window.openPencil?.getStore?.()
-        if (!store) throw new Error('OpenPencil store not initialized')
+        if (!store) throw new Error('Open Canvas store not initialized')
         store.state.meshEdit = { nodeId, paint: 'fills', index: 0, point: 4, mirror: true }
         store.requestRender()
       }, nodeId)

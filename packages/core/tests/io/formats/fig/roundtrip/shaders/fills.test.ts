@@ -20,7 +20,7 @@ const PRESET: ShaderPreset = { components: [{ type: 'Aurora', props: { colorA: '
 
 /**
  * A shader paint is an image paint of its frame with the preset in plugin data, so a `.fig`
- * archive keeps both: Figma draws the frame, and OpenPencil reads the shader back. Figma reads
+ * archive keeps both: Figma draws the frame, and Open Canvas reads the shader back. Figma reads
  * the frame only under the SHA-1 of its bytes, so the archive names it that, in the paint and in
  * the plugin data alike.
  */

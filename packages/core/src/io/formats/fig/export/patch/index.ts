@@ -80,7 +80,7 @@ interface RecordPlan {
 /**
  * A set's variants write their copies of its boolean, text, swap, and slot properties from the
  * set's, so an edited set writes its variants too; only the fields that differ are patched. A
- * variant defining a property itself, as an older OpenPencil saved one, writes it as its set's,
+ * variant defining a property itself, as an older Open Canvas saved one, writes it as its set's,
  * which the set's saved record lacks, so an edited one writes its set and siblings as well.
  */
 function addSetVariants(
@@ -513,7 +513,7 @@ const archiveImagesChecked = new WeakMap<FigArchiveAccess, Promise<boolean>>()
 
 /**
  * Whether every image the archive `graph` was opened from holds is stored under the SHA-1 of its
- * bytes, the only name Figma reads. Archives OpenPencil wrote before image names were SHA-1 are
+ * bytes, the only name Figma reads. Archives Open Canvas wrote before image names were SHA-1 are
  * not, and records a save leaves untouched point at those names, so such a document is written
  * whole, which names every image as Figma needs, instead of reusing its archive. The archive
  * does not change, so it is checked once; a document with no archive has nothing to check.

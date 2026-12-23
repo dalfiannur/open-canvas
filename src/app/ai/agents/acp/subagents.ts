@@ -6,7 +6,7 @@ import { noteToolCall, subagentFinished } from '@/app/automation/agents'
 const FINISHED_STATES: ReadonlySet<string> = new Set(['idle', 'unknown'])
 
 /**
- * Tells OpenPencil which subagent made each tool call of the app chat `chat`, whose agent works
+ * Tells Open Canvas which subagent made each tool call of the app chat `chat`, whose agent works
  * in the ACP session `root`. The transport advertises ACP's subagent sessions, so an agent that
  * runs subagents reports each one's work under its own session id, nested ones included, and
  * says on the parent session when one is done. The agent's MCP calls carry only a call id, which

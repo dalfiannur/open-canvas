@@ -75,7 +75,7 @@ async function copiedCard(graph: SceneGraph, name: string) {
 }
 
 // The instance is written in one call and the card it brings in another; both name the
-// property made in OpenPencil by the one GUID it is given.
+// property made in Open Canvas by the one GUID it is given.
 test('a copied instance and the card it brings name a new property alike', async () => {
   const { definitions, assignments } = await copiedCard(
     wideCard('0:7', guidToString(KIT_PROPERTY)),

@@ -33,6 +33,9 @@ ja:ai.aiSetupGoalsTitle
 ja:ai.aiSetupMeteredNote
 ja:ai.aiSetupNothingDescription
 ja:ai.aiSetupOpenRouterBlocked
+ja:ai.aiSetupOpenRouterCallbackCancelled
+ja:ai.aiSetupOpenRouterCallbackSignedIn
+ja:ai.aiSetupOpenRouterCallbackStale
 ja:ai.aiSetupOpenRouterFailed
 ja:ai.aiSetupOpenRouterNoCredits
 ja:ai.aiSetupOpenRouterOrKey
@@ -278,6 +281,9 @@ zh-cn:ai.aiSetupGoalsTitle
 zh-cn:ai.aiSetupMeteredNote
 zh-cn:ai.aiSetupNothingDescription
 zh-cn:ai.aiSetupOpenRouterBlocked
+zh-cn:ai.aiSetupOpenRouterCallbackCancelled
+zh-cn:ai.aiSetupOpenRouterCallbackSignedIn
+zh-cn:ai.aiSetupOpenRouterCallbackStale
 zh-cn:ai.aiSetupOpenRouterFailed
 zh-cn:ai.aiSetupOpenRouterNoCredits
 zh-cn:ai.aiSetupOpenRouterOrKey

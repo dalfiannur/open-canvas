@@ -20,7 +20,7 @@ export type CallbackOutcome =
   | { kind: 'code'; code: string }
   | { kind: 'denied' | 'mismatch' | 'expired' | 'cancelled' }
 
-/** Where the redirect returns: a popup, a deep link, or a loopback port. */
+/** Where the redirect returns: a popup or a loopback port. */
 export interface SignInCallback {
   /** Shows the sign-in page; called again to reopen it. */
   open: (url: string) => void | Promise<void>

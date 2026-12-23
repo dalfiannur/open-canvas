@@ -40,7 +40,7 @@ export type * from './types'
 
 /**
  * Every shader a script can apply here: those the document holds the definitions of, as Figma's
- * typings describe the list, and OpenPencil's own, the `shaders` library's components.
+ * typings describe the list, and Open Canvas's own, the `shaders` library's components.
  */
 export async function listAvailableShaders(graph: SceneGraph): Promise<FigmaShader[]> {
   return [...heldShaders(graph), ...(await libraryShaders())]
@@ -69,7 +69,7 @@ export interface ShaderPaintTarget {
   paints?: readonly Fill[]
 }
 
-/** A script's shader paint as a scene paint: one of OpenPencil's shaders, or a held Figma one. */
+/** A script's shader paint as a scene paint: one of Open Canvas's shaders, or a held Figma one. */
 export function sceneShaderPaint(
   paint: { id: string; properties?: unknown },
   base: Pick<Fill, 'visible' | 'opacity' | 'blendMode'>,
@@ -141,7 +141,7 @@ export function separateShaderEffects(value: unknown, method: string) {
 }
 
 /**
- * Reads a node's shader paints and effects as the plugin API does: OpenPencil's by their presets,
+ * Reads a node's shader paints and effects as the plugin API does: Open Canvas's by their presets,
  * Figma's by the definitions the document holds. A paint or effect naming a definition the
  * document lacks reads as null, and so does any other.
  */

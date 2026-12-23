@@ -299,7 +299,7 @@ function padding(
 
 /**
  * How auto layout places children along its direction, as Figma's schema lists the options. Figma
- * also takes `SPACE_AROUND` and `SPACE_EVENLY`, which OpenPencil's layout does not draw yet.
+ * also takes `SPACE_AROUND` and `SPACE_EVENLY`, which Open Canvas's layout does not draw yet.
  */
 const primaryAxisAlignSchema = v.picklist(['MIN', 'MAX', 'CENTER', 'SPACE_BETWEEN'])
 

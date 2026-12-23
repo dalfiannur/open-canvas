@@ -15,8 +15,8 @@ const cloudOffer: CampaignContent = {
 }
 
 const donationAsk: CampaignContent = {
-  title: 'Support OpenPencil',
-  body: 'Enjoying OpenPencil? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
+  title: 'Support Open Canvas',
+  body: 'Enjoying Open Canvas? It’s free and open source, and a donation helps speed up its development and covers the servers and services it runs on.',
   action: { label: 'Donate', url: 'https://openpencil.dev/donate' }
 }
 
@@ -68,8 +68,8 @@ export const DonationAsk = meta.story({
 export const WithoutAction = meta.story({
   args: {
     content: {
-      title: 'OpenPencil 2.0 is out',
-      body: 'Variables, *auto layout* everywhere, and a faster canvas. Thanks for using OpenPencil.'
+      title: 'Open Canvas 2.0 is out',
+      body: 'Variables, *auto layout* everywhere, and a faster canvas. Thanks for using Open Canvas.'
     },
     kind: 'release'
   }

@@ -91,7 +91,7 @@ export const OFFICIAL_CLOUD_URL =
 export const IS_CLOUD_SITE =
   typeof __OPENPENCIL_CLOUD_SITE__ === 'boolean' && __OPENPENCIL_CLOUD_SITE__
 /** Where the desktop app's installers are published. */
-export const DESKTOP_DOWNLOAD_URL = 'https://github.com/open-pencil/open-pencil/releases/latest'
+export const DESKTOP_DOWNLOAD_URL = 'https://github.com/dalfiannur/open-canvas/releases'
 export const NODE_DOWNLOAD_URL = 'https://nodejs.org/en/download'
 
 /**
@@ -110,13 +110,13 @@ export const KEYBOARD_SHORTCUTS_URL = `${DOCS_ORIGIN}/reference/keyboard-shortcu
 /** Where SF Symbols are offered and how to get them, for hosts that cannot draw them. */
 export const SF_SYMBOLS_DOCS_URL = `${DOCS_ORIGIN}/user-guide/icons#sf-symbols`
 export const COMMUNITY_URL = 'https://discord.gg/4wXc9fuZfm'
-export const REPOSITORY_URL = 'https://github.com/open-pencil/open-pencil'
+export const REPOSITORY_URL = 'https://github.com/dalfiannur/open-canvas'
 export const CODING_AGENTS_GUIDE_URL = `${DOCS_ORIGIN}/programmable/coding-agents`
 export const PI_GUIDE_URL = `${CODING_AGENTS_GUIDE_URL}#pi`
 
 /** The published release page, with its full notes, for a desktop version. */
 export function releaseNotesURL(version: string): string {
-  return `https://github.com/open-pencil/open-pencil/releases/tag/v${version}`
+  return `https://github.com/dalfiannur/open-canvas/releases/tag/v${version}`
 }
 
 export function getShareURL(roomId: string): string {

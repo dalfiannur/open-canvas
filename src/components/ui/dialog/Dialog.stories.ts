@@ -322,7 +322,7 @@ export const FooterStartAction = meta.story({
 type DialogArgs = { size: 'sm' | 'md' | 'lg' }
 
 /**
- * A dialog drawn open in each size, as OpenPencil's own UI kit draws it (`parameters.openpencil`).
+ * A dialog drawn open in each size, as Open Canvas's own UI kit draws it (`parameters.openpencil`).
  * Open on its own, it stays off the docs page, where it would cover the other stories.
  */
 export const Variants = meta.type<{ args: DialogArgs }>().story({

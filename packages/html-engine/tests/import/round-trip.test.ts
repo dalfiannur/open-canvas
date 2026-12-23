@@ -54,7 +54,7 @@ describe('round trips through the HTML engine', () => {
   it('converts Tailwind HTML through generated CSS to a scene graph', async () => {
     const classes = [...tailwindCardClasses]
     const graph = await tailwindHTMLToSceneGraph(
-      `<article class="${classes.join(' ')}"><h1>OpenPencil</h1></article>`,
+      `<article class="${classes.join(' ')}"><h1>Open Canvas</h1></article>`,
       classes,
       { runtime: engineRuntime() }
     )
@@ -96,7 +96,7 @@ describe('round trips through the HTML engine', () => {
 
     const roundTrip = sceneGraphToDesignDocument(graph)
     const html = serializeHTML(roundTrip)
-    expect(html).toContain('OpenPencil')
+    expect(html).toContain('Open Canvas')
     expect(html).toContain('Design with code-shaped CSS.')
     expect(html).toContain('box-shadow')
   })
@@ -156,7 +156,7 @@ describe('round trips through the HTML engine', () => {
     const document = await runtime.computeStyles(
       runtime.parseHTML(`
         <nav class="${navClasses.join(' ')}">
-          <span>OpenPencil</span>
+          <span>Open Canvas</span>
           <span class="${badgeClasses.join(' ')}">Beta</span>
         </nav>
         <input class="${inputClasses.join(' ')}" value="https://openpencil.dev" />
@@ -196,7 +196,7 @@ describe('round trips through the HTML engine', () => {
     const runtime = engineRuntime()
     const classes = [...tailwindCardClasses]
     const document = await runtime.computeStyles(
-      runtime.parseHTML(`<article class="${classes.join(' ')}"><h1>OpenPencil</h1></article>`),
+      runtime.parseHTML(`<article class="${classes.join(' ')}"><h1>Open Canvas</h1></article>`),
       await compileTailwindCSS(classes)
     )
     const graph = designDocumentToSceneGraph(document)

@@ -70,7 +70,7 @@ describe('delivering exports as downloads', () => {
     expect(name).toBe('Export rect 1.pdf')
     const pdf = new TextDecoder('latin1').decode(bytes)
     expect(pdf.startsWith('%PDF-')).toBe(true)
-    expect(pdf).toContain('/Creator (OpenPencil)')
+    expect(pdf).toContain('/Creator (Open Canvas)')
   })
 
   test('a draw.io export setting downloads a draw.io file', async () => {

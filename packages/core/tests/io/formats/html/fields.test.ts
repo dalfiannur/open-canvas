@@ -9,7 +9,7 @@ import { FIXTURES } from '@open-pencil/test-support/paths'
 import { readHTMLDocument } from '#core/io/formats/html/import'
 import { fontManager } from '#core/text/font/manager'
 
-const FAMILY = 'OpenPencil Field Text'
+const FAMILY = 'Open Canvas Field Text'
 
 beforeAll(async () => {
   const font = await Bun.file(join(FIXTURES, 'fonts', 'InterVariable-Latin.ttf')).arrayBuffer()

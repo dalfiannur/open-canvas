@@ -134,7 +134,7 @@ export function useAgentSetup(
     await Promise.all(unchecked.map((agent) => accounts.check(agent.definition)))
   }
 
-  /** Looks the agent up again and restarts it to read its login and reach OpenPencil's tools. */
+  /** Looks the agent up again and restarts it to read its login and reach Open Canvas's tools. */
   async function checkAgent(providerID: string): Promise<void> {
     if (!discovery.supported) return
     await discovery.refresh(true)
@@ -168,7 +168,7 @@ export function useAgentSetup(
 
 /**
  * A coding agent's setup while `providerID` names one, checked each time it does, so its model
- * settings show whether it is installed, signed in, and reaches OpenPencil's tools. Undefined
+ * settings show whether it is installed, signed in, and reaches Open Canvas's tools. Undefined
  * outside the desktop app, where agents cannot run.
  */
 export function useCodingAgentSetup(providerID: MaybeRefOrGetter<string>, setup = useAgentSetup()) {

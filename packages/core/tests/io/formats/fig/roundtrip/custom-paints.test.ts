@@ -192,7 +192,7 @@ describe('Figma shader paints through a .fig archive', () => {
       { assetRef: { key: 'abc', version: 'v1' } }
     ]
   ] as const) {
-    test(`a shader paint made in OpenPencil saves its ${form}`, async () => {
+    test(`a shader paint made in Open Canvas saves its ${form}`, async () => {
       const graph = new SceneGraph()
       graph.createNode('RECTANGLE', graph.getPages()[0].id, {
         name: 'Plate',

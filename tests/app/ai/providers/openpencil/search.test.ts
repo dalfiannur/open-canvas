@@ -68,7 +68,9 @@ describe('Cloud web search', () => {
     )
     const refusal = await provider?.search(request).catch((error: unknown) => error)
     expect(refusal).toBeInstanceOf(WebSearchRefusedError)
-    expect(refusal).toMatchObject({ message: expect.stringContaining('out of OpenPencil credits') })
+    expect(refusal).toMatchObject({
+      message: expect.stringContaining('out of Open Canvas credits')
+    })
   })
 
   test('has no Cloud search for other providers or without a workspace', async () => {

@@ -43,7 +43,7 @@ export function createResourceResolver(resources: readonly NodeChange[]) {
 export type ResourceResolver = ReturnType<typeof createResourceResolver>
 
 /**
- * Records past the first of a key and version, which Figma never writes: OpenPencil 0.17 saved
+ * Records past the first of a key and version, which Figma never writes: Open Canvas 0.17 saved
  * one each time a paste brought in a library style or variable the document already had, and
  * opening such a document makes them its own (`makeDuplicateResourcesLocal` in Core).
  * Remove in 0.19.

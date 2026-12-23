@@ -191,7 +191,7 @@ test('guided setup signs in with OpenRouter without pasting a key', async () => 
     }
     if (request.url.endsWith('/api/v1/key')) {
       keyChecks.push(request.headers.get('authorization'))
-      return Response.json({ data: { label: 'OpenPencil', is_free_tier: false } })
+      return Response.json({ data: { label: 'Open Canvas', is_free_tier: false } })
     }
     return chatCompletion('anthropic/claude-sonnet-5')
   })

@@ -94,7 +94,7 @@ mod tests {
     #[test]
     fn passes_http_servers_and_other_requests() {
         let line =
-            create(json!({ "open-pencil": { "url": "http://127.0.0.1:7600/mcp", "headers": {} } }));
+            create(json!({ "open-canvas": { "url": "http://127.0.0.1:7650/mcp", "headers": {} } }));
         assert_eq!(from_editor(line.clone()), Ok(line));
         let turn = json!({ "id": "r2", "method": "session.turn", "params": { "sessionId": "s1", "prompt": "hi" } }).to_string();
         assert_eq!(from_editor(turn.clone()), Ok(turn));

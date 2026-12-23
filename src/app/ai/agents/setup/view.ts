@@ -44,14 +44,14 @@ export interface PiSetupState {
    */
   companionInstallable?: boolean
   installingCompanion: boolean
-  /** The default model set in Pi, used unless OpenPencil names another. */
+  /** The default model set in Pi, used unless Open Canvas names another. */
   defaultModel: string | null
   /** Pi keeps sign-ins; null until read or where they cannot be read. */
   signedIn?: boolean | null
   error: DiscoveryError | null
 }
 
-/** An OpenPencil companion as setup presents it, with the one-click fix that applies. */
+/** An Open Canvas companion as setup presents it, with the one-click fix that applies. */
 export interface CompanionCheck {
   /** Installed and matching this app. */
   ready: boolean
@@ -133,13 +133,13 @@ export interface AgentAccountView {
   acceptsCode: boolean
   error: AgentAccount['error']
   /**
-   * Whether a signed-in agent's session reached OpenPencil's tools; null when signed out or when
+   * Whether a signed-in agent's session reached Open Canvas's tools; null when signed out or when
    * the MCP server cannot report it.
    */
   tools: AgentToolsView | null
 }
 
-/** A signed-in agent's connection to OpenPencil's tools. */
+/** A signed-in agent's connection to Open Canvas's tools. */
 export interface AgentToolsView {
   state: 'checking' | 'connected' | 'unreachable'
   /** The agent's own error, untranslated. */

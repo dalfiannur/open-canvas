@@ -41,7 +41,7 @@ export interface EditorKeyboardOptions {
 }
 
 /**
- * Binds the editor's keyboard as OpenPencil binds it: the commands' shortcuts, the profile's
+ * Binds the editor's keyboard as Open Canvas binds it: the commands' shortcuts, the profile's
  * tool keys, a held Space for the hand and Z for the zoom, arrow nudges, Delete, Enter, Escape, opacity digits, and
  * zoom, with the host's own `shortcuts` beside them; a host shortcut on a key the editor uses
  * goes first, and the editor's runs when the host's declines it, as an Escape that closes the

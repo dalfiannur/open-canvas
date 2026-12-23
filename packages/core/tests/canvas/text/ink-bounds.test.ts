@@ -68,7 +68,7 @@ function rect(bounds: VisualBounds | null | undefined): number[] {
 }
 
 /**
- * Figma desktop 126 draws Inter 3.19, OpenPencil the Inter 4 it bundles: outlines that sit
+ * Figma desktop 126 draws Inter 3.19, Open Canvas the Inter 4 it bundles: outlines that sit
  * within a fraction of a pixel vertically and differ by up to a pixel in width.
  */
 function expectFigmaRect(ours: number[], figma: number[]): void {

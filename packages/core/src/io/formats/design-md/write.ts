@@ -79,7 +79,7 @@ interface Placed {
   entry: ExportedToken
 }
 
-/** OpenPencil's own fields of a token: the scopes and unit of the variable it came from. */
+/** Open Canvas's own fields of a token: the scopes and unit of the variable it came from. */
 function ownFields(token: ReadToken) {
   const own = v.safeParse(ownFieldsSchema, token.extensions[OPENPENCIL_EXTENSION])
   return own.success ? own.output : {}

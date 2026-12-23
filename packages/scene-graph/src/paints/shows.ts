@@ -20,7 +20,7 @@ export function paintShows(paint: Fill): boolean {
   return true
 }
 
-/** A Figma shader paint, which OpenPencil cannot draw: Figma keeps the program outside the file. */
+/** A Figma shader paint, which Open Canvas cannot draw: Figma keeps the program outside the file. */
 export function isFigmaShaderPaint(paint: Fill): boolean {
   return paint.type === 'CUSTOM'
 }

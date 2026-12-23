@@ -30,7 +30,7 @@ const placements = {
   },
   models: {
     title: 'No API key?',
-    body: 'Use OpenPencil’s AI with Cloud credits — no provider account needed. [How credits work](https://openpencil.dev/pricing)',
+    body: 'Use Open Canvas’s AI with Cloud credits — no provider account needed. [How credits work](https://openpencil.dev/pricing)',
     action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
   },
   integrations: {

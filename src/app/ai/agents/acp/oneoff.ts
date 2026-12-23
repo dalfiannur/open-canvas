@@ -42,7 +42,7 @@ interface OneOffAgent {
 }
 
 /**
- * Starts an agent for one job in the folder set aside for agents. It gets none of OpenPencil's
+ * Starts an agent for one job in the folder set aside for agents. It gets none of Open Canvas's
  * tools and every permission request is refused; what the agent does without asking is its own
  * setting. The caller closes it.
  */
@@ -189,7 +189,7 @@ export class AgentImageInputError extends Error {
 }
 
 /**
- * What an agent answers to one question, from a session of its own that has none of OpenPencil's
+ * What an agent answers to one question, from a session of its own that has none of Open Canvas's
  * tools. The agent is stopped once it answered, and also when it exits, `signal` stops it, or it
  * does not answer in time, so nothing is left waiting on it.
  */

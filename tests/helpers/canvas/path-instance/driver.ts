@@ -16,7 +16,7 @@ export function pathInstanceDriver(page: () => Page) {
       const copy = await page().evaluate(
         ({ mainId, copyId, thickStrokes, text }) => {
           const store = window.openPencil?.getStore?.()
-          if (!store) throw new Error('OpenPencil store not initialized')
+          if (!store) throw new Error('Open Canvas store not initialized')
           store.updateNodeWithUndo(copyId, { strokes: thickStrokes, strokeWeight: 4 })
           store.updateNodeWithUndo(mainId, { text })
           store.flushComponentSync()

@@ -29,7 +29,7 @@ function figmaStatus(nc: NodeChange): FigmaDevStatus | null {
 
 /**
  * A record's status. Figma keeps only Ready for dev or Completed in `sectionStatusInfo`;
- * OpenPencil's plugin data names any state. The plugin data counts while Figma's field still
+ * Open Canvas's plugin data names any state. The plugin data counts while Figma's field still
  * agrees with it; once someone changed the status in Figma, Figma's status counts.
  */
 export function extractNodeStatus(nc: NodeChange): string | null {

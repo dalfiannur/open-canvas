@@ -53,7 +53,7 @@ describe('dotLottie', () => {
     const files = unzipSync(dotLottieArchive(animation))
     expect(JSON.parse(strFromU8(files['manifest.json']))).toEqual({
       version: '2',
-      generator: 'OpenPencil',
+      generator: 'Open Canvas',
       animations: [{ id: DOTLOTTIE_ANIMATION_ID }]
     })
     const pictures = Object.keys(files).filter((path) => path.startsWith('i/'))

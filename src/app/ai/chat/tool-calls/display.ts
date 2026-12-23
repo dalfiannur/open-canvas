@@ -15,7 +15,7 @@ import { isRecord } from '@open-pencil/std/records'
 export type ChatMessagePart = UIMessagePart<UIDataTypes, UITools>
 export type ToolCallPart = Extract<ChatMessagePart, { toolCallId: string }>
 
-// `mcp__<server>__`. The server name may hold single underscores, as Pi writes `open-pencil` as
+// `mcp__<server>__`. The server name may hold single underscores, as Pi writes `open-canvas` as
 // `open_pencil`, so the prefix ends at the first double one.
 const MCP_PREFIX = /^mcp__.+?__/
 const SUMMARY_LENGTH = 60
@@ -118,7 +118,7 @@ export function toolImage(part: ToolCallPart): string | null {
 }
 
 /**
- * A tool's output as the editor's own chat gets it, or through OpenPencil's MCP server as JSON
+ * A tool's output as the editor's own chat gets it, or through Open Canvas's MCP server as JSON
  * text, as an agent such as Claude Code receives it.
  */
 function toolOutputSchema<const Schema extends v.GenericSchema>(schema: Schema) {

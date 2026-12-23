@@ -21,5 +21,5 @@ export const Default = meta.story({ play: turnsOn('checkbox', 'Show layout grids
 export const Checked = meta.story({ args: { checked: true } })
 export const Disabled = meta.story({ args: { checked: true, disabled: true } })
 
-/** A checkbox off and on, as OpenPencil's own UI kit draws it, behaving as a Reka checkbox. */
+/** A checkbox off and on, as Open Canvas's own UI kit draws it, behaving as a Reka checkbox. */
 export const Variants = meta.story({ parameters: checkedKitSet('Checkbox') })

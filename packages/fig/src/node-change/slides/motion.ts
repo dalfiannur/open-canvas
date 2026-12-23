@@ -67,7 +67,7 @@ export function easingActionFields(easing: Easing): {
       easingFunction: [bezier.x1, bezier.y1, bezier.x2, bezier.y2]
     }
   }
-  // Figma writes a spring's starting speed last; OpenPencil's springs start at rest.
+  // Figma writes a spring's starting speed last; Open Canvas's springs start at rest.
   if (easing.easing === 'CUSTOM_SPRING' && spring) {
     return {
       easingType: 'CUSTOM_SPRING',

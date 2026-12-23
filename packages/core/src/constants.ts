@@ -197,15 +197,15 @@ export const TEXT_SELECTION_ALPHA = 0.3
 export const TEXT_CARET_COLOR = BLACK
 export const TEXT_CARET_WIDTH = 1
 
-export const AUTOMATION_HTTP_PORT = 7600
+export const AUTOMATION_HTTP_PORT = 7650
 /**
  * Request header the app's own ACP and Pi harness chats send to the MCP server, so their sessions
  * show as those agents rather than as an outside MCP client.
  */
 export const MCP_AGENT_HEADER = 'x-openpencil-agent'
 
-/** The name the app's chats give OpenPencil's MCP server in an agent's session. */
-export const OPEN_PENCIL_MCP_SERVER = 'open-pencil'
+/** The name the app's chats give Open Canvas's MCP server in an agent's session. */
+export const OPEN_PENCIL_MCP_SERVER = 'open-canvas'
 
 /**
  * Request header naming the app chat whose agent opens an MCP session, so the app can tell that

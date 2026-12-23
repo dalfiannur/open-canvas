@@ -1,5 +1,5 @@
 //! Everything that asks the app to open something: file associations, launch arguments, and
-//! `openpencil://` links, queued until the frontend takes them.
+//! `opencanvas://` links, queued until the frontend takes them.
 
 pub mod args;
 pub mod links;
@@ -18,7 +18,7 @@ pub struct PendingOpenFile {
     path: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     node: Option<String>,
-    /// Which producer queued this entry: a `openpencil://` link (true) or a file
+    /// Which producer queued this entry: a `opencanvas://` link (true) or a file
     /// association / argv path (false). The frontend cannot tell them apart from
     /// the path alone — a Windows path can be verbatim (`\\?\C:\…`) when it is too long
     /// for the ordinary form.
@@ -29,11 +29,11 @@ pub struct PendingOpenFile {
 #[derive(Default)]
 pub struct PendingOpen(Mutex<Vec<PendingOpenFile>>);
 
-/// Rooms from `openpencil://join` links, waiting for the frontend to open them.
+/// Rooms from `opencanvas://join` links, waiting for the frontend to open them.
 #[derive(Default)]
 pub struct PendingRooms(Mutex<Vec<String>>);
 
-/// Cloud invitations and shared links from `openpencil://cloud` links, waiting for the frontend.
+/// Cloud invitations and shared links from `opencanvas://cloud` links, waiting for the frontend.
 #[derive(Default)]
 pub struct PendingCloudLinks(Mutex<Vec<links::CloudLink>>);
 
@@ -115,7 +115,7 @@ pub fn queue_deep_links<R: tauri::Runtime>(app: &tauri::AppHandle<R>, urls: &[ur
     let mut files = Vec::new();
     let mut rooms = Vec::new();
     let mut cloud_links = Vec::new();
-    for url in urls.iter().filter(|url| url.scheme() == "openpencil") {
+    for url in urls.iter().filter(|url| url.scheme() == "opencanvas") {
         match links::parse_deep_link(url) {
             Ok(links::DeepLink::Open(open)) => files.push(PendingOpenFile {
                 path: open.file,
@@ -124,13 +124,6 @@ pub fn queue_deep_links<R: tauri::Runtime>(app: &tauri::AppHandle<R>, urls: &[ur
             }),
             Ok(links::DeepLink::Join(join)) => rooms.push(join.room),
             Ok(links::DeepLink::Cloud(link)) => cloud_links.push(link),
-            // The sign-in that opened the browser is waiting; it checks the state itself.
-            Ok(links::DeepLink::OAuth(callback)) => {
-                let _ = app.emit("oauth-callback", callback);
-                if let Some(window) = app.get_webview_window("main") {
-                    let _ = window.set_focus();
-                }
-            }
             // Cloud links carry a secret in the fragment, so a refused link is not echoed.
             Err(error) => eprintln!(
                 "[deep-link] refused {}: {error:?}",

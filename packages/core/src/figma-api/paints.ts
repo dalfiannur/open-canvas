@@ -43,7 +43,7 @@ const PAINT_TYPES = [
 ] as const
 
 /**
- * Paint types Figma's plugin API takes that a list refuses where OpenPencil does not keep them:
+ * Paint types Figma's plugin API takes that a list refuses where Open Canvas does not keep them:
  * a shader is taken only in a layer's fills and strokes.
  */
 const UNSUPPORTED_PAINT_TYPES = new Set(['SHADER'])
@@ -172,7 +172,7 @@ type MediaFields = PaintBase & {
   readonly filters?: Partial<ImageFilters>
 }
 
-/** A paint OpenPencil models that Figma's plugin API has no type for, read as the model holds it. */
+/** A paint Open Canvas models that Figma's plugin API has no type for, read as the model holds it. */
 export type OpenPencilPaint = Omit<Fill, 'type' | 'gradientTransform' | 'imageTransform'> & {
   readonly type: 'NOISE' | 'CUSTOM'
   readonly gradientTransform?: FigmaTransform
@@ -183,7 +183,7 @@ export type OpenPencilPaint = Omit<Fill, 'type' | 'gradientTransform' | 'imageTr
  * A paint as Figma's plugin API gives and takes it (`Paint` in `@figma/plugin-typings`): a solid
  * colour is RGB with its alpha in the opacity, transforms are two rows of three, and an image or
  * video names its scale mode, rotation, and tile scaling as Figma does. Like Figma, the setters
- * refuse a pattern; OpenPencil's own paints read as {@link OpenPencilPaint}.
+ * refuse a pattern; Open Canvas's own paints read as {@link OpenPencilPaint}.
  */
 export type FigmaPaint =
   | FigmaShaderPaint
@@ -221,7 +221,7 @@ export type FigmaPaint =
 
 type ReadBase = Required<PaintBase>
 
-/** Figma's complaint about a paint type it does not take, or OpenPencil does not model. */
+/** Figma's complaint about a paint type it does not take, or Open Canvas does not model. */
 function typeProblem(value: readonly unknown[], takesShaders: boolean): string | null {
   for (const [index, paint] of value.entries()) {
     // A paint without a type is refused as one of an unknown type, as in Figma.

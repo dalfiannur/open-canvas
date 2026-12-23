@@ -42,7 +42,7 @@ export function shaderOfEffect(
   return readShaderPaints(node).find((shader) => shader.image === image) ?? null
 }
 
-/** Whether `effect` is a Figma shader effect, which OpenPencil keeps for Figma and draws none of. */
+/** Whether `effect` is a Figma shader effect, which Open Canvas keeps for Figma and draws none of. */
 export function isFigmaShaderEffect(effect: Effect): boolean {
   return (
     effect.type === 'SHADER' &&

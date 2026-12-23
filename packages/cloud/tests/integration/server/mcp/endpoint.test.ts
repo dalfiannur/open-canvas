@@ -219,7 +219,7 @@ describe('MCP endpoint', () => {
     await withClient(await personalToken('read'), async (client) => {
       const result = await client.callTool({ name: 'get_authoring_reference', arguments: {} })
       expect(result.isError).toBeFalsy()
-      expect(text(result)).toContain('# OpenPencil design authoring')
+      expect(text(result)).toContain('# Open Canvas design authoring')
     })
     expect(calls).toHaveLength(before)
   })

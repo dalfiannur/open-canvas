@@ -107,11 +107,11 @@ describe('generate_image tool', () => {
     setImageGenerator({
       aspectRatios: ['1:1'],
       async generate() {
-        throw new GenerationRefusedError('The workspace is out of OpenPencil credits.')
+        throw new GenerationRefusedError('The workspace is out of Open Canvas credits.')
       }
     })
     expect(await generate({ id: placeholder.id, prompt: 'a crane' })).toEqual({
-      error: 'The workspace is out of OpenPencil credits.'
+      error: 'The workspace is out of Open Canvas credits.'
     })
     setImageGenerator({
       aspectRatios: ['1:1'],

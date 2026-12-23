@@ -41,7 +41,7 @@ describe('imported Lottie layers play as Skottie plays the file', () => {
   describe('shapes', () => drawnAsSkottie(SHAPES))
 })
 
-describe('importing what OpenPencil exports', () => {
+describe('importing what Open Canvas exports', () => {
   test('shapes that move, turn, scale, and fade, with gradients and strokes', async () => {
     const graph = new SceneGraph()
     const frame = newFrame(graph, { width: 160, height: 120 })

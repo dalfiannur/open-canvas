@@ -92,7 +92,7 @@
     "many": "تعذّرت قراءة {count} مكتبة. تُرسم مكوّناتها من النسخ الموجودة في هذا الملف.",
     "other": "تعذّرت قراءة {count} مكتبة. تُرسم مكوّناتها من النسخ الموجودة في هذا الملف."
   },
-  "libraryProblemAccess": "يحتاج OpenPencil إلى إذنك لقراءة {file}",
+  "libraryProblemAccess": "يحتاج Open Canvas إلى إذنك لقراءة {file}",
   "libraryProblemMissing": "{file} ليس حيث يتوقعه هذا الملف",
   "libraryProblemUnplaced": "لا يذكر هذا الملف مكان المكتبة",
   "libraryProblemGone": "لم تعد المكتبة في المكان الذي يتوقعه هذا الملف",

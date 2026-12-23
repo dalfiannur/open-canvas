@@ -11,7 +11,7 @@ import {
 } from '#vue/controls/color-model/space'
 
 /**
- * Injection key for the current OpenPencil editor instance.
+ * Injection key for the current Open Canvas editor instance.
  *
  * Most SDK consumers should use {@link provideEditor} and {@link useEditor}
  * instead of interacting with this symbol directly.
@@ -28,7 +28,7 @@ export interface ProvideEditorOptions {
 }
 
 /**
- * Provides an OpenPencil editor instance to the current Vue subtree.
+ * Provides an Open Canvas editor instance to the current Vue subtree.
  *
  * Call this once near the top of your editor shell so descendant composables
  * and headless primitives can access the editor with {@link useEditor}.
@@ -45,7 +45,7 @@ export function provideEditor(editor: Editor, options: ProvideEditorOptions = {}
 }
 
 /**
- * Returns the current injected OpenPencil editor.
+ * Returns the current injected Open Canvas editor.
  *
  * Throws if called outside a subtree where {@link provideEditor} has already
  * been called.

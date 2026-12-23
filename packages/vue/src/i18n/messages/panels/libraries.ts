@@ -85,7 +85,7 @@ export const libraryPanelMessageDefaults = {
     one: '{count} library can’t be read. Its components draw from the copies in this file.',
     many: '{count} libraries can’t be read. Their components draw from the copies in this file.'
   }),
-  libraryProblemAccess: params('OpenPencil needs your permission to read {file}'),
+  libraryProblemAccess: params('Open Canvas needs your permission to read {file}'),
   libraryProblemMissing: params('{file} isn’t where this file expects it'),
   libraryProblemUnplaced: 'This file doesn’t say where the library is',
   libraryProblemGone: 'The library isn’t where this file expects it any more',

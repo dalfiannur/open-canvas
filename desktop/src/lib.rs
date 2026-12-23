@@ -55,19 +55,19 @@ fn discovery_for_sandbox<R: tauri::Runtime>(
         app.path()
             .home_dir()
             .ok()
-            .map(|home| home.join("Library/Application Support/OpenPencil/mcp.json")),
+            .map(|home| home.join("Library/Application Support/OpenCanvas/mcp.json")),
         app.path()
             .local_data_dir()
             .ok()
-            .map(|dir| dir.join("OpenPencil/mcp.json")),
+            .map(|dir| dir.join("OpenCanvas/mcp.json")),
         app.path()
             .runtime_dir()
             .ok()
-            .map(|dir| dir.join("openpencil/mcp.json")),
+            .map(|dir| dir.join("open-canvas/mcp.json")),
         app.path()
             .home_dir()
             .ok()
-            .map(|home| home.join(".openpencil/mcp.json")),
+            .map(|home| home.join(".open-canvas/mcp.json")),
     ];
     for path in paths.into_iter().flatten() {
         let _ = app.fs_scope().allow_file(path);
@@ -132,7 +132,7 @@ pub fn run() {
         .manage(capabilities)
         .manage(launch::PendingOpen::default())
         .manage(ProxyHttpRequests::default())
-        .manage(network::oauth::ChatGPTOAuthLoopback::default())
+        .manage(network::oauth::OAuthLoopbacks::default())
         .manage(launch::PendingRooms::default())
         .manage(NativeMenuState(Mutex::new(NativeMenuInputs::default())))
         .manage(launch::PendingCloudLinks::default())
@@ -166,9 +166,9 @@ pub fn run() {
             files::grants::read_document_asset,
             #[cfg(feature = "native-test")]
             files::grants::native_test_allow_file,
-            network::oauth::chatgpt_oauth_listen,
-            network::oauth::chatgpt_oauth_wait,
-            network::oauth::chatgpt_oauth_cancel,
+            network::oauth::oauth_listen,
+            network::oauth::oauth_wait,
+            network::oauth::oauth_cancel,
             network::page::render_web_page,
             network::page::cancel_web_page_render,
             credential_read,
@@ -339,7 +339,7 @@ pub fn run() {
             // - Windows / Linux: the link is argv, and the plugin parses it in its own
             //   setup (`handle_cli_arguments`).
             // - macOS: AppKit delivers the GetURL event *before* the app's setup. Traced
-            //   on a cold `open openpencil://…`: `RunEvent::Opened` at T+0.085 s, this
+            //   on a cold `open opencanvas://…`: `RunEvent::Opened` at T+0.085 s, this
             //   closure at T+0.342 s, and `on_open_url` never fired.
             //
             // In all three cases the URL survives only in the plugin's `current`, so it

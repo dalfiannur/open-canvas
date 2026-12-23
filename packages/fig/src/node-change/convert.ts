@@ -342,7 +342,7 @@ function convertPolygonProps(
 }
 
 /**
- * A text's line height. Figma writes auto as 100 percent, and OpenPencil once wrote none for
+ * A text's line height. Figma writes auto as 100 percent, and Open Canvas once wrote none for
  * it; a text in auto lines up each line at its own font's height. Figma saves each line at the
  * larger of its line height and its tallest font's height, so a first line shorter than the
  * text's height in pixels was laid out at another one, which a style the text uses set. A first
@@ -792,7 +792,7 @@ const MEANINGFUL_NAN_FIELDS: ReadonlySet<string> = new Set(['stackCounterSpacing
 
 /**
  * The record with each other top-level NaN or Infinity left out, so the layer takes the field's
- * default. OpenPencil 0.16 saved NaN stroke weights, and one non-finite size or position hides a
+ * default. Open Canvas 0.16 saved NaN stroke weights, and one non-finite size or position hides a
  * whole page from the renderer's spatial index. Nested values keep theirs: Figma saves Infinity
  * for an axis without a maximum size.
  */
@@ -906,7 +906,7 @@ export function nodeChangeToProps(
   // See path/text-layout.ts — expand the layout box before node creation so
   // clipsContent parents don't shave overflowing path lettering at first paint.
   expandPathTextLayoutBox(props, textPathData)
-  // A saved OpenPencil doc carries the true textPathBox (reflow may have
+  // A saved Open Canvas doc carries the true textPathBox (reflow may have
   // scaled it); the expand-time reconstruction is only right for pristine
   // Figma exports. Plugin box is in pre-expansion local coords — expand's
   // shift is textPathBox.x/y by construction, so re-home it.
@@ -1173,7 +1173,7 @@ function extractComponentMetadata(nc: NodeChange): ComponentMetadataProps {
 
 /**
  * Whether a record is a component set: typed as one, or a frame that defines a variant property
- * or that OpenPencil marked one.
+ * or that Open Canvas marked one.
  */
 export function isComponentSetRecord(nc: NodeChange): boolean {
   if (mapNodeType(nc.type) === 'COMPONENT_SET') return true

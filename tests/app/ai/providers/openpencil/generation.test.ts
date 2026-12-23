@@ -132,7 +132,9 @@ describe('Cloud generation', () => {
       ?.generate({ prompt: 'a crane', aspectRatio: '1:1' })
       .catch((error: unknown) => error)
     expect(credits).toBeInstanceOf(GenerationRefusedError)
-    expect(credits).toMatchObject({ message: expect.stringContaining('out of OpenPencil credits') })
+    expect(credits).toMatchObject({
+      message: expect.stringContaining('out of Open Canvas credits')
+    })
     const prompt = await vector
       ?.generate({ prompt: 'a crane', aspectRatio: '1:1' })
       .catch((error: unknown) => error)

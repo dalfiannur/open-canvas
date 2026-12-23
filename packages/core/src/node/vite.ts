@@ -13,7 +13,7 @@ export interface OpenPencilPluginOptions {
 }
 
 /**
- * Serves the files OpenPencil's engine loads at run time, CanvasKit's WebAssembly, the bundled
+ * Serves the files Open Canvas's engine loads at run time, CanvasKit's WebAssembly, the bundled
  * fonts, and HarfBuzz's subsetter, and points Core at them, so an app that uses
  * `@open-pencil/core` or `@open-pencil/vue` needs no setup of its own beyond adding this plugin.
  */

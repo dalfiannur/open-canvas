@@ -28,7 +28,7 @@ pub enum Question {
     Tool { agent: String, params: Value },
     /// To switch to a mode in which it runs tools without asking.
     Mode { agent: String, mode: String },
-    /// For an OpenPencil tool to read or write a file the caller named. `client` is the MCP
+    /// For an Open Canvas tool to read or write a file the caller named. `client` is the MCP
     /// client's own name, empty when it gave none.
     File {
         client: String,
@@ -185,7 +185,7 @@ fn show<R: Runtime>(app: &AppHandle<R>) {
     // At its smallest the answers stay in view and the rest scrolls.
     let built =
         WebviewWindowBuilder::new(app, WINDOW, WebviewUrl::App("pages/permission.html".into()))
-            .title("OpenPencil")
+            .title("Open Canvas")
             .inner_size(460.0, 240.0)
             .min_inner_size(380.0, 160.0)
             .always_on_top(true)

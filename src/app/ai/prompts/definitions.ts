@@ -7,7 +7,7 @@ export const TEMPLATE_PROMPTS = ['review', 'title', 'summary'] as const
 export type TemplatePrompt = (typeof TEMPLATE_PROMPTS)[number]
 
 /**
- * Each template prompt: OpenPencil's own template, and
+ * Each template prompt: Open Canvas's own template, and
  * the variables it is filled with, each with a value the settings preview shows. The values give
  * each prompt's variables their types, so `renderPrompt` takes exactly these, and a template that
  * names another renders it empty, which the editor warns about.

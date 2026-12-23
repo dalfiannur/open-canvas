@@ -40,7 +40,7 @@ export function renderPagesToPDF(
   specs: readonly PDFPageSpec[],
   options: PDFExportOptions = {}
 ): PDFExportResult | null {
-  const doc = new renderer.ck.PDFDocument(options.title ?? '', 'OpenPencil', PDF_RASTER_DPI)
+  const doc = new renderer.ck.PDFDocument(options.title ?? '', 'Open Canvas', PDF_RASTER_DPI)
   try {
     const pages = renderer.withoutTextEdit(() =>
       drawingExport(renderer.images, null, () =>

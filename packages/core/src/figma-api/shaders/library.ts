@@ -27,7 +27,7 @@ import {
 import type { FigmaShader, FigmaShaderEffect, ShaderSite, ShaderWrites } from './types'
 
 /**
- * OpenPencil's own shaders are the `shaders` library's components, named `openpencil.<Type>`,
+ * Open Canvas's own shaders are the `shaders` library's components, named `openpencil.<Type>`,
  * such as `openpencil.Aurora`; `openpencil.preset` takes a whole preset, several components
  * stacked, as its `properties`. Their properties are the components' props, keyed by name and
  * holding the library's own values: positions from 0 to 1 and colours as CSS strings.
@@ -35,7 +35,7 @@ import type { FigmaShader, FigmaShaderEffect, ShaderSite, ShaderWrites } from '.
 const SHADER_ID_PREFIX = 'openpencil.'
 export const SHADER_PRESET_ID = `${SHADER_ID_PREFIX}preset`
 
-/** Whether `id` names one of OpenPencil's own shaders. */
+/** Whether `id` names one of Open Canvas's own shaders. */
 export const isLibraryShaderId = (id: string) => id.startsWith(SHADER_ID_PREFIX)
 
 /** The plugin API's types of the library's props that a script can set as Figma's are set. */
@@ -72,7 +72,7 @@ function figmaShader(definition: ShaderDefinition): FigmaShader {
   }
 }
 
-/** OpenPencil's own shaders: the `shaders` library's components. */
+/** Open Canvas's own shaders: the `shaders` library's components. */
 export async function libraryShaders(): Promise<FigmaShader[]> {
   return (await loadShaderCatalog()).map(figmaShader)
 }
@@ -126,7 +126,7 @@ function shaderPreset(id: string, properties: Record<string, unknown>, site: Sha
 }
 
 /**
- * A script's paint with one of OpenPencil's shaders as a scene paint, its preset added to
+ * A script's paint with one of Open Canvas's shaders as a scene paint, its preset added to
  * `writes`. A paint taking the place of one of `previous`'s shader paints keeps its image, so its
  * frame shows until the new one is drawn.
  */
@@ -148,7 +148,7 @@ export function libraryShaderPaint(
   return { ...created, ...base }
 }
 
-/** A script's effect with one of OpenPencil's shaders as a scene effect, as paints are taken. */
+/** A script's effect with one of Open Canvas's shaders as a scene effect, as paints are taken. */
 export function libraryShaderEffect(
   effect: { id: string; properties?: unknown; visible: boolean },
   site: ShaderSite,
@@ -190,13 +190,13 @@ function shaderReading(preset: ShaderPreset): ShaderReading {
   }
 }
 
-/** `paint` of `node` as the plugin API reads it when it draws one of OpenPencil's shaders. */
+/** `paint` of `node` as the plugin API reads it when it draws one of Open Canvas's shaders. */
 export function libraryShaderPaintReading(node: SceneNode, paint: Fill): ShaderReading | null {
   const shader = shaderOfPaint(node, paint)
   return shader ? shaderReading(shader.preset) : null
 }
 
-/** `effect` of `node` as the plugin API reads it when it draws one of OpenPencil's shaders. */
+/** `effect` of `node` as the plugin API reads it when it draws one of Open Canvas's shaders. */
 export function libraryShaderEffectReading(node: SceneNode, effect: Effect): ShaderReading | null {
   const shader = shaderOfEffect(node, effect)
   return shader ? shaderReading(shader.preset) : null

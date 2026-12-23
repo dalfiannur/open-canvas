@@ -1,0 +1,2 @@
+- The app is now called Open Canvas, so it installs and runs beside OpenPencil. It has its own application ID, data folders, saved credentials, `opencanvas://` links, and MCP server (`open-canvas` on port 7650).
+- Settings and documents recovery from earlier Open Canvas nightlies, which used OpenPencil's names, are not carried over.

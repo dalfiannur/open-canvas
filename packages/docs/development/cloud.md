@@ -35,9 +35,8 @@ flowchart LR
 The Cloudflare runtime, `src/runtime/cloudflare`, isn't a subpath: Wrangler bundles it from
 a deployment folder, type-checked against the Workers types by its own `tsconfig.json`.
 `deploy/cloudflare` is the folder self-hosters copy; the official deployments are filled-in copies
-under `deploy/openpencil/<target>`, which the Deploy Cloud workflow deploys with the secrets of the
-`cloud-<target>` GitHub environment. A new target needs its folder, that environment, and an option
-in the workflow.
+under `deploy/openpencil/<target>`, which belong to the upstream project; this repository has no
+workflow that deploys them.
 
 The server never imports `pg`, opens a listener, runs migrations, or starts timers; runtimes do.
 Browser code imports only `contract` and `client`, so it never pulls in server dependencies.

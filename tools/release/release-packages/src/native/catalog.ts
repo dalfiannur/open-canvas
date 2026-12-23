@@ -7,7 +7,7 @@ import * as v from 'valibot'
  * release downloads none of them (`tools/ci/images/native-release`).
  */
 export const LINUX_RELEASE_IMAGE =
-  'ghcr.io/open-pencil/native-release-ci@sha256:f5a3796ee3242d7b3a0ad39002011dedd95366175e8bbc4bc69b84c966ada2e6'
+  'ghcr.io/dalfiannur/native-release-ci@sha256:8fc4ac665a67d53eaad04bba2b97d42b388b8e8e5484d05e28ded2b25454e4ab'
 
 /** Each desktop build; `container` is the image it runs in, or empty to run on the runner itself. */
 export const desktopBuilds = [

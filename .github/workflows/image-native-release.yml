@@ -1,6 +1,6 @@
 name: Build native release CI image
 
-# Publishes ghcr.io/open-pencil/native-release-ci, the environment build.yml builds the Linux desktop
+# Publishes ghcr.io/<repository owner>/native-release-ci, the environment build.yml builds the Linux desktop
 # release in, and proves each build of it bundles the app before a release pins its digest. A pull
 # request's image is tagged with its commit only; master's also moves `ubuntu-22.04`. A fork's pull
 # request, whose token cannot write packages, only builds it.
@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE: ghcr.io/open-pencil/native-release-ci
+  IMAGE: ghcr.io/${{ github.repository_owner }}/native-release-ci
   # Pushed for master and this repository's pull requests, never a fork's.
   PUBLISH: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
 
@@ -75,7 +75,7 @@ jobs:
       packages: read
     timeout-minutes: 45
     container:
-      image: ghcr.io/open-pencil/native-release-ci@${{ needs.publish.outputs.digest }}
+      image: ghcr.io/${{ github.repository_owner }}/native-release-ci@${{ needs.publish.outputs.digest }}
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}

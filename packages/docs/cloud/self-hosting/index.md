@@ -9,17 +9,17 @@ OpenPencil Cloud is one Node.js 22.12+ process in front of PostgreSQL 15 or late
 
 ## Install
 
-Each release publishes an image, `ghcr.io/open-pencil/cloud`, with the server and the editor and pages it serves, for `linux/amd64` and `linux/arm64`. It is tagged with the version (`0.17.0`), the minor version (`0.17`), and `latest`; prereleases are tagged with their version and `next`. Give it the [configuration](#configure) through a mounted TOML file and the environment:
+Each release publishes an image, `ghcr.io/dalfiannur/cloud`, with the server and the editor and pages it serves, for `linux/amd64` and `linux/arm64`. It is tagged with the version (`0.17.0`), the minor version (`0.17`), and `latest`; prereleases are tagged with their version and `next`. Give it the [configuration](#configure) through a mounted TOML file and the environment:
 
 ```sh
 docker run -p 8787:8787 \
   -v ./openpencil-cloud.toml:/etc/openpencil/openpencil-cloud.toml:ro \
   -e OPENPENCIL_CLOUD_CONFIG=/etc/openpencil/openpencil-cloud.toml \
   --env-file .env \
-  ghcr.io/open-pencil/cloud:0.17
+  ghcr.io/dalfiannur/cloud:0.17
 ```
 
-The image serves its own editor and pages from `/app/site`, so leave `OPENPENCIL_CLOUD_SITE_DIR` out of the `.env` it is given, or the variable points the server somewhere the container does not have. It listens on port 8787, and reports health from `GET /ready`. `docker run … ghcr.io/open-pencil/cloud node services.mjs` runs the [services server](./ai-services) instead.
+The image serves its own editor and pages from `/app/site`, so leave `OPENPENCIL_CLOUD_SITE_DIR` out of the `.env` it is given, or the variable points the server somewhere the container does not have. It listens on port 8787, and reports health from `GET /ready`. `docker run … ghcr.io/dalfiannur/cloud node services.mjs` runs the [services server](./ai-services) instead.
 
 To try it on one machine, [`compose.self-hosted.yml`](https://github.com/open-pencil/open-pencil/blob/master/packages/cloud/deploy/compose.self-hosted.yml) runs the image with PostgreSQL, SeaweedFS for storage, and Mailpit for email, configured by [`self-hosted/openpencil-cloud.toml`](https://github.com/open-pencil/open-pencil/blob/master/packages/cloud/deploy/self-hosted/openpencil-cloud.toml):
 
@@ -86,7 +86,7 @@ DATABASE_URL=postgres://… openpencil-cloud admin approve owner@example.com
 DATABASE_URL=postgres://… openpencil-cloud admin grant owner@example.com
 ```
 
-With the image, run it in a one-off container instead, such as `docker run --rm -e DATABASE_URL ghcr.io/open-pencil/cloud node server.mjs admin approve owner@example.com`, or `docker compose -f compose.self-hosted.yml run --rm openpencil node server.mjs admin …` beside the example Compose file. [Operator commands](./operations#operator-commands) lists the rest.
+With the image, run it in a one-off container instead, such as `docker run --rm -e DATABASE_URL ghcr.io/dalfiannur/cloud node server.mjs admin approve owner@example.com`, or `docker compose -f compose.self-hosted.yml run --rm openpencil node server.mjs admin …` beside the example Compose file. [Operator commands](./operations#operator-commands) lists the rest.
 
 From then on, deployment administrators approve requests and grant or revoke the role in the server's administration pages, which ask for two-step sign-in first; keep the command for when no administrator can sign in. Deployment administrators are separate from workspace administrators.
 

@@ -505,6 +505,10 @@ mod tests {
         assert_eq!(LoopbackProvider::ChatGPT.port(), 1455);
         assert_eq!(LoopbackProvider::ChatGPT.path(), "/auth/callback");
         let loopbacks = OAuthLoopbacks::default();
+        assert!(std::ptr::eq(
+            loopbacks.slot(LoopbackProvider::ChatGPT),
+            loopbacks.slot(LoopbackProvider::ChatGPT)
+        ));
         assert!(!std::ptr::eq(
             loopbacks.slot(LoopbackProvider::ChatGPT),
             loopbacks.slot(LoopbackProvider::OpenRouter)

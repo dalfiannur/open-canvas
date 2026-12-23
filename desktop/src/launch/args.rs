@@ -57,8 +57,8 @@ pub fn open_paths_from_args(args: Vec<String>, cwd: &Path) -> Vec<PathBuf> {
 ))]
 pub fn deep_links_from_args(args: &[String]) -> Vec<url::Url> {
     args.iter()
-        .filter(|arg| arg.starts_with("opencanvas://"))
         .filter_map(|arg| url::Url::parse(arg).ok())
+        .filter(super::links::is_app_link)
         .collect()
 }
 
@@ -71,6 +71,28 @@ pub fn startup_open_paths() -> Vec<PathBuf> {
 mod tests {
     use super::*;
     use crate::launch::temp_tree::TempTree;
+
+    #[cfg(all(
+        any(target_os = "macos", windows, target_os = "linux"),
+        not(feature = "native-test")
+    ))]
+    #[test]
+    fn takes_app_links_from_a_second_launch() {
+        let args = [
+            "--flag",
+            "a.fig",
+            "opencanvas://join?room=x",
+            "openpencil://join?room=y",
+        ]
+        .map(String::from);
+
+        let links = deep_links_from_args(&args);
+
+        assert_eq!(
+            links.iter().map(url::Url::as_str).collect::<Vec<_>>(),
+            ["opencanvas://join?room=x"]
+        );
+    }
 
     #[test]
     fn opens_documents_named_by_relative_absolute_and_file_url_arguments() {

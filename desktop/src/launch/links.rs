@@ -65,6 +65,12 @@ fn is_room_id(room: &str) -> bool {
             .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit())
 }
 
+/// Whether a URL is one of the app's own links. On macOS the deep-link plugin also reports the
+/// `file://` URLs of opened documents.
+pub fn is_app_link(url: &Url) -> bool {
+    url.scheme() == "opencanvas"
+}
+
 pub fn parse_deep_link(url: &Url) -> Result<DeepLink, DeepLinkError> {
     // opencanvas://<action>?…  → host is the action.
     match url.host_str().unwrap_or("") {
@@ -214,6 +220,17 @@ mod tests {
 
     fn cloud(url: &str) -> Result<DeepLink, DeepLinkError> {
         parse_deep_link(&Url::parse(url).unwrap())
+    }
+
+    #[test]
+    fn takes_only_the_apps_own_scheme() {
+        assert!(is_app_link(
+            &Url::parse("opencanvas://join?room=x").unwrap()
+        ));
+        assert!(!is_app_link(
+            &Url::parse("openpencil://join?room=x").unwrap()
+        ));
+        assert!(!is_app_link(&Url::parse("file:///tmp/a.fig").unwrap()));
     }
 
     #[test]

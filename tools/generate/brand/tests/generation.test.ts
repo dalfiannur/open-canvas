@@ -124,7 +124,7 @@ describe('brand generation', () => {
     expect(svg.attr('baseProfile')).toBe('tiny-ps')
     // The profile forbids placing the root.
     expect(svg.node.hasAttribute('x') || svg.node.hasAttribute('y')).toBe(false)
-    expect(svg.findOne('title')?.node.textContent).toBe('OpenPencil')
+    expect(svg.findOne('title')?.node.textContent).toBe('Open Canvas')
     // The profile has no patterns, clipping, references, scripts, or images, and no arcs in paths.
     expect(svg.find('pattern, clipPath, mask, filter, use, image, script, style, a')).toHaveLength(
       0

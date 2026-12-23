@@ -67,6 +67,8 @@ async function bundleServer(outdir: string): Promise<string[]> {
     ],
     outdir,
     target: 'bun',
+    // Its `paths` resolve the workspace's packages to their sources, so none needs building first.
+    tsconfig: join(root, 'tsconfig.json'),
     loader: { '.wasm': 'file' },
     naming: { entry: '[name].[ext]', asset: '[name].[ext]' },
     minify: true,

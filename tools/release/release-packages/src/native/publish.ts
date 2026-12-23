@@ -32,11 +32,14 @@ assertDraftReplacement(release, names, actualCommit, identity)
 if (process.argv[2] === 'check') {
   // npm versions already on the registry must carry the registry's bytes (`release-packages
   // resume` before assembly keeps identical ones and adopts this tag's own); publication skips them.
-  await assertPublishedReleaseArtifacts(paths.root, {
-    repository,
-    tag: identity.tag,
-    commit: actualCommit
-  })
+  // A run that publishes no packages has nothing of its own there to compare.
+  if (process.env.PUBLISH_PACKAGES === 'true') {
+    await assertPublishedReleaseArtifacts(paths.root, {
+      repository,
+      tag: identity.tag,
+      commit: actualCommit
+    })
+  }
 
   console.log('Draft, npm versions and immutable tag verified before publication')
   process.exit(0)

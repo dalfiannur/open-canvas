@@ -52,6 +52,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
           NIGHTLY: ${{ github.event_name == 'schedule' || inputs.nightly }}
+          PUBLISH_PACKAGES: ${{ vars.PUBLISH_PACKAGES }}
           GH_TOKEN: ${{ github.token }}
         run: bun tools/release/release-packages/src/native/resolve.ts
 
@@ -112,7 +113,8 @@ jobs:
           tool: cargo-about@0.9.3
       - name: Write third-party notices
         run: bun .pipeline/tools/release/release-packages/src/cli.ts notices
-      # A nightly publishes its packages too, so the desktop app has an MCP server of its version.
+      # Packed for the release manifest; publishing them also gives the desktop app an MCP server of
+      # its version (`PUBLISH_PACKAGES`, below).
       - name: Prepare npm packages
         run: bun .pipeline/tools/release/release-packages/src/cli.ts prepare
       - name: Pack and validate npm tarballs
@@ -309,12 +311,14 @@ jobs:
           pattern: native-*
           path: native-artifacts
       - name: Resume npm versions this tag already published
-        if: needs.plan.outputs.kind == 'release'
+        if: needs.plan.outputs.kind == 'release' && vars.PUBLISH_PACKAGES == 'true'
         run: bun .pipeline/tools/release/release-packages/src/cli.ts resume
       - name: Verify all targets, digests and updater signatures
         run: bun .pipeline/tools/release/release-packages/src/native/assemble.ts
       - name: Refuse published releases or moved tags
         if: needs.plan.outputs.kind == 'release'
+        env:
+          PUBLISH_PACKAGES: ${{ vars.PUBLISH_PACKAGES }}
         run: bun .pipeline/tools/release/release-packages/src/native/publish.ts check
       - name: Attest the complete binary set and source/workflow manifest
         id: provenance
@@ -326,11 +330,14 @@ jobs:
           ATTESTATION_BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
         run: bun .pipeline/tools/release/release-packages/src/native/attestations.ts
       # A nightly's go under the `nightly` dist-tag, before the nightly release names its version.
+      # npm and the MCP Registry stay off until the repository variable PUBLISH_PACKAGES is `true`:
+      # the `@open-pencil/*` names and `dev.openpencil/mcp` belong to the upstream project.
       - name: Publish verified npm artifacts with provenance
+        if: vars.PUBLISH_PACKAGES == 'true'
         run: bun .pipeline/tools/release/release-packages/src/cli.ts publish
       # After npm has the version the entry names; skips betas and an unset key.
       - name: List the MCP server in the MCP Registry
-        if: needs.plan.outputs.kind == 'release'
+        if: needs.plan.outputs.kind == 'release' && vars.PUBLISH_PACKAGES == 'true'
         env:
           MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
         run: bun .pipeline/tools/release/release-packages/src/mcp-registry/publish.ts

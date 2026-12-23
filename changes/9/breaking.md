@@ -1,0 +1,1 @@
+- The Linux downloads now need glibc 2.39 or later, such as Ubuntu 24.04, Debian 13, or Fedora 40; Ubuntu 22.04 and Debian 12 can no longer run them.

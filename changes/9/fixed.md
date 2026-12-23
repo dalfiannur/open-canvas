@@ -1,0 +1,1 @@
+- The AppImage bundles a newer WebKitGTK, so it reads settings and recovered documents written by builds that use a newer system one, instead of failing with "Unable to establish IDB database file".

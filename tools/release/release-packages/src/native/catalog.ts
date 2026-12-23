@@ -2,12 +2,12 @@ import { isNightlyVersion, releaseVersionSchema } from '#release/version'
 import * as v from 'valibot'
 
 /**
- * The Linux build's environment: Ubuntu 22.04 with the libraries the bundles link and the Rust
+ * The Linux build's environment: Ubuntu 24.04 with the libraries the bundles link and the Rust
  * toolchain, pinned to the digest `image-native-release.yml` built and bundled the app in, so a
  * release downloads none of them (`tools/ci/images/native-release`).
  */
 export const LINUX_RELEASE_IMAGE =
-  'ghcr.io/dalfiannur/native-release-ci@sha256:8fc4ac665a67d53eaad04bba2b97d42b388b8e8e5484d05e28ded2b25454e4ab'
+  'ghcr.io/dalfiannur/native-release-ci@sha256:ac9eb99116a225bccedd07b06f7c0d12fce8a9c163e35b0d2877b9d353bee315'
 
 /**
  * Each desktop build; `container` is the image it runs in, or empty to run on the runner itself.
@@ -32,7 +32,7 @@ export const desktopBuilds = [
   },
   {
     target: 'x86_64-unknown-linux-gnu',
-    platform: 'ubuntu-22.04',
+    platform: 'ubuntu-24.04',
     label: 'linux-x64',
     saveBunCache: true,
     container: LINUX_RELEASE_IMAGE

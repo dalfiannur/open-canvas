@@ -8,7 +8,7 @@ name: openpencil-cloud
 
 services:
   openpencil:
-    image: ghcr.io/open-pencil/cloud:${OPENPENCIL_CLOUD_VERSION:-latest}
+    image: ghcr.io/dalfiannur/cloud:${OPENPENCIL_CLOUD_VERSION:-latest}
     depends_on:
       postgres:
         condition: service_healthy

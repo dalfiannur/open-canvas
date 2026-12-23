@@ -1,9 +1,27 @@
 import * as v from 'valibot'
 
+import type { SceneGraph } from '@open-pencil/scene-graph'
+
 import { finishRenderPlacement, resolveRenderPlacement } from '#core/design-jsx/placement'
 import { graphOf } from '#core/figma-api/graph'
 import { prepareSlotInsertion } from '#core/figma-api/slots'
 import { layoutPosition, toolNumber, defineTool } from '#core/tools/schema'
+
+/** Past this many layers a page slows to open and zoom out, so new screens belong on another. */
+export const CROWDED_PAGE_LAYERS = 5000
+
+/** Whether the page holds more than `limit` layers, walking no further than it takes to tell. */
+function holdsMoreThan(graph: SceneGraph, pageId: string, limit: number): boolean {
+  const pending = [pageId]
+  let layers = 0
+  for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
+    for (const childId of graph.getNode(id)?.childIds ?? []) {
+      if (++layers > limit) return true
+      pending.push(childId)
+    }
+  }
+  return false
+}
 
 export const render = defineTool({
   name: 'render',
@@ -50,6 +68,7 @@ export const render = defineTool({
       children: string[]
       warnings?: typeof result.warnings
       siblings?: Array<{ id: string; name: string; type: string }>
+      notice?: string
     } = {
       id: result.id,
       name: result.name,
@@ -61,6 +80,11 @@ export const render = defineTool({
       response.siblings = results
         .slice(1)
         .map((node) => ({ id: node.id, name: node.name, type: node.type }))
+    }
+    // Only a new top-level layer is a choice of page; work inside a frame or in place is not.
+    const addsToPage = placement.parentId === placement.pageId && !placement.replaceId
+    if (addsToPage && holdsMoreThan(graphOf(figma), placement.pageId, CROWDED_PAGE_LAYERS)) {
+      response.notice = `This page holds more than ${CROWDED_PAGE_LAYERS} layers. Put the next screen that is not part of the same feature on a new page: create_page, then render with its id as parent_id.`
     }
     return response
   }

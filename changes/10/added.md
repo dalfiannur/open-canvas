@@ -1,0 +1,1 @@
+- AI agents put unrelated features on pages of their own instead of piling screens onto one, and the render tool reminds them once a page holds more than 5,000 layers.

@@ -394,7 +394,7 @@ export const en: LandingMessages = {
     nightly: {
       badge: 'Nightly',
       title: 'Try what’s next',
-      lede: 'Nightlies are built every night from the newest code, so new features arrive as soon as they land.',
+      lede: 'Nightlies are built from the newest code, so new features arrive as soon as they land.',
       caveats: [
         'A nightly has not been through release testing and can break; keep your work backed up.',
         'Already have the app? Choose Nightly under Settings → Updates → Update channel instead of downloading.',

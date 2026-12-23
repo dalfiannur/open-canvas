@@ -1,6 +1,6 @@
 import { APP_VERSION } from '@/app/runtime/version'
 
-/** Where updates come from: stable releases, or a build of master every night. */
+/** Where updates come from: stable releases, or a nightly build of master. */
 export const UPDATE_CHANNELS = ['stable', 'nightly'] as const
 export type UpdateChannel = (typeof UPDATE_CHANNELS)[number]
 

@@ -4,11 +4,6 @@ import { join } from 'node:path'
 /** The PostHog release every OpenPencil build's chunks are associated with, by version. */
 export const POSTHOG_RELEASE_NAME = 'openpencil'
 
-/** The release asset holding a version's source maps, beside its installers. */
-export function sourceMapsAssetName(version: string): string {
-  return `OpenPencil_${version}_sourcemaps.tar.gz`
-}
-
 /** Every `.map` file under `dist`, as paths relative to it, sorted. */
 export async function listSourceMaps(dist: string): Promise<string[]> {
   const entries = await readdir(dist, { recursive: true, withFileTypes: true })

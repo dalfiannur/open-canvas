@@ -10,8 +10,7 @@ describe('restartFixesMCPFailure', () => {
     ['malformed', true],
     ['unreachable', true],
     ['unknown', true],
-    // Installing or updating fixes these, and restarts the server itself.
-    ['not-installed', false],
+    // Only the person updating their own server fixes this.
     ['outdated', false],
     // The system refuses the command; restarting would fail the same way.
     ['permission-denied', false]

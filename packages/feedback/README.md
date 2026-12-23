@@ -34,7 +34,7 @@ Apply migrations to the local database with `bunx wrangler d1 migrations apply f
 
 ## Production setup
 
-Done once on the Cloudflare account; afterwards `.github/workflows/deploy-feedback.yml` deploys every push to `master` that touches the Worker or what it is built from, and runs on demand.
+Done once on the Cloudflare account. This repository carries no deploy workflow for the service, which the upstream project runs.
 
 1. `bunx wrangler d1 create feedback --jurisdiction eu` and put the database ID in `wrangler.jsonc` (done for the production database).
 2. For Cloud's usage counts, `bunx wrangler secret put CLOUD_SERVICE_TOKEN` with the value of Cloud's `OPENPENCIL_CLOUD_USAGE_TOKEN`, the usage report's read-only token; the `CLOUD` service binding names the `openpencil-cloud` Worker.

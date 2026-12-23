@@ -37,12 +37,8 @@ function agentSetup(overrides: Partial<AgentSetupState>): AgentSetupState {
     checked: true,
     scanning: false,
     detected: null,
-    bridge: false,
-    bridgeOutdated: false,
-    bridgeCommand: 'npm i -g @open-pencil/mcp@0.15.1',
     npm: true,
     installingAgent: false,
-    installingBridge: false,
     error: null,
     ...overrides
   }
@@ -71,12 +67,8 @@ function piSetup(overrides: Partial<PiSetupState>): PiSetupState {
     companion: false,
     companionOutdated: false,
     companionCommand: 'npm i -g @open-pencil/harness@0.15.1',
-    bridge: false,
-    bridgeOutdated: false,
-    bridgeCommand: 'npm i -g @open-pencil/mcp@0.15.1',
     npm: true,
     installingCompanion: false,
-    installingBridge: false,
     defaultModel: null,
     error: null,
     ...overrides
@@ -165,7 +157,7 @@ export const CodingAgentInstalled = meta.story({
   args: {
     providerID: 'acp:claude-code',
     recommended: false,
-    agentSetup: agentSetup({ detected: detected('claude-code', 'available'), bridge: true })
+    agentSetup: agentSetup({ detected: detected('claude-code', 'available') })
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -186,7 +178,8 @@ export const CodingAgentNeedsAdapter = meta.story({
     await expect(canvas.getByText('Installing runs:')).toBeVisible()
     // The command reads as code after the translated label.
     await expect(canvas.getByText('npm i -g @agentclientprotocol/codex-acp').tagName).toBe('CODE')
-    await expect(canvas.getByRole('button', { name: 'Install MCP server' })).toBeVisible()
+    // The app runs its own MCP server, so nothing offers to install one.
+    await expect(canvas.queryByText(/MCP server/)).toBeNull()
     await expect(canvas.getByRole('link', { name: 'Learn more' })).toHaveAttribute(
       'href',
       'https://openpencil.dev/programmable/coding-agents#codex'
@@ -203,7 +196,7 @@ export const CodingAgentNeedsNpm = meta.story({
     const canvas = within(canvasElement)
     await expect(canvas.getByText('npm i -g @agentclientprotocol/claude-agent-acp')).toBeVisible()
     await expect(canvas.queryByRole('button', { name: 'Install adapter' })).toBeNull()
-    await expect(canvas.getByText(/npm i -g @open-pencil\/mcp@/)).toBeVisible()
+    await expect(canvas.queryByText(/@open-pencil\/mcp/)).toBeNull()
   }
 })
 export const CodingAgentSignedIn = meta.story({
@@ -212,7 +205,6 @@ export const CodingAgentSignedIn = meta.story({
     recommended: false,
     agentSetup: agentSetup({
       detected: detected('claude-code', 'available'),
-      bridge: true,
       account: account({
         status: { kind: 'account', label: 'Claude Max', account: { email: 'ada@example.com' } },
         tools: { connected: true }
@@ -232,7 +224,6 @@ export const CodingAgentToolsUnreachable = meta.story({
     recommended: false,
     agentSetup: agentSetup({
       detected: detected('codex', 'available'),
-      bridge: true,
       account: account({
         status: { kind: 'account', label: 'ChatGPT Pro', account: { email: 'ada@example.com' } },
         adapter: { name: '@agentclientprotocol/codex-acp', version: '2.2.2' },
@@ -255,42 +246,12 @@ export const CodingAgentToolsUnreachable = meta.story({
     await expect(canvas.getByText(/already defines an MCP server/).tagName).toBe('PRE')
   }
 })
-export const CodingAgentToolsUnreachableOutdatedMCP = meta.story({
-  args: {
-    providerID: 'acp:claude-code',
-    recommended: false,
-    agentSetup: agentSetup({
-      detected: detected('claude-code', 'available'),
-      bridge: true,
-      bridgeOutdated: true,
-      account: account({
-        status: { kind: 'account', label: 'Claude Max', account: { email: 'ada@example.com' } },
-        tools: {
-          connected: false,
-          reason:
-            'OpenPencil desktop v0.18.0 requires @open-pencil/mcp v0.18.x (major.minor compatibility), but the running MCP server is v0.17.0. Run: npm i -g @open-pencil/mcp@0.18.0, then restart the MCP server.'
-        }
-      })
-    })
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.getByText(/OpenPencil MCP server · update needed/)).toBeVisible()
-    // The server's row offers the fix, so the warning points at it instead of repeating the error.
-    await expect(
-      canvas.getByText('Update OpenPencil’s MCP server, then press Check again.')
-    ).toBeVisible()
-    await expect(canvas.queryByText(/major\.minor compatibility/)).toBeNull()
-    await expect(canvas.queryByRole('button', { name: 'Details' })).toBeNull()
-  }
-})
 export const CodingAgentSignedOut = meta.story({
   args: {
     providerID: 'acp:claude-code',
     recommended: false,
     agentSetup: agentSetup({
       detected: detected('claude-code', 'available'),
-      bridge: true,
       account: account({})
     })
   },
@@ -306,7 +267,6 @@ export const CodingAgentSigningIn = meta.story({
     recommended: false,
     agentSetup: agentSetup({
       detected: detected('claude-code', 'available'),
-      bridge: true,
       account: account({
         signingIn: true,
         signInURL: 'https://claude.com/cai/oauth/authorize',
@@ -328,7 +288,6 @@ export const CodingAgentOtherAdapter = meta.story({
     recommended: false,
     agentSetup: agentSetup({
       detected: { ...detected('codex', 'available'), adapterPath: '/Users/ada/.bun/bin/codex-acp' },
-      bridge: true,
       account: account({ status: null, adapter: { name: 'codex-acp', version: '0.10.0' } })
     })
   },
@@ -358,7 +317,7 @@ export const PiReady = meta.story({
   args: {
     providerID: 'harness:pi',
     recommended: false,
-    piSetup: piSetup({ companion: true, bridge: true, defaultModel: 'openai-codex/gpt-5.6' })
+    piSetup: piSetup({ companion: true, defaultModel: 'openai-codex/gpt-5.6' })
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -371,25 +330,5 @@ export const PiNeedsNpm = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText(/npm i -g @open-pencil\/harness@/)).toBeVisible()
-  }
-})
-export const PiOutdatedMCPFromBun = meta.story({
-  args: {
-    providerID: 'harness:pi',
-    recommended: false,
-    piSetup: piSetup({
-      companion: true,
-      bridge: true,
-      bridgeOutdated: true,
-      bridgeCommand: 'bun add -g @open-pencil/mcp@0.15.1',
-      defaultModel: 'openai-codex/gpt-5.6',
-      error: 'canvas-install'
-    })
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.getByText(/OpenPencil MCP server · update needed/)).toBeVisible()
-    await expect(canvas.getByRole('button', { name: 'Update MCP server' })).toBeVisible()
-    await expect(canvas.getByText('bun add -g @open-pencil/mcp@0.15.1')).toBeVisible()
   }
 })

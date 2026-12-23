@@ -4,31 +4,20 @@ import { APP_VERSION } from '@/app/runtime/version'
 
 import { MCP_INSTALL_COMMAND, type MCPFailure } from './failure'
 
-/** Reasons the person can fix by installing the MCP server at this app's version. */
-export function needsMCPInstall(failure: MCPFailure): boolean {
-  return failure.code === 'not-installed' || failure.code === 'outdated'
-}
-
 /**
- * Markdown to paste into the agent the person connects over MCP, asking it to install the
- * server that matches this app when OpenPencil cannot do it with one click. Written for the
- * agent, so it stays in English.
+ * Markdown to paste into the agent the person connects over MCP, asking it to update the server
+ * they run for a build of the app that cannot start one. Written for the agent, so it stays in
+ * English.
  */
-export function mcpServerSetupPrompt(
-  failure: MCPFailure,
-  installCommand: string = MCP_INSTALL_COMMAND
-): string {
-  const found =
-    failure.code === 'outdated'
-      ? `OpenPencil found version ${failure.detail ?? 'an older version'} installed, which does not match the app.`
-      : 'OpenPencil could not find the `openpencil-mcp-http` command.'
+export function mcpServerSetupPrompt(failure: MCPFailure): string {
   return dedent`
-    Help me set up OpenPencil's MCP server so you can work on my designs in OpenPencil, an open-source design editor. The server is a separate npm package, kept out of the app to keep its download small, and its version must match the app. ${found}
+    Help me update OpenPencil's MCP server so you can work on my designs in OpenPencil, an open-source design editor. This build of OpenPencil cannot start programs, so I run the server myself from its npm package, and its version must match the app. OpenPencil found version ${failure.detail ?? 'an older version'} running, which does not match.
 
     Please do this for me:
 
-    1. Install the version that matches my app: \`${installCommand}\`. If Node.js or npm is missing, tell me how to install it. If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example \`npm config set prefix ~/.npm-global\` and add \`~/.npm-global/bin\` to my PATH) and install again; use sudo only if I agree.
-    2. Confirm that \`openpencil-mcp-http --version\` prints ${APP_VERSION}. If the command is not found, check that the global npm or Bun folder is on my PATH and tell me how to add it.
+    1. Install the version that matches my app: \`${MCP_INSTALL_COMMAND}\`. If Node.js or npm is missing, tell me how to install it. If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example \`npm config set prefix ~/.npm-global\` and add \`~/.npm-global/bin\` to my PATH) and install again; use sudo only if I agree.
+    2. Confirm that \`openpencil-mcp-http --version\` prints ${APP_VERSION}. If the command is not found, check that the global npm folder is on my PATH and tell me how to add it.
+    3. Stop the old server if it is still running, and start \`openpencil-mcp-http\`.
 
     Then tell me what you did. I will press "Restart MCP server" in OpenPencil's Settings → MCP afterwards.
   `

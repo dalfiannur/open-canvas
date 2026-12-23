@@ -82,7 +82,6 @@ pub enum PackageManager {
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum Package {
     Adapter { agent: Agent },
-    Mcp { version: String },
     Harness { version: String },
 }
 
@@ -283,7 +282,7 @@ impl ProgramRequest {
                         "OPENPENCIL_MCP_APP_TIMEOUT_MS",
                         MCP_APP_TIMEOUT_MS.to_string(),
                     ),
-                    // Killing a Windows shim leaves the server it started; it exits when its
+                    // A server the app could not stop, as when it crashes, exits when its
                     // standard input closes with the app's end of the pipe.
                     ("OPENPENCIL_MCP_EXIT_ON_STDIN_CLOSE", "1".to_owned()),
                     ("OPENPENCIL_MCP_DISABLED_TOOLS", disabled_tools.join(",")),
@@ -354,7 +353,6 @@ fn package_name(package: &Package) -> Result<String, String> {
             .adapter_package()
             .map(str::to_owned)
             .ok_or_else(|| format!("{} needs no adapter.", agent.name())),
-        Package::Mcp { version } => companion("@open-pencil/mcp", version),
         Package::Harness { version } => companion("@open-pencil/harness", version),
     }
 }
@@ -466,7 +464,7 @@ mod tests {
         );
         assert_eq!(
             install(
-                serde_json::json!({ "kind": "mcp", "version": "0.16.0-beta.2" }),
+                serde_json::json!({ "kind": "harness", "version": "0.16.0-beta.2" }),
                 "bun"
             )
             .unwrap()
@@ -474,7 +472,7 @@ mod tests {
             [
                 "add",
                 "--global",
-                "@open-pencil/mcp@0.16.0-beta.2",
+                "@open-pencil/harness@0.16.0-beta.2",
                 PUBLIC_REGISTRY
             ]
         );

@@ -60,6 +60,7 @@
     "tools/dev/unit-tests",
     "tools/generate/authoring-reference",
     "tools/generate/mcp-catalog",
+    "tools/generate/mcp-sidecar",
     "tools/generate/brand",
     "tools/generate/demo",
     "tools/generate/emoji-metrics",
@@ -92,7 +93,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "tauri": "tauri",
-    "build:native-test": "bun run generate:icons --target desktop && bun run build:packages && bun tauri build --debug --no-bundle --features native-test --config desktop/tauri.native-test.conf.json",
+    "build:native-test": "bun run generate:icons --target desktop && bun run generate:mcp-sidecar && bun run build:packages && bun tauri build --debug --no-bundle --features native-test --config desktop/tauri.native-test.conf.json",
     "benchmark:fig-pages": "bun tools/dev/fig-page-load/src/cli.ts",
     "benchmark:navigation": "bun tools/dev/navigation-benchmark/src/cli.ts run",
     "test:native": "bun run build:native-test && wdio run wdio.conf.ts",
@@ -165,6 +166,7 @@
     "generate:icons": "bun tools/generate/brand/src/cli.ts generate",
     "check:icons": "bun tools/generate/brand/src/cli.ts check",
     "generate:tauri-menu": "bun tools/generate/tauri-menu/src/generate.ts",
+    "generate:mcp-sidecar": "bun tools/generate/mcp-sidecar/src/generate.ts",
     "check:tools": "bun tools/checks/test-types/src/index.ts tools"
   },
   "dependencies": {

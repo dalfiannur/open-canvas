@@ -13,15 +13,11 @@ Agenci programistyczni wymagają [aplikacji desktopowej](/pl/download): przeglą
 ## Konfigurowanie agenta
 
 1. Zainstaluj łącznik agenta, jak pokazuje jego sekcja poniżej. Claude Code i Codex nie potrzebują żadnego innego programu.
-2. Zainstaluj serwer MCP OpenPencil, który daje agentowi narzędzia do pracy na płótnie:
+2. Otwórz **Ustawienia → Modele → Uruchom konfigurację z przewodnikiem** i wybierz agenta w sekcji **Agenci programistyczni na tym komputerze**.
+3. Sprawdź, czy agent jest widoczny jako zainstalowany. **Zainstaluj adapter** instaluje łącznik za ciebie.
+4. Jeśli agent nie jest zalogowany, kliknij **Zaloguj się**. Konfiguracja z przewodnikiem pokazuje konto, którego używa agent, na przykład jego plan i adres e-mail.
 
-   ```sh
-   npm install -g @open-pencil/mcp
-   ```
-
-3. Otwórz **Ustawienia → Modele → Uruchom konfigurację z przewodnikiem** i wybierz agenta w sekcji **Agenci programistyczni na tym komputerze**.
-4. Sprawdź, czy agent i serwer MCP są widoczne jako zainstalowane. **Zainstaluj adapter** instaluje łącznik za ciebie.
-5. Jeśli agent nie jest zalogowany, kliknij **Zaloguj się**. Konfiguracja z przewodnikiem pokazuje konto, którego używa agent, na przykład jego plan i adres e-mail.
+Serwer MCP, który daje agentowi narzędzia do pracy na płótnie, jest wbudowany w aplikację, więc nie trzeba instalować niczego więcej.
 
 **Narzędzia OpenPencil** pokazuje, czy agent ma dostęp do narzędzi płótna. **Sprawdź ponownie** sprawdza jeszcze raz, gdy coś zainstalujesz lub się zalogujesz.
 
@@ -119,8 +115,8 @@ Pi nie odczytuje obrazów. Po ponownym uruchomieniu Pi lub OpenPencil rozmowa to
 ## Rozwiązywanie problemów
 
 - **Nie znaleziono po instalacji.** Aplikacje uruchamiane z Docka lub menu Start nie widzą wszystkich folderów, które widzi terminal. OpenPencil szuka w typowych folderach npm, Buna, Volty, mise i Homebrew. Jeśli twój jest gdzie indziej, dodaj go do `PATH` powłoki logowania i uruchom ponownie OpenPencil.
-- **Wymaga aktualizacji.** Wersja serwera MCP lub programu pomocniczego Pi nie pasuje do wersji aplikacji. Kliknij przycisk aktualizacji albo uruchom polecenie, które pokazuje konfiguracja z przewodnikiem, a potem **Sprawdź ponownie**.
-- **Agent nie ma dostępu do narzędzi OpenPencil** albo nie może edytować płótna. Sprawdź, czy serwer MCP jest widoczny w konfiguracji z przewodnikiem jako zainstalowany i czy działa w **Ustawienia → MCP**. Codex pomija serwer OpenPencil, gdy jego własny `config.toml` zawiera serwer o nazwie `open-pencil`: usuń ten wpis.
+- **Wymaga aktualizacji.** Wersja programu pomocniczego Pi nie pasuje do wersji aplikacji. Kliknij przycisk aktualizacji albo uruchom polecenie, które pokazuje konfiguracja z przewodnikiem, a potem **Sprawdź ponownie**.
+- **Agent nie ma dostępu do narzędzi OpenPencil** albo nie może edytować płótna. Sprawdź, czy serwer MCP działa w **Ustawienia → MCP**. Codex pomija serwer OpenPencil, gdy jego własny `config.toml` zawiera serwer o nazwie `open-pencil`: usuń ten wpis.
 - **Agent prosi o zalogowanie.** Kliknij **Zaloguj się** w konfiguracji z przewodnikiem albo zaloguj się własnym poleceniem agenta, a potem wyślij wiadomość ponownie.
 
 Agent pracuje we własnym folderze w danych aplikacji OpenPencil, więc nie przejmuje ustawień projektów z twojego folderu domowego. Nadal używa jednak własnych ustawień, takich jak serwery MCP i reguły w `~/.codex` lub `~/.claude`.

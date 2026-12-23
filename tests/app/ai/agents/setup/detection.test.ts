@@ -42,12 +42,8 @@ function setup(overrides: Partial<AgentSetupState>): AgentSetupState {
     checked: true,
     scanning: false,
     detected: null,
-    bridge: true,
-    bridgeOutdated: false,
-    bridgeCommand: '',
     npm: true,
     installingAgent: false,
-    installingBridge: false,
     error: null,
     ...overrides
   }
@@ -102,12 +98,8 @@ describe('piDetection', () => {
     companion: false,
     companionOutdated: false,
     companionCommand: '',
-    bridge: true,
-    bridgeOutdated: false,
-    bridgeCommand: '',
     npm: true,
     installingCompanion: false,
-    installingBridge: false,
     defaultModel: null,
     error: null,
     ...overrides

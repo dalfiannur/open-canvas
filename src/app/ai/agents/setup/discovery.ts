@@ -7,9 +7,6 @@ import {
   HARNESS_INSTALL_TARGET,
   HARNESS_PACKAGE
 } from '@/app/ai/agents/pi/companion'
-import { MCP_EXECUTABLE, MCP_INSTALL_TARGET, MCP_PACKAGE_NAME } from '@/app/automation/mcp/failure'
-import { mcpRuntime, restartMCPRuntime } from '@/app/automation/mcp/runtime'
-import { needsMCPInstall } from '@/app/automation/mcp/setup-prompt'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { detectUserAgent } from '@/app/tauri/command'
 
@@ -21,7 +18,6 @@ import {
 } from './companions'
 import {
   installAgentAdapter,
-  installCanvasBridge,
   installHarnessCompanion,
   lookupAgents,
   type AgentLookup
@@ -90,8 +86,6 @@ export type DiscoveryError =
   | 'lookup'
   | 'install'
   | 'npm'
-  | 'canvas-install'
-  | 'canvas-start'
   | 'harness-install'
   /** npm's global folder needs administrator rights, which the app never asks for. */
   | 'npm-admin'
@@ -100,15 +94,11 @@ export function createAgentDiscovery(options: {
   enabled: boolean
   lookup: () => Promise<AgentLookup>
   install: (agent: ACPAgentDef) => Promise<void>
-  installBridge?: (manager: PackageManager) => Promise<void>
-  restartBridge?: () => Promise<void>
-  /** The MCP server last failed to start for a reason installing it fixes: missing or outdated. */
-  bridgeNeedsInstall?: () => boolean
   installHarness?: (manager: PackageManager) => Promise<void>
 }) {
   const snapshot = shallowRef<AgentLookup | null>(null)
   const scanning = ref(false)
-  const installing = ref<ACPAgentID | 'canvas' | 'harness' | null>(null)
+  const installing = ref<ACPAgentID | 'harness' | null>(null)
   const error = ref<DiscoveryError | null>(null)
   let pending: Promise<void> | null = null
   const agents = computed(() => (snapshot.value ? detectedAgents(snapshot.value) : []))
@@ -119,13 +109,6 @@ export function createAgentDiscovery(options: {
   /** A lookup has finished, so a later rescan can keep showing its results. */
   const checked = computed(() => snapshot.value !== null)
   // Checks read through functions so they see the snapshot of a rescan that just finished.
-  function hasBridge(): boolean {
-    return Boolean(snapshot.value?.executables[MCP_EXECUTABLE])
-  }
-  /** An installed MCP server whose version does not match the app. */
-  function bridgeOutdated(): boolean {
-    return hasBridge() && isOutdatedCompanion(snapshot.value?.versions[MCP_PACKAGE_NAME])
-  }
   function canInstallWith(manager: PackageManager): boolean {
     return Boolean(snapshot.value?.executables[manager])
   }
@@ -160,21 +143,16 @@ export function createAgentDiscovery(options: {
   function harnessOutdated(): boolean {
     return hasHarness() && isOutdatedCompanion(snapshot.value?.versions[HARNESS_PACKAGE])
   }
-  const canvasBridgeAvailable = computed(hasBridge)
-  const canvasBridgeOutdated = computed(bridgeOutdated)
   /** The Harness companion that runs Pi. */
   const harnessAvailable = computed(hasHarness)
   const harnessOutdatedVersion = computed(harnessOutdated)
   /** Commands to install or update a companion by hand, for the package manager that has it. */
-  const canvasBridgeCommand = computed(() => installCommand(MCP_INSTALL_TARGET, MCP_EXECUTABLE))
   const harnessCommand = computed(() => installCommand(HARNESS_INSTALL_TARGET, HARNESS_EXECUTABLE))
-  const canvasBridgeNeedsAdmin = computed(() => needsAdmin(MCP_EXECUTABLE))
   const harnessNeedsAdmin = computed(() => needsAdmin(HARNESS_EXECUTABLE))
   /** One click can install or update it, with the package manager that would run. */
   function installable(executable: string): boolean {
     return canInstallWith(managerFor(executable)) && !needsAdmin(executable)
   }
-  const canvasBridgeInstallable = computed(() => installable(MCP_EXECUTABLE))
   const harnessInstallable = computed(() => installable(HARNESS_EXECUTABLE))
   /** Agent adapters always come from npm. */
   const adapterNeedsAdmin = computed(npmNeedsAdmin)
@@ -229,53 +207,6 @@ export function createAgentDiscovery(options: {
     }
   }
 
-  async function setupCanvasBridge(): Promise<void> {
-    if (!options.enabled || installing.value || !snapshot.value) return
-    let installed = hasBridge() && !bridgeOutdated()
-    const manager = managerFor(MCP_EXECUTABLE)
-    if (!installed && !canInstallWith(manager)) {
-      // A Bun copy the app cannot update leaves only the command run by hand.
-      error.value = manager === 'npm' ? 'npm' : 'canvas-install'
-      return
-    }
-    if (!installed && needsAdmin(MCP_EXECUTABLE)) {
-      error.value = 'npm-admin'
-      return
-    }
-    installing.value = 'canvas'
-    error.value = null
-    try {
-      if (!installed) {
-        if (!options.installBridge) throw new Error('Canvas bridge setup is unavailable.')
-        await options.installBridge(manager)
-        await refresh(true)
-        if (!hasBridge() || bridgeOutdated())
-          throw new Error('A matching MCP server was not found.')
-        installed = true
-      }
-      await options.restartBridge?.()
-    } catch {
-      error.value = installed ? 'canvas-start' : 'canvas-install'
-    } finally {
-      installing.value = null
-    }
-  }
-
-  /**
-   * Restarts an MCP server that last failed to start as missing or outdated once a matching copy
-   * is installed, as one installed by hand or by an agent is; the running app would otherwise keep
-   * reporting the old failure until someone restarts it in Settings › MCP.
-   */
-  async function restartInstalledBridge(): Promise<void> {
-    if (!options.enabled || installing.value) return
-    if (!hasBridge() || bridgeOutdated() || !options.bridgeNeedsInstall?.()) return
-    try {
-      await options.restartBridge?.()
-    } catch {
-      error.value = 'canvas-start'
-    }
-  }
-
   async function setupHarness(): Promise<void> {
     if (!options.enabled || installing.value || !snapshot.value) return
     if (hasHarness() && !harnessOutdated()) return
@@ -311,19 +242,12 @@ export function createAgentDiscovery(options: {
     installing,
     error,
     npmAvailable,
-    canvasBridgeAvailable,
-    canvasBridgeOutdated,
-    canvasBridgeCommand,
-    canvasBridgeNeedsAdmin,
-    canvasBridgeInstallable,
     harnessAvailable,
     harnessOutdated: harnessOutdatedVersion,
     harnessCommand,
     harnessNeedsAdmin,
     harnessInstallable,
     adapterNeedsAdmin,
-    setupCanvasBridge,
-    restartInstalledBridge,
     setupHarness,
     refresh,
     install
@@ -334,11 +258,5 @@ export const agentDiscovery = createAgentDiscovery({
   enabled: canRunHostProcesses(),
   lookup: lookupAgents,
   install: installAgentAdapter,
-  installBridge: installCanvasBridge,
-  installHarness: installHarnessCompanion,
-  async restartBridge() {
-    const result = await restartMCPRuntime()
-    if (!result.ok) throw result.error
-  },
-  bridgeNeedsInstall: () => mcpRuntime.failure !== null && needsMCPInstall(mcpRuntime.failure)
+  installHarness: installHarnessCompanion
 })

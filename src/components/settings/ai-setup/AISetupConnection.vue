@@ -68,7 +68,6 @@ const emit = defineEmits<{
   serverVision: [value: boolean]
   checkAgent: []
   installAgent: []
-  installBridge: []
   signInAgent: []
   cancelAgentSignIn: []
   submitAgentSignInCode: [code: string]
@@ -109,7 +108,6 @@ const keyHint = computed(() => {
       :setup="agentSetup"
       @check="emit('checkAgent')"
       @install-agent="emit('installAgent')"
-      @install-bridge="emit('installBridge')"
       @sign-in="emit('signInAgent')"
       @cancel-sign-in="emit('cancelAgentSignIn')"
       @submit-sign-in-code="emit('submitAgentSignInCode', $event)"
@@ -119,7 +117,6 @@ const keyHint = computed(() => {
       :setup="piSetup"
       @check="emit('checkAgent')"
       @install-companion="emit('installAgent')"
-      @install-bridge="emit('installBridge')"
     />
 
     <template v-else>

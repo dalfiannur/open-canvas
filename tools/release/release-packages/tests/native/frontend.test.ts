@@ -79,7 +79,9 @@ test.each(['valid', 'beta', 'nightly', 'legacy', 'source', 'version', 'digest'])
             resources: {
               [join('..', 'dist', 'THIRD-PARTY-NOTICES.md')]:
                 'licenses/THIRD-PARTY-NOTICES-JAVASCRIPT.md',
-              [join('generated', 'THIRD-PARTY-NOTICES.md')]: 'licenses/THIRD-PARTY-NOTICES-RUST.md'
+              [join('generated', 'THIRD-PARTY-NOTICES.md')]: 'licenses/THIRD-PARTY-NOTICES-RUST.md',
+              [join('generated', 'THIRD-PARTY-NOTICES-MCP.md')]:
+                'licenses/THIRD-PARTY-NOTICES-MCP.md'
             }
           }
         })

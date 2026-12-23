@@ -1303,6 +1303,13 @@
         "valibot": "^1.5.0",
       },
     },
+    "tools/generate/mcp-sidecar": {
+      "name": "@open-pencil/mcp-sidecar-tools",
+      "dependencies": {
+        "@open-pencil/package-artifacts-tools": "workspace:*",
+        "valibot": "^1.5.0",
+      },
+    },
     "tools/generate/mermaid-sources": {
       "name": "@open-pencil/mermaid-sources-tools",
       "dependencies": {
@@ -2239,6 +2246,8 @@
     "@open-pencil/mcp": ["@open-pencil/mcp@workspace:packages/mcp"],
 
     "@open-pencil/mcp-catalog-tools": ["@open-pencil/mcp-catalog-tools@workspace:tools/generate/mcp-catalog"],
+
+    "@open-pencil/mcp-sidecar-tools": ["@open-pencil/mcp-sidecar-tools@workspace:tools/generate/mcp-sidecar"],
 
     "@open-pencil/mermaid": ["@open-pencil/mermaid@workspace:packages/mermaid"],
 

@@ -7,16 +7,12 @@ export const automationMessageDefaults = {
     'Choose tools advertised by the local server to connected agents and clients.',
   aiToolsNotice:
     'Changes apply to your next message. Tool switches are not a sandbox: enabled script tools can still perform other design operations.',
-  mcpFailureNotInstalled: 'MCP server is not installed',
-  mcpFailureNotInstalledHint:
-    'To keep the OpenPencil download small, the MCP server is installed separately.',
   mcpFailureOutdated: 'MCP server does not match this version of OpenPencil',
   mcpFailureOutdatedHint: params(
-    'The installed MCP server is {running}, and this version of OpenPencil needs {version}. The server is installed separately to keep the download small, so it does not update with the app.'
+    'The running MCP server is {running}, and this version of OpenPencil needs {version}. This build can’t start programs, so the server you run doesn’t update with the app.'
   ),
   mcpInstallByHand: 'Install it from a terminal, or copy a prompt that asks your agent to do it.',
   mcpCopyAgentPrompt: 'Copy prompt for your agent',
-  mcpUpdating: 'Updating…',
   mcpFailurePermission: 'OpenPencil cannot start the MCP server',
   mcpFailurePermissionHint:
     'The system denied the command. Reinstall OpenPencil with its shell permissions, or start the server manually.',

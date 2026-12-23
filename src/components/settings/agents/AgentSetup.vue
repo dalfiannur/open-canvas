@@ -25,7 +25,6 @@ const { agent, setup } = defineProps<{ agent: ACPAgentDef; setup: AgentSetupStat
 const emit = defineEmits<{
   check: []
   installAgent: []
-  installBridge: []
   signIn: []
   cancelSignIn: []
   submitSignInCode: [code: string]
@@ -37,23 +36,13 @@ const styles = tv(theme)()
 const setupProblemMessage = useSetupProblemMessage()
 
 const detected = computed(() => setup.detected)
-const prompt = computed(() => codingAgentSetupPrompt(agent.id))
+const prompt = computed(() => codingAgentSetupPrompt(agent.id, setup.supported))
 const view = computed(() => agentSetupView(agent, setup))
 const agentAction = computed(() => {
   if (!view.value.canInstallAdapter) return undefined
   return setup.installingAgent
     ? ai.value.aiSetupAgentInstalling
     : ai.value.aiSetupAgentInstallAdapter
-})
-const bridgeState = computed(() => {
-  if (setup.bridgeOutdated) return ai.value.aiSetupAgentOutdated
-  return setup.bridge ? ai.value.aiSetupAgentInstalled : ai.value.aiSetupAgentNotFound
-})
-const bridgeAction = computed(() => {
-  const { action, installing } = view.value.bridge
-  if (!action) return undefined
-  if (installing) return ai.value.aiSetupAgentInstalling
-  return action === 'update' ? ai.value.aiSetupAgentUpdateMCP : ai.value.aiSetupAgentInstallMCP
 })
 const problemMessage = computed(() => setupProblemMessage(view.value.problem))
 const account = computed(() => view.value.account)
@@ -74,12 +63,6 @@ const toolsState = computed(() => {
   if (current?.state === 'connected') return ai.value.aiSetupAgentToolsConnected
   if (current?.state === 'unreachable') return ai.value.aiSetupAgentToolsUnreachable
   return ai.value.aiSetupAgentAccountChecking
-})
-const toolsHint = computed(() => {
-  const fix = tools.value?.fix
-  if (fix === 'update-mcp') return ai.value.aiSetupAgentToolsUpdateMCP
-  if (fix === 'install-mcp') return ai.value.aiSetupAgentToolsInstallMCP
-  return ai.value.aiSetupAgentToolsHint
 })
 const accountAction = computed(() =>
   account.value?.canSignIn ? ai.value.aiSetupAgentSignIn : undefined
@@ -122,15 +105,6 @@ function agentState(): string {
         </template>
       </AgentSetupItem>
       <AgentSetupItem
-        :ready="view.bridge.ready"
-        :action="bridgeAction"
-        :loading="setup.installingBridge"
-        :disabled="view.busy"
-        @action="emit('installBridge')"
-      >
-        {{ ai.aiSetupAgentMCP }} · {{ bridgeState }}
-      </AgentSetupItem>
-      <AgentSetupItem
         v-if="account"
         :ready="account.state === 'signed-in'"
         :action="accountAction"
@@ -166,7 +140,7 @@ function agentState(): string {
       v-if="tools?.state === 'unreachable'"
       tone="warning"
       :heading="ai.aiSetupAgentToolsFailed({ agent: agent.name })"
-      :description="toolsHint"
+      :description="ai.aiSetupAgentToolsHint"
     >
       <template v-if="tools.reason" #details>
         <AppAlertDetails
@@ -198,10 +172,10 @@ function agentState(): string {
       :copied-label="common.copied"
     />
   </template>
-  <template v-if="view.manualBridgeCommand">
+  <template v-if="view.manualServerCommand">
     <p :class="styles.help()">{{ ai.aiSetupAgentMCPInstall }}</p>
     <AppCopyField
-      :value="view.manualBridgeCommand"
+      :value="view.manualServerCommand"
       :copy-label="common.copy"
       :copied-label="common.copied"
     />

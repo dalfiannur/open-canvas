@@ -44,14 +44,6 @@ pub fn candidate_dirs() -> Vec<PathBuf> {
     dirs
 }
 
-/// Existing candidate directories, most specific first, for diagnostics.
-pub fn search_dirs() -> Vec<PathBuf> {
-    candidate_dirs()
-        .into_iter()
-        .filter(|dir| dir.is_dir())
-        .collect()
-}
-
 /// Append candidate directories that the current process `PATH` is missing.
 pub fn augment_path(path: &str, candidates: &[PathBuf]) -> String {
     let mut entries: Vec<PathBuf> = std::env::split_paths(path).collect();

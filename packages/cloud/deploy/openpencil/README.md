@@ -1,6 +1,8 @@
 # Official deployments runbook
 
-The OpenPencil team's own Cloud deployments, each a filled-in copy of `deploy/cloudflare`:
+The OpenPencil team's own Cloud deployments, each a filled-in copy of `deploy/cloudflare`. This
+repository carries no Deploy Cloud workflow, so nothing here deploys them; the runbook describes the
+upstream project's, and CI still bundles these folders.
 
 | Target       | Address                        | Deploys from        | Data                                             |
 | ------------ | ------------------------------ | ------------------- | ------------------------------------------------ |

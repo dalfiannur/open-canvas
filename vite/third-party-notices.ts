@@ -140,21 +140,58 @@ function serviceWorkerPackages(outDir: string): NoticeEntry[] {
   }
   for (const name of names) add(name, build)
   return [...directories]
-    .map(([directory, name]) => {
-      const manifest = readManifest(directory)
-      const text = (pattern: RegExp) => {
-        const file = readdirSync(directory).find((entry) => pattern.test(entry))
-        return file ? readFileSync(join(directory, file), 'utf8') : null
-      }
-      return {
-        name,
-        version: manifest.version ?? null,
-        license: manifest.license ?? null,
-        licenseText: text(/^licen[cs]e/i),
-        noticeText: text(/^notice/i)
-      }
-    })
+    .map(([directory, name]) => packageNotice(directory, name))
     .toSorted((a, b) => compareCodeUnits(`${a.name}@${a.version}`, `${b.name}@${b.version}`))
+}
+
+/** The license and notice files a package directory carries. */
+function packageNotice(directory: string, name: string): NoticeEntry {
+  const manifest = readManifest(directory)
+  const text = (pattern: RegExp) => {
+    const file = readdirSync(directory).find((entry) => pattern.test(entry))
+    return file ? readFileSync(join(directory, file), 'utf8') : null
+  }
+  return {
+    name,
+    version: manifest.version ?? null,
+    license: manifest.license ?? null,
+    licenseText: text(/^licen[cs]e/i),
+    noticeText: text(/^notice/i)
+  }
+}
+
+/** The directory and name of the installed package a module belongs to; null for other files. */
+function installedPackage(module: string): [directory: string, name: string] | null {
+  const match = /^(.*node_modules[\\/]((?:@[^\\/]+[\\/])?[^\\/]+))[\\/]/.exec(module)
+  if (!match) return null
+  const [, directory, name] = match
+  return [directory, name.replaceAll('\\', '/')]
+}
+
+/**
+ * The notices of the npm packages among `modules`, the files a binary compiled, with the Bun
+ * runtime it carries; fails on a license outside `ALLOWED_LICENSES`.
+ */
+export function bundledNotices(root: string, modules: string[]): string {
+  const directories = new Map(
+    modules.flatMap((module) => {
+      const found = installedPackage(resolve(root, module))
+      return found ? [found] : []
+    })
+  )
+  const packages = [...directories]
+    .map(([directory, name]) => packageNotice(directory, name))
+    .toSorted((a, b) => compareCodeUnits(`${a.name}@${a.version}`, `${b.name}@${b.version}`))
+  const disallowed = packages.filter((entry) => !licenseAllowed(entry))
+  if (disallowed.length > 0) {
+    throw new Error(`Bundled licenses not allowed: ${disallowed.map((entry) => entry.name)}`)
+  }
+  return [
+    '# Third-party notices',
+    `This binary carries the Bun ${Bun.version} runtime, under the MIT license and the licenses of what it links, such as JavaScriptCore under the LGPL: https://github.com/oven-sh/bun/blob/bun-v${Bun.version}/LICENSE.md`,
+    'It bundles the npm packages below, each at the version listed and under the license it is listed with.',
+    ...packages.map(section)
+  ].join('\n\n')
 }
 
 /**

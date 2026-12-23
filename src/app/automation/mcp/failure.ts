@@ -3,19 +3,13 @@ import { errorMessage } from '@open-pencil/std/errors'
 import { APP_VERSION } from '@/app/runtime/version'
 
 /**
- * The package and the entry point the desktop app starts.
- *
- * Kept here rather than in the spawner so Settings and setup can name them
- * without importing the spawning code.
+ * The server's npm package, which someone installs themselves where the app cannot start
+ * programs; elsewhere the desktop app runs the copy it ships.
  */
 export const MCP_PACKAGE_NAME = '@open-pencil/mcp'
-export const MCP_EXECUTABLE = 'openpencil-mcp-http'
-
-/** Exact package spec a user should install to match this app. */
-export const MCP_INSTALL_TARGET = `${MCP_PACKAGE_NAME}@${APP_VERSION}`
 
 /** Installs OpenPencil's MCP server at the version that matches the app. */
-export const MCP_INSTALL_COMMAND = `npm i -g ${MCP_INSTALL_TARGET}`
+export const MCP_INSTALL_COMMAND = `npm i -g ${MCP_PACKAGE_NAME}@${APP_VERSION}`
 
 /**
  * Why the local MCP server is unavailable.
@@ -24,7 +18,6 @@ export const MCP_INSTALL_COMMAND = `npm i -g ${MCP_INSTALL_TARGET}`
  * Messages and stderr are diagnostic detail, never the user-facing heading.
  */
 export type MCPFailureCode =
-  | 'not-installed'
   | 'outdated'
   | 'permission-denied'
   | 'exited'
@@ -48,8 +41,8 @@ export interface MCPFailure {
 export const MCP_FAILURE_DETAIL_LIMIT = 400
 
 /**
- * Reasons a restart fixes. A missing or outdated server is fixed by installing it, which restarts
- * it; a refused command needs the app reinstalled with its permissions.
+ * Reasons a restart fixes. An outdated server needs the person to install the matching one; a
+ * refused command needs the app reinstalled with its permissions.
  */
 const RESTART_FIXES: ReadonlySet<MCPFailureCode> = new Set([
   'exited',

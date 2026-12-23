@@ -42,10 +42,6 @@ export async function installAgentAdapter(agent: ACPAgentDef): Promise<void> {
   return installPackage({ kind: 'adapter', agent: agent.id })
 }
 
-export async function installCanvasBridge(manager: PackageManager = 'npm'): Promise<void> {
-  await installPackage({ kind: 'mcp', version: APP_VERSION }, manager)
-}
-
 export async function installHarnessCompanion(manager: PackageManager = 'npm'): Promise<void> {
   await installPackage({ kind: 'harness', version: APP_VERSION }, manager)
 }

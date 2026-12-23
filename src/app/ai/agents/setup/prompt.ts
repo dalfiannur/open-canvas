@@ -1,5 +1,3 @@
-import dedent from 'dedent'
-
 import { ACP_AGENTS, type ACPAgentID } from '@open-pencil/core/constants'
 
 import { MCP_INSTALL_COMMAND } from '@/app/automation/mcp/failure'
@@ -26,10 +24,12 @@ export function codingAgentGuideURL(agentID: ACPAgentID): string {
 
 /**
  * Markdown to paste into a coding agent the person already uses, asking it to install what
- * OpenPencil needs to start it. Written for the agent, so it stays in English.
+ * OpenPencil needs to start it. `builtInServer` says the app runs its own MCP server, so the
+ * agent installs none. Written for the agent, so it stays in English.
  */
 export function codingAgentSetupPrompt(
   agentID: ACPAgentID,
+  builtInServer: boolean,
   userAgent: string = detectUserAgent()
 ): string {
   const agent = ACP_AGENTS.find((candidate) => candidate.id === agentID)
@@ -39,19 +39,28 @@ export function codingAgentSetupPrompt(
   const install = command
     ? `install it: \`${command}\``
     : `install ${agent.name} from ${agent.setupURL}`
-  return dedent`
-    Help me connect ${agent.name} to OpenPencil, an open-source design editor. OpenPencil starts ${agent.name} through the Agent Client Protocol and gives it canvas tools through OpenPencil's local MCP server, so both need to be installed on this computer.
-
-    Please do this for me:
-
-    1. If \`${agent.command}\` is not on my PATH, ${install}
-    2. If \`openpencil-mcp-http\` is not on my PATH, install OpenPencil's MCP server: \`${MCP_INSTALL_COMMAND}\`
-    3. If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example \`npm config set prefix ~/.npm-global\` and add \`~/.npm-global/bin\` to my PATH) and install again; use sudo only if I agree.
-    4. Confirm both commands are found, for example with \`which ${agent.command}\` and \`which openpencil-mcp-http\` (\`where\` on Windows). If a global npm folder is missing from my PATH, tell me how to add it.
-    5. ${SIGN_IN[agentID]}
-
-    Then tell me what you installed and anything I still need to do myself. I will press "Check again" in OpenPencil's AI setup afterwards.
-
-    Setup guide: ${codingAgentGuideURL(agentID)}
-  `
+  const needs = builtInServer
+    ? `so it needs to be installed on this computer. The MCP server is built into the app.`
+    : `so both need to be installed on this computer.`
+  const commands = builtInServer ? [agent.command] : [agent.command, 'openpencil-mcp-http']
+  const lookups = commands.map((name) => `\`which ${name}\``).join(' and ')
+  const steps = [
+    `If \`${agent.command}\` is not on my PATH, ${install}`,
+    ...(builtInServer
+      ? []
+      : [
+          `If \`openpencil-mcp-http\` is not on my PATH, install OpenPencil's MCP server: \`${MCP_INSTALL_COMMAND}\``
+        ]),
+    'If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example `npm config set prefix ~/.npm-global` and add `~/.npm-global/bin` to my PATH) and install again; use sudo only if I agree.',
+    `Confirm ${builtInServer ? 'the command is' : 'both commands are'} found, for example with ${lookups} (\`where\` on Windows). If a global npm folder is missing from my PATH, tell me how to add it.`,
+    SIGN_IN[agentID]
+  ]
+  const intro = `Help me connect ${agent.name} to OpenPencil, an open-source design editor. OpenPencil starts ${agent.name} through the Agent Client Protocol and gives it canvas tools through OpenPencil's local MCP server, ${needs}`
+  return [
+    intro,
+    'Please do this for me:',
+    steps.map((step, index) => `${index + 1}. ${step}`).join('\n'),
+    'Then tell me what you installed and anything I still need to do myself. I will press "Check again" in OpenPencil\'s AI setup afterwards.',
+    `Setup guide: ${codingAgentGuideURL(agentID)}`
+  ].join('\n\n')
 }

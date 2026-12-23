@@ -11,7 +11,6 @@ import type { MCPDirectory } from '@/app/automation/mcp/preferences'
  */
 export type HostPackage =
   | { kind: 'adapter'; agent: ACPAgentID }
-  | { kind: 'mcp'; version: string }
   | { kind: 'harness'; version: string }
 
 /**

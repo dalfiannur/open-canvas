@@ -13,15 +13,11 @@ Gli agenti di programmazione richiedono l’[app desktop](/it/download): il brow
 ## Configurare un agente
 
 1. Installa il connettore dell’agente, come indicato nella sua sezione qui sotto. Claude Code e Codex non richiedono altri programmi.
-2. Installa il server MCP di OpenPencil, che fornisce all’agente gli strumenti della tela:
+2. Apri **Impostazioni → Modelli → Avvia la configurazione guidata** e scegli l’agente in **Agenti di programmazione su questo computer**.
+3. Verifica che l’agente risulti installato. **Installa adattatore** installa il connettore per te.
+4. Se l’agente non ha effettuato l’accesso, fai clic su **Accedi**. La configurazione guidata mostra l’account usato dall’agente, come il suo piano e la sua email.
 
-   ```sh
-   npm install -g @open-pencil/mcp
-   ```
-
-3. Apri **Impostazioni → Modelli → Avvia la configurazione guidata** e scegli l’agente in **Agenti di programmazione su questo computer**.
-4. Verifica che l’agente e il server MCP risultino installati. **Installa adattatore** installa il connettore per te.
-5. Se l’agente non ha effettuato l’accesso, fai clic su **Accedi**. La configurazione guidata mostra l’account usato dall’agente, come il suo piano e la sua email.
+Il server MCP che fornisce all’agente gli strumenti della tela è integrato nell’app, quindi non c’è altro da installare.
 
 **Strumenti di OpenPencil** indica se l’agente riesce a raggiungere gli strumenti della tela. **Controlla di nuovo** ricontrolla dopo che hai installato qualcosa o effettuato l’accesso.
 
@@ -119,8 +115,8 @@ Pi non sa leggere le immagini. Dopo il riavvio di Pi o di OpenPencil, una conver
 ## Risoluzione dei problemi
 
 - **Non trovato dopo l’installazione.** Le app avviate dal Dock o dal menu Start non vedono tutte le cartelle che vede il terminale. OpenPencil cerca nelle cartelle abituali di npm, Bun, Volta, mise e Homebrew. Se la tua è altrove, aggiungila al `PATH` della shell di login e riavvia OpenPencil.
-- **Aggiornamento necessario.** Il server MCP o il programma di supporto di Pi non corrisponde alla versione dell’app. Fai clic sul pulsante di aggiornamento, o esegui il comando mostrato dalla configurazione guidata, poi **Controlla di nuovo**.
-- **L’agente non raggiunge gli strumenti di OpenPencil** o non riesce a modificare la tela. Verifica che il server MCP risulti installato nella configurazione guidata e sia in esecuzione in **Impostazioni → MCP**. Codex ignora il server di OpenPencil quando il suo `config.toml` contiene un server chiamato `open-pencil`: rimuovi quella voce.
+- **Aggiornamento necessario.** Il programma di supporto di Pi non corrisponde alla versione dell’app. Fai clic sul pulsante di aggiornamento, o esegui il comando mostrato dalla configurazione guidata, poi **Controlla di nuovo**.
+- **L’agente non raggiunge gli strumenti di OpenPencil** o non riesce a modificare la tela. Verifica che il server MCP sia in esecuzione in **Impostazioni → MCP**. Codex ignora il server di OpenPencil quando il suo `config.toml` contiene un server chiamato `open-pencil`: rimuovi quella voce.
 - **L’agente ti chiede di accedere.** Fai clic su **Accedi** nella configurazione guidata, o accedi con il comando proprio dell’agente, poi invia di nuovo il messaggio.
 
 L’agente lavora in una cartella tutta sua nei dati dell’app di OpenPencil, così non prende le impostazioni di progetto dalla tua cartella home. Usa comunque le proprie impostazioni, come i server MCP e le regole in `~/.codex` o `~/.claude`.

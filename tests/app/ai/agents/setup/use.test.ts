@@ -7,19 +7,12 @@ import { ACP_AGENTS, type ACPAgentDef } from '@open-pencil/core/constants'
 import { createAgentAccounts, type AgentAccount } from '@/app/ai/agents/setup/accounts'
 import { createAgentDiscovery, type DetectedAgent } from '@/app/ai/agents/setup/discovery'
 import type { AgentLookup } from '@/app/ai/agents/setup/native'
-import {
-  useAgentSetup,
-  useCodingAgentSetup,
-  useMCPServerSetup,
-  usePiSetup
-} from '@/app/ai/agents/setup/use'
+import { useAgentSetup, useCodingAgentSetup, usePiSetup } from '@/app/ai/agents/setup/use'
 import {
   agentSetupView,
-  mcpServerSetupView,
   piSetupView,
   type AgentSetupState,
   type AgentToolsView,
-  type MCPServerSetupState,
   type PiSetupState
 } from '@/app/ai/agents/setup/view'
 import { MCP_INSTALL_COMMAND } from '@/app/automation/mcp/failure'
@@ -176,12 +169,8 @@ function agentState(overrides: Partial<AgentSetupState> = {}): AgentSetupState {
     checked: true,
     scanning: false,
     detected: null,
-    bridge: true,
-    bridgeOutdated: false,
-    bridgeCommand: 'npm i -g @open-pencil/mcp@1.0.0',
     npm: true,
     installingAgent: false,
-    installingBridge: false,
     error: null,
     ...overrides
   }
@@ -195,12 +184,8 @@ function piState(overrides: Partial<PiSetupState> = {}): PiSetupState {
     companion: true,
     companionOutdated: false,
     companionCommand: 'npm i -g @open-pencil/harness@1.0.0',
-    bridge: true,
-    bridgeOutdated: false,
-    bridgeCommand: 'npm i -g @open-pencil/mcp@1.0.0',
     npm: true,
     installingCompanion: false,
-    installingBridge: false,
     defaultModel: null,
     error: null,
     ...overrides
@@ -216,27 +201,20 @@ describe('agentSetupView', () => {
     adapterPath: null
   }
 
-  test('installs the adapter and updates an outdated MCP server with one click', () => {
-    const view = agentSetupView(
-      claude,
-      agentState({ detected: needsAdapter, bridgeOutdated: true })
-    )
+  test('installs the adapter with one click, with no MCP server to install', () => {
+    const view = agentSetupView(claude, agentState({ detected: needsAdapter }))
     expect(view.canInstallAdapter).toBe(true)
-    expect(view.bridge).toMatchObject({ ready: false, action: 'update' })
+    expect(view.problem).toBeNull()
     expect(view.manualAgentCommand).toBeNull()
-    expect(view.manualBridgeCommand).toBeNull()
+    expect(view.manualServerCommand).toBeNull()
   })
 
-  test('falls back to commands by hand without npm', () => {
-    const view = agentSetupView(
-      claude,
-      agentState({ detected: needsAdapter, bridge: false, npm: false })
-    )
+  test('falls back to the command by hand without npm', () => {
+    const view = agentSetupView(claude, agentState({ detected: needsAdapter, npm: false }))
     expect(view.canInstallAdapter).toBe(false)
-    expect(view.bridge.action).toBeNull()
     expect(view.problem).toBe('needs-npm')
     expect(view.manualAgentCommand).toBe(claude.installCommand ?? null)
-    expect(view.manualBridgeCommand).toBe('npm i -g @open-pencil/mcp@1.0.0')
+    expect(view.manualServerCommand).toBeNull()
   })
 
   test('offers the command of an agent without an adapter package to install by hand', () => {
@@ -271,19 +249,16 @@ describe('agentSetupView', () => {
     expect(windowsView.manualAgentCommand).toBe(agy.windowsInstallCommand ?? null)
   })
 
-  test('shows the commands after a failed installation', () => {
-    const view = agentSetupView(
-      claude,
-      agentState({ detected: needsAdapter, bridge: false, error: 'canvas-install' })
-    )
+  test('shows the command after a failed installation', () => {
+    const view = agentSetupView(claude, agentState({ detected: needsAdapter, error: 'install' }))
     expect(view.problem).toBe('install-failed')
-    expect(view.manualBridgeCommand).toBe('npm i -g @open-pencil/mcp@1.0.0')
+    expect(view.manualAgentCommand).toBe(claude.installCommand ?? null)
   })
 
   test('gives only instructions where agents cannot run', () => {
-    const view = agentSetupView(claude, agentState({ supported: false, bridge: false }))
+    const view = agentSetupView(claude, agentState({ supported: false }))
     expect(view.manualAgentCommand).toBe(claude.installCommand ?? null)
-    expect(view.manualBridgeCommand).toMatch(/@open-pencil\/mcp/)
+    expect(view.manualServerCommand).toBe(MCP_INSTALL_COMMAND)
   })
 })
 
@@ -311,31 +286,19 @@ describe('agent account in setup', () => {
 
   test("shows whether a signed-in agent reached OpenPencil's tools", () => {
     const signedIn = { kind: 'account' as const, label: 'Claude Max' }
-    const toolsOf = (overrides: Partial<AgentAccount>, setup: Partial<AgentSetupState> = {}) =>
+    const toolsOf = (overrides: Partial<AgentAccount>) =>
       agentSetupView(
         claude,
-        agentState({
-          detected: installed,
-          account: account({ status: signedIn, ...overrides }),
-          ...setup
-        })
+        agentState({ detected: installed, account: account({ status: signedIn, ...overrides }) })
       ).account?.tools
     const unreachable = { tools: { connected: false, reason: 'failed to start' } } as const
-    const tools = (
-      state: AgentToolsView['state'],
-      fix: AgentToolsView['fix'],
-      reason: string | null
-    ): AgentToolsView => ({ state, fix, reason })
-    expect(toolsOf({ tools: { connected: true } })).toEqual(tools('connected', null, null))
-    expect(toolsOf(unreachable)).toEqual(tools('unreachable', null, 'failed to start'))
-    // The MCP server's row explains a missing or outdated server; the agent's error repeats it.
-    expect(toolsOf(unreachable, { bridgeOutdated: true })).toEqual(
-      tools('unreachable', 'update-mcp', null)
-    )
-    expect(toolsOf(unreachable, { bridge: false })).toEqual(
-      tools('unreachable', 'install-mcp', null)
-    )
-    expect(toolsOf({ checking: true })).toEqual(tools('checking', null, null))
+    const tools = (state: AgentToolsView['state'], reason: string | null): AgentToolsView => ({
+      state,
+      reason
+    })
+    expect(toolsOf({ tools: { connected: true } })).toEqual(tools('connected', null))
+    expect(toolsOf(unreachable)).toEqual(tools('unreachable', 'failed to start'))
+    expect(toolsOf({ checking: true })).toEqual(tools('checking', null))
     // An older MCP server cannot tell, and a signed-out agent has no sessions to check.
     expect(toolsOf({ tools: { connected: null } })).toBeNull()
     expect(
@@ -437,7 +400,7 @@ describe('agent account in setup', () => {
 })
 
 describe('piSetupView', () => {
-  test('is ready with a matching companion and MCP server', () => {
+  test('is ready with a matching companion', () => {
     const view = piSetupView(piState())
     expect(view.companion).toMatchObject({ ready: true, action: null })
     expect(view.problem).toBeNull()
@@ -450,6 +413,14 @@ describe('piSetupView', () => {
     const view = piSetupView(piState(missing))
     expect(view.problem).toBe('needs-npm')
     expect(view.manualCommands).toEqual(['npm i -g @open-pencil/harness@1.0.0'])
+  })
+
+  test('adds the MCP server command only where the app cannot start programs', () => {
+    const view = piSetupView(piState({ supported: false, companion: false, npm: false }))
+    expect(view.manualCommands).toEqual([
+      'npm i -g @open-pencil/harness@1.0.0',
+      MCP_INSTALL_COMMAND
+    ])
   })
 
   test('reports a failed companion installation, which the agent panel ignores', () => {
@@ -495,106 +466,5 @@ describe('usePiSetup', () => {
         useAgentSetup(discovery, async () => null)
       ).state.value
     ).toBeUndefined()
-  })
-})
-
-function mcpServerState(overrides: Partial<MCPServerSetupState> = {}): MCPServerSetupState {
-  return {
-    supported: true,
-    checked: true,
-    bridge: false,
-    bridgeOutdated: false,
-    bridgeCommand: 'bun add -g @open-pencil/mcp@0.0.0-test',
-    npm: true,
-    installingBridge: false,
-    error: null,
-    ...overrides
-  }
-}
-
-describe('mcpServerSetupView', () => {
-  test('installs or updates the MCP server with one click when npm is available', () => {
-    const missing = mcpServerSetupView(mcpServerState())
-    expect(missing.bridge.action).toBe('install')
-    expect(missing.manualCommand).toBeNull()
-    expect(missing.problem).toBeNull()
-    const outdated = mcpServerState({ bridge: true, bridgeOutdated: true })
-    expect(mcpServerSetupView(outdated).bridge.action).toBe('update')
-  })
-
-  test('falls back to the command by hand without npm, after a check', () => {
-    expect(mcpServerSetupView(mcpServerState({ npm: false, checked: false })).manualCommand).toBe(
-      null
-    )
-    const view = mcpServerSetupView(mcpServerState({ npm: false }))
-    expect(view.bridge.action).toBeNull()
-    expect(view.problem).toBe('needs-npm')
-    expect(view.manualCommand).toBe('bun add -g @open-pencil/mcp@0.0.0-test')
-  })
-
-  test('keeps the retry and adds the command by hand after a failed installation', () => {
-    const view = mcpServerSetupView(mcpServerState({ error: 'canvas-install' }))
-    expect(view.bridge.action).toBe('install')
-    expect(view.problem).toBe('install-failed')
-    expect(view.manualCommand).not.toBeNull()
-  })
-
-  test('offers the update one click can make with Bun, even without npm', () => {
-    const view = mcpServerSetupView(
-      mcpServerState({ bridge: true, bridgeOutdated: true, npm: false, bridgeInstallable: true })
-    )
-    expect(view.bridge.action).toBe('update')
-    expect(view.problem).toBeNull()
-    expect(view.manualCommand).toBeNull()
-  })
-
-  test('asks for administrator rights instead of a one-click install npm cannot finish', () => {
-    const view = mcpServerSetupView(
-      mcpServerState({ bridgeNeedsAdmin: true, bridgeCommand: 'sudo npm i -g x' })
-    )
-    expect(view.bridge.action).toBeNull()
-    expect(view.problem).toBe('needs-admin')
-    expect(view.manualCommand).toBe('sudo npm i -g x')
-  })
-
-  test('gives only the command where the app cannot install', () => {
-    const view = mcpServerSetupView(mcpServerState({ supported: false }))
-    expect(view.bridge.action).toBeNull()
-    expect(view.manualCommand).toBe(MCP_INSTALL_COMMAND)
-    // Nothing to install with, so no npm problem to report.
-    expect(view.problem).toBeNull()
-  })
-})
-
-describe('useMCPServerSetup', () => {
-  test('checks while active, then installs and restarts the server with one click', async () => {
-    let installed = false
-    const installBridge = mock(async () => {
-      installed = true
-    })
-    const restartBridge = mock(async () => undefined)
-    const discovery = createAgentDiscovery({
-      enabled: true,
-      lookup: async (): Promise<AgentLookup> => ({
-        ...lookup('npm', ...(installed ? ['openpencil-mcp-http'] : [])),
-        versions: installed ? { '@open-pencil/mcp': '0.0.0-test' } : {}
-      }),
-      install: async () => undefined,
-      installBridge,
-      restartBridge
-    })
-    const active = ref(false)
-    const server = useMCPServerSetup(active, discovery)
-    expect(server.state.value.checked).toBe(false)
-
-    active.value = true
-    await nextTick()
-    await discovery.refresh()
-    expect(mcpServerSetupView(server.state.value).bridge.action).toBe('install')
-
-    await server.install()
-    expect(installBridge).toHaveBeenCalledTimes(1)
-    expect(restartBridge).toHaveBeenCalledTimes(1)
-    expect(mcpServerSetupView(server.state.value).bridge.ready).toBe(true)
   })
 })

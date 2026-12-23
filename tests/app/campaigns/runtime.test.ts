@@ -15,6 +15,7 @@ import {
   promptedThisLaunch,
   startCampaignClock
 } from '@/app/campaigns'
+import { campaignContent } from '@/app/campaigns/schedule'
 import { receiveCampaigns } from '@/app/campaigns/served'
 import { appPreferences, DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'
 
@@ -61,7 +62,7 @@ describe('campaigns in the app', () => {
     expect(await promptAt(shown + 14 * DAY, [offer])).toBe('try-cloud')
 
     const acted = shown + 14 * DAY
-    actOnCampaign(offer, 'prompt', offer.content.en, acted)
+    actOnCampaign(offer, 'prompt', campaignContent(offer, 'en'), acted)
     expect(promptCampaign.value).toBeNull()
     expect(await promptAt(acted + 364 * DAY, [offer])).toBeNull()
     expect(await promptAt(acted + 365 * DAY, [offer])).toBe('try-cloud')

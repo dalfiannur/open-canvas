@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*"
+    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "valibot": "^1.5.0"
   }
 }

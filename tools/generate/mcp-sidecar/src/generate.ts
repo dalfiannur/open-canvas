@@ -14,6 +14,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { parseArgs } from 'node:util'
 
+import * as v from 'valibot'
+
 import { bundledNotices } from '#vite-config/third-party-notices'
 
 import { resolveWorkspaceRoot, runCommand } from '@open-pencil/package-artifacts-tools'
@@ -21,6 +23,11 @@ import { resolveWorkspaceRoot, runCommand } from '@open-pencil/package-artifacts
 const root = await resolveWorkspaceRoot(import.meta.dir)
 const binaries = join(root, 'desktop/binaries')
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000
+
+/** What the npm registry says about one published version. */
+const releaseSchema = v.object({
+  dist: v.object({ tarball: v.pipe(v.string(), v.url()), integrity: v.string() })
+})
 
 /** The npm package of the Bun runtime for each Rust target; x64 ones run without AVX2. */
 const RUNTIMES: Record<string, string> = {
@@ -80,27 +87,42 @@ async function bundleServer(outdir: string): Promise<string[]> {
   return Object.keys(result.metafile?.inputs ?? {})
 }
 
+async function download(url: string): Promise<Response> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) })
+  if (!response.ok) throw new Error(`${url} answered ${response.status}`)
+  return response
+}
+
 /**
- * Fetches the official runtime of this Bun's version for `name` from npm, which verifies it; this
- * machine's own `bun` may be a distribution's, linked against its libraries.
+ * Fetches the official runtime of this Bun's version for `name` from npm, checked against the
+ * registry's digest; this machine's own `bun` may be a distribution's, linked against its
+ * libraries. A runtime already fetched for this version is kept.
  */
 async function fetchRuntime(name: string, outfile: string, windows: boolean): Promise<void> {
+  const spec = `@oven/${name}@${Bun.version}`
+  const stamp = `${outfile}.version`
+  if ((await Bun.file(outfile).exists()) && (await Bun.file(stamp).exists())) {
+    if ((await Bun.file(stamp).text()) === spec) return
+  }
+
+  const metadata = await download(`https://registry.npmjs.org/@oven/${name}/${Bun.version}`)
+  const { dist } = v.parse(releaseSchema, await metadata.json())
+  const tarball = await (await download(dist.tarball)).arrayBuffer()
+  const digest = new Bun.CryptoHasher('sha512').update(tarball).digest('base64')
+  if (`sha512-${digest}` !== dist.integrity) throw new Error(`${spec} does not match its digest`)
+
   const scratch = await mkdtemp(join(tmpdir(), 'open-pencil-bun-'))
   try {
-    await runCommand({
-      command: 'npm',
-      args: ['pack', `@oven/${name}@${Bun.version}`, '--prefer-offline'],
-      cwd: scratch,
-      timeoutMs: DOWNLOAD_TIMEOUT_MS
-    })
+    await writeFile(join(scratch, 'runtime.tgz'), new Uint8Array(tarball))
     await runCommand({
       command: 'tar',
-      args: ['-xzf', `oven-${name}-${Bun.version}.tgz`],
+      args: ['-xzf', 'runtime.tgz'],
       cwd: scratch,
       timeoutMs: DOWNLOAD_TIMEOUT_MS
     })
     await copyFile(join(scratch, 'package/bin', windows ? 'bun.exe' : 'bun'), outfile)
     await chmod(outfile, 0o755)
+    await writeFile(stamp, spec)
   } finally {
     await rm(scratch, { recursive: true, force: true })
   }

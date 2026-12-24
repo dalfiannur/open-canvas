@@ -2,6 +2,8 @@
 //! from its consumption maps and paints (`extractBoundVariables` in
 //! `packages/fig/src/node-change/`).
 
+use std::collections::BTreeMap;
+
 use open_pencil_fig::model::{
     Effect, ExpressionFunction, NodeChange, VariableData, VariableDataMapEntry, VariableField,
     VariableResolvedDataType,
@@ -86,15 +88,15 @@ pub fn consumption_entries(record: &NodeChange) -> Vec<&VariableDataMapEntry> {
 }
 
 /// The layer field an entry binds, if a layer's table names it.
-fn entry_field(entry: &VariableDataMapEntry) -> Option<Field> {
+pub(super) fn entry_field(entry: &VariableDataMapEntry) -> Option<Field> {
     Field::from_kiwi(entry.variable_field.as_ref()?)
 }
 
 /// A constant times at most one variable, the only bindings the reader decodes exactly.
-struct Linear {
-    multiplier: f64,
+pub(super) struct Linear {
+    pub(super) multiplier: f64,
     /// The variable, by its GUID where the reference has one.
-    reference: Option<Option<Id>>,
+    pub(super) reference: Option<Option<Id>>,
 }
 
 impl Linear {
@@ -109,7 +111,7 @@ impl Linear {
 /// A binding's value as a constant times a variable: an alias, a number, a product of them, or
 /// an alias Figma turns into text or tests for visibility; `Err` for anything else
 /// (`linearVariableExpression`).
-fn linear(data: &VariableData, depth: usize) -> Result<Option<Linear>, ()> {
+pub(super) fn linear(data: &VariableData, depth: usize) -> Result<Option<Linear>, ()> {
     if depth > MAX_FORMULA_DEPTH {
         return Err(());
     }
@@ -172,7 +174,7 @@ fn linear(data: &VariableData, depth: usize) -> Result<Option<Linear>, ()> {
 }
 
 /// The variable a binding names by GUID, if it decodes to one.
-fn named_variable(data: &VariableData) -> Option<Id> {
+pub(super) fn named_variable(data: &VariableData) -> Option<Id> {
     linear(data, 0).ok()??.reference?
 }
 
@@ -189,7 +191,7 @@ fn entry_binding(entry: &VariableDataMapEntry) -> Option<Binding> {
 }
 
 /// The variable an alias of a paint names by GUID.
-fn alias_of(data: Option<&VariableData>) -> Option<Id> {
+pub(super) fn alias_of(data: Option<&VariableData>) -> Option<Id> {
     let alias = data?.value.as_ref()?.alias.as_ref()?;
     Some(id_of(alias.guid.as_ref()?))
 }
@@ -207,6 +209,70 @@ fn effect_variable(effect: &Effect, property: EffectProperty) -> Option<(Id, f64
     .as_deref()?;
     let linear = linear(data, 0).ok()??;
     Some((linear.reference??, linear.multiplier))
+}
+
+/// The variables a text range's style override binds its text fields to, by the scene's name
+/// for each field (`textRunVariableBindings`).
+pub fn text_run_bindings(style: &NodeChange) -> BTreeMap<&'static str, String> {
+    let mut bound = BTreeMap::new();
+    for entry in consumption_entries(style) {
+        let field = match entry.variable_field {
+            Some(VariableField::FontFamily) => "fontFamily",
+            Some(VariableField::FontStyle) => "fontStyle",
+            Some(VariableField::FontSize) => "fontSize",
+            Some(VariableField::LetterSpacing) => "letterSpacing",
+            Some(VariableField::LineHeight) => "lineHeight",
+            Some(VariableField::ParagraphSpacing) => "paragraphSpacing",
+            Some(VariableField::ParagraphIndent) => "paragraphIndent",
+            _ => continue,
+        };
+        if let Some(variable) = entry.variable_data.as_deref().and_then(named_variable) {
+            bound.insert(field, variable);
+        }
+    }
+    bound
+}
+
+/// The colour variables a range's own fills are bound to, by the path the scene names them
+/// under (`rangePaintBindings`).
+pub fn range_paint_bindings(style: &NodeChange) -> BTreeMap<String, String> {
+    style
+        .fill_paints()
+        .into_iter()
+        .flatten()
+        .enumerate()
+        .filter_map(|(index, paint)| {
+            let variable = alias_of(paint.color_var.as_deref())?;
+            Some((format!("fills/{index}/color"), variable))
+        })
+        .collect()
+}
+
+/// The variables a record binds its effects' properties to. Effects bind by their index among
+/// the effects the scene graph models; a shadow binds every property, any other effect its
+/// radius (`effectBindingsFromKiwi`).
+pub(super) fn effect_bindings(record: &NodeChange) -> Vec<Binding> {
+    let modeled = record
+        .effects()
+        .into_iter()
+        .flatten()
+        .filter(|effect| is_modeled_effect(effect.r#type.as_ref()));
+    let mut found = Vec::new();
+    for (index, effect) in modeled.enumerate() {
+        for property in EffectProperty::ALL {
+            if property != EffectProperty::Radius && !is_shadow(effect.r#type.as_ref()) {
+                continue;
+            }
+            if let Some((variable, multiplier)) = effect_variable(effect, property) {
+                found.push(Binding {
+                    target: Target::Effect { index, property },
+                    variable,
+                    multiplier,
+                });
+            }
+        }
+    }
+    found
 }
 
 /// The variables a record binds its fields, paints, and effects to. A later entry for a field
@@ -236,26 +302,8 @@ pub fn bindings(record: &NodeChange) -> Bindings {
             }
         }
     }
-    // Effects bind by their index among the effects the scene graph models; a shadow binds
-    // every property, any other effect its radius (`effectBindingsFromKiwi`).
-    let modeled = record
-        .effects()
-        .into_iter()
-        .flatten()
-        .filter(|effect| is_modeled_effect(effect.r#type.as_ref()));
-    for (index, effect) in modeled.enumerate() {
-        for property in EffectProperty::ALL {
-            if property != EffectProperty::Radius && !is_shadow(effect.r#type.as_ref()) {
-                continue;
-            }
-            if let Some((variable, multiplier)) = effect_variable(effect, property) {
-                bindings.set(Binding {
-                    target: Target::Effect { index, property },
-                    variable,
-                    multiplier,
-                });
-            }
-        }
+    for binding in effect_bindings(record) {
+        bindings.set(binding);
     }
     bindings
 }

@@ -4,15 +4,15 @@
 //! paragraphs, truncation, direction, and the size Figma laid its lines out at; and a `FigJam`
 //! shape's own settings. The TypeScript stays the reference, and
 //! `packages/fig/tests/crate/layers.test.ts` compares the two.
-//!
-//! Not yet ported: character style runs, paragraph styles, font variations and features, and the
-//! saved glyphs.
 
-use open_pencil_fig::model::{FontStyle, NodeChange, NodeType, Number, NumberUnits};
+use open_pencil_fig::model::{
+    FontName, FontStyle, NodeChange, NodeType, Number, NumberUnits, TextDecoration,
+};
 use serde::Serialize;
 
 use crate::paint::{Fill, convert_fills};
-use crate::records::{finite, kiwi_name, plugin_value};
+use crate::records::{finite, kiwi_name, plugin_direction};
+use crate::runs::{StyleRun, style_runs};
 
 /// A font a text without one is set in (`DEFAULT_FONT_FAMILY`).
 const DEFAULT_FONT_FAMILY: &str = "Inter";
@@ -143,6 +143,10 @@ pub struct TextSettings {
     pub paragraph_spacing: f64,
     pub paragraph_indent: f64,
     pub hanging_list: bool,
+    pub style_runs: Vec<StyleRun>,
+    pub text_paragraphs: Vec<ParagraphStyle>,
+    pub font_variations: Vec<FontVariation>,
+    pub font_features: Vec<FontFeature>,
     pub optical_size_from_font_size: bool,
     pub text_truncation: &'static str,
     pub text_direction: &'static str,
@@ -154,6 +158,185 @@ pub struct TextSettings {
     pub shape_user_height: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub shape_truncates: Option<bool>,
+}
+
+/// A paragraph's list and spacing, as `TextParagraphStyle` keeps them.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ParagraphStyle {
+    list_type: &'static str,
+    indentation: i32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    checked: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    list_spacing: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    paragraph_spacing: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    paragraph_indent: Option<f64>,
+}
+
+impl ParagraphStyle {
+    /// Whether it is a plain paragraph with nothing of its own, which a text keeps no entry for
+    /// at the end (`trimParagraphStyles`).
+    fn is_plain(&self) -> bool {
+        self.list_type == "NONE"
+            && self.indentation == 0
+            && self.list_spacing.is_none()
+            && self.paragraph_spacing.is_none()
+            && self.paragraph_indent.is_none()
+    }
+}
+
+/// The deepest a list item nests (`MAX_LIST_INDENTATION`).
+const MAX_LIST_INDENTATION: i32 = 5;
+
+/// A variable font axis and its value (`FontVariation`).
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct FontVariation {
+    axis: String,
+    value: f64,
+}
+
+/// An OpenType feature switched on or off (`FontFeature`).
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct FontFeature {
+    tag: String,
+    enabled: bool,
+}
+
+/// The paragraph styles a text stores in its lines, one per paragraph; a line's style id names
+/// an entry of the style override table that holds the paragraph's own spacing
+/// (`importParagraphStyles`).
+fn paragraph_styles(record: &NodeChange) -> Vec<ParagraphStyle> {
+    let Some(text) = record.text_data() else {
+        return Vec::new();
+    };
+    let Some(lines) = text.lines.as_ref() else {
+        return Vec::new();
+    };
+    let overrides = text.style_override_table.as_deref().unwrap_or_default();
+    let mut styles: Vec<ParagraphStyle> = lines
+        .iter()
+        .map(|line| {
+            let list_type = match line.line_type.as_ref().map(kiwi_name).as_deref() {
+                Some("ORDERED_LIST") => "ORDERED",
+                Some("UNORDERED_LIST") => "UNORDERED",
+                Some("CHECKLIST") => "CHECKLIST",
+                _ => "NONE",
+            };
+            let indentation = line.indentation_level.unwrap_or(0);
+            // A list item nests 1-5 deep; plain paragraphs keep the level the file stores.
+            let indentation = if list_type == "NONE" {
+                indentation
+            } else {
+                indentation.clamp(1, MAX_LIST_INDENTATION)
+            };
+            // A later entry with the same id replaces an earlier one.
+            let own = line.style_id.filter(|id| *id != 0).and_then(|id| {
+                overrides
+                    .iter()
+                    .rfind(|style| style.style_id().map(i64::from) == Some(i64::from(id)))
+            });
+            ParagraphStyle {
+                list_type,
+                indentation,
+                checked: (list_type == "CHECKLIST" && line.is_line_checked == Some(true))
+                    .then_some(true),
+                list_spacing: own.and_then(NodeChange::list_spacing),
+                paragraph_spacing: own.and_then(NodeChange::paragraph_spacing),
+                paragraph_indent: own.and_then(NodeChange::paragraph_indent),
+            }
+        })
+        .collect();
+    while styles.last().is_some_and(ParagraphStyle::is_plain) {
+        styles.pop();
+    }
+    styles
+}
+
+/// The variable font axes a record sets; an axis is named by its tag's four letters, or by its
+/// name where it has no tag (`convertFontVariations`).
+pub(crate) fn font_variations(record: &NodeChange) -> Vec<FontVariation> {
+    record
+        .font_variations()
+        .into_iter()
+        .flatten()
+        .filter_map(|variation| {
+            let value = variation.value?;
+            let axis = match variation.axis_tag {
+                Some(tag) => tag.to_be_bytes().map(char::from).iter().collect(),
+                None => variation.axis_name.clone().unwrap_or_default(),
+            };
+            (!axis.is_empty()).then_some(FontVariation { axis, value })
+        })
+        .collect()
+}
+
+/// The OpenType tag each boolean field of a record switches.
+type BooleanField = fn(&NodeChange) -> Option<bool>;
+
+const BOOLEAN_FEATURES: &[(&str, BooleanField)] = &[
+    ("LIGA", NodeChange::font_variant_common_ligatures),
+    ("CALT", NodeChange::font_variant_contextual_ligatures),
+    ("DLIG", NodeChange::font_variant_discretionary_ligatures),
+    ("HLIG", NodeChange::font_variant_historical_ligatures),
+    ("ORDN", NodeChange::font_variant_ordinal),
+    ("ZERO", NodeChange::font_variant_slashed_zero),
+];
+
+/// The tags an enum field's value switches on.
+fn enum_feature_tags(name: &str) -> &'static [&'static str] {
+    match name {
+        "LINING" => &["LNUM"],
+        "OLDSTYLE" => &["ONUM"],
+        "PROPORTIONAL" => &["PNUM"],
+        "TABULAR" => &["TNUM"],
+        "DIAGONAL" => &["FRAC"],
+        "STACKED" => &["AFRC"],
+        "SMALL" => &["SMCP"],
+        "PETITE" => &["PCAP"],
+        "ALL_SMALL" => &["SMCP", "C2SC"],
+        "ALL_PETITE" => &["PCAP", "C2PC"],
+        "UNICASE" => &["UNIC"],
+        "TITLING" => &["TITL"],
+        _ => &[],
+    }
+}
+
+/// The OpenType features a record switches on and off, each tag once, the first saying how
+/// (`convertFontFeatures`).
+pub(crate) fn font_features(record: &NodeChange) -> Vec<FontFeature> {
+    let mut features: Vec<FontFeature> = Vec::new();
+    let mut add = |tag: &str, enabled: bool| {
+        let tag = tag.to_uppercase();
+        if !features.iter().any(|feature| feature.tag == tag) {
+            features.push(FontFeature { tag, enabled });
+        }
+    };
+    for (tag, field) in BOOLEAN_FEATURES {
+        if let Some(enabled) = field(record) {
+            add(tag, enabled);
+        }
+    }
+    let names = [
+        record.font_variant_numeric_figure().map(kiwi_name),
+        record.font_variant_numeric_spacing().map(kiwi_name),
+        record.font_variant_numeric_fraction().map(kiwi_name),
+        record.font_variant_caps().map(kiwi_name),
+    ];
+    for name in names.iter().flatten() {
+        for tag in enum_feature_tags(name) {
+            add(tag, true);
+        }
+    }
+    for tag in record.toggled_on_ot_features().into_iter().flatten() {
+        add(&kiwi_name(tag), true);
+    }
+    for tag in record.toggled_off_ot_features().into_iter().flatten() {
+        add(&kiwi_name(tag), false);
+    }
+    features
 }
 
 /// A style's name lowercased with the first word for a slant removed and everything but letters
@@ -221,10 +404,7 @@ fn parse_font_style(style: &str) -> (f64, bool) {
 
 /// The weight and slant of the face the text's font names, as Figma saved them beside its glyphs;
 /// the name's own words where the file saved no glyphs (`savedFace`).
-fn saved_face(record: &NodeChange) -> (f64, bool) {
-    let Some(font) = record.font_name() else {
-        return (REGULAR_WEIGHT, false);
-    };
+pub(crate) fn saved_face(record: &NodeChange, font: &FontName) -> (f64, bool) {
     let saved = record
         .derived_text_data()
         .and_then(|derived| derived.font_meta_data.as_ref())
@@ -248,7 +428,7 @@ fn is_auto_line_height(height: &Number) -> bool {
 }
 
 /// A line height as the scene keeps it (`convertLineHeight`).
-fn line_height_of(height: &Number) -> Option<TextLength> {
+pub(crate) fn line_height_of(height: &Number) -> Option<TextLength> {
     if is_auto_line_height(height) {
         return None;
     }
@@ -309,23 +489,21 @@ fn imported_line_height(record: &NodeChange) -> Option<TextLength> {
     line_height_of(height)
 }
 
-fn letter_spacing(record: &NodeChange) -> TextLength {
-    record.letter_spacing().map_or_else(
-        || percent(0.0),
-        |spacing| {
-            if spacing.units == NumberUnits::Pixels {
-                pixels(spacing.value)
-            } else {
-                percent(spacing.value)
-            }
-        },
-    )
+/// A letter spacing as the scene keeps it, in pixels or a percent of the font size
+/// (`convertLetterSpacing`).
+pub(crate) fn letter_spacing_of(spacing: &Number) -> TextLength {
+    if spacing.units == NumberUnits::Pixels {
+        pixels(spacing.value)
+    } else {
+        percent(spacing.value)
+    }
 }
 
-fn text_decoration(record: &NodeChange) -> &'static str {
-    match record.text_decoration().map(kiwi_name).as_deref() {
-        Some("UNDERLINE") => "UNDERLINE",
-        Some("STRIKETHROUGH") => "STRIKETHROUGH",
+/// A decoration as the scene names it (`mapTextDecoration`).
+pub(crate) fn decoration_name(decoration: &TextDecoration) -> &'static str {
+    match kiwi_name(decoration).as_str() {
+        "UNDERLINE" => "UNDERLINE",
+        "STRIKETHROUGH" => "STRIKETHROUGH",
         _ => "NONE",
     }
 }
@@ -356,14 +534,6 @@ fn saved_lines_height(record: &NodeChange) -> Option<f64> {
     Some(bottom - top)
 }
 
-fn direction(record: &NodeChange) -> &'static str {
-    match plugin_value(record, "textDirection") {
-        Some("LTR") => "LTR",
-        Some("RTL") => "RTL",
-        _ => "AUTO",
-    }
-}
-
 /// A size a record gives, or 0 (unset) when it is missing, negative or not a finite number
 /// (`givenSize`).
 fn given_size(value: Option<f64>) -> f64 {
@@ -392,7 +562,9 @@ pub fn derived_text_size(record: &NodeChange) -> Option<(f64, f64)> {
 /// The text settings a record gives its layer.
 #[must_use]
 pub fn text_settings(record: &NodeChange) -> TextSettings {
-    let (font_weight, italic) = saved_face(record);
+    let (font_weight, italic) = record
+        .font_name()
+        .map_or((REGULAR_WEIGHT, false), |font| saved_face(record, font));
     let is_shape = record.r#type() == Some(&NodeType::ShapeWithText);
     TextSettings {
         text: record
@@ -415,7 +587,7 @@ pub fn text_settings(record: &NodeChange) -> TextSettings {
         text_align_vertical: name_or(record.text_align_vertical(), "TOP"),
         text_auto_resize: name_or(record.text_auto_resize(), "NONE"),
         text_case: name_or(record.text_case(), "ORIGINAL"),
-        text_decoration: text_decoration(record),
+        text_decoration: record.text_decoration().map_or("NONE", decoration_name),
         text_decoration_style: name_or(record.text_decoration_style(), "SOLID"),
         text_decoration_thickness: record.text_decoration_thickness().map(|size| size.value),
         text_decoration_fills: convert_fills(record.text_decoration_fill_paints()),
@@ -423,19 +595,25 @@ pub fn text_settings(record: &NodeChange) -> TextSettings {
         text_underline_offset: record.text_underline_offset().map(|offset| offset.value),
         leading_trim: name_or(record.leading_trim(), "NONE"),
         line_height: imported_line_height(record),
-        letter_spacing: letter_spacing(record),
+        letter_spacing: record
+            .letter_spacing()
+            .map_or_else(|| percent(0.0), letter_spacing_of),
         max_lines: record.max_lines(),
         list_spacing: finite(record.list_spacing()).unwrap_or(0.0),
         paragraph_spacing: finite(record.paragraph_spacing()).unwrap_or(0.0),
         paragraph_indent: finite(record.paragraph_indent()).unwrap_or(0.0),
         hanging_list: record.hanging_list().unwrap_or(false),
+        style_runs: style_runs(record),
+        text_paragraphs: paragraph_styles(record),
+        font_variations: font_variations(record),
+        font_features: font_features(record),
         optical_size_from_font_size: record.detach_optical_size_from_font_size() != Some(true),
         text_truncation: if record.text_truncation().map(kiwi_name).as_deref() == Some("ENDING") {
             "ENDING"
         } else {
             "DISABLED"
         },
-        text_direction: direction(record),
+        text_direction: plugin_direction(record, "textDirection"),
         derived_text_height: if sizes_to_lines(record) {
             None
         } else {

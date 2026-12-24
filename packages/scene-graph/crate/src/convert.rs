@@ -7,19 +7,26 @@
 //! A saved number that is not finite is left out, so a layer takes the field's default, as the
 //! TypeScript reader leaves it out before converting a record (`withFiniteNumbers`).
 
+use std::collections::BTreeMap;
+
 use open_pencil_fig::Document;
 use open_pencil_fig::model::{NodeChange, NodeType, OptionalVector, Paint};
 use serde::Serialize;
 
+use crate::bindings::{binding_scales, bound_variables};
 use crate::component::{ComponentSettings, component_settings};
+use crate::glyphs::{Glyph, derived_glyphs};
 use crate::grids::{Grids, grids};
 use crate::layout::{StackLayout, Styling, stack_layout, styling};
 use crate::metadata::{Metadata, metadata};
+use crate::motion::{Timeline, timeline};
 use crate::paint::{
     Fill, LayerEffect, Stroke, StrokeStyle, convert_effects, convert_fills, convert_strokes,
 };
 use crate::placement::{Placement, node_type, placement};
 use crate::records::finite;
+use crate::relative::{RelativeSizes, relative_sizes};
+use crate::source::{Source, source};
 use crate::text::{TextSettings, derived_text_size, text_settings};
 use crate::vector::{
     ArcData, GeometryPath, Network, align_winding_rules, arc_data, geometry_paths, stroke_join,
@@ -112,7 +119,15 @@ pub struct LayerSettings {
     pub metadata: Metadata,
     #[serde(flatten)]
     pub text: TextSettings,
+    #[serde(flatten)]
+    pub relative: RelativeSizes,
+    pub timeline: Option<Timeline>,
+    pub source: Source,
+    pub bound_variables: BTreeMap<String, String>,
+    pub variable_assignment_scales: BTreeMap<String, f64>,
+    pub variable_binding_scales: BTreeMap<String, f64>,
     pub derived_layout: Option<DerivedLayout>,
+    pub derived_text_glyphs: Vec<Glyph>,
     pub fills: Vec<Fill>,
     pub strokes: Vec<Stroke>,
     pub vector_network: Option<Network>,
@@ -287,7 +302,15 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
         grids: grids(record),
         metadata: metadata(record),
         text: text_settings(record),
+        relative: relative_sizes(record),
+        timeline: timeline(record),
+        source: source(record),
+        bound_variables: bound_variables(record),
+        // Only a layer in a scaled instance has any, which a record's own conversion never does.
+        variable_assignment_scales: BTreeMap::new(),
+        variable_binding_scales: binding_scales(record),
         derived_layout,
+        derived_text_glyphs: derived_glyphs(record, document),
         fills: convert_fills(record.fill_paints()),
         effects: convert_effects(record.effects()),
         opacity: finite(record.opacity()).unwrap_or(1.0),

@@ -7,7 +7,7 @@
 use open_pencil_fig::model::{NodeChange, StyleId};
 use serde::Serialize;
 
-use crate::records::{finite, id_of, kiwi_name};
+use crate::records::{finite, id_of, is_unset_guid, kiwi_name, plugin_direction};
 
 /// The `stackLayoutVersion` from which a frame is never smaller than its padding
 /// (`PADDING_HOLDS_SIZE_LAYOUT_VERSION`).
@@ -37,6 +37,7 @@ pub struct StackLayout {
     pub item_reverse_z_index: bool,
     pub strokes_included_in_layout: bool,
     pub shrinks_past_padding: bool,
+    pub layout_direction: &'static str,
 }
 
 /// The shared styles a layer follows, the kind of style it is, and where it was deleted from.
@@ -172,14 +173,15 @@ pub fn stack_layout(record: &NodeChange) -> StackLayout {
         strokes_included_in_layout: record.borders_take_space().unwrap_or(false),
         shrinks_past_padding: is_stack
             && record.stack_layout_version().unwrap_or(0) < PADDING_HOLDS_SIZE_LAYOUT_VERSION,
+        layout_direction: plugin_direction(record, "layoutDirection"),
     }
 }
 
 /// The layer a style reference names, unless it names none (`styleRefId`); Figma's unset GUID
 /// is none.
-fn style_ref(style: Option<&StyleId>) -> Option<String> {
+pub(crate) fn style_ref(style: Option<&StyleId>) -> Option<String> {
     let guid = style?.guid.as_ref()?;
-    ((guid.session_id, guid.local_id) != (u32::MAX, u32::MAX)).then(|| id_of(guid))
+    (!is_unset_guid(guid)).then(|| id_of(guid))
 }
 
 fn shared_style_type(record: &NodeChange) -> Option<&'static str> {

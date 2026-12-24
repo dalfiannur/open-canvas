@@ -10,8 +10,10 @@ mod layers;
 mod locked_ratio;
 mod passes;
 mod read;
+mod saved;
 
 pub use apply::apply;
 pub use fields::{EffectProperty, Field, PaintList, Target};
 pub use passes::{BoundValue, LayerValues, bound_values};
-pub use read::{Binding, bindings};
+pub use read::{Binding, bindings, range_paint_bindings, text_run_bindings};
+pub use saved::{binding_scales, bound_variables};

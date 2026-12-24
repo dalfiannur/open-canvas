@@ -188,24 +188,25 @@ fn entry_binding(entry: &VariableDataMapEntry) -> Option<Binding> {
     })
 }
 
-/// The variable an alias of a paint or an effect names by GUID.
+/// The variable an alias of a paint names by GUID.
 fn alias_of(data: Option<&VariableData>) -> Option<Id> {
     let alias = data?.value.as_ref()?.alias.as_ref()?;
     Some(id_of(alias.guid.as_ref()?))
 }
 
-/// The alias of an effect's property.
-fn effect_variable(effect: &Effect, property: EffectProperty) -> Option<Id> {
-    alias_of(
-        match property {
-            EffectProperty::Color => &effect.color_var,
-            EffectProperty::Radius => &effect.radius_var,
-            EffectProperty::Spread => &effect.spread_var,
-            EffectProperty::OffsetX => &effect.x_var,
-            EffectProperty::OffsetY => &effect.y_var,
-        }
-        .as_deref(),
-    )
+/// The variable an effect's property binds, with the constant it is multiplied by
+/// (`effectVariableBinding`).
+fn effect_variable(effect: &Effect, property: EffectProperty) -> Option<(Id, f64)> {
+    let data = match property {
+        EffectProperty::Color => &effect.color_var,
+        EffectProperty::Radius => &effect.radius_var,
+        EffectProperty::Spread => &effect.spread_var,
+        EffectProperty::OffsetX => &effect.x_var,
+        EffectProperty::OffsetY => &effect.y_var,
+    }
+    .as_deref()?;
+    let linear = linear(data, 0).ok()??;
+    Some((linear.reference??, linear.multiplier))
 }
 
 /// The variables a record binds its fields, paints, and effects to. A later entry for a field
@@ -247,11 +248,11 @@ pub fn bindings(record: &NodeChange) -> Bindings {
             if property != EffectProperty::Radius && !is_shadow(effect.r#type.as_ref()) {
                 continue;
             }
-            if let Some(variable) = effect_variable(effect, property) {
+            if let Some((variable, multiplier)) = effect_variable(effect, property) {
                 bindings.set(Binding {
                     target: Target::Effect { index, property },
                     variable,
-                    multiplier: 1.0,
+                    multiplier,
                 });
             }
         }

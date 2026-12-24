@@ -12,6 +12,7 @@ import {
   readBindingsWithCrate,
   readerBindings
 } from '#fig-tests/helpers/scene-graph-crate/bindings'
+import { layerDifferences } from '#fig-tests/helpers/scene-graph-crate/layers'
 import {
   readerVariables,
   readVariablesWithCrate,
@@ -31,11 +32,12 @@ import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
 type Input = { records: NodeChange[] } | { file: Uint8Array }
 
 /**
- * A read of a page, a component, or an instance; of a document's variables; or of what its
- * layers take from the variables they bind, once materialized.
+ * A read of a page, a component, or an instance; of a document's variables; of what its layers
+ * take from the variables they bind, once materialized; or of the settings its layers' records
+ * convert to.
  */
-type Kind = 'page' | 'component' | 'instance' | 'variables' | 'bindings'
-type LayerKind = Exclude<Kind, 'variables' | 'bindings'>
+type Kind = 'page' | 'component' | 'instance' | 'variables' | 'bindings' | 'layers'
+type LayerKind = Exclude<Kind, 'variables' | 'bindings' | 'layers'>
 
 interface Read {
   input: Input
@@ -167,10 +169,12 @@ spyOn(variablesModule, 'materializeVariableResources').mockImplementation(
 
 spyOn(materializeModule, 'materializeDocument').mockImplementation((records, ...rest) => {
   capture(snapshot(records), 'bindings', 'document')
+  capture(snapshot(records), 'layers', 'document')
   return materialize.materializeDocument(records, ...rest)
 })
 spyOn(materializeModule, 'materializeFigArchive').mockImplementation((bytes, options) => {
   capture(() => ({ file: new Uint8Array(bytes.slice(0)) }), 'bindings', 'archive')
+  capture(() => ({ file: new Uint8Array(bytes.slice(0)) }), 'layers', 'archive')
   return materialize.materializeFigArchive(bytes, options)
 })
 
@@ -237,6 +241,7 @@ async function compare({ kind, id, at, input }: Read): Promise<ShadowResult> {
   }
   if (kind === 'variables') return compareVariables(file, result)
   if (kind === 'bindings') return compareBindings(file, result)
+  if (kind === 'layers') return compareLayerSettings(file, result)
   let expected: InstanceOccurrence
   try {
     expected = readerRead(file, kind, id)
@@ -300,6 +305,20 @@ async function compareBindings(
     return result('different', differences.slice(0, REPORTED).join('\n'), compared)
   } catch (cause) {
     return result('different', `crate: ${String(cause)}`)
+  }
+}
+
+/** What each layer's record converts to, as the reader's converter and the crate give it. */
+async function compareLayerSettings(
+  file: Uint8Array,
+  result: (outcome: ShadowResult['outcome'], detail?: string, values?: number) => ShadowResult
+): Promise<ShadowResult> {
+  try {
+    const { compared, differences } = await layerDifferences(file)
+    if (!differences.length) return result('same', undefined, compared)
+    return result('different', differences.slice(0, REPORTED).join('\n'), compared)
+  } catch (cause) {
+    return result('skipped', `reader: ${String(cause)}`)
   }
 }
 

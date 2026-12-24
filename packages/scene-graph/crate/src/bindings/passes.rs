@@ -197,7 +197,10 @@ impl Context<'_> {
                 (EffectProperty::Color, Some(Literal::Color(color))) => BoundValue::Color(color),
                 (EffectProperty::Color, _) | (_, None) => continue,
                 (_, Some(Literal::Number(length))) => {
-                    let length = scaled_through(length, &layer.scales);
+                    // The binding's constant, less the scale Figma saved into it, comes first,
+                    // then each instance's scale.
+                    let unit = effect_unit(binding.multiplier, layer.effects_scale);
+                    let length = scaled_through(scaled_length(length, unit), &layer.scales);
                     if !length.is_finite() {
                         continue;
                     }
@@ -242,6 +245,17 @@ impl Context<'_> {
                 _ => {}
             }
         }
+    }
+}
+
+/// An effect binding's constant with the instance scale a file saved into it divided out; a
+/// constant of one is no unit (`effectBindingScales`).
+fn effect_unit(multiplier: f64, saved_scale: Option<f64>) -> f64 {
+    let unit = multiplier / saved_scale.unwrap_or(1.0);
+    if (unit - 1.0).abs() <= 1e-6 {
+        1.0
+    } else {
+        unit
     }
 }
 

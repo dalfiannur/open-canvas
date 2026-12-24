@@ -1,0 +1,78 @@
+import { flatten, LENIENT } from '#fig-tests/helpers/fig-crate'
+import { createArchiveDocumentReader } from '#fig/document/read'
+import { nodeChangeToProps } from '#fig/node-change/convert'
+import { isEqual } from 'es-toolkit'
+import * as v from 'valibot'
+
+import { difference, readWithCrate } from './crate'
+
+/** Each page's layers in depth-first order, with the settings their records give them. */
+export const crateLayersSchema = v.object({
+  pages: v.array(
+    v.object({
+      id: v.string(),
+      layers: v.array(
+        v.object({
+          name: v.nullable(v.string()),
+          settings: v.record(v.string(), v.unknown())
+        })
+      )
+    })
+  )
+})
+export type CrateLayers = v.InferOutput<typeof crateLayersSchema>
+
+/** What the scene graph crate converts each layer's record to. */
+export function readLayersWithCrate(file: Uint8Array): Promise<CrateLayers> {
+  return readWithCrate(file, 'read_layers', crateLayersSchema)
+}
+
+/** The scene node properties the TypeScript converter gives each layer of the pages, by page. */
+export function readerLayers(file: Uint8Array, pageIds: readonly string[]) {
+  const { reader, blobs } = createArchiveDocumentReader(new Uint8Array(file).buffer, new Set())
+  return pageIds.map((id) => ({
+    id,
+    layers: flatten(reader.selectPages(new Set([id])).readPage(id, LENIENT)).map(({ layer }) => ({
+      name: layer.properties.name ?? null,
+      props: nodeChangeToProps(layer.properties, blobs, 'occurrence') as Record<string, unknown>
+    }))
+  }))
+}
+
+/**
+ * Where the crate's settings differ from the converter's properties for the same layers, and how
+ * many values were compared. The crate's pages are those the reader makes, in the same order.
+ */
+export async function layerDifferences(
+  file: Uint8Array
+): Promise<{ compared: number; differences: string[] }> {
+  const crate = await readLayersWithCrate(file)
+  const reader = readerLayers(
+    file,
+    crate.pages.map((page) => page.id)
+  )
+  const differences: string[] = []
+  let compared = 0
+  for (const [at, page] of crate.pages.entries()) {
+    const theirs = reader[at].layers
+    if (theirs.length !== page.layers.length) {
+      differences.push(
+        `page ${page.id}: reader ${theirs.length} layers, crate ${page.layers.length}`
+      )
+      continue
+    }
+    for (const [index, layer] of page.layers.entries()) {
+      const { name, props } = theirs[index]
+      if (layer.name !== null && layer.name !== name) {
+        differences.push(`page ${page.id} layer ${index}: reader ${name}, crate ${layer.name}`)
+        break
+      }
+      for (const [key, value] of Object.entries(layer.settings)) {
+        compared++
+        if (!isEqual(props[key], value))
+          differences.push(difference(`${name} ${key}`, props[key], value))
+      }
+    }
+  }
+  return { compared, differences }
+}

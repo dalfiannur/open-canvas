@@ -8,6 +8,10 @@ import {
   MODES,
   nestedInstanceRecords
 } from '#fig-tests/helpers/bindings/locked-ratio'
+import {
+  scaledCardWithVariableShadow,
+  swappedInstanceBindingItsWidth
+} from '#fig-tests/helpers/bindings/scaled-effects'
 import { scaledInstanceBindingItsPadding } from '#fig-tests/helpers/bindings/scaled-instance'
 import { TEXT_PATH_DOCUMENTS } from '#fig-tests/helpers/bindings/text-path'
 import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
@@ -70,6 +74,22 @@ test.each(['component', 'inner override', 'outer override'] as const)(
 
 test('the scene graph crate scales what a scaled instance binds on itself as the reader does', async () => {
   await expectCrateBindsAsReader(scaledInstanceBindingItsPadding())
+})
+
+test.each([
+  { factor: 1, instanceWritesEffects: false },
+  { factor: 1, instanceWritesEffects: true },
+  { factor: 2, instanceWritesEffects: false },
+  { factor: 2, instanceWritesEffects: true }
+])(
+  'the scene graph crate scales a shadow bound as $factor × a variable in an instance as the reader does, own effects $instanceWritesEffects',
+  async ({ factor, instanceWritesEffects }) => {
+    await expectCrateBindsAsReader(scaledCardWithVariableShadow(factor, instanceWritesEffects))
+  }
+)
+
+test('the scene graph crate resizes a swapped instance by its binding, which its saved size does not pin, as the reader does', async () => {
+  await expectCrateBindsAsReader(swappedInstanceBindingItsWidth())
 })
 
 test.each(Object.entries(ALIAS_MODE_DOCUMENTS))(

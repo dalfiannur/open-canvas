@@ -6,7 +6,9 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use open_pencil_fig::Document;
-use open_pencil_fig::expand::{Expansion, Layer as Applied, OccurrenceId, Source, Step};
+use open_pencil_fig::expand::{
+    Expansion, Layer as Applied, OccurrenceFlags, OccurrenceId, Source, Step,
+};
 use open_pencil_fig::index::RecordId;
 use open_pencil_fig::model::{NodeChange, NodeField, NodeType};
 use open_pencil_fig::properties::{Properties, keeps};
@@ -29,6 +31,9 @@ pub(super) struct Layer {
     pub(super) record: Rc<NodeChange>,
     pub(super) parent: OccurrenceId,
     pub(super) instance: bool,
+    /// Whether a swap replaced the component its record names, which leaves the size the file
+    /// saved for it unpinned.
+    pub(super) swapped: bool,
     pub(super) text: bool,
     /// The modes the layer's own record sets, by collection.
     pub(super) modes: Vec<(Id, Id)>,
@@ -41,6 +46,10 @@ pub(super) struct Layer {
     pub(super) derived_size: bool,
     /// The scales of the instances it is inside, innermost first.
     pub(super) scales: Vec<f64>,
+    /// The instance scale Figma saved into the constants of the effects the layer writes itself,
+    /// which its effect bindings divide out; none where its effects come from its component
+    /// (`scaleSavedInOwnEffectBindings`).
+    pub(super) effects_scale: Option<f64>,
     /// The unit each numeric binding records, with the scales of the instances it takes.
     pub(super) units: HashMap<Field, Unit>,
     pub(super) bindings: Bindings,
@@ -107,6 +116,7 @@ pub(super) fn layers(
         let record = properties.of(occurrence)?;
         let mut overrides = Vec::new();
         let mut derived_size = false;
+        let mut writes_effects = false;
         let mut scales = Vec::new();
         let mut units: HashMap<Field, Unit> = HashMap::new();
         for step in properties.steps(occurrence)? {
@@ -122,19 +132,28 @@ pub(super) fn layers(
                 Step::Layer(layer) if layer.target == occurrence => match layer.source {
                     // A replay of the record's placed distances or size declares no binding, so
                     // the units declared before keep the scales applied since.
-                    Source::Record(_) if !declares_bindings(&layer) => {}
+                    Source::Record(at) if !declares_bindings(&layer) && at != placed.record => {}
                     Source::Record(at) => {
                         if let Some(entry) = properties.entry(layer.source)? {
-                            let own_scale = f64::from(records[at].scale);
-                            units.extend(
-                                declared_units(&entry, own_scale)
-                                    .into_iter()
-                                    .map(|(field, unit)| (field, Unit::declared(unit))),
-                            );
+                            // Effects the occurrence's own record writes, unlike those it copies
+                            // from its component, hold the scale it was placed at.
+                            writes_effects |= at == placed.record
+                                && keeps(&layer, NodeField::Effects)
+                                && entry.effects().is_some();
+                            if declares_bindings(&layer) {
+                                let own_scale = f64::from(records[at].scale);
+                                units.extend(
+                                    declared_units(&entry, own_scale)
+                                        .into_iter()
+                                        .map(|(field, unit)| (field, Unit::declared(unit))),
+                                );
+                            }
                         }
                     }
                     Source::Override(_) => {
                         if let Some(entry) = properties.entry(layer.source)? {
+                            writes_effects |=
+                                keeps(&layer, NodeField::Effects) && entry.effects().is_some();
                             units.extend(
                                 declared_units(&entry, 1.0)
                                     .into_iter()
@@ -179,8 +198,16 @@ pub(super) fn layers(
             }
         }
         layers.push(Layer {
+            effects_scale: writes_effects
+                .then(|| {
+                    record
+                        .symbol_data()
+                        .and_then(|data| data.uniform_scale_factor)
+                })
+                .flatten(),
             modes: modes_set(&record).unwrap_or_default(),
             instance: record.r#type() == Some(&NodeType::Instance),
+            swapped: placed.flags.contains(OccurrenceFlags::SWAPPED),
             text: is_text(&record),
             bindings: bindings(&record),
             parent: placed.parent,

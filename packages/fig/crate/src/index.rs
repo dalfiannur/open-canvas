@@ -248,6 +248,7 @@ pub struct Reference {
 pub struct Ids {
     message: usize,
     node_changes: usize,
+    blobs: usize,
     pub node_change: usize,
     nc_guid: usize,
     nc_parent: usize,
@@ -357,6 +358,7 @@ impl Ids {
         Ok(Self {
             message,
             node_changes: field(message, "nodeChanges")?,
+            blobs: field(message, "blobs")?,
             node_change,
             nc_guid: field(node_change, "guid")?,
             nc_parent: field(node_change, "parentIndex")?,
@@ -449,6 +451,9 @@ pub struct Index {
     pub pages: Vec<RecordId>,
     /// Records left out because an earlier record has their GUID.
     pub duplicates: u32,
+    /// The message's blobs, which records name by position: where each one's bytes are in the
+    /// message.
+    pub blobs: Vec<Span>,
 }
 
 #[derive(Default)]
@@ -912,9 +917,18 @@ impl Index {
         let mut records: TiVec<RecordId, Record> = TiVec::new();
         let mut by_guid: GuidMap<u64, RecordId> = GuidMap::default();
         let mut duplicates = 0;
+        let mut blobs: Vec<Span> = Vec::new();
         let mut reader = Reader::new(message);
         reader
             .message(schema, ids.message, |reader, field| {
+                if field == ids.blobs {
+                    // A blob is a struct of its bytes.
+                    reader.array(|reader| {
+                        blobs.push(reader.bytes()?);
+                        Ok(())
+                    })?;
+                    return Ok(true);
+                }
                 if field != ids.node_changes {
                     return Ok(false);
                 }
@@ -1018,6 +1032,7 @@ impl Index {
             derived: pools.derived,
             pages,
             duplicates,
+            blobs,
         };
         index.inherit_definition_values();
         Ok(index)

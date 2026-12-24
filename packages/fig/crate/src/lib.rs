@@ -124,6 +124,14 @@ impl Document {
         })
     }
 
+    /// The bytes of the blob at `index`, which records name by position, such as a vector's
+    /// network or a path's commands.
+    #[must_use]
+    pub fn blob(&self, index: u32) -> Option<&[u8]> {
+        let span = self.index.blobs.get(index as usize)?;
+        self.message.get(span.range())
+    }
+
     /// The instances left out of their definitions because their component would contain
     /// itself, as Figma repairs a document whose components hold each other. Expansions leave
     /// them out; a document without such a loop has none.

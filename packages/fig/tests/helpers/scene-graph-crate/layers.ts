@@ -1,6 +1,7 @@
 import { flatten, LENIENT } from '#fig-tests/helpers/fig-crate'
 import { createArchiveDocumentReader } from '#fig/document/read'
 import { nodeChangeToProps } from '#fig/node-change/convert'
+import { bytesToHex } from '@noble/hashes/utils.js'
 import { isEqual } from 'es-toolkit'
 import * as v from 'valibot'
 
@@ -42,6 +43,23 @@ function sameValue(key: string, reader: unknown, crate: unknown): boolean {
   return isEqual(reader, crate)
 }
 
+/** A path's commands as lowercase hex, which is how the crate gives them. */
+function withHexCommands(paths: unknown): unknown {
+  if (!Array.isArray(paths)) return paths
+  return paths.map((path: { commandsBlob: Uint8Array }) => ({
+    ...path,
+    commandsBlob: bytesToHex(path.commandsBlob)
+  }))
+}
+
+function withGeometryAsHex(props: Record<string, unknown>): Record<string, unknown> {
+  return {
+    ...props,
+    fillGeometry: withHexCommands(props.fillGeometry),
+    strokeGeometry: withHexCommands(props.strokeGeometry)
+  }
+}
+
 /** The scene node properties the TypeScript converter gives each layer of the pages, by page. */
 export function readerLayers(file: Uint8Array, pageIds: readonly string[]) {
   const { reader, blobs } = createArchiveDocumentReader(new Uint8Array(file).buffer, new Set())
@@ -49,7 +67,9 @@ export function readerLayers(file: Uint8Array, pageIds: readonly string[]) {
     id,
     layers: flatten(reader.selectPages(new Set([id])).readPage(id, LENIENT)).map(({ layer }) => ({
       name: layer.properties.name ?? null,
-      props: nodeChangeToProps(layer.properties, blobs, 'occurrence') as Record<string, unknown>
+      props: withGeometryAsHex(
+        nodeChangeToProps(layer.properties, blobs, 'occurrence') as Record<string, unknown>
+      )
     }))
   }))
 }

@@ -62,22 +62,28 @@ pub fn data_type(data: &VariableData) -> DataType {
     }
 }
 
+/// The scene graph's name for an effect of this type, or none for a type it does not model, such
+/// as a repeat (`modeledEffectType`).
+pub fn modeled_effect_type(ty: Option<&EffectType>) -> Option<&'static str> {
+    Some(match ty? {
+        EffectType::DropShadow => "DROP_SHADOW",
+        EffectType::InnerShadow => "INNER_SHADOW",
+        EffectType::ForegroundBlur => "FOREGROUND_BLUR",
+        EffectType::BackgroundBlur => "BACKGROUND_BLUR",
+        EffectType::Glass => "GLASS",
+        EffectType::Noise => "NOISE",
+        EffectType::Grain => "TEXTURE",
+        // A Figma shader effect, kept for Figma; Open Canvas draws the layer as it is.
+        EffectType::Custom => "SHADER",
+        _ => return None,
+    })
+}
+
 /// Whether the scene graph models an effect of this type. Bindings name an effect by its index
 /// among these, so every reader of a record's effects counts the same way
 /// (`modeledEffectIndexes`).
 pub fn is_modeled_effect(ty: Option<&EffectType>) -> bool {
-    matches!(
-        ty,
-        Some(
-            EffectType::DropShadow
-                | EffectType::InnerShadow
-                | EffectType::ForegroundBlur
-                | EffectType::BackgroundBlur
-                | EffectType::Glass
-                | EffectType::Noise
-                | EffectType::Grain
-        )
-    )
+    modeled_effect_type(ty).is_some()
 }
 
 /// Whether an effect is a shadow, which binds every property; any other binds its radius.

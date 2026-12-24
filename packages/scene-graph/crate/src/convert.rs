@@ -1,22 +1,33 @@
 //! A layer's own settings as the scene graph holds them, converted from its `.fig` record as
 //! `nodeChangeToProps` does (`packages/fig/src/node-change/convert.ts`): kind, position and size,
-//! opacity, visibility, blending, corners, constraints, size limits, masks, and clipping. The
+//! fills and effects, opacity, visibility, blending, corners, constraints, size limits, masks, and clipping. The
 //! TypeScript converter stays the reference, and `packages/fig/tests/crate/layers.test.ts`
 //! compares the two over every layer of a page.
 //!
 //! A saved number that is not finite is left out, so a layer takes the field's default, as the
 //! TypeScript reader leaves it out before converting a record (`withFiniteNumbers`).
 
+use open_pencil_fig::Document;
 use open_pencil_fig::model::{NodeChange, NodeType, OptionalVector};
 use serde::Serialize;
 
+use crate::paint::{
+    Fill, LayerEffect, Stroke, StrokeStyle, convert_effects, convert_fills, convert_strokes,
+};
 use crate::placement::{Placement, node_type, placement};
+use crate::vector::{
+    ArcData, GeometryPath, Network, align_winding_rules, arc_data, geometry_paths, stroke_join,
+    vector_network,
+};
 
 /// The fewest and most points a polygon or star keeps (`POINT_COUNT_RANGE`).
 const POINT_COUNT_RANGE: (u32, u32) = (3, 60);
 
 /// A stroke weight a layer without one has (`DEFAULT_STROKE_WEIGHT`).
 const DEFAULT_STROKE_WEIGHT: f64 = 1.0;
+
+/// A miter limit a layer without one has (`DEFAULT_STROKE_MITER_LIMIT`).
+const DEFAULT_STROKE_MITER_LIMIT: f64 = 4.0;
 
 /// An aspect ratio a layer keeps as it is resized.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
@@ -34,6 +45,14 @@ pub struct LayerSettings {
     pub name: String,
     #[serde(flatten)]
     pub placement: Placement,
+    pub fills: Vec<Fill>,
+    pub strokes: Vec<Stroke>,
+    pub vector_network: Option<Network>,
+    pub fill_geometry: Vec<GeometryPath>,
+    pub stroke_geometry: Vec<GeometryPath>,
+    pub arc_data: Option<ArcData>,
+    pub stroke_join: String,
+    pub effects: Vec<LayerEffect>,
     pub opacity: f64,
     pub visible: bool,
     pub locked: bool,
@@ -43,6 +62,14 @@ pub struct LayerSettings {
     pub boolean_operation: Option<&'static str>,
     pub stroke_weight: f64,
     pub stroke_align: &'static str,
+    pub stroke_cap: String,
+    pub dash_pattern: Vec<f64>,
+    pub border_top_weight: f64,
+    pub border_right_weight: f64,
+    pub border_bottom_weight: f64,
+    pub border_left_weight: f64,
+    pub independent_stroke_weights: bool,
+    pub stroke_miter_limit: f64,
     pub corner_radius: f64,
     pub top_left_radius: f64,
     pub top_right_radius: f64,
@@ -140,7 +167,7 @@ fn ratio(record: &NodeChange) -> Option<Ratio> {
 
 /// The settings a record gives its layer.
 #[must_use]
-pub fn layer_settings(record: &NodeChange) -> LayerSettings {
+pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings {
     let corner = finite(record.corner_radius());
     let radius = |own: Option<f64>| finite(own).or(corner).unwrap_or(0.0);
     let stroke_align = match record.stroke_align().map(name_of).as_deref() {
@@ -155,12 +182,40 @@ pub fn layer_settings(record: &NodeChange) -> LayerSettings {
         Some(other) => other.to_owned(),
     };
     let node_type = node_type(record);
+    let network = vector_network(record, document);
+    // Per-vertex caps stay on the vector network, so only the layer's own counts.
+    let stroke_cap = record
+        .stroke_cap()
+        .map_or_else(|| "NONE".to_owned(), name_of);
+    let stroke_join = stroke_join(record, network.as_ref());
+    let dash_pattern = record.dash_pattern().cloned().unwrap_or_default();
+    let stroke_weight = finite(record.stroke_weight()).unwrap_or(DEFAULT_STROKE_WEIGHT);
     LayerSettings {
+        strokes: convert_strokes(
+            record.stroke_paints(),
+            &StrokeStyle {
+                weight: stroke_weight,
+                align: stroke_align,
+                cap: &stroke_cap,
+                join: &stroke_join,
+                dash_pattern: &dash_pattern,
+            },
+        ),
+        fill_geometry: align_winding_rules(
+            geometry_paths(record.fill_geometry(), document),
+            network.as_ref(),
+        ),
+        stroke_geometry: geometry_paths(record.stroke_geometry(), document),
+        arc_data: arc_data(record),
+        vector_network: network,
+        stroke_join,
         node_type,
         name: record
             .name()
             .map_or_else(|| node_type.to_owned(), Clone::clone),
         placement: placement(record),
+        fills: convert_fills(record.fill_paints()),
+        effects: convert_effects(record.effects()),
         opacity: finite(record.opacity()).unwrap_or(1.0),
         visible: record.visible().unwrap_or(true),
         locked: record.locked().unwrap_or(false),
@@ -168,8 +223,16 @@ pub fn layer_settings(record: &NodeChange) -> LayerSettings {
             .blend_mode()
             .map_or_else(|| "PASS_THROUGH".to_owned(), name_of),
         boolean_operation: boolean_operation(record),
-        stroke_weight: finite(record.stroke_weight()).unwrap_or(DEFAULT_STROKE_WEIGHT),
+        stroke_weight,
         stroke_align,
+        stroke_cap,
+        dash_pattern,
+        border_top_weight: finite(record.border_top_weight()).unwrap_or(0.0),
+        border_right_weight: finite(record.border_right_weight()).unwrap_or(0.0),
+        border_bottom_weight: finite(record.border_bottom_weight()).unwrap_or(0.0),
+        border_left_weight: finite(record.border_left_weight()).unwrap_or(0.0),
+        independent_stroke_weights: record.border_stroke_weights_independent().unwrap_or(false),
+        stroke_miter_limit: finite(record.miter_limit()).unwrap_or(DEFAULT_STROKE_MITER_LIMIT),
         corner_radius: corner.unwrap_or(0.0),
         top_left_radius: radius(record.rectangle_top_left_corner_radius()),
         top_right_radius: radius(record.rectangle_top_right_corner_radius()),

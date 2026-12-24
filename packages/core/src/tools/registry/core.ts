@@ -2,7 +2,7 @@ import { diffChanges, diffCreate, diffVisual, evalCode } from '#core/tools/analy
 import { calc } from '#core/tools/calc'
 import { render } from '#core/tools/create'
 import { describe } from '#core/tools/describe'
-import { generateImage, generateVector } from '#core/tools/generate'
+import { editImage, generateImage, generateVector } from '#core/tools/generate'
 import {
   setFill,
   setLayout,
@@ -49,6 +49,7 @@ export const CORE_TOOLS: ToolDef[] = [
   stockPhotoSearch,
   stockPhotoPlace,
   generateImage,
+  editImage,
   generateVector,
   webSearch,
   // Inspect & utility

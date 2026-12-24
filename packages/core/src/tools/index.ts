@@ -97,6 +97,7 @@ export {
   type StockPhoto
 } from './stock-photo'
 export {
+  generateImageForSize,
   GenerationRefusedError,
   MAX_GENERATION_PROMPT_LENGTH,
   MAX_IMAGE_REFERENCES,

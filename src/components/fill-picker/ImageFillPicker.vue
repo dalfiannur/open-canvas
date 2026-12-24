@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useFileDialog } from '@vueuse/core'
-import { computed, useTemplateRef } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 
 import type { StockPhotoResult } from '@open-pencil/core/tools'
 import type { Fill, ImageScaleMode } from '@open-pencil/scene-graph'
@@ -19,6 +19,7 @@ import { useImageDrop } from '@/components/ui/drop/useImageDrop'
 import AppSelect from '@/components/ui/select/AppSelect.vue'
 
 import ImageAdjustments from './ImageAdjustments.vue'
+import ImageGenerate from './ImageGenerate.vue'
 import { useImageFill } from './useImageFill'
 
 const IMAGE_SCALE_MODES: { value: ImageScaleMode; label: string }[] = [
@@ -65,6 +66,14 @@ function fillWith(bytes: Uint8Array) {
     imageHash: hash,
     imageScaleMode: fill.imageScaleMode ?? 'FILL'
   }))
+}
+
+/** The prompt shows under the well while the person is describing an image to generate. */
+const promptOpen = ref(false)
+
+function fillWithGenerated(bytes: Uint8Array) {
+  promptOpen.value = false
+  fillWith(bytes)
 }
 
 async function fillWithFile(file: File) {
@@ -198,8 +207,20 @@ function rotate() {
             </AppButton>
           </template>
         </PhotoPicker>
+        <AppButton
+          size="sm"
+          variant="outline"
+          class="w-32 bg-panel"
+          :aria-expanded="promptOpen"
+          data-test-id="fill-picker-generate-image"
+          @click="promptOpen = !promptOpen"
+        >
+          <template #leading><icon-lucide-sparkles class="size-3" /></template>
+          {{ pickerMessages.generateImage }}
+        </AppButton>
       </div>
     </div>
+    <ImageGenerate v-if="promptOpen" :layer-size @generated="fillWithGenerated" />
     <ImageAdjustments :fill @update="emit('update', $event)" />
   </div>
 </template>

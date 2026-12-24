@@ -212,6 +212,8 @@
   "apiKey": "APIキー",
   "apiType": "APIタイプ",
   "baseURL": "ベースURL",
+  "imageModel": "画像モデル",
+  "imageModelHint": "任意。このサーバーで画像を生成するモデル。指定すると、アシスタントがそれで画像を生成できます。",
   "modelID": "モデルID",
   "selectModel": "モデルを選択",
   "searchModels": "モデルを検索…",

@@ -166,7 +166,9 @@ export function registerAIChatEffects(mark: { transport: () => void; harness: ()
         designModelConnection.value?.id,
         designModelConnection.value?.providerID,
         designModelConnection.value?.cloudWorkspaceId,
-        designModelConnection.value?.huggingFaceImageEndpoint
+        designModelConnection.value?.huggingFaceImageEndpoint,
+        designModelConnection.value?.customBaseURL,
+        designModelConnection.value?.imageModel
       ] as const,
     () => {
       const connection = designModelConnection.value ?? null

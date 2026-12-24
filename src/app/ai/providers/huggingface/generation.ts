@@ -11,6 +11,7 @@ import {
 import { imageSize } from '@open-pencil/scene-graph/images'
 import { MINUTE_MS, withDeadline } from '@open-pencil/std/timing'
 
+import { DIFFUSION_SIZES } from '@/app/ai/generation/sizes'
 import type { ModelCredentialStore } from '@/app/ai/providers/types'
 import type { FetchFunction } from '@/app/http/types'
 
@@ -19,17 +20,6 @@ import { coldStartFetch } from './cold-start'
 
 /** Within the tool's own deadline, and long enough for a replica to start and draw. */
 export const HF_IMAGE_DEADLINE_MS = 4.5 * MINUTE_MS
-
-/** About a megapixel each, in sizes the common diffusion models are trained on. */
-const SIZES: Partial<Record<AspectRatio, readonly [number, number]>> = {
-  '1:1': [1024, 1024],
-  '3:2': [1216, 832],
-  '2:3': [832, 1216],
-  '4:3': [1152, 896],
-  '3:4': [896, 1152],
-  '16:9': [1344, 768],
-  '9:16': [768, 1344]
-}
 
 export interface HuggingFaceImageGeneratorOptions {
   store: ModelCredentialStore
@@ -45,9 +35,9 @@ export function huggingFaceImageGenerator({
   deadlineMs = HF_IMAGE_DEADLINE_MS
 }: HuggingFaceImageGeneratorOptions): ImageGenerator {
   return {
-    aspectRatios: Object.keys(SIZES) as AspectRatio[],
+    aspectRatios: Object.keys(DIFFUSION_SIZES) as AspectRatio[],
     async generate({ prompt, aspectRatio }) {
-      const size = SIZES[aspectRatio] ?? [1024, 1024]
+      const size = DIFFUSION_SIZES[aspectRatio] ?? [1024, 1024]
       return withDeadline(deadlineMs, async (signal) => {
         const token = await store.load()
         if (!token) throw new GenerationRefusedError('No Hugging Face token is saved.')

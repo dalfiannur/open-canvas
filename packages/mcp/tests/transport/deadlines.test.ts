@@ -20,7 +20,7 @@ function toolCall(name: string): Record<string, unknown> {
 
 describe('RPC deadlines', () => {
   test('gives a tool that waits on a model or a page its own deadline at every layer', () => {
-    for (const name of ['generate_image', 'generate_vector', 'import_web_page']) {
+    for (const name of ['generate_image', 'edit_image', 'generate_vector', 'import_web_page']) {
       const body = toolCall(name)
       const direct = { method: 'tools/call', params: { name } }
       const deferred = {

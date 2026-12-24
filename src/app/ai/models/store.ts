@@ -54,7 +54,8 @@ const connectionSchema = v.object({
   credentialProfileId: v.pipe(v.string(), v.minLength(1)),
   cloudWorkspaceId: v.fallback(v.optional(v.string()), undefined),
   huggingFaceEndpoint: v.fallback(v.optional(v.string()), undefined),
-  huggingFaceImageEndpoint: v.fallback(v.optional(v.string()), undefined)
+  huggingFaceImageEndpoint: v.fallback(v.optional(v.string()), undefined),
+  imageModel: v.fallback(v.optional(v.string()), undefined)
 })
 
 const thinkingLevelSchema = v.picklist(THINKING_LEVELS)
@@ -333,7 +334,11 @@ export function findModelConnectionForDraft(draft: AIModelProfileDraft): AIModel
 
 function connectionForDraft(draft: AIModelProfileDraft): AIModelConnection {
   const existing = findModelConnectionForDraft(draft)
-  if (existing) return existing
+  if (existing) {
+    // Not part of what makes a connection, so changing it keeps the connection and its saved key.
+    existing.imageModel = draft.imageModel?.trim() || undefined
+    return existing
+  }
   const id = createConnectionId()
   const connection: AIModelConnection = {
     id,
@@ -344,7 +349,8 @@ function connectionForDraft(draft: AIModelProfileDraft): AIModelConnection {
       draft.providerID === 'huggingface-endpoints' ? HUGGING_FACE_CREDENTIAL_PROFILE : id,
     cloudWorkspaceId: draft.cloudWorkspaceId || undefined,
     huggingFaceEndpoint: draft.huggingFaceEndpoint || undefined,
-    huggingFaceImageEndpoint: draft.huggingFaceImageEndpoint || undefined
+    huggingFaceImageEndpoint: draft.huggingFaceImageEndpoint || undefined,
+    imageModel: draft.imageModel?.trim() || undefined
   }
   aiModelSettings.value.connections.push(connection)
   return connection
@@ -366,6 +372,7 @@ function draftForProfile(
     cloudWorkspaceId: connection.cloudWorkspaceId,
     huggingFaceEndpoint: connection.huggingFaceEndpoint,
     huggingFaceImageEndpoint: connection.huggingFaceImageEndpoint,
+    imageModel: connection.imageModel,
     maxOutputTokens: profile.maxOutputTokens,
     thinkingLevel: profile.thinkingLevel,
     agentChoices: { ...profile.agentChoices },
@@ -389,6 +396,7 @@ function newProfileDraft(connection: AIModelConnection | null): AIModelProfileDr
     cloudWorkspaceId: connection?.cloudWorkspaceId,
     huggingFaceEndpoint: connection?.huggingFaceEndpoint,
     huggingFaceImageEndpoint: connection?.huggingFaceImageEndpoint,
+    imageModel: connection?.imageModel,
     maxOutputTokens: DEFAULT_MAX_OUTPUT_TOKENS,
     thinkingLevel: 'default',
     agentChoices: {},

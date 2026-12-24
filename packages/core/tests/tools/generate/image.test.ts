@@ -3,9 +3,15 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { getTool, setupToolTest } from '#core-tests/helpers/tools'
 import { toUint8Array } from 'js-base64'
 
-import { GenerationRefusedError, setImageGenerator } from '@open-pencil/core/tools'
+import {
+  generateImageForSize,
+  GenerationRefusedError,
+  setImageGenerator,
+  type ImageGenerationRequest
+} from '@open-pencil/core/tools'
 
 import { graphOf } from '#core/figma-api/graph'
+import { storeImage } from '#core/figma-api/images'
 
 /** A 1×1 PNG. */
 const PNG = toUint8Array(
@@ -225,5 +231,125 @@ describe('generate_image tool', () => {
   test('refuses an empty prompt before generating', () => {
     const { placeholder, generate } = setup()
     expect(() => generate({ id: placeholder.id, prompt: '   ' })).toThrow()
+  })
+})
+
+describe('generateImageForSize', () => {
+  test('draws in the ratio nearest the size, with the prompt trimmed', async () => {
+    const asked: unknown[] = []
+    setImageGenerator({
+      aspectRatios: ['1:1', '4:3', '16:9'],
+      async generate(request) {
+        asked.push(request)
+        return PNG
+      }
+    })
+    expect(await generateImageForSize({ prompt: ' a crane ', width: 90, height: 160 })).toBe(PNG)
+    expect(asked).toEqual([{ prompt: 'a crane', aspectRatio: '1:1' }])
+  })
+
+  test('refuses with a reason to show when nothing generates images', async () => {
+    const failure = await generateImageForSize({ prompt: 'a crane', width: 10, height: 10 }).catch(
+      (error: unknown) => error
+    )
+    expect(failure).toBeInstanceOf(GenerationRefusedError)
+  })
+})
+
+describe('edit_image tool', () => {
+  /** A layer holding `PNG` as its image fill, beside the tool. */
+  function setupEdit() {
+    const { figma, placeholder } = setup()
+    const hash = storeImage(graphOf(figma), PNG)
+    placeholder.fills = [{ type: 'IMAGE', imageHash: hash, scaleMode: 'FIT', opacity: 0.5 }]
+    return {
+      figma,
+      placeholder,
+      hash,
+      edit: (args: Record<string, unknown>) => getTool('edit_image').execute(figma, args)
+    }
+  }
+  const EDITED = toUint8Array(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
+  )
+
+  test("sends the layer's own image first, and swaps it in place keeping the fill's settings", async () => {
+    const { figma, placeholder, hash, edit } = setupEdit()
+    const asked: ImageGenerationRequest[] = []
+    setImageGenerator({
+      aspectRatios: ['1:1', '4:3'],
+      maxReferences: 5,
+      async generate(request) {
+        asked.push(request)
+        return EDITED
+      }
+    })
+    expect(await edit({ id: placeholder.id, prompt: ' at night ' })).toEqual({
+      id: placeholder.id,
+      aspectRatio: '1:1'
+    })
+    expect(asked).toHaveLength(1)
+    expect(asked[0]).toMatchObject({ prompt: 'at night', aspectRatio: '1:1' })
+    expect(asked[0]?.references).toEqual([PNG])
+    const [fill] = graphOf(figma).getNode(placeholder.id)?.fills ?? []
+    expect(fill).toMatchObject({ type: 'IMAGE', imageScaleMode: 'FIT', opacity: 0.5 })
+    expect(fill?.imageHash).not.toBe(hash)
+  })
+
+  test('refuses a layer without an image fill before generating', async () => {
+    const { figma } = setup()
+    const plain = figma.createRectangle()
+    let calls = 0
+    setImageGenerator({
+      aspectRatios: ['1:1'],
+      maxReferences: 5,
+      async generate() {
+        calls++
+        return EDITED
+      }
+    })
+    const result = await getTool('edit_image').execute(figma, { id: plain.id, prompt: 'x' })
+    expect(result).toEqual({ error: expect.stringContaining('has no image fill') })
+    expect(calls).toBe(0)
+  })
+
+  test('refuses a provider that takes no references, or too many for its limit', async () => {
+    const { placeholder, edit } = setupEdit()
+    setImageGenerator({ aspectRatios: ['1:1'], generate: async () => EDITED })
+    expect(await edit({ id: placeholder.id, prompt: 'x' })).toEqual({
+      error: expect.stringContaining('cannot edit images')
+    })
+    setImageGenerator({ aspectRatios: ['1:1'], maxReferences: 1, generate: async () => EDITED })
+    expect(
+      await edit({ id: placeholder.id, prompt: 'x', reference_ids: [placeholder.id] })
+    ).toEqual({ error: expect.stringContaining('at most 1 images') })
+  })
+
+  test('leaves the layer alone when its image changed while the edit was drawn', async () => {
+    const { figma, placeholder, edit } = setupEdit()
+    setImageGenerator({
+      aspectRatios: ['1:1'],
+      maxReferences: 5,
+      async generate() {
+        placeholder.fills = [{ type: 'SOLID', color: { r: 1, g: 0, b: 0 } }]
+        return EDITED
+      }
+    })
+    expect(await edit({ id: placeholder.id, prompt: 'x' })).toEqual({
+      error: expect.stringContaining('changed while the edit was drawn')
+    })
+    expect(graphOf(figma).getNode(placeholder.id)?.fills[0]?.type).toBe('SOLID')
+  })
+
+  test("passes a provider's refusal on", async () => {
+    const { placeholder, edit } = setupEdit()
+    setImageGenerator({
+      aspectRatios: ['1:1'],
+      maxReferences: 5,
+      async generate() {
+        throw new GenerationRefusedError('Blocked.')
+      }
+    })
+    expect(await edit({ id: placeholder.id, prompt: 'x' })).toEqual({ error: 'Blocked.' })
   })
 })

@@ -227,6 +227,9 @@ export const aiMessageDefaults = {
   apiKey: 'API Key',
   apiType: 'API Type',
   baseURL: 'Base URL',
+  imageModel: 'Image model',
+  imageModelHint:
+    "Optional. A model on this server's /images/generations; with one, the assistant can generate images through it.",
   modelID: 'Model ID',
   selectModel: 'Select a model',
   searchModels: 'Search models…',

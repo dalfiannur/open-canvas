@@ -36,8 +36,12 @@ export function readLayersWithCrate(file: Uint8Array): Promise<CrateLayers> {
 const TRIGONOMETRIC_FIELDS: ReadonlySet<string> = new Set(['x', 'y', 'rotation', 'skew'])
 const TRIGONOMETRIC_TOLERANCE = 1e-12
 
-/** A value without the properties set to `undefined`, which JSON, and so the crate, leaves out. */
+/**
+ * A value as JSON, and so the crate, gives it: without the properties set to `undefined`, and
+ * with a number that is not finite as `null`.
+ */
 function withoutUndefined(value: unknown): unknown {
+  if (typeof value === 'number' && !Number.isFinite(value)) return null
   if (Array.isArray(value)) return value.map(withoutUndefined)
   if (value === null || typeof value !== 'object' || value instanceof Uint8Array) return value
   return Object.fromEntries(
@@ -67,7 +71,8 @@ function withGeometryAsHex(props: Record<string, unknown>): Record<string, unkno
   return {
     ...props,
     fillGeometry: withHexCommands(props.fillGeometry),
-    strokeGeometry: withHexCommands(props.strokeGeometry)
+    strokeGeometry: withHexCommands(props.strokeGeometry),
+    derivedTextGlyphs: withHexCommands(props.derivedTextGlyphs)
   }
 }
 

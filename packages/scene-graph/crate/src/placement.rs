@@ -7,10 +7,7 @@
 use open_pencil_fig::model::{ComponentPropType, NodeChange};
 use serde::Serialize;
 
-use crate::records::kiwi_name;
-
-/// The plugin id Open Canvas keeps its own state under (`OPEN_PENCIL_PLUGIN_ID`).
-const PLUGIN_ID: &str = "open-pencil";
+use crate::records::{kiwi_name, plugin_value};
 
 /// The plugin-data key a layer's kind is repeated under for files with no slot for it.
 const NODE_TYPE_KEY: &str = "nodeType";
@@ -71,19 +68,6 @@ fn mapped_type(record: &NodeChange) -> &'static str {
         Some("CODE_COMPONENT") => "CODE_COMPONENT",
         _ => "RECTANGLE",
     }
-}
-
-/// The value Open Canvas kept under `key` in the record's plugin data. Only the first entry for
-/// the key counts, as `readNodeChangePluginData` finds it.
-fn plugin_value<'a>(record: &'a NodeChange, key: &str) -> Option<&'a str> {
-    record
-        .plugin_data()?
-        .iter()
-        .find(|entry| {
-            entry.plugin_id.as_deref() == Some(PLUGIN_ID) && entry.key.as_deref() == Some(key)
-        })?
-        .value
-        .as_deref()
 }
 
 /// Whether a record is a component set: of that type, with a variant property, or marked as one

@@ -15,6 +15,37 @@ pub fn id_of(guid: &GUID) -> Id {
     guid_string(guid.packed())
 }
 
+/// The plugin id Open Canvas keeps its own state under (`OPEN_PENCIL_PLUGIN_ID`).
+const PLUGIN_ID: &str = "open-pencil";
+
+/// The value Open Canvas kept under `key` in the record's plugin data. Only the first entry for
+/// the key counts, as `readNodeChangePluginData` finds it.
+pub fn plugin_value<'a>(record: &'a NodeChange, key: &str) -> Option<&'a str> {
+    record
+        .plugin_data()?
+        .iter()
+        .find(|entry| {
+            entry.plugin_id.as_deref() == Some(PLUGIN_ID) && entry.key.as_deref() == Some(key)
+        })?
+        .value
+        .as_deref()
+}
+
+/// A text's or an auto-layout frame's direction Open Canvas kept under `key`, `AUTO` where it
+/// kept none that reads as one.
+pub fn plugin_direction(record: &NodeChange, key: &str) -> &'static str {
+    match plugin_value(record, key) {
+        Some("LTR") => "LTR",
+        Some("RTL") => "RTL",
+        _ => "AUTO",
+    }
+}
+
+/// Whether a GUID is Figma's unset one, which clears a reference (`isUnsetGuid`).
+pub fn is_unset_guid(guid: &GUID) -> bool {
+    (guid.session_id, guid.local_id) == (u32::MAX, u32::MAX)
+}
+
 /// A saved number, unless it is NaN or infinite: the reader leaves one out, so a layer takes the
 /// field's default (`withFiniteNumbers`).
 pub fn finite(value: Option<f64>) -> Option<f64> {

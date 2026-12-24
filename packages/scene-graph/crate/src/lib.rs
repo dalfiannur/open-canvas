@@ -11,12 +11,18 @@
 pub mod bindings;
 mod component;
 pub mod convert;
+mod glyphs;
 mod grids;
 mod layout;
 mod metadata;
+mod motion;
 mod paint;
 mod placement;
 mod records;
+mod relative;
+mod runs;
+mod source;
+mod text;
 pub mod variables;
 mod vector;
 #[cfg(all(target_arch = "wasm32", feature = "exports"))]

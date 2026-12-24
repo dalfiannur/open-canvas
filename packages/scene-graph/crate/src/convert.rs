@@ -7,19 +7,27 @@
 //! A saved number that is not finite is left out, so a layer takes the field's default, as the
 //! TypeScript reader leaves it out before converting a record (`withFiniteNumbers`).
 
+use std::collections::BTreeMap;
+
 use open_pencil_fig::Document;
-use open_pencil_fig::model::{NodeChange, NodeType, OptionalVector};
+use open_pencil_fig::model::{NodeChange, NodeType, OptionalVector, Paint};
 use serde::Serialize;
 
+use crate::bindings::{binding_scales, bound_variables};
 use crate::component::{ComponentSettings, component_settings};
+use crate::glyphs::{Glyph, derived_glyphs};
 use crate::grids::{Grids, grids};
 use crate::layout::{StackLayout, Styling, stack_layout, styling};
 use crate::metadata::{Metadata, metadata};
+use crate::motion::{Timeline, timeline};
 use crate::paint::{
     Fill, LayerEffect, Stroke, StrokeStyle, convert_effects, convert_fills, convert_strokes,
 };
 use crate::placement::{Placement, node_type, placement};
 use crate::records::finite;
+use crate::relative::{RelativeSizes, relative_sizes};
+use crate::source::{Source, source};
+use crate::text::{TextSettings, derived_text_size, text_settings};
 use crate::vector::{
     ArcData, GeometryPath, Network, align_winding_rules, arc_data, geometry_paths, stroke_join,
     vector_network,
@@ -41,6 +49,55 @@ pub struct Ratio {
     pub y: f64,
 }
 
+/// The box a layer was laid out at, as Figma saved it: a text's size, or the place and size of
+/// a container that hugs its content and shows a paint.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+pub struct DerivedLayout {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub x: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub y: Option<f64>,
+    pub width: f64,
+    pub height: f64,
+}
+
+/// A container's saved box, where it hugs along an axis and shows a fill or stroke; it wins over
+/// a text's (`visibleContainerDerivedLayout`).
+fn container_layout(
+    record: &NodeChange,
+    layout: &StackLayout,
+    placement: &Placement,
+) -> Option<DerivedLayout> {
+    let shows = |paints: Option<&Vec<Paint>>| {
+        paints.is_some_and(|paints| paints.iter().any(|paint| paint.visible != Some(false)))
+    };
+    let hugs = layout.primary_axis_sizing == "HUG" || layout.counter_axis_sizing == "HUG";
+    (layout.layout_mode != "NONE"
+        && hugs
+        && (shows(record.fill_paints()) || shows(record.stroke_paints())))
+    .then_some(DerivedLayout {
+        x: Some(placement.x),
+        y: Some(placement.y),
+        width: placement.width,
+        height: placement.height,
+    })
+}
+
+fn derived_layout(
+    record: &NodeChange,
+    layout: &StackLayout,
+    placement: &Placement,
+) -> Option<DerivedLayout> {
+    container_layout(record, layout, placement).or_else(|| {
+        derived_text_size(record).map(|(width, height)| DerivedLayout {
+            x: None,
+            y: None,
+            width,
+            height,
+        })
+    })
+}
+
 /// The settings of one layer, by the scene graph's names for them.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -60,6 +117,17 @@ pub struct LayerSettings {
     pub grids: Grids,
     #[serde(flatten)]
     pub metadata: Metadata,
+    #[serde(flatten)]
+    pub text: TextSettings,
+    #[serde(flatten)]
+    pub relative: RelativeSizes,
+    pub timeline: Option<Timeline>,
+    pub source: Source,
+    pub bound_variables: BTreeMap<String, String>,
+    pub variable_assignment_scales: BTreeMap<String, f64>,
+    pub variable_binding_scales: BTreeMap<String, f64>,
+    pub derived_layout: Option<DerivedLayout>,
+    pub derived_text_glyphs: Vec<Glyph>,
     pub fills: Vec<Fill>,
     pub strokes: Vec<Stroke>,
     pub vector_network: Option<Network>,
@@ -193,6 +261,9 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
         Some(other) => other.to_owned(),
     };
     let node_type = node_type(record);
+    let placement = placement(record);
+    let layout = stack_layout(record);
+    let derived_layout = derived_layout(record, &layout, &placement);
     let network = vector_network(record, document);
     // Per-vertex caps stay on the vector network, so only the layer's own counts.
     let stroke_cap = record
@@ -224,12 +295,22 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
         name: record
             .name()
             .map_or_else(|| node_type.to_owned(), Clone::clone),
-        placement: placement(record),
-        layout: stack_layout(record),
+        placement,
+        layout,
         styling: styling(record),
         component: component_settings(record, node_type),
         grids: grids(record),
         metadata: metadata(record),
+        text: text_settings(record),
+        relative: relative_sizes(record),
+        timeline: timeline(record),
+        source: source(record),
+        bound_variables: bound_variables(record),
+        // Only a layer in a scaled instance has any, which a record's own conversion never does.
+        variable_assignment_scales: BTreeMap::new(),
+        variable_binding_scales: binding_scales(record),
+        derived_layout,
+        derived_text_glyphs: derived_glyphs(record, document),
         fills: convert_fills(record.fill_paints()),
         effects: convert_effects(record.effects()),
         opacity: finite(record.opacity()).unwrap_or(1.0),

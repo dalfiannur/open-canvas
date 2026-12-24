@@ -27,6 +27,21 @@ export function readLayersWithCrate(file: Uint8Array): Promise<CrateLayers> {
   return readWithCrate(file, 'read_layers', crateLayersSchema)
 }
 
+/**
+ * What a layer's turn and lean are drawn from sine, cosine, and arctangent, which engines round
+ * differently in the last place (JavaScriptCore uses the system's, V8 its own, the crate its
+ * own). Those fields match to this fraction of their size, and every other field exactly.
+ */
+const TRIGONOMETRIC_FIELDS: ReadonlySet<string> = new Set(['x', 'y', 'rotation', 'skew'])
+const TRIGONOMETRIC_TOLERANCE = 1e-12
+
+function sameValue(key: string, reader: unknown, crate: unknown): boolean {
+  if (TRIGONOMETRIC_FIELDS.has(key) && typeof reader === 'number' && typeof crate === 'number') {
+    return Math.abs(reader - crate) <= TRIGONOMETRIC_TOLERANCE * Math.max(1, Math.abs(reader))
+  }
+  return isEqual(reader, crate)
+}
+
 /** The scene node properties the TypeScript converter gives each layer of the pages, by page. */
 export function readerLayers(file: Uint8Array, pageIds: readonly string[]) {
   const { reader, blobs } = createArchiveDocumentReader(new Uint8Array(file).buffer, new Set())
@@ -69,7 +84,7 @@ export async function layerDifferences(
       }
       for (const [key, value] of Object.entries(layer.settings)) {
         compared++
-        if (!isEqual(props[key], value))
+        if (!sameValue(key, props[key], value))
           differences.push(difference(`${name} ${key}`, props[key], value))
       }
     }

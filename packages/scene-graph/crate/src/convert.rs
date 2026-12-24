@@ -1,14 +1,16 @@
 //! A layer's own settings as the scene graph holds them, converted from its `.fig` record as
-//! `nodeChangeToProps` does (`packages/fig/src/node-change/convert.ts`): opacity, visibility,
-//! blending, corners, constraints, size limits, masks, and clipping. The TypeScript converter
-//! stays the reference, and `packages/fig/tests/crate/layers.test.ts` compares the two over every
-//! layer of a page.
+//! `nodeChangeToProps` does (`packages/fig/src/node-change/convert.ts`): kind, position and size,
+//! opacity, visibility, blending, corners, constraints, size limits, masks, and clipping. The
+//! TypeScript converter stays the reference, and `packages/fig/tests/crate/layers.test.ts`
+//! compares the two over every layer of a page.
 //!
 //! A saved number that is not finite is left out, so a layer takes the field's default, as the
 //! TypeScript reader leaves it out before converting a record (`withFiniteNumbers`).
 
 use open_pencil_fig::model::{NodeChange, NodeType, OptionalVector};
 use serde::Serialize;
+
+use crate::placement::{Placement, node_type, placement};
 
 /// The fewest and most points a polygon or star keeps (`POINT_COUNT_RANGE`).
 const POINT_COUNT_RANGE: (u32, u32) = (3, 60);
@@ -27,6 +29,11 @@ pub struct Ratio {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LayerSettings {
+    pub node_type: &'static str,
+    /// The record's name, or its kind where it has none.
+    pub name: String,
+    #[serde(flatten)]
+    pub placement: Placement,
     pub opacity: f64,
     pub visible: bool,
     pub locked: bool,
@@ -147,7 +154,13 @@ pub fn layer_settings(record: &NodeChange) -> LayerSettings {
         Some("OUTLINE") => "VECTOR".to_owned(),
         Some(other) => other.to_owned(),
     };
+    let node_type = node_type(record);
     LayerSettings {
+        node_type,
+        name: record
+            .name()
+            .map_or_else(|| node_type.to_owned(), Clone::clone),
+        placement: placement(record),
         opacity: finite(record.opacity()).unwrap_or(1.0),
         visible: record.visible().unwrap_or(true),
         locked: record.locked().unwrap_or(false),

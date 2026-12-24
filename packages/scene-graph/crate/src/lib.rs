@@ -10,6 +10,7 @@
 
 pub mod bindings;
 pub mod convert;
+mod placement;
 mod records;
 pub mod variables;
 #[cfg(all(target_arch = "wasm32", feature = "exports"))]

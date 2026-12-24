@@ -554,3 +554,34 @@ test('the scene graph crate gives layers the component settings the reader gives
   ] as NodeChange[])
   await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
 })
+
+test('the scene graph crate converts layout grids and guides as the reader does', async () => {
+  const records = page([
+    {
+      guid: guid(10),
+      type: 'FRAME',
+      layoutGrids: [
+        { type: 'STRETCH', axis: 'X', pattern: 'STRIPES', numSections: 4, gutterSize: 16, offset: 8 },
+        {
+          type: 'MIN',
+          axis: 'Y',
+          visible: false,
+          sectionSize: 20,
+          color: { r: 1, g: 0, b: 0.5, a: 0.1 }
+        },
+        // Without an alignment a grid is dropped.
+        { axis: 'X', numSections: 2 }
+      ],
+      guides: [
+        { axis: 'X', offset: 12, guid: guid(30) },
+        { axis: 'Y', offset: Number.NaN },
+        { axis: 'Y', offset: -4.5 },
+        { offset: 3 },
+        { axis: 'X', offset: Number.POSITIVE_INFINITY, guid: guid(31) }
+      ]
+    },
+    { guid: guid(11), type: 'FRAME', layoutGrids: [], guides: [] },
+    { guid: guid(12), type: 'FRAME' }
+  ] as NodeChange[])
+  await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
+})

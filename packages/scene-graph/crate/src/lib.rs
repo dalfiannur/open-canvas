@@ -11,6 +11,7 @@
 pub mod bindings;
 mod component;
 pub mod convert;
+mod grids;
 mod layout;
 mod paint;
 mod placement;

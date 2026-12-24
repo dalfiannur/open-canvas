@@ -23,6 +23,7 @@ export function useModelProfileFeedback(
     baseURL: profile.draft.customBaseURL,
     credential: Boolean(keyInput.value.trim() || profile.hasExistingKey.value),
     cloudWorkspace: profile.draft.cloudWorkspaceId ?? '',
+    endpoint: profile.draft.huggingFaceEndpoint ?? '',
     tools: (profile.knownModel.value
       ? profile.knownCapabilities.value
       : profile.draft.capabilities
@@ -35,6 +36,7 @@ export function useModelProfileFeedback(
         intent,
         providerKind: providerKind.value,
         supportsCustomBaseURL: Boolean(profile.providerDef.value.supportsCustomBaseURL),
+        endpoint: profile.draft.providerID === 'huggingface-endpoints',
         design: profile.draft.profileId === aiModelSettings.value.assignments.design
       },
       messages.value

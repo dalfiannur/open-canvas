@@ -1,0 +1,1 @@
+- Hugging Face Inference Endpoints are an AI provider: pick a chat or image endpoint from your account and its organizations with a Hugging Face token, start or pause it from Settings, and requests wait while a scaled-to-zero endpoint starts.

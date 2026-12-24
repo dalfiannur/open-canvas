@@ -2,7 +2,7 @@ import { tryOnScopeDispose } from '@vueuse/core'
 import { computed, ref, type Ref } from 'vue'
 
 import {
-  findModelConnectionForDraft,
+  findCredentialConnectionForDraft,
   modelConnectionCredentialStatus,
   modelConnectionCredentialStore,
   resolveModelConnectionAPIKey,
@@ -60,7 +60,7 @@ export function useProfileConnection({ draft, keyInput }: ConnectionOptions) {
 
   async function refreshKeyStatus(): Promise<void> {
     const request = version
-    const connection = findModelConnectionForDraft(draft)
+    const connection = findCredentialConnectionForDraft(draft)
     try {
       const status = connection ? await modelConnectionCredentialStatus(connection.id) : 'missing'
       if (current(request)) keyStatus.value = status
@@ -81,7 +81,7 @@ export function useProfileConnection({ draft, keyInput }: ConnectionOptions) {
     replacement: string,
     request: number
   ): Promise<ProviderConnectionTestResult | null> {
-    const connection = findModelConnectionForDraft(target)
+    const connection = findCredentialConnectionForDraft(target)
     const existingKey =
       !replacement && !keyCleared.value && connection
         ? await resolveModelConnectionAPIKey(connection.id)
@@ -94,7 +94,8 @@ export function useProfileConnection({ draft, keyInput }: ConnectionOptions) {
         modelID: target.modelID,
         customModelID: target.customModelID,
         customBaseURL: target.customBaseURL,
-        customAPIType: target.customAPIType
+        customAPIType: target.customAPIType,
+        huggingFaceEndpoint: target.huggingFaceEndpoint
       },
       existingKey && connection
         ? { credentials: modelConnectionCredentialStore(connection.id) }

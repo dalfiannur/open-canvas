@@ -11,6 +11,8 @@ export type ModelConfig = {
   customModelID: string
   customBaseURL: string
   customAPIType: 'completions' | 'responses'
+  /** The Inference Endpoint a Hugging Face connection names, as `namespace/name`. */
+  huggingFaceEndpoint?: string
 }
 
 /** The stored credential of the connection a model belongs to. */

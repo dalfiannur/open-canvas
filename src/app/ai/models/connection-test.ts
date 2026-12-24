@@ -1,4 +1,4 @@
-import { generateText } from 'ai'
+import { generateText, jsonSchema, tool } from 'ai'
 
 import { AI_PROVIDERS } from '@open-pencil/core/constants'
 import { DEADLINE_MS } from '@open-pencil/std/timing'
@@ -9,10 +9,12 @@ import {
   resolveLanguageModelID,
   type ModelConfig
 } from '@/app/ai/models/language-model'
+import { createInferenceEndpointsClient } from '@/app/ai/providers/huggingface/api'
 import { cloudCreditRefusal } from '@/app/ai/providers/openpencil/failure'
 import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
 import type { ModelProviderRuntime } from '@/app/ai/providers/types'
 import { isTauri } from '@/app/tauri/env'
+import { tauriFetch } from '@/app/tauri/http'
 
 export type ProviderConnectionTestResult =
   | { ok: true }
@@ -23,6 +25,9 @@ export type ProviderConnectionTestFailureReason =
   | 'missing-sign-in'
   | 'missing-base-url'
   | 'missing-model'
+  | 'missing-endpoint'
+  | 'endpoint-not-ready'
+  | 'no-tool-calling'
   | 'invalid-base-url'
   | 'auth'
   | 'sign-in-expired'
@@ -47,6 +52,9 @@ function isSignInOnly(providerID: ModelConfig['providerID']): boolean {
 function validateConfig(config: ModelConfig): ProviderConnectionTestFailureReason | null {
   if (!config.apiKey.trim()) {
     return isSignInOnly(config.providerID) ? 'missing-sign-in' : 'missing-api-key'
+  }
+  if (config.providerID === 'huggingface-endpoints' && !config.huggingFaceEndpoint) {
+    return 'missing-endpoint'
   }
   if (isCompatibleProvider(config.providerID)) {
     if (!config.customBaseURL.trim()) return 'missing-base-url'
@@ -114,11 +122,38 @@ function classifyError(
   }
   if (isInsufficientCreditError(error)) return 'insufficient-credit'
   const text = errorText(error).toLowerCase()
+  // An engine started without tool support refuses the request that offers a tool.
+  const status = providerErrorStatus(error)
+  if (providerID === 'huggingface-endpoints' && status !== null && text.includes('tool')) {
+    if (status === 400 || status === 422) return 'no-tool-calling'
+  }
   return classifyStatus(providerErrorStatus(error), text) ?? classifyMessage(text) ?? 'unknown'
 }
 
+/** A tool an endpoint's model is asked to call, which the agent cannot work without. */
+const PING_TOOL = tool({
+  description: 'Answers a connection test.',
+  inputSchema: jsonSchema({ type: 'object', properties: {} })
+})
+/** Room for a short call, and the thinking some models do before it. */
+const TOOL_TEST_OUTPUT_TOKENS = 512
+
+/** Whether the endpoint runs; testing one that does not would wait out its start. */
+async function endpointRunning(
+  config: ModelConfig,
+  runtime: ModelProviderRuntime | undefined
+): Promise<boolean> {
+  const client = createInferenceEndpointsClient(
+    config.apiKey,
+    runtime?.fetch ?? (isTauri() ? tauriFetch : undefined)
+  )
+  const endpoint = await client.get(config.huggingFaceEndpoint ?? '')
+  return endpoint.state === 'running'
+}
+
 /**
- * Sends a one-token request. A test of a saved credential passes its store in `runtime`, so a
+ * Sends a one-token request, or for an Inference Endpoint one that calls a tool, since whether it
+ * can depends on how it was deployed. A test of a saved credential passes its store in `runtime`, so a
  * sign-in the request refreshes keeps the new tokens instead of leaving a spent refresh token
  * saved; a `runtime` with its own fetch, such as Cloud's AI service, is used instead of the default.
  */
@@ -130,13 +165,25 @@ export async function testProviderConnection(
   if (invalidReason) return { ok: false, reason: invalidReason }
 
   try {
-    await generateText({
-      model: await createLanguageModel(config, runtime),
-      prompt: 'Reply with OK.',
-      maxOutputTokens: 1,
-      // A one-token reply, which a provider answers like any model request.
-      abortSignal: AbortSignal.timeout(DEADLINE_MS.slowRequest)
+    const endpoint = config.providerID === 'huggingface-endpoints'
+    if (endpoint && !(await endpointRunning(config, runtime))) {
+      return { ok: false, reason: 'endpoint-not-ready' }
+    }
+    const model = await createLanguageModel(config, runtime)
+    // A short reply, which a provider answers like any model request.
+    const abortSignal = AbortSignal.timeout(DEADLINE_MS.slowRequest)
+    if (!endpoint) {
+      await generateText({ model, prompt: 'Reply with OK.', maxOutputTokens: 1, abortSignal })
+      return { ok: true }
+    }
+    const reply = await generateText({
+      model,
+      prompt: 'Call the ping tool.',
+      tools: { ping: PING_TOOL },
+      maxOutputTokens: TOOL_TEST_OUTPUT_TOKENS,
+      abortSignal
     })
+    if (reply.toolCalls.length === 0) return { ok: false, reason: 'no-tool-calling' }
     return { ok: true }
   } catch (error) {
     const reason = classifyError(error, config.providerID)

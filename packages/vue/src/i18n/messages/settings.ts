@@ -134,5 +134,31 @@ export const settingsMessageDefaults = {
   cacheOther: 'Other',
   clearCache: 'Clear cache',
   cacheClearFailed: 'Could not clear the cache.',
-  cacheMeasureFailed: 'Could not measure the cache.'
+  cacheMeasureFailed: 'Could not measure the cache.',
+  endpoint: 'Endpoint',
+  endpointPlaceholder: 'Choose an endpoint',
+  endpointSearch: 'Search endpoints',
+  endpointHint: 'Created on Hugging Face. It fills in the URL and model.',
+  endpointsNeedToken: 'Paste a token to list your endpoints.',
+  endpointsLoading: 'Loading endpoints…',
+  endpointsEmpty: 'This account has no endpoint that can chat.',
+  endpointsReload: 'Reload list',
+  imageEndpoint: 'Image endpoint',
+  imageEndpointNone: 'None',
+  imageEndpointHint: 'A text-to-image endpoint that generates images while this model runs Design.',
+  endpointRunning: 'Running',
+  endpointScaledToZero: 'Scaled to zero',
+  endpointPaused: 'Paused',
+  endpointStarting: 'Starting',
+  endpointUpdating: 'Updating',
+  endpointFailed: 'Failed',
+  endpointWake: 'Wake up',
+  endpointResume: 'Resume',
+  endpointPause: 'Pause',
+  endpointScaleToZero: 'Scale to zero',
+  connectionTestMissingEndpoint: 'Choose an endpoint before testing.',
+  connectionTestEndpointNotReady:
+    'The endpoint is not running. Wake or resume it, then test again.',
+  connectionTestNoToolCalling:
+    'The endpoint answers but did not call a tool, so it cannot edit designs. Deploy the model with tool calling enabled.'
 } as const

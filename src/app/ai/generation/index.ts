@@ -8,9 +8,13 @@ import {
 import { modelConnectionCredentialStore } from '@/app/ai/models/runtime'
 import type { AIModelConnection } from '@/app/ai/models/types'
 import { chatGPTImageGenerator, imageGenerationFetch } from '@/app/ai/providers/chatgpt/generation'
+import { huggingFaceImageGenerator } from '@/app/ai/providers/huggingface/generation'
 import { cloudGenerators } from '@/app/ai/providers/openpencil/generation'
 
-type GeneratorConnection = Pick<AIModelConnection, 'id' | 'providerID' | 'cloudWorkspaceId'>
+type GeneratorConnection = Pick<
+  AIModelConnection,
+  'id' | 'providerID' | 'cloudWorkspaceId' | 'huggingFaceImageEndpoint'
+>
 
 interface Generators {
   image: ImageGenerator | null
@@ -23,6 +27,17 @@ export async function generatorsFor(connection: GeneratorConnection): Promise<Ge
     const store = modelConnectionCredentialStore(connection.id)
     return { image: chatGPTImageGenerator(store, { fetch: imageGenerationFetch() }), vector: null }
   }
+  if (connection.providerID === 'huggingface-endpoints') {
+    const ref = connection.huggingFaceImageEndpoint
+    const image = ref
+      ? huggingFaceImageGenerator({
+          store: modelConnectionCredentialStore(connection.id),
+          ref,
+          fetch: imageGenerationFetch()
+        })
+      : null
+    return { image, vector: null }
+  }
   return cloudGenerators(connection)
 }
 
@@ -30,8 +45,9 @@ let refresh = 0
 
 /**
  * Points `generate_image` and `generate_vector` at what the Design model's provider generates
- * with: Cloud's services when its catalog offers them, the person's ChatGPT plan for images, and
- * otherwise nothing, for the built-in chat and for agents reaching Open Canvas's tools alike.
+ * with: Cloud's services when its catalog offers them, the person's ChatGPT plan or Hugging Face
+ * endpoint for images, and otherwise nothing, for the built-in chat and for agents reaching Open
+ * Canvas's tools alike.
  */
 export async function refreshGenerators(connection: GeneratorConnection | null): Promise<void> {
   const current = ++refresh

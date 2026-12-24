@@ -33,6 +33,7 @@ import {
   type ResolvedAIModelRole,
   type ThinkingLevel
 } from '@/app/ai/models/types'
+import { HUGGING_FACE_CREDENTIAL_PROFILE } from '@/app/ai/providers/huggingface/credential'
 
 const LEGACY_CONNECTION_ID = 'connection-default'
 const LEGACY_MODEL_ID: AIModelProfileId = 'model-default'
@@ -51,7 +52,9 @@ const connectionSchema = v.object({
   customBaseURL: v.fallback(v.string(), ''),
   customAPIType: v.fallback(v.picklist(['completions', 'responses']), 'completions'),
   credentialProfileId: v.pipe(v.string(), v.minLength(1)),
-  cloudWorkspaceId: v.fallback(v.optional(v.string()), undefined)
+  cloudWorkspaceId: v.fallback(v.optional(v.string()), undefined),
+  huggingFaceEndpoint: v.fallback(v.optional(v.string()), undefined),
+  huggingFaceImageEndpoint: v.fallback(v.optional(v.string()), undefined)
 })
 
 const thinkingLevelSchema = v.picklist(THINKING_LEVELS)
@@ -312,7 +315,9 @@ function connectionMatchesDraft(
     connection.providerID === draft.providerID &&
     connection.customBaseURL === draft.customBaseURL.trim() &&
     connection.customAPIType === draft.customAPIType &&
-    (connection.cloudWorkspaceId ?? '') === (draft.cloudWorkspaceId ?? '')
+    (connection.cloudWorkspaceId ?? '') === (draft.cloudWorkspaceId ?? '') &&
+    (connection.huggingFaceEndpoint ?? '') === (draft.huggingFaceEndpoint ?? '') &&
+    (connection.huggingFaceImageEndpoint ?? '') === (draft.huggingFaceImageEndpoint ?? '')
   )
 }
 
@@ -335,8 +340,11 @@ function connectionForDraft(draft: AIModelProfileDraft): AIModelConnection {
     providerID: draft.providerID,
     customBaseURL: draft.customBaseURL.trim(),
     customAPIType: draft.customAPIType,
-    credentialProfileId: id,
-    cloudWorkspaceId: draft.cloudWorkspaceId || undefined
+    credentialProfileId:
+      draft.providerID === 'huggingface-endpoints' ? HUGGING_FACE_CREDENTIAL_PROFILE : id,
+    cloudWorkspaceId: draft.cloudWorkspaceId || undefined,
+    huggingFaceEndpoint: draft.huggingFaceEndpoint || undefined,
+    huggingFaceImageEndpoint: draft.huggingFaceImageEndpoint || undefined
   }
   aiModelSettings.value.connections.push(connection)
   return connection
@@ -356,6 +364,8 @@ function draftForProfile(
     customBaseURL: connection.customBaseURL,
     customAPIType: connection.customAPIType,
     cloudWorkspaceId: connection.cloudWorkspaceId,
+    huggingFaceEndpoint: connection.huggingFaceEndpoint,
+    huggingFaceImageEndpoint: connection.huggingFaceImageEndpoint,
     maxOutputTokens: profile.maxOutputTokens,
     thinkingLevel: profile.thinkingLevel,
     agentChoices: { ...profile.agentChoices },
@@ -377,6 +387,8 @@ function newProfileDraft(connection: AIModelConnection | null): AIModelProfileDr
     customBaseURL: connection?.customBaseURL ?? '',
     customAPIType: connection?.customAPIType ?? 'completions',
     cloudWorkspaceId: connection?.cloudWorkspaceId,
+    huggingFaceEndpoint: connection?.huggingFaceEndpoint,
+    huggingFaceImageEndpoint: connection?.huggingFaceImageEndpoint,
     maxOutputTokens: DEFAULT_MAX_OUTPUT_TOKENS,
     thinkingLevel: 'default',
     agentChoices: {},

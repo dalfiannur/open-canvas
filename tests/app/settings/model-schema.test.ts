@@ -16,6 +16,7 @@ const context: ModelProfileValidationContext = {
   customModel: false,
   providerKind: 'api',
   supportsCustomBaseURL: false,
+  endpoint: false,
   design: true,
   intent: 'save'
 }

@@ -121,7 +121,10 @@ const isACPProvider = computed(() => providerKind(providerID.value) === 'acp')
 /** Which of the agent's options is its mode, and which is access it keeps apart from it. */
 const agentCategories = computed(() => agentModeCategories(chatAgentOptions.value ?? {}))
 const isCustomProvider = computed(
-  () => providerID.value === 'openai-compatible' || providerID.value === 'anthropic-compatible'
+  () =>
+    providerID.value === 'openai-compatible' ||
+    providerID.value === 'anthropic-compatible' ||
+    providerID.value === 'huggingface-endpoints'
 )
 const customModelName = computed(() => customModelID.value.trim())
 const usesCustomModel = computed(

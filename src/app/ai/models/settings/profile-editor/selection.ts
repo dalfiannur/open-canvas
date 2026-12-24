@@ -234,6 +234,8 @@ export function useProfileModelSelection(
     draft.customAPIType = 'completions'
     draft.agentChoices = {}
     if (providerID !== OPENPENCIL_AI_PROVIDER) draft.cloudWorkspaceId = undefined
+    draft.huggingFaceEndpoint = undefined
+    draft.huggingFaceImageEndpoint = undefined
     if (isACP.value || isHarness.value) {
       draft.capabilities = ['tools']
       followImageInput = isACP.value

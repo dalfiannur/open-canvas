@@ -153,7 +153,8 @@ export async function createAIModelRuntime(role: AIModelRole): Promise<AIModelRu
         modelID: resolved.profile.modelID,
         customModelID: resolved.profile.customModelID,
         customBaseURL: resolved.connection.customBaseURL,
-        customAPIType: resolved.connection.customAPIType
+        customAPIType: resolved.connection.customAPIType,
+        huggingFaceEndpoint: resolved.connection.huggingFaceEndpoint
       },
       { credentials: modelConnectionCredentialStore(resolved.connection.id) }
     )

@@ -969,3 +969,6 @@ es:tools.zoom
 fr:tools.zoom
 it:tools.zoom
 pt-br:tools.zoom
+pt-br:settings.endpoint
+es:settings.endpoint
+it:settings.endpoint

@@ -58,7 +58,9 @@ export const isConfigured = computed(() => {
   }
   if (apiKeyStatus.value !== 'configured') return false
   const needsBaseURL =
-    providerID.value === 'openai-compatible' || providerID.value === 'anthropic-compatible'
+    providerID.value === 'openai-compatible' ||
+    providerID.value === 'anthropic-compatible' ||
+    providerID.value === 'huggingface-endpoints'
   return !needsBaseURL || Boolean(customBaseURL.value)
 })
 
@@ -163,7 +165,8 @@ export function registerAIChatEffects(mark: { transport: () => void; harness: ()
         cloudAIAvailable.value,
         designModelConnection.value?.id,
         designModelConnection.value?.providerID,
-        designModelConnection.value?.cloudWorkspaceId
+        designModelConnection.value?.cloudWorkspaceId,
+        designModelConnection.value?.huggingFaceImageEndpoint
       ] as const,
     () => {
       const connection = designModelConnection.value ?? null

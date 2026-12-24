@@ -10,6 +10,7 @@ import IconDeepSeek from '~icons/ai/deepseek'
 import IconGemini from '~icons/ai/gemini'
 import IconGeminiCLI from '~icons/ai/geminicli'
 import IconGrok from '~icons/ai/grok'
+import IconHuggingFace from '~icons/ai/huggingface'
 import IconLMStudio from '~icons/ai/lmstudio'
 import IconMiniMax from '~icons/ai/minimax'
 import IconOllama from '~icons/ai/ollama'
@@ -33,6 +34,7 @@ const LOGOS: Record<string, Component> = {
   zai: IconZai,
   minimax: IconMiniMax,
   'opencode-go': IconOpenCode,
+  'huggingface-endpoints': IconHuggingFace,
   ollama: IconOllama,
   lmstudio: IconLMStudio,
   'acp:claude-code': IconClaudeCode,

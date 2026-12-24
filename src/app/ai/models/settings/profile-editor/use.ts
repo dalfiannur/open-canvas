@@ -10,7 +10,7 @@ import {
   canRemoveModelProfile,
   createModelProfileDraft,
   designModelConnection,
-  modelConnectionUsageCount,
+  modelCredentialUsageCount,
   modelProfile,
   removeModelProfile,
   saveModelProfileDraft,
@@ -22,6 +22,7 @@ import { settingsErrorMessage } from '@/app/settings/credentials/errors'
 import type { SettingsSaveResult } from '@/app/settings/save-result'
 
 import { useProfileConnection } from './connection'
+import { useHuggingFaceEndpoints } from './hugging-face'
 import { useProfileModelSelection, type ProfileSelectionLabels } from './selection'
 
 interface ProfileEditorOptions {
@@ -156,7 +157,7 @@ export function useModelProfileEditor({ profileId, keyInput, labels: ai }: Profi
     saveError.value = null
     try {
       const profile = modelProfile(profileId)
-      if (profile && modelConnectionUsageCount(profile.connectionId) === 1) {
+      if (profile && modelCredentialUsageCount(profile.connectionId) === 1) {
         await setModelConnectionAPIKey(profile.connectionId, '')
       }
       removeModelProfile(profileId)
@@ -176,15 +177,24 @@ export function useModelProfileEditor({ profileId, keyInput, labels: ai }: Profi
       draft.customModelID,
       draft.customAPIType,
       draft.modelID,
-      draft.cloudWorkspaceId
+      draft.cloudWorkspaceId,
+      draft.huggingFaceEndpoint
     ],
     resetConnectionTest
   )
+  const huggingFace = useHuggingFaceEndpoints({
+    draft,
+    keyInput,
+    keyCleared,
+    defaultName: providerDisplayName
+  })
 
   void refreshKeyStatus()
 
   return {
     draft,
+    huggingFace,
+    keyCleared,
     dirty,
     busy,
     providerDef,

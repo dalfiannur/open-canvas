@@ -50,6 +50,10 @@ export type AIModelConnection = {
   credentialProfileId: string
   /** The Home Cloud workspace whose plan pays for an `openpencil` connection. */
   cloudWorkspaceId?: string
+  /** A Hugging Face connection's chat endpoint, `namespace/name`; its URL is `customBaseURL`. */
+  huggingFaceEndpoint?: string
+  /** The text-to-image endpoint `generate_image` uses while this connection runs Design. */
+  huggingFaceImageEndpoint?: string
 }
 
 export type AIModelProfile = {
@@ -93,6 +97,8 @@ export type AIModelProfileDraft = {
   customBaseURL: string
   customAPIType: 'completions' | 'responses'
   cloudWorkspaceId?: string
+  huggingFaceEndpoint?: string
+  huggingFaceImageEndpoint?: string
   maxOutputTokens: number
   thinkingLevel: ThinkingLevel
   /** Absent ones keep the agent's own. */

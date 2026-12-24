@@ -11,6 +11,8 @@ export interface ModelProfileValidationContext {
   /** `cloud` is Cloud's AI service, which needs a workspace instead of a key. */
   providerKind: 'api' | 'acp' | 'harness' | 'cloud'
   supportsCustomBaseURL: boolean
+  /** Hugging Face picks an endpoint, which fills in the model and base URL. */
+  endpoint: boolean
   design: boolean
   intent: 'save' | 'test'
 }
@@ -26,7 +28,7 @@ export function modelProfileSchema(
   const modelField = context.customModel ? 'customModelID' : 'modelID'
   // Agents choose their own model, and Pi falls back to the default model set in Pi.
   const requiresAPI = context.providerKind === 'api'
-  const requiresModel = requiresAPI || context.providerKind === 'cloud'
+  const requiresModel = !context.endpoint && (requiresAPI || context.providerKind === 'cloud')
   return v.pipe(
     v.object({
       name: context.intent === 'save' ? requiredSetting(messages.requiredField) : v.string(),
@@ -49,6 +51,7 @@ export function modelProfileSchema(
         context.providerKind === 'cloud'
           ? requiredSetting(messages.requiredField)
           : v.optional(v.string()),
+      endpoint: context.endpoint ? requiredSetting(messages.requiredField) : v.optional(v.string()),
       tools: v.boolean()
     }),
     v.forward(

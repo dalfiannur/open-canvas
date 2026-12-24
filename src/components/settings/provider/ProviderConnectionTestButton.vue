@@ -25,46 +25,37 @@ const {
 const emit = defineEmits<{ test: [] }>()
 const ai = useMessages('ai')
 const common = useMessages('common')
+const settings = useMessages('settings')
+
+const failures = computed<Record<Exclude<ProviderConnectionTestFailureReason, 'unknown'>, string>>(
+  () => ({
+    'missing-api-key': ai.value.connectionTestMissingAPIKey,
+    'missing-sign-in': ai.value.connectionTestMissingSignIn,
+    'missing-base-url': ai.value.connectionTestMissingBaseURL,
+    'missing-model': ai.value.connectionTestMissingModel,
+    'invalid-base-url': ai.value.connectionTestInvalidBaseURL,
+    auth: ai.value.connectionTestAuthFailed,
+    'sign-in-expired': ai.value.connectionTestSignInExpired,
+    'plan-forbidden': ai.value.connectionTestPlanForbidden,
+    'insufficient-credit': ai.value.connectionTestInsufficientCredit,
+    'model-not-found': ai.value.connectionTestModelNotFound,
+    'api-type': ai.value.connectionTestAPITypeMismatch,
+    'browser-network': ai.value.connectionTestBrowserNetworkFailed,
+    network: ai.value.connectionTestNetworkFailed,
+    'cloud-unavailable': ai.value.cloudAIUnavailable,
+    'cloud-credits-exhausted': ai.value.connectionTestCloudCreditsExhausted,
+    'missing-endpoint': settings.value.connectionTestMissingEndpoint,
+    'endpoint-not-ready': settings.value.connectionTestEndpointNotReady,
+    'no-tool-calling': settings.value.connectionTestNoToolCalling
+  })
+)
 
 const resultMessage = computed(() => {
   if (status !== 'success' && status !== 'error') return null
   if (message) return message
   if (status === 'success') return ai.value.connectionTestSuccess
-
-  switch (reason) {
-    case 'missing-api-key':
-      return ai.value.connectionTestMissingAPIKey
-    case 'missing-sign-in':
-      return ai.value.connectionTestMissingSignIn
-    case 'missing-base-url':
-      return ai.value.connectionTestMissingBaseURL
-    case 'missing-model':
-      return ai.value.connectionTestMissingModel
-    case 'invalid-base-url':
-      return ai.value.connectionTestInvalidBaseURL
-    case 'auth':
-      return ai.value.connectionTestAuthFailed
-    case 'sign-in-expired':
-      return ai.value.connectionTestSignInExpired
-    case 'plan-forbidden':
-      return ai.value.connectionTestPlanForbidden
-    case 'insufficient-credit':
-      return ai.value.connectionTestInsufficientCredit
-    case 'model-not-found':
-      return ai.value.connectionTestModelNotFound
-    case 'api-type':
-      return ai.value.connectionTestAPITypeMismatch
-    case 'browser-network':
-      return ai.value.connectionTestBrowserNetworkFailed
-    case 'network':
-      return ai.value.connectionTestNetworkFailed
-    case 'cloud-unavailable':
-      return ai.value.cloudAIUnavailable
-    case 'cloud-credits-exhausted':
-      return ai.value.connectionTestCloudCreditsExhausted
-    default:
-      return ai.value.connectionTestUnknownFailed
-  }
+  if (!reason || reason === 'unknown') return ai.value.connectionTestUnknownFailed
+  return failures.value[reason]
 })
 
 const isTesting = computed(() => status === 'testing')

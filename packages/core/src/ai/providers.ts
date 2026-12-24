@@ -14,6 +14,7 @@ export type AIProviderID =
   | 'minimax'
   | 'opencode-go'
   | 'anthropic-compatible'
+  | 'huggingface-endpoints'
   | 'openpencil'
   | 'harness:pi'
   | `acp:${ACPAgentID}`
@@ -551,6 +552,16 @@ export const AI_PROVIDERS: AIProviderDef[] = [
     defaultModel: '',
     models: [],
     supportsCustomBaseURL: true,
+    supportsCustomModel: true
+  },
+  {
+    id: 'huggingface-endpoints',
+    name: 'Hugging Face Inference Endpoints',
+    keyPlaceholder: 'hf_…',
+    keyURL: 'https://huggingface.co/settings/tokens',
+    defaultModel: '',
+    models: [],
+    // The endpoint is chosen from the account's list, which fills the model in.
     supportsCustomModel: true
   },
   {

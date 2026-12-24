@@ -841,3 +841,7 @@ ja:automation.allowUnattended
 zh-cn:automation.allowUnattended
 ja:automation.fileFoldersHint
 zh-cn:automation.fileFoldersHint
+zh-cn:settings.endpointHint
+zh-cn:settings.imageEndpointHint
+ja:settings.endpointHint
+ja:settings.imageEndpointHint

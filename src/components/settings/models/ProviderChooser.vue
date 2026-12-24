@@ -81,7 +81,8 @@ const groups = computed(() => {
       title: ai.value.aiSetupAccessServer,
       choices: [
         { id: ONBOARDING_SERVER_PROVIDER, description: ai.value.aiSetupAccessServerDescription },
-        { id: 'anthropic-compatible' }
+        { id: 'anthropic-compatible' },
+        { id: 'huggingface-endpoints' }
       ]
     }
   )

@@ -48,6 +48,7 @@ export const AI_PROVIDERS = [
   'minimax',
   'opencode-go',
   'anthropic-compatible',
+  'huggingface-endpoints',
   'openpencil',
   'harness:pi',
   'acp:claude-code',

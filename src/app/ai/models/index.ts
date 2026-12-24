@@ -1,4 +1,5 @@
 export * from './runtime'
 export * from './setup'
+export * from './shared-credentials'
 export * from './store'
 export * from './types'

@@ -19,6 +19,7 @@ import ProfileCapabilities from '@/components/settings/models/ProfileCapabilitie
 import ProviderChooser from '@/components/settings/models/ProviderChooser.vue'
 import ProviderSelect from '@/components/settings/provider-select/ProviderSelect.vue'
 import ChatGPTSignInField from '@/components/settings/provider/ChatGPTSignInField.vue'
+import HuggingFaceEndpoints from '@/components/settings/provider/HuggingFaceEndpoints.vue'
 import ProviderConnectionTestButton from '@/components/settings/provider/ProviderConnectionTestButton.vue'
 import ProviderSettingsField from '@/components/settings/provider/ProviderSettingsField.vue'
 import ProviderSettingsInput from '@/components/settings/provider/ProviderSettingsInput.vue'
@@ -81,6 +82,8 @@ const {
   clearKey,
   testConnection: runConnectionTest
 } = profile
+const huggingFace = profile.huggingFace
+const isHuggingFace = computed(() => draft.providerID === 'huggingface-endpoints')
 const pi = usePiSetup(isHarness)
 const codingAgent = useCodingAgentSetup(() => draft.providerID)
 const signIn = useProfileSignIn(keyInput)
@@ -127,6 +130,12 @@ async function choose(id: AIProviderID) {
   choosing.value = false
   await nextTick()
   nameInput.value?.focus({ preventScroll: true })
+}
+
+function leaveKeyField() {
+  feedback.blur('credential')
+  // A token typed in is what the endpoint list is read with.
+  if (isHuggingFace.value && keyInput.value.trim()) void huggingFace.load()
 }
 
 async function save() {
@@ -249,7 +258,7 @@ async function remove() {
           </ProviderSettingsField>
 
           <ProviderSettingsField
-            v-if="modelOptions.length && !isHarness"
+            v-if="modelOptions.length && !isHarness && !isHuggingFace"
             :label="ai.modelID"
             :hint="agentModelHint"
             :error="fieldErrors.modelID"
@@ -275,7 +284,9 @@ async function remove() {
           </ProviderSettingsField>
 
           <ProviderSettingsField
-            v-if="supportsCustomModel && selectedModelValue === CUSTOM_MODEL_VALUE"
+            v-if="
+              supportsCustomModel && selectedModelValue === CUSTOM_MODEL_VALUE && !isHuggingFace
+            "
             v-slot="{ control }"
             :label="ai.customModelID"
             :hint="isHarness ? ai.piModelHint : settings.modelIDHint"
@@ -349,12 +360,30 @@ async function remove() {
                 hasExistingKey ? settings.savedCredentialHint : settings.optionalCredentialHint
               "
               :error="fieldErrors.credential"
-              @blur="feedback.blur('credential')"
+              @blur="leaveKeyField"
               kind="api"
               :placeholder="hasExistingKey ? credentials.savedReplace : providerDef.keyPlaceholder"
               :key-u-r-l="providerDef.keyURL"
               :key-u-r-l-label="credentials.getAPIKey"
               @clear="clearKey"
+            />
+
+            <HuggingFaceEndpoints
+              v-if="isHuggingFace"
+              :status="huggingFace.status.value"
+              :failure="huggingFace.failure.value"
+              :chat-endpoints="huggingFace.chatEndpoints.value"
+              :image-endpoints="huggingFace.imageEndpoints.value"
+              :selected="huggingFace.selected.value"
+              :selected-image="huggingFace.selectedImage.value"
+              :image-ref="draft.huggingFaceImageEndpoint"
+              :acting="huggingFace.acting.value"
+              :waking="huggingFace.waking.value"
+              :error="fieldErrors.endpoint"
+              @reload="huggingFace.load()"
+              @select="huggingFace.select($event)"
+              @select-image="huggingFace.selectImage($event)"
+              @act="(ref, action) => huggingFace.act(ref, action)"
             />
 
             <ProviderConnectionTestButton

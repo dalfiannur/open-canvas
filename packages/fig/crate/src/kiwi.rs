@@ -309,6 +309,21 @@ impl<'a> Reader<'a> {
         Ok(f32::from_bits(bits.rotate_right(9)))
     }
 
+    /// A byte array, as the span of its bytes.
+    pub fn bytes(&mut self) -> Result<Span> {
+        let length = self.varuint()? as usize;
+        let start = self.position;
+        let end = start.checked_add(length).ok_or(Malformed)?;
+        if end > self.data.len() {
+            return Err(Malformed);
+        }
+        self.position = end;
+        Ok(Span {
+            start: u32::try_from(start).map_err(|_| Malformed)?,
+            length: u32::try_from(length).map_err(|_| Malformed)?,
+        })
+    }
+
     /// A null-terminated string, as the span of its bytes.
     #[inline]
     pub fn span(&mut self) -> Result<Span> {

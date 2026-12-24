@@ -193,7 +193,7 @@ fn layers(file: &[u8]) -> Result<Json, String> {
                 .map_err(|error| error.to_string())?;
             layers.push(json!({
                 "name": record.name(),
-                "settings": to_json(&layer_settings(&record)),
+                "settings": to_json(&layer_settings(&record, &document)),
             }));
         }
         let record = document.index.pages[page];

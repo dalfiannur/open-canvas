@@ -3,7 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import { deflateSync } from 'fflate'
 import { fromUint8Array } from 'js-base64'
 
-import { MAX_INFLATED_BYTES, parseDrawIOFile, readDrawIOBytes } from '@open-pencil/drawio'
+import { loadDrawIO, MAX_INFLATED_BYTES } from '@open-pencil/drawio'
+
+const drawio = await loadDrawIO()
 
 /**
  * A page as draw.io saves it: the root and default layer, a second hidden layer, a plain shape,
@@ -48,7 +50,7 @@ function compressed(model: string): string {
 
 describe('reading a draw.io file', () => {
   test('keeps each page’s layers, cells in drawing order, styles, and geometry', () => {
-    const file = parseDrawIOFile(`<mxfile host="drawio">${page('First')}</mxfile>`)
+    const file = drawio.parseFile(`<mxfile host="drawio">${page('First')}</mxfile>`)
     const [first] = file?.pages ?? []
     expect(first).toMatchObject({
       name: 'First',
@@ -86,15 +88,15 @@ describe('reading a draw.io file', () => {
   })
 
   test('reads a bare model and compressed pages', () => {
-    expect(parseDrawIOFile(MODEL)?.pages[0]?.cells).toHaveLength(5)
-    const file = parseDrawIOFile(
+    expect(drawio.parseFile(MODEL)?.pages[0]?.cells).toHaveLength(5)
+    const file = drawio.parseFile(
       `<mxfile><diagram id="z" name="Packed">${compressed(MODEL)}</diagram></mxfile>`
     )
     expect(file?.pages[0]?.cells.map((cell) => cell.id)).toEqual(['a', 'b', 'e', 'l', 'hidden'])
   })
 
   test('names pages it cannot read, and reads the rest', () => {
-    const file = parseDrawIOFile(
+    const file = drawio.parseFile(
       `<mxfile>${page('Good')}<diagram id="bad" name="Broken">not base64 %%%</diagram></mxfile>`
     )
     expect(file?.pages.map((p) => p.name)).toEqual(['Good'])
@@ -102,8 +104,8 @@ describe('reading a draw.io file', () => {
   })
 
   test('is not fooled by other XML', () => {
-    expect(parseDrawIOFile('<svg xmlns="http://www.w3.org/2000/svg"/>')).toBeNull()
-    expect(parseDrawIOFile('not xml')).toBeNull()
+    expect(drawio.parseFile('<svg xmlns="http://www.w3.org/2000/svg"/>')).toBeNull()
+    expect(drawio.parseFile('not xml')).toBeNull()
   })
 
   test('stops unpacking once the whole file passes its limit, however many pages share it', () => {
@@ -116,7 +118,7 @@ describe('reading a draw.io file', () => {
       { length: 6 },
       (_, i) => `<diagram id="p${i}" name="P${i}">${packed}</diagram>`
     )
-    const file = parseDrawIOFile(`<mxfile>${pages.join('')}</mxfile>`)
+    const file = drawio.parseFile(`<mxfile>${pages.join('')}</mxfile>`)
     expect(file?.pages.length).toBeLessThan(6)
     expect(file?.unreadable.length).toBeGreaterThan(0)
   })
@@ -165,9 +167,9 @@ const EMBEDDED = encodeURIComponent(`<mxfile>${page('Embedded')}</mxfile>`)
 
 describe('reading the diagram a draw.io export embeds', () => {
   test('from a PNG’s text chunk', () => {
-    const file = readDrawIOBytes(pngWithText('mxfile', `<mxfile>${page('Embedded')}</mxfile>`))
+    const file = drawio.readBytes(pngWithText('mxfile', `<mxfile>${page('Embedded')}</mxfile>`))
     expect(file?.pages[0]?.name).toBe('Embedded')
-    expect(readDrawIOBytes(pngWithText('Software', 'paint.net'))).toBeNull()
+    expect(drawio.readBytes(pngWithText('Software', 'paint.net'))).toBeNull()
   })
 
   test('from an SVG’s content attribute', () => {
@@ -176,30 +178,30 @@ describe('reading the diagram a draw.io export embeds', () => {
       .replaceAll('"', '&quot;')
       .replaceAll('<', '&lt;')
     const svg = `<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" content="${content}"><rect/></svg>`
-    expect(readDrawIOBytes(new TextEncoder().encode(svg))?.pages[0]?.name).toBe('Vector')
+    expect(drawio.readBytes(new TextEncoder().encode(svg))?.pages[0]?.name).toBe('Vector')
     expect(
-      readDrawIOBytes(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"/>'))
+      drawio.readBytes(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"/>'))
     ).toBeNull()
   })
 
   test('from a PNG’s compressed and international text chunks', () => {
     const zTXt = png(chunk('zTXt', concat([latin1('mxfile\0\0'), zlib(EMBEDDED)])))
-    expect(readDrawIOBytes(zTXt)?.pages[0]?.name).toBe('Embedded')
+    expect(drawio.readBytes(zTXt)?.pages[0]?.name).toBe('Embedded')
     // iTXt: keyword, compression flag and method, then empty language and translated keyword.
     const packed = png(chunk('iTXt', concat([latin1('mxfile\0\x01\0\0\0'), zlib(EMBEDDED)])))
-    expect(readDrawIOBytes(packed)?.pages[0]?.name).toBe('Embedded')
+    expect(drawio.readBytes(packed)?.pages[0]?.name).toBe('Embedded')
     const plain = png(chunk('iTXt', latin1(`mxfile\0\0\0\0\0${EMBEDDED}`)))
-    expect(readDrawIOBytes(plain)?.pages[0]?.name).toBe('Embedded')
+    expect(drawio.readBytes(plain)?.pages[0]?.name).toBe('Embedded')
   })
 
   test('says a damaged or cut short PNG cannot be read, rather than that it holds no diagram', () => {
     const damaged = png(chunk('zTXt', latin1('mxfile\0\0not zlib')))
-    expect(() => readDrawIOBytes(damaged)).toThrow(
+    expect(() => drawio.readBytes(damaged)).toThrow(
       'Could not read the draw.io diagram in this image'
     )
     const whole = pngWithText('mxfile', `<mxfile>${page('Embedded')}</mxfile>`)
     // Dropping `IEND`, the text chunk's CRC, and a few bytes of its data.
-    expect(() => readDrawIOBytes(whole.subarray(0, -20))).toThrow('cut short')
+    expect(() => drawio.readBytes(whole.subarray(0, -20))).toThrow('cut short')
   })
 
   test('counts what a PNG’s chunk unpacks to against the limit its pages share', () => {
@@ -214,13 +216,15 @@ describe('reading the diagram a draw.io export embeds', () => {
     )
     const padding = 'x'.repeat(MAX_INFLATED_BYTES * 0.5)
     const embedded = encodeURIComponent(`<mxfile padding="${padding}">${pages.join('')}</mxfile>`)
-    const file = readDrawIOBytes(png(chunk('zTXt', concat([latin1('mxfile\0\0'), zlib(embedded)]))))
+    const file = drawio.readBytes(
+      png(chunk('zTXt', concat([latin1('mxfile\0\0'), zlib(embedded)])))
+    )
     expect(file?.pages.map((p) => p.name)).toEqual(['First'])
     expect(file?.unreadable).toEqual(['Second'])
   })
 
   test('takes an SVG’s comments before its root in stride', () => {
     const svg = `${'<!---->'.repeat(10_000)}x`
-    expect(readDrawIOBytes(new TextEncoder().encode(svg))).toBeNull()
+    expect(drawio.readBytes(new TextEncoder().encode(svg))).toBeNull()
   })
 })

@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1
 # OpenPencil Cloud: the server and the editor and pages it serves. Build from the repository root,
-# with the HTML engine's WebAssembly module built first, which needs Rust (the image has none):
-#   bun run --filter @open-pencil/html-engine build:wasm
+# with the HTML engine's and the draw.io reader's WebAssembly modules built first, which needs Rust
+# (the image has none):
+#   bun run --filter @open-pencil/html-engine --filter @open-pencil/drawio build:wasm
 #   docker build -f packages/cloud/deploy/Dockerfile -t openpencil-cloud .
 # The image also runs the services server, `docker run … openpencil-cloud node services.mjs`, and
 # the operator commands against the deployment's database, such as

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { RED, worldBox } from '#core-tests/helpers/flipped-layers'
 
-import { parseDrawIOFile } from '@open-pencil/drawio'
+import { loadDrawIO } from '@open-pencil/drawio'
 import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
 import { shadowReach } from '@open-pencil/scene-graph/blur'
 import { expectDefined } from '@open-pencil/test-support/assert'
@@ -10,13 +10,14 @@ import { expectDefined } from '@open-pencil/test-support/assert'
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 
 const io = new IORegistry(BUILTIN_IO_FORMATS)
+const drawio = await loadDrawIO()
 
 async function firstCell(graph: SceneGraph, nodeId: string) {
   const result = await io.exportContent('drawio', { graph, target: { scope: 'node', nodeId } })
   if (typeof result.data !== 'string') {
     throw new TypeError('Expected draw.io XML')
   }
-  const file = expectDefined(parseDrawIOFile(result.data))
+  const file = expectDefined(drawio.parseFile(result.data))
   return expectDefined(expectDefined(file.pages[0]).cells[0], 'cell')
 }
 

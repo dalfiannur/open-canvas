@@ -212,9 +212,9 @@ export const drawioFormat: IOFormatAdapter<'drawio'> = {
     )
   },
   async readDocument(input) {
-    const { readDrawIOBytes } = await import('@open-pencil/drawio')
+    const { loadDrawIO } = await import('@open-pencil/drawio')
     const { drawioToSceneGraph } = await import('./formats/drawio')
-    const file = readDrawIOBytes(input.data)
+    const file = (await loadDrawIO()).readBytes(input.data)
     if (!file) throw new Error('This file holds no draw.io diagram')
     if (file.unreadable.length > 0) {
       throw new Error(`Could not read the draw.io pages ${file.unreadable.join(', ')}`)
@@ -277,7 +277,8 @@ export const mermaidFormat: IOFormatAdapter<'mermaid'> = {
 
 /** Pages or layers as a draw.io file, loading the writer only when one is saved. */
 async function writeDrawIO(graph: SceneGraph, target: DrawIOExportTarget): Promise<ExportResult> {
-  const { writeDrawIOFile } = await import('@open-pencil/drawio')
+  const { loadDrawIO } = await import('@open-pencil/drawio')
+  const drawio = await loadDrawIO()
   const { sceneGraphToDrawIO } = await import('./formats/drawio')
   const warnings: NonNullable<ExportResult['warnings']> = []
   const rootIds = 'pageIds' in target ? target.pageIds : target.nodeIds
@@ -291,7 +292,7 @@ async function writeDrawIO(graph: SceneGraph, target: DrawIOExportTarget): Promi
     format: 'drawio',
     mimeType: 'application/vnd.jgraph.mxfile',
     extension: 'drawio',
-    data: writeDrawIOFile(diagram),
+    data: drawio.writeFile(diagram),
     encoding: 'utf8',
     ...(warnings.length > 0 ? { warnings } : {})
   }

@@ -40,6 +40,14 @@ export const NOTICED_ARTIFACTS: readonly NoticedArtifact[] = [
     notices: 'wasm/THIRD-PARTY-NOTICES.md'
   },
   {
+    name: 'drawio.wasm',
+    manifest: 'packages/drawio/crate/Cargo.toml',
+    deny: 'packages/drawio/deny.toml',
+    targets: ['wasm32-unknown-unknown'],
+    directory: 'packages/drawio',
+    notices: 'wasm/THIRD-PARTY-NOTICES.md'
+  },
+  {
     name: 'OpenPencil desktop app',
     manifest: 'desktop/Cargo.toml',
     deny: 'desktop/deny.toml',

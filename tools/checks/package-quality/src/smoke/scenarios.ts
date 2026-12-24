@@ -43,7 +43,7 @@ export const runtimeScenarios: RuntimeScenario[] = [
   },
   {
     name: 'draw.io codec',
-    code: 'const { parseDrawIOFile, writeDrawIOFile } = await import(\'@open-pencil/drawio\'); const file = parseDrawIOFile(\'<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="a" vertex="1" parent="1"/></root></mxGraphModel>\'); if (file?.pages[0]?.cells.length !== 1 || !writeDrawIOFile(file).startsWith(\'<mxfile\')) throw new Error(\'draw.io package smoke failed\')'
+    code: 'const { loadDrawIO } = await import(\'@open-pencil/drawio\'); const drawio = await loadDrawIO(); const file = drawio.parseFile(\'<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="a" vertex="1" parent="1"/></root></mxGraphModel>\'); if (file?.pages[0]?.cells.length !== 1 || !drawio.writeFile(file).startsWith(\'<mxfile\')) throw new Error(\'draw.io package smoke failed\')'
   },
   {
     name: 'Mermaid parser',

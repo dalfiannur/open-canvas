@@ -21,6 +21,7 @@ on:
       - 'packages/*/release.json'
       - 'packages/*/scripts/wasm.ts'
       - 'packages/html-engine/src/exports.ts'
+      - 'packages/drawio/src/exports.ts'
       - 'tools/release/package-artifacts/**'
       - '.github/actions/setup/workspace/action.yml'
       - '.github/workflows/warm-caches.yml'
@@ -108,6 +109,10 @@ jobs:
         working-directory: packages/html-engine
         run: bun run check:rust
 
+      - name: Build and test the draw.io crate
+        working-directory: packages/drawio
+        run: bun run check:rust
+
       - name: Build and test the .fig reader's crate
         working-directory: packages/fig
         run: bun run check:rust
@@ -121,6 +126,10 @@ jobs:
 
       - name: Build the HTML engine's WebAssembly module
         working-directory: packages/html-engine
+        run: bun run build:wasm
+
+      - name: Build the draw.io WebAssembly module
+        working-directory: packages/drawio
         run: bun run build:wasm
 
       - name: Build the .fig reader's WebAssembly module

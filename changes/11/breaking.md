@@ -1,0 +1,1 @@
+- `@open-pencil/drawio` reads and writes draw.io files in Rust compiled to WebAssembly: `parseDrawIOFile`, `readDrawIOBytes`, and `writeDrawIOFile` become `parseFile`, `readBytes`, and `writeFile` on the `DrawIO` instance `await loadDrawIO()` returns, and a file that is not well-formed XML holds no diagram.

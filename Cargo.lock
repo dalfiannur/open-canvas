@@ -3877,6 +3877,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "open-pencil-drawio"
+version = "0.0.0"
+dependencies = [
+ "miniz_oxide 0.9.1",
+ "roxmltree 0.21.2",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "open-pencil-fig"
 version = "0.3.0"
 dependencies = [

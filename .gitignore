@@ -111,6 +111,7 @@ desktop/swift/*/.build/
 
 # Rust build output, and the HTML engine's WebAssembly module built from it
 /target
+packages/drawio/wasm/
 packages/fig/wasm/
 packages/html-engine/wasm/
 packages/scene-graph/wasm/

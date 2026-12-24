@@ -404,6 +404,10 @@ jobs:
         working-directory: packages/html-engine
         run: bun run check:rust
 
+      - name: Check the draw.io module's formatting, lints, and tests
+        working-directory: packages/drawio
+        run: bun run check:rust
+
       - name: Check the .fig reader's formatting, lints, and tests
         working-directory: packages/fig
         run: bun run check:rust
@@ -422,6 +426,10 @@ jobs:
         working-directory: packages/html-engine
         run: bun run check:crates
 
+      - name: Check the draw.io module's dependencies
+        working-directory: packages/drawio
+        run: bun run check:crates
+
       - name: Check the .fig reader's dependencies
         working-directory: packages/fig
         run: bun run check:crates
@@ -438,6 +446,10 @@ jobs:
 
       - name: Build the HTML engine's WebAssembly module
         working-directory: packages/html-engine
+        run: bun run build:wasm
+
+      - name: Build the draw.io WebAssembly module
+        working-directory: packages/drawio
         run: bun run build:wasm
 
       - name: Build the .fig reader's WebAssembly module
@@ -582,13 +594,14 @@ jobs:
 
       # Each skips Cargo when the module its cache restored is current.
       - name: Build the WebAssembly modules
-        run: bun packages/html-engine/scripts/wasm.ts && bun packages/fig/scripts/wasm.ts && bun packages/scene-graph/scripts/wasm.ts
+        run: bun packages/html-engine/scripts/wasm.ts && bun packages/drawio/scripts/wasm.ts && bun packages/fig/scripts/wasm.ts && bun packages/scene-graph/scripts/wasm.ts
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: wasm-modules
           path: |
             packages/html-engine/wasm
+            packages/drawio/wasm
             packages/fig/wasm
             packages/scene-graph/wasm
           if-no-files-found: error

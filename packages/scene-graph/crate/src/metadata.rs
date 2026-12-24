@@ -13,10 +13,7 @@ use open_pencil_fig::model::{
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::records::{kiwi_name, modes_set};
-
-/// The plugin id Open Canvas keeps its own state under (`OPEN_PENCIL_PLUGIN_ID`).
-const PLUGIN_ID: &str = "open-pencil";
+use crate::records::{kiwi_name, modes_set, plugin_value};
 
 /// The longest library layer id plugin data keeps.
 const MAX_LIBRARY_LAYER_ID: usize = 1024;
@@ -124,19 +121,6 @@ fn variable_modes(record: &NodeChange) -> BTreeMap<String, String> {
     modes_set(record).unwrap_or_default().into_iter().collect()
 }
 
-/// The first value the record keeps under one of Open Canvas's plugin-data keys
-/// (`readNodeChangePluginData`).
-fn open_pencil_value<'a>(record: &'a NodeChange, key: &str) -> Option<&'a str> {
-    record
-        .plugin_data()?
-        .iter()
-        .find(|entry| {
-            entry.plugin_id.as_deref() == Some(PLUGIN_ID) && entry.key.as_deref() == Some(key)
-        })?
-        .value
-        .as_deref()
-}
-
 fn plugin_data(entry: &PluginData) -> PluginDataEntry {
     PluginDataEntry {
         plugin_id: entry.plugin_id.clone(),
@@ -163,7 +147,7 @@ fn string_of<'a>(object: &'a serde_json::Map<String, Value>, key: &str) -> Optio
 }
 
 fn library_source(record: &NodeChange) -> Option<LibrarySource> {
-    let value: Value = serde_json::from_str(open_pencil_value(record, "librarySource")?).ok()?;
+    let value: Value = serde_json::from_str(plugin_value(record, "librarySource")?).ok()?;
     let object = json_object(&value)?;
     let identity = json_object(object.get("identity")?)?;
     Some(LibrarySource {
@@ -180,7 +164,7 @@ fn library_source(record: &NodeChange) -> Option<LibrarySource> {
 
 /// A string of plugin data kept as JSON, which must be one and fit `longest` UTF-16 units.
 fn json_string(record: &NodeChange, key: &str, longest: usize) -> Option<String> {
-    match serde_json::from_str(open_pencil_value(record, key)?).ok()? {
+    match serde_json::from_str(plugin_value(record, key)?).ok()? {
         Value::String(text) if !text.is_empty() && text.encode_utf16().count() <= longest => {
             Some(text)
         }
@@ -351,7 +335,7 @@ fn saved_export(entry: &Value) -> Option<ExportSetting> {
 }
 
 fn export_settings(record: &NodeChange) -> Vec<ExportSetting> {
-    if let Some(saved) = open_pencil_value(record, "exportSettings").and_then(saved_exports) {
+    if let Some(saved) = plugin_value(record, "exportSettings").and_then(saved_exports) {
         return saved;
     }
     record

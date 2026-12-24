@@ -777,3 +777,155 @@ test('the scene graph crate reads what records keep beside their drawing as the 
   ] as NodeChange[])
   await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
 })
+
+test('the scene graph crate reads text settings and faces as the reader does', async () => {
+  const text = (characters: string, fields: Record<string, unknown> = {}) => ({
+    type: 'TEXT',
+    size: { x: 100, y: 20 },
+    textData: { characters },
+    ...fields
+  })
+  const meta = (family: string, style: string, fontWeight: number, fontStyle: string) => ({
+    key: { family, style, postscript: '' },
+    fontWeight,
+    fontStyle
+  })
+  const baseline = (fields: Record<string, unknown>) => ({
+    position: { x: 0, y: 14 },
+    width: 50,
+    lineHeight: 20,
+    lineAscent: 14,
+    firstCharacter: 0,
+    endCharacter: 3,
+    ...fields
+  })
+  const records = page(
+    [
+      text('plain'),
+      text('styled', {
+        fontSize: 18,
+        fontName: { family: 'Roboto', style: 'Bold Italic', postscript: '' },
+        textAlignHorizontal: 'CENTER',
+        textAlignVertical: 'BOTTOM',
+        textAutoResize: 'HEIGHT',
+        textCase: 'UPPER',
+        textDecoration: 'UNDERLINE',
+        textDecorationStyle: 'WAVY',
+        textDecorationThickness: { value: 2, units: 'PIXELS' },
+        textDecorationFillPaints: [{ type: 'SOLID', color: { r: 1, g: 0, b: 0, a: 1 } }],
+        textDecorationSkipInk: false,
+        textUnderlineOffset: { value: 3, units: 'PIXELS' },
+        leadingTrim: 'CAP_HEIGHT',
+        lineHeight: { value: 24, units: 'PIXELS' },
+        letterSpacing: { value: 5, units: 'PERCENT' },
+        maxLines: 3,
+        listSpacing: 4,
+        paragraphSpacing: 8,
+        paragraphIndent: 12,
+        hangingList: true,
+        detachOpticalSizeFromFontSize: true,
+        textTruncation: 'ENDING'
+      }),
+      // A face's names, read for the weight and slant they spell.
+      ...[
+        'Thin',
+        'Extra Light Italic',
+        'Book',
+        'Semi Bold',
+        'Black Oblique',
+        'Condensed Bold',
+        'Retina 450',
+        'Weight 600 Italic',
+        'Heavy Extended',
+        'Unheard Of',
+        ''
+      ].map((style) => text(style, { fontName: { family: 'Face', style, postscript: '' } })),
+      // A face the file's glyphs measured wins over its name.
+      text('measured', {
+        fontName: { family: 'Avenir', style: 'Book', postscript: '' },
+        derivedTextData: {
+          fontMetaData: [
+            meta('Other', 'Book', 700, 'ITALIC'),
+            meta('Avenir', 'Book', 350, 'NORMAL')
+          ]
+        }
+      }),
+      text('measured italic', {
+        fontName: { family: 'Avenir', style: 'Book', postscript: '' },
+        derivedTextData: { fontMetaData: [meta('Avenir', 'Book', 450, 'ITALIC')] }
+      }),
+      // Line heights, in each unit and as Figma writes automatic.
+      text('auto', { lineHeight: { value: 100, units: 'PERCENT' } }),
+      text('percent', { lineHeight: { value: 150, units: 'PERCENT' } }),
+      text('raw', { lineHeight: { value: 1.25, units: 'RAW' } }),
+      text('pixel spacing', { letterSpacing: { value: 2, units: 'PIXELS' } }),
+      // A first line laid out shorter than the line height was laid out at another one, unless
+      // its own range sets a line height.
+      text('abc', {
+        lineHeight: { value: 30, units: 'PIXELS' },
+        derivedTextData: { baselines: [baseline({ lineHeight: 20 })] }
+      }),
+      text('abc', {
+        lineHeight: { value: 30, units: 'PIXELS' },
+        derivedTextData: { baselines: [baseline({ lineHeight: 40 })] }
+      }),
+      text('abc', {
+        lineHeight: { value: 30, units: 'PIXELS' },
+        textData: {
+          characters: 'abc',
+          characterStyleIDs: [0, 1, 1],
+          styleOverrideTable: [{ styleID: 1, lineHeight: { value: 20, units: 'PIXELS' } }]
+        },
+        derivedTextData: { baselines: [baseline({ lineHeight: 20 })] }
+      }),
+      text('abc', {
+        lineHeight: { value: 30, units: 'PIXELS' },
+        textData: {
+          characters: 'abc',
+          characterStyleIDs: [0, 0, 2],
+          styleOverrideTable: [{ styleID: 1, lineHeight: { value: 20, units: 'PIXELS' } }]
+        },
+        derivedTextData: { baselines: [baseline({ lineHeight: 20 })] }
+      }),
+      // What Figma laid out: its size, and how tall its lines came out when they do not grow it.
+      text('lines', {
+        derivedTextData: {
+          layoutSize: { x: 90, y: 44 },
+          baselines: [baseline({ lineY: -2 }), baseline({ position: { x: 0, y: 36 }, lineY: 22 })]
+        }
+      }),
+      text('grown', {
+        textAutoResize: 'WIDTH_AND_HEIGHT',
+        derivedTextData: { layoutSize: { x: 90, y: 44 }, baselines: [baseline({})] }
+      }),
+      text('no line y', {
+        derivedTextData: { baselines: [baseline({}), baseline({ position: { x: 0, y: 40 } })] }
+      }),
+      text('empty', { derivedTextData: { baselines: [] } }),
+      text('direction', {
+        pluginData: [{ pluginID: 'open-pencil', key: 'textDirection', value: 'RTL' }]
+      }),
+      text('unknown direction', {
+        pluginData: [{ pluginID: 'open-pencil', key: 'textDirection', value: 'sideways' }]
+      }),
+      text('nan', { fontSize: Number.NaN, paragraphSpacing: Number.POSITIVE_INFINITY }),
+      { type: 'FRAME', size: { x: 10, y: 10 } },
+      // A FigJam shape with text: its kind, the height it was given, and whether it keeps it.
+      { type: 'SHAPE_WITH_TEXT', size: { x: 80, y: 40 } },
+      {
+        type: 'SHAPE_WITH_TEXT',
+        size: { x: 80, y: 40 },
+        shapeWithTextType: 'DIAMOND',
+        shapeUserHeight: 64,
+        shapeTruncates: true
+      },
+      {
+        type: 'SHAPE_WITH_TEXT',
+        size: { x: 80, y: 40 },
+        shapeWithTextType: 'ELLIPSE',
+        shapeUserHeight: -5
+      }
+    ].map((record, index) => ({ guid: guid(10 + index), ...record })) as NodeChange[]
+  )
+  await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
+})

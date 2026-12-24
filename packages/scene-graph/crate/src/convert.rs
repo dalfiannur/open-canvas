@@ -11,10 +11,12 @@ use open_pencil_fig::Document;
 use open_pencil_fig::model::{NodeChange, NodeType, OptionalVector};
 use serde::Serialize;
 
+use crate::layout::{StackLayout, Styling, stack_layout, styling};
 use crate::paint::{
     Fill, LayerEffect, Stroke, StrokeStyle, convert_effects, convert_fills, convert_strokes,
 };
 use crate::placement::{Placement, node_type, placement};
+use crate::records::finite;
 use crate::vector::{
     ArcData, GeometryPath, Network, align_winding_rules, arc_data, geometry_paths, stroke_join,
     vector_network,
@@ -45,6 +47,10 @@ pub struct LayerSettings {
     pub name: String,
     #[serde(flatten)]
     pub placement: Placement,
+    #[serde(flatten)]
+    pub layout: StackLayout,
+    #[serde(flatten)]
+    pub styling: Styling,
     pub fills: Vec<Fill>,
     pub strokes: Vec<Stroke>,
     pub vector_network: Option<Network>,
@@ -103,10 +109,6 @@ fn name_of(value: &impl Serialize) -> String {
         .ok()
         .and_then(|name| name.as_str().map(str::to_owned))
         .unwrap_or_default()
-}
-
-fn finite(value: Option<f64>) -> Option<f64> {
-    value.filter(|value| value.is_finite())
 }
 
 /// A constraint as the scene graph names it; a fixed one reads as the side it fixes to
@@ -214,6 +216,8 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
             .name()
             .map_or_else(|| node_type.to_owned(), Clone::clone),
         placement: placement(record),
+        layout: stack_layout(record),
+        styling: styling(record),
         fills: convert_fills(record.fill_paints()),
         effects: convert_effects(record.effects()),
         opacity: finite(record.opacity()).unwrap_or(1.0),

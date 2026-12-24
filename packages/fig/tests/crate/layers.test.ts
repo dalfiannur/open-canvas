@@ -395,3 +395,69 @@ test('the scene graph crate reads vector networks, geometry, and strokes as the 
   ] as NodeChange[])
   await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records, blobs)))
 })
+
+test('the scene graph crate converts auto layout and shared styles as the reader does', async () => {
+  const style = (id: number) => ({ guid: guid(id) })
+  const records = page([
+    {
+      guid: guid(10),
+      type: 'FRAME',
+      stackMode: 'HORIZONTAL',
+      stackSpacing: 8,
+      stackPadding: 4,
+      stackVerticalPadding: 6,
+      stackPaddingRight: 12,
+      stackPrimarySizing: 'RESIZE_TO_FIT_WITH_IMPLICIT_SIZE',
+      stackCounterSizing: 'RESIZE_TO_FIT',
+      stackPrimaryAlignItems: 'SPACE_EVENLY',
+      stackCounterAlignItems: 'BASELINE',
+      stackWrap: 'WRAP',
+      stackCounterSpacing: Number.NaN,
+      stackCounterAlignContent: 'SPACE_BETWEEN',
+      stackReverseZIndex: true,
+      bordersTakeSpace: true,
+      stackLayoutVersion: 1
+    },
+    // An older frame follows the older rule; a vertical one saved without its sizing hugs.
+    { guid: guid(11), type: 'FRAME', stackMode: 'VERTICAL', stackCounterSpacing: 5 },
+    { guid: guid(12), type: 'FRAME', stackMode: 'GRID', stackPrimaryAlignItems: 'MAX' },
+    {
+      guid: guid(13),
+      type: 'FRAME',
+      stackMode: 'VERTICAL',
+      stackPrimarySizing: 'FIXED',
+      stackJustify: 'CENTER',
+      stackCounterAlign: 'STRETCH',
+      stackSpacing: Number.POSITIVE_INFINITY,
+      stackCounterSpacing: Number.NEGATIVE_INFINITY,
+      stackLayoutVersion: 0
+    },
+    // What a child asks of its stack.
+    {
+      guid: guid(14),
+      type: 'RECTANGLE',
+      stackPositioning: 'ABSOLUTE',
+      stackChildPrimaryGrow: 1,
+      stackChildAlignSelf: 'STRETCH'
+    },
+    { guid: guid(15), type: 'RECTANGLE', stackChildAlignSelf: 'BASELINE', stackPositioning: 'AUTO' },
+    {
+      guid: guid(16),
+      type: 'RECTANGLE',
+      styleIdForFill: style(40),
+      styleIdForStrokeFill: style(41),
+      styleIdForText: style(42),
+      styleIdForEffect: style(43),
+      styleIdForGrid: { guid: { sessionID: 4294967295, localID: 4294967295 } },
+      ancestorPathBeforeDeletion: [guid(1), guid(2)],
+      internalOnly: true
+    },
+    { guid: guid(17), type: 'RECTANGLE', styleIdForFill: {}, styleType: 'NONE' },
+    { guid: guid(18), type: 'RECTANGLE', styleType: 'FILL' },
+    { guid: guid(19), type: 'RECTANGLE', styleType: 'TEXT' },
+    { guid: guid(20), type: 'RECTANGLE', styleType: 'EFFECT' },
+    { guid: guid(21), type: 'RECTANGLE', styleType: 'GRID' },
+    { guid: guid(22), type: 'RECTANGLE', styleType: 'STROKE' }
+  ] as NodeChange[])
+  await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
+})

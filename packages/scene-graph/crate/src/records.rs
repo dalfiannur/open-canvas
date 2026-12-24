@@ -15,6 +15,12 @@ pub fn id_of(guid: &GUID) -> Id {
     guid_string(guid.packed())
 }
 
+/// A saved number, unless it is NaN or infinite: the reader leaves one out, so a layer takes the
+/// field's default (`withFiniteNumbers`).
+pub fn finite(value: Option<f64>) -> Option<f64> {
+    value.filter(|value| value.is_finite())
+}
+
 /// The name a schema gives an enum member, as the file writes it, for a value kept or reported
 /// as the file wrote it.
 pub fn kiwi_name(value: &impl Serialize) -> String {

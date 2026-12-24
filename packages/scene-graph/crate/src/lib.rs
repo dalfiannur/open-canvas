@@ -10,6 +10,7 @@
 
 pub mod bindings;
 pub mod convert;
+mod layout;
 mod paint;
 mod placement;
 mod records;

@@ -36,6 +36,17 @@ export function readLayersWithCrate(file: Uint8Array): Promise<CrateLayers> {
 const TRIGONOMETRIC_FIELDS: ReadonlySet<string> = new Set(['x', 'y', 'rotation', 'skew'])
 const TRIGONOMETRIC_TOLERANCE = 1e-12
 
+/** A value without the properties set to `undefined`, which JSON, and so the crate, leaves out. */
+function withoutUndefined(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(withoutUndefined)
+  if (value === null || typeof value !== 'object' || value instanceof Uint8Array) return value
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([, property]) => property !== undefined)
+      .map(([name, property]) => [name, withoutUndefined(property)])
+  )
+}
+
 function sameValue(key: string, reader: unknown, crate: unknown): boolean {
   if (TRIGONOMETRIC_FIELDS.has(key) && typeof reader === 'number' && typeof crate === 'number') {
     return Math.abs(reader - crate) <= TRIGONOMETRIC_TOLERANCE * Math.max(1, Math.abs(reader))
@@ -104,7 +115,7 @@ export async function layerDifferences(
       }
       for (const [key, value] of Object.entries(layer.settings)) {
         compared++
-        if (!sameValue(key, props[key], value))
+        if (!sameValue(key, withoutUndefined(props[key]), value))
           differences.push(difference(`${name} ${key}`, props[key], value))
       }
     }

@@ -11,6 +11,7 @@ use open_pencil_fig::Document;
 use open_pencil_fig::model::{NodeChange, NodeType, OptionalVector};
 use serde::Serialize;
 
+use crate::component::{ComponentSettings, component_settings};
 use crate::layout::{StackLayout, Styling, stack_layout, styling};
 use crate::paint::{
     Fill, LayerEffect, Stroke, StrokeStyle, convert_effects, convert_fills, convert_strokes,
@@ -51,6 +52,8 @@ pub struct LayerSettings {
     pub layout: StackLayout,
     #[serde(flatten)]
     pub styling: Styling,
+    #[serde(flatten)]
+    pub component: ComponentSettings,
     pub fills: Vec<Fill>,
     pub strokes: Vec<Stroke>,
     pub vector_network: Option<Network>,
@@ -218,6 +221,7 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
         placement: placement(record),
         layout: stack_layout(record),
         styling: styling(record),
+        component: component_settings(record, node_type),
         fills: convert_fills(record.fill_paints()),
         effects: convert_effects(record.effects()),
         opacity: finite(record.opacity()).unwrap_or(1.0),

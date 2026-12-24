@@ -440,7 +440,12 @@ test('the scene graph crate converts auto layout and shared styles as the reader
       stackChildPrimaryGrow: 1,
       stackChildAlignSelf: 'STRETCH'
     },
-    { guid: guid(15), type: 'RECTANGLE', stackChildAlignSelf: 'BASELINE', stackPositioning: 'AUTO' },
+    {
+      guid: guid(15),
+      type: 'RECTANGLE',
+      stackChildAlignSelf: 'BASELINE',
+      stackPositioning: 'AUTO'
+    },
     {
       guid: guid(16),
       type: 'RECTANGLE',
@@ -458,6 +463,94 @@ test('the scene graph crate converts auto layout and shared styles as the reader
     { guid: guid(20), type: 'RECTANGLE', styleType: 'EFFECT' },
     { guid: guid(21), type: 'RECTANGLE', styleType: 'GRID' },
     { guid: guid(22), type: 'RECTANGLE', styleType: 'STROKE' }
+  ] as NodeChange[])
+  await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
+})
+
+test('the scene graph crate gives layers the component settings the reader gives them', async () => {
+  const def = (id: number, name: string, type: string, extra: object = {}) => ({
+    id: guid(id),
+    name,
+    type,
+    ...extra
+  })
+  const records = page([
+    {
+      guid: guid(10),
+      type: 'SYMBOL',
+      name: 'Button',
+      componentPropDefs: [
+        def(50, 'Size', 'VARIANT', {
+          preferredValues: { stringValues: ['S', 'L'] },
+          description: 'How big'
+        }),
+        def(51, 'State', 'VARIANT'),
+        def(52, 'Label', 'TEXT', { initialValue: { textValue: { characters: 'Hi' } } }),
+        def(53, 'Shown', 'BOOL', { initialValue: { boolValue: false } }),
+        def(54, 'Icon', 'INSTANCE_SWAP', {
+          initialValue: { guidValue: guid(9) },
+          preferredValues: { instanceSwapValues: [{ key: 'a' }, {}, { key: 'b' }] }
+        }),
+        def(55, 'Body', 'SLOT', {
+          slotPropConfig: { displayByDefault: true, minChildren: 1 },
+          preferredValues: { instanceSwapValues: [] }
+        }),
+        def(56, 'Tint', 'COLOR'),
+        { id: guid(57), type: 'TEXT' },
+        { name: 'Anonymous', type: 'TEXT' }
+      ],
+      stateGroupPropertyValueOrders: [
+        { property: 'Other', values: ['x'] },
+        { property: 'State', values: ['Rest', 'Hover'] }
+      ],
+      componentPropRefs: [
+        { defID: guid(52), componentPropNodeField: 'TEXT_DATA' },
+        { defID: guid(53), componentPropNodeField: 'VISIBLE' },
+        { defID: guid(54), componentPropNodeField: 'OVERRIDDEN_SYMBOL_ID' },
+        { defID: guid(55), componentPropNodeField: 'SLOT_CONTENT_ID' },
+        { defID: guid(55), componentPropNodeField: 'VISIBLE', isDeleted: true },
+        { defID: guid(55), componentPropNodeField: 'INHERIT_FILL_STYLE_ID' },
+        { componentPropNodeField: 'VISIBLE' }
+      ],
+      componentKey: 'abc',
+      sourceLibraryKey: 'lib',
+      publishID: guid(8),
+      overrideKey: { sessionID: 4294967295, localID: 4294967295 },
+      sharedSymbolVersion: '1',
+      publishedVersion: '2',
+      isPublishable: true,
+      isSymbolPublishable: true,
+      symbolDescription: 'A button',
+      symbolLinks: [{ uri: 'https://example.com', displayName: 'Docs' }, { displayText: 'none' }],
+      variantPropSpecs: [
+        { propDefId: guid(50), value: 'L' },
+        { propDefId: guid(99), value: 'Z' },
+        { propDefId: guid(51) },
+        { value: 'lost' }
+      ]
+    },
+    {
+      guid: guid(11),
+      type: 'INSTANCE',
+      symbolData: { symbolID: guid(10) },
+      propsAreBubbled: true,
+      componentPropDefs: [def(60, 'Ignored', 'TEXT')],
+      componentPropAssignments: [
+        { defID: guid(52), value: { textValue: { characters: 'Go' } } },
+        { defID: guid(53), value: { boolValue: true } },
+        { defID: guid(54), value: { guidValue: guid(12) } },
+        { defID: guid(55), varValue: { value: { symbolIdValue: { guid: guid(13) } } } },
+        { defID: guid(56), varValue: { value: { boolValue: false } } },
+        { defID: guid(57), varValue: { value: { textValue: 'plain' } } },
+        { defID: guid(58), varValue: { value: { textDataValue: { characters: 'rich' } } } },
+        { defID: guid(59), value: {} },
+        { value: { boolValue: true } }
+      ]
+    },
+    // Without definitions a variant's values come from its name.
+    { guid: guid(12), type: 'SYMBOL', name: ' Size = Large ,State=Hover, loose,=x,A=b=c' },
+    { guid: guid(13), type: 'SYMBOL', name: 'Size=L', variantPropSpecs: [{ propDefId: guid(1) }] },
+    { guid: guid(14), type: 'RECTANGLE', name: 'a=b' }
   ] as NodeChange[])
   await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
 })

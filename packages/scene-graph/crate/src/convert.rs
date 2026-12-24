@@ -14,6 +14,7 @@ use serde::Serialize;
 use crate::component::{ComponentSettings, component_settings};
 use crate::grids::{Grids, grids};
 use crate::layout::{StackLayout, Styling, stack_layout, styling};
+use crate::metadata::{Metadata, metadata};
 use crate::paint::{
     Fill, LayerEffect, Stroke, StrokeStyle, convert_effects, convert_fills, convert_strokes,
 };
@@ -57,6 +58,8 @@ pub struct LayerSettings {
     pub component: ComponentSettings,
     #[serde(flatten)]
     pub grids: Grids,
+    #[serde(flatten)]
+    pub metadata: Metadata,
     pub fills: Vec<Fill>,
     pub strokes: Vec<Stroke>,
     pub vector_network: Option<Network>,
@@ -226,6 +229,7 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
         styling: styling(record),
         component: component_settings(record, node_type),
         grids: grids(record),
+        metadata: metadata(record),
         fills: convert_fills(record.fill_paints()),
         effects: convert_effects(record.effects()),
         opacity: finite(record.opacity()).unwrap_or(1.0),

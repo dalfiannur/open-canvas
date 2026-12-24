@@ -561,7 +561,14 @@ test('the scene graph crate converts layout grids and guides as the reader does'
       guid: guid(10),
       type: 'FRAME',
       layoutGrids: [
-        { type: 'STRETCH', axis: 'X', pattern: 'STRIPES', numSections: 4, gutterSize: 16, offset: 8 },
+        {
+          type: 'STRETCH',
+          axis: 'X',
+          pattern: 'STRIPES',
+          numSections: 4,
+          gutterSize: 16,
+          offset: 8
+        },
         {
           type: 'MIN',
           axis: 'Y',
@@ -582,6 +589,191 @@ test('the scene graph crate converts layout grids and guides as the reader does'
     },
     { guid: guid(11), type: 'FRAME', layoutGrids: [], guides: [] },
     { guid: guid(12), type: 'FRAME' }
+  ] as NodeChange[])
+  await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
+})
+
+test('the scene graph crate reads what records keep beside their drawing as the reader does', async () => {
+  const mine = (key: string, value: unknown) => ({
+    pluginID: 'open-pencil',
+    key,
+    value: typeof value === 'string' ? value : JSON.stringify(value)
+  })
+  const modes = (...entries: [number, number][]) => ({
+    entries: entries.map(([set, mode]) => ({
+      variableSetID: { guid: guid(set) },
+      variableModeID: guid(mode)
+    }))
+  })
+  const records = page([
+    {
+      guid: guid(10),
+      type: 'FRAME',
+      variableModeBySetMap: {
+        entries: [
+          ...modes([40, 41], [42, 43], [40, 44]).entries,
+          { variableSetID: { guid: guid(45) } },
+          { variableModeID: guid(46) }
+        ]
+      },
+      pluginData: [
+        { pluginID: 'figma-plugin', key: 'note', value: 'hello' },
+        { pluginID: 'open-pencil', key: 'nodeType' },
+        { key: 'orphan', value: 'x' }
+      ],
+      pluginRelaunchData: [
+        { pluginID: 'p', command: 'open', message: 'Open', isDeleted: false },
+        { pluginID: 'q', command: 'gone', isDeleted: true },
+        {}
+      ]
+    },
+    {
+      guid: guid(11),
+      type: 'FRAME',
+      pluginData: [
+        mine('librarySource', {
+          identity: { libraryId: 'l', assetKey: 'a', revisionId: 'r', extra: 1 },
+          sourceNodeId: 'n',
+          readOnly: true,
+          contentHash: 'h'
+        }),
+        mine('libraryLayer', 'layer-1')
+      ]
+    },
+    {
+      guid: guid(12),
+      type: 'FRAME',
+      pluginData: [
+        mine('librarySource', { identity: { libraryId: 'l', assetKey: 'a' } }),
+        mine('libraryLayer', '')
+      ]
+    },
+    {
+      guid: guid(13),
+      type: 'FRAME',
+      pluginData: [
+        mine('librarySource', {
+          identity: { libraryId: 'l', assetKey: 'a', revisionId: 'r' },
+          readOnly: 'yes'
+        }),
+        mine('libraryLayer', 'x'.repeat(1025))
+      ]
+    },
+    {
+      guid: guid(14),
+      type: 'FRAME',
+      pluginData: [{ pluginID: 'open-pencil', key: 'librarySource', value: '{' }]
+    },
+    // A status stays while Figma's field agrees with it, and gives way to Figma's once it does not.
+    { guid: guid(15), type: 'SECTION', pluginData: [mine('status', 'draft')] },
+    {
+      guid: guid(16),
+      type: 'SECTION',
+      pluginData: [mine('status', 'draft')],
+      sectionStatusInfo: { status: 'BUILD' }
+    },
+    {
+      guid: guid(17),
+      type: 'SECTION',
+      pluginData: [mine('status', 'ready-for-dev')],
+      sectionStatusInfo: { status: 'BUILD' }
+    },
+    {
+      guid: guid(18),
+      type: 'SECTION',
+      pluginData: [mine('status', 'ready-for-dev')],
+      sectionStatusInfo: { status: 'COMPLETED' }
+    },
+    { guid: guid(19), type: 'SECTION', pluginData: [mine('status', 'completed')] },
+    { guid: guid(20), type: 'SECTION', sectionStatusInfo: { status: 'COMPLETED' } },
+    { guid: guid(21), type: 'SECTION', sectionStatusInfo: { status: 'NONE' } },
+    { guid: guid(22), type: 'SECTION', pluginData: [mine('status', '')] },
+    {
+      guid: guid(23),
+      type: 'FRAME',
+      exportSettings: [
+        { imageType: 'PNG', constraint: { type: 'CONTENT_SCALE', value: 2 } },
+        { imageType: 'PNG', constraint: { type: 'CONTENT_SCALE', value: 5000 } },
+        { imageType: 'PNG', constraint: { type: 'CONTENT_SCALE', value: 0 } },
+        { imageType: 'JPEG', suffix: '@w', constraint: { type: 'CONTENT_WIDTH', value: 320 } },
+        {
+          imageType: 'SVG',
+          constraint: { type: 'CONTENT_HEIGHT', value: 90 },
+          contentsOnly: false
+        },
+        { imageType: 'SVG', svgOutlineText: false, svgIDMode: 'ALWAYS', svgForceStrokeMasks: true },
+        {
+          imageType: 'SVG',
+          svgOutlineText: true,
+          svgIDMode: 'IF_NEEDED',
+          svgForceStrokeMasks: false
+        },
+        { imageType: 'PDF', useAbsoluteBounds: true, colorProfile: 'DISPLAY_P3_V4' },
+        { imageType: 'PDF', colorProfile: 'SRGB', suffix: '' },
+        { imageType: 'PDF', colorProfile: 'CMYK' },
+        { imageType: 'LOTTIE' },
+        { imageType: 'DOTLOTTIE' },
+        { imageType: 'MP4' },
+        { imageType: 'GIF', constraint: { type: 'CONTENT_SCALE', value: 3 } },
+        { imageType: 'PNG', constraint: { type: 'CONTENT_SCALE', value: Number.NaN } },
+        { constraint: { type: 'CONTENT_SCALE', value: 1 } }
+      ]
+    },
+    // What Open Canvas saved counts when every entry is valid, and otherwise Figma's own do.
+    {
+      guid: guid(24),
+      type: 'FRAME',
+      exportSettings: [{ imageType: 'PNG' }],
+      pluginData: [
+        mine('exportSettings', [
+          { scale: 2, format: 'webp', suffix: '', contentsOnly: true, ignored: 1 },
+          {
+            scale: 5000,
+            format: 'png',
+            size: { type: 'WIDTH', value: 100 },
+            colorProfile: 'DOCUMENT'
+          },
+          { scale: 0.001, format: 'design-md', svgIdAttribute: false, svgSimplifyStroke: true }
+        ])
+      ]
+    },
+    {
+      guid: guid(25),
+      type: 'FRAME',
+      exportSettings: [{ imageType: 'PNG' }],
+      pluginData: [
+        mine('exportSettings', [
+          { scale: 2, format: 'webp' },
+          { scale: 1, format: 'gif' }
+        ])
+      ]
+    },
+    {
+      guid: guid(26),
+      type: 'FRAME',
+      exportSettings: [{ imageType: 'PNG' }],
+      pluginData: [mine('exportSettings', [{ scale: 1, format: 'png', colorProfile: 'CMYK' }])]
+    },
+    {
+      guid: guid(27),
+      type: 'FRAME',
+      exportSettings: [{ imageType: 'PNG' }],
+      pluginData: [mine('exportSettings', [])]
+    },
+    {
+      guid: guid(28),
+      type: 'FRAME',
+      exportSettings: [{ imageType: 'PNG' }],
+      pluginData: [
+        mine('exportSettings', [{ scale: 1, format: 'png', size: { type: 'DEPTH', value: 1 } }])
+      ]
+    },
+    {
+      guid: guid(29),
+      type: 'FRAME',
+      exportSettings: [{ imageType: 'PNG' }],
+      pluginData: [mine('exportSettings', [{ scale: 1, format: 'png', contentsOnly: null }])]
+    }
   ] as NodeChange[])
   await expectCrateConvertsAsReader(new Uint8Array(await figArchiveOf(records)))
 })

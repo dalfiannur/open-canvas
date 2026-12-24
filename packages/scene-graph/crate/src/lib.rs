@@ -13,6 +13,7 @@ mod component;
 pub mod convert;
 mod grids;
 mod layout;
+mod metadata;
 mod paint;
 mod placement;
 mod records;

@@ -5,9 +5,11 @@
 //! So far it holds variables and their bindings: the collections and variables a document
 //! defines, their values in each mode, resolving a variable through aliases, composed colors, and
 //! formulas in the modes a layer is in, and the values a page's layers take from the variables
-//! they bind.
+//! they bind. Its `convert` module turns a layer's record into the settings the scene graph holds
+//! for it, as far as the TypeScript converter has been ported.
 
 pub mod bindings;
+pub mod convert;
 mod records;
 pub mod variables;
 #[cfg(all(target_arch = "wasm32", feature = "exports"))]

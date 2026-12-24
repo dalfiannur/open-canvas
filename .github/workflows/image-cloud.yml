@@ -51,9 +51,9 @@ jobs:
           path: .pipeline
           persist-credentials: false
 
-      # The HTML engine's WebAssembly module, built here where it is cached and Rust is installed;
-      # the image builds everything else from the context, which carries the module. Releases from
-      # before the engine have none to build.
+      # The HTML engine's and the draw.io reader's WebAssembly modules, built here where they are
+      # cached and Rust is installed; the image builds everything else from the context, which
+      # carries them. Releases from before the engine have none to build.
       - uses: ./.pipeline/.github/actions/setup/workspace
         with:
           cache-scope: cloud-image
@@ -61,6 +61,10 @@ jobs:
       - name: Build the HTML engine's WebAssembly module
         if: hashFiles('packages/html-engine/package.json') != ''
         run: bun run --filter @open-pencil/html-engine build:wasm
+
+      - name: Build the draw.io WebAssembly module
+        if: hashFiles('packages/drawio/scripts/wasm.ts') != ''
+        run: bun run --filter @open-pencil/drawio build:wasm
 
       # A rebuild of an older release must not move latest back to it.
       - name: Find the latest release

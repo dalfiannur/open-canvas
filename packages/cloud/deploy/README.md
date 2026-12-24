@@ -34,8 +34,9 @@ commands, email, storage, backups, and upgrades are covered in the
 (`packages/docs/cloud/self-hosting/`). The example files it refers to are here:
 [`openpencil-cloud.example.toml`](./openpencil-cloud.example.toml) and [`.env.example`](./.env.example).
 [`Dockerfile`](./Dockerfile) builds the published image, `ghcr.io/dalfiannur/cloud`, from the
-repository root once the HTML engine's WebAssembly module is built there (`bun run --filter
-@open-pencil/html-engine build:wasm`, which needs Rust), and [`compose.self-hosted.yml`](./compose.self-hosted.yml) runs it on one machine
+repository root once the HTML engine's and the draw.io reader's WebAssembly modules are built there
+(`bun run --filter @open-pencil/html-engine --filter @open-pencil/drawio build:wasm`, which needs Rust), and
+[`compose.self-hosted.yml`](./compose.self-hosted.yml) runs it on one machine
 with [`self-hosted/openpencil-cloud.toml`](./self-hosted/openpencil-cloud.toml).
 
 ## End-to-end tests

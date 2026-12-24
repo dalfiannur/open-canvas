@@ -1,6 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { parseDrawIOFile, writeDrawIOFile } from '@open-pencil/drawio'
+import { loadDrawIO } from '@open-pencil/drawio'
+
+const drawio = await loadDrawIO()
 
 const MODEL = `<mxGraphModel grid="1"><root>
   <mxCell id="0"/><mxCell id="1" parent="0"/>
@@ -27,19 +29,19 @@ const MODEL = `<mxGraphModel grid="1"><root>
 </root></mxGraphModel>`
 
 test('a written file reads back as the file it was written from', () => {
-  const file = parseDrawIOFile(`<mxfile><diagram id="p" name="Page">${MODEL}</diagram></mxfile>`)
+  const file = drawio.parseFile(`<mxfile><diagram id="p" name="Page">${MODEL}</diagram></mxfile>`)
   if (!file) throw new Error('Fixture did not read')
-  const written = writeDrawIOFile(file)
+  const written = drawio.writeFile(file)
   expect(written).toStartWith('<mxfile host="Open Canvas">')
   // Saved uncompressed, as draw.io saves by default.
   expect(written).toContain('<mxGraphModel grid="1"><root><mxCell id="0"/>')
-  expect(parseDrawIOFile(written)).toEqual(file)
+  expect(drawio.parseFile(written)).toEqual(file)
 })
 
 test('a file with pages it could not read is not written, since they would be lost', () => {
-  const file = parseDrawIOFile(
+  const file = drawio.parseFile(
     `<mxfile><diagram id="p" name="Page">${MODEL}</diagram><diagram id="q" name="Broken">!</diagram></mxfile>`
   )
   if (!file) throw new Error('Fixture did not read')
-  expect(() => writeDrawIOFile(file)).toThrow('Could not write the draw.io pages Broken')
+  expect(() => drawio.writeFile(file)).toThrow('Could not write the draw.io pages Broken')
 })

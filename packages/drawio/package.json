@@ -9,7 +9,8 @@
       "bun": "./src/index.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
-    }
+    },
+    "./wasm/*": "./wasm/*"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -17,12 +18,17 @@
   "files": [
     "dist",
     "src",
+    "wasm",
     "README.md"
   ],
   "scripts": {
-    "build": "bunx tsdown --config tsdown.config.ts",
+    "build": "bun run build:wasm && bunx tsdown --config tsdown.config.ts",
+    "build:wasm": "bun scripts/wasm.ts",
     "check": "bun run typecheck && bun run build",
+    "check:crates": "cargo deny --manifest-path crate/Cargo.toml check",
+    "check:rust": "cargo fmt --manifest-path crate/Cargo.toml --check && cargo clippy --manifest-path crate/Cargo.toml --target wasm32-unknown-unknown --profile wasm --features exports -- -D warnings && cargo clippy --manifest-path crate/Cargo.toml --profile wasm --all-targets -- -D warnings && cargo test --manifest-path crate/Cargo.toml",
     "prepack": "bun run build",
+    "test": "bun run build:wasm && bun test tests",
     "typecheck": "bunx tsc --noEmit -p tsconfig.json"
   },
   "repository": {
@@ -36,14 +42,14 @@
     "provenance": true
   },
   "dependencies": {
-    "@xmldom/xmldom": "^0.9.12",
-    "fflate": "^0.8.3",
-    "image-size": "^2.0.4",
-    "js-base64": "^3.9.8"
+    "@open-pencil/std": "workspace:*",
+    "valibot": "^1.5.0"
   },
   "devDependencies": {
     "@open-pencil/package-artifacts-tools": "workspace:*",
     "@types/bun": "^1.4.5",
+    "fflate": "^0.8.3",
+    "js-base64": "^3.9.8",
     "tsdown": "^0.23.8",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   }

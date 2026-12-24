@@ -8,6 +8,7 @@ members = [
   "crates/open-pencil",
   "desktop",
   "packages/fig/crate",
+  "packages/drawio/crate",
   "packages/fig/model-gen",
   "packages/html-engine/crate",
   "packages/scene-graph/crate",

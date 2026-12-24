@@ -9,6 +9,7 @@
 //! for it, as far as the TypeScript converter has been ported.
 
 pub mod bindings;
+mod component;
 pub mod convert;
 mod layout;
 mod paint;

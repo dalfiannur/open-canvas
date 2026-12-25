@@ -138,9 +138,9 @@ fn region_fills(style: Option<&&NodeChange>) -> (Option<Vec<Fill>>, Option<Strin
     (Some(convert_fills(Some(paints))), style_id)
 }
 
-/// The network a blob holds, with the vertices' styles from the record's style table
-/// (`readVectorNetworkBlob`).
-fn read_network(data: &[u8], record: &NodeChange) -> Option<Network> {
+/// The network a blob holds, with the vertices' styles from the record's style table, and each
+/// segment's style word, which the network itself drops (`readVectorNetworkBlob`).
+pub(crate) fn read_network(data: &[u8], record: &NodeChange) -> Option<(Network, Vec<u32>)> {
     let styles = styles(record);
     let mut cursor = Cursor { data, at: 0 };
     let vertex_count = cursor.u32()?;
@@ -163,8 +163,9 @@ fn read_network(data: &[u8], record: &NodeChange) -> Option<Network> {
         });
     }
     let mut segments = Vec::new();
+    let mut segment_styles = Vec::new();
     for _ in 0..segment_count {
-        cursor.u32()?;
+        segment_styles.push(cursor.u32()?);
         let start = cursor.u32()?;
         let tangent_start = Point {
             x: cursor.f32()?,
@@ -204,11 +205,14 @@ fn read_network(data: &[u8], record: &NodeChange) -> Option<Network> {
             fill_style_id,
         });
     }
-    Some(Network {
-        vertices,
-        segments,
-        regions,
-    })
+    Some((
+        Network {
+            vertices,
+            segments,
+            regions,
+        },
+        segment_styles,
+    ))
 }
 
 /// The record's vector network, scaled from the size it was saved at to the layer's own
@@ -217,7 +221,7 @@ fn read_network(data: &[u8], record: &NodeChange) -> Option<Network> {
 pub fn vector_network(record: &NodeChange, document: &Document) -> Option<Network> {
     let data = record.vector_data()?;
     let blob = document.blob(data.vector_network_blob?)?;
-    let mut network = read_network(blob, record)?;
+    let (mut network, _) = read_network(blob, record)?;
     let node = record.size();
     let (width, height) = node.map_or((0.0, 0.0), |size| (size.x, size.y));
     // Each axis scales on its own: a straight line has no extent across it to scale.
@@ -268,7 +272,7 @@ pub fn stroke_join(record: &NodeChange, network: Option<&Network>) -> String {
 pub struct GeometryPath {
     winding_rule: &'static str,
     /// The blob's bytes as lowercase hex.
-    commands_blob: String,
+    pub(crate) commands_blob: String,
 }
 
 pub(crate) fn hex(bytes: &[u8]) -> String {
@@ -276,6 +280,16 @@ pub(crate) fn hex(bytes: &[u8]) -> String {
         let _ = write!(text, "{byte:02x}");
         text
     })
+}
+
+/// The bytes lowercase hex `text` writes, as `hex` gave it.
+pub(crate) fn unhex(text: &str) -> Vec<u8> {
+    text.as_bytes()
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .filter_map(|pair| u8::from_str_radix(std::str::from_utf8(pair).ok()?, 16).ok())
+        .collect()
 }
 
 /// A path's outlines, leaving out one whose blob is missing or empty (`resolveGeometryPaths`).

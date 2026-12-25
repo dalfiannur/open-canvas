@@ -120,6 +120,49 @@ pub struct Easing {
     pub spring: Option<Spring>,
 }
 
+impl Easing {
+    /// A preset with the numbers Figma writes beside it, or a custom curve or spring to start
+    /// from (`easingPreset`).
+    #[must_use]
+    pub fn preset(curve: EasingCurve) -> Self {
+        use EasingCurve as C;
+        let bezier = |x1, y1, x2, y2| Some(CubicBezier { x1, y1, x2, y2 });
+        let spring = |stiffness, damping| {
+            Some(Spring {
+                stiffness,
+                damping,
+                mass: 1.0,
+                kind: None,
+                platform: None,
+            })
+        };
+        let (bezier, spring) = match curve {
+            C::Hold => (None, None),
+            // A new easing variable in Figma holds `IN_CUBIC` with no numbers, which its editor
+            // draws and names as Ease in.
+            C::InCubic | C::EaseIn => (bezier(0.42, 0.0, 1.0, 1.0), None),
+            C::OutCubic => (bezier(0.0, 0.0, 0.58, 1.0), None),
+            C::InoutCubic | C::CustomCubic => (bezier(0.42, 0.0, 0.58, 1.0), None),
+            C::Linear => (bezier(0.0, 0.0, 1.0, 1.0), None),
+            C::InBackCubic => (bezier(0.3, -0.05, 0.7, -0.5), None),
+            C::OutBackCubic => (bezier(0.45, 1.45, 0.8, 1.0), None),
+            C::InoutBackCubic => (bezier(0.7, -0.4, 0.4, 1.4), None),
+            C::GentleSpring => (None, spring(100.0, 15.0)),
+            C::SpringPresetOne => (None, spring(300.0, 20.0)),
+            C::SpringPresetTwo => (None, spring(600.0, 15.0)),
+            C::SpringPresetThree => (None, spring(80.0, 20.0)),
+            // A spring edited by its bounce, with none: critical damping at the stiffness and
+            // mass Figma gives such a spring (`springWithBounce`).
+            C::Spring | C::CustomSpring => (None, spring(100.0, 20.0)),
+        };
+        Self {
+            easing: curve,
+            bezier,
+            spring,
+        }
+    }
+}
+
 /// A value a variable resolves to.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(untagged)]

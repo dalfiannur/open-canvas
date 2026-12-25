@@ -21,8 +21,10 @@ mod placement;
 mod records;
 mod relative;
 mod runs;
+mod slide;
 mod source;
 mod text;
+mod textpath;
 pub mod variables;
 mod vector;
 #[cfg(all(target_arch = "wasm32", feature = "exports"))]

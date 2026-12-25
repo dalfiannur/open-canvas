@@ -15,10 +15,10 @@ use crate::vector::hex;
 pub struct Glyph {
     /// The outline's drawing commands as lowercase hex.
     commands_blob: String,
-    x: f64,
-    y: f64,
+    pub(crate) x: f64,
+    pub(crate) y: f64,
     #[serde(skip_serializing_if = "Option::is_none")]
-    font_size: Option<f64>,
+    pub(crate) font_size: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     first_character: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -26,8 +26,10 @@ use crate::paint::{
 use crate::placement::{Placement, node_type, placement};
 use crate::records::finite;
 use crate::relative::{RelativeSizes, relative_sizes};
+use crate::slide::{Slide, slide};
 use crate::source::{Source, source};
 use crate::text::{TextSettings, derived_text_size, text_settings};
+use crate::textpath::{Rect, TextPathData, expand, text_path_data};
 use crate::vector::{
     ArcData, GeometryPath, Network, align_winding_rules, arc_data, geometry_paths, stroke_join,
     vector_network,
@@ -122,6 +124,7 @@ pub struct LayerSettings {
     #[serde(flatten)]
     pub relative: RelativeSizes,
     pub timeline: Option<Timeline>,
+    pub slide: Option<Slide>,
     pub source: Source,
     pub bound_variables: BTreeMap<String, String>,
     pub variable_assignment_scales: BTreeMap<String, f64>,
@@ -178,6 +181,11 @@ pub struct LayerSettings {
     pub expanded: bool,
     pub auto_rename: bool,
     pub clips_content: bool,
+    /// Only lettering on a path has one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text_path_data: Option<TextPathData>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text_path_box: Option<Rect>,
 }
 
 /// The name a model enum is written with in a file, such as `PASS_THROUGH`.
@@ -272,7 +280,7 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
     let stroke_join = stroke_join(record, network.as_ref());
     let dash_pattern = record.dash_pattern().cloned().unwrap_or_default();
     let stroke_weight = finite(record.stroke_weight()).unwrap_or(DEFAULT_STROKE_WEIGHT);
-    LayerSettings {
+    let mut settings = LayerSettings {
         strokes: convert_strokes(
             record.stroke_paints(),
             &StrokeStyle {
@@ -304,6 +312,7 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
         text: text_settings(record),
         relative: relative_sizes(record),
         timeline: timeline(record),
+        slide: slide(record),
         source: source(record),
         bound_variables: bound_variables(record),
         // Only a layer in a scaled instance has any, which a record's own conversion never does.
@@ -356,5 +365,9 @@ pub fn layer_settings(record: &NodeChange, document: &Document) -> LayerSettings
         // A group Figma saves as a frame that resizes to fit its content does not clip.
         clips_content: record.frame_mask_disabled() == Some(false)
             && record.resize_to_fit() != Some(true),
-    }
+        text_path_data: None,
+        text_path_box: None,
+    };
+    expand(&mut settings, text_path_data(record, document), record);
+    settings
 }

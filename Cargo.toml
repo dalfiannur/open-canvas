@@ -7,6 +7,7 @@ resolver = "3"
 members = [
   "crates/open-pencil",
   "desktop",
+  "native",
   "packages/fig/crate",
   "packages/drawio/crate",
   "packages/fig/model-gen",

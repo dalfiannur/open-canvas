@@ -1,0 +1,18 @@
+[package]
+name = "open-pencil-native"
+version = "0.0.0"
+description = "OpenPencil's native editor window, drawn with egui from the Rust .fig reader."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[dependencies]
+eframe = "0.38.1"
+lyon_tessellation = "1.0.23"
+open-pencil-fig.workspace = true
+rfd = "0.18.0"
+
+[lints]
+workspace = true

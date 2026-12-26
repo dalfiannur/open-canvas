@@ -30,11 +30,6 @@ export function createExitApproval(
 
 const approval = createExitApproval(prepareForClose, () => allTabs.value.some((tab) => tab.isDirty))
 
-/** True once every open document agreed to close, so later requests skip the prompt. */
-export function isExitApproved(): boolean {
-  return approval.isApproved()
-}
-
 /** True when leaving the page asks first, so the user can still choose to stay. */
 export function pageAsksBeforeLeaving(): boolean {
   return approval.asksBeforeLeaving()

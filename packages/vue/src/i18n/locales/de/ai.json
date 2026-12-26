@@ -212,6 +212,8 @@
   "apiKey": "API-Schlüssel",
   "apiType": "API-Typ",
   "baseURL": "Basis-URL",
+  "imageModel": "Bildmodell",
+  "imageModelHint": "Optional. Ein Modell an /images/generations dieses Servers; damit kann der Assistent Bilder generieren.",
   "modelID": "Modell-ID",
   "selectModel": "Modell auswählen",
   "searchModels": "Modelle suchen…",

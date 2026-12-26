@@ -212,6 +212,8 @@
   "apiKey": "مفتاح API",
   "apiType": "نوع API",
   "baseURL": "URL الأساسي",
+  "imageModel": "نموذج الصور",
+  "imageModelHint": "اختياري. نموذج على نقطة /images/generations في هذا الخادم؛ وعند تحديده يستطيع المساعد إنشاء الصور من خلاله.",
   "modelID": "معرّف النموذج",
   "selectModel": "تحديد نموذج",
   "searchModels": "البحث في النماذج…",

@@ -54,6 +54,11 @@ export type AIModelConnection = {
   huggingFaceEndpoint?: string
   /** The text-to-image endpoint `generate_image` uses while this connection runs Design. */
   huggingFaceImageEndpoint?: string
+  /**
+   * The model `generate_image` asks for on an OpenAI-compatible connection's own server, through
+   * its `/images/generations`, while this connection runs Design; without one it draws nothing.
+   */
+  imageModel?: string
 }
 
 export type AIModelProfile = {
@@ -99,6 +104,7 @@ export type AIModelProfileDraft = {
   cloudWorkspaceId?: string
   huggingFaceEndpoint?: string
   huggingFaceImageEndpoint?: string
+  imageModel?: string
   maxOutputTokens: number
   thinkingLevel: ThinkingLevel
   /** Absent ones keep the agent's own. */

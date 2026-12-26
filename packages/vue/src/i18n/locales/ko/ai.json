@@ -212,6 +212,8 @@
   "apiKey": "API 키",
   "apiType": "API 유형",
   "baseURL": "기본 URL",
+  "imageModel": "이미지 모델",
+  "imageModelHint": "선택 사항. 이 서버의 /images/generations에 있는 모델이며, 지정하면 어시스턴트가 이를 통해 이미지를 생성할 수 있습니다.",
   "modelID": "모델 ID",
   "selectModel": "모델 선택",
   "searchModels": "모델 검색…",

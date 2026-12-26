@@ -709,7 +709,22 @@ them; a catalog that cannot be read offers neither, since a request needs the mo
 ratios it names. Neither has a key of one's own, and a WebMCP page cannot call them. A generated
 image is stored with the document like any other, and uploaded with the next save. A ChatGPT Design
 model draws `generate_image`'s images through the person's plan instead
-(`src/app/ai/providers/chatgpt/generation.ts`), with up to five reference layers.
+(`src/app/ai/providers/chatgpt/generation.ts`), with up to five reference layers. An OpenAI or
+Google Design model draws them with the connection's own API key, billed to that key
+(`providers/openai/generation.ts`: `gpt-image-1` in 1:1, 3:2, and 2:3; `providers/google/generation.ts`:
+`gemini-2.5-flash-image`), each with up to five reference layers and, like the others, no retry
+after a failure. An OpenAI-compatible connection with an image model named in its settings draws
+through its own server's `/images/generations` (`providers/openai-compatible/generation.ts`), in
+about-megapixel sizes (`generation/sizes.ts`), with the server's key only if it has one and no
+reference layers, so `edit_image` is unavailable there; the picture is read as Base64, or fetched
+from the URL a server answers with. The image model belongs to the connection, so changing it keeps
+the connection and its saved key. The image fill's Generate image button asks the same provider for a picture of a
+prompt, drawn in the layer's proportions (`generateImageForSize` in Core), and points to Settings
+while nothing generates images (`imageGenerationAvailable`). `edit_image` changes the image a layer
+already has: the layer's own image goes to the provider first, as a reference, with the prompt and
+any further reference layers, and the result replaces it in the same fill in the image's own aspect
+ratio. It needs a generator that takes references (`maxReferences`), so Cloud models without them
+refuse it, and it shares `generate_image`'s deadline and no-retry rule (`generate/draw.ts`).
 
 Image and vector generation are priced one of two ways, named alike for both. A `fixed` price is
 `creditsPerRequest`, as a search's is: the service holds it before generating and charges exactly

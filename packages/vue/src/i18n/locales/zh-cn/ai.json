@@ -212,6 +212,8 @@
   "apiKey": "API 密钥",
   "apiType": "API 类型",
   "baseURL": "基础 URL",
+  "imageModel": "图片模型",
+  "imageModelHint": "可选。此服务器上用于生成图片的模型；设置后，助手即可用它生成图片。",
   "modelID": "模型 ID",
   "selectModel": "选择模型",
   "searchModels": "搜索模型…",

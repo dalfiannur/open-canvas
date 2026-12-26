@@ -212,6 +212,8 @@
   "apiKey": "Ключ API",
   "apiType": "Тип API",
   "baseURL": "Базовый URL",
+  "imageModel": "Модель изображений",
+  "imageModelHint": "Необязательно. Модель на /images/generations этого сервера; с ней ассистент сможет создавать изображения.",
   "modelID": "ID модели",
   "selectModel": "Выберите модель",
   "searchModels": "Поиск моделей…",

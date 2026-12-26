@@ -26,6 +26,14 @@ export const pickerPanelMessageDefaults = {
   photoSearchHint: params('Type to search free photos on {service}'),
   photoSearchFailed: params('{service} could not be searched. Check your connection and key.'),
   insertPhotoFailed: 'The photo could not be inserted.',
+  /** The image fill's button that fills it with an image generated from a prompt. */
+  generateImage: 'Generate image',
+  generateImagePrompt: 'Describe the image',
+  generateImageSubmit: 'Generate',
+  generateImageFailed: 'The image could not be generated.',
+  generateImageSetupHeading: 'Set up image generation',
+  generateImageSetupDescription:
+    'Generating images needs a Design model whose provider draws them, such as OpenAI, Google, ChatGPT, or OpenPencil Cloud.',
   photoService: 'Photo service',
   /** The picker's credit for a photo, as the services ask to be credited. */
   photoCredit: params('Photo by {photographer} on {service}'),

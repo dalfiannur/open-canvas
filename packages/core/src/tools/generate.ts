@@ -1,4 +1,5 @@
-export { generateImage } from './generate/image'
+export { editImage } from './generate/edit'
+export { generateImage, generateImageForSize } from './generate/image'
 export { generateVector } from './generate/vector'
 export {
   GenerationRefusedError,

@@ -236,6 +236,7 @@ export function useProfileModelSelection(
     if (providerID !== OPENPENCIL_AI_PROVIDER) draft.cloudWorkspaceId = undefined
     draft.huggingFaceEndpoint = undefined
     draft.huggingFaceImageEndpoint = undefined
+    draft.imageModel = undefined
     if (isACP.value || isHarness.value) {
       draft.capabilities = ['tools']
       followImageInput = isACP.value

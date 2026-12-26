@@ -83,6 +83,13 @@ const {
   testConnection: runConnectionTest
 } = profile
 const huggingFace = profile.huggingFace
+/** The OpenAI-compatible server's image model; an empty field takes it away. */
+const imageModel = computed({
+  get: () => draft.imageModel ?? '',
+  set: (value: string) => {
+    draft.imageModel = value
+  }
+})
 const isHuggingFace = computed(() => draft.providerID === 'huggingface-endpoints')
 const pi = usePiSetup(isHarness)
 const codingAgent = useCodingAgentSetup(() => draft.providerID)
@@ -336,6 +343,21 @@ async function remove() {
                   { value: 'completions', label: ai.completions },
                   { value: 'responses', label: ai.responses }
                 ]"
+              />
+            </ProviderSettingsField>
+
+            <ProviderSettingsField
+              v-if="draft.providerID === 'openai-compatible'"
+              v-slot="{ control }"
+              :label="ai.imageModel"
+              :hint="ai.imageModelHint"
+            >
+              <ProviderSettingsInput
+                v-bind="control"
+                v-model="imageModel"
+                :aria-label="ai.imageModel"
+                placeholder="stable-diffusion"
+                data-test-id="provider-settings-image-model"
               />
             </ProviderSettingsField>
 

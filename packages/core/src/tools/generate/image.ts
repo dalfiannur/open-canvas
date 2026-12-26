@@ -8,14 +8,14 @@ import { imageTarget } from '#core/tools/image-target'
 import { defineTool, SLOW_TOOL_DEADLINE_MS } from '#core/tools/schema'
 
 import { closestAspectRatio } from './aspect'
+import { drawImage } from './draw'
 import {
   currentImageGenerator,
-  generationFailure,
+  GenerationRefusedError,
   generationUnavailable,
   MAX_GENERATION_PROMPT_LENGTH,
   MAX_IMAGE_REFERENCES
 } from './providers'
-import { exportReference } from './references'
 
 export const generateImage = defineTool({
   name: 'generate_image',
@@ -70,36 +70,13 @@ export const generateImage = defineTool({
       }
     }
 
-    let references: Uint8Array[]
-    try {
-      references = await graphOf(figma).waitOutsideEdit(
-        Promise.all(referenceIds.map((reference) => exportReference(figma, reference)))
-      )
-    } catch (error) {
-      return { error: errorMessage(error) }
-    }
-    // Exporting the references took time, and the Design model may have moved to another
-    // provider meanwhile: the call goes to the provider in place now, or not at all, as nothing is
-    // charged to the one it started with.
-    if (currentImageGenerator() !== generator) {
-      return {
-        error:
-          "The Design model's image provider changed while the references were exported, so no " +
-          'image was generated. Call again.'
-      }
-    }
-    let bytes: Uint8Array
-    try {
-      bytes = await graphOf(figma).waitOutsideEdit(
-        generator.generate({
-          prompt: prompt.trim(),
-          aspectRatio,
-          ...(references.length > 0 && { references })
-        })
-      )
-    } catch (error) {
-      return generationFailure(error, 'image')
-    }
+    const drawn = await drawImage(figma, generator, {
+      prompt: prompt.trim(),
+      aspectRatio,
+      referenceIds
+    })
+    if ('error' in drawn) return drawn
+    const { bytes } = drawn
     // Someone else may have removed or changed the layer while the image was drawn.
     const filled = imageTarget(figma, id)
     if ('failed' in filled) return { error: filled.failed.error }
@@ -113,3 +90,25 @@ export const generateImage = defineTool({
     return { id, aspectRatio }
   }
 })
+
+/**
+ * One image for a `width` × `height` layer, drawn in the aspect ratio closest to its own by
+ * whatever `generate_image` sends prompts to, for what asks outside a tool call, such as the image
+ * fill's own button. Throws `GenerationRefusedError` with the reason to show when nothing
+ * generates images, or the provider refuses; any other failure is the provider's.
+ */
+export async function generateImageForSize(request: {
+  prompt: string
+  width: number
+  height: number
+}): Promise<Uint8Array> {
+  const generator = currentImageGenerator()
+  const aspectRatio =
+    generator && closestAspectRatio(request.width, request.height, generator.aspectRatios)
+  if (!generator || !aspectRatio) {
+    throw new GenerationRefusedError(
+      "Generating images is not set up for the Design model's provider."
+    )
+  }
+  return generator.generate({ prompt: request.prompt.trim(), aspectRatio })
+}

@@ -36,7 +36,6 @@ use menu::{
 };
 use network::http::{cancel_http_request, proxy_http_request, ProxyHttpRequests};
 use std::sync::Mutex;
-#[cfg(target_os = "macos")]
 use system::window::show_main_window;
 use tauri::{Emitter, Manager};
 
@@ -112,6 +111,8 @@ pub fn run() {
     ))]
     {
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, cwd| {
+            // A second launch is only visible if the running app comes forward.
+            show_main_window(app);
             launch::queue_deep_links(app, &args::deep_links_from_args(&args));
             launch::queue_open_paths(
                 app,
@@ -359,9 +360,11 @@ pub fn run() {
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|_app, event| match event {
+            // Only the editor answers `quit`. Once it is gone, the updater or permission window
+            // left open must not hold the process: nothing would ever approve the exit.
             tauri::RunEvent::ExitRequested {
                 api, code: None, ..
-            } if !_app.webview_windows().is_empty() => {
+            } if _app.get_webview_window("main").is_some() => {
                 api.prevent_exit();
                 // The frontend asks about unsaved documents and exits when they agree.
                 let _ = _app.emit("menu-event", "quit");

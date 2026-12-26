@@ -12,6 +12,7 @@ pub fn show_main_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
 /// loads again, so the window is not left blank and the new page offers the work its recovery
 /// copies kept (#1977). Tauri's default handler does nothing when it finds its window table
 /// borrowed; this hook is handed the webview itself.
+#[cfg(target_os = "macos")]
 pub fn reload_after_page_process_ended<R: tauri::Runtime>(webview: &tauri::Webview<R>) {
     eprintln!(
         "[webview] the page process of {} ended; reloading",

@@ -12,7 +12,6 @@ pub mod opener;
 pub mod refresh_rate;
 #[cfg(windows)]
 pub mod snap_layouts;
-#[cfg(target_os = "macos")]
 pub mod window;
 pub mod windows;
 #[cfg(target_os = "macos")]

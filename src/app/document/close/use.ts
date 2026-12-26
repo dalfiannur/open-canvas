@@ -4,7 +4,7 @@ import { onMounted, onScopeDispose } from 'vue'
 
 import { errorMessage } from '@open-pencil/std/errors'
 
-import { confirmAppExit, isExitApproved, pageAsksBeforeLeaving } from '@/app/document/close/exit'
+import { confirmAppExit, pageAsksBeforeLeaving } from '@/app/document/close/exit'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'
 import { IS_TAURI } from '@/constants'
@@ -49,9 +49,9 @@ export function useDocumentCloseProtection() {
     await window
       .onCloseRequested((event) => {
         // Always intercept: Tauri destroys the window implicitly when a handler returns
-        // without preventing, which would bypass the prompt after approval.
+        // without preventing, which would bypass the prompt after approval. An approval
+        // that did not end in an exit (a cancelled restart) must still let the window close.
         event.preventDefault()
-        if (isExitApproved()) return
         void requestClose(() => window.destroy())
       })
       .then(registerCleanup)

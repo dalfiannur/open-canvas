@@ -1,7 +1,7 @@
 //! A layer's relative width and height, as `extractRelativeSizes` reads them
 //! (`packages/fig/src/node-change/relative-size.ts`). Figma keeps only the size, as fixed; Open
 //! Canvas's plugin data keeps the share beside the size it laid out at. The TypeScript stays the
-//! reference, and `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! reference, and `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::model::NodeChange;
 use serde::Serialize;

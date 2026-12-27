@@ -1,6 +1,6 @@
 //! A layer's layout grids and a page's guides, as `nodeChangeToProps` gives them
 //! (`packages/fig/src/node-change/convert.ts`, `canvas-guides.ts`). The TypeScript stays the
-//! reference, and `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! reference, and `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::model::{Color, GUID, Guide, LayoutGrid, NodeChange};
 use serde::Serialize;

@@ -1,7 +1,7 @@
 //! How a frame's timeline plays, as `motionTimelineOf` reads it from the record
 //! (`packages/fig/src/node-change/motion/read.ts`): a file keeps the duration only when it is not
 //! the 2 s default, and the playback switches beside the frame's video settings. The TypeScript
-//! stays the reference, and `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! stays the reference, and `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::model::NodeChange;
 use serde::Serialize;

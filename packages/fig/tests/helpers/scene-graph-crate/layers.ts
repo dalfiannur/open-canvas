@@ -67,7 +67,7 @@ function withHexCommands(paths: unknown): unknown {
   }))
 }
 
-function withGeometryAsHex(props: Record<string, unknown>): Record<string, unknown> {
+function withGeometryAsHex(props: ReturnType<typeof nodeChangeToProps>): Record<string, unknown> {
   return {
     ...props,
     fillGeometry: withHexCommands(props.fillGeometry),
@@ -83,9 +83,7 @@ export function readerLayers(file: Uint8Array, pageIds: readonly string[]) {
     id,
     layers: flatten(reader.selectPages(new Set([id])).readPage(id, LENIENT)).map(({ layer }) => ({
       name: layer.properties.name ?? null,
-      props: withGeometryAsHex(
-        nodeChangeToProps(layer.properties, blobs, 'occurrence') as Record<string, unknown>
-      )
+      props: withGeometryAsHex(nodeChangeToProps(layer.properties, blobs, 'occurrence'))
     }))
   }))
 }

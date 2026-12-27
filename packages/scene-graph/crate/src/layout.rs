@@ -2,7 +2,7 @@
 //! them (`packages/fig/src/node-change/convert.ts`): the stack mode and its sizing, spacing,
 //! padding, and alignment, what a child asks of its stack, the shared styles a layer follows, and
 //! the shared style a layer is. The TypeScript stays the reference, and
-//! `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::model::{NodeChange, StyleId};
 use serde::Serialize;

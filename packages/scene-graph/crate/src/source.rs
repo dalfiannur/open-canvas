@@ -2,7 +2,7 @@
 //! (`packages/fig/src/node-change/convert.ts`): the layer of a document's page is an occurrence,
 //! which keeps no raw copy of its record, only the auto layout the record saved, beside the
 //! defaults of a layer that came from nowhere (`createDefaultSourceMetadata`). The TypeScript
-//! stays the reference, and `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! stays the reference, and `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::model::NodeChange;
 use serde::Serialize;

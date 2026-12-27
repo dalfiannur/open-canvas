@@ -1,7 +1,7 @@
 //! The glyphs Figma saved with a text's layout, as `convertFigmaDerivedTextGlyphs` reads them
 //! (`packages/fig/src/node-change/derived-text/glyphs.ts`): each with its outline, place, size,
 //! and the character it starts. The TypeScript stays the reference, and
-//! `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::Document;
 use open_pencil_fig::model::{DerivedTextData, EmojiImageSet, NodeChange};

@@ -1,7 +1,7 @@
 //! What a slide keeps besides its layers, as `extractSlideSettings` reads it from the record
 //! (`packages/fig/src/node-change/slides/`): whether presenting skips it, its speaker notes as
 //! plain text, and the transition that moves the deck on. The TypeScript stays the reference, and
-//! `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::model::{
     EasingType, InteractionType, NavigationType, NodeChange, NodeType, PrototypeAction,

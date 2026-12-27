@@ -1,7 +1,7 @@
 //! A layer's own settings as the scene graph holds them, converted from its `.fig` record as
 //! `nodeChangeToProps` does (`packages/fig/src/node-change/convert.ts`): kind, position and size,
 //! fills and effects, opacity, visibility, blending, corners, constraints, size limits, masks, and clipping. The
-//! TypeScript converter stays the reference, and `packages/fig/tests/crate/layers.test.ts`
+//! TypeScript converter stays the reference, and `packages/fig/tests/crate/layers/`
 //! compares the two over every layer of a page.
 //!
 //! A saved number that is not finite is left out, so a layer takes the field's default, as the

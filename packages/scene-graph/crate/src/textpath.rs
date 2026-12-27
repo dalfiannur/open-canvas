@@ -1,7 +1,7 @@
 //! Lettering on a path: the path a `TEXT_PATH` record keeps, as `convertTextPathData` reads it,
 //! and the layout box grown to hold the lettering that spills past it, as `expandPathTextLayoutBox`
 //! does (`packages/fig/src/node-change/convert.ts`, `path/text-layout.ts`). The TypeScript stays
-//! the reference, and `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! the reference, and `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::Document;
 use open_pencil_fig::model::{NodeChange, NodeType};

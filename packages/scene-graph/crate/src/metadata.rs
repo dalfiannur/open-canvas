@@ -3,7 +3,7 @@
 //! relaunch data, the library asset it came from, its status, and its export settings. Open Canvas
 //! keeps its own state in plugin data, which a value that does not read as its field's schema
 //! leaves out, as `readNodeChangePluginData` does. The TypeScript stays the reference, and
-//! `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! `packages/fig/tests/crate/layers/` compares the two.
 
 use std::collections::BTreeMap;
 

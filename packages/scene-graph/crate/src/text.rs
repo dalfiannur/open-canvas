@@ -3,7 +3,7 @@
 //! font and face, alignment, case, decoration, line height and letter spacing, spacing between
 //! paragraphs, truncation, direction, and the size Figma laid its lines out at; and a `FigJam`
 //! shape's own settings. The TypeScript stays the reference, and
-//! `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! `packages/fig/tests/crate/layers/` compares the two.
 
 use open_pencil_fig::model::{
     FontName, FontStyle, NodeChange, NodeType, Number, NumberUnits, TextDecoration,

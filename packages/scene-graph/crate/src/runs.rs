@@ -2,7 +2,7 @@
 //! them from the text's style override table (`packages/fig/src/node-change/style/runs.ts`): the
 //! font, size, spacing, decoration, fills, case, link, shared styles, and variable bindings a
 //! range sets for itself. The TypeScript stays the reference, and
-//! `packages/fig/tests/crate/layers.test.ts` compares the two.
+//! `packages/fig/tests/crate/layers/` compares the two.
 
 use std::collections::BTreeMap;
 

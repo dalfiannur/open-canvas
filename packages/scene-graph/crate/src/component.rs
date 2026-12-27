@@ -2,7 +2,7 @@
 //! `nodeChangeToProps` gives it (`packages/fig/src/node-change/convert.ts`): the component an
 //! instance copies, the properties a component defines, which layer fields they drive, the values
 //! an instance gives them, a variant's values, and the keys and flags of a published component.
-//! The TypeScript stays the reference, and `packages/fig/tests/crate/layers.test.ts` compares the
+//! The TypeScript stays the reference, and `packages/fig/tests/crate/layers/` compares the
 //! two.
 
 use std::collections::{BTreeMap, HashMap};

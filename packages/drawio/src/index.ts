@@ -1,4 +1,4 @@
-export { isDrawIOExportFileName } from './export-names'
+export { isDrawIOExportFileName } from './file-names'
 export { loadDrawIO, setDrawIOLocator, type DrawIOLocator } from './load'
 export type {
   DrawIOCell,

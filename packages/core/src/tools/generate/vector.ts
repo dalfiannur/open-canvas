@@ -6,12 +6,8 @@ import { importSVGLayers } from '#core/tools/create/svg'
 import { defineTool, SLOW_TOOL_DEADLINE_MS, layoutLength } from '#core/tools/schema'
 
 import { closestAspectRatio } from './aspect'
-import {
-  currentVectorGenerator,
-  generationFailure,
-  generationUnavailable,
-  MAX_GENERATION_PROMPT_LENGTH
-} from './providers'
+import { currentVectorGenerator, generationFailure, generationUnavailable } from './providers'
+import { promptSchema } from './schema'
 
 /** The size a drawing is given when the call names none. */
 const DEFAULT_VECTOR_SIZE = 256
@@ -34,12 +30,7 @@ export const generateVector = defineTool({
   exposure: { webmcp: false },
   capabilities: ['document:write', 'network:access'],
   input: v.strictObject({
-    prompt: v.pipe(
-      v.string(),
-      v.regex(/\S/, 'The prompt is empty'),
-      v.maxLength(MAX_GENERATION_PROMPT_LENGTH),
-      v.description(`What to draw, up to ${MAX_GENERATION_PROMPT_LENGTH} characters`)
-    ),
+    prompt: promptSchema('What to draw'),
     ...frameInsertionInput('the prompt'),
     width: v.optional(
       layoutLength(

@@ -2,6 +2,7 @@ import { errorMessage } from '@open-pencil/std/errors'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
+import { SLOW_TOOL_DEADLINE_MS, type ToolDef } from '#core/tools/schema'
 
 import {
   currentImageGenerator,
@@ -10,6 +11,14 @@ import {
   type ImageGenerator
 } from './providers'
 import { exportReference } from './references'
+
+/** What both image tools declare: a slow call to a paid service that writes the document. */
+export const IMAGE_TOOL_METADATA = {
+  execution: { kind: 'async', mutation: 'document', deadline: SLOW_TOOL_DEADLINE_MS },
+  // A page's WebMCP gets document tools only; a drawing spends the person's money.
+  exposure: { webmcp: false },
+  capabilities: ['document:write', 'network:access']
+} satisfies Pick<ToolDef, 'execution' | 'exposure' | 'capabilities'>
 
 /**
  * Draws one image with `generator` for a tool: the layers in `referenceIds` are exported as PNGs

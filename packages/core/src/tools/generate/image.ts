@@ -5,17 +5,17 @@ import { errorMessage } from '@open-pencil/std/errors'
 import { graphOf } from '#core/figma-api/graph'
 import { storeImage } from '#core/figma-api/images'
 import { imageTarget } from '#core/tools/image-target'
-import { defineTool, SLOW_TOOL_DEADLINE_MS } from '#core/tools/schema'
+import { defineTool } from '#core/tools/schema'
 
 import { closestAspectRatio } from './aspect'
-import { drawImage } from './draw'
+import { drawImage, IMAGE_TOOL_METADATA } from './draw'
 import {
   currentImageGenerator,
   GenerationRefusedError,
   generationUnavailable,
-  MAX_GENERATION_PROMPT_LENGTH,
   MAX_IMAGE_REFERENCES
 } from './providers'
+import { promptSchema } from './schema'
 
 export const generateImage = defineTool({
   name: 'generate_image',
@@ -26,18 +26,10 @@ export const generateImage = defineTool({
     'provide, such as an illustration or a specific scene. Describe the subject, style, ' +
     'composition, and colors in English. Layers in reference_ids steer the look where the ' +
     'provider takes references. Text, open lines, and containers with children are rejected.',
-  execution: { kind: 'async', mutation: 'document', deadline: SLOW_TOOL_DEADLINE_MS },
-  // A page's WebMCP gets document tools only; a generation spends the person's money.
-  exposure: { webmcp: false },
-  capabilities: ['document:write', 'network:access'],
+  ...IMAGE_TOOL_METADATA,
   input: v.strictObject({
     id: v.pipe(v.string(), v.description('The layer the image fills')),
-    prompt: v.pipe(
-      v.string(),
-      v.regex(/\S/, 'The prompt is empty'),
-      v.maxLength(MAX_GENERATION_PROMPT_LENGTH),
-      v.description(`What to draw, up to ${MAX_GENERATION_PROMPT_LENGTH} characters`)
-    ),
+    prompt: promptSchema('What to draw'),
     reference_ids: v.optional(
       v.pipe(
         v.array(v.string()),

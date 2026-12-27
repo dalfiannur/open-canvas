@@ -8,17 +8,13 @@ import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
 import { storeImage } from '#core/figma-api/images'
 import type { FigmaPaint } from '#core/figma-api/paints'
-import { defineTool, SLOW_TOOL_DEADLINE_MS } from '#core/tools/schema'
+import { defineTool } from '#core/tools/schema'
 
 import { closestAspectRatio } from './aspect'
-import { drawImage } from './draw'
-import {
-  currentImageGenerator,
-  generationUnavailable,
-  MAX_GENERATION_PROMPT_LENGTH,
-  MAX_IMAGE_REFERENCES
-} from './providers'
+import { drawImage, IMAGE_TOOL_METADATA } from './draw'
+import { currentImageGenerator, generationUnavailable, MAX_IMAGE_REFERENCES } from './providers'
 import { exportReference } from './references'
+import { promptSchema } from './schema'
 
 /** What of a layer's own image goes to the provider as it is; a larger one goes as a render. */
 const MAX_SOURCE_BYTES = 4 * 1024 * 1024
@@ -59,18 +55,10 @@ export const editImage = defineTool({
     'Each edit costs money and takes several seconds, so edit only what the user asked to change, and put the whole change in one prompt. ' +
     'Describe the change in English and what must stay the same. Layers in reference_ids add looks or subjects to follow. ' +
     'It needs an image provider that takes references, and a layer with an image fill.',
-  execution: { kind: 'async', mutation: 'document', deadline: SLOW_TOOL_DEADLINE_MS },
-  // A page's WebMCP gets document tools only; an edit spends the person's money.
-  exposure: { webmcp: false },
-  capabilities: ['document:write', 'network:access'],
+  ...IMAGE_TOOL_METADATA,
   input: v.strictObject({
     id: v.pipe(v.string(), v.description('The layer whose image fill is edited')),
-    prompt: v.pipe(
-      v.string(),
-      v.regex(/\S/, 'The prompt is empty'),
-      v.maxLength(MAX_GENERATION_PROMPT_LENGTH),
-      v.description(`The change to make, up to ${MAX_GENERATION_PROMPT_LENGTH} characters`)
-    ),
+    prompt: promptSchema('The change to make'),
     reference_ids: v.optional(
       v.pipe(
         v.array(v.string()),

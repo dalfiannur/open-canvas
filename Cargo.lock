@@ -5042,10 +5042,17 @@ name = "open-pencil-native"
 version = "0.0.0"
 dependencies = [
  "eframe",
- "image",
  "lyon_tessellation",
- "open-pencil-fig",
+ "open-pencil-native-model",
  "rfd 0.18.0",
+]
+
+[[package]]
+name = "open-pencil-native-model"
+version = "0.0.0"
+dependencies = [
+ "image",
+ "open-pencil-fig",
 ]
 
 [[package]]

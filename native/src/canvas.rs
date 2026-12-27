@@ -14,11 +14,15 @@ use lyon_tessellation::{
     path::{Path, Winding, builder::BorderRadii},
 };
 
-use crate::bitmap::{ImagePaint, ScaleMode};
-use crate::document::{
-    Affine, Layer, LineHeight, Outline, Page, PathCommand, Shape as Body, StrokeSide,
+use open_pencil_native_model::{
+    bitmap::{ImagePaint, ScaleMode},
+    document::{
+        Affine, Align as TextAlign, Layer, LineHeight, Outline, Page, PathCommand, Shape as Body,
+        StrokeSide, Text,
+    },
+    paint::{Effect, Fill, GradientKind, Rgba, Stop, color_at},
+    view::corners,
 };
-use crate::paint::{Effect, Fill, GradientKind, Rgba, Stop, color_at};
 
 /// Screen pixels at tessellation: curves flatten to within a quarter of one.
 const TOLERANCE: f32 = 0.25;
@@ -34,46 +38,6 @@ const SEAM_CONTRAST: u8 = 64;
 /// How many standard deviations wide the linear ramp at a shadow's edge is: it then falls from
 /// 90% to 10% over the same distance as a Gaussian's.
 const SHADOW_EDGE_SIGMAS: f32 = 3.2;
-
-/// Where the page sits in the canvas widget: `screen = origin + pan + zoom · page`.
-#[derive(Debug, Clone, Copy)]
-pub struct View {
-    pub pan: Vec2,
-    pub zoom: f32,
-}
-
-impl Default for View {
-    fn default() -> Self {
-        Self {
-            pan: Vec2::new(40.0, 40.0),
-            zoom: 1.0,
-        }
-    }
-}
-
-impl View {
-    #[must_use]
-    pub fn screen_transform(self, origin: Pos2) -> Affine {
-        let zoom = f64::from(self.zoom);
-        Affine {
-            a: zoom,
-            b: 0.0,
-            c: 0.0,
-            d: zoom,
-            tx: f64::from(origin.x + self.pan.x),
-            ty: f64::from(origin.y + self.pan.y),
-        }
-    }
-
-    /// Zooms by `factor` keeping the page point under `anchor` where it is.
-    pub fn zoom_at(&mut self, origin: Pos2, anchor: Pos2, factor: f32) {
-        let zoom = (self.zoom * factor).clamp(0.01, 256.0);
-        let factor = zoom / self.zoom;
-        let from_origin = anchor - origin;
-        self.pan = from_origin - (from_origin - self.pan) * factor;
-        self.zoom = zoom;
-    }
-}
 
 fn color32(c: Rgba, opacity: f32) -> Color32 {
     let [r, g, b, a] = c.0;
@@ -504,15 +468,15 @@ fn scale_of(world: &Affine) -> f32 {
     }
 }
 
+/// A layer's corners on screen.
+fn screen_corners(layer: &Layer, world: &Affine) -> [Pos2; 4] {
+    #[expect(clippy::cast_possible_truncation, reason = "screen coordinates")]
+    corners(layer, world).map(|(x, y)| Pos2::new(x as f32, y as f32))
+}
+
 /// The screen rectangle that holds a layer's box.
 fn screen_bounds(layer: &Layer, world: &Affine) -> Rect {
-    let [w, h] = layer.size;
-    let corners = [(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)].map(|(x, y)| {
-        let (sx, sy) = world.apply(x, y);
-        #[expect(clippy::cast_possible_truncation, reason = "screen coordinates")]
-        Pos2::new(sx as f32, sy as f32)
-    });
-    Rect::from_points(&corners)
+    Rect::from_points(&screen_corners(layer, world))
 }
 
 /// The drop shadows of a filled, upright rectangle or circle, softened by egui: it cannot blur
@@ -707,7 +671,7 @@ fn paint_body(painter: &Painter, layer: &Layer, world: &Affine, opacity: f32) {
 fn paint_text(
     painter: &Painter,
     layer: &Layer,
-    text: &crate::document::Text,
+    text: &Text,
     world: &Affine,
     opacity: f32,
     scale: f32,
@@ -723,9 +687,9 @@ fn paint_text(
     #[expect(clippy::cast_possible_truncation, reason = "layout runs in f32")]
     let width = layer.size[0] as f32 * scale;
     let (anchor_x, align) = match text.align {
-        crate::document::Align::Left => (0.0, Align::LEFT),
-        crate::document::Align::Center => (layer.size[0] / 2.0, Align::Center),
-        crate::document::Align::Right => (layer.size[0], Align::RIGHT),
+        TextAlign::Left => (0.0, Align::LEFT),
+        TextAlign::Center => (layer.size[0] / 2.0, Align::Center),
+        TextAlign::Right => (layer.size[0], Align::RIGHT),
     };
     let mut job = LayoutJob::simple(
         text.characters.clone(),
@@ -751,12 +715,7 @@ fn paint_text(
 
 /// Outlines a layer's box in the selection color, with a handle on each corner.
 pub fn paint_selection(painter: &Painter, layer: &Layer, world: &Affine, color: Color32) {
-    let [w, h] = layer.size;
-    let corners = [(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)].map(|(x, y)| {
-        let (sx, sy) = world.apply(x, y);
-        #[expect(clippy::cast_possible_truncation, reason = "screen coordinates")]
-        Pos2::new(sx as f32, sy as f32)
-    });
+    let corners = screen_corners(layer, world);
     painter.add(Shape::closed_line(
         corners.to_vec(),
         Stroke::new(1.5, color),
@@ -773,86 +732,9 @@ pub fn paint_selection(painter: &Painter, layer: &Layer, world: &Affine, color: 
     }
 }
 
-/// The topmost layer whose box holds `page_point`, searching deepest first; none off every layer.
-#[must_use]
-pub fn hit_test(page: &Page, page_x: f64, page_y: f64) -> Option<u32> {
-    fn walk(layers: &[Layer], parent: &Affine, x: f64, y: f64) -> Option<u32> {
-        for layer in layers.iter().rev() {
-            if !layer.visible {
-                continue;
-            }
-            let world = parent.then_after(&layer.transform);
-            if let Some(found) = walk(&layer.children, &world, x, y) {
-                return Some(found);
-            }
-            let Some(inverse) = world.inverse() else {
-                continue;
-            };
-            let (lx, ly) = inverse.apply(x, y);
-            let has_body = layer.shape != Body::None || layer.text.is_some();
-            if has_body
-                && (0.0..=layer.size[0]).contains(&lx)
-                && (0.0..=layer.size[1]).contains(&ly)
-            {
-                return Some(layer.id);
-            }
-        }
-        None
-    }
-    walk(&page.layers, &Affine::IDENTITY, page_x, page_y)
-}
-
-/// The box that holds every layer of a page, in page space.
-#[must_use]
-pub fn page_bounds(page: &Page) -> Option<Rect> {
-    fn walk(layers: &[Layer], parent: &Affine, bounds: &mut Option<Rect>) {
-        for layer in layers {
-            let world = parent.then_after(&layer.transform);
-            if layer.visible && (layer.shape != Body::None || layer.text.is_some()) {
-                let rect = screen_bounds(layer, &world);
-                *bounds = Some(bounds.map_or(rect, |b| b.union(rect)));
-            }
-            walk(&layer.children, &world, bounds);
-        }
-    }
-    let mut bounds = None;
-    walk(&page.layers, &Affine::IDENTITY, &mut bounds);
-    bounds
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::document::{Affine, StrokeSide};
-
-    fn rectangle(id: u32, x: f64, y: f64, size: f64, children: Vec<Layer>) -> Layer {
-        Layer {
-            id,
-            name: String::new(),
-            kind: "FRAME".into(),
-            shape: Body::Rectangle,
-            visible: true,
-            opacity: 1.0,
-            transform: Affine {
-                tx: x,
-                ty: y,
-                ..Affine::IDENTITY
-            },
-            size: [size, size],
-            corner_radii: [0.0; 4],
-            fills: Vec::new(),
-            strokes: Vec::new(),
-            stroke_weight: 0.0,
-            stroke_side: StrokeSide::Center,
-            effects: Vec::new(),
-            outlines: Vec::new(),
-            stroke_outlines: Vec::new(),
-            network_outlines: Vec::new(),
-            text: None,
-            clips: false,
-            children,
-        }
-    }
 
     #[test]
     fn a_radial_paint_runs_from_the_center_to_a_radius_of_one_half() {
@@ -905,42 +787,5 @@ mod tests {
                 .iter()
                 .any(|v| v.pos.distance(middle) < GRADIENT_EDGE && v.color.r() > 200)
         );
-    }
-
-    fn page(layers: Vec<Layer>) -> Page {
-        Page::for_test(layers)
-    }
-
-    #[test]
-    fn a_click_picks_the_deepest_topmost_layer() {
-        let inner = rectangle(2, 10.0, 10.0, 20.0, vec![]);
-        let outer = rectangle(1, 100.0, 100.0, 100.0, vec![inner]);
-        let above = rectangle(3, 90.0, 90.0, 30.0, vec![]);
-        let page = page(vec![outer, above]);
-        // Inside `above`, which is later in the order and so drawn on top of the others.
-        assert_eq!(hit_test(&page, 105.0, 105.0), Some(3));
-        // Inside `inner` but outside `above`.
-        assert_eq!(hit_test(&page, 125.0, 125.0), Some(2));
-        // Inside `outer` only.
-        assert_eq!(hit_test(&page, 180.0, 180.0), Some(1));
-        assert_eq!(hit_test(&page, 500.0, 500.0), None);
-    }
-
-    #[test]
-    fn a_hidden_layer_is_not_picked() {
-        let mut hidden = rectangle(1, 0.0, 0.0, 50.0, vec![]);
-        hidden.visible = false;
-        assert_eq!(hit_test(&page(vec![hidden]), 10.0, 10.0), None);
-    }
-
-    #[test]
-    fn zooming_keeps_the_anchored_point_fixed() {
-        let mut view = View::default();
-        let origin = Pos2::new(300.0, 20.0);
-        let anchor = Pos2::new(700.0, 400.0);
-        let before = (anchor - origin - view.pan) / view.zoom;
-        view.zoom_at(origin, anchor, 2.5);
-        let after = (anchor - origin - view.pan) / view.zoom;
-        assert!((before - after).length() < 1e-3);
     }
 }

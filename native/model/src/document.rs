@@ -98,13 +98,6 @@ pub struct Text {
     pub size: f32,
     pub align: Align,
     /// The CSS weight of the font style the layer names (`SemiBold` is 600), 400 when it names none.
-    #[cfg_attr(
-        not(test),
-        expect(
-            dead_code,
-            reason = "egui draws one weight; the Rune spike reads this one"
-        )
-    )]
     pub weight: f32,
     /// The distance between baselines, or none when the font's own applies.
     pub line_height: Option<LineHeight>,
@@ -805,7 +798,7 @@ mod tests {
 
     #[test]
     fn opens_a_fixture_with_layers() {
-        let bytes = include_bytes!("../../tests/fixtures/circle-text.fig");
+        let bytes = include_bytes!("../../../tests/fixtures/circle-text.fig");
         let mut document = Document::open(bytes.to_vec()).unwrap();
         assert!(!document.pages.is_empty());
         assert!(document.pages.iter().all(|page| page.layers.is_empty()));
@@ -849,7 +842,7 @@ mod tests {
 
     #[test]
     fn a_frame_clips_only_when_the_file_says_its_mask_is_enabled() {
-        let bytes = include_bytes!("../../tests/fixtures/gold-preview.fig");
+        let bytes = include_bytes!("../../../tests/fixtures/gold-preview.fig");
         let mut document = Document::open(bytes.to_vec()).unwrap();
         document.load_page(0).unwrap();
         let layers = &document.pages[0].layers;
@@ -869,7 +862,7 @@ mod tests {
 
     #[test]
     fn reads_strokes_gradients_and_type_metrics_of_a_design() {
-        let bytes = include_bytes!("../../tests/fixtures/gold-preview.fig");
+        let bytes = include_bytes!("../../../tests/fixtures/gold-preview.fig");
         let mut document = Document::open(bytes.to_vec()).unwrap();
         document.load_page(0).unwrap();
         let layers = all_layers(&document.pages[0].layers);

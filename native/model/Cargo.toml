@@ -1,0 +1,16 @@
+[package]
+name = "open-pencil-native-model"
+version = "0.0.0"
+description = "The layer tree OpenPencil's native windows draw and edit, read from .fig files."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+open-pencil-fig.workspace = true
+
+[lints]
+workspace = true

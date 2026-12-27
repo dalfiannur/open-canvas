@@ -1,11 +1,7 @@
 //! OpenPencil's native editor window: the `.fig` reader in Rust, drawn with egui.
 
 mod app;
-mod bitmap;
 mod canvas;
-mod document;
-mod network;
-mod paint;
 
 use std::path::PathBuf;
 

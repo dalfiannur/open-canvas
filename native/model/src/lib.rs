@@ -1,0 +1,8 @@
+//! The layer tree OpenPencil's native windows draw and edit: a `.fig` file read into values a
+//! canvas can paint, and the arithmetic of looking at it.
+
+pub mod bitmap;
+pub mod document;
+mod network;
+pub mod paint;
+pub mod view;

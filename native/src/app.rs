@@ -4,21 +4,21 @@
 use std::path::{Path, PathBuf};
 
 use eframe::egui::{
-    self, Color32, Key, Modifiers, Panel, PointerButton, Pos2, Rect, RichText, Sense,
+    self, Color32, Key, Modifiers, Panel, PointerButton, Pos2, Rect, RichText, Sense, Vec2,
     collapsing_header::CollapsingState,
 };
 
-use crate::{
-    canvas::{self, View},
-    document::{Document, Layer, Page},
+use open_pencil_native_model::{
+    document::{Document, Layer, Page, Shape},
     paint::{Fill, GradientKind, Rgba},
+    view::{View, hit_test, page_bounds},
 };
+
+use crate::canvas;
 
 const SELECTION: Color32 = Color32::from_rgb(0x0d, 0x99, 0xff);
 const CANVAS_BACKGROUND: Color32 = Color32::from_rgb(0x1e, 0x1e, 0x1e);
 const SIDE_PANEL_WIDTH: f32 = 260.0;
-const FIT_MARGIN: f32 = 0.9;
-const FIT_MAX_ZOOM: f32 = 4.0;
 const ZOOM_STEP: f32 = 1.25;
 const SCROLL_PAN_SPEED: f32 = 1.0;
 
@@ -220,18 +220,15 @@ impl App {
 
         if self.fit_pending {
             self.fit_pending = false;
-            if let Some(bounds) = self.current_page().and_then(canvas::page_bounds) {
-                let zoom = (rect.width() / bounds.width()).min(rect.height() / bounds.height())
-                    * FIT_MARGIN;
-                self.view.zoom = zoom.clamp(0.01, FIT_MAX_ZOOM);
-                self.view.pan = rect.size() / 2.0 - bounds.center().to_vec2() * self.view.zoom;
+            if let Some(bounds) = self.current_page().and_then(page_bounds) {
+                self.view = View::fit(bounds, rect.size().into());
             }
         }
 
         self.navigate(ui, &response, rect);
         self.interact(ui, &response, rect);
 
-        let to_screen = self.view.screen_transform(rect.min);
+        let to_screen = self.view.transform(rect.min.into());
         if let Some(page) = self.current_page() {
             canvas::paint_page(&painter, page, &to_screen);
             if let Some((layer, world)) = self
@@ -258,16 +255,20 @@ impl App {
             && let Some(pointer) = pointer
         {
             if (zoom - 1.0).abs() > f32::EPSILON {
-                self.view.zoom_at(rect.min, pointer, zoom);
+                self.view.zoom_at((pointer - rect.min).into(), zoom);
             } else {
-                self.view.pan += scroll * SCROLL_PAN_SPEED;
+                self.pan_by(scroll * SCROLL_PAN_SPEED);
             }
         }
         let panning = response.dragged_by(PointerButton::Middle)
             || (space && response.dragged_by(PointerButton::Primary));
         if panning {
-            self.view.pan += response.drag_delta();
+            self.pan_by(response.drag_delta());
         }
+    }
+
+    fn pan_by(&mut self, delta: Vec2) {
+        self.view.pan = [self.view.pan[0] + delta.x, self.view.pan[1] + delta.y];
     }
 
     /// Selects on click and moves the layer under a drag that starts on one.
@@ -275,15 +276,10 @@ impl App {
         if ui.input(|i| i.key_down(Key::Space)) {
             return;
         }
-        let (origin, pan, zoom) = (rect.min, self.view.pan, self.view.zoom);
-        let to_page = move |p: Pos2| -> (f64, f64) {
-            let local = (p - origin - pan) / zoom;
-            (f64::from(local.x), f64::from(local.y))
-        };
+        let (origin, view) = (rect.min, self.view);
         let hit_at = |app: &Self, p: Pos2| {
-            let (x, y) = to_page(p);
-            app.current_page()
-                .and_then(|page| canvas::hit_test(page, x, y))
+            let point = view.to_page((p - origin).into());
+            app.current_page().and_then(|page| hit_test(page, point))
         };
         if response.drag_started_by(PointerButton::Primary) {
             self.drag_target = response
@@ -302,7 +298,7 @@ impl App {
                         page.translate(id, f64::from(delta.x), f64::from(delta.y));
                     }
                 }
-                None => self.view.pan += response.drag_delta(),
+                None => self.pan_by(response.drag_delta()),
             }
         }
         if response.drag_stopped() {
@@ -468,9 +464,7 @@ fn properties(ui: &mut egui::Ui, layer: &mut Layer) {
         ui.add(egui::Slider::new(&mut layer.opacity, 0.0..=1.0));
     });
     ui.checkbox(&mut layer.visible, "Visible");
-    if layer.shape != crate::document::Shape::None
-        && layer.shape != crate::document::Shape::Outlines
-    {
+    if layer.shape != Shape::None && layer.shape != Shape::Outlines {
         ui.horizontal(|ui| {
             ui.label("Radius");
             let mut radius = layer.corner_radii[0];

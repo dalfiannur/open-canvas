@@ -12,6 +12,8 @@ test('Rust inputs follow the Cargo workspace and the packages that build its cra
   expect(inputs).toContain('packages/fig/package.json')
   expect(inputs).toContain('packages/scene-graph/scripts/')
   expect(inputs).toContain('Cargo.lock')
+  // The native window's own workspace.
+  expect(inputs).toContain('native/rune/')
   expect(inputs).not.toContain('packages/fig/src/')
   expect(inputs).not.toContain('bun.lock')
 })

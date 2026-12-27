@@ -17,6 +17,8 @@ on:
       - 'crates/**'
       - 'desktop/Cargo.toml'
       - 'desktop/src/**'
+      - 'native/model/**'
+      - 'native/rune/**'
       - 'packages/*/crate/**'
       - 'packages/*/release.json'
       - 'packages/*/scripts/wasm.ts'
@@ -139,6 +141,36 @@ jobs:
       - name: Build the scene graph crate's WebAssembly module
         working-directory: packages/scene-graph
         run: bun run build:wasm
+
+  native-window:
+    name: Native window
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup/workspace
+        with:
+          lfs: 'true'
+          lfs-include: tests/fixtures/circle-text.fig,tests/fixtures/gold-preview.fig
+          cache-save: 'false'
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            . -> target
+            native/rune -> target
+          shared-key: native-window
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+
+      - name: Check the document model's formatting, lints, and tests
+        run: cargo fmt -p open-pencil-native-model --check && cargo clippy -p open-pencil-native-model --all-targets -- -D warnings && cargo test -p open-pencil-native-model
+
+      - name: Check the window's formatting, lints, and build
+        working-directory: native/rune
+        run: cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo build --locked
 
   native-wdio:
     name: Native app WebDriver

@@ -18,6 +18,9 @@ const RUST_SHARED_INPUTS = [
   'tools/generate/brand/',
   'tools/dev/rust-mutants/',
   'tools/release/package-artifacts/src/wasm.ts',
+  // The native window is a Cargo workspace of its own, and compiles this font in.
+  'native/rune/',
+  'packages/core/assets/InterVariable.ttf',
   // The fig crate's tests open this fixture, and its model is generated from the Kiwi schema.
   'tests/fixtures/circle-text.fig',
   'packages/kiwi/src/fig/schema/fig.kiwi',
@@ -43,9 +46,9 @@ async function workspaceMembers(root: string): Promise<string[]> {
 }
 
 /**
- * What the Rust crates and native app contract jobs are built from: every crate of the Cargo
- * workspace, and for a crate an npm package builds, that package's manifest, which holds its Rust
- * scripts, its `deny.toml`, and its build scripts, besides the files every Rust job shares.
+ * What the Rust crates, native window, and native app contract jobs are built from: every crate of
+ * the Cargo workspace, and for a crate an npm package builds, that package's manifest, which holds
+ * its Rust scripts, its `deny.toml`, and its build scripts, besides the files every Rust job shares.
  */
 export async function rustInputs(root: string): Promise<string[]> {
   const inputs = new Set(RUST_SHARED_INPUTS)

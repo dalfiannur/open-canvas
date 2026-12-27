@@ -29,7 +29,8 @@ jobs:
       statuses: read
     outputs:
       scope: ${{ steps.classify.outputs.scope }}
-      # Whether the change reaches what the Rust crates and native app contracts are built from.
+      # Whether the change reaches what the Rust crates, the native window, and the native app
+      # contracts are built from.
       rust: ${{ steps.classify.outputs.rust }}
       # In the merge queue, the queued pull request's passing CI run, whose modules the setup reuses.
       pr-run: ${{ steps.classify.outputs.pr-run }}
@@ -460,6 +461,42 @@ jobs:
         working-directory: packages/scene-graph
         run: bun run build:wasm
 
+  native-window:
+    name: Native window
+    needs: changes
+    if: (needs.changes.outputs.scope == 'code' || needs.changes.outputs.scope == 'cloud') && needs.changes.outputs.rust == 'true'
+    # Rune compiles from source, minutes on a cold cache.
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The model's tests open these fixtures.
+      - uses: ./.github/actions/setup/workspace
+        with:
+          lfs: 'true'
+          lfs-include: tests/fixtures/circle-text.fig,tests/fixtures/gold-preview.fig
+
+      # The runner's rustup installs the toolchain each rust-toolchain.toml pins: the repository's
+      # for the model, and native/rune's own for the window.
+      # Saved by warm-caches.yml on master, which every pull request and merge group can read.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            . -> target
+            native/rune -> target
+          shared-key: native-window
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+
+      - name: Check the document model's formatting, lints, and tests
+        run: cargo fmt -p open-pencil-native-model --check && cargo clippy -p open-pencil-native-model --all-targets -- -D warnings && cargo test -p open-pencil-native-model
+
+      - name: Check the window's formatting, lints, and build
+        working-directory: native/rune
+        run: cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo build --locked
+
   unit-tests:
     needs: changes
     if: needs.changes.outputs.scope == 'code' || needs.changes.outputs.scope == 'cloud'
@@ -609,7 +646,7 @@ jobs:
 
   result:
     name: CI result
-    needs: [changes, commit-messages, documentation, source-quality, package-quality, repository-quality, storybook, native-test-contracts, native-wdio, rust-crates, unit-tests, feedback-tests, cloud-tests, cloud-storage]
+    needs: [changes, commit-messages, documentation, source-quality, package-quality, repository-quality, storybook, native-test-contracts, native-wdio, rust-crates, native-window, unit-tests, feedback-tests, cloud-tests, cloud-storage]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 3

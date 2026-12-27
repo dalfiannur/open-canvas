@@ -10,7 +10,8 @@ use eframe::egui::{
 
 use crate::{
     canvas::{self, View},
-    document::{Document, Fill, Layer, Page, Rgba},
+    document::{Document, Layer, Page},
+    paint::{Fill, GradientKind, Rgba},
 };
 
 const SELECTION: Color32 = Color32::from_rgb(0x0d, 0x99, 0xff);
@@ -63,7 +64,7 @@ impl App {
     fn open(&mut self, path: &Path) {
         let result = std::fs::read(path)
             .map_err(|error| error.to_string())
-            .and_then(|bytes| Document::open(&bytes).map_err(|error| error.to_string()))
+            .and_then(|bytes| Document::open(bytes).map_err(|error| error.to_string()))
             .and_then(|mut document| {
                 document.load_page(0).map_err(|error| error.to_string())?;
                 Ok(document)
@@ -532,11 +533,20 @@ fn paints(ui: &mut egui::Ui, title: &str, paints: &mut [Fill]) {
                     *color = [r, g, b, a].map(|v| f32::from(v) / 255.0);
                 }
             }
-            Fill::Linear { .. } => {
-                ui.label("Linear gradient");
+            Fill::Gradient { kind, .. } => {
+                ui.label(match kind {
+                    GradientKind::Linear => "Linear gradient",
+                    GradientKind::Radial => "Radial gradient",
+                    GradientKind::Angular => "Angular gradient",
+                    GradientKind::Diamond => "Diamond gradient",
+                });
+            }
+            Fill::Image(image) => {
+                let [width, height] = image.bitmap.size();
+                ui.label(format!("Image, {width} \u{d7} {height}"));
             }
             Fill::Approximate(_) => {
-                ui.label("Image or gradient (not drawn exactly yet)");
+                ui.label("Pattern or missing image");
             }
         }
     }

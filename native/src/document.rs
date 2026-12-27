@@ -1,15 +1,17 @@
 //! An opened `.fig` file as an owned tree the window can edit: the pages of the Rust reader, each
 //! layer with the values the canvas and the panels show.
 
-use std::fmt;
+use std::{collections::HashMap, fmt, sync::Arc};
 
 use open_pencil_fig::{
     Document as FigDocument,
     expand::OccurrenceId,
-    model::{
-        Matrix, NodeChange, NodeType, Paint, PaintType, StrokeAlign, TextAlignHorizontal, Vector,
-    },
+    model::{Matrix, NodeChange, NodeType, StrokeAlign, TextAlignHorizontal, Vector},
 };
+
+use crate::bitmap::Bitmap;
+use crate::network::Network;
+use crate::paint::{Effect, Fill, effects_of, fills_of};
 
 /// A transform from a layer's own space to its parent's: `x' = a·x + c·y + tx`.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -32,7 +34,7 @@ impl Affine {
         ty: 0.0,
     };
 
-    fn from_matrix(m: &Matrix) -> Self {
+    pub fn from_matrix(m: &Matrix) -> Self {
         Self {
             a: m.m00,
             b: m.m10,
@@ -83,39 +85,6 @@ impl Affine {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Rgba(pub [f32; 4]);
-
-#[derive(Debug, Clone)]
-pub struct Stop {
-    pub position: f32,
-    pub color: Rgba,
-}
-
-#[derive(Debug, Clone)]
-pub enum Fill {
-    Solid(Rgba),
-    /// A linear gradient: stops along the first axis of the transform's gradient space, which
-    /// maps the layer's size-normalized space.
-    Linear {
-        stops: Vec<Stop>,
-        to_gradient: Affine,
-    },
-    /// A paint the window does not draw yet: the other gradients, images, and patterns. Shown as
-    /// the mean of its color or a neutral grey.
-    Approximate(Rgba),
-}
-
-impl Fill {
-    #[must_use]
-    pub fn representative(&self) -> Rgba {
-        match self {
-            Self::Solid(c) | Self::Approximate(c) => *c,
-            Self::Linear { stops, .. } => stops.first().map_or(Rgba([0.5; 4]), |s| s.color),
-        }
-    }
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Align {
     Left,
@@ -128,10 +97,72 @@ pub struct Text {
     pub characters: String,
     pub size: f32,
     pub align: Align,
+    /// The CSS weight of the font style the layer names (`SemiBold` is 600), 400 when it names none.
+    #[cfg_attr(
+        not(test),
+        expect(
+            dead_code,
+            reason = "egui draws one weight; the Rune spike reads this one"
+        )
+    )]
+    pub weight: f32,
+    /// The distance between baselines, or none when the font's own applies.
+    pub line_height: Option<LineHeight>,
+    /// Extra space after each glyph in pixels.
+    pub letter_spacing: f32,
+}
+
+/// A line height as a Figma layer states it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum LineHeight {
+    Pixels(f32),
+    /// A percentage of the font's own line height, so 100 is the automatic one.
+    OfFont(f32),
+}
+
+#[expect(clippy::cast_possible_truncation, reason = "font metrics are small")]
+fn line_height_of(number: &open_pencil_fig::model::Number) -> Option<LineHeight> {
+    use open_pencil_fig::model::NumberUnits;
+    match number.units {
+        NumberUnits::Pixels => Some(LineHeight::Pixels(number.value as f32)),
+        NumberUnits::Percent => Some(LineHeight::OfFont(number.value as f32)),
+        _ => None,
+    }
+}
+
+/// A letter spacing in pixels from a Figma number in pixels or percent of the font size; none
+/// for a raw or unlisted unit.
+#[expect(clippy::cast_possible_truncation, reason = "font metrics are small")]
+fn pixels_of(number: &open_pencil_fig::model::Number, size: f32) -> Option<f32> {
+    use open_pencil_fig::model::NumberUnits;
+    match number.units {
+        NumberUnits::Pixels => Some(number.value as f32),
+        NumberUnits::Percent => Some(number.value as f32 / 100.0 * size),
+        _ => None,
+    }
+}
+
+/// The CSS weight a Figma font style names; `Regular` and anything unrecognized is 400.
+fn weight_of(style: &str) -> f32 {
+    const WEIGHTS: [(&str, f32); 8] = [
+        ("thin", 100.0),
+        ("extralight", 200.0),
+        ("light", 300.0),
+        ("medium", 500.0),
+        ("semibold", 600.0),
+        ("extrabold", 800.0),
+        ("bold", 700.0),
+        ("black", 900.0),
+    ];
+    let style = style.to_ascii_lowercase().replace([' ', '-'], "");
+    WEIGHTS
+        .iter()
+        .find(|(name, _)| style.contains(name))
+        .map_or(400.0, |&(_, weight)| weight)
 }
 
 /// One filled outline from a layer's `fillGeometry`, in the layer's own space.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Outline {
     pub commands: Vec<PathCommand>,
     pub even_odd: bool,
@@ -177,13 +208,45 @@ pub struct Layer {
     pub strokes: Vec<Fill>,
     pub stroke_weight: f32,
     pub stroke_side: StrokeSide,
+    /// The visible shadows and blurs.
+    pub effects: Vec<Effect>,
     pub outlines: Vec<Outline>,
+    /// The layer's strokes as the filled outlines Figma saves (`strokeGeometry`), with joins, caps,
+    /// and dashes applied. An inside stroke is saved twice as wide, to be clipped to the shape.
+    pub stroke_outlines: Vec<Outline>,
+    /// The layer's vector network as outlines (`vectorData`), which a vector keeps even with no
+    /// `fillGeometry`: its regions, and its open runs, which a fill or a clip closes.
+    pub network_outlines: Vec<Outline>,
     pub text: Option<Text>,
     pub clips: bool,
     pub children: Vec<Self>,
 }
 
 impl Layer {
+    /// Whether the strokes are the filled `stroke_outlines`: a vector's own, the lines and joins
+    /// its network gives that no weight and side reproduce. Not an inside stroke. Figma saves
+    /// that of a closed shape twice as wide, to be clipped to the shape, which takes a mask; and
+    /// that of a vector that closes nowhere as a band half the weight, where the file's own
+    /// renderer strokes the network's line at its weight, which is how it is drawn here.
+    #[must_use]
+    pub fn strokes_from_outlines(&self) -> bool {
+        self.shape == Shape::Outlines
+            && !self.stroke_outlines.is_empty()
+            && self.stroke_side != StrokeSide::Inside
+    }
+
+    /// The outlines of the layer's shape: its `fillGeometry`, which holds only what is filled, or
+    /// else its vector network, whose open runs a fill or a clip closes.
+    #[must_use]
+    pub fn shape_outlines(&self) -> &[Outline] {
+        let covers = |outlines: &[Outline]| outlines.iter().any(|o| !o.commands.is_empty());
+        if covers(&self.outlines) {
+            &self.outlines
+        } else {
+            &self.network_outlines
+        }
+    }
+
     pub fn find_mut(&mut self, id: u32) -> Option<&mut Self> {
         if self.id == id {
             return Some(self);
@@ -260,6 +323,38 @@ pub struct Document {
     fig: FigDocument,
     pub pages: Vec<Page>,
     next_id: u32,
+    images: Images,
+}
+
+/// The images of the archive, decoded when a layer first shows them.
+struct Images {
+    file: Vec<u8>,
+    /// By hash; none for one the archive does not hold or that does not decode.
+    decoded: HashMap<Vec<u8>, Option<Arc<Bitmap>>>,
+}
+
+impl Images {
+    fn load(
+        &mut self,
+        fig: &FigDocument,
+        image: &open_pencil_fig::model::Image,
+    ) -> Option<Arc<Bitmap>> {
+        let hash = image.hash.as_deref()?;
+        if let Some(known) = self.decoded.get(hash) {
+            return known.clone();
+        }
+        // A pasted image can live in the document's blobs rather than in the archive.
+        let bitmap = match image.data_blob.and_then(|index| fig.blob(index)) {
+            Some(bytes) => Bitmap::decode(hash.to_vec(), bytes),
+            None => open_pencil_fig::container::read_image(&self.file, hash)
+                .ok()
+                .flatten()
+                .and_then(|bytes| Bitmap::decode(hash.to_vec(), &bytes)),
+        }
+        .map(Arc::new);
+        self.decoded.insert(hash.to_vec(), bitmap.clone());
+        bitmap
+    }
 }
 
 #[derive(Debug)]
@@ -288,8 +383,8 @@ impl Document {
     ///
     /// # Errors
     /// When the bytes are not a readable `.fig` file.
-    pub fn open(bytes: &[u8]) -> Result<Self, LoadError> {
-        let fig = FigDocument::open(bytes)?;
+    pub fn open(file: Vec<u8>) -> Result<Self, LoadError> {
+        let fig = FigDocument::open(&file)?;
         let pages = fig
             .index
             .pages
@@ -311,6 +406,10 @@ impl Document {
             fig,
             pages,
             next_id: 0,
+            images: Images {
+                file,
+                decoded: HashMap::new(),
+            },
         })
     }
 
@@ -341,12 +440,18 @@ impl Document {
                 }
             })
             .collect();
-        let mut next_id = self.next_id;
+        let mut reading = Reading {
+            fig: &self.fig,
+            expansion: &expansion,
+            values: &values,
+            images: &mut self.images,
+            next_id: self.next_id,
+        };
         let layers = roots
             .into_iter()
-            .map(|at| layer_of(&self.fig, &expansion, &values, at, &mut next_id))
+            .map(|at| reading.layer(at))
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
-        self.next_id = next_id;
+        self.next_id = reading.next_id;
         let page = &mut self.pages[position];
         page.layers = layers;
         page.loaded = true;
@@ -354,83 +459,81 @@ impl Document {
     }
 }
 
-fn layer_of(
+/// What reading one page's layers takes.
+struct Reading<'a, 'f> {
+    fig: &'f FigDocument,
+    expansion: &'a open_pencil_fig::Expansion<'f>,
+    values: &'a open_pencil_fig::Properties<'f>,
+    images: &'a mut Images,
+    next_id: u32,
+}
+
+impl Reading<'_, '_> {
+    fn layer(&mut self, at: OccurrenceId) -> open_pencil_fig::Result<Layer> {
+        let fields = self.values.of(at)?;
+        let id = self.next_id;
+        self.next_id += 1;
+        let children = self
+            .expansion
+            .children_of(at)
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|child| self.layer(child))
+            .collect::<open_pencil_fig::Result<Vec<_>>>()?;
+        let mut layer = read_layer(self.fig, &fields, id, children);
+        let (fig, images) = (self.fig, &mut *self.images);
+        let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
+        layer.fills = fills_of(fields.fill_paints(), &mut load);
+        layer.strokes = fills_of(fields.stroke_paints(), &mut load);
+        Ok(layer)
+    }
+}
+
+/// The outlines of a layer's `fillGeometry` or `strokeGeometry`.
+fn outlines_of(
     fig: &FigDocument,
-    expansion: &open_pencil_fig::Expansion<'_>,
-    values: &open_pencil_fig::Properties<'_>,
-    at: OccurrenceId,
-    next_id: &mut u32,
-) -> open_pencil_fig::Result<Layer> {
-    let fields = values.of(at)?;
-    let id = *next_id;
-    *next_id += 1;
-    let children = expansion
-        .children_of(at)
-        .collect::<Vec<_>>()
-        .into_iter()
-        .map(|child| layer_of(fig, expansion, values, child, next_id))
-        .collect::<open_pencil_fig::Result<Vec<_>>>()?;
-    Ok(read_layer(fig, &fields, id, children))
-}
-
-fn rgba(paint: &Paint, color: &open_pencil_fig::model::Color) -> Rgba {
-    let opacity = paint.opacity.unwrap_or(1.0);
-    #[expect(clippy::cast_possible_truncation, reason = "colors are 0..=1")]
-    Rgba([
-        color.r as f32,
-        color.g as f32,
-        color.b as f32,
-        (color.a * opacity) as f32,
-    ])
-}
-
-fn fills_of(paints: Option<&Vec<Paint>>) -> Vec<Fill> {
-    paints
+    paths: Option<&Vec<open_pencil_fig::model::Path>>,
+) -> Vec<Outline> {
+    paths
         .into_iter()
         .flatten()
-        .filter(|paint| paint.visible != Some(false))
-        .map(|paint| {
-            #[expect(clippy::cast_possible_truncation, reason = "opacity is 0..=1")]
-            let neutral = Rgba([0.5, 0.5, 0.5, paint.opacity.unwrap_or(1.0) as f32]);
-            match paint.r#type {
-                Some(PaintType::Solid) => paint
-                    .color
-                    .as_ref()
-                    .map_or(Fill::Approximate(neutral), |c| Fill::Solid(rgba(paint, c))),
-                Some(PaintType::GradientLinear) => {
-                    let stops: Vec<Stop> = paint
-                        .stops
-                        .iter()
-                        .flatten()
-                        .map(|stop| Stop {
-                            #[expect(clippy::cast_possible_truncation, reason = "0..=1")]
-                            position: stop.position as f32,
-                            color: rgba(paint, &stop.color),
-                        })
-                        .collect();
-                    match (&paint.transform, stops.is_empty()) {
-                        (Some(m), false) => Fill::Linear {
-                            stops,
-                            to_gradient: Affine::from_matrix(m),
-                        },
-                        _ => Fill::Approximate(neutral),
-                    }
-                }
-                Some(
-                    PaintType::GradientRadial
-                    | PaintType::GradientAngular
-                    | PaintType::GradientDiamond,
-                ) => paint
-                    .stops
-                    .as_ref()
-                    .and_then(|stops| stops.get(stops.len() / 2))
-                    .map_or(Fill::Approximate(neutral), |stop| {
-                        Fill::Approximate(rgba(paint, &stop.color))
-                    }),
-                _ => Fill::Approximate(neutral),
-            }
+        .filter_map(|path| {
+            let blob = fig.blob(path.commands_blob?)?;
+            Some(Outline {
+                commands: decode_commands(blob),
+                even_odd: matches!(
+                    path.winding_rule,
+                    Some(open_pencil_fig::model::WindingRule::Odd)
+                ),
+            })
         })
         .collect()
+}
+
+/// The outlines of a layer's vector network, drawn at the size the layer has.
+fn network_outlines_of(fig: &FigDocument, fields: &NodeChange) -> Vec<Outline> {
+    let Some(data) = fields.vector_data() else {
+        return Vec::new();
+    };
+    let Some(blob) = data.vector_network_blob.and_then(|index| fig.blob(index)) else {
+        return Vec::new();
+    };
+    // Each axis scales on its own: a straight line has no extent across it to scale.
+    let axis = |drawn: Option<f64>, now: Option<f64>| match (drawn, now) {
+        #[expect(
+            clippy::cast_possible_truncation,
+            reason = "the network is drawn in f32"
+        )]
+        (Some(drawn), Some(now)) if drawn > 0.0 && now > 0.0 => (now / drawn) as f32,
+        _ => 1.0,
+    };
+    let drawn = data.normalized_size.as_ref();
+    let size = fields.size();
+    let scale = [
+        axis(drawn.map(|v| v.x), size.map(|v| v.x)),
+        axis(drawn.map(|v| v.y), size.map(|v| v.y)),
+    ];
+    Network::decode(blob, scale).map_or_else(Vec::new, |network| network.outlines())
 }
 
 fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Layer>) -> Layer {
@@ -448,21 +551,9 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         reason = "radii are screen-scale numbers"
     )]
     let corner_radii = independent.map(|radius| radius.unwrap_or(uniform) as f32);
-    let outlines: Vec<Outline> = fields
-        .fill_geometry()
-        .into_iter()
-        .flatten()
-        .filter_map(|path| {
-            let blob = fig.blob(path.commands_blob?)?;
-            Some(Outline {
-                commands: decode_commands(blob),
-                even_odd: matches!(
-                    path.winding_rule,
-                    Some(open_pencil_fig::model::WindingRule::Odd)
-                ),
-            })
-        })
-        .collect();
+    let outlines = outlines_of(fig, fields.fill_geometry());
+    let stroke_outlines = outlines_of(fig, fields.stroke_geometry());
+    let network_outlines = network_outlines_of(fig, fields);
     let shape = match kind {
         Some(NodeType::Ellipse) if outlines.is_empty() => Shape::Ellipse,
         Some(
@@ -481,22 +572,35 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         Some(NodeType::Group | NodeType::Canvas | NodeType::Document | NodeType::Text) | None => {
             Shape::None
         }
-        Some(_) if outlines.is_empty() => Shape::None,
+        Some(_)
+            if outlines.is_empty() && stroke_outlines.is_empty() && network_outlines.is_empty() =>
+        {
+            Shape::None
+        }
         Some(_) => Shape::Outlines,
     };
     let text = (kind == Some(NodeType::Text))
         .then(|| fields.text_data())
         .flatten()
         .and_then(|data| {
+            #[expect(clippy::cast_possible_truncation, reason = "font sizes are small")]
+            let size = fields.font_size().unwrap_or(12.0) as f32;
             data.characters.clone().map(|characters| Text {
                 characters,
-                #[expect(clippy::cast_possible_truncation, reason = "font sizes are small")]
-                size: fields.font_size().unwrap_or(12.0) as f32,
+                size,
                 align: match fields.text_align_horizontal() {
                     Some(TextAlignHorizontal::Center) => Align::Center,
                     Some(TextAlignHorizontal::Right) => Align::Right,
                     _ => Align::Left,
                 },
+                weight: fields
+                    .font_name()
+                    .map_or(400.0, |name| weight_of(&name.style)),
+                line_height: fields.line_height().and_then(line_height_of),
+                letter_spacing: fields
+                    .letter_spacing()
+                    .and_then(|n| pixels_of(n, size))
+                    .unwrap_or(0.0),
             })
         });
     #[expect(clippy::cast_possible_truncation, reason = "opacity is 0..=1")]
@@ -514,20 +618,25 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
             .map_or(Affine::IDENTITY, Affine::from_matrix),
         size,
         corner_radii,
-        fills: fills_of(fields.fill_paints()),
-        strokes: fills_of(fields.stroke_paints()),
+        // Read with the images, by `Reading::layer`.
+        fills: Vec::new(),
+        strokes: Vec::new(),
         stroke_weight: fields.stroke_weight().unwrap_or(0.0) as f32,
         stroke_side: match fields.stroke_align() {
             Some(StrokeAlign::Inside) => StrokeSide::Inside,
             Some(StrokeAlign::Outside) => StrokeSide::Outside,
             _ => StrokeSide::Center,
         },
+        effects: effects_of(fields.effects()),
         outlines,
+        stroke_outlines,
+        network_outlines,
         text,
         clips: matches!(
             kind,
             Some(NodeType::Frame | NodeType::Symbol | NodeType::Instance | NodeType::Section)
-        ) && fields.frame_mask_disabled() != Some(true),
+        ) && fields.frame_mask_disabled() == Some(false)
+            && fields.resize_to_fit() != Some(true),
         children,
     }
 }
@@ -652,7 +761,10 @@ mod tests {
             strokes: Vec::new(),
             stroke_weight: 0.0,
             stroke_side: StrokeSide::Center,
+            effects: Vec::new(),
             outlines: Vec::new(),
+            stroke_outlines: Vec::new(),
+            network_outlines: Vec::new(),
             text: None,
             clips: false,
             children,
@@ -694,12 +806,131 @@ mod tests {
     #[test]
     fn opens_a_fixture_with_layers() {
         let bytes = include_bytes!("../../tests/fixtures/circle-text.fig");
-        let mut document = Document::open(bytes).unwrap();
+        let mut document = Document::open(bytes.to_vec()).unwrap();
         assert!(!document.pages.is_empty());
         assert!(document.pages.iter().all(|page| page.layers.is_empty()));
         for position in 0..document.pages.len() {
             document.load_page(position).unwrap();
         }
         assert!(document.pages.iter().any(|page| !page.layers.is_empty()));
+    }
+
+    #[test]
+    fn reads_a_font_style_as_a_css_weight() {
+        let weights = [
+            "Regular",
+            "Medium",
+            "Semi Bold",
+            "ExtraLight",
+            "Bold Italic",
+            "Black",
+        ]
+        .map(weight_of);
+        assert_eq!(weights, [400.0, 500.0, 600.0, 200.0, 700.0, 900.0]);
+    }
+
+    /// Whether the layer's shape has a closed subpath, which an inside stroke is clipped to.
+    fn encloses_area(layer: &Layer) -> bool {
+        layer
+            .shape_outlines()
+            .iter()
+            .any(|o| o.commands.contains(&PathCommand::Close))
+    }
+
+    fn parent_of<'a>(layers: &'a [Layer], name: &str) -> Option<&'a Layer> {
+        layers.iter().find_map(|layer| {
+            if layer.children.iter().any(|child| child.name == name) {
+                Some(layer)
+            } else {
+                parent_of(&layer.children, name)
+            }
+        })
+    }
+
+    #[test]
+    fn a_frame_clips_only_when_the_file_says_its_mask_is_enabled() {
+        let bytes = include_bytes!("../../tests/fixtures/gold-preview.fig");
+        let mut document = Document::open(bytes.to_vec()).unwrap();
+        document.load_page(0).unwrap();
+        let layers = &document.pages[0].layers;
+        // The logo's rings reach past the frame that holds them, and are drawn whole.
+        let frame = parent_of(layers, "Ellipse 135").unwrap();
+        assert!(!frame.clips);
+        // The page's own frame has its mask enabled.
+        assert!(layers[0].clips);
+    }
+
+    fn all_layers(layers: &[Layer]) -> Vec<&Layer> {
+        layers
+            .iter()
+            .flat_map(|layer| std::iter::once(layer).chain(all_layers(&layer.children)))
+            .collect()
+    }
+
+    #[test]
+    fn reads_strokes_gradients_and_type_metrics_of_a_design() {
+        let bytes = include_bytes!("../../tests/fixtures/gold-preview.fig");
+        let mut document = Document::open(bytes.to_vec()).unwrap();
+        document.load_page(0).unwrap();
+        let layers = all_layers(&document.pages[0].layers);
+        // A stroke-only icon is a vector with the stroke Figma saved for it and no fill paint.
+        assert!(
+            layers.iter().any(|l| {
+                l.strokes_from_outlines() && l.fills.is_empty() && !l.strokes.is_empty()
+            })
+        );
+        // An inside stroke is never drawn from the outline saved for it.
+        assert!(
+            layers
+                .iter()
+                .all(|l| { l.stroke_side != StrokeSide::Inside || !l.strokes_from_outlines() })
+        );
+        // A vector with no fill geometry has its shape in its network, which a clip or a fill
+        // takes; one that closes nowhere has no inside to clip to.
+        assert!(layers.iter().any(|l| {
+            l.stroke_side == StrokeSide::Inside
+                && l.outlines.iter().all(|o| o.commands.is_empty())
+                && !l.network_outlines.is_empty()
+                && l.shape_outlines() == l.network_outlines
+                && !encloses_area(l)
+        }));
+        // A closed shape does have one.
+        assert!(layers.iter().any(|l| {
+            l.stroke_side == StrokeSide::Inside && l.shape == Shape::Outlines && encloses_area(l)
+        }));
+        let headings: Vec<_> = layers
+            .iter()
+            .filter_map(|l| l.text.as_ref())
+            .filter(|t| t.size >= 48.0)
+            .collect();
+        assert!(!headings.is_empty());
+        assert!(headings.iter().all(|t| t.weight >= 600.0));
+        assert!(layers.iter().any(|l| {
+            l.text
+                .as_ref()
+                .is_some_and(|t| t.line_height == Some(LineHeight::OfFont(100.0)))
+        }));
+        // The badges' avatars are images of the archive, decoded once each.
+        let avatars: HashMap<_, _> = layers
+            .iter()
+            .flat_map(|l| &l.fills)
+            .filter_map(|fill| match fill {
+                Fill::Image(image) => Some((&image.bitmap.hash, image.bitmap.size())),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(avatars.len(), 3);
+        assert!(avatars.values().all(|&[w, h]| w > 1.0 && h > 1.0));
+        // A group blurs its children by a radius of 200, a sigma of 86.
+        assert!(layers.iter().any(|l| {
+            l.effects
+                .iter()
+                .any(|e| matches!(e, Effect::LayerBlur(sigma) if (sigma - 86.0).abs() < 1e-3))
+        }));
+        // A thumb casts one drop shadow and two inner ones.
+        assert!(layers.iter().any(|l| {
+            let inner = |e: &&Effect| matches!(e, Effect::InnerShadow(_));
+            l.effects.len() == 3 && l.effects.iter().filter(inner).count() == 2
+        }));
     }
 }

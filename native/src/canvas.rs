@@ -2,8 +2,9 @@
 //! egui, and the selection's outline on top.
 
 use eframe::egui::{
-    self, Align, Color32, Mesh, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2,
-    epaint::{TextShape, Vertex, WHITE_UV},
+    self, Align, Color32, ColorImage, CornerRadius, Id, Mesh, Painter, Pos2, Rect, Shape, Stroke,
+    StrokeKind, TextureFilter, TextureHandle, TextureId, TextureOptions, TextureWrapMode, Vec2,
+    epaint::{RectShape, TextShape, Vertex, WHITE_UV},
     text::LayoutJob,
 };
 use lyon_tessellation::{
@@ -13,14 +14,26 @@ use lyon_tessellation::{
     path::{Path, Winding, builder::BorderRadii},
 };
 
+use crate::bitmap::{ImagePaint, ScaleMode};
 use crate::document::{
-    Affine, Fill, Layer, Outline, Page, PathCommand, Rgba, Shape as Body, Stop, StrokeSide,
+    Affine, Layer, LineHeight, Outline, Page, PathCommand, Shape as Body, StrokeSide,
 };
+use crate::paint::{Effect, Fill, GradientKind, Rgba, Stop, color_at};
 
 /// Screen pixels at tessellation: curves flatten to within a quarter of one.
 const TOLERANCE: f32 = 0.25;
 /// A layer smaller than this on screen, in both directions, is not worth drawing.
 const MIN_PIXELS: f32 = 0.4;
+/// The longest edge, in screen pixels, of a triangle a gradient colors: its corners are all that
+/// sample the ramp.
+const GRADIENT_EDGE: f32 = 8.0;
+/// The longest edge across a jump in color, such as where an angular gradient starts over.
+const SEAM_EDGE: f32 = 1.5;
+/// How far apart, in any channel, the colors at the ends of an edge are to be such a jump.
+const SEAM_CONTRAST: u8 = 64;
+/// How many standard deviations wide the linear ramp at a shadow's edge is: it then falls from
+/// 90% to 10% over the same distance as a Gaussian's.
+const SHADOW_EDGE_SIGMAS: f32 = 3.2;
 
 /// Where the page sits in the canvas widget: `screen = origin + pan + zoom · page`.
 #[derive(Debug, Clone, Copy)]
@@ -90,78 +103,163 @@ fn transform(world: &Affine) -> Transform {
     )
 }
 
-fn lerp_stops(stops: &[Stop], t: f32) -> Rgba {
-    let (Some(first), Some(last)) = (stops.first(), stops.last()) else {
-        return Rgba([0.0; 4]);
-    };
-    if t <= first.position {
-        return first.color;
-    }
-    if t >= last.position {
-        return last.color;
-    }
-    for pair in stops.windows(2) {
-        let (a, b) = (&pair[0], &pair[1]);
-        if t <= b.position {
-            let span = (b.position - a.position).max(f32::EPSILON);
-            let k = (t - a.position) / span;
-            let mix = |i: usize| a.color.0[i] + (b.color.0[i] - a.color.0[i]) * k;
-            return Rgba([mix(0), mix(1), mix(2), mix(3)]);
-        }
-    }
-    last.color
-}
-
 /// What paints a mesh vertex from its screen position.
 enum Paint {
     Flat(Color32),
-    Linear {
+    Gradient {
+        kind: GradientKind,
         stops: Vec<Stop>,
         /// Screen to the gradient's space.
         to_gradient: Affine,
         opacity: f32,
     },
+    Image {
+        texture: TextureId,
+        /// Screen to the image's size-normalized space, which is the texture's.
+        to_image: Affine,
+        tint: Color32,
+        /// Nothing is painted past the image, rather than its edge or a repeat of it.
+        ends_at_edge: bool,
+    },
 }
 
 impl Paint {
+    fn vertex(&self, p: Point) -> Vertex {
+        let uv = match self {
+            Self::Image { to_image, .. } => {
+                let (u, v) = to_image.apply(f64::from(p.x), f64::from(p.y));
+                #[expect(clippy::cast_possible_truncation, reason = "texture coordinates")]
+                Pos2::new(u as f32, v as f32)
+            }
+            Self::Flat(_) | Self::Gradient { .. } => WHITE_UV,
+        };
+        Vertex {
+            pos: Pos2::new(p.x, p.y),
+            uv,
+            color: self.at(p),
+        }
+    }
+
     fn at(&self, p: Point) -> Color32 {
         match self {
             Self::Flat(color) => *color,
-            Self::Linear {
+            Self::Image { tint, .. } => *tint,
+            Self::Gradient {
+                kind,
                 stops,
                 to_gradient,
                 opacity,
             } => {
-                let (x, _) = to_gradient.apply(f64::from(p.x), f64::from(p.y));
-                #[expect(clippy::cast_possible_truncation, reason = "a position in 0..=1")]
-                color32(lerp_stops(stops, x as f32), *opacity)
+                let (x, y) = to_gradient.apply(f64::from(p.x), f64::from(p.y));
+                color32(color_at(stops, kind.position(x, y)), *opacity)
             }
         }
     }
 }
 
-fn paint_for(fill: &Fill, layer: &Layer, world: &Affine, opacity: f32) -> Paint {
-    match fill {
-        Fill::Linear { stops, to_gradient } => {
-            let [w, h] = layer.size;
-            let normalize = Affine {
-                a: 1.0 / w.max(1.0),
-                b: 0.0,
-                c: 0.0,
-                d: 1.0 / h.max(1.0),
-                tx: 0.0,
-                ty: 0.0,
-            };
-            match world.inverse() {
-                Some(screen_to_layer) => Paint::Linear {
-                    stops: stops.clone(),
-                    to_gradient: to_gradient.then_after(&normalize.then_after(&screen_to_layer)),
-                    opacity,
-                },
-                None => Paint::Flat(color32(fill.representative(), opacity)),
-            }
-        }
-        other => Paint::Flat(color32(other.representative(), opacity)),
+/// The texture of an image at the halving whose texels are closest to the screen's pixels, kept
+/// in the context for the frames to come.
+fn texture_of(ctx: &egui::Context, image: &ImagePaint, texels_per_pixel: f64) -> TextureHandle {
+    let largest = ctx.input(|i| i.max_texture_side);
+    let levels = &image.bitmap.levels;
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a few levels"
+    )]
+    let wanted = texels_per_pixel.max(1.0).log2().floor() as usize;
+    let level = (wanted.min(levels.len() - 1)..levels.len())
+        .find(|&i| levels[i].width.max(levels[i].height) as usize <= largest)
+        .unwrap_or(levels.len() - 1);
+    let repeats = image.mode == ScaleMode::Tile;
+    let id = Id::unique(("bitmap", &image.bitmap.hash, level, repeats));
+    if let Some(texture) = ctx.data_mut(|data| data.get_temp::<TextureHandle>(id)) {
+        return texture;
+    }
+    let level = &levels[level];
+    let pixels = ColorImage::from_rgba_unmultiplied(
+        [level.width as usize, level.height as usize],
+        &level.rgba,
+    );
+    let options = TextureOptions {
+        magnification: TextureFilter::Linear,
+        minification: TextureFilter::Linear,
+        wrap_mode: if repeats {
+            TextureWrapMode::Repeat
+        } else {
+            TextureWrapMode::ClampToEdge
+        },
+        mipmap_mode: None,
+    };
+    let texture = ctx.load_texture("image fill", pixels, options);
+    ctx.data_mut(|data| data.insert_temp(id, texture.clone()));
+    texture
+}
+
+fn image_paint(
+    ctx: &egui::Context,
+    image: &ImagePaint,
+    layer: &Layer,
+    world: &Affine,
+    opacity: f32,
+) -> Option<Paint> {
+    let to_screen = world.then_after(&image.to_layer(layer.size));
+    let screen_to_texel = to_screen.inverse()?;
+    let texels_per_pixel = (screen_to_texel.a * screen_to_texel.d
+        - screen_to_texel.b * screen_to_texel.c)
+        .abs()
+        .sqrt();
+    let [width, height] = image.bitmap.size();
+    let normalize = Affine {
+        a: 1.0 / width,
+        d: 1.0 / height,
+        ..Affine::IDENTITY
+    };
+    Some(Paint::Image {
+        texture: texture_of(ctx, image, texels_per_pixel).id(),
+        to_image: normalize.then_after(&screen_to_texel),
+        tint: color32(Rgba([1.0; 4]), image.opacity * opacity),
+        ends_at_edge: image.mode == ScaleMode::Fit,
+    })
+}
+
+fn paint_for(
+    ctx: &egui::Context,
+    fill: &Fill,
+    layer: &Layer,
+    world: &Affine,
+    opacity: f32,
+) -> Paint {
+    if let Fill::Image(image) = fill
+        && let Some(paint) = image_paint(ctx, image, layer, world, opacity)
+    {
+        return paint;
+    }
+    let Fill::Gradient {
+        kind,
+        stops,
+        to_gradient,
+    } = fill
+    else {
+        return Paint::Flat(color32(fill.representative(), opacity));
+    };
+    let [w, h] = layer.size;
+    let normalize = Affine {
+        a: 1.0 / w.max(1.0),
+        b: 0.0,
+        c: 0.0,
+        d: 1.0 / h.max(1.0),
+        tx: 0.0,
+        ty: 0.0,
+    };
+    let Some(screen_to_layer) = world.inverse() else {
+        return Paint::Flat(color32(fill.representative(), opacity));
+    };
+    Paint::Gradient {
+        kind: *kind,
+        stops: stops.clone(),
+        to_gradient: to_gradient.then_after(&normalize.then_after(&screen_to_layer)),
+        opacity,
     }
 }
 
@@ -170,54 +268,160 @@ struct Tessellated {
 }
 
 impl Tessellated {
-    fn into_shape(self) -> Option<Shape> {
+    /// Splits the triangles in view until a gradient has a corner every few pixels. Whether an
+    /// edge splits depends on the edge alone, so neighbors stay joined.
+    fn refine(&mut self, paint: &Paint, visible: Rect) {
+        if !matches!(paint, Paint::Gradient { .. }) {
+            return;
+        }
+        let vertices = &mut self.buffers.vertices;
+        let mut pending = std::mem::take(&mut self.buffers.indices);
+        let mut done = Vec::with_capacity(pending.len());
+        let mut midpoints = std::collections::HashMap::new();
+        while let Some(c) = pending.pop() {
+            let (Some(b), Some(a)) = (pending.pop(), pending.pop()) else {
+                break;
+            };
+            let corners = [a, b, c];
+            let at = corners.map(|i| vertices[i as usize].pos);
+            if !Rect::from_points(&at).intersects(visible) {
+                done.extend(corners);
+                continue;
+            }
+            // The midpoint of the edge leaving each corner, when that edge is long.
+            let mid = [0, 1, 2].map(|i| {
+                let (from, to) = (at[i], at[(i + 1) % 3]);
+                let (p, q) = (corners[i], corners[(i + 1) % 3]);
+                let length = from.distance(to);
+                let [start, end] = [p, q].map(|i| vertices[i as usize].color.to_array());
+                let jumps = start
+                    .iter()
+                    .zip(end)
+                    .any(|(a, b)| a.abs_diff(b) > SEAM_CONTRAST);
+                (length > GRADIENT_EDGE || (jumps && length > SEAM_EDGE)).then(|| {
+                    *midpoints.entry((p.min(q), p.max(q))).or_insert_with(|| {
+                        let pos = from.lerp(to, 0.5);
+                        vertices.push(paint.vertex(point(pos.x, pos.y)));
+                        #[expect(clippy::cast_possible_truncation, reason = "egui indexes in u32")]
+                        {
+                            (vertices.len() - 1) as u32
+                        }
+                    })
+                })
+            });
+            match mid {
+                [None, None, None] => done.extend(corners),
+                [Some(ab), Some(bc), Some(ca)] => {
+                    pending.extend([a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca]);
+                }
+                _ => {
+                    // Rotate so that the first edge splits and the third does not.
+                    let first = (0..3)
+                        .find(|&i| mid[i].is_some() && mid[(i + 2) % 3].is_none())
+                        .unwrap_or(0);
+                    let [a, b, c] = [0, 1, 2].map(|i| corners[(first + i) % 3]);
+                    let ab = mid[first].unwrap_or(a);
+                    match mid[(first + 1) % 3] {
+                        Some(bc) => pending.extend([a, ab, c, ab, bc, c, ab, b, bc]),
+                        None => pending.extend([a, ab, c, ab, b, c]),
+                    }
+                }
+            }
+        }
+        self.buffers.indices = done;
+    }
+
+    /// Cuts the triangles to where the texture coordinates lie inside the image, for a paint
+    /// that ends at its edge. Coordinates run straight across a triangle, so the cut is exact.
+    fn cut_to_image(&mut self) {
+        let vertices = &mut self.buffers.vertices;
+        let indices = std::mem::take(&mut self.buffers.indices);
+        for triangle in indices.as_chunks::<3>().0 {
+            let mut polygon: Vec<Vertex> = triangle.iter().map(|&i| vertices[i as usize]).collect();
+            // How far inside each side of the image a corner is.
+            let sides: [fn(Pos2) -> f32; 4] =
+                [|uv| uv.x, |uv| 1.0 - uv.x, |uv| uv.y, |uv| 1.0 - uv.y];
+            for inside in sides {
+                let mut kept = Vec::with_capacity(polygon.len() + 1);
+                for (i, &from) in polygon.iter().enumerate() {
+                    let to = polygon[(i + 1) % polygon.len()];
+                    let (a, b) = (inside(from.uv), inside(to.uv));
+                    if a >= 0.0 {
+                        kept.push(from);
+                    }
+                    if (a < 0.0) != (b < 0.0) {
+                        let k = a / (a - b);
+                        kept.push(Vertex {
+                            pos: from.pos.lerp(to.pos, k),
+                            uv: from.uv.lerp(to.uv, k),
+                            color: from.color,
+                        });
+                    }
+                }
+                polygon = kept;
+            }
+            #[expect(clippy::cast_possible_truncation, reason = "egui indexes in u32")]
+            let first = vertices.len() as u32;
+            #[expect(clippy::cast_possible_truncation, reason = "at most seven corners")]
+            let corners = polygon.len() as u32;
+            vertices.extend(polygon);
+            for i in 1..corners.saturating_sub(1) {
+                self.buffers
+                    .indices
+                    .extend([first, first + i, first + i + 1]);
+            }
+        }
+    }
+
+    /// The mesh as the paint colors it.
+    fn into_shape(mut self, paint: &Paint, visible: Rect) -> Option<Shape> {
+        self.refine(paint, visible);
+        let texture = match paint {
+            Paint::Image {
+                texture,
+                ends_at_edge,
+                ..
+            } => {
+                if *ends_at_edge {
+                    self.cut_to_image();
+                }
+                *texture
+            }
+            Paint::Flat(_) | Paint::Gradient { .. } => TextureId::default(),
+        };
         if self.buffers.indices.is_empty() {
             return None;
         }
         Some(Shape::mesh(Mesh {
             vertices: self.buffers.vertices,
             indices: self.buffers.indices,
-            ..Mesh::default()
+            texture_id: texture,
         }))
     }
 }
 
-fn fill_mesh(path: &Path, rule: FillRule, paint: &Paint) -> Option<Shape> {
+fn fill_mesh(path: &Path, rule: FillRule, paint: &Paint, visible: Rect) -> Option<Shape> {
     let mut buffers = VertexBuffers::new();
     FillTessellator::new()
         .tessellate_path(
             path,
             &FillOptions::tolerance(TOLERANCE).with_fill_rule(rule),
-            &mut BuffersBuilder::new(&mut buffers, |v: FillVertex| {
-                let p = v.position();
-                Vertex {
-                    pos: Pos2::new(p.x, p.y),
-                    uv: WHITE_UV,
-                    color: paint.at(p),
-                }
-            }),
+            &mut BuffersBuilder::new(&mut buffers, |v: FillVertex| paint.vertex(v.position())),
         )
         .ok()?;
-    Tessellated { buffers }.into_shape()
+    Tessellated { buffers }.into_shape(paint, visible)
 }
 
-fn stroke_mesh(path: &Path, width: f32, paint: &Paint) -> Option<Shape> {
+fn stroke_mesh(path: &Path, width: f32, paint: &Paint, visible: Rect) -> Option<Shape> {
     let mut buffers = VertexBuffers::new();
     StrokeTessellator::new()
         .tessellate_path(
             path,
             &StrokeOptions::tolerance(TOLERANCE).with_line_width(width),
-            &mut BuffersBuilder::new(&mut buffers, |v: StrokeVertex| {
-                let p = v.position();
-                Vertex {
-                    pos: Pos2::new(p.x, p.y),
-                    uv: WHITE_UV,
-                    color: paint.at(p),
-                }
-            }),
+            &mut BuffersBuilder::new(&mut buffers, |v: StrokeVertex| paint.vertex(v.position())),
         )
         .ok()?;
-    Tessellated { buffers }.into_shape()
+    Tessellated { buffers }.into_shape(paint, visible)
 }
 
 /// A rectangle's outline in the layer's own space, its corners rounded and clamped so they fit.
@@ -311,6 +515,51 @@ fn screen_bounds(layer: &Layer, world: &Affine) -> Rect {
     Rect::from_points(&corners)
 }
 
+/// The drop shadows of a filled, upright rectangle or circle, softened by egui: it cannot blur
+/// another outline, or keep a shadow out from under a translucent fill.
+fn drop_shadows(layer: &Layer, world: &Affine, opacity: f32) -> Vec<Shape> {
+    let [w, h] = layer.size;
+    let radius = match layer.shape {
+        Body::Rectangle => layer.corner_radii,
+        #[expect(clippy::cast_possible_truncation, reason = "a radius in layer units")]
+        Body::Ellipse if (w - h).abs() < 0.5 => [(w / 2.0) as f32; 4],
+        _ => return Vec::new(),
+    };
+    let upright = world.b.abs() < 1e-9 && world.c.abs() < 1e-9;
+    if !upright || layer.fills.is_empty() {
+        return Vec::new();
+    }
+    let scale = scale_of(world);
+    let bounds = screen_bounds(layer, world);
+    layer
+        .effects
+        .iter()
+        .filter_map(|effect| {
+            let Effect::DropShadow { shadow, .. } = effect else {
+                return None;
+            };
+            let [x, y] = shadow.offset;
+            let rect = bounds
+                .translate(Vec2::new(x, y) * scale)
+                .expand(shadow.spread * scale);
+            let [nw, ne, se, sw] = radius.map(|r| {
+                #[expect(
+                    clippy::cast_possible_truncation,
+                    clippy::cast_sign_loss,
+                    reason = "clamped to what egui holds"
+                )]
+                {
+                    (r * scale).round().clamp(0.0, 255.0) as u8
+                }
+            });
+            let corners = CornerRadius { nw, ne, sw, se };
+            let shape = RectShape::filled(rect, corners, color32(shadow.color, opacity))
+                .with_blur_width(shadow.sigma * scale * SHADOW_EDGE_SIGMAS);
+            Some(Shape::Rect(shape))
+        })
+        .collect()
+}
+
 /// Draws one page into `painter`, whose clip rect is the visible canvas.
 pub fn paint_page(painter: &Painter, page: &Page, to_screen: &Affine) {
     for layer in &page.layers {
@@ -370,19 +619,21 @@ fn paint_body(painter: &Painter, layer: &Layer, world: &Affine, opacity: f32) {
         Body::Ellipse => Some((ellipse_path(w, h, 0.0), FillRule::NonZero)),
         Body::Outlines => None,
     };
-    let mut shapes = Vec::new();
+    let visible = painter.clip_rect();
+    let mut shapes = drop_shadows(layer, world, opacity);
     if let Some((path, rule)) = &body {
         let path = path.clone().transformed(&to_screen);
         for fill in &layer.fills {
             shapes.extend(fill_mesh(
                 &path,
                 *rule,
-                &paint_for(fill, layer, world, opacity),
+                &paint_for(painter.ctx(), fill, layer, world, opacity),
+                visible,
             ));
         }
     }
     if layer.shape == Body::Outlines {
-        for outline in &layer.outlines {
+        for outline in layer.shape_outlines() {
             let path = outline_path(outline).transformed(&to_screen);
             let rule = if outline.even_odd {
                 FillRule::EvenOdd
@@ -393,12 +644,26 @@ fn paint_body(painter: &Painter, layer: &Layer, world: &Affine, opacity: f32) {
                 shapes.extend(fill_mesh(
                     &path,
                     rule,
-                    &paint_for(fill, layer, world, opacity),
+                    &paint_for(painter.ctx(), fill, layer, world, opacity),
+                    visible,
                 ));
             }
         }
     }
-    if layer.stroke_weight > 0.0 && !layer.strokes.is_empty() {
+    if layer.strokes_from_outlines() {
+        for stroke in &layer.strokes {
+            let paint = paint_for(painter.ctx(), stroke, layer, world, opacity);
+            for outline in &layer.stroke_outlines {
+                let path = outline_path(outline).transformed(&to_screen);
+                let rule = if outline.even_odd {
+                    FillRule::EvenOdd
+                } else {
+                    FillRule::NonZero
+                };
+                shapes.extend(fill_mesh(&path, rule, &paint, visible));
+            }
+        }
+    } else if layer.stroke_weight > 0.0 && !layer.strokes.is_empty() {
         let grow = match layer.stroke_side {
             StrokeSide::Center => 0.0,
             StrokeSide::Inside => -layer.stroke_weight / 2.0,
@@ -411,13 +676,23 @@ fn paint_body(painter: &Painter, layer: &Layer, world: &Affine, opacity: f32) {
         }
         .map(|path| path.transformed(&to_screen));
         for stroke in &layer.strokes {
-            let paint = paint_for(stroke, layer, world, opacity);
+            let paint = paint_for(painter.ctx(), stroke, layer, world, opacity);
             if let Some(path) = &stroke_path {
-                shapes.extend(stroke_mesh(path, layer.stroke_weight * scale, &paint));
+                shapes.extend(stroke_mesh(
+                    path,
+                    layer.stroke_weight * scale,
+                    &paint,
+                    visible,
+                ));
             } else if layer.shape == Body::Outlines {
-                for outline in &layer.outlines {
+                for outline in layer.shape_outlines() {
                     let path = outline_path(outline).transformed(&to_screen);
-                    shapes.extend(stroke_mesh(&path, layer.stroke_weight * scale, &paint));
+                    shapes.extend(stroke_mesh(
+                        &path,
+                        layer.stroke_weight * scale,
+                        &paint,
+                        visible,
+                    ));
                 }
             }
         }
@@ -459,6 +734,12 @@ fn paint_text(
         width.max(size),
     );
     job.halign = align;
+    for section in &mut job.sections {
+        section.format.extra_letter_spacing = text.letter_spacing * scale;
+        if let Some(LineHeight::Pixels(height)) = text.line_height {
+            section.format.line_height = Some(height * scale);
+        }
+    }
     let galley = painter.layout_job(job);
     let (x, y) = world.apply(anchor_x, 0.0);
     #[expect(clippy::cast_possible_truncation, reason = "screen coordinates")]
@@ -563,11 +844,67 @@ mod tests {
             strokes: Vec::new(),
             stroke_weight: 0.0,
             stroke_side: StrokeSide::Center,
+            effects: Vec::new(),
             outlines: Vec::new(),
+            stroke_outlines: Vec::new(),
+            network_outlines: Vec::new(),
             text: None,
             clips: false,
             children,
         }
+    }
+
+    #[test]
+    fn a_radial_paint_runs_from_the_center_to_a_radius_of_one_half() {
+        let stops = vec![
+            Stop {
+                position: 0.0,
+                color: Rgba([1.0, 0.0, 0.0, 1.0]),
+            },
+            Stop {
+                position: 1.0,
+                color: Rgba([0.0, 0.0, 1.0, 1.0]),
+            },
+        ];
+        let paint = Paint::Gradient {
+            kind: GradientKind::Radial,
+            stops,
+            to_gradient: Affine::IDENTITY,
+            opacity: 1.0,
+        };
+        assert_eq!(paint.at(point(0.5, 0.5)), Color32::from_rgb(255, 0, 0));
+        assert_eq!(paint.at(point(1.0, 0.5)), Color32::from_rgb(0, 0, 255));
+        assert_eq!(paint.at(point(0.5, 0.0)), Color32::from_rgb(0, 0, 255));
+        assert_eq!(paint.at(point(5.0, 5.0)), Color32::from_rgb(0, 0, 255));
+    }
+
+    #[test]
+    fn a_gradient_is_sampled_inside_a_shape_and_not_only_at_its_corners() {
+        let stop = |position, color| Stop { position, color };
+        let paint = Paint::Gradient {
+            kind: GradientKind::Diamond,
+            stops: vec![
+                stop(0.0, Rgba([1.0, 0.0, 0.0, 1.0])),
+                stop(1.0, Rgba([0.0, 0.0, 1.0, 1.0])),
+            ],
+            to_gradient: Affine {
+                a: 0.01,
+                d: 0.01,
+                ..Affine::IDENTITY
+            },
+            opacity: 1.0,
+        };
+        let path = rect_path(100.0, 100.0, [0.0; 4], 0.0);
+        let visible = Rect::from_min_size(Pos2::ZERO, Vec2::splat(100.0));
+        let Some(Shape::Mesh(mesh)) = fill_mesh(&path, FillRule::NonZero, &paint, visible) else {
+            panic!("a filled square tessellates to a mesh");
+        };
+        let middle = Pos2::new(50.0, 50.0);
+        assert!(
+            mesh.vertices
+                .iter()
+                .any(|v| v.pos.distance(middle) < GRADIENT_EDGE && v.color.r() > 200)
+        );
     }
 
     fn page(layers: Vec<Layer>) -> Page {

@@ -10,6 +10,7 @@ publish = false
 
 [dependencies]
 eframe = "0.38.1"
+image = { version = "0.25.10", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
 lyon_tessellation = "1.0.23"
 open-pencil-fig.workspace = true
 rfd = "0.18.0"

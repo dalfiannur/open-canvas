@@ -16,7 +16,13 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
 - Lists the pages and reads one when it is first shown, so a large file opens at the speed of
   its first page.
 - Draws frames, rectangles with per-corner radii, ellipses, vector outlines, text, solid and
-  linear-gradient fills, and strokes (centered, inside, outside on rectangles and ellipses).
+  gradient fills (linear, radial, angular, diamond), and strokes (centered, inside, outside on
+  rectangles and ellipses; a vector's own stroke outline). A vector with no saved outline is read
+  from its vector network.
+- Draws image fills (PNG, JPEG, GIF, WebP) in the Fill, Fit, Crop, and Tile modes, and a video's
+  poster frame, without the paint's color adjustments.
+- Draws the drop shadows of filled, unrotated rectangles and circles, with a simpler soft edge
+  than Figma's Gaussian.
 - Pans with the wheel, middle drag, or space and drag; zooms with `Ctrl` and the wheel or a
   pinch; `Shift+1` fits the page.
 - Selects by click, shows the layer tree with visibility toggles, and edits name, position, size,
@@ -24,7 +30,8 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
 
 ## Not yet
 
-Edits stay in memory: there is no writer for `.fig` yet. The canvas does not draw images, radial,
-angular, and diamond gradients exactly (they take their middle color), effects such as shadows and
-blurs, blend modes, masks, dashes, or the font a text layer names (egui's own fonts draw it).
+Edits stay in memory: there is no writer for `.fig` yet. The canvas does not draw pattern fills,
+inner shadows, layer and background blurs, shadows of other shapes, blend modes, masks, an inside
+stroke on a closed vector (drawn centered), or the font a text layer names (egui's own fonts draw
+it).
 Auto layout is not recomputed after an edit.

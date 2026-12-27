@@ -107,6 +107,48 @@ fn inflate_within(chunk: &[u8], limit: usize) -> Result<Vec<u8>, Error> {
     })
 }
 
+/// The bytes of the image a paint names by its hash, from the archive's `images/` folder; none
+/// when the file is a bare canvas or holds no such image.
+pub fn read_image(file: &[u8], hash: &[u8]) -> Result<Option<Vec<u8>>, Error> {
+    if Kind::of(file).is_some() {
+        return Ok(None);
+    }
+    let mut name = b"images/".to_vec();
+    for byte in hash {
+        name.extend([byte >> 4, byte & 0xf].map(|digit| b"0123456789abcdef"[usize::from(digit)]));
+    }
+    let archive = rawzip::ZipArchive::from_slice(file).map_err(|_| Error::NotFig)?;
+    for entry in archive.entries() {
+        let entry = entry.map_err(|_| Error::Archive)?;
+        if entry.file_path().as_bytes() == name {
+            let size = entry.uncompressed_size_hint();
+            let data = archive
+                .get_entry(entry.wayfinder())
+                .map_err(|_| Error::Archive)?
+                .data();
+            return entry_bytes(data, entry.compression_method(), size).map(Some);
+        }
+    }
+    Ok(None)
+}
+
+/// An entry's data as stored or deflated, to no more than the size the directory states.
+fn entry_bytes(
+    data: &[u8],
+    method: rawzip::CompressionMethod,
+    size: u64,
+) -> Result<Vec<u8>, Error> {
+    match method {
+        rawzip::CompressionMethod::STORE => Ok(data.to_vec()),
+        rawzip::CompressionMethod::DEFLATE => {
+            // The directory's size bounds what the entry may inflate to.
+            let limit = usize::try_from(size).map_err(|_| Error::TooLarge)?;
+            inflate_within(data, limit)
+        }
+        _ => Err(Error::Archive),
+    }
+}
+
 /// The archive entry that holds the canvas: `canvas.fig`, or `canvas` in older files, or else the
 /// largest entry that is not an image or JSON.
 fn canvas_entry(file: &[u8]) -> Result<Vec<u8>, Error> {
@@ -139,15 +181,7 @@ fn canvas_entry(file: &[u8]) -> Result<Vec<u8>, Error> {
         .get_entry(chosen.wayfinder)
         .map_err(|_| Error::Archive)?
         .data();
-    match chosen.method {
-        rawzip::CompressionMethod::STORE => Ok(data.to_vec()),
-        rawzip::CompressionMethod::DEFLATE => {
-            // The directory's size bounds what the entry may inflate to.
-            let limit = usize::try_from(chosen.size).map_err(|_| Error::TooLarge)?;
-            inflate_within(data, limit)
-        }
-        _ => Err(Error::Archive),
-    }
+    entry_bytes(data, chosen.method, chosen.size)
 }
 
 struct Entry {

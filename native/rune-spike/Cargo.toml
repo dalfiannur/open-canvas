@@ -1,0 +1,19 @@
+# A spike, apart from the repository's workspace and its toolchain: draws a `.fig` page with
+# Rune (the `dalfiannur/rune` fork) so the result can be set beside CanvasKit's.
+[package]
+name = "open-pencil-rune-spike"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+open-pencil-fig = { path = "../../packages/fig/crate" }
+rune = { git = "https://github.com/dalfiannur/rune", rev = "d85d0e52e4a847103e0029f72a0e71f06c20fd74" }
+ttf-parser = "0.25.1"
+
+[profile.dev]
+opt-level = 1
+
+[workspace]

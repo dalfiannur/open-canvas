@@ -187,7 +187,7 @@ pub enum StrokeSide {
 
 #[derive(Debug, Clone)]
 pub struct Layer {
-    /// Unique in its document: the key for selection and egui's widget ids.
+    /// Unique in its document: the key for selection and for the tree's rows.
     pub id: u32,
     pub name: String,
     pub kind: String,

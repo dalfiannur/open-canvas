@@ -1,4 +1,5 @@
 # Rune pins this toolchain; the repository's own is older.
 [toolchain]
 channel = "1.99.1"
+components = ["clippy", "rustfmt"]
 profile = "minimal"

@@ -1,6 +1,6 @@
 //! A layer's fills, strokes, and text.
 
-use std::sync::OnceLock;
+use std::sync::LazyLock;
 
 use open_pencil_native_model::{
     document::{Layer, LineHeight, Shape as Body, StrokeSide, Text},
@@ -19,9 +19,12 @@ use super::{
 
 /// The font's own line height per em, what a layer's automatic line height and its percentages
 /// are of: ascent, descent, and line gap from the `hhea` table.
+#[expect(
+    clippy::expect_used,
+    reason = "the font is compiled in, so it parses or the build is wrong"
+)]
 fn natural_line_height() -> f32 {
-    static EM: OnceLock<f32> = OnceLock::new();
-    *EM.get_or_init(|| {
+    static EM: LazyLock<f32> = LazyLock::new(|| {
         let face = ttf_parser::Face::parse(INTER, 0).expect("the bundled Inter is a font");
         let height =
             i32::from(face.ascender()) - i32::from(face.descender()) + i32::from(face.line_gap());
@@ -29,7 +32,8 @@ fn natural_line_height() -> f32 {
         {
             height as f32 / f32::from(face.units_per_em())
         }
-    })
+    });
+    *EM
 }
 
 impl Builder<'_> {
@@ -123,7 +127,7 @@ impl Builder<'_> {
                             rect,
                             corner,
                             color(fill.representative(), opacity),
-                        )
+                        );
                     }
                     Some(g) => {
                         let path = rect_path(frame, w, h, radii, 0.0);

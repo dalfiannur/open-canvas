@@ -107,12 +107,12 @@ enum Item {
     Clip {
         rect: [f32; 4],
         radii: [f32; 4],
-        items: Vec<Item>,
+        items: Vec<Self>,
     },
     /// `content` kept where `mask` covers, both in the coordinates of `rect`, whose box they fill.
     Masked {
         rect: [f32; 4],
-        content: Vec<Item>,
+        content: Vec<Self>,
         mask: Shape,
     },
     /// An image filling the box it is put in.
@@ -130,7 +130,7 @@ enum Item {
     Layered {
         blur: f32,
         casts: Vec<Shadow>,
-        items: Vec<Item>,
+        items: Vec<Self>,
     },
 }
 

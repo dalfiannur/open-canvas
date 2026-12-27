@@ -14,6 +14,31 @@ rune = { git = "https://github.com/dalfiannur/rune", rev = "d85d0e52e4a847103e00
 rune-kit-core = { git = "https://github.com/dalfiannur/rune", rev = "d85d0e52e4a847103e0029f72a0e71f06c20fd74", default-features = false, features = ["extra-widgets"] }
 ttf-parser = "0.25.1"
 
+# The repository's `[workspace.lints.clippy]` (`../../Cargo.toml`), which a crate with a workspace
+# of its own cannot inherit: change both together. Clippy reads the root `clippy.toml` from here.
+[lints.clippy]
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+use_self = "warn"
+semicolon_if_nothing_returned = "warn"
+needless_pass_by_value = "warn"
+redundant_closure_for_method_calls = "warn"
+nonminimal_bool = "warn"
+borrow_as_ptr = "warn"
+doc_markdown = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+unused_result_ok = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+undocumented_unsafe_blocks = "warn"
+tests_outside_test_module = "warn"
+
 [profile.dev]
 opt-level = 1
 

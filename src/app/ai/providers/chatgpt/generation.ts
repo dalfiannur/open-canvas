@@ -13,6 +13,7 @@ import {
 import { imageDataURL, imageMimeType, imageSize } from '@open-pencil/scene-graph/images'
 import { MINUTE_MS, withDeadline } from '@open-pencil/std/timing'
 
+import type { ImageGeneratorOptions } from '@/app/ai/generation/key'
 import type { ModelCredentialStore } from '@/app/ai/providers/types'
 import type { FetchFunction } from '@/app/http/types'
 import { isTauri } from '@/app/tauri/env'
@@ -40,12 +41,6 @@ export function imageGenerationFetch(): FetchFunction | undefined {
         maxResponseBytes: MAX_IMAGE_FETCH_BYTES
       })
     : undefined
-}
-
-export interface ChatGPTImageGeneratorOptions {
-  fetch?: FetchFunction
-  /** How long one generation may take; the default above, which no test waits for. */
-  deadlineMs?: number
 }
 
 /** The plan that cannot generate; it is refused before the backend counts a request. */
@@ -100,7 +95,7 @@ function aspectRatioLine(aspectRatio: AspectRatio): string {
  */
 export function chatGPTImageGenerator(
   store: ModelCredentialStore,
-  options: ChatGPTImageGeneratorOptions = {}
+  options: ImageGeneratorOptions = {}
 ): ImageGenerator {
   return {
     aspectRatios: ASPECT_RATIOS,

@@ -1,57 +1,30 @@
-//! The editor window's canvas: one opened document, the view of its page, the selection, and
-//! what the pointer and keys do with them.
+//! The editor window: a toolbar, the pages and layer tree, the canvas, and the properties of the
+//! selected layer, over one opened document.
+
+mod canvas;
+mod inspector;
+mod layers;
 
 use std::path::{Path, PathBuf};
 
 use open_pencil_native_model::{
-    document::{Document, Page},
-    view::{View, corners, hit_test, page_bounds},
+    document::{Document, Layer, Page},
+    view::View,
 };
 use rune::{
-    Color, Cx, Drag, El, FileDialogOptions, Key, KeyEvent, Live, MagnifyEvent, Phase,
-    PointerButton, Shape, StrokeStyle, TextStyle, Tx, WheelEvent, canvas, el, text,
+    Color, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextStyle, Tx, col, el, row, text,
 };
+use rune_kit_core::{Button, ButtonVariant, Kit, TreeModel};
 
 use crate::scene::{Rasters, Scene};
+use canvas::Dragging;
+use inspector::Inspector;
 
-const BACKGROUND: Color = Color {
-    r: 0.0123,
-    g: 0.0123,
-    b: 0.0123,
-    a: 1.0,
-};
-/// The selection's blue, `#0d99ff`, in linear light.
-const SELECTION: Color = Color {
-    r: 0.004,
-    g: 0.3185,
-    b: 1.0,
-    a: 1.0,
-};
-const STATUS_TEXT: Color = Color {
-    r: 0.35,
-    g: 0.35,
-    b: 0.35,
-    a: 1.0,
-};
-const HANDLE_SIZE: f32 = 7.0;
-/// A press that travels less than this, in window points, selects without moving anything.
-const DRAG_THRESHOLD: f32 = 4.0;
+const LAYERS_WIDTH: f32 = 240.0;
+const INSPECTOR_WIDTH: f32 = 260.0;
+const TOOLBAR_HEIGHT: f32 = 40.0;
+const STATUS_HEIGHT: f32 = 24.0;
 const ZOOM_STEP: f32 = 1.25;
-/// Wheel travel, in points, that doubles or halves the zoom with Ctrl held.
-const WHEEL_PER_DOUBLING: f32 = 200.0;
-/// The finest rasterized paints get, in pixels per page unit.
-const MAX_RESOLUTION: f64 = 4.0;
-
-/// What a primary or middle drag is doing.
-#[derive(Debug, Clone, Copy)]
-struct Dragging {
-    /// The layer it moves; none pans the view.
-    layer: Option<u32>,
-    /// The travel since the press that has been applied.
-    applied: [f32; 2],
-    /// The pointer has left the press by more than the threshold.
-    moved: bool,
-}
 
 pub struct Editor {
     document: Option<Document>,
@@ -59,9 +32,9 @@ pub struct Editor {
     page: usize,
     selected: Option<u32>,
     view: View,
-    /// The canvas's size: the window's as asked for, then as laid out.
+    /// The canvas's size: the window's less its panels as asked for, then as laid out.
     size: [f32; 2],
-    /// The page stays fitted as the window changes size, until the view is panned or zoomed.
+    /// The page stays fitted as the canvas changes size, until the view is panned or zoomed.
     fitted: bool,
     scene: Option<Scene>,
     rasters: Rasters,
@@ -73,18 +46,25 @@ pub struct Editor {
     /// Where the scene's corner is drawn and how large, which Rune scales the built scene by.
     camera_offset: Live<[f32; 2]>,
     camera_zoom: Live<f32>,
+    /// The page's layers as the tree shows them.
+    tree: TreeModel<layers::Node>,
+    inspector: Inspector,
+    kit: Kit,
 }
 
 impl Editor {
     #[must_use]
-    pub fn new(path: Option<&Path>, size: (f32, f32)) -> Self {
+    pub fn new(path: Option<&Path>, (width, height): (f32, f32)) -> Self {
         let mut editor = Self {
             document: None,
             path: None,
             page: 0,
             selected: None,
             view: View::default(),
-            size: size.into(),
+            size: [
+                width - LAYERS_WIDTH - INSPECTOR_WIDTH,
+                height - TOOLBAR_HEIGHT - STATUS_HEIGHT,
+            ],
             fitted: false,
             scene: None,
             rasters: Rasters::new(),
@@ -92,8 +72,11 @@ impl Editor {
             drag: None,
             space: false,
             error: None,
-            camera_offset: Live::new([0.0; 2]),
+            camera_offset: Live::new([0.0, 0.0]),
             camera_zoom: Live::new(1.0),
+            tree: layers::empty(),
+            inspector: Inspector::default(),
+            kit: Kit::neutral(true),
         };
         if let Some(path) = path {
             editor.open(path);
@@ -114,27 +97,32 @@ impl Editor {
                 self.document = Some(document);
                 self.path = Some(path.to_owned());
                 self.error = None;
-                self.show_page(0);
+                self.enter_page(0);
             }
             Err(error) => self.error = Some(format!("{}: {error}", path.display())),
         }
     }
 
-    /// Turns to the page at `position`, read now if it was not yet, and fits it in the canvas.
-    fn show_page(&mut self, position: usize) {
+    fn show_page(&mut self, page: usize) {
         let Some(document) = &mut self.document else {
             return;
         };
-        if position >= document.pages.len() {
+        if page >= document.pages.len() || page == self.page {
             return;
         }
-        if let Err(error) = document.load_page(position) {
-            self.error = Some(error.to_string());
-            return;
+        match document.load_page(page) {
+            Ok(()) => self.enter_page(page),
+            Err(error) => self.error = Some(error.to_string()),
         }
-        self.page = position;
-        self.selected = None;
+    }
+
+    fn enter_page(&mut self, page: usize) {
+        self.page = page;
         self.drag = None;
+        self.tree = self
+            .current_page()
+            .map_or_else(layers::empty, layers::model);
+        self.select(None);
         self.rasters.clear();
         self.rebuild();
         self.fit();
@@ -149,122 +137,24 @@ impl Editor {
         self.document.as_ref()?.pages.get(self.page)
     }
 
-    fn rebuild(&mut self) {
-        let Some(page) = self
-            .document
-            .as_ref()
-            .and_then(|document| document.pages.get(self.page))
-        else {
-            return;
-        };
-        self.scene = Some(Scene::build(page, self.resolution, &mut self.rasters));
+    fn current_page_mut(&mut self) -> Option<&mut Page> {
+        self.document.as_mut()?.pages.get_mut(self.page)
     }
 
-    /// Rasterizes paints anew once the zoom passes what their images resolve.
-    fn follow_zoom(&mut self) {
-        let resolution = f64::from(self.view.zoom)
-            .log2()
-            .ceil()
-            .exp2()
-            .clamp(1.0, MAX_RESOLUTION);
-        if (resolution - self.resolution).abs() > f64::EPSILON {
-            self.resolution = resolution;
-            self.rasters.clear();
-            self.rebuild();
-        }
+    fn selected_layer(&self) -> Option<&Layer> {
+        let (layer, _) = self.current_page()?.with_world(self.selected?)?;
+        Some(layer)
     }
 
-    fn fit(&mut self) {
-        self.fitted = true;
-        if let Some(bounds) = self.current_page().and_then(page_bounds) {
-            self.view = View::fit(bounds, self.size);
-            self.follow_zoom();
-        }
+    fn select(&mut self, id: Option<u32>) {
+        self.selected = id;
+        self.inspect();
     }
 
-    fn laid_out(&mut self, [_, _, width, height]: [f32; 4]) {
-        self.size = [width, height];
-        if self.fitted {
-            self.fit();
-        }
-    }
-
-    fn zoom_at(&mut self, anchor: [f32; 2], factor: f32) {
-        self.fitted = false;
-        self.view.zoom_at(anchor, factor);
-        self.follow_zoom();
-    }
-
-    fn zoom_about_center(&mut self, factor: f32) {
-        self.zoom_at([self.size[0] / 2.0, self.size[1] / 2.0], factor);
-    }
-
-    fn pan(&mut self, dx: f32, dy: f32) {
-        self.fitted = false;
-        self.view.pan = [self.view.pan[0] + dx, self.view.pan[1] + dy];
-    }
-
-    fn wheel(&mut self, event: WheelEvent) -> bool {
-        if event.mods.cmd || event.mods.ctrl {
-            self.zoom_at([event.x, event.y], (event.dy / WHEEL_PER_DOUBLING).exp2());
-        } else {
-            self.pan(event.dx, event.dy);
-        }
-        true
-    }
-
-    fn magnify(&mut self, event: MagnifyEvent) -> bool {
-        self.zoom_at([event.x, event.y], 1.0 + event.delta);
-        true
-    }
-
-    fn drag(&mut self, gesture: &Drag, button: PointerButton) {
-        match gesture.phase {
-            Phase::Down => {
-                let panning = button == PointerButton::Middle || self.space;
-                let layer = if panning {
-                    None
-                } else {
-                    let point = self.view.to_page([gesture.x, gesture.y]);
-                    self.selected = self.current_page().and_then(|page| hit_test(page, point));
-                    self.selected
-                };
-                self.drag = Some(Dragging {
-                    layer,
-                    applied: [0.0; 2],
-                    moved: false,
-                });
-            }
-            Phase::Move | Phase::Up => {
-                let Some(mut drag) = self.drag else {
-                    return;
-                };
-                drag.moved |= gesture.dx.hypot(gesture.dy) >= DRAG_THRESHOLD;
-                if drag.moved {
-                    let [dx, dy] = [gesture.dx - drag.applied[0], gesture.dy - drag.applied[1]];
-                    drag.applied = [gesture.dx, gesture.dy];
-                    match drag.layer {
-                        Some(id) => self.move_layer(id, dx, dy),
-                        None => self.pan(dx, dy),
-                    }
-                }
-                self.drag = (gesture.phase == Phase::Move).then_some(drag);
-            }
-        }
-    }
-
-    /// Moves a layer by a travel in window points.
-    fn move_layer(&mut self, id: u32, dx: f32, dy: f32) {
-        if dx == 0.0 && dy == 0.0 {
-            return;
-        }
-        let zoom = self.view.zoom;
-        if let Some(page) = self
-            .document
-            .as_mut()
-            .and_then(|document| document.pages.get_mut(self.page))
-        {
-            page.translate(id, f64::from(dx / zoom), f64::from(dy / zoom));
+    fn set_visible(&mut self, id: u32, visible: bool) {
+        if let Some(layer) = self.current_page_mut().and_then(|page| page.find_mut(id)) {
+            layer.visible = visible;
+            layers::set_visible(&mut self.tree, id, visible);
             self.rebuild();
         }
     }
@@ -281,18 +171,25 @@ impl Editor {
         });
     }
 
-    /// The window's keys, heard before anything focused.
+    /// The window's keys that nothing focused has taken.
     pub fn key_down(&mut self, event: &KeyEvent, tx: &mut Tx) -> bool {
+        // A field being typed in keeps everything but shortcuts.
+        if tx.text_focused() && !matches!(event.key, Key::Command(_)) {
+            return false;
+        }
         match &event.key {
             Key::Command('o') => Self::pick_file(tx),
             Key::Command('=' | '+') => self.zoom_about_center(ZOOM_STEP),
             Key::Command('-') => self.zoom_about_center(1.0 / ZOOM_STEP),
-            Key::Command('0') => self.zoom_about_center(1.0 / self.view.zoom),
+            Key::Command('0') => self.zoom_to_actual_size(),
             Key::Text(key) if key == " " => self.space = true,
             Key::Text(key) if event.mods.shift && (key == "1" || key == "!") => self.fit(),
             Key::PageDown => self.show_page(self.page + 1),
             Key::PageUp => self.show_page(self.page.saturating_sub(1)),
-            Key::Escape => self.selected = None,
+            Key::Escape => {
+                self.tree.clear_selection();
+                self.select(None);
+            }
             _ => return false,
         }
         true
@@ -306,117 +203,84 @@ impl Editor {
         released
     }
 
-    /// The selected layer's box and corner handles, in window points.
-    fn selection(&self) -> Option<Shape> {
-        let (layer, to_page) = self.current_page()?.with_world(self.selected?)?;
-        let to_window = self.view.transform([0.0, 0.0]).then_after(&to_page);
-        #[expect(clippy::cast_possible_truncation, reason = "window points")]
-        let points = corners(layer, &to_window).map(|(x, y)| [x as f32, y as f32]);
-        let mut outline = rune::Path::new().move_to(points[0]);
-        for point in &points[1..] {
-            outline = outline.line_to(*point);
-        }
-        let mut shape =
-            Shape::new().stroke_path_styled(&outline.close(), 1.5, &StrokeStyle::new(), SELECTION);
-        for [x, y] in points {
-            let half = HANDLE_SIZE / 2.0;
-            shape = shape
-                .rect([x - half, y - half, HANDLE_SIZE, HANDLE_SIZE], SELECTION)
-                .rect(
-                    [
-                        x - half + 1.0,
-                        y - half + 1.0,
-                        HANDLE_SIZE - 2.0,
-                        HANDLE_SIZE - 2.0,
-                    ],
-                    Color {
-                        r: 1.0,
-                        g: 1.0,
-                        b: 1.0,
-                        a: 1.0,
-                    },
-                );
-        }
-        Some(shape)
+    fn toolbar(&self) -> El {
+        let button = |label: &str| Button::new(label).variant(ButtonVariant::Ghost);
+        row()
+            .w_full()
+            .h(TOOLBAR_HEIGHT)
+            .px(8.0)
+            .gap(4.0)
+            .center_y()
+            .child(
+                button("Open")
+                    .on_press(|_: &mut Self, tx: &mut Tx| Self::pick_file(tx))
+                    .build(&self.kit),
+            )
+            .child(
+                button("Fit")
+                    .on_press(|editor: &mut Self| editor.fit())
+                    .build(&self.kit),
+            )
+            .child(
+                button("100%")
+                    .on_press(|editor: &mut Self| editor.zoom_to_actual_size())
+                    .build(&self.kit),
+            )
     }
 
-    fn status(&self) -> String {
-        if let Some(error) = &self.error {
-            return error.clone();
-        }
-        let Some(document) = &self.document else {
-            return "Open a .fig file with Ctrl+O, or drop one on the window".to_owned();
+    fn status(&self) -> El {
+        let message = match (&self.error, &self.path) {
+            (Some(error), _) => error.clone(),
+            (None, Some(path)) => path.display().to_string(),
+            (None, None) => "Open a .fig file with Ctrl+O, or drop one on the window".to_owned(),
         };
-        let file = self
-            .path
-            .as_deref()
-            .and_then(Path::file_name)
-            .map_or_else(String::new, |name| name.to_string_lossy().into_owned());
-        let name = document
-            .pages
-            .get(self.page)
-            .map_or("", |page| page.name.as_str());
-        let mut status = format!(
-            "{file}  ·  {name} ({} of {})  ·  {:.0}%",
-            self.page + 1,
-            document.pages.len(),
-            self.view.zoom * 100.0
-        );
-        if let Some((layer, _)) = self
-            .selected
-            .and_then(|id| self.current_page()?.with_world(id))
-        {
-            status.push_str(&format!("  ·  {}", layer.name));
-        }
-        status
+        let color = if self.error.is_some() {
+            self.kit.c.danger.fg
+        } else {
+            self.kit.c.text_muted
+        };
+        let label = |content: String, color: Color| {
+            text(content).font(TextStyle::new(12.0, 400.0)).color(color)
+        };
+        row()
+            .w_full()
+            .h(STATUS_HEIGHT)
+            .px(10.0)
+            .center_y()
+            .child(label(message, color))
+            .child(el().grow(1.0))
+            .child(label(
+                format!("{:.0}%", self.view.zoom * 100.0),
+                self.kit.c.text_muted,
+            ))
     }
 }
 
-/// The canvas over the whole window, with the page under its camera and the status line.
 pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
     let (width, height) = cx.window_size();
-    let mut root = el()
+    let border = editor.kit.c.border_weak;
+    let rule = || el().w_full().h(1.0).fill(border);
+    col()
         .size(width, height)
-        .fill(BACKGROUND)
-        .on_layout(Editor::laid_out)
-        .on_wheel(|editor: &mut Editor, event, _| editor.wheel(event))
-        .on_magnify(|editor: &mut Editor, event, _| editor.magnify(event))
-        .pointer_buttons([PointerButton::Middle])
-        .on_drag(|editor: &mut Editor, gesture, tx| editor.drag(gesture, tx.button()))
+        .fill(editor.kit.c.bg_base)
         .on_drop_files(|editor: &mut Editor, paths, _| {
             if let Some(path) = paths.first() {
                 editor.open(path);
             }
-        });
-    if let Some(scene) = &editor.scene {
-        let zoom = editor.view.zoom;
-        editor
-            .camera_offset
-            .snap([0, 1].map(|i| editor.view.pan[i] + zoom * scene.origin[i]));
-        editor.camera_zoom.snap(zoom);
-        root = root.child(
-            el().absolute(0.0, 0.0)
-                .size(scene.size.0, scene.size.1)
-                .origin(0.0, 0.0)
-                .live_offset(&editor.camera_offset)
-                .live_scale(&editor.camera_zoom)
-                .children(scene.elements()),
-        );
-    }
-    if let Some(shape) = editor.selection() {
-        root = root.child(canvas(shape).size(width, height).absolute(0.0, 0.0));
-    }
-    // Backed so it reads over a page panned or zoomed under it.
-    root.child(
-        el().absolute(6.0, height - 28.0)
-            .px(6.0)
-            .py(4.0)
-            .radius(4.0)
-            .fill(BACKGROUND)
-            .child(
-                text(editor.status())
-                    .font(TextStyle::new(12.0, 400.0))
-                    .color(STATUS_TEXT),
-            ),
-    )
+        })
+        .child(editor.toolbar())
+        .child(rule())
+        .child(
+            row()
+                .w_full()
+                .grow(1.0)
+                .min_h(0.0)
+                .child(layers::panel(editor))
+                .child(el().w(1.0).h_full().fill(border))
+                .child(editor.canvas())
+                .child(el().w(1.0).h_full().fill(border))
+                .child(inspector::panel(editor)),
+        )
+        .child(rule())
+        .child(editor.status())
 }

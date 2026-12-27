@@ -5,9 +5,9 @@ A native editor window for OpenPencil written in Rust: no webview, no JavaScript
 with [egui](https://github.com/emilk/egui) (through `eframe`) and
 [lyon](https://github.com/nical/lyon), which tessellates every layer's body into an egui mesh.
 
-The document model, hit testing, and view math are the crate in `model/`, which the canvas
-drawn with Rune in [`rune/`](rune/README.md) shares. That one is to take this window's place once
-the panels move across.
+The document model, hit testing, and view math are the crate in `model/`, which the window drawn
+with Rune in [`rune/`](rune/README.md) shares. That one has the same panels and is to take this
+window's place.
 
 ```sh
 cargo run -p open-pencil-native --release -- design.fig

@@ -19,6 +19,7 @@ fn main() {
     let path = rune::extra_args().first().map(PathBuf::from);
     let spec = AppSpec {
         fonts: &[scene::INTER],
+        on_key: Some(Editor::key_down),
         ..AppSpec::new(
             "OpenPencil",
             WINDOW,
@@ -28,7 +29,6 @@ fn main() {
     };
     App::new_with(spec, move || Editor::new(path.as_deref(), WINDOW))
         .app_id("io.github.dalfiannur.open-canvas-native")
-        .on_key_capture(Editor::key_down)
         .on_key_up_capture(Editor::key_up)
         .run();
 }

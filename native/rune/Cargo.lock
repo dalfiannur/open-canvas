@@ -237,6 +237,7 @@ version = "0.0.0"
 dependencies = [
  "open-pencil-native-model",
  "rune",
+ "rune-kit-core",
  "ttf-parser",
 ]
 
@@ -518,6 +519,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rune-headless"
+version = "0.0.1"
+source = "git+https://github.com/dalfiannur/rune?rev=d85d0e52e4a847103e0029f72a0e71f06c20fd74#d85d0e52e4a847103e0029f72a0e71f06c20fd74"
+dependencies = [
+ "rune",
+]
+
+[[package]]
 name = "rune-host"
 version = "0.0.1"
 source = "git+https://github.com/dalfiannur/rune?rev=d85d0e52e4a847103e0029f72a0e71f06c20fd74#d85d0e52e4a847103e0029f72a0e71f06c20fd74"
@@ -594,6 +603,19 @@ source = "git+https://github.com/dalfiannur/rune?rev=d85d0e52e4a847103e0029f72a0
 name = "rune-justify"
 version = "0.1.0"
 source = "git+https://github.com/dalfiannur/rune?rev=d85d0e52e4a847103e0029f72a0e71f06c20fd74#d85d0e52e4a847103e0029f72a0e71f06c20fd74"
+
+[[package]]
+name = "rune-kit-core"
+version = "0.0.1"
+source = "git+https://github.com/dalfiannur/rune?rev=d85d0e52e4a847103e0029f72a0e71f06c20fd74#d85d0e52e4a847103e0029f72a0e71f06c20fd74"
+dependencies = [
+ "procwatch",
+ "rune",
+ "rune-core",
+ "rune-headless",
+ "rune-motion",
+ "rune-unicode",
+]
 
 [[package]]
 name = "rune-layout"

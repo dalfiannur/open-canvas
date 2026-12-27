@@ -1,7 +1,7 @@
 //! The pixels of a paint Rune has none for: angular and diamond gradients, and images placed
 //! by their scale mode.
 
-use crate::{
+use open_pencil_native_model::{
     bitmap::{Bitmap, Level, ScaleMode, straight},
     document::Affine,
     paint::{Fill, GradientKind, color_at},

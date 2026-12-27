@@ -1,0 +1,19 @@
+# Apart from the repository's workspace and its toolchain: the editor window drawn with Rune (the
+# `dalfiannur/rune` fork), which needs a newer Rust than the workspace is pinned to.
+[package]
+name = "open-pencil-native-rune"
+version = "0.0.0"
+description = "OpenPencil's editor window, drawn with Rune from the Rust .fig reader."
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+open-pencil-native-model = { path = "../model" }
+rune = { git = "https://github.com/dalfiannur/rune", rev = "d85d0e52e4a847103e0029f72a0e71f06c20fd74" }
+ttf-parser = "0.25.1"
+
+[profile.dev]
+opt-level = 1
+
+[workspace]

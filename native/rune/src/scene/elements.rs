@@ -1,0 +1,97 @@
+//! The built items as Rune elements.
+
+use open_pencil_native_model::document::Align as TextAlign;
+use rune::{Align, BlendMode, El, canvas, el, text};
+
+use super::Item;
+
+pub(super) fn items_to_els(items: &[Item], size: (f32, f32)) -> Vec<El> {
+    items
+        .iter()
+        .map(|item| match item {
+            // A canvas with no size of its own is culled by where its corner is.
+            Item::Run(shape) => canvas(shape.clone())
+                .size(size.0, size.1)
+                .absolute(0.0, 0.0),
+            Item::Text {
+                at,
+                width,
+                wrap,
+                align,
+                style,
+                color,
+                characters,
+            } => {
+                let t = text(characters.as_str())
+                    .font(*style)
+                    .color(*color)
+                    .w(*width);
+                let t = match align {
+                    TextAlign::Left => t.align(Align::Start),
+                    TextAlign::Center => t.align(Align::Center),
+                    TextAlign::Right => t.align(Align::End),
+                };
+                (if *wrap { t.wrap() } else { t }).absolute(at[0], at[1])
+            }
+            Item::Masked {
+                rect,
+                content,
+                mask,
+            } => el()
+                .absolute(rect[0], rect[1])
+                .size(rect[2], rect[3])
+                // A layer opacity below one draws the subtree on a layer of its own, which the
+                // mask's blend takes as its backdrop; without one, `DstIn` clears the window.
+                .layer_opacity(0.9999)
+                .children(items_to_els(content, (rect[2], rect[3])))
+                .child(
+                    canvas(mask.clone())
+                        .size(rect[2], rect[3])
+                        .absolute(0.0, 0.0)
+                        .blend_mode(BlendMode::DstIn),
+                ),
+            Item::Raster {
+                size: [w, h],
+                pixels,
+            } => el().absolute(0.0, 0.0).size(*w, *h).pixels(pixels),
+            Item::Box {
+                rect,
+                radii,
+                shadow,
+                knockout,
+                backdrop,
+            } => {
+                let mut boxed = el()
+                    .absolute(rect[0], rect[1])
+                    .size(rect[2], rect[3])
+                    .corners(*radii);
+                if let Some(shadow) = shadow {
+                    boxed = boxed.box_shadow(*shadow);
+                }
+                if *knockout {
+                    boxed = boxed.shadow_outside();
+                }
+                if *backdrop > 0.0 {
+                    boxed = boxed.backdrop_blur(*backdrop);
+                }
+                boxed
+            }
+            Item::Layered { blur, casts, items } => {
+                let mut layered = el()
+                    .absolute(0.0, 0.0)
+                    .size(size.0, size.1)
+                    .blur(*blur)
+                    .children(items_to_els(items, size));
+                for cast in casts {
+                    layered = layered.drop_shadow(cast.x, cast.y, cast.blur, cast.color);
+                }
+                layered
+            }
+            Item::Clip { rect, radii, items } => el()
+                .absolute(rect[0], rect[1])
+                .size(rect[2], rect[3])
+                .clip_corners(*radii)
+                .children(items_to_els(items, (rect[2], rect[3]))),
+        })
+        .collect()
+}

@@ -224,11 +224,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "open-pencil-rune-spike"
+name = "open-pencil-native-model"
 version = "0.0.0"
 dependencies = [
  "image",
  "open-pencil-fig",
+]
+
+[[package]]
+name = "open-pencil-native-rune"
+version = "0.0.0"
+dependencies = [
+ "open-pencil-native-model",
  "rune",
  "ttf-parser",
 ]

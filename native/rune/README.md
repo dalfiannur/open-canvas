@@ -27,6 +27,8 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
 - Draws image fills (PNG, JPEG, GIF, WebP) in the Fill, Fit, Crop, and Tile modes, and a video's
   poster frame, without the paint's color adjustments.
 - Draws drop shadows, inner shadows of boxes and circles, and layer and background blurs.
+- Draws only the layers that show: those outside the view, and those under half a screen point,
+  are left out of a frame.
 - Masks the layers above an alpha or outline mask, and composites the Multiply, Screen, Lighten,
   and Linear dodge blend modes of paints and layers.
 - Pans with the wheel, middle drag, space and drag, or a drag on empty canvas; zooms with `Ctrl`
@@ -63,8 +65,9 @@ nothing is saved and the status line names the layer and the property.
 - Auto layout is not recomputed: a layer moved inside an auto layout frame is laid out again by
   Figma and Open Canvas. A changed text is saved without its laid-out glyphs.
 - An edit of a component shows in its instances only once saved.
-- Every layer of the page is painted on each frame, including those outside the window: a page
-  of about 100,000 shapes takes about 36 ms a frame in a debug build.
+- A view that shows all of a very large page still paints all of it: the first page of the
+  Material 3 fixture takes about two seconds a frame in a release build, and a few milliseconds
+  once zoomed to 100%.
 - Pattern fills are not drawn, a luminance mask masks by its opacity alone, and other blend modes,
   such as Overlay, Darken, or Luminosity, are shown as normal: Rune composites with the GPU's
   fixed blend functions, which cannot do them.

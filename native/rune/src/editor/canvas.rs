@@ -218,6 +218,16 @@ impl Editor {
         Some(shape)
     }
 
+    /// The part of the scene the canvas shows, in the scene's units.
+    fn visible(&self, scene: &Scene) -> [f32; 4] {
+        let at = |screen: [f32; 2]| {
+            [0, 1].map(|i| (screen[i] - self.view.pan[i]) / self.view.zoom - scene.origin[i])
+        };
+        let [left, top] = at([0.0, 0.0]);
+        let [right, bottom] = at(self.size);
+        [left, top, right, bottom]
+    }
+
     pub(super) fn canvas(&self) -> El {
         let [width, height] = self.size;
         let mut surface = el()
@@ -246,7 +256,7 @@ impl Editor {
                     .origin(0.0, 0.0)
                     .live_offset(&self.camera_offset)
                     .live_scale(&self.camera_zoom)
-                    .children(scene.elements()),
+                    .children(scene.elements(self.visible(scene), zoom)),
             );
         }
         if let Some(shape) = self.selection() {

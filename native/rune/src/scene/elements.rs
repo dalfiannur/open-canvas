@@ -3,12 +3,27 @@
 use open_pencil_native_model::document::Align as TextAlign;
 use rune::{Align, BlendMode, El, canvas, el, text};
 
-use super::Item;
+use super::{Item, cull::Viewport};
 
-pub(super) fn items_to_els(items: &[Item], size: (f32, f32)) -> Vec<El> {
-    items
-        .iter()
-        .map(|item| match item {
+pub(super) fn items_to_els(items: &[Item], size: (f32, f32), view: Viewport) -> Vec<El> {
+    let mut els = Vec::new();
+    add(items, size, view, &mut els);
+    els
+}
+
+/// Adds the elements of the items the view shows. A layer's items go into its container's list,
+/// so that skipping one costs no element of its own.
+fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
+    for item in items {
+        let el = match item {
+            Item::Layer { bounds, items } => {
+                if view.shows(*bounds) {
+                    add(items, size, view, out);
+                }
+                continue;
+            }
+            // Text too small to read is a smudge that costs a glyph each.
+            Item::Text { style, .. } if style.size * view.zoom < 1.0 => continue,
             // A canvas with no size of its own is culled by where its corner is.
             Item::Run(shape) => canvas(shape.clone())
                 .size(size.0, size.1)
@@ -44,18 +59,26 @@ pub(super) fn items_to_els(items: &[Item], size: (f32, f32)) -> Vec<El> {
                 // A layer opacity below one draws the subtree on a layer of its own, which the
                 // mask's blend takes as its backdrop; without one, `DstIn` clears the window.
                 .layer_opacity(0.9999)
-                .children(items_to_els(content, (rect[2], rect[3])))
+                .children(items_to_els(
+                    content,
+                    (rect[2], rect[3]),
+                    view.within(rect[0], rect[1]),
+                ))
                 .child(
                     el().absolute(0.0, 0.0)
                         .size(rect[2], rect[3])
                         .blend_mode(BlendMode::DstIn)
-                        .children(items_to_els(mask, (rect[2], rect[3]))),
+                        .children(items_to_els(
+                            mask,
+                            (rect[2], rect[3]),
+                            view.within(rect[0], rect[1]),
+                        )),
                 ),
             Item::Blended { mode, items } => el()
                 .absolute(0.0, 0.0)
                 .size(size.0, size.1)
                 .blend_mode(*mode)
-                .children(items_to_els(items, size)),
+                .children(items_to_els(items, size, view)),
             Item::Raster {
                 size: [w, h],
                 pixels,
@@ -87,7 +110,7 @@ pub(super) fn items_to_els(items: &[Item], size: (f32, f32)) -> Vec<El> {
                     .absolute(0.0, 0.0)
                     .size(size.0, size.1)
                     .blur(*blur)
-                    .children(items_to_els(items, size));
+                    .children(items_to_els(items, size, view));
                 for cast in casts {
                     layered = layered.drop_shadow(cast.x, cast.y, cast.blur, cast.color);
                 }
@@ -97,7 +120,12 @@ pub(super) fn items_to_els(items: &[Item], size: (f32, f32)) -> Vec<El> {
                 .absolute(rect[0], rect[1])
                 .size(rect[2], rect[3])
                 .clip_corners(*radii)
-                .children(items_to_els(items, (rect[2], rect[3]))),
-        })
-        .collect()
+                .children(items_to_els(
+                    items,
+                    (rect[2], rect[3]),
+                    view.within(rect[0], rect[1]),
+                )),
+        };
+        out.push(el);
+    }
 }

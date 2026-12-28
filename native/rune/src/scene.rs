@@ -7,6 +7,7 @@
 
 mod body;
 mod compose;
+mod cull;
 mod effects;
 mod elements;
 mod geometry;
@@ -21,6 +22,7 @@ use open_pencil_native_model::{
 use rune::{BlendMode, Color, El, Pixels, Shadow, Shape, TextStyle};
 
 use self::{
+    cull::{Bounds, Viewport, union},
     elements::items_to_els,
     geometry::{Frame, f},
 };
@@ -75,9 +77,11 @@ impl Scene {
         }
     }
 
+    /// The elements of what shows in `visible`, `[left, top, right, bottom]` in the scene's
+    /// units, at `zoom` screen points to one of them.
     #[must_use]
-    pub fn elements(&self) -> Vec<El> {
-        items_to_els(&self.items, self.size)
+    pub fn elements(&self, visible: [f32; 4], zoom: f32) -> Vec<El> {
+        items_to_els(&self.items, self.size, Viewport { visible, zoom })
     }
 }
 
@@ -116,6 +120,8 @@ enum Item {
     },
     /// Items composited onto what is under them with a blend mode.
     Blended { mode: BlendMode, items: Vec<Self> },
+    /// A layer's items and its children's, none of which paint past `bounds`.
+    Layer { bounds: Bounds, items: Vec<Self> },
     /// An image filling the box it is put in.
     Raster { size: [f32; 2], pixels: Pixels },
     /// An upright rounded box that casts a shadow, or blurs what is behind it.
@@ -148,6 +154,7 @@ struct Builder<'a> {
 pub const INTER: &[u8] = include_bytes!("../../../packages/core/assets/InterVariable.ttf");
 
 impl Builder<'_> {
+    /// Adds a layer and its children, and returns the box they paint in.
     fn layer(
         &mut self,
         layer: &Layer,
@@ -155,9 +162,9 @@ impl Builder<'_> {
         origin: (f64, f64),
         inherited: f32,
         out: &mut Vec<Item>,
-    ) {
+    ) -> Option<Bounds> {
         if !layer.visible {
-            return;
+            return None;
         }
         let world = parent.then_after(&layer.transform);
         let opacity = inherited * layer.opacity;
@@ -172,7 +179,12 @@ impl Builder<'_> {
         if let Some(t) = &layer.text {
             self.text(layer, t, &frame, opacity, &mut items);
         }
-        self.children(layer, &frame, opacity, &mut items);
+        let children = self.children(layer, &frame, opacity, &mut items);
+        let bounds = cull::reach(
+            layer,
+            &frame,
+            union(Some(cull::painted(layer, &frame)), children),
+        );
         if effects.blur > 0.0 || !effects.casts.is_empty() {
             items = vec![Item::Layered {
                 blur: effects.blur,
@@ -180,13 +192,28 @@ impl Builder<'_> {
                 items,
             }];
         }
-        self.blended(layer.blend, items, out);
+        let mut drawn = Vec::new();
+        self.blended(layer.blend, items, &mut drawn);
+        if !drawn.is_empty() {
+            out.push(Item::Layer {
+                bounds,
+                items: drawn,
+            });
+        }
+        Some(bounds)
     }
 
-    fn children(&mut self, layer: &Layer, frame: &Frame, opacity: f32, out: &mut Vec<Item>) {
+    /// Adds a layer's children, and returns the box they paint in past the layer's own.
+    fn children(
+        &mut self,
+        layer: &Layer,
+        frame: &Frame,
+        opacity: f32,
+        out: &mut Vec<Item>,
+    ) -> Option<Bounds> {
         let (world, origin) = (frame.world, frame.origin);
         if layer.children.is_empty() {
-            return;
+            return None;
         }
         if layer.clips && frame.axis_aligned() {
             let (cx, cy) = world.apply(0.0, 0.0);
@@ -203,12 +230,14 @@ impl Builder<'_> {
                 radii: layer.corner_radii.map(|r| r * frame.scale()),
                 items,
             });
+            // Clipped to the layer's box.
+            None
         } else {
             if layer.clips {
                 self.notes
                     .note("clip on a rotated or flipped frame: children not clipped");
             }
-            self.siblings(&layer.children, &world, origin, opacity, out);
+            self.siblings(&layer.children, &world, origin, opacity, out)
         }
     }
 }

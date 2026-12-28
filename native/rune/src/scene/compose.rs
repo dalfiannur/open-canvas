@@ -8,10 +8,15 @@ use open_pencil_native_model::{
 };
 use rune::BlendMode;
 
-use super::{Builder, Item, geometry::f};
+use super::{
+    Builder, Item,
+    cull::{Bounds, union},
+    geometry::f,
+};
 
 impl Builder<'_> {
-    /// Draws siblings bottom to top, those above a mask kept where it covers.
+    /// Draws siblings bottom to top, those above a mask kept where it covers, and returns the
+    /// box they paint in.
     pub(super) fn siblings(
         &mut self,
         layers: &[Layer],
@@ -19,28 +24,27 @@ impl Builder<'_> {
         origin: (f64, f64),
         opacity: f32,
         out: &mut Vec<Item>,
-    ) {
+    ) -> Option<Bounds> {
+        let mut bounds = None;
         let mut next = 0;
         for run in mask_runs(layers) {
             for layer in &layers[next..run.start] {
-                self.layer(layer, parent, origin, opacity, out);
+                bounds = union(bounds, self.layer(layer, parent, origin, opacity, out));
             }
             next = run.end;
             if run.masked < run.end {
                 let masks = &layers[run.start..run.masked];
-                self.masked(
-                    masks,
-                    &layers[run.masked..run.end],
-                    parent,
-                    origin,
-                    opacity,
-                    out,
+                let masked = &layers[run.masked..run.end];
+                bounds = union(
+                    bounds,
+                    self.masked(masks, masked, parent, origin, opacity, out),
                 );
             }
         }
         for layer in &layers[next..] {
-            self.layer(layer, parent, origin, opacity, out);
+            bounds = union(bounds, self.layer(layer, parent, origin, opacity, out));
         }
+        bounds
     }
 
     fn masked(
@@ -51,15 +55,13 @@ impl Builder<'_> {
         origin: (f64, f64),
         opacity: f32,
         out: &mut Vec<Item>,
-    ) {
+    ) -> Option<Bounds> {
         // Nothing shows past the masks, so their box bounds what is drawn.
-        let mut bounds = None;
+        let mut covered = None;
         for mask in masks {
-            extend(&mut bounds, mask, parent);
+            extend(&mut covered, mask, parent);
         }
-        let Some([left, top, right, bottom]) = bounds else {
-            return;
-        };
+        let [left, top, right, bottom] = covered?;
         let inner = (left, top);
         let mut content = Vec::new();
         for layer in masked {
@@ -80,16 +82,18 @@ impl Builder<'_> {
                 }
             }
         }
+        let rect = [
+            f(left - origin.0),
+            f(top - origin.1),
+            f(right - left),
+            f(bottom - top),
+        ];
         out.push(Item::Masked {
-            rect: [
-                f(left - origin.0),
-                f(top - origin.1),
-                f(right - left),
-                f(bottom - top),
-            ],
+            rect,
             content,
             mask: mask_items,
         });
+        Some([rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3]])
     }
 
     /// `items` landing on what is under them as `blend` says.

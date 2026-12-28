@@ -7,7 +7,7 @@ use std::{ops::Range, sync::LazyLock};
 use open_pencil_native_model::{
     document::Layer,
     paint::{Fill, Rgba},
-    text::{Item as ListItem, Items, LineHeight, ListType, Segment, Style, Text},
+    text::{Item as ListItem, Items, LineHeight, ListType, Segment, Style, Text, VerticalAlign},
 };
 use rune::{
     Color, LineCap, LineHeightMode, Shape, TextStyle,
@@ -40,6 +40,19 @@ fn natural_line_height() -> f32 {
         let metrics = font.metrics(Size::unscaled(), LocationRef::default());
         // In font units, the descent negative.
         (metrics.ascent - metrics.descent + metrics.leading) / f32::from(metrics.units_per_em)
+    });
+    *EM
+}
+
+/// The bundled Inter's cap height per em, for a trimmed text whose file does not tell its own.
+fn cap_height() -> f32 {
+    static EM: LazyLock<f32> = LazyLock::new(|| {
+        FontRef::new(INTER).map_or(0.7, |font| {
+            let metrics = font.metrics(Size::unscaled(), LocationRef::default());
+            metrics
+                .cap_height
+                .map_or(0.7, |height| height / f32::from(metrics.units_per_em))
+        })
     });
     *EM
 }
@@ -171,6 +184,13 @@ impl Builder<'_> {
         let apart = t.paragraphs.any() || setting.uneven(&segments);
         setting.wrap = !t.auto_width
             && (apart || f(layer.size[1]) > line_height * t.largest_size() / t.size * 1.5);
+        let y = y + self.lift(
+            &setting,
+            f(layer.size[1]) * scale,
+            &characters,
+            &segments,
+            apart,
+        );
         let mut lines = Vec::new();
         if apart {
             self.paragraphs(&setting, y, &characters, &segments, &mut lines);
@@ -191,6 +211,92 @@ impl Builder<'_> {
         self.blended(blend, lines, out);
     }
 
+    /// How far below the box's top the first line's top goes: down by what the vertical
+    /// alignment leaves of a box `height` tall, and up by what leading trim cuts off above the
+    /// first line's capitals.
+    fn lift(
+        &mut self,
+        setting: &Setting<'_>,
+        height: f32,
+        characters: &str,
+        segments: &[Segment<'_>],
+        apart: bool,
+    ) -> f32 {
+        let t = setting.text;
+        if t.vertical_align == VerticalAlign::Top && t.trim.is_none() {
+            return 0.0;
+        }
+        let step = setting.line_step(style_at(segments, 0)) * setting.scale;
+        // The first baseline below its line's top, and the capitals' height above it.
+        let trim = t.trim.map(|trim| {
+            let first = characters.split('\n').next().unwrap_or_default();
+            let own = within(segments, &(0..first.len()));
+            let spans = self
+                .rich(t, first.len(), &own, setting.scale, setting.opacity)
+                .map(|rich| rich.spans)
+                .unwrap_or_default();
+            let style = TextStyle {
+                line_height: step,
+                ..setting.style
+            };
+            let baseline = measure_line_metrics_styled(
+                if first.is_empty() { " " } else { first },
+                &spans,
+                style,
+                setting.wrap.then_some(setting.width),
+                Setting::options(LineHeightMode::Relative),
+            )
+            .first()
+            .map_or(0.0, |line| line.baseline);
+            let size = style_at(segments, 0).and_then(|s| s.size).unwrap_or(t.size);
+            let cap = trim.cap_height.unwrap_or_else(cap_height) * size * setting.scale;
+            (baseline, cap)
+        });
+        let above = trim.map_or(0.0, |(baseline, cap)| baseline - cap);
+        if t.vertical_align == VerticalAlign::Top {
+            return -above;
+        }
+        let mut content = if apart {
+            // Laid out once to learn how tall it is.
+            self.paragraphs(setting, 0.0, characters, segments, &mut Vec::new())
+        } else if setting.wrap || !segments.is_empty() {
+            let spans = self.rich(
+                t,
+                characters.len(),
+                segments,
+                setting.scale,
+                setting.opacity,
+            );
+            let (spans, styles) = spans
+                .as_ref()
+                .map_or((&[][..], &[][..]), |rich| (&rich.spans, &rich.styles));
+            measure_styled(
+                characters,
+                spans,
+                styles,
+                setting.style,
+                setting.wrap.then_some(setting.width),
+                Setting::options(LineHeightMode::Relative),
+            )
+            .1
+        } else {
+            #[expect(clippy::cast_precision_loss, reason = "a text has few lines")]
+            let lines = characters.split('\n').count() as f32;
+            lines * step
+        };
+        // Trimmed, the lines end at the last baseline, not the last line's bottom.
+        if let Some((_, cap)) = trim {
+            content -= step - cap;
+        }
+        let spare = height - content;
+        let offset = if t.vertical_align == VerticalAlign::Center {
+            spare / 2.0
+        } else {
+            spare
+        };
+        offset - above
+    }
+
     fn element(setting: &Setting<'_>, block: &Block<'_, '_>, rich: Option<Box<Rich>>) -> Item {
         Item::Text {
             at: block.at,
@@ -209,7 +315,8 @@ impl Builder<'_> {
         }
     }
 
-    /// Sets each paragraph below the last, with its space, indent, and marker.
+    /// Sets each paragraph below the last, with its space, indent, and marker, and returns how
+    /// tall they are.
     fn paragraphs(
         &mut self,
         setting: &Setting<'_>,
@@ -217,7 +324,7 @@ impl Builder<'_> {
         characters: &str,
         segments: &[Segment<'_>],
         out: &mut Vec<Item>,
-    ) {
+    ) -> f32 {
         let t = setting.text;
         let ranges: Vec<Range<usize>> = characters
             .split('\n')
@@ -269,6 +376,7 @@ impl Builder<'_> {
                 out,
             );
         }
+        y - top
     }
 
     /// How far a list item's text stands from the box's start, in the layer's units.

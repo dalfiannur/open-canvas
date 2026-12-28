@@ -9,8 +9,8 @@ use std::{borrow::Cow, ops::Range, sync::Arc};
 pub use paragraphs::{Item, Items, ListType, Paragraph, Paragraphs};
 
 use open_pencil_fig::model::{
-    NodeChange, Number, NumberUnits, TextAlignHorizontal, TextAutoResize, TextCase, TextData,
-    TextDecoration,
+    LeadingTrim, NodeChange, Number, NumberUnits, TextAlignHorizontal, TextAlignVertical,
+    TextAutoResize, TextCase, TextData, TextDecoration,
 };
 
 use crate::paint::{Rgba, fills_of};
@@ -20,6 +20,24 @@ pub enum Align {
     Left,
     Center,
     Right,
+}
+
+/// Where the lines stand in a box taller or shorter than them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum VerticalAlign {
+    #[default]
+    Top,
+    Center,
+    Bottom,
+}
+
+/// Leading trim to the cap height: the lines start at the first one's capitals and end on the
+/// last one's baseline.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct CapTrim {
+    /// The font's cap height per em as Figma laid the text out, which holds where the font is
+    /// not at hand. None when the file's layout does not tell it.
+    pub cap_height: Option<f32>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -78,6 +96,8 @@ pub struct Text {
     pub characters: String,
     pub size: f32,
     pub align: Align,
+    pub vertical_align: VerticalAlign,
+    pub trim: Option<CapTrim>,
     /// The box takes its width from the characters, so only their line breaks end a line.
     pub auto_width: bool,
     pub font: Font,
@@ -123,8 +143,17 @@ impl Text {
         let line_height = fields.line_height().and_then(line_height_of);
         let ranges = ranges_of(data, &characters, size);
         let first_line = first_line_size(fields, ranges.as_deref(), size);
+        let vertical_align = match fields.text_align_vertical() {
+            Some(TextAlignVertical::Center) => VerticalAlign::Center,
+            Some(TextAlignVertical::Bottom) => VerticalAlign::Bottom,
+            _ => VerticalAlign::Top,
+        };
         Some(Self {
             size,
+            vertical_align,
+            trim: matches!(fields.leading_trim(), Some(LeadingTrim::CapHeight)).then(|| CapTrim {
+                cap_height: cap_height_of(fields, first_line, vertical_align),
+            }),
             align: match fields.text_align_horizontal() {
                 Some(TextAlignHorizontal::Center) => Align::Center,
                 Some(TextAlignHorizontal::Right) => Align::Right,
@@ -381,6 +410,30 @@ fn pixels_of(number: &Number, size: f32) -> Option<f32> {
     }
 }
 
+/// The font's cap height per em, from the first baseline of a trimmed text, which stands that
+/// far below the box's top where the box starts where the lines do: aligned to the top, or
+/// sized to them.
+#[expect(clippy::cast_possible_truncation, reason = "font metrics are small")]
+fn cap_height_of(fields: &NodeChange, size: f32, align: VerticalAlign) -> Option<f32> {
+    let hugged = matches!(
+        fields.text_auto_resize(),
+        Some(TextAutoResize::WidthAndHeight | TextAutoResize::Height)
+    );
+    if align != VerticalAlign::Top && !hugged {
+        return None;
+    }
+    let baseline = fields
+        .derived_text_data()?
+        .baselines
+        .as_ref()?
+        .first()?
+        .position
+        .as_ref()?
+        .y;
+    let em = baseline as f32 / size;
+    (em > 0.0 && em < 1.5).then_some(em)
+}
+
 /// The size the first line Figma laid out is as tall as: the largest one set in it.
 fn first_line_size(fields: &NodeChange, ranges: Option<&Ranges>, layer_size: f32) -> f32 {
     let Some((ranges, line)) = ranges.zip(
@@ -467,6 +520,8 @@ mod tests {
             characters: typed.into(),
             size: 12.0,
             align: Align::Left,
+            vertical_align: VerticalAlign::Top,
+            trim: None,
             auto_width: false,
             font: Font {
                 family: "Inter".into(),

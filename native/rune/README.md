@@ -75,9 +75,7 @@ nothing is saved and the status line names the layer and the property.
 - An edit of a component shows in its instances only once saved.
 - A view that shows all of a very large page still paints all of it: in a release build the first
   page of the Material 3 fixture takes about a third of a second a frame and that of the Nuxt UI
-  fixture nearly two, against a few milliseconds and about ten once zoomed to 100%. Rune matches a
-  frame's elements to the last one's by a linear search when they move, which panning a page
-  larger than the view does.
+  fixture about half a second, against a few milliseconds and about ten once zoomed to 100%.
 - Pattern fills are not drawn, a luminance mask masks by its opacity alone, and other blend modes,
   such as Overlay, Darken, or Luminosity, are shown as normal: Rune composites with the GPU's
   fixed blend functions, which cannot do them.

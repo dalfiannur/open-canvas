@@ -197,43 +197,20 @@ fn styled(layer: &Layer) -> Vec<(String, Style)> {
 
 #[test]
 fn styled_ranges_stay_on_their_words_when_text_before_them_changes() {
-    let file = include_bytes!("../../../../tests/fixtures/material3.fig");
-    // Only its "Getting started" page is read: the first one is far larger.
-    let mut document = Document::open(file.to_vec()).unwrap();
-    let page = document
-        .pages
-        .iter()
-        .position(|page| page.name == "Getting started")
-        .unwrap();
-    document.load_page(page).unwrap();
-    // Typed at the start, a character takes the first one's style, so the text starts plain.
-    let mixed = all(&document.pages[page].layers)
-        .into_iter()
-        .find(|layer| {
-            !layer.in_instance
-                && layer.text.as_ref().is_some_and(|text| {
-                    let (_, segments) = text.shown();
-                    segments.first().is_some_and(|first| first.style.is_none())
-                })
-        })
-        .unwrap()
-        .id;
-    let edited = document.pages[page].find_mut(mixed).unwrap();
-    let before = styled(edited);
-    edited
-        .text
-        .as_mut()
-        .unwrap()
-        .characters
-        .insert_str(0, "Note: ");
-    assert_eq!(styled(edited), before);
+    // One text, "a bold word and a red one", with "bold" in Bold and "red" in red.
+    let mut document = open(include_bytes!("../../fixtures/text-styles.fig"));
+    let mixed = pick(&document, |layer| layer.text.is_some());
+    let before = styled(layer(&mut document, mixed));
+    let words: Vec<_> = before.iter().map(|(word, _)| word.as_str()).collect();
+    assert_eq!(words, ["bold", "red"]);
+
+    let text = layer(&mut document, mixed).text.as_mut().unwrap();
+    text.characters.insert_str(0, "Note: ");
+    assert_eq!(styled(layer(&mut document, mixed)), before);
 
     let file = document.encode().unwrap();
     document.rebase(file).unwrap();
-    assert_eq!(
-        styled(document.pages[page].find_mut(mixed).unwrap()),
-        before
-    );
+    assert_eq!(styled(layer(&mut document, mixed)), before);
 }
 
 /// Figma refuses a Zstandard frame that does not say how large it decompresses.

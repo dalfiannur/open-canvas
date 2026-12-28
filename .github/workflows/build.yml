@@ -102,7 +102,7 @@ jobs:
       - name: Build shared desktop frontend and package outputs
         run: bun run build
       # The licenses of the Rust crates compiled into shipped binaries, which their packages carry.
-      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
         with:
           tool: cargo-about@0.9.3
       - name: Write third-party notices
@@ -229,7 +229,7 @@ jobs:
       - name: Build and sign native bundles (no release uploads)
         id: tauri
         timeout-minutes: 30
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}

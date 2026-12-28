@@ -5,7 +5,7 @@ use std::{collections::HashMap, fmt, sync::Arc};
 
 use open_pencil_fig::{
     Document as FigDocument,
-    expand::OccurrenceId,
+    expand::{OccurrenceFlags, OccurrenceId},
     model::{Matrix, NodeChange, NodeType, StrokeAlign, TextAlignHorizontal, Vector},
 };
 
@@ -212,6 +212,9 @@ pub struct Layer {
     pub network_outlines: Vec<Outline>,
     pub text: Option<Text>,
     pub clips: bool,
+    /// Inside an instance: its component says where it is and how large, and an edit of it is
+    /// the instance's override.
+    pub in_instance: bool,
     pub children: Vec<Self>,
 }
 
@@ -262,8 +265,18 @@ impl Layer {
             network_outlines: Vec::new(),
             text: None,
             clips: false,
+            in_instance: false,
             children: Vec::new(),
         }
+    }
+
+    /// The layer with this id, this one or one below it.
+    #[must_use]
+    pub fn find(&self, id: u32) -> Option<&Self> {
+        if self.id == id {
+            return Some(self);
+        }
+        self.children.iter().find_map(|child| child.find(id))
     }
 
     pub fn find_mut(&mut self, id: u32) -> Option<&mut Self> {
@@ -280,10 +293,19 @@ impl Layer {
 pub struct Page {
     pub name: String,
     pub layers: Vec<Layer>,
-    loaded: bool,
+    /// The id of the first layer read, once the page is; the rest follow in reading order.
+    first_id: Option<u32>,
 }
 
 impl Page {
+    pub(crate) fn first_id(&self) -> Option<u32> {
+        self.first_id
+    }
+
+    #[must_use]
+    pub fn layer(&self, id: u32) -> Option<&Layer> {
+        self.layers.iter().find_map(|layer| layer.find(id))
+    }
     pub fn find_mut(&mut self, id: u32) -> Option<&mut Layer> {
         self.layers.iter_mut().find_map(|layer| layer.find_mut(id))
     }
@@ -293,7 +315,7 @@ impl Page {
         Self {
             name: String::new(),
             layers,
-            loaded: true,
+            first_id: Some(0),
         }
     }
 
@@ -332,20 +354,31 @@ impl Page {
 /// An opened `.fig` file. Its pages are read when first shown: expanding every instance of a
 /// large file takes far longer than listing its pages.
 pub struct Document {
-    fig: FigDocument,
+    pub(crate) fig: FigDocument,
     pub pages: Vec<Page>,
     next_id: u32,
-    images: Images,
+    pub(crate) images: Images,
 }
 
-/// The images of the archive, decoded when a layer first shows them.
-struct Images {
+/// The file the document is opened from, and its images, decoded when a layer first shows them.
+pub(crate) struct Images {
     file: Vec<u8>,
     /// By hash; none for one the archive does not hold or that does not decode.
     decoded: HashMap<Vec<u8>, Option<Arc<Bitmap>>>,
 }
 
 impl Images {
+    pub(crate) fn file(&self) -> &[u8] {
+        &self.file
+    }
+
+    /// The images of another version of the file, those already decoded kept.
+    pub(crate) fn over(&self, file: Vec<u8>) -> Self {
+        Self {
+            file,
+            decoded: self.decoded.clone(),
+        }
+    }
     fn load(
         &mut self,
         fig: &FigDocument,
@@ -410,7 +443,7 @@ impl Document {
                         .cloned()
                         .unwrap_or_else(|| format!("Page {}", position + 1)),
                     layers: Vec::new(),
-                    loaded: false,
+                    first_id: None,
                 })
             })
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
@@ -431,44 +464,86 @@ impl Document {
     /// # Errors
     /// When a layer of the page cannot be read.
     pub fn load_page(&mut self, position: usize) -> Result<(), LoadError> {
-        if self.pages.get(position).is_none_or(|page| page.loaded) {
+        if self
+            .pages
+            .get(position)
+            .is_none_or(|page| page.first_id.is_some())
+        {
             return Ok(());
         }
-        let Some(expansion) = self.fig.expand_page(position) else {
-            return Ok(());
-        };
-        let values = self.fig.properties(&expansion)?;
-        let roots: Vec<OccurrenceId> = expansion
-            .occurrences
-            .keys()
-            .filter(|&at| expansion.occurrences[at].parent == OccurrenceId::NONE)
-            .flat_map(|root| {
-                // The page's own layer holds the layers shown on it.
-                let children: Vec<OccurrenceId> = expansion.children_of(root).collect();
-                if children.is_empty() {
-                    vec![root]
-                } else {
-                    children
-                }
-            })
-            .collect();
-        let mut reading = Reading {
-            fig: &self.fig,
-            expansion: &expansion,
-            values: &values,
-            images: &mut self.images,
-            next_id: self.next_id,
-        };
-        let layers = roots
-            .into_iter()
-            .map(|at| reading.layer(at))
-            .collect::<open_pencil_fig::Result<Vec<_>>>()?;
-        self.next_id = reading.next_id;
-        let page = &mut self.pages[position];
-        page.layers = layers;
-        page.loaded = true;
+        self.next_id = self.read_page(position, self.next_id)?;
         Ok(())
     }
+
+    /// Reads a page's layers, numbered from `first_id`, and returns the id after the last.
+    pub(crate) fn read_page(&mut self, position: usize, first_id: u32) -> Result<u32, LoadError> {
+        let Some((layers, end)) = read_layers(&self.fig, &mut self.images, position, first_id)?
+        else {
+            return Ok(first_id);
+        };
+        let page = &mut self.pages[position];
+        page.layers = layers;
+        page.first_id = Some(first_id);
+        Ok(end)
+    }
+}
+
+/// The page's topmost layers: the page's own layer holds those shown on it.
+fn roots(expansion: &open_pencil_fig::Expansion<'_>) -> Vec<OccurrenceId> {
+    expansion
+        .occurrences
+        .keys()
+        .filter(|&at| expansion.occurrences[at].parent == OccurrenceId::NONE)
+        .flat_map(|root| {
+            let children: Vec<OccurrenceId> = expansion.children_of(root).collect();
+            if children.is_empty() {
+                vec![root]
+            } else {
+                children
+            }
+        })
+        .collect()
+}
+
+/// The page's occurrences in the order its layers are numbered: each before its children.
+pub(crate) fn occurrences_in_order(
+    expansion: &open_pencil_fig::Expansion<'_>,
+) -> Vec<OccurrenceId> {
+    let mut order = Vec::new();
+    let mut pending = roots(expansion);
+    pending.reverse();
+    while let Some(at) = pending.pop() {
+        order.push(at);
+        let start = pending.len();
+        pending.extend(expansion.children_of(at));
+        pending[start..].reverse();
+    }
+    order
+}
+
+/// A page's layers as a file has them, numbered from `first_id`, and the id after the last.
+pub(crate) fn read_layers(
+    fig: &FigDocument,
+    images: &mut Images,
+    position: usize,
+    first_id: u32,
+) -> open_pencil_fig::Result<Option<(Vec<Layer>, u32)>> {
+    let Some(expansion) = fig.expand_page(position) else {
+        return Ok(None);
+    };
+    let values = fig.properties(&expansion)?;
+    let mut reading = Reading {
+        fig,
+        expansion: &expansion,
+        values: &values,
+        images,
+        next_id: first_id,
+    };
+    let layers = roots(&expansion)
+        .into_iter()
+        .map(|at| reading.layer(at, false))
+        .collect::<open_pencil_fig::Result<Vec<_>>>()?;
+    Ok(Some((layers, reading.next_id)))
 }
 
 /// What reading one page's layers takes.
@@ -481,18 +556,23 @@ struct Reading<'a, 'f> {
 }
 
 impl Reading<'_, '_> {
-    fn layer(&mut self, at: OccurrenceId) -> open_pencil_fig::Result<Layer> {
+    fn layer(&mut self, at: OccurrenceId, in_instance: bool) -> open_pencil_fig::Result<Layer> {
         let fields = self.values.of(at)?;
         let id = self.next_id;
         self.next_id += 1;
+        let below_instance = in_instance
+            || self.expansion.occurrences[at]
+                .flags
+                .contains(OccurrenceFlags::INSTANCE);
         let children = self
             .expansion
             .children_of(at)
             .collect::<Vec<_>>()
             .into_iter()
-            .map(|child| self.layer(child))
+            .map(|child| self.layer(child, below_instance))
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
         let mut layer = read_layer(self.fig, &fields, id, children);
+        layer.in_instance = in_instance;
         let (fig, images) = (self.fig, &mut *self.images);
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
         layer.fills = fills_of(fields.fill_paints(), &mut load);
@@ -649,6 +729,8 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
             Some(NodeType::Frame | NodeType::Symbol | NodeType::Instance | NodeType::Section)
         ) && fields.frame_mask_disabled() == Some(false)
             && fields.resize_to_fit() != Some(true),
+        // Set by `Reading::layer`, which knows what is around the layer.
+        in_instance: false,
         children,
     }
 }
@@ -782,16 +864,12 @@ mod tests {
             d: 4.0,
             ..at(100.0, 50.0)
         };
-        let mut page = Page {
-            name: String::new(),
-            layers: vec![layer(
-                0,
-                scaled,
-                [100.0, 100.0],
-                vec![layer(1, at(10.0, 10.0), [5.0, 5.0], vec![])],
-            )],
-            loaded: true,
-        };
+        let mut page = Page::for_test(vec![layer(
+            0,
+            scaled,
+            [100.0, 100.0],
+            vec![layer(1, at(10.0, 10.0), [5.0, 5.0], vec![])],
+        )]);
         let before = page.with_world(1).unwrap().1.apply(0.0, 0.0);
         let [tx, ty] = page.moved(1, 30.0, 40.0).unwrap();
         let moved = page.find_mut(1).unwrap();

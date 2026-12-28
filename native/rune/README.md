@@ -12,6 +12,10 @@ cargo run --release -- design.fig
 
 Without an argument, open a file with `Ctrl+O` or drop one on the window.
 
+> [!WARNING]
+> Saved files are checked with this repository's Rust and TypeScript readers, not yet in Figma.
+> Keep the `.bak` beside a file until you have opened the saved one there.
+
 ## What it does
 
 - Lists the pages and reads one when it is first shown, so a large file opens at the speed of its
@@ -34,13 +38,29 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
   weight, and text in the properties panel. A number is typed, or dragged sideways.
 - `Ctrl+Z` undoes an edit and `Ctrl+Shift+Z` or `Ctrl+Y` redoes it, showing the layer it changed,
   on its page. A drag, a scrub, or a typed value is one step.
+- `Ctrl+S` or Save writes the edits into the opened file, and `Ctrl+Shift+S` into another. The
+  file as it was before the first save stays in `<name>.bak`.
 
 Keys go to whatever has focus, so after using the tree or a field, press on the canvas to hand
 them back to it.
 
+## Saving
+
+Only the records an edit changes are written again, and of those only the changed fields; the
+rest of the file stays as its bytes. An edit of a layer inside an instance is saved as the
+instance's override, and one of a visibility or a text that a component property binds as that
+property's value, so it also changes the other layers bound to it. As in Figma, a layer inside
+an instance cannot be moved or resized.
+
+Before anything is written, the new file is read back. If an edit would not return as it is shown,
+nothing is saved and the status line names the layer and the property.
+
 ## Not yet
 
-- Edits stay in memory: there is no writer for `.fig` yet, and auto layout is not recomputed.
+- Auto layout is not recomputed: a layer moved inside an auto layout frame is laid out again by
+  Figma and Open Canvas. A changed text is saved without its laid-out glyphs.
+- An edit of a component shows in its instances only once saved.
+- Closing the window or opening another file drops unsaved edits without asking.
 - Every layer of the page is painted on each frame, including those outside the window: a page
   of about 100,000 shapes takes about 36 ms a frame in a debug build.
 - Pattern fills, blend modes, and masks are not drawn, and every text is set in Inter rather than

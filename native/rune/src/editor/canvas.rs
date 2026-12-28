@@ -164,6 +164,14 @@ impl Editor {
         if dx == 0.0 && dy == 0.0 {
             return;
         }
+        // Inside an instance, the component says where a layer is.
+        if self
+            .current_page()
+            .and_then(|page| page.layer(id))
+            .is_some_and(|layer| layer.in_instance)
+        {
+            return;
+        }
         let zoom = self.view.zoom;
         let moved = self
             .current_page()

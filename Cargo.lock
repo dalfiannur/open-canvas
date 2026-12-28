@@ -3965,7 +3965,10 @@ name = "open-pencil-native-model"
 version = "0.0.0"
 dependencies = [
  "image",
+ "miniz_oxide 0.9.1",
  "open-pencil-fig",
+ "rawzip",
+ "zrip-encode",
 ]
 
 [[package]]

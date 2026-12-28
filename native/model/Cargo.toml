@@ -10,7 +10,10 @@ publish = false
 
 [dependencies]
 image = { version = "0.25.10", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+miniz_oxide = "0.9"
 open-pencil-fig.workspace = true
+rawzip = "0.5"
+zrip-encode = { version = "0.10.8", default-features = false, features = ["alloc"] }
 
 [lints]
 workspace = true

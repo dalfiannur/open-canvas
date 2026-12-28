@@ -1,0 +1,124 @@
+//! The values written into records: component property assignments, lengths, variable
+//! bindings, and GUIDs.
+
+use open_pencil_fig::kiwi::{Malformed, Reader, Result};
+
+use super::fields::{Fields, boolean, string, varuint};
+use crate::history::Property;
+
+/// Gives an instance's component property a layer's visibility or text.
+pub(super) fn assign(holder: &mut Fields<'_>, definition: u64, property: &Property) -> Result<()> {
+    let name = "componentPropAssignments";
+    let mut assignments = holder.list(name)?;
+    let id = guid_bytes(definition);
+    let index = match assignments
+        .iter()
+        .position(|assignment| assignment.get("defID") == Some(&id[..]))
+    {
+        Some(index) => index,
+        None => {
+            let mut assignment = holder.blank(name)?;
+            assignment.set("defID", id)?;
+            assignments.push(assignment);
+            assignments.len() - 1
+        }
+    };
+    let assignment = &mut assignments[index];
+    let mut value = assignment.blank("value")?;
+    match property {
+        Property::Visible(visible) => value.set("boolValue", boolean(*visible))?,
+        Property::Characters(characters) => {
+            let mut text = value.blank("textValue")?;
+            text.set("characters", string(characters))?;
+            value.set("textValue", text.encode())?;
+        }
+        _ => return Err(Malformed),
+    }
+    assignment.set("value", value.encode())?;
+    // The typed form of the old value would otherwise stand beside the new one.
+    assignment.remove("varValue");
+    holder.set_list(name, &assignments)
+}
+
+/// A length in the units a component holds it in, for an instance that shows it scaled.
+pub(super) fn unscaled(property: &Property, scale: f32) -> Property {
+    match property {
+        Property::Radii(radii) => Property::Radii(radii.map(|radius| radius / scale)),
+        Property::StrokeWeight(weight) => Property::StrokeWeight(weight / scale),
+        Property::FontSize(size) => Property::FontSize(size / scale),
+        other => other.clone(),
+    }
+}
+
+/// The field a property is written in, for one written in a single field.
+pub(super) fn field_of(property: &Property) -> Option<&'static str> {
+    Some(match property {
+        Property::Name(_) => "name",
+        Property::Visible(_) => "visible",
+        Property::Opacity(_) => "opacity",
+        Property::Position(_) => "transform",
+        Property::Size(_) => "size",
+        Property::Radii(_) => "cornerRadius",
+        Property::Fill(..) => "fillPaints",
+        Property::Stroke(..) => "strokePaints",
+        Property::StrokeWeight(_) => "strokeWeight",
+        Property::Characters(_) => "textData",
+        Property::FontSize(_) => "fontSize",
+    })
+}
+
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "a .fig file holds these as f32"
+)]
+pub(super) fn narrow(value: f64) -> f32 {
+    value as f32
+}
+
+/// Removes the variable bindings of these variable fields, whose values would replace the one set.
+pub(super) fn unbind(fields: &mut Fields<'_>, bound: &[&str]) -> Result<()> {
+    for name in ["variableConsumptionMap", "parameterConsumptionMap"] {
+        if fields.get(name).is_none() {
+            continue;
+        }
+        let mut map = fields.child(name)?;
+        let mut entries = map.list("entries")?;
+        let before = entries.len();
+        entries.retain(|entry| {
+            !bound.iter().any(|field| {
+                entry.member("variableField", field).is_some_and(|value| {
+                    let mut bytes = Vec::new();
+                    varuint(&mut bytes, value);
+                    entry.get("variableField") == Some(&bytes[..])
+                })
+            })
+        });
+        if entries.len() == before {
+            continue;
+        }
+        if entries.is_empty() {
+            fields.remove(name);
+        } else {
+            map.set_list("entries", &entries)?;
+            fields.set(name, map.encode())?;
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn guid_bytes(guid: u64) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    let [s0, s1, s2, s3, l0, l1, l2, l3] = guid.to_be_bytes();
+    varuint(&mut bytes, u32::from_be_bytes([s0, s1, s2, s3]));
+    varuint(&mut bytes, u32::from_be_bytes([l0, l1, l2, l3]));
+    bytes
+}
+
+pub(super) fn guids_of(path: &Fields<'_>) -> Result<Vec<u64>> {
+    let Some(bytes) = path.get("guids") else {
+        return Ok(Vec::new());
+    };
+    let mut reader = Reader::new(bytes);
+    let length = reader.varuint()?;
+    (0..length).map(|_| reader.guid()).collect()
+}

@@ -64,6 +64,13 @@ pub(super) fn refresh(tree: &mut TreeModel<Node>, layer: &Layer) {
     }
 }
 
+pub(super) fn refresh_all(tree: &mut TreeModel<Node>, layers: &[Layer]) {
+    for layer in layers {
+        refresh(tree, layer);
+        refresh_all(tree, &layer.children);
+    }
+}
+
 /// Shows the canvas's selection in the tree, opening what holds it and scrolling to it.
 pub(super) fn follow(tree: &mut TreeModel<Node>, id: Option<u32>, tx: &mut Tx) {
     match id {

@@ -4,6 +4,7 @@
 mod canvas;
 mod inspector;
 mod layers;
+mod save;
 #[cfg(test)]
 mod tests;
 
@@ -51,6 +52,8 @@ pub struct Editor {
     resolution: f64,
     drag: Option<Dragging>,
     history: History,
+    /// Edited since it was opened or saved.
+    unsaved: bool,
     space: bool,
     error: Option<String>,
     /// Where the scene's corner is drawn and how large, which Rune scales the built scene by.
@@ -81,6 +84,7 @@ impl Editor {
             resolution: 1.0,
             drag: None,
             history: History::default(),
+            unsaved: false,
             space: false,
             error: None,
             camera_offset: Live::new([0.0, 0.0]),
@@ -109,6 +113,7 @@ impl Editor {
                 self.path = Some(path.to_owned());
                 self.error = None;
                 self.history = History::default();
+                self.unsaved = false;
                 self.enter_page(0);
             }
             Err(error) => self.error = Some(format!("{}: {error}", path.display())),
@@ -163,9 +168,12 @@ impl Editor {
     /// changes nothing.
     fn record(&mut self, id: u32, property: &Property) -> bool {
         let page = self.page;
-        self.document
+        let changed = self
+            .document
             .as_mut()
-            .is_some_and(|document| self.history.set(&mut document.pages, page, id, property))
+            .is_some_and(|document| self.history.set(&mut document.pages, page, id, property));
+        self.unsaved |= changed;
+        changed
     }
 
     /// Draws a layer again, in the tree too, after its properties changed.
@@ -204,6 +212,7 @@ impl Editor {
             return;
         };
         self.drag = None;
+        self.unsaved = true;
         self.show_page(page);
         self.refresh(id);
         self.select(Some(id));
@@ -212,7 +221,7 @@ impl Editor {
 
     fn pick_file(tx: &mut Tx) {
         let options = FileDialogOptions {
-            filters: vec![("Figma file".to_owned(), vec!["fig".to_owned()])],
+            filters: fig_files(),
             ..FileDialogOptions::default()
         };
         tx.open_file(options, |editor: &mut Self, answer, _| match answer {
@@ -230,6 +239,8 @@ impl Editor {
         }
         match &event.key {
             Key::Command('o') => Self::pick_file(tx),
+            Key::Command('s' | 'S') if event.mods.shift => self.save_as(tx),
+            Key::Command('s') => self.save(),
             Key::Command('z' | 'Z') if event.mods.shift => self.travel(History::redo, tx),
             Key::Command('y') => self.travel(History::redo, tx),
             Key::Command('z') => self.travel(History::undo, tx),
@@ -271,6 +282,11 @@ impl Editor {
                     .build(&self.kit),
             )
             .child(
+                button("Save")
+                    .on_press(|editor: &mut Self| editor.save())
+                    .build(&self.kit),
+            )
+            .child(
                 button("Fit")
                     .on_press(|editor: &mut Self| editor.fit())
                     .build(&self.kit),
@@ -285,6 +301,7 @@ impl Editor {
     fn status(&self) -> El {
         let message = match (&self.error, &self.path) {
             (Some(error), _) => error.clone(),
+            (None, Some(path)) if self.unsaved => format!("{}  \u{2022} edited", path.display()),
             (None, Some(path)) => path.display().to_string(),
             (None, None) => "Open a .fig file with Ctrl+O, or drop one on the window".to_owned(),
         };
@@ -308,6 +325,10 @@ impl Editor {
                 self.kit.c.text_muted,
             ))
     }
+}
+
+fn fig_files() -> Vec<(String, Vec<String>)> {
+    vec![("Figma file".to_owned(), vec!["fig".to_owned()])]
 }
 
 fn ids(layer: &Layer, out: &mut HashSet<u32>) {

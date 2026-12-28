@@ -163,7 +163,12 @@ fn number(name: &str, state: &NumberFieldState) -> NumberField {
 
 fn geometry(editor: &Editor) -> El {
     let (kit, fields) = (&editor.kit, &editor.inspector);
+    // Inside an instance, the component says where a layer is and how large.
+    let fixed = editor
+        .selected_layer()
+        .is_some_and(|layer| layer.in_instance);
     let x = number("X", &fields.x)
+        .disabled(fixed)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.x)
         .on_change(|editor: &mut Editor, value| {
             if let Some(value) = value {
@@ -171,6 +176,7 @@ fn geometry(editor: &Editor) -> El {
             }
         });
     let y = number("Y", &fields.y)
+        .disabled(fixed)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.y)
         .on_change(|editor: &mut Editor, value| {
             if let Some(value) = value {
@@ -178,6 +184,7 @@ fn geometry(editor: &Editor) -> El {
             }
         });
     let width = number("W", &fields.width)
+        .disabled(fixed)
         .min(0.0)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.width)
         .on_change(|editor: &mut Editor, value| {
@@ -186,6 +193,7 @@ fn geometry(editor: &Editor) -> El {
             }
         });
     let height = number("H", &fields.height)
+        .disabled(fixed)
         .min(0.0)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.height)
         .on_change(|editor: &mut Editor, value| {
@@ -193,7 +201,7 @@ fn geometry(editor: &Editor) -> El {
                 editor.edit(|layer| Property::Size([layer.size[0], value]));
             }
         });
-    col()
+    let fields = col()
         .gap(6.0)
         .child(
             row()
@@ -206,7 +214,12 @@ fn geometry(editor: &Editor) -> El {
                 .gap(8.0)
                 .child(width.build(kit).key("width"))
                 .child(height.build(kit).key("height")),
-        )
+        );
+    if fixed {
+        fields.child(label("Placed by its component.", kit))
+    } else {
+        fields
+    }
 }
 
 #[expect(

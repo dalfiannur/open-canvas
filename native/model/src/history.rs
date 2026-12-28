@@ -26,6 +26,24 @@ pub enum Property {
 }
 
 impl Property {
+    /// What the property is called.
+    #[must_use]
+    pub fn label(&self) -> &'static str {
+        match self {
+            Self::Name(_) => "name",
+            Self::Visible(_) => "visibility",
+            Self::Opacity(_) => "opacity",
+            Self::Position(_) => "position",
+            Self::Size(_) => "size",
+            Self::Radii(_) => "radius",
+            Self::Fill(..) => "fill",
+            Self::Stroke(..) => "stroke",
+            Self::StrokeWeight(_) => "stroke weight",
+            Self::Characters(_) => "text",
+            Self::FontSize(_) => "font size",
+        }
+    }
+
     /// Exchanges this value with the layer's. False, changing nothing, on a layer without the
     /// property.
     fn swap(&mut self, layer: &mut Layer) -> bool {
@@ -59,7 +77,7 @@ impl Property {
     }
 
     /// Whether both are values of the same property.
-    fn is_like(&self, other: &Self) -> bool {
+    pub(crate) fn is_like(&self, other: &Self) -> bool {
         match (self, other) {
             (Self::Fill(a, _), Self::Fill(b, _)) | (Self::Stroke(a, _), Self::Stroke(b, _)) => {
                 a == b
@@ -75,6 +93,71 @@ fn swap_solid(paints: &mut [Fill], index: usize, color: &mut Rgba) -> bool {
     };
     swap(color, current);
     true
+}
+
+/// The properties a layer has other values of than `other`, with the layer's values. Numbers
+/// compare as `f32`, which is what a `.fig` file holds them as.
+pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "compared as the file holds it"
+    )]
+    let narrow = |pair: [f64; 2]| pair.map(|value| (value as f32).to_bits());
+    let position = |layer: &Layer| [layer.transform.tx, layer.transform.ty];
+    let bits = |values: [f32; 4]| values.map(f32::to_bits);
+    // A scaled instance multiplies lengths saved in its component's units, which does not give
+    // back every bit.
+    let same_length = |a: f32, b: f32| (a - b).abs() <= a.abs().max(b.abs()) * 1e-5;
+    let mut found = Vec::new();
+    if layer.name != other.name {
+        found.push(Property::Name(layer.name.clone()));
+    }
+    if layer.visible != other.visible {
+        found.push(Property::Visible(layer.visible));
+    }
+    if layer.opacity.to_bits() != other.opacity.to_bits() {
+        found.push(Property::Opacity(layer.opacity));
+    }
+    if narrow(position(layer)) != narrow(position(other)) {
+        found.push(Property::Position(position(layer)));
+    }
+    if narrow(layer.size) != narrow(other.size) {
+        found.push(Property::Size(layer.size));
+    }
+    if !layer
+        .corner_radii
+        .iter()
+        .zip(other.corner_radii)
+        .all(|(&a, b)| same_length(a, b))
+    {
+        found.push(Property::Radii(layer.corner_radii));
+    }
+    let paints = |of: &[Fill], others: &[Fill], property: fn(usize, Rgba) -> Property| {
+        of.iter()
+            .zip(others)
+            .enumerate()
+            .filter_map(|(index, pair)| match pair {
+                (Fill::Solid(Rgba(a)), Fill::Solid(Rgba(b))) if bits(*a) != bits(*b) => {
+                    Some(property(index, Rgba(*a)))
+                }
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+    };
+    found.extend(paints(&layer.fills, &other.fills, Property::Fill));
+    found.extend(paints(&layer.strokes, &other.strokes, Property::Stroke));
+    if !same_length(layer.stroke_weight, other.stroke_weight) {
+        found.push(Property::StrokeWeight(layer.stroke_weight));
+    }
+    if let (Some(text), Some(other)) = (&layer.text, &other.text) {
+        if text.characters != other.characters {
+            found.push(Property::Characters(text.characters.clone()));
+        }
+        if !same_length(text.size, other.size) {
+            found.push(Property::FontSize(text.size));
+        }
+    }
+    found
 }
 
 /// A layer's property as it was on the other side of an edit.

@@ -39,6 +39,10 @@ ignore = [
   { id = "RUSTSEC-2026-0429", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
   { id = "RUSTSEC-2026-0545", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
   { id = "RUSTSEC-2026-0548", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
+  # Fixed only in zbus 6.9, while the app, Tauri's Linux plugins, and the Secret Service keyring are
+  # still on zbus 5. A local process can drop the app's D-Bus connection. The ignore covers every
+  # zbus version, so remove it once none of them needs 5.
+  { id = "RUSTSEC-2026-0724", reason = "zbus 5 through Tauri's plugins and the keyring, local denial of service" },
   # Unmaintained, with no maintained release to move to, through Tauri's own dependencies.
   { id = "RUSTSEC-2024-0370", reason = "proc-macro-error, a build-time macro of gtk 0.18 under Tauri on Linux" },
   { id = "RUSTSEC-2026-0370", reason = "zvariant, through zbus under tauri-plugin-notification" },

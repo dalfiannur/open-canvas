@@ -10,6 +10,7 @@ use open_pencil_fig::{
 };
 
 use crate::bitmap::Bitmap;
+use crate::compose::{Blend, Mask, blends_of};
 use crate::network::Network;
 use crate::paint::{Effect, Fill, effects_of, fills_of};
 
@@ -215,6 +216,12 @@ pub struct Layer {
     /// Inside an instance: its component says where it is and how large, and an edit of it is
     /// the instance's override.
     pub in_instance: bool,
+    /// Set for a layer that masks the siblings above it instead of painting.
+    pub mask: Option<Mask>,
+    pub blend: Blend,
+    /// The blend of each fill, and of each stroke.
+    pub fill_blends: Vec<Blend>,
+    pub stroke_blends: Vec<Blend>,
     pub children: Vec<Self>,
 }
 
@@ -266,6 +273,10 @@ impl Layer {
             text: None,
             clips: false,
             in_instance: false,
+            mask: None,
+            blend: Blend::Normal,
+            fill_blends: Vec::new(),
+            stroke_blends: Vec::new(),
             children: Vec::new(),
         }
     }
@@ -577,6 +588,8 @@ impl Reading<'_, '_> {
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
         layer.fills = fills_of(fields.fill_paints(), &mut load);
         layer.strokes = fills_of(fields.stroke_paints(), &mut load);
+        layer.fill_blends = blends_of(fields.fill_paints());
+        layer.stroke_blends = blends_of(fields.stroke_paints());
         Ok(layer)
     }
 }
@@ -731,6 +744,11 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
             && fields.resize_to_fit() != Some(true),
         // Set by `Reading::layer`, which knows what is around the layer.
         in_instance: false,
+        mask: (fields.mask() == Some(true)).then(|| Mask::of(fields.mask_type())),
+        blend: Blend::of(fields.blend_mode()),
+        // Read with the paints, by `Reading::layer`.
+        fill_blends: Vec::new(),
+        stroke_blends: Vec::new(),
         children,
     }
 }

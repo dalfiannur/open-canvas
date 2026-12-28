@@ -27,6 +27,8 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
 - Draws image fills (PNG, JPEG, GIF, WebP) in the Fill, Fit, Crop, and Tile modes, and a video's
   poster frame, without the paint's color adjustments.
 - Draws drop shadows, inner shadows of boxes and circles, and layer and background blurs.
+- Masks the layers above an alpha or outline mask, and composites the Multiply, Screen, Lighten,
+  and Linear dodge blend modes of paints and layers.
 - Pans with the wheel, middle drag, space and drag, or a drag on empty canvas; zooms with `Ctrl`
   and the wheel, a pinch, or `Ctrl` with `+` and `-`.
 - `Ctrl+0` zooms to 100% and `Shift+1` fits the page.
@@ -63,9 +65,12 @@ nothing is saved and the status line names the layer and the property.
 - An edit of a component shows in its instances only once saved.
 - Every layer of the page is painted on each frame, including those outside the window: a page
   of about 100,000 shapes takes about 36 ms a frame in a debug build.
-- Pattern fills, blend modes, and masks are not drawn, and every text is set in Inter rather than
-  the font its layer names. What else departs from the file, such as a background blur on a shape
-  that is not a box, is counted on standard error when a page is shown.
+- Pattern fills are not drawn, a luminance mask masks by its opacity alone, and other blend modes,
+  such as Overlay, Darken, or Luminosity, are shown as normal: Rune composites with the GPU's
+  fixed blend functions, which cannot do them.
+- Every text is set in Inter rather than the font its layer names. What else departs from the
+  file, such as a background blur on a shape that is not a box, is counted on standard error when
+  a page is shown.
 
 ## Checking it without a window
 

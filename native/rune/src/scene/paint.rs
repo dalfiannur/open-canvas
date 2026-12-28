@@ -119,7 +119,7 @@ impl Builder<'_> {
         Some(Item::Masked {
             rect: [f(x), f(y), size[0], size[1]],
             content: vec![Item::Raster { size, pixels }],
-            mask,
+            mask: vec![Item::Run(mask)],
         })
     }
 }

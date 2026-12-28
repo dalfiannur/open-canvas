@@ -3,6 +3,7 @@
 use std::sync::LazyLock;
 
 use open_pencil_native_model::{
+    compose::Blend,
     document::{Layer, LineHeight, Shape as Body, StrokeSide, Text},
     paint::{Fill, Rgba},
 };
@@ -90,7 +91,7 @@ impl Builder<'_> {
         Some(Item::Masked {
             rect: [f(x), f(y), f(w), f(h)],
             content: vec![Item::Run(content)],
-            mask,
+            mask: vec![Item::Run(mask)],
         })
     }
 
@@ -109,11 +110,14 @@ impl Builder<'_> {
             if matches!(fill, Fill::Approximate(_)) {
                 self.notes.note("pattern or missing image fill: drawn flat");
             }
-            if let Some(raster) = self.rastered(layer, frame, (index, fill), opacity) {
-                if !run.is_empty() {
-                    out.push(Item::Run(std::mem::take(&mut run)));
-                }
-                out.push(raster);
+            // A paint with a blend of its own is composited by itself.
+            let blend = layer.fill_blends.get(index).copied().unwrap_or_default();
+            let raster = self.rastered(layer, frame, (index, fill), opacity);
+            if (raster.is_some() || blend != Blend::Normal) && !run.is_empty() {
+                out.push(Item::Run(std::mem::take(&mut run)));
+            }
+            if let Some(raster) = raster {
+                self.blended(blend, vec![raster], out);
                 continue;
             }
             if flat_rect {
@@ -148,6 +152,15 @@ impl Builder<'_> {
                     ),
                 };
             }
+            if blend != Blend::Normal && !run.is_empty() {
+                let paint = vec![Item::Run(std::mem::take(&mut run))];
+                self.blended(blend, paint, out);
+            }
+        }
+        // The strokes are drawn together, with the blend of the lowest.
+        let stroke_blend = layer.stroke_blends.first().copied().unwrap_or_default();
+        if stroke_blend != Blend::Normal && !run.is_empty() {
+            out.push(Item::Run(std::mem::take(&mut run)));
         }
         if layer.strokes_from_outlines() {
             // The file's own stroke, as an outline, with its joins, caps, and dashes.
@@ -225,7 +238,7 @@ impl Builder<'_> {
             }
         }
         if !run.is_empty() {
-            out.push(Item::Run(run));
+            self.blended(stroke_blend, vec![Item::Run(run)], out);
         }
     }
 
@@ -258,7 +271,7 @@ impl Builder<'_> {
             None => t.size * natural_line_height(),
         };
         let wrap = f(layer.size[1]) > line_height * 1.5;
-        out.push(Item::Text {
+        let line = Item::Text {
             at: [x, y],
             width,
             wrap,
@@ -270,6 +283,8 @@ impl Builder<'_> {
             },
             color: color(fill, opacity),
             characters: t.characters.clone(),
-        });
+        };
+        let blend = layer.fill_blends.first().copied().unwrap_or_default();
+        self.blended(blend, vec![line], out);
     }
 }

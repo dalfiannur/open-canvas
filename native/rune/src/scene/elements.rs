@@ -40,16 +40,22 @@ pub(super) fn items_to_els(items: &[Item], size: (f32, f32)) -> Vec<El> {
             } => el()
                 .absolute(rect[0], rect[1])
                 .size(rect[2], rect[3])
+                .clip_corners([0.0; 4])
                 // A layer opacity below one draws the subtree on a layer of its own, which the
                 // mask's blend takes as its backdrop; without one, `DstIn` clears the window.
                 .layer_opacity(0.9999)
                 .children(items_to_els(content, (rect[2], rect[3])))
                 .child(
-                    canvas(mask.clone())
+                    el().absolute(0.0, 0.0)
                         .size(rect[2], rect[3])
-                        .absolute(0.0, 0.0)
-                        .blend_mode(BlendMode::DstIn),
+                        .blend_mode(BlendMode::DstIn)
+                        .children(items_to_els(mask, (rect[2], rect[3]))),
                 ),
+            Item::Blended { mode, items } => el()
+                .absolute(0.0, 0.0)
+                .size(size.0, size.1)
+                .blend_mode(*mode)
+                .children(items_to_els(items, size)),
             Item::Raster {
                 size: [w, h],
                 pixels,

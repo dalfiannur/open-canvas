@@ -6,6 +6,7 @@
 //! an image of the paint (`raster`), masked by the shape.
 
 mod body;
+mod compose;
 mod effects;
 mod elements;
 mod geometry;
@@ -17,7 +18,7 @@ use open_pencil_native_model::{
     document::{Affine, Align as TextAlign, Layer, Page},
     view::page_bounds,
 };
-use rune::{Color, El, Pixels, Shadow, Shape, TextStyle};
+use rune::{BlendMode, Color, El, Pixels, Shadow, Shape, TextStyle};
 
 use self::{
     elements::items_to_els,
@@ -65,9 +66,7 @@ impl Scene {
             resolution,
             rasters,
         };
-        for layer in &page.layers {
-            builder.layer(layer, &page_to_scene, (0.0, 0.0), 1.0, &mut items);
-        }
+        builder.siblings(&page.layers, &page_to_scene, (0.0, 0.0), 1.0, &mut items);
         Self {
             origin: [left as f32, top as f32],
             size: ((right - left) as f32, (bottom - top) as f32),
@@ -113,8 +112,10 @@ enum Item {
     Masked {
         rect: [f32; 4],
         content: Vec<Self>,
-        mask: Shape,
+        mask: Vec<Self>,
     },
+    /// Items composited onto what is under them with a blend mode.
+    Blended { mode: BlendMode, items: Vec<Self> },
     /// An image filling the box it is put in.
     Raster { size: [f32; 2], pixels: Pixels },
     /// An upright rounded box that casts a shadow, or blurs what is behind it.
@@ -173,14 +174,13 @@ impl Builder<'_> {
         }
         self.children(layer, &frame, opacity, &mut items);
         if effects.blur > 0.0 || !effects.casts.is_empty() {
-            out.push(Item::Layered {
+            items = vec![Item::Layered {
                 blur: effects.blur,
                 casts: effects.casts,
                 items,
-            });
-        } else {
-            out.append(&mut items);
+            }];
         }
+        self.blended(layer.blend, items, out);
     }
 
     fn children(&mut self, layer: &Layer, frame: &Frame, opacity: f32, out: &mut Vec<Item>) {
@@ -197,9 +197,7 @@ impl Builder<'_> {
                 f(layer.size[1] * world.d),
             ];
             let mut items = Vec::new();
-            for child in &layer.children {
-                self.layer(child, &world, (cx, cy), opacity, &mut items);
-            }
+            self.siblings(&layer.children, &world, (cx, cy), opacity, &mut items);
             out.push(Item::Clip {
                 rect,
                 radii: layer.corner_radii.map(|r| r * frame.scale()),
@@ -210,9 +208,7 @@ impl Builder<'_> {
                 self.notes
                     .note("clip on a rotated or flipped frame: children not clipped");
             }
-            for child in &layer.children {
-                self.layer(child, &world, origin, opacity, out);
-            }
+            self.siblings(&layer.children, &world, origin, opacity, out);
         }
     }
 }

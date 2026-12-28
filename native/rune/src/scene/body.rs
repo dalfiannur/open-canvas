@@ -1,43 +1,20 @@
-//! A layer's fills, strokes, and text.
-
-use std::sync::LazyLock;
+//! A layer's fills and strokes.
 
 use open_pencil_native_model::{
     compose::Blend,
     document::{Layer, Shape as Body, StrokeSide},
-    paint::{Fill, Rgba},
-    text::{LineHeight, Text},
+    paint::Fill,
 };
-use rune::{FillRule, LineCap, LineJoin, Path, Shape, StrokeStyle, TextStyle};
-use skrifa::{
-    FontRef, MetadataProvider,
-    instance::{LocationRef, Size},
-};
+use rune::{FillRule, LineCap, LineJoin, Path, Shape, StrokeStyle};
 
 use super::{
-    Builder, INTER, Item, WHITE,
+    Builder, Item, WHITE,
     geometry::{
         Frame, body_paths, bounds_of, ellipse_path, f, outline_path, outline_subpaths, rect_path,
         strokes_inside_outlines,
     },
     paint::{color, gradient_of},
 };
-
-/// The bundled Inter's own line height per em, its ascent, descent, and line gap: what a layer's
-/// automatic line height and its percentages are of where the file keeps no layout.
-#[expect(
-    clippy::expect_used,
-    reason = "the font is compiled in, so it parses or the build is wrong"
-)]
-fn natural_line_height() -> f32 {
-    static EM: LazyLock<f32> = LazyLock::new(|| {
-        let font = FontRef::new(INTER).expect("the bundled Inter is a font");
-        let metrics = font.metrics(Size::unscaled(), LocationRef::default());
-        // In font units, the descent negative.
-        (metrics.ascent - metrics.descent + metrics.leading) / f32::from(metrics.units_per_em)
-    });
-    *EM
-}
 
 impl Builder<'_> {
     /// A vector's inside stroke: the outline Figma saves for it, twice as wide, kept where the
@@ -253,61 +230,5 @@ impl Builder<'_> {
         if !run.is_empty() {
             self.blended(stroke_blend, vec![Item::Run(run)], out);
         }
-    }
-
-    pub(super) fn text(
-        &mut self,
-        layer: &Layer,
-        t: &Text,
-        frame: &Frame,
-        opacity: f32,
-        out: &mut Vec<Item>,
-    ) {
-        let scale = frame.scale();
-        let largest = t.largest_size();
-        if largest * scale < 1.0 {
-            return;
-        }
-        if !frame.axis_aligned() {
-            self.notes
-                .note("text on a rotated or flipped layer: drawn upright");
-        }
-        let fill = layer
-            .fills
-            .first()
-            .map_or(Rgba([0.0, 0.0, 0.0, 1.0]), Fill::representative);
-        let [x, y] = frame.point(0.0, 0.0);
-        let width = f(layer.size[0]) * scale;
-        // No line height, or a percentage, is of the font's own: 100 is Figma's automatic one.
-        let natural = t.natural_line_height.unwrap_or_else(natural_line_height);
-        let line_height = match t.line_height {
-            Some(LineHeight::Pixels(h)) => h,
-            Some(LineHeight::OfFont(p)) => t.size * natural * p / 100.0,
-            None => t.size * natural,
-        };
-        // A box that does not take its width from the text, and is taller than one line of the
-        // largest size, holds more than one.
-        let wrap = !t.auto_width && f(layer.size[1]) > line_height * largest / t.size * 1.5;
-        let (characters, segments) = t.shown();
-        let rich = self.rich(t, characters.len(), &segments, scale, opacity);
-        let line = Item::Text {
-            at: [x, y],
-            width,
-            wrap,
-            align: t.align,
-            style: TextStyle {
-                family: self.family(&t.font),
-                italic: t.font.italic && segments.is_empty(),
-                line_height: line_height * scale,
-                tracking: t.letter_spacing * scale,
-                ..TextStyle::new(t.size * scale, t.font.weight)
-            },
-            largest: largest * scale,
-            color: color(fill, opacity),
-            characters: characters.into_owned(),
-            rich,
-        };
-        let blend = layer.fill_blends.first().copied().unwrap_or_default();
-        self.blended(blend, vec![line], out);
     }
 }

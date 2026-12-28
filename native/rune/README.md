@@ -29,8 +29,11 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   fonts are the installed ones, and those not installed are [fetched from Google Fonts](#fonts).
   Automatic line height is the one the file's own layout has.
 - Draws the ranges of a text styled on their own: family, weight, italic, size, color, letter
-  spacing, underline, strikethrough, and upper, lower, or title case. Typing into such a text
-  keeps the styles with their words, on screen and in the saved file.
+  spacing, line height, underline, strikethrough, upper, lower, or title case, and small caps
+  where the font has them. Typing into such a text keeps the styles with their words, on screen
+  and in the saved file.
+- Lays out bulleted, numbered, and check lists with their nesting and markers, paragraph spacing,
+  and a first line's indent.
 - Draws image fills (PNG, JPEG, GIF, WebP) in the Fill, Fit, Crop, and Tile modes, and a video's
   poster frame, without the paint's color adjustments.
 - Draws drop shadows, inner shadows of boxes and circles, and layer and background blurs.
@@ -90,7 +93,9 @@ nothing is saved and the status line names the layer and the property.
   fixed blend functions, which cannot do them.
 - A font that is neither installed nor on Google Fonts, such as SF Pro, is set in Inter. No font
   is read from the file or from a folder beside it.
-- A range's own line height, small caps, list markers, and paragraph spacing and indent are not
+- Fonts downloaded from Google Fonts come without their small capitals, so small caps show only
+  with an installed font that has them.
+- Leading trim, a text's vertical alignment in its box, and truncation with an ellipsis are not
   drawn.
 - What else departs from the file, such as a background blur on a shape that is not a box, is
   counted on standard error when a page is shown.

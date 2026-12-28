@@ -2,7 +2,11 @@
 //! otherwise (`textData.characterStyleIDs` into `styleOverrideTable`, numbered as UTF-16 counts
 //! the characters).
 
+mod paragraphs;
+
 use std::{borrow::Cow, ops::Range, sync::Arc};
+
+pub use paragraphs::{Item, Items, ListType, Paragraph, Paragraphs};
 
 use open_pencil_fig::model::{
     NodeChange, Number, NumberUnits, TextAlignHorizontal, TextAutoResize, TextCase, TextData,
@@ -34,6 +38,10 @@ pub enum Case {
     Upper,
     Lower,
     Title,
+    /// Lowercase letters drawn as small capitals, by the font's own feature.
+    SmallCaps,
+    /// Capitals drawn small as well.
+    SmallCapsForced,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -62,6 +70,7 @@ pub struct Style {
     pub letter_spacing: Option<f32>,
     pub decoration: Option<Decoration>,
     pub case: Option<Case>,
+    pub line_height: Option<LineHeight>,
 }
 
 #[derive(Debug, Clone)]
@@ -82,6 +91,7 @@ pub struct Text {
     pub letter_spacing: f32,
     pub decoration: Decoration,
     pub case: Case,
+    pub paragraphs: Paragraphs,
     /// The ranges styled on their own, none when the layer's style sets all of it.
     ranges: Option<Arc<Ranges>>,
 }
@@ -139,6 +149,7 @@ impl Text {
                 .text_decoration()
                 .map_or_else(Decoration::default, decoration_of),
             case: fields.text_case().map_or_else(Case::default, case_of),
+            paragraphs: Paragraphs::read(fields, data),
             ranges,
             characters,
         })
@@ -188,7 +199,9 @@ impl Text {
                     Case::Upper => shown.extend(character.to_uppercase()),
                     Case::Lower => shown.extend(character.to_lowercase()),
                     Case::Title if word_starts => shown.extend(character.to_uppercase()),
-                    Case::Title | Case::Original => shown.push(character),
+                    Case::Title | Case::Original | Case::SmallCaps | Case::SmallCapsForced => {
+                        shown.push(character);
+                    }
                 }
                 word_starts = character.is_whitespace();
             }
@@ -315,6 +328,7 @@ fn style_of(entry: &NodeChange, layer_size: f32) -> Style {
             .and_then(|n| pixels_of(n, size.unwrap_or(layer_size))),
         decoration: entry.text_decoration().map(decoration_of),
         case: entry.text_case().map(case_of),
+        line_height: entry.line_height().and_then(line_height_of),
     }
 }
 
@@ -341,6 +355,8 @@ fn case_of(case: &TextCase) -> Case {
         TextCase::Upper => Case::Upper,
         TextCase::Lower => Case::Lower,
         TextCase::Title => Case::Title,
+        TextCase::SmallCaps => Case::SmallCaps,
+        TextCase::SmallCapsForced => Case::SmallCapsForced,
         _ => Case::Original,
     }
 }
@@ -462,6 +478,7 @@ mod tests {
             letter_spacing: 0.0,
             decoration: Decoration::None,
             case: Case::Original,
+            paragraphs: Paragraphs::default(),
             ranges: Some(Arc::new(Ranges {
                 characters: read.into(),
                 ids: ids.into(),

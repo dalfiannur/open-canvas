@@ -12,6 +12,7 @@ mod effects;
 mod elements;
 mod fonts;
 mod geometry;
+mod layout;
 mod paint;
 mod rich;
 
@@ -127,6 +128,8 @@ enum Item {
         style: TextStyle,
         /// The largest size any of it is set in, in the scene's units.
         largest: f32,
+        /// Every line takes the style's line height, whatever its sizes.
+        fixed_lines: bool,
         color: Color,
         characters: String,
         rich: Option<Box<rich::Rich>>,

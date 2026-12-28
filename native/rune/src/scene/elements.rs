@@ -1,7 +1,7 @@
 //! The built items as Rune elements.
 
 use open_pencil_native_model::text::Align as TextAlign;
-use rune::{Align, BlendMode, El, canvas, el, text};
+use rune::{Align, BlendMode, El, LineHeightMode, canvas, el, text};
 
 use super::{Item, cull::Viewport};
 
@@ -36,6 +36,7 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
                 align,
                 style,
                 largest: _,
+                fixed_lines,
                 color,
                 characters,
                 rich: runs,
@@ -48,7 +49,10 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
                         .span_styles(runs.styles.iter().cloned())
                         .text_decorations(runs.lines.iter().copied());
                 }
-                let t = t.font(*style).color(*color).w(*width);
+                let mut t = t.font(*style).color(*color).w(*width);
+                if *fixed_lines {
+                    t = t.line_height_mode(LineHeightMode::Absolute);
+                }
                 let t = match align {
                     TextAlign::Left => t.align(Align::Start),
                     TextAlign::Center => t.align(Align::Center),

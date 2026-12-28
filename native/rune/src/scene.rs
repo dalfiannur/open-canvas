@@ -116,6 +116,8 @@ impl Notes {
 enum Item {
     /// Shapes in the coordinates of the clip (or picture) that holds them.
     Run(Shape),
+    /// A layer's strokes of one width, left out where it is too thin to see.
+    Stroke { width: f32, shape: Shape },
     Text {
         at: [f32; 2],
         width: f32,

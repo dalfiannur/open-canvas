@@ -223,19 +223,31 @@ impl Builder<'_> {
                 .with_cap(LineCap::Butt)
                 .with_join(LineJoin::Miter);
             let width = layer.stroke_weight * frame.scale();
+            let mut lines = Shape::new();
             for stroke in &layer.strokes {
                 if !matches!(stroke, Fill::Solid(_)) {
                     self.notes
                         .note("gradient or image stroke without the file's outline: drawn flat");
                 }
                 for path in &paths {
-                    run = std::mem::take(&mut run).stroke_path_styled(
+                    lines = lines.stroke_path_styled(
                         path,
                         width,
                         &style,
                         color(stroke.representative(), opacity),
                     );
                 }
+            }
+            if !lines.is_empty() {
+                // The fills stay under the strokes, and are drawn whatever their width.
+                if !run.is_empty() {
+                    out.push(Item::Run(std::mem::take(&mut run)));
+                }
+                let stroke = Item::Stroke {
+                    width,
+                    shape: lines,
+                };
+                self.blended(stroke_blend, vec![stroke], out);
             }
         }
         if !run.is_empty() {

@@ -12,6 +12,9 @@ pub(super) type Bounds = [f32; 4];
 
 /// A layer smaller than this on screen, both ways, is not drawn.
 const SMALLEST: f32 = 0.5;
+/// The narrowest stroke drawn, in screen points. A thinner one tints a pixel by a twentieth at
+/// most, and Rune expands and triangulates every stroke again on each frame.
+const THINNEST: f32 = 0.05;
 
 /// The part of a container that shows, and how large it shows.
 #[derive(Clone, Copy)]
@@ -29,6 +32,11 @@ impl Viewport {
             && top <= to_y
             && bottom >= from_y
             && ((right - left) * self.zoom >= SMALLEST || (bottom - top) * self.zoom >= SMALLEST)
+    }
+
+    /// Whether a stroke of `width` is wide enough here to be seen.
+    pub(super) fn draws(&self, width: f32) -> bool {
+        width * self.zoom >= THINNEST
     }
 
     /// The viewport in the coordinates of a container whose corner is at `(x, y)` in these.
@@ -104,6 +112,13 @@ mod tests {
         // Four units are 0.4 of a screen point; a line that thin still shows along its length.
         assert!(!VIEW.shows([10.0, 10.0, 14.0, 14.0]));
         assert!(VIEW.shows([0.0, 10.0, 90.0, 11.0]));
+    }
+
+    #[test]
+    fn a_stroke_is_drawn_while_it_would_show() {
+        // A tenth of a screen point to a unit.
+        assert!(VIEW.draws(1.0));
+        assert!(!VIEW.draws(0.4));
     }
 
     #[test]

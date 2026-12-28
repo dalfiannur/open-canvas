@@ -24,8 +24,9 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
             }
             // Text too small to read is a smudge that costs a glyph each.
             Item::Text { largest, .. } if largest * view.zoom < 1.0 => continue,
+            Item::Stroke { width, .. } if !view.draws(*width) => continue,
             // A canvas with no size of its own is culled by where its corner is.
-            Item::Run(shape) => canvas(shape.clone())
+            Item::Run(shape) | Item::Stroke { shape, .. } => canvas(shape.clone())
                 .size(size.0, size.1)
                 .absolute(0.0, 0.0),
             Item::Text {

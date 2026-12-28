@@ -40,6 +40,7 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
   on its page. A drag, a scrub, or a typed value is one step.
 - `Ctrl+S` or Save writes the edits into the opened file, and `Ctrl+Shift+S` into another. The
   file as it was before the first save stays in `<name>.bak`.
+- Closing the window, quitting, or opening another file over unsaved edits asks first.
 
 Keys go to whatever has focus, so after using the tree or a field, press on the canvas to hand
 them back to it.
@@ -60,7 +61,6 @@ nothing is saved and the status line names the layer and the property.
 - Auto layout is not recomputed: a layer moved inside an auto layout frame is laid out again by
   Figma and Open Canvas. A changed text is saved without its laid-out glyphs.
 - An edit of a component shows in its instances only once saved.
-- Closing the window or opening another file drops unsaved edits without asking.
 - Every layer of the page is painted on each frame, including those outside the window: a page
   of about 100,000 shapes takes about 36 ms a frame in a debug build.
 - Pattern fills, blend modes, and masks are not drawn, and every text is set in Inter rather than

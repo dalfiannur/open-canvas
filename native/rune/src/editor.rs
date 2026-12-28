@@ -4,6 +4,7 @@
 mod canvas;
 mod inspector;
 mod layers;
+mod leave;
 mod save;
 #[cfg(test)]
 mod tests;
@@ -26,6 +27,7 @@ use rune_kit_core::{Button, ButtonVariant, Kit, TreeModel};
 use crate::scene::{Rasters, Scene};
 use canvas::Dragging;
 use inspector::Inspector;
+use leave::Leaving;
 
 const LAYERS_WIDTH: f32 = 240.0;
 const INSPECTOR_WIDTH: f32 = 260.0;
@@ -54,6 +56,8 @@ pub struct Editor {
     history: History,
     /// Edited since it was opened or saved.
     unsaved: bool,
+    /// What asked to leave the unsaved edits behind.
+    leaving: Option<Leaving>,
     space: bool,
     error: Option<String>,
     /// Where the scene's corner is drawn and how large, which Rune scales the built scene by.
@@ -85,6 +89,7 @@ impl Editor {
             drag: None,
             history: History::default(),
             unsaved: false,
+            leaving: None,
             space: false,
             error: None,
             camera_offset: Live::new([0.0, 0.0]),
@@ -225,7 +230,7 @@ impl Editor {
             ..FileDialogOptions::default()
         };
         tx.open_file(options, |editor: &mut Self, answer, _| match answer {
-            Ok(Some(path)) => editor.open(&path),
+            Ok(Some(path)) => editor.request_open(path),
             Ok(None) => {}
             Err(error) => editor.error = Some(format!("Open dialog: {error:?}")),
         });
@@ -233,8 +238,8 @@ impl Editor {
 
     /// The window's keys that nothing focused has taken.
     pub fn key_down(&mut self, event: &KeyEvent, tx: &mut Tx) -> bool {
-        // A field being typed in keeps everything but shortcuts.
-        if tx.text_focused() && !matches!(event.key, Key::Command(_)) {
+        // A field being typed in keeps everything but shortcuts, and a question its answer.
+        if self.leaving.is_some() || tx.text_focused() && !matches!(event.key, Key::Command(_)) {
             return false;
         }
         match &event.key {
@@ -355,7 +360,7 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
         })
         .on_drop_files(|editor: &mut Editor, paths, _| {
             if let Some(path) = paths.first() {
-                editor.open(path);
+                editor.request_open(path.clone());
             }
         })
         .child(editor.toolbar())
@@ -373,4 +378,5 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
         )
         .child(rule())
         .child(editor.status())
+        .children(leave::dialog(editor))
 }

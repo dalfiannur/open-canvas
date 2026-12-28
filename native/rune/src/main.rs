@@ -29,6 +29,8 @@ fn app(path: Option<PathBuf>) -> App<Editor> {
     };
     App::new_with(spec, move || Editor::new(path.as_deref(), WINDOW))
         .on_key_up_capture(Editor::key_up)
+        .on_close_request(Editor::close_requested)
+        .on_quit_request(Editor::quit_requested)
 }
 
 fn main() {

@@ -30,6 +30,7 @@ use self::{
     fonts::Fonts,
     geometry::{Frame, f},
 };
+use crate::webfonts::{Face, WebFonts};
 
 const WHITE: Color = Color {
     r: 1.0,
@@ -58,7 +59,7 @@ impl Scene {
     /// unless `rasters`, made at that resolution, holds it already.
     #[must_use]
     #[expect(clippy::cast_possible_truncation, reason = "a page is screen-scale")]
-    pub fn build(page: &Page, resolution: f64, rasters: &mut Rasters) -> Self {
+    pub fn build(page: &Page, resolution: f64, rasters: &mut Rasters, fonts: &WebFonts) -> Self {
         let [left, top, right, bottom] = page_bounds(page).unwrap_or([0.0; 4]);
         let mut notes = Notes::default();
         let mut items = Vec::new();
@@ -69,7 +70,7 @@ impl Scene {
         };
         let mut builder = Builder {
             notes: &mut notes,
-            fonts: Fonts::default(),
+            fonts: Fonts::new(fonts),
             resolution,
             rasters,
         };
@@ -94,8 +95,8 @@ impl Scene {
 #[derive(Default)]
 pub struct Notes {
     pub causes: BTreeMap<&'static str, usize>,
-    /// The layers set in Inter because their font is not installed, by the font's family.
-    pub missing_fonts: BTreeMap<String, usize>,
+    /// The texts and ranges whose face is neither installed nor fetched yet, by face.
+    pub missing_fonts: HashMap<Face, usize>,
 }
 
 impl Notes {
@@ -103,11 +104,11 @@ impl Notes {
         *self.causes.entry(cause).or_default() += 1;
     }
 
-    fn missing_font(&mut self, family: &str) {
-        match self.missing_fonts.get_mut(family) {
+    fn missing_font(&mut self, face: &Face) {
+        match self.missing_fonts.get_mut(face) {
             Some(count) => *count += 1,
             None => {
-                self.missing_fonts.insert(family.to_owned(), 1);
+                self.missing_fonts.insert(face.clone(), 1);
             }
         }
     }
@@ -167,14 +168,14 @@ enum Item {
 /// What a layer's tree adds to the picture, in order.
 struct Builder<'a> {
     notes: &'a mut Notes,
-    fonts: Fonts,
+    fonts: Fonts<'a>,
     /// Pixels per page unit of the images of rasterized paints.
     resolution: f64,
     rasters: &'a mut Rasters,
 }
 
 /// The bundled font, the one CanvasKit draws with: the window's own, and that of a layer naming
-/// Inter or a font this machine does not have.
+/// Inter or a font that is neither installed nor fetched.
 pub const INTER: &[u8] = include_bytes!("../../../packages/core/assets/InterVariable.ttf");
 
 impl Builder<'_> {

@@ -296,7 +296,7 @@ impl Builder<'_> {
             wrap,
             align: t.align,
             style: TextStyle {
-                family: self.family(&t.font.family),
+                family: self.family(&t.font),
                 italic: t.font.italic && segments.is_empty(),
                 line_height: line_height * scale,
                 tracking: t.letter_spacing * scale,

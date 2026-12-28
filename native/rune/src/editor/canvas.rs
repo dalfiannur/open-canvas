@@ -55,7 +55,10 @@ impl Editor {
             self.scene = None;
             return;
         };
-        self.scene = Some(Scene::build(page, self.resolution, &mut self.rasters));
+        let scene = Scene::build(page, self.resolution, &mut self.rasters, &self.web_fonts);
+        self.web_fonts
+            .want(scene.notes.missing_fonts.keys().cloned());
+        self.scene = Some(scene);
     }
 
     /// Rasterizes paints again when the zoom crosses a power of two.

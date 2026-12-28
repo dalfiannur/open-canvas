@@ -10,7 +10,8 @@ cd native/rune
 cargo run --release -- design.fig
 ```
 
-Without an argument, open a file with `Ctrl+O` or drop one on the window.
+Without an argument, open a file with `Ctrl+O` or drop one on the window. Building needs the
+system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 
 > [!WARNING]
 > Saved files are checked with this repository's Rust and TypeScript readers, not yet in Figma.
@@ -24,10 +25,9 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
   gradient fills (linear, radial, angular, diamond), and strokes (centered, inside, outside on
   rectangles and ellipses; a vector's own stroke outline). A vector with no saved outline is read
   from its vector network.
-- Sets each text in the font its layer names, with its weight and italic, where that font is
-  installed. Inter is bundled and stands in for a font that is not; the missing ones are named on
-  standard error when a page is shown. Automatic line height is the one the file's own layout
-  has.
+- Sets each text in the font its layer names, with its weight and italic. Inter is bundled; other
+  fonts are the installed ones, and those not installed are [fetched from Google Fonts](#fonts).
+  Automatic line height is the one the file's own layout has.
 - Draws the ranges of a text styled on their own: family, weight, italic, size, color, letter
   spacing, underline, strikethrough, and upper, lower, or title case. Typing into such a text
   keeps the styles with their words, on screen and in the saved file.
@@ -56,6 +56,15 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
 Keys go to whatever has focus, so after using the tree or a field, press on the canvas to hand
 them back to it.
 
+## Fonts
+
+A family that is not installed is asked of Google Fonts, one file for each weight and slant the
+page uses, which sends Google the family's name. The page is shown in Inter and set again when the
+files arrive. They are kept in the user's cache folder
+(`~/.cache/io.github.dalfiannur.open-canvas-native/fonts` on Linux), so each is downloaded once.
+`OPENPENCIL_ONLINE_FONTS=off` stops the downloads and leaves the cache in use. A font that cannot
+be had is named on standard error.
+
 ## Saving
 
 Only the records an edit changes are written again, and of those only the changed fields; the
@@ -79,8 +88,8 @@ nothing is saved and the status line names the layer and the property.
 - Pattern fills are not drawn, a luminance mask masks by its opacity alone, and other blend modes,
   such as Overlay, Darken, or Luminosity, are shown as normal: Rune composites with the GPU's
   fixed blend functions, which cannot do them.
-- No font is downloaded or read from the file: an icon font that is not installed, such as Google
-  Symbols, shows its icons' names.
+- A font that is neither installed nor on Google Fonts, such as SF Pro, is set in Inter. No font
+  is read from the file or from a folder beside it.
 - A range's own line height, small caps, list markers, and paragraph spacing and indent are not
   drawn.
 - What else departs from the file, such as a background blur on a shape that is not a box, is

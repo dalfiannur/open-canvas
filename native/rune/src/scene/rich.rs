@@ -40,7 +40,11 @@ impl Builder<'_> {
                 span.color = style.and_then(|s| s.color).map(|fill| color(fill, opacity));
                 rich.spans.push(span);
             }
-            let family = (font.family != t.font.family).then(|| self.family(&font.family));
+            // Every face the range names is looked up, so that one to fetch is noted.
+            let own = style
+                .is_some_and(|s| s.font.is_some())
+                .then(|| self.family(font));
+            let family = own.filter(|_| font.family != t.font.family);
             let spacing = style.and_then(|s| s.letter_spacing);
             if family.is_some() || spacing.is_some() {
                 let mut own = SpanStyle::new(range.start, range.end);

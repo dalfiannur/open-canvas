@@ -20,11 +20,12 @@ use open_pencil_native_model::{
     view::View,
 };
 use rune::{
-    Color, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextStyle, Tx, col, el, row, text,
+    Color, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextStyle, Tx, Waker, col, el, row, text,
 };
 use rune_kit_core::{Button, ButtonVariant, Kit, TreeModel};
 
 use crate::scene::{Rasters, Scene};
+use crate::webfonts::WebFonts;
 use canvas::Dragging;
 use inspector::Inspector;
 use leave::Leaving;
@@ -50,6 +51,7 @@ pub struct Editor {
     fitted: bool,
     scene: Option<Scene>,
     rasters: Rasters,
+    web_fonts: WebFonts,
     /// Pixels per page unit of `rasters`.
     resolution: f64,
     drag: Option<Dragging>,
@@ -85,6 +87,7 @@ impl Editor {
             fitted: false,
             scene: None,
             rasters: Rasters::new(),
+            web_fonts: WebFonts::default(),
             resolution: 1.0,
             drag: None,
             history: History::default(),
@@ -152,8 +155,8 @@ impl Editor {
             for (cause, count) in &scene.notes.causes {
                 eprintln!("{count:>5}  {cause}");
             }
-            for (family, count) in &scene.notes.missing_fonts {
-                eprintln!("{count:>5}  font {family} is not installed: set in Inter");
+            for (face, count) in &scene.notes.missing_fonts {
+                eprintln!("{count:>5}  font {face} is not installed");
             }
         }
     }
@@ -266,6 +269,25 @@ impl Editor {
             _ => return false,
         }
         true
+    }
+
+    /// Starts fetching the fonts the document names that this machine does not have, cached
+    /// under `cache`, calling `waker` as they arrive.
+    pub fn connect(&mut self, cache: Option<PathBuf>, download: bool, waker: Waker) {
+        self.web_fonts.connect(cache, download, waker);
+        if let Some(scene) = &self.scene {
+            self.web_fonts
+                .want(scene.notes.missing_fonts.keys().cloned());
+        }
+    }
+
+    /// Takes in the fonts that have arrived.
+    pub fn poll(&mut self, _now: f64, _: &mut Tx) -> bool {
+        let arrived = self.web_fonts.receive();
+        if arrived {
+            self.rebuild();
+        }
+        arrived
     }
 
     pub fn key_up(&mut self, event: &KeyEvent, _: &mut Tx) -> bool {

@@ -493,9 +493,16 @@ jobs:
       - name: Check the document model's formatting, lints, and tests
         run: cargo fmt -p open-pencil-native-model --check && cargo clippy -p open-pencil-native-model --all-targets -- -D warnings && cargo test -p open-pencil-native-model
 
-      - name: Check the window's formatting, lints, and build
+      - name: Check the window's formatting, lints, tests, and build
         working-directory: native/rune
-        run: cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo build --locked
+        run: cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked && cargo build --locked
+
+      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
+        with:
+          tool: cargo-deny@0.20.2
+
+      - name: Check the window's dependencies
+        run: bun run check:crates:native
 
   unit-tests:
     needs: changes

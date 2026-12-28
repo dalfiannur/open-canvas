@@ -59,5 +59,9 @@ env -u DISPLAY -u WAYLAND_DISPLAY cargo run -- design.fig --snap canvas.png --sc
 
 ```sh
 cargo clippy --all-targets
+cargo test
 cargo fmt --check
 ```
+
+The crates' licenses, advisories, and sources are checked against `deny.toml`, by
+`bun run check:crates:native` at the repository's root. CI's Native window job runs all of these.

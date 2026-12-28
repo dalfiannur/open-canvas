@@ -124,6 +124,7 @@
     "check:test-types": "bun tools/checks/test-types/src/index.ts",
     "check:specs": "playwright test --list",
     "check:crates:desktop": "cargo deny --manifest-path desktop/Cargo.toml check",
+    "check:crates:native": "cd native/rune && cargo deny check",
     "check:crates:semver": "cargo semver-checks --workspace",
     "check:crates:unused": "cargo shear",
     "check:rust:mutants": "bun tools/dev/rust-mutants/src/index.ts",

@@ -142,3 +142,108 @@ fn bilinear(level: &Level, x: f64, y: f64, repeats: bool) -> [f32; 4] {
         upper + (lower - upper) * ky
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use std::sync::Arc;
+
+    use open_pencil_native_model::{
+        bitmap::ImagePaint,
+        paint::{Rgba, Stop},
+    };
+
+    use super::*;
+
+    const RED: [u8; 4] = [255, 0, 0, 255];
+    const GREEN: [u8; 4] = [0, 255, 0, 255];
+    const CLEAR: [u8; 4] = [0; 4];
+
+    /// A red texel beside a green one.
+    fn image(mode: ScaleMode, opacity: f32) -> Fill {
+        let level = Level {
+            width: 2,
+            height: 1,
+            rgba: [RED, GREEN].concat(),
+        };
+        Fill::Image(ImagePaint {
+            bitmap: Arc::new(Bitmap {
+                hash: Vec::new(),
+                levels: vec![level],
+            }),
+            mode,
+            transform: None,
+            rotation: 0.0,
+            scale: 1.0,
+            opacity,
+        })
+    }
+
+    /// The pixels of `fill` over a layer of `size`, one for each unit of it.
+    fn painted(fill: &Fill, size: [u32; 2]) -> Vec<[u8; 4]> {
+        let centers = Affine {
+            tx: 0.5,
+            ty: 0.5,
+            ..Affine::IDENTITY
+        };
+        let rgba = pixels(fill, size.map(f64::from), &centers, size, 1.0).unwrap();
+        rgba.as_chunks().0.to_vec()
+    }
+
+    #[test]
+    fn a_fit_image_leaves_the_rest_of_the_box_clear() {
+        assert_eq!(
+            painted(&image(ScaleMode::Fit, 1.0), [2, 3]),
+            [CLEAR, CLEAR, RED, GREEN, CLEAR, CLEAR]
+        );
+    }
+
+    #[test]
+    fn a_tiled_image_repeats_across_the_box() {
+        assert_eq!(
+            painted(&image(ScaleMode::Tile, 1.0), [4, 2]),
+            [RED, GREEN, RED, GREEN, RED, GREEN, RED, GREEN]
+        );
+    }
+
+    #[test]
+    fn an_image_paint_opacity_thins_its_pixels_without_darkening_them() {
+        assert_eq!(
+            painted(&image(ScaleMode::Tile, 0.5), [2, 1]),
+            [[255, 0, 0, 128], [0, 255, 0, 128]]
+        );
+    }
+
+    /// The gray of a black to white ramp at a point of a 200 by 100 layer.
+    fn gray(kind: GradientKind, x: f64, y: f64) -> u8 {
+        let stop = |position, value| Stop {
+            position,
+            color: Rgba([value, value, value, 1.0]),
+        };
+        let fill = Fill::Gradient {
+            kind,
+            stops: vec![stop(0.0, 0.0), stop(1.0, 1.0)],
+            to_gradient: Affine::IDENTITY,
+        };
+        let at = Affine {
+            tx: x,
+            ty: y,
+            ..Affine::IDENTITY
+        };
+        pixels(&fill, [200.0, 100.0], &at, [1, 1], 1.0).unwrap()[0]
+    }
+
+    #[test]
+    fn an_angular_ramp_turns_about_the_middle_of_the_box() {
+        assert_eq!(gray(GradientKind::Angular, 100.0, 75.0), 64);
+        assert_eq!(gray(GradientKind::Angular, 50.0, 50.0), 128);
+        assert_eq!(gray(GradientKind::Angular, 100.0, 25.0), 191);
+    }
+
+    #[test]
+    fn a_diamond_ramp_ends_at_the_middles_of_the_sides() {
+        assert_eq!(gray(GradientKind::Diamond, 100.0, 50.0), 0);
+        assert_eq!(gray(GradientKind::Diamond, 200.0, 50.0), 255);
+        assert_eq!(gray(GradientKind::Diamond, 100.0, 100.0), 255);
+        assert_eq!(gray(GradientKind::Diamond, 150.0, 50.0), 128);
+    }
+}

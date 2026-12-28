@@ -1,0 +1,31 @@
+# Licenses the crates compiled into the Rune window may carry, and where they come from
+# (`bun run check:crates:native`).
+[licenses]
+allow = [
+  "Apache-2.0",
+  "BSD-3-Clause",
+  "MIT",
+  # The fonts Rune's text crate compiles in.
+  "OFL-1.1",
+  "Unicode-3.0",
+  "Zlib",
+]
+confidence-threshold = 0.9
+
+# Published advisories (RustSec) and yanked crates fail the check.
+[advisories]
+yanked = "deny"
+
+# Rune's dependencies bring two versions of some crates, which the window cannot choose.
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+# Crates come from crates.io, or from the forks and repositories named here.
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = [
+  "https://github.com/dalfiannur/rune",
+]

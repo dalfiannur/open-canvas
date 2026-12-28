@@ -18,6 +18,13 @@ pub(super) struct Node {
     visible: bool,
 }
 
+#[cfg(test)]
+impl Node {
+    pub(super) fn is_visible(&self) -> bool {
+        self.visible
+    }
+}
+
 pub(super) fn empty() -> TreeModel<Node> {
     TreeModel::new().key("layers")
 }
@@ -32,33 +39,28 @@ pub(super) fn model(page: &Page) -> TreeModel<Node> {
 fn insert(tree: &mut TreeModel<Node>, parent: Option<&str>, layers: &[Layer]) {
     for layer in layers.iter().rev() {
         let key = layer.id.to_string();
-        let label = if layer.name.is_empty() {
-            layer.kind.clone()
-        } else {
-            layer.name.clone()
-        };
-        tree.insert(
-            parent,
-            key.clone(),
-            Node {
-                id: layer.id,
-                label,
-                visible: layer.visible,
-            },
-        );
+        tree.insert(parent, key.clone(), node(layer));
         insert(tree, Some(&key), &layer.children);
     }
 }
 
-pub(super) fn set_visible(tree: &mut TreeModel<Node>, id: u32, visible: bool) {
-    if let Some(node) = tree.get_mut(&id.to_string()) {
-        node.visible = visible;
+fn node(layer: &Layer) -> Node {
+    let label = if layer.name.is_empty() {
+        &layer.kind
+    } else {
+        &layer.name
+    };
+    Node {
+        id: layer.id,
+        label: label.clone(),
+        visible: layer.visible,
     }
 }
 
-pub(super) fn set_label(tree: &mut TreeModel<Node>, id: u32, label: &str) {
-    if let Some(node) = tree.get_mut(&id.to_string()) {
-        label.clone_into(&mut node.label);
+/// Shows a layer's name and visibility as they are now.
+pub(super) fn refresh(tree: &mut TreeModel<Node>, layer: &Layer) {
+    if let Some(shown) = tree.get_mut(&layer.id.to_string()) {
+        *shown = node(layer);
     }
 }
 

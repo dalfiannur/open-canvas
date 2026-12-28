@@ -1,9 +1,8 @@
 //! The right panel: the selected layer's name, geometry, paints, and text, edited in place.
 
-use std::collections::HashSet;
-
 use open_pencil_native_model::{
     document::{Layer, Shape},
+    history::Property,
     paint::{Fill, GradientKind, Rgba},
 };
 use rune::{El, ScrollSpec, TextEdit, TextStyle, col, el, row, text};
@@ -11,7 +10,7 @@ use rune_kit_core::{
     Checkbox, ColorPicker, Hsv, Kit, NumberField, NumberFieldState, Slider, TextArea, TextInput,
 };
 
-use super::{Editor, INSPECTOR_WIDTH, layers};
+use super::{Editor, INSPECTOR_WIDTH};
 
 const PADDING: f32 = 10.0;
 /// The width of the panel's content.
@@ -32,10 +31,10 @@ impl Paints {
         }
     }
 
-    fn of_mut(self, layer: &mut Layer) -> &mut [Fill] {
+    fn property(self, index: usize, color: Rgba) -> Property {
         match self {
-            Self::Fill => &mut layer.fills,
-            Self::Stroke => &mut layer.strokes,
+            Self::Fill => Property::Fill(index, color),
+            Self::Stroke => Property::Stroke(index, color),
         }
     }
 
@@ -86,30 +85,15 @@ impl Editor {
         self.inspector = inspector;
     }
 
-    /// Changes the selected layer and draws the page again.
-    fn change(&mut self, edit: impl FnOnce(&mut Layer)) {
-        let Some(id) = self.selected else {
+    /// Gives the selected layer a property's value and draws it again.
+    fn edit(&mut self, property: impl FnOnce(&Layer) -> Property) {
+        let Some(property) = self.selected_layer().map(property) else {
             return;
         };
-        let Some(layer) = self.current_page_mut().and_then(|page| page.find_mut(id)) else {
-            return;
-        };
-        edit(layer);
-        // A rasterized paint depends on the layer's size, paint, and opacity, and on what it
-        // holds through inherited opacity.
-        let mut stale = HashSet::new();
-        ids(layer, &mut stale);
-        self.rasters.retain(|(id, _), _| !stale.contains(id));
-        self.rebuild();
-    }
-
-    fn rename(&mut self) {
-        let name = self.inspector.name.text.clone();
-        if let Some(id) = self.selected {
-            if !name.is_empty() {
-                layers::set_label(&mut self.tree, id, &name);
-            }
-            self.change(|layer| layer.name = name);
+        if let Some(id) = self.selected
+            && self.record(id, &property)
+        {
+            self.refresh(id);
         }
     }
 
@@ -130,15 +114,18 @@ impl Editor {
         self.inspector.picker = Some((paints, index, hsv));
     }
 
-    fn set_paint(&mut self, edit: impl FnOnce(&mut Rgba)) {
+    fn set_paint(&mut self, change: impl FnOnce(&mut Rgba)) {
         let Some((paints, index, _)) = self.inspector.picker else {
             return;
         };
-        self.change(|layer| {
-            if let Some(Fill::Solid(color)) = paints.of_mut(layer).get_mut(index) {
-                edit(color);
-            }
-        });
+        let Some(&Fill::Solid(mut color)) = self
+            .selected_layer()
+            .and_then(|layer| paints.of(layer).get(index))
+        else {
+            return;
+        };
+        change(&mut color);
+        self.edit(|_| paints.property(index, color));
     }
 
     fn set_color(&mut self, hsv: Hsv) {
@@ -147,13 +134,6 @@ impl Editor {
         }
         let [r, g, b] = hsv.to_srgb();
         self.set_paint(|Rgba(color)| *color = [r, g, b, color[3]]);
-    }
-}
-
-fn ids(layer: &Layer, out: &mut HashSet<u32>) {
-    out.insert(layer.id);
-    for child in &layer.children {
-        ids(child, out);
     }
 }
 
@@ -187,14 +167,14 @@ fn geometry(editor: &Editor) -> El {
         .on_edit(|editor: &mut Editor| &mut editor.inspector.x)
         .on_change(|editor: &mut Editor, value| {
             if let Some(value) = value {
-                editor.change(|layer| layer.transform.tx = value);
+                editor.edit(|layer| Property::Position([value, layer.transform.ty]));
             }
         });
     let y = number("Y", &fields.y)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.y)
         .on_change(|editor: &mut Editor, value| {
             if let Some(value) = value {
-                editor.change(|layer| layer.transform.ty = value);
+                editor.edit(|layer| Property::Position([layer.transform.tx, value]));
             }
         });
     let width = number("W", &fields.width)
@@ -202,7 +182,7 @@ fn geometry(editor: &Editor) -> El {
         .on_edit(|editor: &mut Editor| &mut editor.inspector.width)
         .on_change(|editor: &mut Editor, value| {
             if let Some(value) = value {
-                editor.change(|layer| layer.size[0] = value);
+                editor.edit(|layer| Property::Size([value, layer.size[1]]));
             }
         });
     let height = number("H", &fields.height)
@@ -210,7 +190,7 @@ fn geometry(editor: &Editor) -> El {
         .on_edit(|editor: &mut Editor| &mut editor.inspector.height)
         .on_change(|editor: &mut Editor, value| {
             if let Some(value) = value {
-                editor.change(|layer| layer.size[1] = value);
+                editor.edit(|layer| Property::Size([layer.size[0], value]));
             }
         });
     col()
@@ -320,7 +300,7 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
     let opacity = Slider::new("opacity", layer.opacity)
         .label(format!("Opacity {:.0}%", layer.opacity * 100.0))
         .width(CONTENT)
-        .on_change(|editor: &mut Editor, value, _| editor.change(|layer| layer.opacity = value));
+        .on_change(|editor: &mut Editor, value, _| editor.edit(|_| Property::Opacity(value)));
     let visible = layer.visible;
     let id = layer.id;
     panel = panel
@@ -328,7 +308,10 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
             TextInput::new(&fields.name)
                 .label("Name")
                 .on_edit(|editor: &mut Editor| &mut editor.inspector.name)
-                .on_change(|editor: &mut Editor, _| editor.rename())
+                .on_change(|editor: &mut Editor, _| {
+                    let name = editor.inspector.name.text.clone();
+                    editor.edit(|_| Property::Name(name));
+                })
                 .build(kit)
                 .w(CONTENT)
                 .key("name"),
@@ -350,7 +333,7 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                 .on_edit(|editor: &mut Editor| &mut editor.inspector.radius)
                 .on_change(|editor: &mut Editor, value| {
                     if let Some(value) = value {
-                        editor.change(|layer| layer.corner_radii = [value as f32; 4]);
+                        editor.edit(|_| Property::Radii([value as f32; 4]));
                     }
                 })
                 .build(kit),
@@ -365,7 +348,7 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                 .on_edit(|editor: &mut Editor| &mut editor.inspector.weight)
                 .on_change(|editor: &mut Editor, value| {
                     if let Some(value) = value {
-                        editor.change(|layer| layer.stroke_weight = value as f32);
+                        editor.edit(|_| Property::StrokeWeight(value as f32));
                     }
                 })
                 .build(kit),
@@ -381,11 +364,7 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                     .on_edit(|editor: &mut Editor| &mut editor.inspector.characters)
                     .on_change(|editor: &mut Editor, _| {
                         let characters = editor.inspector.characters.text.clone();
-                        editor.change(|layer| {
-                            if let Some(content) = &mut layer.text {
-                                content.characters = characters;
-                            }
-                        });
+                        editor.edit(|_| Property::Characters(characters));
                     })
                     .build(kit)
                     .w(CONTENT),
@@ -396,11 +375,7 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                     .on_edit(|editor: &mut Editor| &mut editor.inspector.size)
                     .on_change(|editor: &mut Editor, value| {
                         if let Some(value) = value {
-                            editor.change(|layer| {
-                                if let Some(content) = &mut layer.text {
-                                    content.size = value as f32;
-                                }
-                            });
+                            editor.edit(|_| Property::FontSize(value as f32));
                         }
                     })
                     .build(kit),

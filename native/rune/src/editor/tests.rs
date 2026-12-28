@@ -90,6 +90,27 @@ fn press(rt: &mut Runtime<Editor>, key: Key) {
     settle(rt);
 }
 
+/// Presses the shortcut of the platform's command key with `key`.
+fn shortcut(rt: &mut Runtime<Editor>, key: char, shift: bool) {
+    rt.key(KeyEvent {
+        key: Key::Command(key),
+        mods: Mods {
+            cmd: true,
+            shift,
+            ..Mods::NONE
+        },
+    });
+    settle(rt);
+}
+
+fn undo(rt: &mut Runtime<Editor>) {
+    shortcut(rt, 'z', false);
+}
+
+fn redo(rt: &mut Runtime<Editor>) {
+    shortcut(rt, 'z', true);
+}
+
 /// Types over what the field named `key` holds.
 fn enter(rt: &mut Runtime<Editor>, key: &str, value: &str) {
     rt.click(key);
@@ -236,6 +257,115 @@ fn unchecking_visible_hides_the_layer() {
     // The press passes through to what is under it.
     click(&mut rt, at);
     assert_ne!(rt.state.selected, Some(id));
+}
+
+#[test]
+fn each_drag_is_undone_and_redone_as_one_step() {
+    let mut rt = opened();
+    let id = layer_id(&rt.state, HEADLINE);
+    let start = position(&rt.state, id);
+    let at = middle_of(&rt, id);
+    drag(&mut rt, at, [40.0, 20.0]);
+    let first = position(&rt.state, id);
+    let at = middle_of(&rt, id);
+    drag(&mut rt, at, [10.0, 30.0]);
+    let second = position(&rt.state, id);
+
+    undo(&mut rt);
+    assert_near(position(&rt.state, id), first);
+    undo(&mut rt);
+    assert_near(position(&rt.state, id), start);
+    redo(&mut rt);
+    redo(&mut rt);
+    assert_near(position(&rt.state, id), second);
+}
+
+#[test]
+fn a_typed_value_is_undone_with_its_field_still_focused() {
+    let mut rt = opened();
+    let id = layer_id(&rt.state, HEADLINE);
+    let start = position(&rt.state, id);
+    let at = middle_of(&rt, id);
+    click(&mut rt, at);
+    enter(&mut rt, "x", "120");
+    undo(&mut rt);
+    assert_near(position(&rt.state, id), start);
+    redo(&mut rt);
+    assert_near(position(&rt.state, id), [120.0, start[1]]);
+}
+
+#[test]
+fn fields_typed_one_after_another_are_separate_steps() {
+    let mut rt = opened();
+    let id = layer_id(&rt.state, HEADLINE);
+    let [_, y] = position(&rt.state, id);
+    let at = middle_of(&rt, id);
+    click(&mut rt, at);
+    rt.click("x");
+    shortcut(&mut rt, 'a', false);
+    for key in ["1", "2", "0"] {
+        press(&mut rt, Key::Text(key.to_owned()));
+    }
+    press(&mut rt, Key::Tab);
+    shortcut(&mut rt, 'a', false);
+    for key in ["5", "0"] {
+        press(&mut rt, Key::Text(key.to_owned()));
+    }
+    press(&mut rt, Key::Enter);
+    assert_near(position(&rt.state, id), [120.0, 50.0]);
+    undo(&mut rt);
+    assert_near(position(&rt.state, id), [120.0, y]);
+}
+
+#[test]
+fn visiting_a_field_records_nothing() {
+    let mut rt = opened();
+    let id = layer_id(&rt.state, HEADLINE);
+    let at = middle_of(&rt, id);
+    drag(&mut rt, at, [33.0, 17.0]);
+    let moved = position(&rt.state, id);
+    let start = {
+        undo(&mut rt);
+        let start = position(&rt.state, id);
+        redo(&mut rt);
+        start
+    };
+    // The field shows the position rounded; leaving it must not take that as an edit.
+    rt.click("x");
+    settle(&mut rt);
+    let at = middle_of(&rt, id);
+    click(&mut rt, at);
+    assert_near(position(&rt.state, id), moved);
+    undo(&mut rt);
+    assert_near(position(&rt.state, id), start);
+}
+
+#[test]
+fn undo_shows_a_hidden_layer_again_in_the_tree_too() {
+    let mut rt = opened();
+    let id = layer_id(&rt.state, HEADLINE);
+    let at = middle_of(&rt, id);
+    click(&mut rt, at);
+    rt.click("visible");
+    settle(&mut rt);
+    undo(&mut rt);
+    assert!(layer(&rt.state, id).visible);
+    let row = rt.state.tree.get(&id.to_string()).unwrap();
+    assert!(row.is_visible());
+}
+
+#[test]
+fn undo_goes_back_to_the_page_of_the_edit_and_selects_the_layer() {
+    let mut rt = opened();
+    let id = layer_id(&rt.state, HEADLINE);
+    let start = position(&rt.state, id);
+    let at = middle_of(&rt, id);
+    drag(&mut rt, at, [40.0, 20.0]);
+    press(&mut rt, Key::PageDown);
+    assert_eq!(rt.state.page, 1);
+    undo(&mut rt);
+    assert_eq!((rt.state.page, rt.state.selected), (0, Some(id)));
+    assert_near(position(&rt.state, id), start);
 }
 
 #[test]

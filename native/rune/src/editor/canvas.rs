@@ -1,7 +1,10 @@
 //! The canvas: the page under its camera, the selection over it, and what the pointer does with
 //! them.
 
-use open_pencil_native_model::view::{View, corners, hit_test, page_bounds};
+use open_pencil_native_model::{
+    history::Property,
+    view::{View, corners, hit_test, page_bounds},
+};
 use rune::{
     Color, Drag, El, MagnifyEvent, Phase, PointerButton, Shape, StrokeStyle, Tx, WheelEvent,
     canvas, el,
@@ -162,8 +165,12 @@ impl Editor {
             return;
         }
         let zoom = self.view.zoom;
-        if let Some(page) = self.current_page_mut() {
-            page.translate(id, f64::from(dx / zoom), f64::from(dy / zoom));
+        let moved = self
+            .current_page()
+            .and_then(|page| page.moved(id, f64::from(dx / zoom), f64::from(dy / zoom)));
+        if let Some(position) = moved
+            && self.record(id, &Property::Position(position))
+        {
             self.inspect();
             self.rebuild();
         }

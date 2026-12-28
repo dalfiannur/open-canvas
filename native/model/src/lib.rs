@@ -3,6 +3,7 @@
 
 pub mod bitmap;
 pub mod document;
+pub mod history;
 mod network;
 pub mod paint;
 pub mod view;

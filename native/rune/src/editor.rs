@@ -7,10 +7,14 @@ mod layers;
 #[cfg(test)]
 mod tests;
 
-use std::path::{Path, PathBuf};
+use std::{
+    collections::HashSet,
+    path::{Path, PathBuf},
+};
 
 use open_pencil_native_model::{
     document::{Document, Layer, Page},
+    history::{History, Property},
     view::View,
 };
 use rune::{
@@ -28,6 +32,9 @@ const TOOLBAR_HEIGHT: f32 = 40.0;
 const STATUS_HEIGHT: f32 = 24.0;
 const ZOOM_STEP: f32 = 1.25;
 
+/// [`History::undo`] or [`History::redo`].
+type Travel = fn(&mut History, &mut [Page]) -> Option<(usize, u32)>;
+
 pub struct Editor {
     document: Option<Document>,
     path: Option<PathBuf>,
@@ -43,6 +50,7 @@ pub struct Editor {
     /// Pixels per page unit of `rasters`.
     resolution: f64,
     drag: Option<Dragging>,
+    history: History,
     space: bool,
     error: Option<String>,
     /// Where the scene's corner is drawn and how large, which Rune scales the built scene by.
@@ -72,6 +80,7 @@ impl Editor {
             rasters: Rasters::new(),
             resolution: 1.0,
             drag: None,
+            history: History::default(),
             space: false,
             error: None,
             camera_offset: Live::new([0.0, 0.0]),
@@ -99,6 +108,7 @@ impl Editor {
                 self.document = Some(document);
                 self.path = Some(path.to_owned());
                 self.error = None;
+                self.history = History::default();
                 self.enter_page(0);
             }
             Err(error) => self.error = Some(format!("{}: {error}", path.display())),
@@ -139,10 +149,6 @@ impl Editor {
         self.document.as_ref()?.pages.get(self.page)
     }
 
-    fn current_page_mut(&mut self) -> Option<&mut Page> {
-        self.document.as_mut()?.pages.get_mut(self.page)
-    }
-
     fn selected_layer(&self) -> Option<&Layer> {
         let (layer, _) = self.current_page()?.with_world(self.selected?)?;
         Some(layer)
@@ -153,12 +159,55 @@ impl Editor {
         self.inspect();
     }
 
+    /// Gives a layer of the shown page a property's value, as part of the history. False if that
+    /// changes nothing.
+    fn record(&mut self, id: u32, property: &Property) -> bool {
+        let page = self.page;
+        self.document
+            .as_mut()
+            .is_some_and(|document| self.history.set(&mut document.pages, page, id, property))
+    }
+
+    /// Draws a layer again, in the tree too, after its properties changed.
+    fn refresh(&mut self, id: u32) {
+        let Some((layer, _)) = self
+            .document
+            .as_ref()
+            .and_then(|document| document.pages.get(self.page)?.with_world(id))
+        else {
+            return;
+        };
+        layers::refresh(&mut self.tree, layer);
+        // A rasterized paint depends on the layer's size, paint, and opacity, and on what it
+        // holds through inherited opacity.
+        let mut stale = HashSet::new();
+        ids(layer, &mut stale);
+        self.rasters.retain(|(id, _), _| !stale.contains(id));
+        self.rebuild();
+    }
+
     fn set_visible(&mut self, id: u32, visible: bool) {
-        if let Some(layer) = self.current_page_mut().and_then(|page| page.find_mut(id)) {
-            layer.visible = visible;
-            layers::set_visible(&mut self.tree, id, visible);
-            self.rebuild();
+        // A step of its own, also when the checkbox is toggled by key.
+        self.history.seal();
+        if self.record(id, &Property::Visible(visible)) {
+            self.refresh(id);
         }
+        self.history.seal();
+    }
+
+    /// Undoes or redoes a step, then shows and selects the layer it changed.
+    fn travel(&mut self, step: Travel, tx: &mut Tx) {
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        let Some((page, id)) = step(&mut self.history, &mut document.pages) else {
+            return;
+        };
+        self.drag = None;
+        self.show_page(page);
+        self.refresh(id);
+        self.select(Some(id));
+        layers::follow(&mut self.tree, Some(id), tx);
     }
 
     fn pick_file(tx: &mut Tx) {
@@ -181,6 +230,9 @@ impl Editor {
         }
         match &event.key {
             Key::Command('o') => Self::pick_file(tx),
+            Key::Command('z' | 'Z') if event.mods.shift => self.travel(History::redo, tx),
+            Key::Command('y') => self.travel(History::redo, tx),
+            Key::Command('z') => self.travel(History::undo, tx),
             Key::Command('=' | '+') => self.zoom_about_center(ZOOM_STEP),
             Key::Command('-') => self.zoom_about_center(1.0 / ZOOM_STEP),
             Key::Command('0') => self.zoom_to_actual_size(),
@@ -258,6 +310,13 @@ impl Editor {
     }
 }
 
+fn ids(layer: &Layer, out: &mut HashSet<u32>) {
+    out.insert(layer.id);
+    for child in &layer.children {
+        ids(child, out);
+    }
+}
+
 pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
     let (width, height) = cx.window_size();
     let border = editor.kit.c.border_weak;
@@ -265,6 +324,14 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
     col()
         .size(width, height)
         .fill(editor.kit.c.bg_base)
+        // Each press begins another step of the history, and so does committing a field.
+        .on_any_press(|editor: &mut Editor, _, _, _| editor.history.seal())
+        .on_key_preview(|editor: &mut Editor, event, _| {
+            if matches!(event.key, Key::Enter | Key::Tab) {
+                editor.history.seal();
+            }
+            false
+        })
         .on_drop_files(|editor: &mut Editor, paths, _| {
             if let Some(path) = paths.first() {
                 editor.open(path);

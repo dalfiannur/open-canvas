@@ -141,34 +141,17 @@ pub fn page_bounds(page: &Page) -> Option<[f64; 4]> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::document::StrokeSide;
 
     fn rectangle(id: u32, x: f64, y: f64, size: f64, children: Vec<Layer>) -> Layer {
         Layer {
-            id,
-            name: String::new(),
-            kind: "FRAME".into(),
-            shape: Shape::Rectangle,
-            visible: true,
-            opacity: 1.0,
             transform: Affine {
                 tx: x,
                 ty: y,
                 ..Affine::IDENTITY
             },
             size: [size, size],
-            corner_radii: [0.0; 4],
-            fills: Vec::new(),
-            strokes: Vec::new(),
-            stroke_weight: 0.0,
-            stroke_side: StrokeSide::Center,
-            effects: Vec::new(),
-            outlines: Vec::new(),
-            stroke_outlines: Vec::new(),
-            network_outlines: Vec::new(),
-            text: None,
-            clips: false,
             children,
+            ..Layer::for_test(id)
         }
     }
 

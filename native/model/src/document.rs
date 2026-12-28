@@ -240,6 +240,32 @@ impl Layer {
         }
     }
 
+    #[cfg(test)]
+    pub(crate) fn for_test(id: u32) -> Self {
+        Self {
+            id,
+            name: String::new(),
+            kind: "FRAME".into(),
+            shape: Shape::Rectangle,
+            visible: true,
+            opacity: 1.0,
+            transform: Affine::IDENTITY,
+            size: [0.0; 2],
+            corner_radii: [0.0; 4],
+            fills: Vec::new(),
+            strokes: Vec::new(),
+            stroke_weight: 0.0,
+            stroke_side: StrokeSide::Center,
+            effects: Vec::new(),
+            outlines: Vec::new(),
+            stroke_outlines: Vec::new(),
+            network_outlines: Vec::new(),
+            text: None,
+            clips: false,
+            children: Vec::new(),
+        }
+    }
+
     pub fn find_mut(&mut self, id: u32) -> Option<&mut Self> {
         if self.id == id {
             return Some(self);
@@ -271,27 +297,20 @@ impl Page {
         }
     }
 
-    /// Moves a layer by `(dx, dy)` in page space, whatever its ancestors' scale or rotation.
-    pub fn translate(&mut self, id: u32, dx: f64, dy: f64) {
-        let Some((layer, world)) = self.with_world(id) else {
-            return;
-        };
-        let Some(page_to_parent) = layer
+    /// Where a layer would sit in its parent if moved by `(dx, dy)` in page space, whatever its
+    /// ancestors' scale or rotation.
+    #[must_use]
+    pub fn moved(&self, id: u32, dx: f64, dy: f64) -> Option<[f64; 2]> {
+        let (layer, world) = self.with_world(id)?;
+        let page_to_parent = layer
             .transform
             .inverse()
             .map(|inverse| world.then_after(&inverse))
-            .and_then(|parent_to_page| parent_to_page.inverse())
-        else {
-            return;
-        };
-        let (mx, my) = (
-            page_to_parent.a * dx + page_to_parent.c * dy,
-            page_to_parent.b * dx + page_to_parent.d * dy,
-        );
-        if let Some(layer) = self.find_mut(id) {
-            layer.transform.tx += mx;
-            layer.transform.ty += my;
-        }
+            .and_then(|parent_to_page| parent_to_page.inverse())?;
+        Some([
+            layer.transform.tx + page_to_parent.a * dx + page_to_parent.c * dy,
+            layer.transform.ty + page_to_parent.b * dx + page_to_parent.d * dy,
+        ])
     }
 
     /// The layer with the given id and the transform from its space to the page's.
@@ -741,26 +760,10 @@ mod tests {
 
     fn layer(id: u32, transform: Affine, size: [f64; 2], children: Vec<Layer>) -> Layer {
         Layer {
-            id,
-            name: String::new(),
-            kind: "FRAME".into(),
-            shape: Shape::Rectangle,
-            visible: true,
-            opacity: 1.0,
             transform,
             size,
-            corner_radii: [0.0; 4],
-            fills: Vec::new(),
-            strokes: Vec::new(),
-            stroke_weight: 0.0,
-            stroke_side: StrokeSide::Center,
-            effects: Vec::new(),
-            outlines: Vec::new(),
-            stroke_outlines: Vec::new(),
-            network_outlines: Vec::new(),
-            text: None,
-            clips: false,
             children,
+            ..Layer::for_test(id)
         }
     }
 
@@ -773,7 +776,7 @@ mod tests {
     }
 
     #[test]
-    fn translating_moves_a_layer_by_page_distance_under_a_scaled_parent() {
+    fn moving_a_layer_covers_the_page_distance_under_a_scaled_parent() {
         let scaled = Affine {
             a: 2.0,
             d: 4.0,
@@ -790,7 +793,9 @@ mod tests {
             loaded: true,
         };
         let before = page.with_world(1).unwrap().1.apply(0.0, 0.0);
-        page.translate(1, 30.0, 40.0);
+        let [tx, ty] = page.moved(1, 30.0, 40.0).unwrap();
+        let moved = page.find_mut(1).unwrap();
+        (moved.transform.tx, moved.transform.ty) = (tx, ty);
         let after = page.with_world(1).unwrap().1.apply(0.0, 0.0);
         assert!((after.0 - before.0 - 30.0).abs() < 1e-9);
         assert!((after.1 - before.1 - 40.0).abs() < 1e-9);

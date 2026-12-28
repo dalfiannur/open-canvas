@@ -32,6 +32,8 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
   canvas opens the tree to the layer.
 - Edits name, position, size, opacity, visibility, radius, solid colors and their alpha, stroke
   weight, and text in the properties panel. A number is typed, or dragged sideways.
+- `Ctrl+Z` undoes an edit and `Ctrl+Shift+Z` or `Ctrl+Y` redoes it, showing the layer it changed,
+  on its page. A drag, a scrub, or a typed value is one step.
 
 Keys go to whatever has focus, so after using the tree or a field, press on the canvas to hand
 them back to it.

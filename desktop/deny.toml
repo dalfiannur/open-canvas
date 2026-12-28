@@ -31,14 +31,6 @@ exceptions = [{ allow = ["Apache-2.0 WITH LLVM-exception"], crate = "target-lexi
 [advisories]
 yanked = "deny"
 ignore = [
-  # tauri-plugin-updater 2.13.1, the latest 2.x, still depends on zip 4. The updater extracts only
-  # archives whose signature it has checked against the app's public key.
-  { id = "RUSTSEC-2026-0367", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
-  { id = "RUSTSEC-2026-0368", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
-  { id = "RUSTSEC-2026-0369", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
-  { id = "RUSTSEC-2026-0429", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
-  { id = "RUSTSEC-2026-0545", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
-  { id = "RUSTSEC-2026-0548", reason = "zip 4 through tauri-plugin-updater, signed archives only" },
   # Fixed only in zbus 6.9, while the app, Tauri's Linux plugins, and the Secret Service keyring are
   # still on zbus 5. A local process can drop the app's D-Bus connection. The ignore covers every
   # zbus version, so remove it once none of them needs 5.

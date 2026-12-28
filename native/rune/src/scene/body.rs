@@ -7,6 +7,10 @@ use open_pencil_native_model::{
     paint::{Fill, Rgba},
 };
 use rune::{FillRule, LineCap, LineJoin, Path, Shape, StrokeStyle, TextStyle};
+use skrifa::{
+    FontRef, MetadataProvider,
+    instance::{LocationRef, Size},
+};
 
 use super::{
     Builder, INTER, Item, WHITE,
@@ -18,20 +22,17 @@ use super::{
 };
 
 /// The font's own line height per em, what a layer's automatic line height and its percentages
-/// are of: ascent, descent, and line gap from the `hhea` table.
+/// are of: its ascent, descent, and line gap.
 #[expect(
     clippy::expect_used,
     reason = "the font is compiled in, so it parses or the build is wrong"
 )]
 fn natural_line_height() -> f32 {
     static EM: LazyLock<f32> = LazyLock::new(|| {
-        let face = ttf_parser::Face::parse(INTER, 0).expect("the bundled Inter is a font");
-        let height =
-            i32::from(face.ascender()) - i32::from(face.descender()) + i32::from(face.line_gap());
-        #[expect(clippy::cast_precision_loss, reason = "font units are small")]
-        {
-            height as f32 / f32::from(face.units_per_em())
-        }
+        let font = FontRef::new(INTER).expect("the bundled Inter is a font");
+        let metrics = font.metrics(Size::unscaled(), LocationRef::default());
+        // In font units, the descent negative.
+        (metrics.ascent - metrics.descent + metrics.leading) / f32::from(metrics.units_per_em)
     });
     *EM
 }

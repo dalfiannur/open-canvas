@@ -12,7 +12,7 @@ publish = false
 open-pencil-native-model = { path = "../model" }
 rune = { git = "https://github.com/dalfiannur/rune", rev = "d85d0e52e4a847103e0029f72a0e71f06c20fd74" }
 rune-kit-core = { git = "https://github.com/dalfiannur/rune", rev = "d85d0e52e4a847103e0029f72a0e71f06c20fd74", default-features = false, features = ["extra-widgets"] }
-ttf-parser = "0.25.1"
+skrifa = "0.50"
 
 # The repository's `[workspace.lints.clippy]` (`../../Cargo.toml`), which a crate with a workspace
 # of its own cannot inherit: change both together. Clippy reads the root `clippy.toml` from here.

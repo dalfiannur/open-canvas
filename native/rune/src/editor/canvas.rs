@@ -206,6 +206,7 @@ impl Editor {
     pub(super) fn canvas(&self) -> El {
         let [width, height] = self.size;
         let mut surface = el()
+            .key("canvas")
             .grow(1.0)
             .min_w(0.0)
             .h_full()

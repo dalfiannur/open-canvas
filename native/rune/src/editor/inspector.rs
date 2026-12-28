@@ -330,7 +330,8 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                 .on_edit(|editor: &mut Editor| &mut editor.inspector.name)
                 .on_change(|editor: &mut Editor, _| editor.rename())
                 .build(kit)
-                .w(CONTENT),
+                .w(CONTENT)
+                .key("name"),
         )
         .child(label(layer.kind.as_str(), kit))
         .child(geometry(editor))
@@ -339,7 +340,8 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
             Checkbox::new(visible)
                 .label("Visible")
                 .on_toggle(move |editor: &mut Editor| editor.set_visible(id, !visible))
-                .build(kit),
+                .build(kit)
+                .key("visible"),
         );
     if layer.shape != Shape::None && layer.shape != Shape::Outlines {
         panel = panel.child(

@@ -63,5 +63,8 @@ cargo test
 cargo fmt --check
 ```
 
+The tests in `src/editor/tests.rs` open `tests/fixtures/gold-preview.fig` (a Git LFS file) and send
+pointer, wheel, key, and drop events to the window's runtime, so they need no display.
+
 The crates' licenses, advisories, and sources are checked against `deny.toml`, by
 `bun run check:crates:native` at the repository's root. CI's Native window job runs all of these.

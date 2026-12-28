@@ -4,6 +4,8 @@
 mod canvas;
 mod inspector;
 mod layers;
+#[cfg(test)]
+mod tests;
 
 use std::path::{Path, PathBuf};
 

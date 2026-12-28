@@ -1,4 +1,4 @@
-//! OpenPencil's editor window drawn with Rune: so far, the canvas.
+//! OpenPencil's editor window drawn with Rune.
 //!
 //! ```sh
 //! open-pencil-native-rune [design.fig]
@@ -15,8 +15,8 @@ use rune::{App, AppSpec};
 
 const WINDOW: (f32, f32) = (1280.0, 800.0);
 
-fn main() {
-    let path = rune::extra_args().first().map(PathBuf::from);
+/// The window over the file at `path`, or over nothing.
+fn app(path: Option<PathBuf>) -> App<Editor> {
     let spec = AppSpec {
         fonts: &[scene::INTER],
         on_key: Some(Editor::key_down),
@@ -28,7 +28,11 @@ fn main() {
         )
     };
     App::new_with(spec, move || Editor::new(path.as_deref(), WINDOW))
-        .app_id("io.github.dalfiannur.open-canvas-native")
         .on_key_up_capture(Editor::key_up)
+}
+
+fn main() {
+    app(rune::extra_args().first().map(PathBuf::from))
+        .app_id("io.github.dalfiannur.open-canvas-native")
         .run();
 }

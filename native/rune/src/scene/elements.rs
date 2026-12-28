@@ -1,6 +1,6 @@
 //! The built items as Rune elements.
 
-use open_pencil_native_model::document::Align as TextAlign;
+use open_pencil_native_model::text::Align as TextAlign;
 use rune::{Align, BlendMode, El, canvas, el, text};
 
 use super::{Item, cull::Viewport};
@@ -23,7 +23,7 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
                 continue;
             }
             // Text too small to read is a smudge that costs a glyph each.
-            Item::Text { style, .. } if style.size * view.zoom < 1.0 => continue,
+            Item::Text { largest, .. } if largest * view.zoom < 1.0 => continue,
             // A canvas with no size of its own is culled by where its corner is.
             Item::Run(shape) => canvas(shape.clone())
                 .size(size.0, size.1)
@@ -34,13 +34,20 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
                 wrap,
                 align,
                 style,
+                largest: _,
                 color,
                 characters,
+                rich: runs,
             } => {
-                let t = text(characters.as_str())
-                    .font(*style)
-                    .color(*color)
-                    .w(*width);
+                let mut t = text(characters.as_str());
+                if let Some(runs) = runs {
+                    // Not `rich`, which wraps whatever the layer says.
+                    t = t
+                        .spans(runs.spans.clone())
+                        .span_styles(runs.styles.iter().cloned())
+                        .text_decorations(runs.lines.iter().copied());
+                }
+                let t = t.font(*style).color(*color).w(*width);
                 let t = match align {
                     TextAlign::Left => t.align(Align::Start),
                     TextAlign::Center => t.align(Align::Center),

@@ -28,6 +28,9 @@ Without an argument, open a file with `Ctrl+O` or drop one on the window.
   installed. Inter is bundled and stands in for a font that is not; the missing ones are named on
   standard error when a page is shown. Automatic line height is the one the file's own layout
   has.
+- Draws the ranges of a text styled on their own: family, weight, italic, size, color, letter
+  spacing, underline, strikethrough, and upper, lower, or title case. Typing into such a text
+  keeps the styles with their words, on screen and in the saved file.
 - Draws image fills (PNG, JPEG, GIF, WebP) in the Fill, Fit, Crop, and Tile modes, and a video's
   poster frame, without the paint's color adjustments.
 - Draws drop shadows, inner shadows of boxes and circles, and layer and background blurs.
@@ -77,7 +80,9 @@ nothing is saved and the status line names the layer and the property.
   such as Overlay, Darken, or Luminosity, are shown as normal: Rune composites with the GPU's
   fixed blend functions, which cannot do them.
 - No font is downloaded or read from the file: an icon font that is not installed, such as Google
-  Symbols, shows its icons' names. A layer with several styles is drawn in one.
+  Symbols, shows its icons' names.
+- A range's own line height, small caps, list markers, and paragraph spacing and indent are not
+  drawn.
 - What else departs from the file, such as a background blur on a shape that is not a box, is
   counted on standard error when a page is shown.
 

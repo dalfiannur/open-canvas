@@ -8,4 +8,5 @@ pub mod history;
 mod network;
 pub mod paint;
 pub mod save;
+pub mod text;
 pub mod view;

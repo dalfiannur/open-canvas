@@ -60,7 +60,7 @@ pub(super) fn painted(layer: &Layer, frame: &Frame) -> Bounds {
     let mut pad = 2.0 + f64::from(layer.stroke_weight) * 4.0 * scale;
     if let Some(text) = &layer.text {
         // Text set in another font than the file's runs past the box it was measured for.
-        pad += f64::from(text.size) * 2.0 * scale;
+        pad += f64::from(text.largest_size()) * 2.0 * scale;
         if layer.shape == Body::None {
             pad += layer.size[0] * 0.25 * scale;
         }

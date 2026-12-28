@@ -4,6 +4,7 @@ use super::{fields::Fields, *};
 use crate::{
     document::Shape,
     paint::{Fill, Rgba},
+    text::Style,
 };
 
 /// A design whose first page is mostly instances, one of them scaled.
@@ -182,6 +183,57 @@ fn a_saved_document_takes_more_edits_and_takes_them_back() {
     layer(&mut document, headline).opacity = before;
     let file = document.encode().unwrap();
     assert_eq!(differing(&open(DESIGN), &open(&file)), Vec::<u32>::new());
+}
+
+/// The stretches of a text set otherwise than its layer, with how each is set.
+fn styled(layer: &Layer) -> Vec<(String, Style)> {
+    let text = layer.text.as_ref().unwrap();
+    let (shown, segments) = text.shown();
+    segments
+        .into_iter()
+        .filter_map(|segment| Some((shown[segment.range].to_owned(), segment.style?.clone())))
+        .collect()
+}
+
+#[test]
+fn styled_ranges_stay_on_their_words_when_text_before_them_changes() {
+    let file = include_bytes!("../../../../tests/fixtures/material3.fig");
+    // Only its "Getting started" page is read: the first one is far larger.
+    let mut document = Document::open(file.to_vec()).unwrap();
+    let page = document
+        .pages
+        .iter()
+        .position(|page| page.name == "Getting started")
+        .unwrap();
+    document.load_page(page).unwrap();
+    // Typed at the start, a character takes the first one's style, so the text starts plain.
+    let mixed = all(&document.pages[page].layers)
+        .into_iter()
+        .find(|layer| {
+            !layer.in_instance
+                && layer.text.as_ref().is_some_and(|text| {
+                    let (_, segments) = text.shown();
+                    segments.first().is_some_and(|first| first.style.is_none())
+                })
+        })
+        .unwrap()
+        .id;
+    let edited = document.pages[page].find_mut(mixed).unwrap();
+    let before = styled(edited);
+    edited
+        .text
+        .as_mut()
+        .unwrap()
+        .characters
+        .insert_str(0, "Note: ");
+    assert_eq!(styled(edited), before);
+
+    let file = document.encode().unwrap();
+    document.rebase(file).unwrap();
+    assert_eq!(
+        styled(document.pages[page].find_mut(mixed).unwrap()),
+        before
+    );
 }
 
 /// Figma refuses a Zstandard frame that does not say how large it decompresses.

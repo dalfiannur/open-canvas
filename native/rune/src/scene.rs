@@ -13,11 +13,13 @@ mod elements;
 mod fonts;
 mod geometry;
 mod paint;
+mod rich;
 
 use std::collections::{BTreeMap, HashMap};
 
 use open_pencil_native_model::{
-    document::{Affine, Align as TextAlign, Layer, Page},
+    document::{Affine, Layer, Page},
+    text::Align as TextAlign,
     view::page_bounds,
 };
 use rune::{BlendMode, Color, El, Pixels, Shadow, Shape, TextStyle};
@@ -120,8 +122,11 @@ enum Item {
         wrap: bool,
         align: TextAlign,
         style: TextStyle,
+        /// The largest size any of it is set in, in the scene's units.
+        largest: f32,
         color: Color,
         characters: String,
+        rich: Option<Box<rich::Rich>>,
     },
     Clip {
         rect: [f32; 4],

@@ -1,0 +1,69 @@
+//! The stretches of a text set otherwise than its layer, as Rune's spans and lines.
+
+use open_pencil_native_model::text::{Decoration, Segment, Text};
+use rune::{Span, SpanStyle, TextDecoration};
+
+use super::{Builder, paint::color};
+
+/// What Rune needs beside a text element's own style.
+#[derive(Default)]
+pub(super) struct Rich {
+    /// Weight, italic, size, and color.
+    pub spans: Vec<Span>,
+    /// Family and letter spacing.
+    pub styles: Vec<SpanStyle>,
+    /// Underlines and strikethroughs.
+    pub lines: Vec<TextDecoration>,
+}
+
+impl Builder<'_> {
+    /// How the `length` bytes of a text's shown characters differ from the element's style, none
+    /// where they do not. With `segments`, the element is upright and italic is each span's.
+    pub(super) fn rich(
+        &mut self,
+        t: &Text,
+        length: usize,
+        segments: &[Segment<'_>],
+        scale: f32,
+        opacity: f32,
+    ) -> Option<Box<Rich>> {
+        let mut rich = Rich::default();
+        if segments.is_empty() {
+            line(&mut rich.lines, 0..length, t.decoration);
+        }
+        for Segment { range, style } in segments {
+            let font = style.and_then(|s| s.font.as_ref()).unwrap_or(&t.font);
+            if style.is_some() || font.italic {
+                let mut span = Span::new(range.start, range.end).weight(font.weight);
+                span.italic = font.italic;
+                span.size = style.and_then(|s| s.size).map(|size| size * scale);
+                span.color = style.and_then(|s| s.color).map(|fill| color(fill, opacity));
+                rich.spans.push(span);
+            }
+            let family = (font.family != t.font.family).then(|| self.family(&font.family));
+            let spacing = style.and_then(|s| s.letter_spacing);
+            if family.is_some() || spacing.is_some() {
+                let mut own = SpanStyle::new(range.start, range.end);
+                if let Some(family) = family {
+                    own = own.family(family);
+                }
+                if let Some(spacing) = spacing {
+                    own = own.letter_spacing(spacing * scale);
+                }
+                rich.styles.push(own);
+            }
+            let decoration = style.and_then(|s| s.decoration).unwrap_or(t.decoration);
+            line(&mut rich.lines, range.clone(), decoration);
+        }
+        let plain = rich.spans.is_empty() && rich.styles.is_empty() && rich.lines.is_empty();
+        (!plain).then(|| Box::new(rich))
+    }
+}
+
+fn line(lines: &mut Vec<TextDecoration>, range: std::ops::Range<usize>, decoration: Decoration) {
+    match decoration {
+        Decoration::None => {}
+        Decoration::Underline => lines.push(TextDecoration::underline(range)),
+        Decoration::Strikethrough => lines.push(TextDecoration::strikethrough(range)),
+    }
+}

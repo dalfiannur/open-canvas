@@ -6,13 +6,14 @@ use std::{collections::HashMap, fmt, sync::Arc};
 use open_pencil_fig::{
     Document as FigDocument,
     expand::{OccurrenceFlags, OccurrenceId},
-    model::{Matrix, NodeChange, NodeType, StrokeAlign, TextAlignHorizontal, Vector},
+    model::{Matrix, NodeChange, NodeType, StrokeAlign, Vector},
 };
 
 use crate::bitmap::Bitmap;
 use crate::compose::{Blend, Mask, blends_of};
 use crate::network::Network;
 use crate::paint::{Effect, Fill, effects_of, fills_of};
+use crate::text::Text;
 
 /// A transform from a layer's own space to its parent's: `x' = a·x + c·y + tx`.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -84,109 +85,6 @@ impl Affine {
             ty: -(b * self.tx + d * self.ty),
         })
     }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Align {
-    Left,
-    Center,
-    Right,
-}
-
-#[derive(Debug, Clone)]
-pub struct Text {
-    pub characters: String,
-    pub size: f32,
-    pub align: Align,
-    /// The font family the layer names, empty when it names none.
-    pub family: String,
-    /// The CSS weight of the font style the layer names (`SemiBold` is 600), 400 when it names none.
-    pub weight: f32,
-    pub italic: bool,
-    /// The distance between baselines, or none when the font's own applies.
-    pub line_height: Option<LineHeight>,
-    /// The font's own line height per em as Figma measured it when it laid the text out, which
-    /// holds where the font is not at hand. None when the file keeps no layout, or the layer
-    /// states its line height in pixels.
-    pub natural_line_height: Option<f32>,
-    /// Extra space after each glyph in pixels.
-    pub letter_spacing: f32,
-}
-
-/// A line height as a Figma layer states it.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub enum LineHeight {
-    Pixels(f32),
-    /// A percentage of the font's own line height, so 100 is the automatic one.
-    OfFont(f32),
-}
-
-#[expect(clippy::cast_possible_truncation, reason = "font metrics are small")]
-fn line_height_of(number: &open_pencil_fig::model::Number) -> Option<LineHeight> {
-    use open_pencil_fig::model::NumberUnits;
-    match number.units {
-        NumberUnits::Pixels => Some(LineHeight::Pixels(number.value as f32)),
-        NumberUnits::Percent => Some(LineHeight::OfFont(number.value as f32)),
-        _ => None,
-    }
-}
-
-/// A letter spacing in pixels from a Figma number in pixels or percent of the font size; none
-/// for a raw or unlisted unit.
-#[expect(clippy::cast_possible_truncation, reason = "font metrics are small")]
-fn pixels_of(number: &open_pencil_fig::model::Number, size: f32) -> Option<f32> {
-    use open_pencil_fig::model::NumberUnits;
-    match number.units {
-        NumberUnits::Pixels => Some(number.value as f32),
-        NumberUnits::Percent => Some(number.value as f32 / 100.0 * size),
-        _ => None,
-    }
-}
-
-/// The font's own line height per em, from the height of the first line Figma laid out.
-#[expect(clippy::cast_possible_truncation, reason = "font metrics are small")]
-fn natural_line_height_of(
-    fields: &NodeChange,
-    size: f32,
-    stated: Option<LineHeight>,
-) -> Option<f32> {
-    let of_font = match stated {
-        Some(LineHeight::Pixels(_)) => return None,
-        Some(LineHeight::OfFont(percent)) => percent / 100.0,
-        None => 1.0,
-    };
-    let laid = fields
-        .derived_text_data()?
-        .baselines
-        .as_ref()?
-        .first()?
-        .line_height? as f32;
-    let em = laid / size / of_font;
-    (em.is_finite() && em > 0.0).then_some(em)
-}
-
-/// The CSS weight a Figma font style names; `Regular` and anything unrecognized is 400.
-fn weight_of(style: &str) -> f32 {
-    const WEIGHTS: [(&str, f32); 8] = [
-        ("thin", 100.0),
-        ("extralight", 200.0),
-        ("light", 300.0),
-        ("medium", 500.0),
-        ("semibold", 600.0),
-        ("extrabold", 800.0),
-        ("bold", 700.0),
-        ("black", 900.0),
-    ];
-    let style = style.to_ascii_lowercase().replace([' ', '-'], "");
-    WEIGHTS
-        .iter()
-        .find(|(name, _)| style.contains(name))
-        .map_or(400.0, |&(_, weight)| weight)
-}
-
-fn italic_of(style: &str) -> bool {
-    let style = style.to_ascii_lowercase();
-    style.contains("italic") || style.contains("oblique")
 }
 
 /// One filled outline from a layer's `fillGeometry`, in the layer's own space.
@@ -719,32 +617,8 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         Some(_) => Shape::Outlines,
     };
     let text = (kind == Some(NodeType::Text))
-        .then(|| fields.text_data())
-        .flatten()
-        .and_then(|data| {
-            #[expect(clippy::cast_possible_truncation, reason = "font sizes are small")]
-            let size = fields.font_size().unwrap_or(12.0) as f32;
-            let font = fields.font_name();
-            let line_height = fields.line_height().and_then(line_height_of);
-            data.characters.clone().map(|characters| Text {
-                characters,
-                size,
-                align: match fields.text_align_horizontal() {
-                    Some(TextAlignHorizontal::Center) => Align::Center,
-                    Some(TextAlignHorizontal::Right) => Align::Right,
-                    _ => Align::Left,
-                },
-                family: font.map(|name| name.family.clone()).unwrap_or_default(),
-                weight: font.map_or(400.0, |name| weight_of(&name.style)),
-                italic: font.is_some_and(|name| italic_of(&name.style)),
-                line_height,
-                natural_line_height: natural_line_height_of(fields, size, line_height),
-                letter_spacing: fields
-                    .letter_spacing()
-                    .and_then(|n| pixels_of(n, size))
-                    .unwrap_or(0.0),
-            })
-        });
+        .then(|| Text::read(fields))
+        .flatten();
     #[expect(clippy::cast_possible_truncation, reason = "opacity is 0..=1")]
     Layer {
         id,
@@ -852,6 +726,7 @@ pub fn decode_commands(blob: &[u8]) -> Vec<PathCommand> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::text::LineHeight;
 
     #[test]
     fn decodes_each_command() {
@@ -946,20 +821,6 @@ mod tests {
         assert!(document.pages.iter().any(|page| !page.layers.is_empty()));
     }
 
-    #[test]
-    fn reads_a_font_style_as_a_css_weight() {
-        let weights = [
-            "Regular",
-            "Medium",
-            "Semi Bold",
-            "ExtraLight",
-            "Bold Italic",
-            "Black",
-        ]
-        .map(weight_of);
-        assert_eq!(weights, [400.0, 500.0, 600.0, 200.0, 700.0, 900.0]);
-    }
-
     /// Whether the layer's shape has a closed subpath, which an inside stroke is clipped to.
     fn encloses_area(layer: &Layer) -> bool {
         layer
@@ -1035,9 +896,13 @@ mod tests {
             .filter(|t| t.size >= 48.0)
             .collect();
         assert!(!headings.is_empty());
-        assert!(headings.iter().all(|t| t.weight >= 600.0));
+        assert!(headings.iter().all(|t| t.font.weight >= 600.0));
         // Set in Inter, whose own line height Figma laid out as 1.21 per em.
-        assert!(headings.iter().all(|t| t.family == "Inter" && !t.italic));
+        assert!(
+            headings
+                .iter()
+                .all(|t| t.font.family == "Inter" && !t.font.italic)
+        );
         assert!(
             headings
                 .iter()

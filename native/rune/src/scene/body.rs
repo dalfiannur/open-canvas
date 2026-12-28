@@ -4,8 +4,9 @@ use std::sync::LazyLock;
 
 use open_pencil_native_model::{
     compose::Blend,
-    document::{Layer, LineHeight, Shape as Body, StrokeSide, Text},
+    document::{Layer, Shape as Body, StrokeSide},
     paint::{Fill, Rgba},
+    text::{LineHeight, Text},
 };
 use rune::{FillRule, LineCap, LineJoin, Path, Shape, StrokeStyle, TextStyle};
 use skrifa::{
@@ -251,7 +252,8 @@ impl Builder<'_> {
         out: &mut Vec<Item>,
     ) {
         let scale = frame.scale();
-        if t.size * scale < 1.0 {
+        let largest = t.largest_size();
+        if largest * scale < 1.0 {
             return;
         }
         if !frame.axis_aligned() {
@@ -271,21 +273,27 @@ impl Builder<'_> {
             Some(LineHeight::OfFont(p)) => t.size * natural * p / 100.0,
             None => t.size * natural,
         };
-        let wrap = f(layer.size[1]) > line_height * 1.5;
+        // A box that does not take its width from the text, and is taller than one line of the
+        // largest size, holds more than one.
+        let wrap = !t.auto_width && f(layer.size[1]) > line_height * largest / t.size * 1.5;
+        let (characters, segments) = t.shown();
+        let rich = self.rich(t, characters.len(), &segments, scale, opacity);
         let line = Item::Text {
             at: [x, y],
             width,
             wrap,
             align: t.align,
             style: TextStyle {
-                family: self.family(&t.family),
-                italic: t.italic,
+                family: self.family(&t.font.family),
+                italic: t.font.italic && segments.is_empty(),
                 line_height: line_height * scale,
                 tracking: t.letter_spacing * scale,
-                ..TextStyle::new(t.size * scale, t.weight)
+                ..TextStyle::new(t.size * scale, t.font.weight)
             },
+            largest: largest * scale,
             color: color(fill, opacity),
-            characters: t.characters.clone(),
+            characters: characters.into_owned(),
+            rich,
         };
         let blend = layer.fill_blends.first().copied().unwrap_or_default();
         self.blended(blend, vec![line], out);

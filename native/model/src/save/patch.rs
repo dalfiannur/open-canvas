@@ -20,6 +20,7 @@ use crate::{
     document::{Layer, Shape},
     history::Property,
     paint::Rgba,
+    text::splice,
 };
 
 /// The fields a text style sets, which a layer keeps as its own once detached from it.
@@ -538,19 +539,25 @@ impl<'d> Patch<'d> {
             self.effective(target, "textData")?.ok_or(Malformed)?,
         )?;
         let mut text = holder.child("textData")?;
-        text.set("characters", string(characters))?;
         if let Some(ids) = text.get("characterStyleIDs") {
             let mut reader = Reader::new(ids);
-            let length = reader.varuint()? as usize;
-            // Figma numbers characters as UTF-16 does.
-            let kept = length.min(characters.encode_utf16().count());
+            let ids = (0..reader.varuint()?)
+                .map(|_| reader.varuint())
+                .collect::<Result<Vec<_>>>()?;
+            let old = text
+                .get("characters")
+                .and_then(|bytes| std::str::from_utf8(bytes.strip_suffix(&[0])?).ok())
+                .ok_or(Malformed)?;
+            // As the text shows them before it is saved.
+            let spliced = splice(old, &ids, characters);
             let mut styles = Vec::new();
-            count(&mut styles, kept)?;
-            for _ in 0..kept {
-                varuint(&mut styles, reader.varuint()?);
+            count(&mut styles, spliced.len())?;
+            for id in spliced {
+                varuint(&mut styles, id);
             }
             text.set("characterStyleIDs", styles)?;
         }
+        text.set("characters", string(characters))?;
         let mut lines = text.list("lines")?;
         if let Some(last) = lines.last().cloned() {
             lines.resize(characters.split('\n').count(), last);

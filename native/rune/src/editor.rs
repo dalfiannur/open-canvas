@@ -149,8 +149,11 @@ impl Editor {
         self.rebuild();
         self.fit();
         if let Some(scene) = &self.scene {
-            for (cause, count) in &scene.notes.0 {
+            for (cause, count) in &scene.notes.causes {
                 eprintln!("{count:>5}  {cause}");
+            }
+            for (family, count) in &scene.notes.missing_fonts {
+                eprintln!("{count:>5}  font {family} is not installed: set in Inter");
             }
         }
     }

@@ -22,8 +22,8 @@ use super::{
     paint::{color, gradient_of},
 };
 
-/// The font's own line height per em, what a layer's automatic line height and its percentages
-/// are of: its ascent, descent, and line gap.
+/// The bundled Inter's own line height per em, its ascent, descent, and line gap: what a layer's
+/// automatic line height and its percentages are of where the file keeps no layout.
 #[expect(
     clippy::expect_used,
     reason = "the font is compiled in, so it parses or the build is wrong"
@@ -265,10 +265,11 @@ impl Builder<'_> {
         let [x, y] = frame.point(0.0, 0.0);
         let width = f(layer.size[0]) * scale;
         // No line height, or a percentage, is of the font's own: 100 is Figma's automatic one.
+        let natural = t.natural_line_height.unwrap_or_else(natural_line_height);
         let line_height = match t.line_height {
             Some(LineHeight::Pixels(h)) => h,
-            Some(LineHeight::OfFont(p)) => t.size * natural_line_height() * p / 100.0,
-            None => t.size * natural_line_height(),
+            Some(LineHeight::OfFont(p)) => t.size * natural * p / 100.0,
+            None => t.size * natural,
         };
         let wrap = f(layer.size[1]) > line_height * 1.5;
         let line = Item::Text {
@@ -277,6 +278,8 @@ impl Builder<'_> {
             wrap,
             align: t.align,
             style: TextStyle {
+                family: self.family(&t.family),
+                italic: t.italic,
                 line_height: line_height * scale,
                 tracking: t.letter_spacing * scale,
                 ..TextStyle::new(t.size * scale, t.weight)

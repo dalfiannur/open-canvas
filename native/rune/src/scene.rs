@@ -10,6 +10,7 @@ mod compose;
 mod cull;
 mod effects;
 mod elements;
+mod fonts;
 mod geometry;
 mod paint;
 
@@ -24,6 +25,7 @@ use rune::{BlendMode, Color, El, Pixels, Shadow, Shape, TextStyle};
 use self::{
     cull::{Bounds, Viewport, union},
     elements::items_to_els,
+    fonts::Fonts,
     geometry::{Frame, f},
 };
 
@@ -65,6 +67,7 @@ impl Scene {
         };
         let mut builder = Builder {
             notes: &mut notes,
+            fonts: Fonts::default(),
             resolution,
             rasters,
         };
@@ -87,11 +90,24 @@ impl Scene {
 
 /// Where the picture departs from what the layer says, by cause, printed at the end.
 #[derive(Default)]
-pub struct Notes(pub BTreeMap<&'static str, usize>);
+pub struct Notes {
+    pub causes: BTreeMap<&'static str, usize>,
+    /// The layers set in Inter because their font is not installed, by the font's family.
+    pub missing_fonts: BTreeMap<String, usize>,
+}
 
 impl Notes {
     fn note(&mut self, cause: &'static str) {
-        *self.0.entry(cause).or_default() += 1;
+        *self.causes.entry(cause).or_default() += 1;
+    }
+
+    fn missing_font(&mut self, family: &str) {
+        match self.missing_fonts.get_mut(family) {
+            Some(count) => *count += 1,
+            None => {
+                self.missing_fonts.insert(family.to_owned(), 1);
+            }
+        }
     }
 }
 
@@ -144,13 +160,14 @@ enum Item {
 /// What a layer's tree adds to the picture, in order.
 struct Builder<'a> {
     notes: &'a mut Notes,
+    fonts: Fonts,
     /// Pixels per page unit of the images of rasterized paints.
     resolution: f64,
     rasters: &'a mut Rasters,
 }
 
-/// The family every text is set in, the one CanvasKit draws with, whose weight axis covers every
-/// style a layer names.
+/// The bundled font, the one CanvasKit draws with: the window's own, and that of a layer naming
+/// Inter or a font this machine does not have.
 pub const INTER: &[u8] = include_bytes!("../../../packages/core/assets/InterVariable.ttf");
 
 impl Builder<'_> {

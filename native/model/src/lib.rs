@@ -4,6 +4,7 @@
 pub mod bitmap;
 pub mod compose;
 pub mod document;
+pub mod duplicate;
 pub mod history;
 pub mod layout;
 mod network;

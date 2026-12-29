@@ -1,13 +1,15 @@
 //! Undo and redo of edits, each of which gives one property of one layer a new value, with what
 //! auto layout changes to follow it.
 
+mod layers;
+
 use std::mem::{discriminant, swap};
 
 use crate::{
     document::{Layer, Page, siblings_mut},
     layout::{self, Measure, Sizing},
     paint::{Fill, Rgba},
-    remove::{Slot, emptied},
+    remove::Slot,
 };
 
 /// One property of a layer, with a value for it. A paint is named by its position, and is a solid
@@ -377,48 +379,6 @@ impl History {
             }
         }
         true
-    }
-
-    /// Deletes a layer of a page, with the groups it leaves empty, and lays out what that
-    /// changes. Which layers may be deleted is for [`Document::removable`] to say.
-    ///
-    /// [`Document::removable`]: crate::document::Document::removable
-    pub fn remove(
-        &mut self,
-        pages: &mut [Page],
-        page: usize,
-        layer: u32,
-        measure: &mut dyn Measure,
-    ) -> bool {
-        let Some(shown) = pages.get_mut(page) else {
-            return false;
-        };
-        let layer = emptied(shown, layer);
-        let mut slot = Slot::default();
-        if !slot.swap(shown, layer) {
-            return false;
-        }
-        let follows = slot.parent().map_or_else(Vec::new, |parent| {
-            layout::reflow(&mut shown.layers, parent, None, measure)
-        });
-        self.undone.clear();
-        self.done.push(Step {
-            page,
-            layer,
-            value: Property::Removed(slot),
-            follows,
-        });
-        // Nothing joins a removal.
-        self.open = false;
-        true
-    }
-
-    /// The layers deleted and not yet put back.
-    pub(crate) fn removed(&self) -> impl Iterator<Item = &Layer> {
-        self.done.iter().filter_map(|step| match &step.value {
-            Property::Removed(slot) => slot.held(),
-            _ => None,
-        })
     }
 
     /// Whether the last step changed layers besides the one edited.

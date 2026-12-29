@@ -1,4 +1,5 @@
-//! Deleting layers: which may be, and how one is held while it is out of its page.
+//! Deleting layers: which may be, and how one is held while it is out of its page. What keeps a
+//! layer from being deleted or duplicated.
 
 use std::{collections::HashSet, fmt};
 
@@ -9,13 +10,17 @@ use crate::{
     history::History,
 };
 
-/// Why a layer cannot be deleted.
+/// Why a layer cannot be deleted or duplicated.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Refusal {
     /// The component says which layers an instance holds.
     InsideInstance,
     /// An instance outside what is deleted places this component, or one that goes with it.
     ComponentInUse(String),
+    /// A copy would share the slot content of an instance it holds.
+    SlotContent(String),
+    /// The file could not be read or written.
+    Failed(String),
 }
 
 impl fmt::Display for Refusal {
@@ -23,12 +28,17 @@ impl fmt::Display for Refusal {
         match self {
             Self::InsideInstance => write!(
                 f,
-                "A layer inside an instance cannot be deleted, but it can be hidden"
+                "The component says which layers an instance holds: one inside it can only be hidden"
             ),
             Self::ComponentInUse(name) => write!(
                 f,
                 "\u{201c}{name}\u{201d} has instances: delete them before the component"
             ),
+            Self::SlotContent(name) => write!(
+                f,
+                "\u{201c}{name}\u{201d} holds slot content, which cannot be duplicated yet"
+            ),
+            Self::Failed(error) => write!(f, "{error}"),
         }
     }
 }
@@ -113,7 +123,12 @@ impl Document {
             return Err(Refusal::InsideInstance);
         }
         let index = &self.fig.index;
-        let leaving: HashSet<RecordId> = records_under(index, layer.record).into_iter().collect();
+        let under = |layer: &Layer| {
+            index
+                .find(layer.guid)
+                .map_or_else(Vec::new, |record| records_under(index, record))
+        };
+        let leaving: HashSet<RecordId> = under(layer).into_iter().collect();
         let components: HashSet<u64> = leaving
             .iter()
             .map(|&record| &index.records[record])
@@ -123,10 +138,7 @@ impl Document {
         if components.is_empty() {
             return Ok(());
         }
-        let gone: HashSet<RecordId> = history
-            .removed()
-            .flat_map(|layer| records_under(index, layer.record))
-            .collect();
+        let gone: HashSet<RecordId> = history.removed().flat_map(under).collect();
         let placed = (0..index.records.len()).map(RecordId::from).any(|at| {
             if leaving.contains(&at) || gone.contains(&at) {
                 return false;
@@ -155,9 +167,6 @@ impl Document {
 
 /// A record and everything it holds, each after what holds it.
 pub(crate) fn records_under(index: &Index, record: RecordId) -> Vec<RecordId> {
-    if record == RecordId::NONE {
-        return Vec::new();
-    }
     let mut found = vec![record];
     let mut at = 0;
     while let Some(&next) = found.get(at) {

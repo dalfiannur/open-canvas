@@ -58,6 +58,10 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - `Delete` or `Backspace` deletes the selected layer with all it holds, and a group it leaves
   empty. Layers inside instances stay, and so does a component while instances outside what is
   deleted place it; the status line says why.
+- `Ctrl+D` duplicates the selected layer as it is now and selects the copy, which stands after it:
+  in the same place in its parent, in a grid in the first empty cell, and on the page itself to
+  its right. A copied component is one of its own, not published as the one it copies. Layers
+  inside instances, and frames holding slot content, are not duplicated.
 - Lays out auto layout again after an edit: hugging frames and groups, filling children, gaps,
   padding, alignment, spread spacing, wrapping, minimum and maximum sizes, and the constraints of
   what stands outside the flow. Texts are measured in the window's fonts.
@@ -98,6 +102,8 @@ property's value, so it also changes the other layers bound to it. As in Figma, 
 an instance cannot be moved, resized, or reordered by hand; where layout moves or resizes one,
 the instance saves that as its own layout.
 
+A copy's records are those of the layer it copies under new GUIDs.
+
 A deleted layer's records leave the file. Their bytes are kept while the window is open, so undo
 puts them back after a save too.
 
@@ -111,6 +117,8 @@ nothing is saved and the status line names the layer and the property.
 - A vector resized by hand is stroked centered on its shape, without its dashes and caps, until
   Figma or Open Canvas draws its outlines again. Resizing snaps to nothing, and a turned layer
   inside a group keeps its size as the group is resized.
+- Duplicating reads the page again, which takes about 0.15 s on a page of the Material 3 fixture
+  and 1.6 s on one of the Nuxt UI fixture in a release build.
 - Auto layout's baseline alignment stands as top alignment. Only what an edit changes is laid out: a
   frame the file has at a size its content does not give keeps it until something in it is edited.
 - A changed text is saved without its laid-out glyphs, so until Figma or Open Canvas lays it out,

@@ -46,7 +46,7 @@ const BEFORE: u8 = b'!' - 1;
 const AFTER: u8 = b'~' + 1;
 
 /// A string that sorts after `low` and before `high`, or after `low` alone.
-fn between(low: &[u8], mut high: Option<&[u8]>) -> Vec<u8> {
+pub(super) fn between(low: &[u8], mut high: Option<&[u8]>) -> Vec<u8> {
     let mut out = Vec::new();
     for digit in 0.. {
         let below = low.get(digit).copied().unwrap_or(BEFORE);

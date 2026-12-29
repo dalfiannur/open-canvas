@@ -4,7 +4,7 @@ use super::*;
 use crate::remove::Refusal;
 
 /// The names of the first page's layers, outermost first.
-fn names(document: &Document) -> Vec<String> {
+pub(super) fn names(document: &Document) -> Vec<String> {
     all(&document.pages[0].layers)
         .into_iter()
         .map(|layer| layer.name.clone())
@@ -12,7 +12,7 @@ fn names(document: &Document) -> Vec<String> {
 }
 
 /// A frame or group with layers of its own, in another, outside instances, that may be deleted.
-fn container(document: &Document, history: &History) -> (u32, u32) {
+pub(super) fn container(document: &Document, history: &History) -> (u32, u32) {
     let page = &document.pages[0];
     all(&page.layers)
         .into_iter()
@@ -28,14 +28,14 @@ fn container(document: &Document, history: &History) -> (u32, u32) {
         .unwrap()
 }
 
-fn saved(document: &mut Document) -> Document {
+pub(super) fn saved(document: &mut Document) -> Document {
     let file = document.encode().unwrap();
     let read = open(&file);
     document.rebase(file).unwrap();
     read
 }
 
-fn same(a: &Document, b: &Document) {
+pub(super) fn same(a: &Document, b: &Document) {
     assert_eq!(names(a), names(b));
     assert_eq!(differing(a, b), Vec::<u32>::new());
 }
@@ -96,4 +96,41 @@ fn what_an_instance_holds_and_a_component_in_use_stay() {
             )
     });
     assert!(used.is_some());
+}
+
+/// A page with a component that has instances, and a layer it holds.
+pub(super) fn in_a_used_component(document: &mut Document) -> (usize, u32) {
+    let history = History::default();
+    (1..document.pages.len())
+        .find_map(|position| {
+            document.load_page(position).unwrap();
+            let used = all(&document.pages[position].layers)
+                .into_iter()
+                .find(|layer| {
+                    !layer.in_instance
+                        && layer.kind == "Symbol"
+                        && !layer.children.is_empty()
+                        && matches!(
+                            document.removable(position, layer.id, &history),
+                            Err(Refusal::ComponentInUse(_))
+                        )
+                })?;
+            Some((position, used.children[0].id))
+        })
+        .unwrap()
+}
+
+#[test]
+fn a_deletion_in_a_component_with_instances_is_undone_after_saving() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let (position, inside) = in_a_used_component(&mut document);
+    let before = all(&document.pages[0].layers).len();
+
+    history.remove(&mut document.pages, position, inside, &mut Doubled);
+    saved(&mut document);
+    assert!(all(&document.pages[0].layers).len() < before);
+    history.undo(&mut document.pages).unwrap();
+    saved(&mut document);
+    assert_eq!(all(&document.pages[0].layers).len(), before);
 }

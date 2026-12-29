@@ -1,4 +1,4 @@
-//! Deleting the selected layer by key.
+//! Deleting and duplicating the selected layer by key.
 
 use super::*;
 
@@ -25,6 +25,36 @@ fn delete_takes_the_selection_out_and_undo_and_redo_bring_it_back_and_again() {
     redo(&mut rt);
     assert!(rt.state.current_page().unwrap().layer(id).is_none());
     assert_eq!(rt.state.selected, None);
+}
+
+#[test]
+fn ctrl_d_selects_a_copy_after_the_selection_that_moves_on_its_own() {
+    let mut rt = opened();
+    let id = layer_id(&rt.state, HEADLINE);
+    rt.state.select(Some(id));
+    let [x, y] = position(&rt.state, id);
+
+    shortcut(&mut rt, 'd', false);
+    let copy = rt.state.selected.unwrap();
+    assert_ne!(copy, id);
+    assert_eq!(layer(&rt.state, copy).name, layer(&rt.state, id).name);
+    assert!(rt.state.tree.is_selected(&copy.to_string()));
+    assert!(rt.state.unsaved);
+    // A layer on a frame stands where the one it copies does.
+    assert_near(position(&rt.state, copy), [x, y]);
+
+    // It is selected over its original, and a drag there moves it alone.
+    look_at(&mut rt, copy);
+    let from = middle_of(&rt, copy);
+    drag(&mut rt, from, [28.0, 0.0]);
+    assert_near(position(&rt.state, copy), [x + 7.0, y]);
+    assert_near(position(&rt.state, id), [x, y]);
+
+    undo(&mut rt);
+    undo(&mut rt);
+    assert!(rt.state.current_page().unwrap().layer(copy).is_none());
+    redo(&mut rt);
+    assert_eq!(rt.state.selected, Some(copy));
 }
 
 #[test]

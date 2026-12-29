@@ -37,7 +37,7 @@ pub(super) fn missing<'a>(layers: &'a [Layer], other: &[Layer]) -> Vec<&'a Layer
 }
 
 /// The file's message with more records.
-fn with_records(fig: &FigDocument, records: &[Vec<u8>]) -> Result<Vec<u8>, SaveError> {
+pub(super) fn with_records(fig: &FigDocument, records: &[Vec<u8>]) -> Result<Vec<u8>, SaveError> {
     let message = &fig.message;
     let array = fig.index.node_changes.range();
     let mut reader = Reader::at(message, array.start);
@@ -55,7 +55,7 @@ fn with_records(fig: &FigDocument, records: &[Vec<u8>]) -> Result<Vec<u8>, SaveE
 impl Document {
     /// The file with the records of the layers brought back since it left them out, to write the
     /// document's edits over; none where no layer is missing from it.
-    pub(super) fn restored(&mut self) -> Result<Option<(FigDocument, Images)>, SaveError> {
+    pub(crate) fn restored(&mut self) -> Result<Option<(FigDocument, Images)>, SaveError> {
         let mut restored: Option<(FigDocument, Images)> = None;
         if self.removed.is_empty() {
             return Ok(restored);

@@ -184,6 +184,35 @@ impl Editor {
         self.inspect();
     }
 
+    /// Puts a copy of the selected layer after it and selects the copy, or says why there is
+    /// none.
+    fn duplicate(&mut self, tx: &mut Tx) {
+        let (Some(document), Some(id)) = (&mut self.document, self.selected) else {
+            return;
+        };
+        let copy = match document.duplicate(self.page, id) {
+            Ok(copy) => copy,
+            Err(refusal) => {
+                self.notice = Some(refusal.to_string());
+                return;
+            }
+        };
+        let made = copy.id;
+        self.history.seal();
+        let mut measure = TextMeasure {
+            fonts: &self.web_fonts,
+        };
+        if !self
+            .history
+            .insert(&mut document.pages, self.page, id, copy, &mut measure)
+        {
+            return;
+        }
+        self.restructure();
+        self.select(Some(made));
+        layers::follow(&mut self.tree, Some(made), tx);
+    }
+
     /// Deletes the selected layer, or says why it cannot be.
     fn delete(&mut self, tx: &mut Tx) {
         let (Some(document), Some(id)) = (&mut self.document, self.selected) else {
@@ -203,13 +232,18 @@ impl Editor {
         {
             return;
         }
+        self.restructure();
+        self.select(None);
+        layers::follow(&mut self.tree, None, tx);
+    }
+
+    /// Shows the page again after a layer was added to it or taken out of it.
+    fn restructure(&mut self) {
         self.unsaved = true;
         self.drag = None;
         self.rasters.clear();
         self.reorder_tree();
         self.rebuild();
-        self.select(None);
-        layers::follow(&mut self.tree, None, tx);
     }
 
     /// Gives a layer of the shown page a property's value, as part of the history, and lays out
@@ -322,6 +356,7 @@ impl Editor {
             Key::Command('s' | 'S') if event.mods.shift => self.save_as(tx),
             Key::Command('s') => self.save(),
             Key::Command('z' | 'Z') if event.mods.shift => self.travel(History::redo, tx),
+            Key::Command('d') => self.duplicate(tx),
             Key::Command('y') => self.travel(History::redo, tx),
             Key::Command('z') => self.travel(History::undo, tx),
             Key::Command('=' | '+') => self.zoom_about_center(ZOOM_STEP),

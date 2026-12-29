@@ -3,6 +3,7 @@
 //! file stays as its bytes.
 
 mod archive;
+mod copy;
 mod fields;
 mod order;
 mod patch;
@@ -115,7 +116,12 @@ impl Changed {
     }
 }
 
+/// Whether a layer's own children come in the same order. Those of an instance are the
+/// component's, which a copy or a deletion there changes in the file before the instance here.
 fn same_order(layer: &Layer, other: &Layer) -> bool {
+    if layer.in_instance || layer.kind == "Instance" {
+        return true;
+    }
     let ids = |layer: &Layer| {
         layer
             .children
@@ -208,7 +214,7 @@ impl Document {
         if !unwritable.is_empty() {
             return Err(SaveError::Unwritable(unwritable));
         }
-        if changed.is_empty() {
+        if changed.is_empty() && !self.grown {
             return Ok(images.file().to_vec());
         }
         let file = archive::with_message(images.file(), &patch.message()?)?;
@@ -282,6 +288,7 @@ impl Document {
     pub fn rebase(&mut self, file: Vec<u8>) -> Result<(), LoadError> {
         self.fig = FigDocument::open(&file)?;
         self.images = self.images.over(file);
+        self.grown = false;
         for position in 0..self.pages.len() {
             if self.pages[position].ids().is_some() {
                 self.read_page(position)?;

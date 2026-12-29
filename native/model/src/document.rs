@@ -11,7 +11,6 @@ use std::{
 use open_pencil_fig::{
     Document as FigDocument,
     expand::{OccurrenceFlags, OccurrenceId},
-    index::RecordId,
     model::{Matrix, NodeChange, NodeType, StrokeAlign, Vector},
 };
 
@@ -127,8 +126,8 @@ pub enum StrokeSide {
 
 #[derive(Debug, Clone)]
 pub struct Layer {
-    /// The record the layer is read from.
-    pub(crate) record: RecordId,
+    /// The GUID of the record the layer is read from.
+    pub(crate) guid: u64,
     /// Unique in its document: the key for selection and for the tree's rows.
     pub id: u32,
     pub name: String,
@@ -206,7 +205,7 @@ impl Layer {
     #[cfg(test)]
     pub(crate) fn for_test(id: u32) -> Self {
         Self {
-            record: RecordId::NONE,
+            guid: 0,
             id,
             name: String::new(),
             kind: "FRAME".into(),
@@ -282,6 +281,10 @@ impl Page {
         self.ids.as_ref()
     }
 
+    pub(crate) fn ids_mut(&mut self) -> Option<&mut LayerIds> {
+        self.ids.as_mut()
+    }
+
     #[must_use]
     pub fn layer(&self, id: u32) -> Option<&Layer> {
         self.layers.iter().find_map(|layer| layer.find(id))
@@ -355,6 +358,10 @@ pub struct Document {
     /// The records of the layers saving has left out of the file, by layer id, which an undo
     /// puts back.
     pub(crate) removed: HashMap<u32, Vec<Vec<u8>>>,
+    /// Whether records were added to `fig` that the file in `images` does not have.
+    pub(crate) grown: bool,
+    /// The session of the GUIDs given to copies, and how many it has given.
+    pub(crate) minted: Option<(u32, u32)>,
 }
 
 /// The file the document is opened from, and its images, decoded when a layer first shows them.
@@ -453,6 +460,8 @@ impl Document {
                 decoded: HashMap::new(),
             },
             removed: HashMap::new(),
+            grown: false,
+            minted: None,
         })
     }
 
@@ -598,7 +607,7 @@ impl Reading<'_, '_> {
             .map(|child| self.layer(child, below_instance, key))
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
         let mut layer = read_layer(self.fig, &fields, id, children);
-        layer.record = record;
+        layer.guid = self.fig.index.records[record].guid;
         layer.in_instance = in_instance;
         let (fig, images) = (self.fig, &mut *self.images);
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
@@ -715,7 +724,7 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
     #[expect(clippy::cast_possible_truncation, reason = "opacity is 0..=1")]
     Layer {
         // Set by `Reading::layer`, which knows the occurrence.
-        record: RecordId::NONE,
+        guid: 0,
         id,
         name: fields.name().cloned().unwrap_or_default(),
         kind: kind

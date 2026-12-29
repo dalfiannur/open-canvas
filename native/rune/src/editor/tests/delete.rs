@@ -9,22 +9,22 @@ fn delete_takes_the_selection_out_and_undo_and_redo_bring_it_back_and_again() {
     look_at(&mut rt, id);
     let at = middle_of(&rt, id);
     click(&mut rt, at);
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
 
     press(&mut rt, Key::Delete);
     assert!(rt.state.current_page().unwrap().layer(id).is_none());
-    assert_eq!(rt.state.selected, None);
+    assert_eq!(rt.state.selected(), None);
     assert!(rt.state.tree.get_mut(&id.to_string()).is_none());
     assert!(rt.state.unsaved);
 
     undo(&mut rt);
     assert!(rt.state.current_page().unwrap().layer(id).is_some());
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
     assert!(rt.state.tree.is_selected(&id.to_string()));
 
     redo(&mut rt);
     assert!(rt.state.current_page().unwrap().layer(id).is_none());
-    assert_eq!(rt.state.selected, None);
+    assert_eq!(rt.state.selected(), None);
 }
 
 #[test]
@@ -35,7 +35,7 @@ fn ctrl_d_selects_a_copy_after_the_selection_that_moves_on_its_own() {
     let [x, y] = position(&rt.state, id);
 
     shortcut(&mut rt, 'd', false);
-    let copy = rt.state.selected.unwrap();
+    let copy = rt.state.selected().unwrap();
     assert_ne!(copy, id);
     assert_eq!(layer(&rt.state, copy).name, layer(&rt.state, id).name);
     assert!(rt.state.tree.is_selected(&copy.to_string()));
@@ -54,7 +54,7 @@ fn ctrl_d_selects_a_copy_after_the_selection_that_moves_on_its_own() {
     undo(&mut rt);
     assert!(rt.state.current_page().unwrap().layer(copy).is_none());
     redo(&mut rt);
-    assert_eq!(rt.state.selected, Some(copy));
+    assert_eq!(rt.state.selected(), Some(copy));
 }
 
 #[test]

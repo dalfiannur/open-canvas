@@ -44,9 +44,13 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Masks the layers above an alpha or outline mask, and composites every blend mode of paints and
   layers: Multiply, Screen, Lighten, and Linear dodge by the GPU's blend functions, the rest by a
   shader reading what lies under, with the W3C formulas.
-- Pans with the wheel, middle drag, space and drag, or a drag on empty canvas; zooms with `Ctrl`
+- Pans with the wheel, middle drag, or space and drag; zooms with `Ctrl`
   and the wheel, a pinch, or `Ctrl` with `+` and `-`.
 - `Ctrl+0` zooms to 100% and `Shift+1` fits the page.
+- Selects several layers with `Shift` and click, with `Ctrl` or `Shift` in the tree, or with a box
+  dragged from empty canvas or the bare part of a frame of the page, which takes what it crosses.
+  `Ctrl+A` takes every layer beside the selected one. Several are moved, deleted, and duplicated
+  at once, as one undo step; those auto layout places are moved one at a time.
 - Selects by click and moves a layer by dragging it; `Escape` clears the selection. A drag from
   inside the selected layer moves it, whatever of its own lies under the pointer, so one picked in
   the tree moves from anywhere in it; a click there still picks the layer under the pointer.

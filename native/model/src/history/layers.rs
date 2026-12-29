@@ -36,6 +36,8 @@ impl History {
             layer,
             value: Property::Removed(slot),
             follows,
+            also: Vec::new(),
+            joined: false,
         });
         // Nothing joins a removal.
         self.open = false;
@@ -48,7 +50,10 @@ impl History {
         self.done
             .iter()
             .chain(&self.undone)
-            .filter_map(|step| match &step.value {
+            .flat_map(|step| {
+                std::iter::once(&step.value).chain(step.follows.iter().map(|(_, value)| value))
+            })
+            .filter_map(|value| match value {
                 Property::Removed(slot) => slot.held(),
                 _ => None,
             })
@@ -84,6 +89,8 @@ impl History {
             layer: id,
             value: Property::Removed(Slot::default()),
             follows,
+            also: Vec::new(),
+            joined: false,
         });
         self.open = false;
         true

@@ -60,7 +60,7 @@ fn a_dragged_corner_and_side_resize_the_selection_in_steps_that_undo() {
     assert_near(bounds(&rt.state, id), grown);
     undo(&mut rt);
     assert_near(bounds(&rt.state, id), [x, y, width, height]);
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
 }
 
 #[test]
@@ -110,5 +110,5 @@ fn a_press_on_a_handle_that_stays_put_moves_nothing_and_shows_its_cursor() {
 
     click(&mut rt, [x, y]);
     assert_near(bounds(&rt.state, id), before);
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
 }

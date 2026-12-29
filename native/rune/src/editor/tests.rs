@@ -13,6 +13,7 @@ use crate::{WINDOW, app};
 mod delete;
 mod layout;
 mod resize;
+mod select;
 
 const FIXTURE: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -156,11 +157,11 @@ fn a_press_on_a_layer_selects_it_on_the_canvas_and_in_the_tree() {
     let id = layer_id(&rt.state, HEADLINE);
     let at = middle_of(&rt, id);
     click(&mut rt, at);
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
     assert!(rt.state.tree.is_selected(&id.to_string()));
 
     press(&mut rt, Key::Escape);
-    assert_eq!(rt.state.selected, None);
+    assert_eq!(rt.state.selected(), None);
     assert!(!rt.state.tree.is_selected(&id.to_string()));
 }
 
@@ -182,21 +183,8 @@ fn a_press_that_barely_travels_moves_nothing() {
     let before = position(&rt.state, id);
     let at = middle_of(&rt, id);
     drag(&mut rt, at, [2.0, 1.0]);
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
     assert_near(position(&rt.state, id), before);
-}
-
-#[test]
-fn a_drag_off_every_layer_pans_the_view() {
-    let mut rt = opened();
-    let [left, top] = canvas_corner(&rt);
-    let [x, y] = rt.state.view.pan;
-    drag(&mut rt, [left + 5.0, top + 5.0], [30.0, 10.0]);
-    assert_eq!(rt.state.selected, None);
-    assert_near(
-        rt.state.view.pan.map(f64::from),
-        [f64::from(x + 30.0), f64::from(y + 10.0)],
-    );
 }
 
 #[test]
@@ -209,7 +197,7 @@ fn a_drag_with_space_held_pans_over_a_layer() {
     let space = Key::Text(" ".to_owned());
     press(&mut rt, space.clone());
     drag(&mut rt, at, [30.0, 10.0]);
-    assert_eq!(rt.state.selected, None);
+    assert_eq!(rt.state.selected(), None);
     assert_near(position(&rt.state, id), before);
     assert_near(
         rt.state.view.pan.map(f64::from),
@@ -222,7 +210,7 @@ fn a_drag_with_space_held_pans_over_a_layer() {
     });
     let at = middle_of(&rt, id);
     click(&mut rt, at);
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
 }
 
 #[test]
@@ -273,7 +261,7 @@ fn unchecking_visible_hides_the_layer() {
     assert!(!layer(&rt.state, id).visible);
     // The press passes through to what is under it.
     click(&mut rt, at);
-    assert_ne!(rt.state.selected, Some(id));
+    assert_ne!(rt.state.selected(), Some(id));
 }
 
 #[test]
@@ -381,7 +369,7 @@ fn undo_goes_back_to_the_page_of_the_edit_and_selects_the_layer() {
     press(&mut rt, Key::PageDown);
     assert_eq!(rt.state.page, 1);
     undo(&mut rt);
-    assert_eq!((rt.state.page, rt.state.selected), (0, Some(id)));
+    assert_eq!((rt.state.page, rt.state.selected()), (0, Some(id)));
     assert_near(position(&rt.state, id), start);
 }
 
@@ -484,7 +472,7 @@ fn a_layer_inside_an_instance_stays_where_its_component_puts_it() {
     let before = position(&rt.state, inside);
     let at = middle_of(&rt, inside);
     drag(&mut rt, at, [40.0, 20.0]);
-    assert_eq!(rt.state.selected, Some(inside));
+    assert_eq!(rt.state.selected(), Some(inside));
     assert_near(position(&rt.state, inside), before);
     assert!(!rt.state.unsaved);
 }
@@ -586,7 +574,7 @@ fn page_keys_change_pages_and_drop_the_selection() {
     let at = middle_of(&rt, id);
     click(&mut rt, at);
     press(&mut rt, Key::PageDown);
-    assert_eq!((rt.state.page, rt.state.selected), (1, None));
+    assert_eq!((rt.state.page, rt.state.selected()), (1, None));
     press(&mut rt, Key::PageUp);
     assert_eq!(rt.state.page, 0);
 }

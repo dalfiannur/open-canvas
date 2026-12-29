@@ -1,7 +1,10 @@
 //! The left panel: the document's pages, and the shown page's layers as a tree with a checkbox
 //! for each one's visibility.
 
-use open_pencil_native_model::document::{Layer, Page};
+use open_pencil_native_model::{
+    document::{Layer, Page},
+    view::outermost,
+};
 use rune::{El, ScrollSpec, TextStyle, Tx, col, el, row, text};
 use rune_kit_core::{Kit, Tree, TreeItem, TreeModel};
 
@@ -26,7 +29,7 @@ impl Node {
 }
 
 pub(super) fn empty() -> TreeModel<Node> {
-    TreeModel::new().key("layers")
+    TreeModel::new().key("layers").multi_select(true)
 }
 
 /// The page's layers, the topmost first, as the tree shows them.
@@ -87,15 +90,19 @@ pub(super) fn refresh_all(tree: &mut TreeModel<Node>, layers: &[Layer]) {
     }
 }
 
-/// Shows the canvas's selection in the tree, opening what holds it and scrolling to it.
-pub(super) fn follow(tree: &mut TreeModel<Node>, id: Option<u32>, tx: &mut Tx) {
-    match id {
-        Some(id) => {
-            let key = id.to_string();
-            tree.select(&key);
-            tree.reveal(&key, tx);
-        }
-        None => tree.clear_selection(),
+/// Shows the canvas's selection in the tree, opening what holds it and scrolling to one alone.
+pub(super) fn follow(tree: &mut TreeModel<Node>, ids: &[u32], tx: &mut Tx) {
+    if let [id] = ids {
+        let key = id.to_string();
+        tree.select(&key);
+        tree.reveal(&key, tx);
+        return;
+    }
+    tree.clear_selection();
+    for id in ids {
+        let key = id.to_string();
+        tree.expand_to(&key);
+        tree.set_selected(&key, true);
     }
 }
 
@@ -163,10 +170,17 @@ pub(super) fn panel(editor: &Editor) -> El {
             }
         },
     )
-    .on_select(|editor: &mut Editor, key, _| {
-        if let Some(id) = editor.tree.get(key).map(|node| node.id) {
-            editor.select(Some(id));
-        }
+    // The tree has taken the click in, with its modifiers, by now.
+    .on_select(|editor: &mut Editor, _, _| {
+        let ids: Vec<u32> = editor
+            .tree
+            .selected()
+            .filter_map(|key| editor.tree.get(key).map(|node| node.id))
+            .collect();
+        let ids = editor
+            .current_page()
+            .map_or_else(Vec::new, |page| outermost(page, &ids));
+        editor.choose(ids);
     })
     .scroll_bar(true)
     .build(editor, kit);

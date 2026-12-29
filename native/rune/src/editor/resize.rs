@@ -30,7 +30,7 @@ impl Editor {
     /// The selected layer, its place on the page, and its place on the canvas, where it can be
     /// resized.
     fn resizable(&self) -> Option<(&Layer, Affine, Affine)> {
-        let (layer, world) = self.current_page()?.with_world(self.selected?)?;
+        let (layer, world) = self.current_page()?.with_world(self.selected()?)?;
         let on_canvas = self.view.transform([0.0, 0.0]).then_after(&world);
         layer.resizable().then_some((layer, world, on_canvas))
     }

@@ -91,7 +91,7 @@ impl Editor {
         let Some(property) = self.selected_layer().map(property) else {
             return;
         };
-        if let Some(id) = self.selected
+        if let Some(id) = self.selected()
             && self.record(id, &property)
         {
             self.refresh(id);
@@ -172,7 +172,7 @@ fn geometry(editor: &Editor) -> El {
     let placed = fixed
         || editor
             .current_page()
-            .zip(editor.selected)
+            .zip(editor.selected())
             .is_some_and(|(page, id)| flow_of(page, id).is_some());
     let x = number("X", &fields.x)
         .disabled(placed)
@@ -425,6 +425,10 @@ pub(super) fn panel(editor: &Editor) -> El {
             editor,
             layer,
             col().key(layer.id.to_string()).w_full().gap(6.0),
+        )),
+        None if editor.selection.len() > 1 => panel.child(label(
+            format!("{} layers selected.", editor.selection.len()),
+            kit,
         )),
         None => panel.child(label("Select a layer.", kit)),
     }

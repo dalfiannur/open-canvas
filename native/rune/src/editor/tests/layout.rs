@@ -19,7 +19,7 @@ fn placed(editor: &Editor, wanted: impl Fn(&Layer, &Layer) -> bool) -> (u32, u32
     walk(&editor.current_page().unwrap().layers, &wanted).unwrap()
 }
 
-fn order(editor: &Editor, parent: u32) -> Vec<u32> {
+pub(super) fn order(editor: &Editor, parent: u32) -> Vec<u32> {
     layer(editor, parent)
         .children
         .iter()
@@ -60,7 +60,7 @@ fn a_drag_in_auto_layout_changes_the_layers_turn_and_not_its_place_alone() {
     let after = order(&rt.state, parent);
     assert_eq!(after.last(), Some(&id), "{before:?} {after:?}");
     assert!(position(&rt.state, id)[0] > start[0]);
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
     assert!(rt.state.tree.is_selected(&id.to_string()));
 
     undo(&mut rt);
@@ -101,12 +101,12 @@ fn a_selected_layer_is_dragged_by_its_content_and_a_click_still_picks_what_is_un
     let to = middle_of(&rt, *before.last().unwrap());
     drag(&mut rt, from, [to[0] - from[0] + 8.0, 0.0]);
     assert_eq!(order(&rt.state, parent).last(), Some(&id));
-    assert_eq!(rt.state.selected, Some(id));
+    assert_eq!(rt.state.selected(), Some(id));
     assert_near(position(&rt.state, content), inner);
 
     let at = middle_of(&rt, id);
     click(&mut rt, at);
-    assert_eq!(rt.state.selected, Some(content));
+    assert_eq!(rt.state.selected(), Some(content));
     assert!(rt.state.tree.is_selected(&content.to_string()));
 }
 

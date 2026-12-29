@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use open_pencil_fig::index::RecordFlags;
 
 use crate::{
-    document::{Document, Layer, read_layers},
+    document::{Document, Layer, Page, read_layers},
     layout::{Cell, Stack},
     remove::{Refusal, records_under},
 };
@@ -15,20 +15,34 @@ use crate::{
 const APART: f64 = 40.0;
 
 impl Document {
-    /// A copy of a layer of a page, ready to stand after it: in the same place in its parent, or
-    /// beside it on the page itself, and in a grid in the first cell left empty.
+    /// A copy of a layer of a page: [`Document::duplicate_all`] of one.
     ///
     /// # Errors
     /// Why the layer cannot be copied.
     pub fn duplicate(&mut self, page: usize, id: u32) -> Result<Layer, Refusal> {
+        self.duplicate_all(page, &[id])?
+            .pop()
+            .map(|(_, copy)| copy)
+            .ok_or_else(missing_layer)
+    }
+
+    /// Copies of layers of a page, none held by another, each with the layer it is ready to
+    /// stand after: in the same place in its parent, or beside those copied from the page
+    /// itself, and in a grid in the first cell left empty. None is made where one cannot be.
+    ///
+    /// # Errors
+    /// Why a layer cannot be copied.
+    pub fn duplicate_all(
+        &mut self,
+        page: usize,
+        ids: &[u32],
+    ) -> Result<Vec<(u32, Layer)>, Refusal> {
         let failed = |error: &dyn std::fmt::Display| Refusal::Failed(error.to_string());
-        let layer = self
-            .pages
-            .get(page)
-            .and_then(|page| page.layer(id))
-            .ok_or(Refusal::Failed("there is no such layer".into()))?;
-        if layer.in_instance {
-            return Err(Refusal::InsideInstance);
+        let shown = self.pages.get(page).ok_or_else(missing_layer)?;
+        for &id in ids {
+            if shown.layer(id).ok_or_else(missing_layer)?.in_instance {
+                return Err(Refusal::InsideInstance);
+            }
         }
         // Layers an undo brought back since a save are copied from the file too.
         if let Some((fig, images)) = self.restored().map_err(|error| failed(&error))? {
@@ -37,47 +51,80 @@ impl Document {
             self.grown = true;
         }
         let shown = &self.pages[page];
-        let source = shown
-            .layer(id)
-            .ok_or(Refusal::Failed("there is no such layer".into()))?;
         let index = &self.fig.index;
-        let record = index
-            .find(source.guid)
-            .ok_or(Refusal::Failed("the file has no such layer".into()))?;
-        let slotted = records_under(index, record).iter().any(|&record| {
-            index.records[record]
-                .flags
-                .contains(RecordFlags::SLOT_CONTENT)
-        });
-        if slotted {
-            return Err(Refusal::SlotContent(source.name.clone()));
-        }
-        let mut copy = source.clone();
-        if let Some(parent) = shown.parent_of(id) {
-            if let (Some(stack), Some(cell)) = (parent.stack.as_deref(), copy.place.cell) {
-                copy.place.cell = Some(free_cell(parent, stack).map_or(cell, |free| Cell {
-                    row: free[0],
-                    column: free[1],
-                    ..cell
-                }));
+        // Copies of layers of the page itself stand together, right of all they copy.
+        let apart = apart(shown, ids);
+        let mut taken = Vec::new();
+        let mut copies = Vec::with_capacity(ids.len());
+        for &id in ids {
+            let source = shown.layer(id).ok_or_else(missing_layer)?;
+            let record = index
+                .find(source.guid)
+                .ok_or(Refusal::Failed("the file has no such layer".into()))?;
+            let slotted = records_under(index, record).iter().any(|&record| {
+                index.records[record]
+                    .flags
+                    .contains(RecordFlags::SLOT_CONTENT)
+            });
+            if slotted {
+                return Err(Refusal::SlotContent(source.name.clone()));
             }
-        } else {
-            copy.transform.tx += copy.size[0] + APART;
+            let mut copy = source.clone();
+            if let Some(parent) = shown.parent_of(id) {
+                if let (Some(stack), Some(cell)) = (parent.stack.as_deref(), copy.place.cell)
+                    && let Some([row, column]) = free_cell(parent, stack, &taken)
+                {
+                    taken.push([parent.id.into(), row, column]);
+                    copy.place.cell = Some(Cell {
+                        row,
+                        column,
+                        ..cell
+                    });
+                }
+            } else {
+                copy.transform.tx += apart;
+            }
+            copies.push((id, record, copy));
         }
-        let guids = self.copy_records(record).map_err(|error| failed(&error))?;
-        let root = guids[&copy.guid];
+        let mut guids = Vec::with_capacity(copies.len());
+        for &(_, record, _) in &copies {
+            guids.push(self.copy_records(record).map_err(|error| failed(&error))?);
+        }
         let ids = self.pages[page]
             .ids_mut()
             .ok_or(Refusal::Failed("the page is not read".into()))?;
         let (read, _) = read_layers(&self.fig, &mut self.images, page, ids, &mut self.next_id)
             .map_err(|error| failed(&error))?
             .ok_or(Refusal::Failed("the page cannot be read".into()))?;
-        read.iter()
-            .find_map(|layer| placed(layer, root))
-            .and_then(|read| take_ids(&mut copy, read, &guids))
-            .ok_or(Refusal::Failed("the copy cannot be read back".into()))?;
-        Ok(copy)
+        copies
+            .into_iter()
+            .zip(guids)
+            .map(|((id, _, mut copy), guids)| {
+                let root = guids[&copy.guid];
+                read.iter()
+                    .find_map(|layer| placed(layer, root))
+                    .and_then(|read| take_ids(&mut copy, read, &guids))
+                    .ok_or(Refusal::Failed("the copy cannot be read back".into()))?;
+                Ok((id, copy))
+            })
+            .collect()
     }
+}
+
+fn missing_layer() -> Refusal {
+    Refusal::Failed("there is no such layer".into())
+}
+
+/// How far right the copies of the layers of `ids` that the page itself holds stand from them.
+fn apart(page: &Page, ids: &[u32]) -> f64 {
+    let (left, right) = ids
+        .iter()
+        .filter_map(|&id| page.layers.iter().find(|layer| layer.id == id))
+        .fold((f64::MAX, f64::MIN), |(left, right), layer| {
+            let at = layer.transform.tx;
+            (left.min(at), right.max(at + layer.size[0]))
+        });
+    (right - left).max(0.0) + APART
 }
 
 /// The layer of this GUID, outside instances.
@@ -106,8 +153,9 @@ fn take_ids(layer: &mut Layer, read: &Layer, guids: &HashMap<u64, u64>) -> Optio
     Some(())
 }
 
-/// The first cell of a grid, row by row, that no child of its flow covers.
-fn free_cell(grid: &Layer, stack: &Stack) -> Option<[u64; 2]> {
+/// The first cell of a grid, row by row, that no child of its flow covers and no copy has
+/// `claimed`, as the grid's id and the cell's row and column.
+fn free_cell(grid: &Layer, stack: &Stack, claimed: &[[u64; 3]]) -> Option<[u64; 2]> {
     let taken: Vec<[usize; 4]> = grid
         .children
         .iter()
@@ -128,11 +176,12 @@ fn free_cell(grid: &Layer, stack: &Stack) -> Option<[u64; 2]> {
             .columns
             .iter()
             .enumerate()
-            .find(|&(column, _)| {
-                !taken.iter().any(|&[top, left, tall, wide]| {
-                    (top..top + tall.max(1)).contains(&row)
-                        && (left..left + wide.max(1)).contains(&column)
-                })
+            .find(|&(column, along)| {
+                !claimed.contains(&[grid.id.into(), over.id, along.id])
+                    && !taken.iter().any(|&[top, left, tall, wide]| {
+                        (top..top + tall.max(1)).contains(&row)
+                            && (left..left + wide.max(1)).contains(&column)
+                    })
             })
             .map(|(_, along)| [over.id, along.id])
     })

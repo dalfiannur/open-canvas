@@ -2,6 +2,7 @@
 //! auto layout changes to follow it.
 
 mod layers;
+mod together;
 
 use std::mem::{discriminant, swap};
 
@@ -232,8 +233,13 @@ struct Step {
     page: usize,
     layer: u32,
     value: Property,
-    /// What layout changed because of it, as it was before.
+    /// What layout changed because of it, as it was before; in a step of several edits, the
+    /// later ones too.
     follows: Vec<(u32, Property)>,
+    /// The other layers a step of several edits was asked to change.
+    also: Vec<u32>,
+    /// Whether the step is one of [`History::join`].
+    joined: bool,
 }
 
 /// Whether a new value of a layer's property can change how layers are laid out.
@@ -273,6 +279,8 @@ pub struct History {
     undone: Vec<Step>,
     /// Whether the next edit may join the last step.
     open: bool,
+    /// The layers of the step last taken back or made again.
+    travelled: Vec<u32>,
 }
 
 impl History {
@@ -374,6 +382,8 @@ impl History {
                     layer,
                     value: before,
                     follows,
+                    also: Vec::new(),
+                    joined: false,
                 });
                 self.open = true;
             }
@@ -384,9 +394,11 @@ impl History {
     /// Whether the last step changed layers besides the one edited.
     #[must_use]
     pub fn followed(&self) -> bool {
-        self.done
-            .last()
-            .is_some_and(|step| !step.follows.is_empty())
+        self.done.last().is_some_and(|step| {
+            step.follows
+                .iter()
+                .any(|(_, follow)| matches!(follow, Property::Size(_) | Property::Bounds { .. }))
+        })
     }
 
     /// Whether the step last made or taken back changed which layers there are, or their order.
@@ -395,7 +407,10 @@ impl History {
         [self.done.last(), self.undone.last()]
             .into_iter()
             .flatten()
-            .any(|step| matches!(step.value, Property::Order(_) | Property::Removed(_)))
+            .flat_map(|step| {
+                std::iter::once(&step.value).chain(step.follows.iter().map(|(_, value)| value))
+            })
+            .any(|value| matches!(value, Property::Order(_) | Property::Removed(_)))
     }
 
     /// Ends the last step: the next edit starts another.
@@ -406,13 +421,25 @@ impl History {
     /// Takes back the last step, and names the page and layer it changed.
     pub fn undo(&mut self, pages: &mut [Page]) -> Option<(usize, u32)> {
         self.seal();
-        travel(&mut self.done, &mut self.undone, pages, false)
+        let at = travel(&mut self.done, &mut self.undone, pages, false)?;
+        Self::travel_over(&mut self.travelled, self.undone.last());
+        Some(at)
     }
 
     /// Makes the last step taken back again, and names the page and layer it changed.
     pub fn redo(&mut self, pages: &mut [Page]) -> Option<(usize, u32)> {
         self.seal();
-        travel(&mut self.undone, &mut self.done, pages, true)
+        let at = travel(&mut self.undone, &mut self.done, pages, true)?;
+        Self::travel_over(&mut self.travelled, self.done.last());
+        Some(at)
+    }
+
+    fn travel_over(travelled: &mut Vec<u32>, step: Option<&Step>) {
+        travelled.clear();
+        if let Some(step) = step {
+            travelled.push(step.layer);
+            travelled.extend(&step.also);
+        }
     }
 }
 

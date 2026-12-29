@@ -86,6 +86,82 @@ pub fn corners(layer: &Layer, world: &Affine) -> [(f64, f64); 4] {
     [(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)].map(|(x, y)| world.apply(x, y))
 }
 
+/// The layers of `ids` that no other of them holds, each once, in the order given.
+#[must_use]
+pub fn outermost(page: &Page, ids: &[u32]) -> Vec<u32> {
+    let mut found = Vec::with_capacity(ids.len());
+    for &id in ids {
+        let held = ids.iter().any(|&other| {
+            other != id
+                && page
+                    .layer(other)
+                    .is_some_and(|layer| layer.find(id).is_some())
+        });
+        if !held && !found.contains(&id) {
+            found.push(id);
+        }
+    }
+    found
+}
+
+/// The layers a marquee over `[left, top, right, bottom]` of page space takes: those the box
+/// crosses of the frame `within`, or of the page itself. A layer of the page that holds others
+/// is taken whole only where the box holds all of it, and else what of it the box crosses.
+#[must_use]
+pub fn marquee(page: &Page, area: [f64; 4], within: Option<u32>) -> Vec<u32> {
+    fn bounds(layer: &Layer, world: &Affine) -> [f64; 4] {
+        let points = corners(layer, world);
+        let least = |of: fn((f64, f64)) -> f64| points.map(of).into_iter().fold(f64::MAX, f64::min);
+        let most = |of: fn((f64, f64)) -> f64| points.map(of).into_iter().fold(f64::MIN, f64::max);
+        [least(|p| p.0), least(|p| p.1), most(|p| p.0), most(|p| p.1)]
+    }
+    let [left, top, right, bottom] = area;
+    let crosses = |[l, t, r, b]: [f64; 4], [left, top, right, bottom]: [f64; 4]| {
+        l <= right && r >= left && t <= bottom && b >= top
+    };
+    let holds = |[l, t, r, b]: [f64; 4]| l >= left && r <= right && t >= top && b <= bottom;
+    // What of the area shows a frame's children.
+    let shown = |frame: &Layer, world: &Affine| {
+        if !frame.clips {
+            return area;
+        }
+        let [l, t, r, b] = bounds(frame, world);
+        [left.max(l), top.max(t), right.min(r), bottom.min(b)]
+    };
+    let crossed = |layers: &[Layer], parent: &Affine, area: [f64; 4]| {
+        if area[0] > area[2] || area[1] > area[3] {
+            return Vec::new();
+        }
+        layers
+            .iter()
+            .filter(|layer| layer.visible)
+            .filter(|layer| crosses(bounds(layer, &parent.then_after(&layer.transform)), area))
+            .map(|layer| layer.id)
+            .collect::<Vec<_>>()
+    };
+    if let Some(frame) = within {
+        return page
+            .with_world(frame)
+            .map_or_else(Vec::new, |(frame, world)| {
+                crossed(&frame.children, &world, shown(frame, &world))
+            });
+    }
+    let mut found = Vec::new();
+    for layer in page.layers.iter().filter(|layer| layer.visible) {
+        let world = layer.transform;
+        let around = bounds(layer, &world);
+        if !crosses(around, area) {
+            continue;
+        }
+        if layer.children.is_empty() || layer.fits_children || holds(around) {
+            found.push(layer.id);
+        } else {
+            found.extend(crossed(&layer.children, &world, shown(layer, &world)));
+        }
+    }
+    found
+}
+
 /// The topmost layer whose box holds the page point, searching deepest first; none off every
 /// layer.
 #[must_use]
@@ -96,17 +172,18 @@ pub fn hit_test(page: &Page, [x, y]: [f64; 2]) -> Option<u32> {
                 continue;
             }
             let world = parent.then_after(&layer.transform);
+            let inside = world.inverse().is_some_and(|inverse| {
+                let (lx, ly) = inverse.apply(x, y);
+                (0.0..=layer.size[0]).contains(&lx) && (0.0..=layer.size[1]).contains(&ly)
+            });
+            // A frame that clips shows nothing of its children past its own box.
+            if layer.clips && !inside {
+                continue;
+            }
             if let Some(found) = walk(&layer.children, &world, x, y) {
                 return Some(found);
             }
-            let Some(inverse) = world.inverse() else {
-                continue;
-            };
-            let (lx, ly) = inverse.apply(x, y);
-            if has_body(layer)
-                && (0.0..=layer.size[0]).contains(&lx)
-                && (0.0..=layer.size[1]).contains(&ly)
-            {
+            if has_body(layer) && inside {
                 return Some(layer.id);
             }
         }
@@ -231,6 +308,34 @@ mod tests {
         assert!(drags_selection(&page, 1, None, [180.0, 180.0]));
         page.layers[0].children[0].visible = false;
         assert!(!drags(&page, [180.0, 180.0]));
+    }
+
+    #[test]
+    fn a_marquee_takes_what_it_crosses_and_a_frame_whole_only_when_it_holds_it() {
+        let inside = rectangle(2, 10.0, 10.0, 20.0, vec![]);
+        let farther = rectangle(3, 60.0, 60.0, 20.0, vec![]);
+        let frame = rectangle(1, 0.0, 0.0, 100.0, vec![inside, farther]);
+        let beside = rectangle(4, 120.0, 0.0, 20.0, vec![]);
+        let page = Page::for_test(vec![frame, beside]);
+
+        assert_eq!(marquee(&page, [-5.0, -5.0, 15.0, 15.0], None), [2]);
+        assert_eq!(marquee(&page, [-5.0, -5.0, 130.0, 105.0], None), [1, 4]);
+        assert_eq!(marquee(&page, [25.0, 25.0, 65.0, 65.0], Some(1)), [2, 3]);
+        assert_eq!(marquee(&page, [105.0, 50.0, 110.0, 60.0], None), [0u32; 0]);
+        assert_eq!(outermost(&page, &[2, 1, 4, 4]), [1, 4]);
+    }
+
+    #[test]
+    fn what_a_frame_clips_away_is_not_picked_or_marqueed() {
+        let beyond = rectangle(2, 90.0, 10.0, 40.0, vec![]);
+        let mut frame = rectangle(1, 0.0, 0.0, 100.0, vec![beyond]);
+        frame.clips = true;
+        let page = Page::for_test(vec![frame]);
+
+        assert_eq!(hit_test(&page, [95.0, 20.0]), Some(2));
+        assert_eq!(hit_test(&page, [120.0, 20.0]), None);
+        assert_eq!(marquee(&page, [110.0, 0.0, 140.0, 60.0], None), [0u32; 0]);
+        assert_eq!(marquee(&page, [95.0, 0.0, 140.0, 60.0], None), [2]);
     }
 
     #[test]

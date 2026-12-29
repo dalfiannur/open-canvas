@@ -18,7 +18,7 @@ use std::{
 use open_pencil_native_model::{
     document::{Document, Layer, Page},
     history::{History, Property},
-    view::View,
+    view::{View, outermost},
 };
 use rune::{
     Color, Cursor, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextStyle, Tx, Waker, col, el,
@@ -45,7 +45,8 @@ pub struct Editor {
     document: Option<Document>,
     path: Option<PathBuf>,
     page: usize,
-    selected: Option<u32>,
+    /// The selected layers of the shown page, none holding another.
+    selection: Vec<u32>,
     view: View,
     /// The canvas's size: the window's less its panels as asked for, then as laid out.
     size: [f32; 2],
@@ -84,7 +85,7 @@ impl Editor {
             document: None,
             path: None,
             page: 0,
-            selected: None,
+            selection: Vec::new(),
             view: View::default(),
             size: [
                 width - LAYERS_WIDTH - INSPECTOR_WIDTH,
@@ -174,67 +175,117 @@ impl Editor {
     }
 
     fn selected_layer(&self) -> Option<&Layer> {
-        let (layer, _) = self.current_page()?.with_world(self.selected?)?;
+        let (layer, _) = self.current_page()?.with_world(self.selected()?)?;
         Some(layer)
     }
 
+    /// The selected layer, where one alone is.
+    fn selected(&self) -> Option<u32> {
+        match self.selection[..] {
+            [id] => Some(id),
+            _ => None,
+        }
+    }
+
     fn select(&mut self, id: Option<u32>) {
-        self.selected = id;
+        self.choose(id.into_iter().collect());
+    }
+
+    fn choose(&mut self, selection: Vec<u32>) {
+        self.selection = selection;
         self.notice = None;
         self.inspect();
     }
 
-    /// Puts a copy of the selected layer after it and selects the copy, or says why there is
-    /// none.
-    fn duplicate(&mut self, tx: &mut Tx) {
-        let (Some(document), Some(id)) = (&mut self.document, self.selected) else {
+    /// Selects every shown layer beside the first selected one, or else every one of the page.
+    fn select_siblings(&mut self, tx: &mut Tx) {
+        let Some(page) = self.current_page() else {
             return;
         };
-        let copy = match document.duplicate(self.page, id) {
-            Ok(copy) => copy,
+        let parent = self.selection.first().and_then(|&id| page.parent_of(id));
+        let layers = parent.map_or(&page.layers, |parent| &parent.children);
+        let ids = layers
+            .iter()
+            .filter(|layer| layer.visible)
+            .map(|layer| layer.id)
+            .collect();
+        self.choose(ids);
+        layers::follow(&mut self.tree, &self.selection, tx);
+    }
+
+    /// Puts copies of the selected layers after them and selects the copies, or says why there
+    /// are none.
+    fn duplicate(&mut self, tx: &mut Tx) {
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        if self.selection.is_empty() {
+            return;
+        }
+        let copies = match document.duplicate_all(self.page, &self.selection) {
+            Ok(copies) => copies,
             Err(refusal) => {
                 self.notice = Some(refusal.to_string());
                 return;
             }
         };
-        let made = copy.id;
         self.history.seal();
+        let mark = self.history.mark();
         let mut measure = TextMeasure {
             fonts: &self.web_fonts,
         };
-        if !self
-            .history
-            .insert(&mut document.pages, self.page, id, copy, &mut measure)
-        {
-            return;
+        let mut made = Vec::with_capacity(copies.len());
+        for (after, copy) in copies {
+            made.push(copy.id);
+            self.history
+                .insert(&mut document.pages, self.page, after, copy, &mut measure);
         }
+        self.history.join(mark, false);
         self.restructure();
-        self.select(Some(made));
-        layers::follow(&mut self.tree, Some(made), tx);
+        self.choose(made);
+        layers::follow(&mut self.tree, &self.selection, tx);
     }
 
-    /// Deletes the selected layer, or says why it cannot be.
+    /// Deletes the selected layers that can be, and says why where one cannot.
     fn delete(&mut self, tx: &mut Tx) {
-        let (Some(document), Some(id)) = (&mut self.document, self.selected) else {
+        let Some(document) = &mut self.document else {
             return;
         };
-        if let Err(refusal) = document.removable(self.page, id, &self.history) {
-            self.notice = Some(refusal.to_string());
-            return;
-        }
         self.history.seal();
+        let mark = self.history.mark();
         let mut measure = TextMeasure {
             fonts: &self.web_fonts,
         };
-        if !self
-            .history
-            .remove(&mut document.pages, self.page, id, &mut measure)
-        {
-            return;
+        let mut left = self.selection.clone();
+        // A component waits for the instances deleted with it.
+        let refused = loop {
+            let mut kept = Vec::new();
+            let mut refused = None;
+            for &id in &left {
+                match document.removable(self.page, id, &self.history) {
+                    Ok(()) => {
+                        self.history
+                            .remove(&mut document.pages, self.page, id, &mut measure);
+                    }
+                    Err(refusal) => {
+                        refused = Some(refusal);
+                        kept.push(id);
+                    }
+                }
+            }
+            let stuck = kept.len() == left.len();
+            left = kept;
+            if stuck || left.is_empty() {
+                break refused;
+            }
+        };
+        if self.history.mark() > mark {
+            self.history.join(mark, false);
+            self.restructure();
+            self.choose(left);
+            layers::follow(&mut self.tree, &self.selection, tx);
         }
-        self.restructure();
-        self.select(None);
-        layers::follow(&mut self.tree, None, tx);
+        self.notice = refused.map(|refusal| refusal.to_string());
     }
 
     /// Shows the page again after a layer was added to it or taken out of it.
@@ -310,7 +361,7 @@ impl Editor {
         let Some(document) = &mut self.document else {
             return;
         };
-        let Some((page, id)) = step(&mut self.history, &mut document.pages) else {
+        let Some((page, _)) = step(&mut self.history, &mut document.pages) else {
             return;
         };
         self.drag = None;
@@ -321,16 +372,26 @@ impl Editor {
             self.reorder_tree();
         }
         // A removal made again leaves nothing to show.
-        let shown = self
-            .current_page()
-            .is_some_and(|page| page.layer(id).is_some())
-            .then_some(id);
-        match shown {
-            Some(id) => self.refresh(id),
-            None => self.rebuild(),
+        let shown = self.current_page().map_or_else(Vec::new, |page| {
+            let ids = self.history.travelled().iter().copied();
+            outermost(
+                page,
+                &ids.filter(|&id| page.layer(id).is_some())
+                    .collect::<Vec<_>>(),
+            )
+        });
+        for &id in &shown {
+            if let Some(layer) = self
+                .document
+                .as_ref()
+                .and_then(|document| document.pages.get(self.page)?.layer(id))
+            {
+                layers::refresh(&mut self.tree, layer);
+            }
         }
-        self.select(shown);
-        layers::follow(&mut self.tree, shown, tx);
+        self.rebuild();
+        self.choose(shown);
+        layers::follow(&mut self.tree, &self.selection, tx);
     }
 
     fn pick_file(tx: &mut Tx) {
@@ -482,11 +543,18 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
         .fill(editor.kit.c.bg_base)
         // Each press begins another step of the history, and so does committing a field.
         .on_any_press(|editor: &mut Editor, _, _, _| editor.history.seal())
-        .on_key_preview(|editor: &mut Editor, event, _| {
+        .on_key_preview(|editor: &mut Editor, event, tx| {
             if matches!(event.key, Key::Enter | Key::Tab) {
                 editor.history.seal();
             }
-            false
+            // Ahead of the tree, which would select its rows without saying so.
+            let all = matches!(event.key, Key::Command('a'))
+                && !tx.text_focused()
+                && editor.leaving.is_none();
+            if all {
+                editor.select_siblings(tx);
+            }
+            all
         })
         .on_drop_files(|editor: &mut Editor, paths, _| {
             if let Some(path) = paths.first() {

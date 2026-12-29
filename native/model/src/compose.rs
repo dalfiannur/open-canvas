@@ -14,20 +14,50 @@ pub enum Blend {
     Lighten,
     /// Figma's linear dodge.
     Add,
-    /// A mode no window draws yet, such as overlay or luminosity, which lands as normal.
-    Unsupported,
+    Darken,
+    ColorBurn,
+    LinearBurn,
+    ColorDodge,
+    Overlay,
+    SoftLight,
+    HardLight,
+    Difference,
+    Exclusion,
+    Hue,
+    Saturation,
+    Color,
+    Luminosity,
 }
 
 impl Blend {
     #[must_use]
     pub fn of(mode: Option<&BlendMode>) -> Self {
         match mode {
-            None | Some(BlendMode::PassThrough | BlendMode::Normal) => Self::Normal,
+            // A mode the format gains later lands as normal.
+            None
+            | Some(
+                BlendMode::PassThrough
+                | BlendMode::Normal
+                | BlendMode::Unset
+                | BlendMode::Unlisted(_),
+            ) => Self::Normal,
             Some(BlendMode::Multiply) => Self::Multiply,
             Some(BlendMode::Screen) => Self::Screen,
             Some(BlendMode::Lighten) => Self::Lighten,
             Some(BlendMode::LinearDodge) => Self::Add,
-            Some(_) => Self::Unsupported,
+            Some(BlendMode::Darken) => Self::Darken,
+            Some(BlendMode::ColorBurn) => Self::ColorBurn,
+            Some(BlendMode::LinearBurn) => Self::LinearBurn,
+            Some(BlendMode::ColorDodge) => Self::ColorDodge,
+            Some(BlendMode::Overlay) => Self::Overlay,
+            Some(BlendMode::SoftLight) => Self::SoftLight,
+            Some(BlendMode::HardLight) => Self::HardLight,
+            Some(BlendMode::Difference) => Self::Difference,
+            Some(BlendMode::Exclusion) => Self::Exclusion,
+            Some(BlendMode::Hue) => Self::Hue,
+            Some(BlendMode::Saturation) => Self::Saturation,
+            Some(BlendMode::Color) => Self::Color,
+            Some(BlendMode::Luminosity) => Self::Luminosity,
         }
     }
 }

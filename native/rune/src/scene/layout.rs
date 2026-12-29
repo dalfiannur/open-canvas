@@ -22,6 +22,8 @@ mod paragraphs;
 
 use super::{
     Builder, INTER, Item,
+    compose::blended,
+    cull::painted,
     geometry::{Frame, f},
     paint::color,
     rich::{Rich, small_caps},
@@ -260,7 +262,7 @@ impl Builder<'_> {
             lines.push(Self::element(&setting, &block, rich));
         }
         let blend = layer.fill_blends.first().copied().unwrap_or_default();
-        self.blended(blend, lines, out);
+        blended(blend, painted(layer, frame), lines, out);
     }
 
     /// How far below the box's top the first line's top goes: down by what the vertical

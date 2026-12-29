@@ -6,7 +6,6 @@ use open_pencil_native_model::{
     paint::{Effect, Fill},
     view::corners,
 };
-use rune::BlendMode;
 
 use super::{
     Builder, Item,
@@ -95,29 +94,18 @@ impl Builder<'_> {
         });
         Some([rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3]])
     }
+}
 
-    /// `items` landing on what is under them as `blend` says.
-    pub(super) fn blended(&mut self, blend: Blend, mut items: Vec<Item>, out: &mut Vec<Item>) {
-        match self.mode(blend) {
-            Some(mode) if !items.is_empty() => out.push(Item::Blended { mode, items }),
-            _ => out.append(&mut items),
-        }
-    }
-
-    /// Rune's mode for a blend; none for one that lands as normal.
-    pub(super) fn mode(&mut self, blend: Blend) -> Option<BlendMode> {
-        match blend {
-            Blend::Normal => None,
-            Blend::Multiply => Some(BlendMode::Multiply),
-            Blend::Screen => Some(BlendMode::Screen),
-            Blend::Lighten => Some(BlendMode::Lighten),
-            Blend::Add => Some(BlendMode::PlusLighter),
-            Blend::Unsupported => {
-                self.notes
-                    .note("blend mode Rune does not draw: shown as normal");
-                None
-            }
-        }
+/// `items` landing on what is under them as `blend` says, none of them painting past `bounds`.
+pub(super) fn blended(blend: Blend, bounds: Bounds, mut items: Vec<Item>, out: &mut Vec<Item>) {
+    if blend == Blend::Normal || items.is_empty() {
+        out.append(&mut items);
+    } else {
+        out.push(Item::Blended {
+            blend,
+            bounds,
+            items,
+        });
     }
 }
 

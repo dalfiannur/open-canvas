@@ -9,6 +9,8 @@ use rune::{FillRule, LineCap, LineJoin, Path, Shape, StrokeStyle};
 
 use super::{
     Builder, Item, WHITE,
+    compose::blended,
+    cull::painted,
     geometry::{
         Frame, body_paths, bounds_of, ellipse_path, f, outline_path, outline_subpaths, rect_path,
         strokes_inside_outlines,
@@ -95,7 +97,7 @@ impl Builder<'_> {
                 out.push(Item::Run(std::mem::take(&mut run)));
             }
             if let Some(raster) = raster {
-                self.blended(blend, vec![raster], out);
+                blended(blend, painted(layer, frame), vec![raster], out);
                 continue;
             }
             if flat_rect {
@@ -132,7 +134,7 @@ impl Builder<'_> {
             }
             if blend != Blend::Normal && !run.is_empty() {
                 let paint = vec![Item::Run(std::mem::take(&mut run))];
-                self.blended(blend, paint, out);
+                blended(blend, painted(layer, frame), paint, out);
             }
         }
         // The strokes are drawn together, with the blend of the lowest.
@@ -224,11 +226,16 @@ impl Builder<'_> {
                     width,
                     shape: lines,
                 };
-                self.blended(stroke_blend, vec![stroke], out);
+                blended(stroke_blend, painted(layer, frame), vec![stroke], out);
             }
         }
         if !run.is_empty() {
-            self.blended(stroke_blend, vec![Item::Run(run)], out);
+            blended(
+                stroke_blend,
+                painted(layer, frame),
+                vec![Item::Run(run)],
+                out,
+            );
         }
     }
 }

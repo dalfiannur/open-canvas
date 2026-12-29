@@ -41,8 +41,9 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Draws drop shadows, inner shadows of boxes and circles, and layer and background blurs.
 - Draws only the layers that show: those outside the view, those under half a screen point, and
   strokes thinner than a twentieth of one are left out of a frame.
-- Masks the layers above an alpha or outline mask, and composites the Multiply, Screen, Lighten,
-  and Linear dodge blend modes of paints and layers.
+- Masks the layers above an alpha or outline mask, and composites every blend mode of paints and
+  layers: Multiply, Screen, Lighten, and Linear dodge by the GPU's blend functions, the rest by a
+  shader reading what lies under, with the W3C formulas.
 - Pans with the wheel, middle drag, space and drag, or a drag on empty canvas; zooms with `Ctrl`
   and the wheel, a pinch, or `Ctrl` with `+` and `-`.
 - `Ctrl+0` zooms to 100% and `Shift+1` fits the page.
@@ -90,9 +91,7 @@ nothing is saved and the status line names the layer and the property.
 - A view that shows all of a very large page still paints all of it: in a release build the first
   page of the Material 3 fixture takes about a third of a second a frame and that of the Nuxt UI
   fixture about half a second, against a few milliseconds and about ten once zoomed to 100%.
-- Pattern fills are not drawn, a luminance mask masks by its opacity alone, and other blend modes,
-  such as Overlay, Darken, or Luminosity, are shown as normal: Rune composites with the GPU's
-  fixed blend functions, which cannot do them.
+- Pattern fills are not drawn, and a luminance mask masks by its opacity alone.
 - A font that is neither installed nor on Google Fonts, such as SF Pro, is set in Inter. No font
   is read from the file or from a folder beside it.
 - Fonts downloaded from Google Fonts come without their small capitals, so small caps show only

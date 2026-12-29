@@ -3,7 +3,7 @@
 use open_pencil_native_model::text::Align as TextAlign;
 use rune::{Align, BlendMode, El, LineHeightMode, canvas, el, text};
 
-use super::{Item, cull::Viewport};
+use super::{Item, blend::blended_el, cull::Viewport};
 
 pub(super) fn items_to_els(items: &[Item], size: (f32, f32), view: Viewport) -> Vec<El> {
     let mut els = Vec::new();
@@ -94,11 +94,11 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
                             view.within(rect[0], rect[1]),
                         )),
                 ),
-            Item::Blended { mode, items } => el()
-                .absolute(0.0, 0.0)
-                .size(size.0, size.1)
-                .blend_mode(*mode)
-                .children(items_to_els(items, size, view)),
+            Item::Blended {
+                blend,
+                bounds,
+                items,
+            } => blended_el(*blend, *bounds, size, items_to_els(items, size, view)),
             Item::Raster {
                 size: [w, h],
                 pixels,

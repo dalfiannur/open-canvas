@@ -10,8 +10,8 @@ publish = false
 
 [dependencies]
 open-pencil-native-model = { path = "../model" }
-rune = { git = "https://github.com/dalfiannur/rune", rev = "5783d689102be3a34f40f9e9eaaf247d073808a4" }
-rune-kit-core = { git = "https://github.com/dalfiannur/rune", rev = "5783d689102be3a34f40f9e9eaaf247d073808a4", default-features = false, features = ["extra-widgets"] }
+rune = { git = "https://github.com/dalfiannur/rune", rev = "200e58bb481d410e3f186b518b78338dcc37edfb" }
+rune-kit-core = { git = "https://github.com/dalfiannur/rune", rev = "200e58bb481d410e3f186b518b78338dcc37edfb", default-features = false, features = ["extra-widgets"] }
 skrifa = "0.50"
 ureq = { version = "3.6", default-features = false, features = ["native-tls-no-default"] }
 

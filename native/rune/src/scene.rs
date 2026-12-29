@@ -5,6 +5,7 @@
 //! box's shadows are elements of their own; an angular or diamond gradient, and an image fill, is
 //! an image of the paint (`raster`), masked by the shape.
 
+mod blend;
 mod body;
 mod compose;
 mod cull;
@@ -19,11 +20,12 @@ mod rich;
 use std::collections::{BTreeMap, HashMap};
 
 use open_pencil_native_model::{
+    compose::Blend,
     document::{Affine, Layer, Page},
     text::Align as TextAlign,
     view::page_bounds,
 };
-use rune::{BlendMode, Color, El, Pixels, Shadow, Shape, TextStyle};
+use rune::{Color, El, Pixels, Shadow, Shape, TextStyle};
 
 use self::{
     cull::{Bounds, Viewport, union},
@@ -148,7 +150,11 @@ enum Item {
         mask: Vec<Self>,
     },
     /// Items composited onto what is under them with a blend mode.
-    Blended { mode: BlendMode, items: Vec<Self> },
+    Blended {
+        blend: Blend,
+        bounds: Bounds,
+        items: Vec<Self>,
+    },
     /// A layer's items and its children's, none of which paint past `bounds`.
     Layer { bounds: Bounds, items: Vec<Self> },
     /// An image filling the box it is put in.
@@ -223,7 +229,7 @@ impl Builder<'_> {
             }];
         }
         let mut drawn = Vec::new();
-        self.blended(layer.blend, items, &mut drawn);
+        compose::blended(layer.blend, bounds, items, &mut drawn);
         if !drawn.is_empty() {
             out.push(Item::Layer {
                 bounds,

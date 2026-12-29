@@ -3,7 +3,7 @@
 
 use open_pencil_native_model::{
     history::Property,
-    layout::{drop_index, flow_of},
+    layout::{Direction, drop_cell, drop_index, flow_of},
     view::{View, corners, hit_test, page_bounds},
 };
 use rune::{
@@ -177,16 +177,22 @@ impl Editor {
         {
             return;
         }
-        if self
+        if let Some(direction) = self
             .current_page()
-            .is_some_and(|page| flow_of(page, id).is_some())
+            .and_then(|page| flow_of(page, id))
+            .map(|stack| stack.direction)
         {
             let point = self.view.to_page(pointer);
-            let index = self
-                .current_page()
-                .and_then(|page| drop_index(page, id, point));
-            if let Some(index) = index
-                && self.record(id, &Property::Order(index))
+            // A grid moves it to another cell, a stack to another turn.
+            let turn = self.current_page().and_then(|page| {
+                if direction == Direction::Grid {
+                    drop_cell(page, id, point).map(Property::Cell)
+                } else {
+                    drop_index(page, id, point).map(Property::Order)
+                }
+            });
+            if let Some(turn) = turn
+                && self.record(id, &turn)
             {
                 layers::follow(&mut self.tree, Some(id), tx);
                 self.inspect();

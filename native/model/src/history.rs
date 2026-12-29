@@ -29,6 +29,8 @@ pub enum Property {
     Order(usize),
     /// What follows its content, and what fills its stack.
     Sizing(Sizing),
+    /// The row and column of a grid the layer starts in, by their ids.
+    Cell([u64; 2]),
 }
 
 impl Property {
@@ -49,6 +51,7 @@ impl Property {
             Self::FontSize(_) => "font size",
             Self::Order(_) => "order",
             Self::Sizing(_) => "sizing",
+            Self::Cell(_) => "cell",
         }
     }
 
@@ -83,6 +86,13 @@ impl Property {
             // A place among siblings is not the layer's own: `apply` moves it.
             Self::Order(_) => return false,
             Self::Sizing(sizing) => sizing.swap(layer),
+            Self::Cell([row, column]) => {
+                let Some(cell) = &mut layer.place.cell else {
+                    return false;
+                };
+                swap(row, &mut cell.row);
+                swap(column, &mut cell.column);
+            }
         }
         true
     }
@@ -172,6 +182,12 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     if sizing != Sizing::of(other) {
         found.push(Property::Sizing(sizing));
     }
+    let held = |layer: &Layer| layer.place.cell.map(|cell| [cell.row, cell.column]);
+    if let Some(cell) = held(layer)
+        && held(other) != Some(cell)
+    {
+        found.push(Property::Cell(cell));
+    }
     found
 }
 
@@ -209,7 +225,8 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Characters(_)
         | Property::FontSize(_)
         | Property::Order(_)
-        | Property::Sizing(_) => true,
+        | Property::Sizing(_)
+        | Property::Cell(_) => true,
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
         Property::StrokeWeight(_) => [parent, page.layer(id)].into_iter().flatten().any(|layer| {
@@ -250,12 +267,39 @@ impl History {
         let Some(shown) = pages.get_mut(page) else {
             return false;
         };
+        let mut follows = Vec::new();
+        // A drag from cell to cell goes from where it began: what it passed over goes back.
+        let mut returned = false;
+        if let Property::Cell(cell) = *value
+            && shown
+                .layer(layer)
+                .and_then(|layer| layer.place.cell)
+                .is_some_and(|held| [held.row, held.column] != cell)
+            && let Some(mut step) = self.done.pop_if(|last| {
+                self.open && last.page == page && last.layer == layer && last.value.is_like(value)
+            })
+        {
+            revert(shown, &mut step);
+            returned = true;
+        }
         let size = shown.layer(layer).map(|layer| layer.size);
         let mut before = value.clone();
         if !apply(shown, layer, &mut before) || before == *value {
-            return false;
+            if returned {
+                self.undone.clear();
+                self.open = false;
+            }
+            return returned;
         }
-        let mut follows = Vec::new();
+        // A cell another child holds is traded for the one left.
+        if let (Property::Cell(cell), Property::Cell(left)) = (value, &before)
+            && let Some(other) = occupant(shown, layer, *cell)
+        {
+            let mut held = Property::Cell(*left);
+            if apply(shown, other, &mut held) {
+                follows.push((other, held));
+            }
+        }
         // A side given a size by hand no longer follows its content or fills its stack.
         if let Property::Size(_) = value
             && let Some(old) = size
@@ -344,6 +388,31 @@ impl History {
     }
 }
 
+/// Takes a step's edit back, and what followed from it.
+fn revert(page: &mut Page, step: &mut Step) {
+    for (id, follow) in step.follows.iter_mut().rev() {
+        apply(page, *id, follow);
+    }
+    apply(page, step.layer, &mut step.value);
+}
+
+/// The sibling of the layer `id` that starts in the cell of these row and column.
+fn occupant(page: &Page, id: u32, [row, column]: [u64; 2]) -> Option<u32> {
+    page.parent_of(id)?
+        .children
+        .iter()
+        .find(|child| {
+            child.id != id
+                && child.visible
+                && !child.place.absolute
+                && child
+                    .place
+                    .cell
+                    .is_some_and(|cell| cell.row == row && cell.column == column)
+        })
+        .map(|child| child.id)
+}
+
 fn travel(
     from: &mut Vec<Step>,
     to: &mut Vec<Step>,
@@ -360,10 +429,7 @@ fn travel(
             apply(page, *id, follow);
         }
     } else {
-        for (id, follow) in step.follows.iter_mut().rev() {
-            apply(page, *id, follow);
-        }
-        apply(page, step.layer, &mut step.value);
+        revert(page, &mut step);
     }
     let at = (step.page, step.layer);
     to.push(step);

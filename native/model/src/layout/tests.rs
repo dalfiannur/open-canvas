@@ -15,6 +15,8 @@ fn stack(direction: Direction) -> Stack {
         wrap: false,
         gap: 0.0,
         line_gap: 0.0,
+        columns: Vec::new(),
+        rows: Vec::new(),
         padding: [0.0; 4],
         justify: Justify::Start,
         align: Across::Start,
@@ -228,6 +230,133 @@ fn a_size_set_by_hand_stops_a_frame_hugging_until_undone() {
     history.undo(&mut pages);
     assert_eq!(hug(&pages), [true, true]);
     assert_eq!(boxes(&pages)[0], [0.0, 0.0, 20.0, 10.0]);
+}
+
+/// Tracks of these sizes, with ids from `first`.
+fn tracks(first: u64, sizes: &[TrackSize]) -> Vec<Track> {
+    (first..)
+        .zip(sizes)
+        .map(|(id, &size)| Track { id, size })
+        .collect()
+}
+
+/// A grid of `columns` and `rows`, whose ids start at 10 and 20, 10 apart across and 5 down.
+fn grid(columns: &[TrackSize], rows: &[TrackSize]) -> Stack {
+    let mut grid = stack(Direction::Grid);
+    grid.columns = tracks(10, columns);
+    grid.rows = tracks(20, rows);
+    grid.gap = 10.0;
+    grid.line_gap = 5.0;
+    grid
+}
+
+/// A child of `size` in the cell of this column and row, spanning `span` of them.
+fn celled(id: u32, size: [f64; 2], [column, row]: [u64; 2], span: [usize; 2]) -> Layer {
+    let mut child = layer(id, [0.0, 0.0], size);
+    child.place.cell = Some(Cell {
+        row: 20 + row,
+        column: 10 + column,
+        span,
+    });
+    child
+}
+
+#[test]
+fn flexible_cells_share_the_room_and_hold_children_where_each_stands() {
+    let mut filling = celled(2, [1.0, 1.0], [0, 0], [1, 1]);
+    filling.place.grow = true;
+    filling.place.align = Some(Across::Fill);
+    let mut middle = celled(3, [20.0, 30.0], [1, 0], [1, 1]);
+    middle.place.cell_align = [Across::Center, Across::Center];
+    let mut last = celled(4, [20.0, 10.0], [0, 1], [2, 1]);
+    last.place.cell_align = [Across::End, Across::Start];
+    let mut pages = framed(
+        [110.0, 45.0],
+        Some(grid(&[TrackSize::Flex(1.0); 2], &[TrackSize::Flex(1.0); 2])),
+        vec![filling, middle, last],
+    );
+
+    let mut history = History::default();
+    // Cells of 100 by 20, with 10 and 5 between them.
+    edit(&mut history, &mut pages, 1, &Property::Size([210.0, 45.0]));
+    assert_eq!(
+        boxes(&pages)[1..],
+        [
+            [0.0, 0.0, 100.0, 20.0],
+            // Taller than its row, it reaches past it above and below alike.
+            [150.0, -5.0, 20.0, 30.0],
+            [190.0, 25.0, 20.0, 10.0],
+        ]
+    );
+}
+
+#[test]
+fn a_hugging_grid_follows_its_fixed_and_hugging_tracks() {
+    let mut stack = grid(&[TrackSize::Fixed(30.0), TrackSize::Hug], &[TrackSize::Hug]);
+    stack.hug = [true; 2];
+    let mut pages = framed(
+        [0.0, 0.0],
+        Some(stack),
+        vec![
+            celled(2, [50.0, 12.0], [0, 0], [1, 1]),
+            celled(3, [20.0, 8.0], [1, 0], [1, 1]),
+        ],
+    );
+
+    let mut history = History::default();
+    edit(&mut history, &mut pages, 3, &Property::Size([60.0, 8.0]));
+    assert_eq!(boxes(&pages)[0], [0.0, 0.0, 100.0, 12.0]);
+    assert_eq!(boxes(&pages)[2], [40.0, 0.0, 60.0, 8.0]);
+}
+
+#[test]
+fn a_child_drops_on_an_empty_cell_or_trades_with_one_of_its_size() {
+    let pages = framed(
+        [210.0, 45.0],
+        Some(grid(&[TrackSize::Flex(1.0); 2], &[TrackSize::Flex(1.0); 2])),
+        vec![
+            celled(2, [100.0, 20.0], [0, 0], [1, 1]),
+            celled(3, [100.0, 20.0], [1, 0], [1, 1]),
+            celled(4, [210.0, 20.0], [0, 1], [2, 1]),
+        ],
+    );
+
+    assert_eq!(drop_cell(&pages[0], 2, [50.0, 10.0]), None);
+    assert_eq!(drop_cell(&pages[0], 2, [150.0, 10.0]), Some([20, 11]));
+    // The second row is held by a child twice as wide.
+    assert_eq!(drop_cell(&pages[0], 2, [50.0, 35.0]), None);
+    // Which starts no later than lets both its columns be.
+    assert_eq!(drop_cell(&pages[0], 4, [150.0, 10.0]), None);
+}
+
+#[test]
+fn a_drag_across_cells_trades_only_with_the_one_it_ends_on() {
+    let row = |id, column| celled(id, [100.0, 20.0], [column, 0], [1, 1]);
+    let mut pages = framed(
+        [320.0, 20.0],
+        Some(grid(&[TrackSize::Flex(1.0); 3], &[TrackSize::Flex(1.0)])),
+        vec![row(2, 0), row(3, 1), row(4, 2)],
+    );
+    let columns = |pages: &[Page]| -> Vec<u64> {
+        let children = &pages[0].layers[0].children;
+        children
+            .iter()
+            .map(|child| child.place.cell.unwrap().column)
+            .collect()
+    };
+
+    let mut history = History::default();
+    let mut drag = |pages: &mut [Page], column| {
+        history.set(pages, 0, 2, &Property::Cell([20, column]), &mut Unmeasured)
+    };
+    assert!(drag(&mut pages, 11));
+    assert!(drag(&mut pages, 12));
+    assert_eq!(columns(&pages), [12, 11, 10]);
+    assert!(!drag(&mut pages, 12));
+    // Back where it began, everything is as it was, and there is nothing to undo.
+    assert!(drag(&mut pages, 10));
+    assert_eq!(columns(&pages), [10, 11, 12]);
+    assert_eq!(history.undo(&mut pages), None);
 }
 
 #[test]

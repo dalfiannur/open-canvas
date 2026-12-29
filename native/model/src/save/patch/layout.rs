@@ -115,13 +115,14 @@ impl<'d> Patch<'d> {
     ) -> Result<()> {
         if let Some(stack) = &target.layer.stack {
             let main = usize::from(stack.direction == Direction::Vertical);
-            // Left out, a stack's size along it hugs, and across it is fixed.
+            // Left out, a stack's size along it hugs; across it, and on a grid, it is fixed.
+            let along = if stack.direction == Direction::Grid {
+                "FIXED"
+            } else {
+                "RESIZE_TO_FIT_WITH_IMPLICIT_SIZE"
+            };
             for (name, axis, unset) in [
-                (
-                    "stackPrimarySizing",
-                    main,
-                    "RESIZE_TO_FIT_WITH_IMPLICIT_SIZE",
-                ),
+                ("stackPrimarySizing", main, along),
                 ("stackCounterSizing", 1 - main, "FIXED"),
             ] {
                 let now = self.effective(target, name)?;

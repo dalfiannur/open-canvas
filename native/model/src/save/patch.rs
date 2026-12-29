@@ -426,6 +426,10 @@ impl<'d> Patch<'d> {
             Property::Position(_) => fields.set("transform", transform_of(layer))?,
             // Written by `reorder`, which knows the layer's siblings.
             Property::Order(_) => {}
+            Property::Cell([row, column]) => {
+                fields.set("gridRowAnchor", guid_bytes(*row))?;
+                fields.set("gridColumnAnchor", guid_bytes(*column))?;
+            }
             Property::Sizing(sizing) => self.sizing(fields, target, *sizing)?,
             Property::Size(size) => {
                 fields.set("size", floats(&size.map(narrow)))?;

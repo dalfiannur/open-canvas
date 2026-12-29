@@ -37,13 +37,13 @@ impl Item {
     }
 }
 
-fn clamp(value: f64, min: Option<f64>, max: Option<f64>) -> f64 {
+pub(super) fn clamp(value: f64, min: Option<f64>, max: Option<f64>) -> f64 {
     let value = max.map_or(value, |max| value.min(max));
     min.map_or(value, |min| value.max(min))
 }
 
 /// The padding with the room inside strokes take.
-fn padding(layer: &Layer, stack: &Stack) -> [f64; 4] {
+pub(super) fn padding(layer: &Layer, stack: &Stack) -> [f64; 4] {
     let mut padding = stack.padding;
     if let Some(room) = stack.strokes
         && !layer.strokes.is_empty()
@@ -72,12 +72,10 @@ impl Pass<'_> {
             return layer.size;
         }
         if let Some(stack) = &layer.stack {
-            if stack.direction != Direction::Grid {
-                let solved = self.solve(layer, imposed);
-                for axis in 0..2 {
-                    if imposed[axis].is_none() && stack.hug[axis] {
-                        size[axis] = solved.size[axis];
-                    }
+            let solved = self.solve(layer, imposed);
+            for axis in 0..2 {
+                if imposed[axis].is_none() && stack.hug[axis] {
+                    size[axis] = solved.size[axis];
                 }
             }
         } else if let Some(text) = &layer.text {
@@ -115,6 +113,9 @@ impl Pass<'_> {
                 placed: Vec::new(),
             };
         };
+        if stack.direction == Direction::Grid {
+            return self.solve_grid(frame, stack, imposed);
+        }
         let main = stack.direction.axis();
         let cross = 1 - main;
         let [top, right, bottom, left] = padding(frame, stack);

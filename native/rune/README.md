@@ -51,8 +51,11 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Lays out auto layout again after an edit: hugging frames and groups, filling children, gaps,
   padding, alignment, spread spacing, wrapping, minimum and maximum sizes, and the constraints of
   what stands outside the flow. Texts are measured in the window's fonts.
-- Dragging a layer that auto layout places changes its turn among its siblings. Sizing a side by
-  hand makes a side that hugged, filled, or followed its text fixed.
+- Lays out grids: fixed, hugging, and flexible columns and rows, their gaps, children that span
+  several or fill their cell, and where each stands in it.
+- Dragging a layer that auto layout places changes its turn among its siblings, and one in a grid
+  its cell: an empty one, or that of a child spanning as much, which takes the cell left. Sizing a
+  side by hand makes a side that hugged, filled, or followed its text fixed.
 - `PageUp` and `PageDown` change pages, as does the list of pages.
 - Shows the page's layers as a tree with a checkbox for each one's visibility. Selecting on the
   canvas opens the tree to the layer.
@@ -90,9 +93,10 @@ nothing is saved and the status line names the layer and the property.
 
 ## Not yet
 
-- Auto layout grids keep their children where the file has them, and baseline alignment stands as
-  top alignment. Only what an edit changes is laid out: a frame the file has at a size its content
-  does not give keeps it until something in it is edited.
+- A grid's columns, rows, and gaps cannot be edited, and a child that names no cell stays where the
+  file has it. Fixed and hugging tracks follow CSS, as no fixture has them to compare with.
+- Auto layout's baseline alignment stands as top alignment. Only what an edit changes is laid out: a
+  frame the file has at a size its content does not give keeps it until something in it is edited.
 - A changed text is saved without its laid-out glyphs, so until Figma or Open Canvas lays it out,
   this window spaces its lines as Inter does.
 - An edit of a component shows in its instances only once saved.

@@ -1,11 +1,14 @@
 //! The layout settings of a record, as Figma's own fields have them.
 
 use open_pencil_fig::model::{
-    ConstraintType, NodeChange, NodeType, StackAlign, StackCounterAlign, StackCounterAlignContent,
-    StackJustify, StackMode, StackPositioning, StackSize, StackWrap,
+    ConstraintType, GUID, GUIDGridTrackSizeMap, GUIDPositionMap, GridChildAlign,
+    GridTrackSizingType, NodeChange, NodeType, StackAlign, StackCounterAlign,
+    StackCounterAlignContent, StackJustify, StackMode, StackPositioning, StackSize, StackWrap,
 };
 
-use super::{Across, Constraint, Direction, Justify, Place, Stack, StrokeRoom};
+use super::{
+    Across, Cell, Constraint, Direction, Justify, Place, Stack, StrokeRoom, Track, TrackSize,
+};
 
 fn finite(value: Option<f64>) -> Option<f64> {
     value.filter(|value| value.is_finite())
@@ -49,10 +52,10 @@ pub(crate) fn stack_of(fields: &NodeChange) -> Option<Box<Stack>> {
             Some(StackSize::ResizeToFit | StackSize::ResizeToFitWithImplicitSize)
         )
     };
-    // Along the stack a size left out hugs; across it, it is fixed.
+    // Along a stack a size left out hugs; across it, and on a grid, it is fixed.
     let along = fields
         .stack_primary_sizing()
-        .is_none_or(|size| hugs(Some(size)));
+        .map_or(direction != Direction::Grid, |size| hugs(Some(size)));
     let across = hugs(fields.stack_counter_sizing());
     let hug = if direction == Direction::Vertical {
         [across, along]
@@ -79,19 +82,40 @@ pub(crate) fn stack_of(fields: &NodeChange) -> Option<Box<Stack>> {
         });
         StrokeRoom { weight, sides }
     });
+    // A grid has its own gaps and tracks, and none of a stack's alignment.
+    let grid = direction == Direction::Grid;
+    let (columns, rows) = if grid {
+        (
+            tracks(fields.grid_columns(), fields.grid_columns_sizing()),
+            tracks(fields.grid_rows(), fields.grid_rows_sizing()),
+        )
+    } else {
+        (Vec::new(), Vec::new())
+    };
+    let between = |value: Option<f64>| finite(value).unwrap_or(0.0);
     Some(Box::new(Stack {
         direction,
-        wrap: matches!(fields.stack_wrap(), Some(StackWrap::Wrap)),
-        gap,
-        line_gap: finite(fields.stack_counter_spacing()).unwrap_or(gap),
+        wrap: !grid && matches!(fields.stack_wrap(), Some(StackWrap::Wrap)),
+        gap: if grid {
+            between(fields.grid_column_gap())
+        } else {
+            gap
+        },
+        line_gap: if grid {
+            between(fields.grid_row_gap())
+        } else {
+            finite(fields.stack_counter_spacing()).unwrap_or(gap)
+        },
+        columns,
+        rows,
         padding: [
             side(fields.stack_vertical_padding()),
             side(fields.stack_padding_right()),
             side(fields.stack_padding_bottom()),
             side(fields.stack_horizontal_padding()),
         ],
-        justify,
-        align,
+        justify: if grid { Justify::Start } else { justify },
+        align: if grid { Across::Start } else { align },
         spread_lines: matches!(
             fields.stack_counter_align_content(),
             Some(StackCounterAlignContent::SpaceBetween)
@@ -100,6 +124,36 @@ pub(crate) fn stack_of(fields: &NodeChange) -> Option<Box<Stack>> {
         strokes,
         counts_strokes: fields.borders_take_space() == Some(true),
     }))
+}
+
+/// A grid's rows or columns, in the order of their positions.
+fn tracks(listed: Option<&GUIDPositionMap>, sizes: Option<&GUIDGridTrackSizeMap>) -> Vec<Track> {
+    let sizes = sizes
+        .and_then(|sizes| sizes.entries.as_deref())
+        .unwrap_or_default();
+    let mut entries: Vec<_> = listed
+        .and_then(|listed| listed.entries.as_deref())
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|entry| Some((entry.position.as_deref()?, entry.id.as_ref()?.packed())))
+        .collect();
+    entries.sort_unstable();
+    entries
+        .into_iter()
+        .map(|(_, id)| {
+            let sizing = sizes
+                .iter()
+                .find(|size| size.id.as_ref().map(GUID::packed) == Some(id))
+                .and_then(|size| size.track_size.as_ref()?.max_sizing.as_ref());
+            let value = sizing.and_then(|sizing| finite(sizing.value));
+            let size = match sizing.and_then(|sizing| sizing.r#type.as_ref()) {
+                Some(GridTrackSizingType::Fixed) => TrackSize::Fixed(value.unwrap_or(0.0)),
+                Some(GridTrackSizingType::Hug) => TrackSize::Hug,
+                _ => TrackSize::Flex(value.unwrap_or(1.0)),
+            };
+            Track { id, size }
+        })
+        .collect()
 }
 
 fn constraint_of(constraint: Option<&ConstraintType>) -> Constraint {
@@ -118,7 +172,28 @@ pub(crate) fn place_of(fields: &NodeChange) -> Place {
         [value.map(|v| v.x), value.map(|v| v.y)]
             .map(|side| side.filter(|side| side.is_finite() && *side >= least))
     };
+    let in_cell = |align: Option<&GridChildAlign>| match align {
+        Some(GridChildAlign::Center) => Across::Center,
+        Some(GridChildAlign::Max) => Across::End,
+        _ => Across::Start,
+    };
+    let span = |span: Option<u32>| span.map_or(1, |span| span.max(1) as usize);
     Place {
+        cell: fields
+            .grid_row_anchor()
+            .zip(fields.grid_column_anchor())
+            .map(|(row, column)| Cell {
+                row: row.packed(),
+                column: column.packed(),
+                span: [
+                    span(fields.grid_column_span()),
+                    span(fields.grid_row_span()),
+                ],
+            }),
+        cell_align: [
+            in_cell(fields.grid_child_horizontal_align()),
+            in_cell(fields.grid_child_vertical_align()),
+        ],
         absolute: matches!(fields.stack_positioning(), Some(StackPositioning::Absolute)),
         grow: finite(fields.stack_child_primary_grow()).is_some_and(|grow| grow > 0.0),
         align: match fields.stack_child_align_self() {

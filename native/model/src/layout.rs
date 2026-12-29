@@ -1,6 +1,7 @@
 //! Figma's auto layout: how a frame stacks its children and sizes to them, recomputed for what
 //! an edit changes. A layer that is not edited and keeps its width keeps the size the file has.
 
+mod grid;
 mod read;
 mod solve;
 
@@ -11,6 +12,7 @@ use crate::{
     history::Property,
 };
 
+pub use grid::drop_cell;
 pub(crate) use read::{fits_children, place_of, stack_of};
 
 /// Sizes and places closer than this to what a layer has are no change: layout computes in
@@ -21,8 +23,34 @@ const PRECISION: f64 = 0.01;
 pub enum Direction {
     Horizontal,
     Vertical,
-    /// Read but not laid out: its children stay where the file has them.
+    /// Children stand in the cells their rows and columns make.
     Grid,
+}
+
+/// How large a grid's row or column is.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum TrackSize {
+    /// A share of the room the others leave.
+    Flex(f64),
+    Fixed(f64),
+    /// As large as what stands in it.
+    Hug,
+}
+
+/// A row or a column, which its grid's children name by its id.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Track {
+    pub id: u64,
+    pub size: TrackSize,
+}
+
+/// Where a grid frame's child stands: the ids of the row and column it starts in, and how many
+/// columns and rows it spans.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Cell {
+    pub row: u64,
+    pub column: u64,
+    pub span: [usize; 2],
 }
 
 impl Direction {
@@ -61,9 +89,13 @@ pub enum Across {
 pub struct Stack {
     pub direction: Direction,
     pub wrap: bool,
+    /// Between children along the stack, or between a grid's columns.
     pub gap: f64,
-    /// Between wrapped lines.
+    /// Between wrapped lines, or between a grid's rows.
     pub line_gap: f64,
+    /// A grid's columns and rows in order; a stack has none.
+    pub columns: Vec<Track>,
+    pub rows: Vec<Track>,
     /// Top, right, bottom, left.
     pub padding: [f64; 4],
     pub justify: Justify,
@@ -99,6 +131,10 @@ pub enum Constraint {
 /// How a layer sits in its parent.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Place {
+    /// The cell of a grid frame the layer starts in, and where it stands in it, across then
+    /// down.
+    pub cell: Option<Cell>,
+    pub cell_align: [Across; 2],
     /// Outside the stack's flow, where its constraints keep it.
     pub absolute: bool,
     /// Fills what is left along the stack.
@@ -157,10 +193,11 @@ pub(crate) fn released(page: &Page, id: u32, old: [f64; 2]) -> Option<Sizing> {
     let layer = page.layer(id)?;
     let held = Sizing::of(layer);
     let mut left = held;
+    // A grid's child fills its cell's width and height as a row's does along and across.
     let along = page
         .parent_of(id)
         .and_then(|parent| parent.stack.as_deref())
-        .filter(|stack| stack.direction != Direction::Grid && !layer.place.absolute)
+        .filter(|_| !layer.place.absolute)
         .map(|stack| (stack.direction.axis(), stack.align));
     for (axis, (before, now)) in old.into_iter().zip(layer.size).enumerate() {
         if close(before, now) {
@@ -187,7 +224,9 @@ pub(crate) fn released(page: &Page, id: u32, old: [f64; 2]) -> Option<Sizing> {
 #[must_use]
 pub fn flow_of(page: &Page, id: u32) -> Option<&Stack> {
     let stack = page.parent_of(id)?.stack.as_deref()?;
-    let held = stack.direction != Direction::Grid && !page.layer(id)?.place.absolute;
+    let place = page.layer(id)?.place;
+    // A grid places what names a cell of it.
+    let held = !place.absolute && (stack.direction != Direction::Grid || place.cell.is_some());
     held.then_some(stack)
 }
 
@@ -195,7 +234,7 @@ pub fn flow_of(page: &Page, id: u32) -> Option<&Stack> {
 /// those whose middle the point has passed, line by line where the stack wraps.
 #[must_use]
 pub fn drop_index(page: &Page, id: u32, [x, y]: [f64; 2]) -> Option<usize> {
-    let stack = flow_of(page, id)?;
+    let stack = flow_of(page, id).filter(|stack| stack.direction != Direction::Grid)?;
     let parent = page.parent_of(id)?;
     let (_, world) = page.with_world(parent.id)?;
     let (x, y) = world.inverse()?.apply(x, y);
@@ -363,9 +402,8 @@ impl Pass<'_> {
         if !resized && !self.dirty.contains(&layer.id) {
             return;
         }
-        let stack = layer.stack.as_ref().map(|stack| stack.direction);
-        match stack {
-            Some(Direction::Horizontal | Direction::Vertical) => {
+        match &layer.stack {
+            Some(_) => {
                 let solved = self.solve(layer, [Some(layer.size[0]), Some(layer.size[1])]);
                 for placed in solved.placed {
                     let child = &mut layer.children[placed.index];
@@ -381,7 +419,6 @@ impl Pass<'_> {
                     }
                 }
             }
-            Some(Direction::Grid) => {}
             None if layer.fits_children => self.fit(layer),
             None => {
                 for child in &mut layer.children {

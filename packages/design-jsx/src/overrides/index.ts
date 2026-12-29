@@ -514,6 +514,8 @@ function applyTextAutoResize(
   } else {
     o.textAutoResize = 'WIDTH_AND_HEIGHT'
   }
+  // `truncate` is one line, as in CSS; a box as tall as its text is cut only after a line count.
+  if (props.truncate && o.maxLines === undefined && o.textAutoResize === 'HEIGHT') o.maxLines = 1
 }
 
 function applyTextOverrides(

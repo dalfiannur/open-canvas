@@ -273,6 +273,14 @@ function collectTextFontSettingProps(node: SceneNode, props: JSXProp[]): void {
   if (!node.opticalSizeFromFontSize) props.push(['fontOpticalSizing', 'none'])
 }
 
+/** A text's line cap, or `truncate` for one that cuts without it. */
+function collectTruncationProps(node: SceneNode, props: JSXProp[]): void {
+  if (node.maxLines != null) props.push(['maxLines', node.maxLines])
+  // A box as tall as its text shows it whole without a line cap, which `truncate` would cut.
+  else if (node.textTruncation === 'ENDING' && node.textAutoResize !== 'HEIGHT')
+    props.push(['truncate', true])
+}
+
 /** A font weight as `weight` writes it, by name for the weights that have one. */
 export function fontWeightValue(weight: number): string | number {
   if (weight === 700) return 'bold'
@@ -303,8 +311,7 @@ function collectTextNodeProps(node: SceneNode, props: JSXProp[]): void {
   collectDecorationProps(ownTextFields(node, DECORATION_FIELDS), node, props)
   collectTextFontSettingProps(node, props)
   if (node.textCase !== 'ORIGINAL') props.push(['textCase', TEXT_CASE.print(node.textCase)])
-  if (node.maxLines != null) props.push(['maxLines', node.maxLines])
-  if (node.textTruncation === 'ENDING' && node.maxLines == null) props.push(['truncate', true])
+  collectTruncationProps(node, props)
   if (node.paragraphSpacing !== 0) props.push(['paragraphSpacing', node.paragraphSpacing])
   if (node.listSpacing !== 0) props.push(['listSpacing', node.listSpacing])
   if (node.paragraphIndent !== 0) props.push(['paragraphIndent', node.paragraphIndent])

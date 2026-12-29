@@ -250,6 +250,34 @@ describe('lines of mixed sizes', () => {
   })
 })
 
+describe('truncation of a box as tall as its text', () => {
+  const text = {
+    text: 'Sphinx of black quartz, judge my vow and pack five jugs',
+    fontSize: 16,
+    width: 200,
+    height: 19,
+    textAutoResize: 'HEIGHT',
+    textTruncation: 'ENDING'
+  } as const
+
+  // Figma keeps such a text whole without a line count: its box grows to hold every line.
+  test('shows every line without a line count, spaced paragraphs too', () => {
+    for (const props of [{}, { text: 'First\nSecond\nThird', paragraphSpacing: 20 }]) {
+      const layout = layOut({ ...text, ...props })
+      expect(layout.getLineMetrics()).toHaveLength(3)
+      expect(layout.didExceedMaxLines()).toBe(false)
+      layout.delete()
+    }
+  })
+
+  test('cuts after its line count', () => {
+    const layout = layOut({ ...text, maxLines: 2 })
+    expect(layout.getLineMetrics()).toHaveLength(2)
+    expect(layout.didExceedMaxLines()).toBe(true)
+    layout.delete()
+  })
+})
+
 describe('truncation to the box height', () => {
   // Measured in Figma desktop 126: Inter 16 lines step by 19 px, and a line is kept while the
   // line boxes so far end at most a pixel past the box, less the cap-height trim rounded to a

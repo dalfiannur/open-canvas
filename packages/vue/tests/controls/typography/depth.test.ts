@@ -32,6 +32,31 @@ describe('typography depth actions', () => {
     expect(editor.graph.getNode(text.id)).toMatchObject({ maxLines: null, textStyleId: '1:20' })
   })
 
+  test('gives a box as tall as its text a line count when truncation turns on', () => {
+    const editor = createEditor()
+    const pageId = editor.state.currentPageId
+    const tall = editor.graph.createNode('TEXT', pageId, { textAutoResize: 'HEIGHT' })
+    const fixed = editor.graph.createNode('TEXT', pageId, { textAutoResize: 'NONE' })
+    const actions = createTypographyActions({
+      editor,
+      nodes: computed(() =>
+        [tall.id, fixed.id]
+          .map((id) => editor.graph.getNode(id))
+          .filter((node) => node !== undefined)
+      ),
+      activeFormatting: computed(() => []),
+      supports: () => true,
+      options: {}
+    })
+
+    actions.setTruncation('ENDING')
+    expect(editor.graph.getNode(tall.id)).toMatchObject({ textTruncation: 'ENDING', maxLines: 1 })
+    expect(editor.graph.getNode(fixed.id)).toMatchObject({
+      textTruncation: 'ENDING',
+      maxLines: null
+    })
+  })
+
   test('updates OpenType features and detaches text styles in one undo step', () => {
     const editor = createEditor()
     const text = editor.graph.createNode('TEXT', editor.state.currentPageId, {

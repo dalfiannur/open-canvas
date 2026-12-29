@@ -98,6 +98,24 @@ describe('text props round-trip', () => {
     expect(jsx).toContain('truncate')
   })
 
+  it('truncate keeps a fixed-width text to one line', async () => {
+    const g = makeSceneGraph()
+    const [result] = await renderJSX(g, '<Text w={60} truncate>Overflowing words</Text>')
+    const n = getNodeOrThrow(g, result.id)
+    expect(n).toMatchObject({
+      textAutoResize: 'HEIGHT',
+      textTruncation: 'ENDING',
+      maxLines: 1
+    })
+  })
+
+  it('leaves truncate off a fixed-width text that shows every line', async () => {
+    const g = makeSceneGraph()
+    const [result] = await renderJSX(g, '<Text w={60}>Overflowing words</Text>')
+    g.updateNode(result.id, { textTruncation: 'ENDING' })
+    expect(sceneNodeToJSX(result.id, g)).not.toContain('truncate')
+  })
+
   it('accepts Figma-style text aliases', async () => {
     const g = makeSceneGraph()
     const [result] = await renderJSX(

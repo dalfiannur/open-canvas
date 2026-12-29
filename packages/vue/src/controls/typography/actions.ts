@@ -317,7 +317,12 @@ export function createTypographyActions({
   }
 
   function setTruncation(textTruncation: TextTruncation) {
-    update('Change text truncation', { textTruncation })
+    // A box as tall as its text is cut only after a line count, which the panel shows as 1.
+    updateEach('Change text truncation', (target) =>
+      textTruncation === 'ENDING' && target.textAutoResize === 'HEIGHT' && target.maxLines == null
+        ? { textTruncation, maxLines: 1 }
+        : { textTruncation }
+    )
   }
 
   /** Trims the text's box to its cap height and baseline, or back to its full line height. */

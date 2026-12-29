@@ -4,7 +4,7 @@
 use open_pencil_native_model::{
     history::Property,
     layout::{Direction, drop_cell, drop_index, flow_of},
-    view::{View, corners, hit_test, page_bounds},
+    view::{View, corners, drags_selection, hit_test, page_bounds},
 };
 use rune::{
     Color, Drag, El, MagnifyEvent, Phase, PointerButton, Shape, StrokeStyle, Tx, WheelEvent,
@@ -38,8 +38,10 @@ const MAX_RESOLUTION: f64 = 4.0;
 /// What a primary or middle drag is doing.
 #[derive(Debug, Clone, Copy)]
 pub(super) struct Dragging {
-    /// The layer under the press, moved by the drag; none pans.
+    /// The layer the drag moves; none pans.
     layer: Option<u32>,
+    /// What a press that does not travel selects, where it kept the selection to drag it.
+    click: Option<u32>,
     /// How much of the gesture's travel has been applied.
     applied: [f32; 2],
     moved: bool,
@@ -130,17 +132,14 @@ impl Editor {
                 // Keys go to the canvas again, not to the field or tree used last.
                 tx.blur();
                 let panning = button == PointerButton::Middle || self.space;
-                let layer = if panning {
-                    None
+                let (layer, click) = if panning {
+                    (None, None)
                 } else {
-                    let point = self.view.to_page([gesture.x, gesture.y]);
-                    let hit = self.current_page().and_then(|page| hit_test(page, point));
-                    self.select(hit);
-                    layers::follow(&mut self.tree, hit, tx);
-                    hit
+                    self.press([gesture.x, gesture.y], tx)
                 };
                 self.drag = Some(Dragging {
                     layer,
+                    click,
                     applied: [0.0; 2],
                     moved: false,
                 });
@@ -157,10 +156,40 @@ impl Editor {
                         Some(id) => self.move_layer(id, [dx, dy], [gesture.x, gesture.y], tx),
                         None => self.pan(dx, dy),
                     }
+                } else if gesture.phase == Phase::Up
+                    && let Some(id) = drag.click
+                {
+                    self.pick(Some(id), tx);
                 }
                 self.drag = (gesture.phase == Phase::Move).then_some(drag);
             }
         }
+    }
+
+    /// What a press at a canvas point takes hold of: the selected layer from anywhere inside it,
+    /// so that one covered by its own content still moves, or else what is under the pointer,
+    /// which it selects. With the selection held, also what to select if the press stays put.
+    fn press(&mut self, pointer: [f32; 2], tx: &mut Tx) -> (Option<u32>, Option<u32>) {
+        let point = self.view.to_page(pointer);
+        let Some(page) = self.current_page() else {
+            return (None, None);
+        };
+        let hit = hit_test(page, point);
+        let held = self
+            .selected
+            .filter(|&selected| drags_selection(page, selected, hit, point));
+        if held.is_some() {
+            (held, hit.filter(|&hit| Some(hit) != held))
+        } else {
+            self.pick(hit, tx);
+            (hit, None)
+        }
+    }
+
+    /// Selects a layer from the canvas, and shows it in the tree.
+    fn pick(&mut self, id: Option<u32>, tx: &mut Tx) {
+        self.select(id);
+        layers::follow(&mut self.tree, id, tx);
     }
 
     /// Moves a layer by a travel in window points, with the pointer at `pointer` on the canvas.

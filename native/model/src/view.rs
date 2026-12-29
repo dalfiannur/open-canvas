@@ -115,6 +115,47 @@ pub fn hit_test(page: &Page, [x, y]: [f64; 2]) -> Option<u32> {
     walk(&page.layers, &Affine::IDENTITY, x, y)
 }
 
+/// Whether a drag from a page point takes the layer `selected` with it, where `hit` is what lies
+/// on top there: the point is inside the layer's box, and what is on top is the layer, something
+/// it holds, something that holds it, or nothing.
+#[must_use]
+pub fn drags_selection(page: &Page, selected: u32, hit: Option<u32>, [x, y]: [f64; 2]) -> bool {
+    /// The layer `id` and what holds it, outermost first, with its place on the page.
+    fn walk<'a>(
+        layers: &'a [Layer],
+        parent: &Affine,
+        id: u32,
+        chain: &mut Vec<&'a Layer>,
+    ) -> Option<Affine> {
+        for layer in layers {
+            let world = parent.then_after(&layer.transform);
+            chain.push(layer);
+            if layer.id == id {
+                return Some(world);
+            }
+            if let Some(found) = walk(&layer.children, &world, id, chain) {
+                return Some(found);
+            }
+            chain.pop();
+        }
+        None
+    }
+    let mut chain = Vec::new();
+    let Some(world) = walk(&page.layers, &Affine::IDENTITY, selected, &mut chain) else {
+        return false;
+    };
+    let (Some(layer), Some(inverse)) = (chain.last(), world.inverse()) else {
+        return false;
+    };
+    let (x, y) = inverse.apply(x, y);
+    chain.iter().all(|layer| layer.visible)
+        && (0.0..=layer.size[0]).contains(&x)
+        && (0.0..=layer.size[1]).contains(&y)
+        && hit.is_none_or(|hit| {
+            chain.iter().any(|holder| holder.id == hit) || layer.find(hit).is_some()
+        })
+}
+
 /// The box that holds every layer of a page, as `[left, top, right, bottom]` in page space.
 #[must_use]
 pub fn page_bounds(page: &Page) -> Option<[f64; 4]> {
@@ -168,6 +209,28 @@ mod tests {
         // Inside `outer` only.
         assert_eq!(hit_test(&page, [180.0, 180.0]), Some(1));
         assert_eq!(hit_test(&page, [500.0, 500.0]), None);
+    }
+
+    #[test]
+    fn a_drag_takes_the_selection_from_inside_it_unless_another_layer_covers_the_point() {
+        let inner = rectangle(2, 10.0, 10.0, 20.0, vec![]);
+        let selected = rectangle(1, 100.0, 100.0, 100.0, vec![inner]);
+        let outer = rectangle(4, 0.0, 0.0, 400.0, vec![selected]);
+        let above = rectangle(3, 90.0, 90.0, 30.0, vec![]);
+        let mut page = Page::for_test(vec![outer, above]);
+        let drags = |page: &Page, point| drags_selection(page, 1, hit_test(page, point), point);
+
+        // On what it holds, and on itself.
+        assert!(drags(&page, [125.0, 125.0]));
+        assert!(drags(&page, [180.0, 180.0]));
+        // Under a layer that is none of its own, and outside it.
+        assert!(!drags(&page, [105.0, 105.0]));
+        assert!(!drags(&page, [300.0, 300.0]));
+        // Where it paints nothing, what holds it or nothing at all is on top.
+        assert!(drags_selection(&page, 1, Some(4), [180.0, 180.0]));
+        assert!(drags_selection(&page, 1, None, [180.0, 180.0]));
+        page.layers[0].children[0].visible = false;
+        assert!(!drags(&page, [180.0, 180.0]));
     }
 
     #[test]

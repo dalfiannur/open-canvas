@@ -80,6 +80,48 @@ fn a_drag_in_auto_layout_changes_the_layers_turn_and_not_its_place_alone() {
 }
 
 #[test]
+fn a_selected_layer_is_dragged_by_its_content_and_a_click_still_picks_what_is_under() {
+    let mut rt = opened();
+    let page = rt.state.current_page().unwrap();
+    let under = |layer: &Layer| {
+        let (_, world) = page.with_world(layer.id)?;
+        let (x, y) = world.apply(layer.size[0] / 2.0, layer.size[1] / 2.0);
+        hit_test(page, [x, y])
+    };
+    // A first child of a row whose middle its own content covers.
+    let (parent, id) = placed(&rt.state, |child, parent| {
+        let row = parent
+            .stack
+            .as_ref()
+            .is_some_and(|stack| stack.direction == Direction::Horizontal && !stack.wrap);
+        row && !child.in_instance
+            && parent.children.len() > 1
+            && parent.children[0].id == child.id
+            && parent
+                .children
+                .iter()
+                .all(|c| c.visible && !c.place.absolute)
+            && under(child).is_some_and(|hit| hit != child.id && child.find(hit).is_some())
+    });
+    let content = under(layer(&rt.state, id)).unwrap();
+    let before = order(&rt.state, parent);
+    let inner = position(&rt.state, content);
+    look_at(&mut rt, id);
+    rt.state.select(Some(id));
+    let from = middle_of(&rt, id);
+    let to = middle_of(&rt, *before.last().unwrap());
+    drag(&mut rt, from, [to[0] - from[0] + 8.0, 0.0]);
+    assert_eq!(order(&rt.state, parent).last(), Some(&id));
+    assert_eq!(rt.state.selected, Some(id));
+    assert_near(position(&rt.state, content), inner);
+
+    let at = middle_of(&rt, id);
+    click(&mut rt, at);
+    assert_eq!(rt.state.selected, Some(content));
+    assert!(rt.state.tree.is_selected(&content.to_string()));
+}
+
+#[test]
 fn new_characters_are_measured_with_the_fonts_and_the_stack_follows() {
     let mut rt = opened();
     // A text as wide as its characters, in a row that hugs its children.

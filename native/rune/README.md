@@ -47,7 +47,9 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Pans with the wheel, middle drag, space and drag, or a drag on empty canvas; zooms with `Ctrl`
   and the wheel, a pinch, or `Ctrl` with `+` and `-`.
 - `Ctrl+0` zooms to 100% and `Shift+1` fits the page.
-- Selects by click and moves a layer by dragging it; `Escape` clears the selection.
+- Selects by click and moves a layer by dragging it; `Escape` clears the selection. A drag from
+  inside the selected layer moves it, whatever of its own lies under the pointer, so one picked in
+  the tree moves from anywhere in it; a click there still picks the layer under the pointer.
 - Lays out auto layout again after an edit: hugging frames and groups, filling children, gaps,
   padding, alignment, spread spacing, wrapping, minimum and maximum sizes, and the constraints of
   what stands outside the flow. Texts are measured in the window's fonts.

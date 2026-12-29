@@ -57,6 +57,22 @@ fn node(layer: &Layer) -> Node {
     }
 }
 
+/// The page's layers in the order they are in now, with what was open kept so.
+pub(super) fn reorder(tree: &TreeModel<Node>, page: &Page) -> TreeModel<Node> {
+    fn open(old: &TreeModel<Node>, new: &mut TreeModel<Node>, layers: &[Layer]) {
+        for layer in layers {
+            let key = layer.id.to_string();
+            if old.is_expanded(&key) {
+                new.set_expanded(&key, true);
+            }
+            open(old, new, &layer.children);
+        }
+    }
+    let mut reordered = model(page);
+    open(tree, &mut reordered, &page.layers);
+    reordered
+}
+
 /// Shows a layer's name and visibility as they are now.
 pub(super) fn refresh(tree: &mut TreeModel<Node>, layer: &Layer) {
     if let Some(shown) = tree.get_mut(&layer.id.to_string()) {

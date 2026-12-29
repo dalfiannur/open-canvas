@@ -24,7 +24,7 @@ use rune::{
 };
 use rune_kit_core::{Button, ButtonVariant, Kit, TreeModel};
 
-use crate::scene::{Rasters, Scene};
+use crate::scene::{Rasters, Scene, TextMeasure};
 use crate::webfonts::WebFonts;
 use canvas::Dragging;
 use inspector::Inspector;
@@ -175,16 +175,36 @@ impl Editor {
         self.inspect();
     }
 
-    /// Gives a layer of the shown page a property's value, as part of the history. False if that
-    /// changes nothing.
+    /// Gives a layer of the shown page a property's value, as part of the history, and lays out
+    /// what that changes. False if it changes nothing.
     fn record(&mut self, id: u32, property: &Property) -> bool {
         let page = self.page;
-        let changed = self
-            .document
-            .as_mut()
-            .is_some_and(|document| self.history.set(&mut document.pages, page, id, property));
+        let changed = self.document.as_mut().is_some_and(|document| {
+            let mut measure = TextMeasure {
+                fonts: &self.web_fonts,
+            };
+            self.history
+                .set(&mut document.pages, page, id, property, &mut measure)
+        });
         self.unsaved |= changed;
+        // Layout may have resized layers elsewhere, whose rasterized paints are of their size.
+        if changed && self.history.followed() {
+            self.rasters.clear();
+        }
+        if changed && matches!(property, Property::Order(_)) {
+            self.reorder_tree();
+        }
         changed
+    }
+
+    fn reorder_tree(&mut self) {
+        if let Some(page) = self
+            .document
+            .as_ref()
+            .and_then(|document| document.pages.get(self.page))
+        {
+            self.tree = layers::reorder(&self.tree, page);
+        }
     }
 
     /// Draws a layer again, in the tree too, after its properties changed.
@@ -225,6 +245,10 @@ impl Editor {
         self.drag = None;
         self.unsaved = true;
         self.show_page(page);
+        self.rasters.clear();
+        if self.history.reordered() {
+            self.reorder_tree();
+        }
         self.refresh(id);
         self.select(Some(id));
         layers::follow(&mut self.tree, Some(id), tx);

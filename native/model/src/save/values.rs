@@ -64,6 +64,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         Property::StrokeWeight(_) => "strokeWeight",
         Property::Characters(_) => "textData",
         Property::FontSize(_) => "fontSize",
+        Property::Order(_) | Property::Sizing(_) => return None,
     })
 }
 

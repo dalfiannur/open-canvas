@@ -5,6 +5,7 @@ pub mod bitmap;
 pub mod compose;
 pub mod document;
 pub mod history;
+pub mod layout;
 mod network;
 pub mod paint;
 pub mod save;

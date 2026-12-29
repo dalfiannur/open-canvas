@@ -11,7 +11,7 @@ use open_pencil_native_model::{
 };
 use rune::{
     Color, LineHeightMode, TextStyle,
-    text::{RichLayoutOptions, measure_line_metrics_styled, measure_styled},
+    text::{RichLayoutOptions, measure, measure_line_metrics_styled, measure_styled},
 };
 use skrifa::{
     FontRef, MetadataProvider,
@@ -108,6 +108,36 @@ impl Setting<'_> {
     }
 }
 
+/// A layer's text made ready to set.
+struct Prepared<'t> {
+    setting: Setting<'t>,
+    characters: Cow<'t, str>,
+    segments: Vec<Segment<'t>>,
+    /// Set a paragraph at a time.
+    apart: bool,
+    line_height: f32,
+}
+
+/// How far right the widest of the elements' lines reaches.
+fn widest(items: &[Item]) -> f32 {
+    items
+        .iter()
+        .map(|item| match item {
+            Item::Text {
+                at,
+                style,
+                characters,
+                rich,
+                ..
+            } => {
+                let spans = rich.as_ref().map_or(&[][..], |rich| &rich.spans);
+                at[0] + measure(characters, spans, *style, None).0
+            }
+            _ => 0.0,
+        })
+        .fold(0.0, f32::max)
+}
+
 /// A paragraph or a line of one, to set as an element.
 struct Block<'a, 't> {
     characters: &'a str,
@@ -183,11 +213,57 @@ impl Builder<'_> {
             self.notes
                 .note("text on a rotated or flipped layer: drawn upright");
         }
+        let [x, y] = frame.point(0.0, 0.0);
+        let Prepared {
+            setting,
+            characters,
+            segments,
+            apart,
+            line_height,
+        } = self.prepare(layer, t, scale, opacity, x);
+        let y = y + self.lift(
+            &setting,
+            f(layer.size[1]) * scale,
+            &characters,
+            &segments,
+            apart,
+        );
+        let mut lines = Vec::new();
+        if apart {
+            self.paragraphs(&setting, y, &characters, &segments, &mut lines);
+        } else {
+            let block = Block {
+                characters: &characters,
+                segments: &segments,
+                at: [x, y],
+                width: setting.width,
+                wrap: setting.wrap,
+                line_height,
+                fixed: false,
+                // A box as wide as its characters is not cut by its width, which another font
+                // than the file's would not keep to.
+                max_lines: setting.lines.filter(|_| !t.auto_width),
+            };
+            let rich = self.rich(t, characters.len(), &segments, scale, opacity);
+            lines.push(Self::element(&setting, &block, rich));
+        }
+        let blend = layer.fill_blends.first().copied().unwrap_or_default();
+        blended(blend, painted(layer, frame), lines, out);
+    }
+
+    /// What every element of a layer's text shares, drawn at `scale` from `x`.
+    fn prepare<'t>(
+        &mut self,
+        layer: &Layer,
+        t: &'t Text,
+        scale: f32,
+        opacity: f32,
+        x: f32,
+    ) -> Prepared<'t> {
         let fill = layer
             .fills
             .first()
             .map_or(Rgba([0.0, 0.0, 0.0, 1.0]), Fill::representative);
-        let [x, y] = frame.point(0.0, 0.0);
         let (characters, segments) = t.shown();
         let mut setting = Setting {
             text: t,
@@ -235,34 +311,63 @@ impl Builder<'_> {
         let tall = apart || f(layer.size[1]) > line_height * t.largest_size() / t.size * 1.5;
         // A text cut after one line never wraps, and one cut after more does.
         setting.wrap = !t.auto_width && setting.lines.map_or(tall, |lines| lines > 1);
-        let y = y + self.lift(
-            &setting,
-            f(layer.size[1]) * scale,
-            &characters,
-            &segments,
+        Prepared {
+            setting,
+            characters,
+            segments,
             apart,
-        );
-        let mut lines = Vec::new();
-        if apart {
-            self.paragraphs(&setting, y, &characters, &segments, &mut lines);
-        } else {
-            let block = Block {
-                characters: &characters,
-                segments: &segments,
-                at: [x, y],
-                width: setting.width,
-                wrap: setting.wrap,
-                line_height,
-                fixed: false,
-                // A box as wide as its characters is not cut by its width, which another font
-                // than the file's would not keep to.
-                max_lines: setting.lines.filter(|_| !t.auto_width),
-            };
-            let rich = self.rich(t, characters.len(), &segments, scale, opacity);
-            lines.push(Self::element(&setting, &block, rich));
+            line_height,
         }
-        let blend = layer.fill_blends.first().copied().unwrap_or_default();
-        blended(blend, painted(layer, frame), lines, out);
+    }
+
+    /// The size a layer's text takes, in page units: wrapping at `width`, or as wide as its own
+    /// lines without one.
+    pub(super) fn text_size(&mut self, layer: &Layer, t: &Text, width: Option<f64>) -> [f64; 2] {
+        let mut prepared = self.prepare(layer, t, 1.0, 1.0, 0.0);
+        prepared.setting.wrap = width.is_some();
+        if let Some(width) = width {
+            prepared.setting.width = f(width);
+        }
+        let Prepared {
+            setting,
+            characters,
+            segments,
+            apart,
+            ..
+        } = &prepared;
+        let (_, trim) = self.trim(setting, characters, segments);
+        let mut height = self.content(setting, characters, segments, *apart);
+        if let Some(cut) = trim {
+            height -= cut;
+        }
+        let width = width.unwrap_or_else(|| {
+            let mut lines = Vec::new();
+            if *apart {
+                self.paragraphs(setting, 0.0, characters, segments, &mut lines);
+            } else {
+                let block = Block {
+                    characters,
+                    segments,
+                    at: [0.0, 0.0],
+                    width: setting.width,
+                    wrap: false,
+                    line_height: prepared.line_height,
+                    fixed: false,
+                    max_lines: None,
+                };
+                let rich = self.rich(t, characters.len(), segments, 1.0, 1.0);
+                lines.push(Self::element(setting, &block, rich));
+            }
+            f64::from(widest(&lines)).ceil()
+        });
+        // Figma sizes a text in whole pixels: up, and to the nearest once trimmed.
+        let height = f64::from(height);
+        let height = if trim.is_some() {
+            height.round()
+        } else {
+            height.ceil()
+        };
+        [width, height]
     }
 
     /// How far below the box's top the first line's top goes: down by what the vertical
@@ -280,6 +385,33 @@ impl Builder<'_> {
         if t.vertical_align == VerticalAlign::Top && t.trim.is_none() {
             return 0.0;
         }
+        let (above, cut) = self.trim(setting, characters, segments);
+        if t.vertical_align == VerticalAlign::Top {
+            return -above;
+        }
+        let mut content = self.content(setting, characters, segments, apart);
+        // Trimmed, the lines end at the last baseline, not the last line's bottom.
+        if let Some(cut) = cut {
+            content -= cut;
+        }
+        let spare = height - content;
+        let offset = if t.vertical_align == VerticalAlign::Center {
+            spare / 2.0
+        } else {
+            spare
+        };
+        offset - above
+    }
+
+    /// What leading trim cuts off above the first line's capitals, and below a text's last
+    /// baseline; none where the text is not trimmed.
+    fn trim(
+        &mut self,
+        setting: &Setting<'_>,
+        characters: &str,
+        segments: &[Segment<'_>],
+    ) -> (f32, Option<f32>) {
+        let t = setting.text;
         let step = setting.line_step(style_at(segments, 0)) * setting.scale;
         // The first baseline below its line's top, and the capitals' height above it.
         let trim = t.trim.map(|trim| {
@@ -306,10 +438,21 @@ impl Builder<'_> {
             let cap = trim.cap_height.unwrap_or_else(cap_height) * size * setting.scale;
             (baseline, cap)
         });
-        let above = trim.map_or(0.0, |(baseline, cap)| baseline - cap);
-        if t.vertical_align == VerticalAlign::Top {
-            return -above;
-        }
+        trim.map_or((0.0, None), |(baseline, cap)| {
+            (baseline - cap, Some(step - cap))
+        })
+    }
+
+    /// How tall the lines are, from the first one's top to the last one's bottom.
+    fn content(
+        &mut self,
+        setting: &Setting<'_>,
+        characters: &str,
+        segments: &[Segment<'_>],
+        apart: bool,
+    ) -> f32 {
+        let t = setting.text;
+        let step = setting.line_step(style_at(segments, 0)) * setting.scale;
         let mut content = if apart {
             // Laid out once to learn how tall it is.
             self.paragraphs(setting, 0.0, characters, segments, &mut Vec::new())
@@ -348,17 +491,7 @@ impl Builder<'_> {
             let most = lines as f32 * step;
             content = content.min(most);
         }
-        // Trimmed, the lines end at the last baseline, not the last line's bottom.
-        if let Some((_, cap)) = trim {
-            content -= step - cap;
-        }
-        let spare = height - content;
-        let offset = if t.vertical_align == VerticalAlign::Center {
-            spare / 2.0
-        } else {
-            spare
-        };
-        offset - above
+        content
     }
 
     fn element(setting: &Setting<'_>, block: &Block<'_, '_>, rich: Option<Box<Rich>>) -> Item {

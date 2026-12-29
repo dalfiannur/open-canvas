@@ -1,7 +1,12 @@
 //! An opened `.fig` file as an owned tree the window can edit: the pages of the Rust reader, each
 //! layer with the values the canvas and the panels show.
 
-use std::{collections::HashMap, fmt, sync::Arc};
+use std::{
+    collections::{HashMap, HashSet},
+    fmt,
+    hash::{DefaultHasher, Hash, Hasher},
+    sync::Arc,
+};
 
 use open_pencil_fig::{
     Document as FigDocument,
@@ -11,6 +16,7 @@ use open_pencil_fig::{
 
 use crate::bitmap::Bitmap;
 use crate::compose::{Blend, Mask, blends_of};
+use crate::layout::{Place, Stack, fits_children, place_of, stack_of};
 use crate::network::Network;
 use crate::paint::{Effect, Fill, effects_of, fills_of};
 use crate::text::Text;
@@ -144,6 +150,12 @@ pub struct Layer {
     /// `fillGeometry`: its regions, and its open runs, which a fill or a clip closes.
     pub network_outlines: Vec<Outline>,
     pub text: Option<Text>,
+    /// The auto layout settings of a frame that stacks its children.
+    pub stack: Option<Box<Stack>>,
+    /// How the layer sits in its parent's layout.
+    pub place: Place,
+    /// A group, sized to its children.
+    pub fits_children: bool,
     pub clips: bool,
     /// Inside an instance: its component says where it is and how large, and an edit of it is
     /// the instance's override.
@@ -203,6 +215,9 @@ impl Layer {
             stroke_outlines: Vec::new(),
             network_outlines: Vec::new(),
             text: None,
+            stack: None,
+            place: Place::default(),
+            fits_children: false,
             clips: false,
             in_instance: false,
             mask: None,
@@ -232,17 +247,27 @@ impl Layer {
     }
 }
 
+/// The list holding the layer with this id, and where it is in it.
+pub(crate) fn siblings_mut(layers: &mut Vec<Layer>, id: u32) -> Option<(&mut Vec<Layer>, usize)> {
+    if let Some(at) = layers.iter().position(|layer| layer.id == id) {
+        return Some((layers, at));
+    }
+    layers
+        .iter_mut()
+        .find_map(|layer| siblings_mut(&mut layer.children, id))
+}
+
 #[derive(Debug, Clone)]
 pub struct Page {
     pub name: String,
     pub layers: Vec<Layer>,
-    /// The id of the first layer read, once the page is; the rest follow in reading order.
-    first_id: Option<u32>,
+    /// The ids given to the page's layers, once it is read.
+    ids: Option<LayerIds>,
 }
 
 impl Page {
-    pub(crate) fn first_id(&self) -> Option<u32> {
-        self.first_id
+    pub(crate) fn ids(&self) -> Option<&LayerIds> {
+        self.ids.as_ref()
     }
 
     #[must_use]
@@ -258,7 +283,7 @@ impl Page {
         Self {
             name: String::new(),
             layers,
-            first_id: Some(0),
+            ids: Some(LayerIds::default()),
         }
     }
 
@@ -276,6 +301,20 @@ impl Page {
             layer.transform.tx + page_to_parent.a * dx + page_to_parent.c * dy,
             layer.transform.ty + page_to_parent.b * dx + page_to_parent.d * dy,
         ])
+    }
+
+    /// The layer holding the one with this id; none for a layer on the page itself.
+    #[must_use]
+    pub fn parent_of(&self, id: u32) -> Option<&Layer> {
+        fn walk(layers: &[Layer], id: u32) -> Option<&Layer> {
+            layers.iter().find_map(|layer| {
+                if layer.children.iter().any(|child| child.id == id) {
+                    return Some(layer);
+                }
+                walk(&layer.children, id)
+            })
+        }
+        walk(&self.layers, id)
     }
 
     /// The layer with the given id and the transform from its space to the page's.
@@ -299,7 +338,7 @@ impl Page {
 pub struct Document {
     pub(crate) fig: FigDocument,
     pub pages: Vec<Page>,
-    next_id: u32,
+    pub(crate) next_id: u32,
     pub(crate) images: Images,
 }
 
@@ -386,7 +425,7 @@ impl Document {
                         .cloned()
                         .unwrap_or_else(|| format!("Page {}", position + 1)),
                     layers: Vec::new(),
-                    first_id: None,
+                    ids: None,
                 })
             })
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
@@ -410,26 +449,36 @@ impl Document {
         if self
             .pages
             .get(position)
-            .is_none_or(|page| page.first_id.is_some())
+            .is_none_or(|page| page.ids.is_some())
         {
             return Ok(());
         }
-        self.next_id = self.read_page(position, self.next_id)?;
-        Ok(())
+        self.read_page(position)
     }
 
-    /// Reads a page's layers, numbered from `first_id`, and returns the id after the last.
-    pub(crate) fn read_page(&mut self, position: usize, first_id: u32) -> Result<u32, LoadError> {
-        let Some((layers, end)) = read_layers(&self.fig, &mut self.images, position, first_id)?
-        else {
-            return Ok(first_id);
-        };
+    /// Reads a page's layers, each keeping the id it had when the page was last read.
+    pub(crate) fn read_page(&mut self, position: usize) -> Result<(), LoadError> {
+        let mut ids = self.pages[position].ids.take().unwrap_or_default();
+        let read = read_layers(
+            &self.fig,
+            &mut self.images,
+            position,
+            &mut ids,
+            &mut self.next_id,
+        );
         let page = &mut self.pages[position];
-        page.layers = layers;
-        page.first_id = Some(first_id);
-        Ok(end)
+        page.ids = Some(ids);
+        if let Some((layers, _)) = read? {
+            page.layers = layers;
+        }
+        Ok(())
     }
 }
+
+/// The id of each of a page's layers, by the records that lead to it, which saving keeps: a
+/// layer read again is the same layer, wherever among its siblings it has moved to.
+#[derive(Debug, Clone, Default)]
+pub(crate) struct LayerIds(HashMap<u64, u32>);
 
 /// The page's topmost layers: the page's own layer holds those shown on it.
 fn roots(expansion: &open_pencil_fig::Expansion<'_>) -> Vec<OccurrenceId> {
@@ -448,29 +497,18 @@ fn roots(expansion: &open_pencil_fig::Expansion<'_>) -> Vec<OccurrenceId> {
         .collect()
 }
 
-/// The page's occurrences in the order its layers are numbered: each before its children.
-pub(crate) fn occurrences_in_order(
-    expansion: &open_pencil_fig::Expansion<'_>,
-) -> Vec<OccurrenceId> {
-    let mut order = Vec::new();
-    let mut pending = roots(expansion);
-    pending.reverse();
-    while let Some(at) = pending.pop() {
-        order.push(at);
-        let start = pending.len();
-        pending.extend(expansion.children_of(at));
-        pending[start..].reverse();
-    }
-    order
-}
+/// Where each layer read is in the expansion, by id.
+pub(crate) type Occurrences = HashMap<u32, OccurrenceId>;
 
-/// A page's layers as a file has them, numbered from `first_id`, and the id after the last.
+/// A page's layers as a file has them, with the ids `ids` gives them, those it does not know
+/// numbered from `next_id`, and where each is in the expansion.
 pub(crate) fn read_layers(
     fig: &FigDocument,
     images: &mut Images,
     position: usize,
-    first_id: u32,
-) -> open_pencil_fig::Result<Option<(Vec<Layer>, u32)>> {
+    ids: &mut LayerIds,
+    next_id: &mut u32,
+) -> open_pencil_fig::Result<Option<(Vec<Layer>, Occurrences)>> {
     let Some(expansion) = fig.expand_page(position) else {
         return Ok(None);
     };
@@ -480,13 +518,16 @@ pub(crate) fn read_layers(
         expansion: &expansion,
         values: &values,
         images,
-        next_id: first_id,
+        ids,
+        next_id,
+        taken: HashSet::new(),
+        occurrences: HashMap::new(),
     };
     let layers = roots(&expansion)
         .into_iter()
-        .map(|at| reading.layer(at, false))
+        .map(|at| reading.layer(at, false, 0))
         .collect::<open_pencil_fig::Result<Vec<_>>>()?;
-    Ok(Some((layers, reading.next_id)))
+    Ok(Some((layers, reading.occurrences)))
 }
 
 /// What reading one page's layers takes.
@@ -495,14 +536,40 @@ struct Reading<'a, 'f> {
     expansion: &'a open_pencil_fig::Expansion<'f>,
     values: &'a open_pencil_fig::Properties<'f>,
     images: &'a mut Images,
-    next_id: u32,
+    ids: &'a mut LayerIds,
+    next_id: &'a mut u32,
+    /// The ids already given in this reading.
+    taken: HashSet<u32>,
+    occurrences: Occurrences,
 }
 
 impl Reading<'_, '_> {
-    fn layer(&mut self, at: OccurrenceId, in_instance: bool) -> open_pencil_fig::Result<Layer> {
+    /// The id of the occurrence `at`, whose records lead to `key`.
+    fn id(&mut self, at: OccurrenceId, key: u64) -> u32 {
+        let known = self.ids.0.get(&key).filter(|id| !self.taken.contains(id));
+        let id = known.copied().unwrap_or_else(|| {
+            let id = *self.next_id;
+            *self.next_id += 1;
+            self.ids.0.insert(key, id);
+            id
+        });
+        self.taken.insert(id);
+        self.occurrences.insert(id, at);
+        id
+    }
+
+    fn layer(
+        &mut self,
+        at: OccurrenceId,
+        in_instance: bool,
+        parent_key: u64,
+    ) -> open_pencil_fig::Result<Layer> {
         let fields = self.values.of(at)?;
-        let id = self.next_id;
-        self.next_id += 1;
+        let record = self.expansion.occurrences[at].record;
+        let mut hasher = DefaultHasher::new();
+        (parent_key, self.fig.index.records[record].guid).hash(&mut hasher);
+        let key = hasher.finish();
+        let id = self.id(at, key);
         let below_instance = in_instance
             || self.expansion.occurrences[at]
                 .flags
@@ -512,7 +579,7 @@ impl Reading<'_, '_> {
             .children_of(at)
             .collect::<Vec<_>>()
             .into_iter()
-            .map(|child| self.layer(child, below_instance))
+            .map(|child| self.layer(child, below_instance, key))
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
         let mut layer = read_layer(self.fig, &fields, id, children);
         layer.in_instance = in_instance;
@@ -648,6 +715,9 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         stroke_outlines,
         network_outlines,
         text,
+        stack: stack_of(fields),
+        place: place_of(fields),
+        fits_children: fits_children(fields),
         clips: matches!(
             kind,
             Some(NodeType::Frame | NodeType::Symbol | NodeType::Instance | NodeType::Section)

@@ -10,12 +10,14 @@ use rune::{
 use super::Editor;
 use crate::{WINDOW, app};
 
+mod layout;
+
 const FIXTURE: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../tests/fixtures/gold-preview.fig"
 );
-/// A text layer of the first page that nothing covers.
-const HEADLINE: &str = "World's largest";
+/// A text layer of the first page that nothing covers and no auto layout places.
+const HEADLINE: &str = "free";
 
 fn opened() -> Runtime<Editor> {
     let mut rt = app(Some(PathBuf::from(FIXTURE))).headless_runtime(WINDOW, Env::default());

@@ -48,6 +48,11 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   and the wheel, a pinch, or `Ctrl` with `+` and `-`.
 - `Ctrl+0` zooms to 100% and `Shift+1` fits the page.
 - Selects by click and moves a layer by dragging it; `Escape` clears the selection.
+- Lays out auto layout again after an edit: hugging frames and groups, filling children, gaps,
+  padding, alignment, spread spacing, wrapping, minimum and maximum sizes, and the constraints of
+  what stands outside the flow. Texts are measured in the window's fonts.
+- Dragging a layer that auto layout places changes its turn among its siblings. Sizing a side by
+  hand makes a side that hugged, filled, or followed its text fixed.
 - `PageUp` and `PageDown` change pages, as does the list of pages.
 - Shows the page's layers as a tree with a checkbox for each one's visibility. Selecting on the
   canvas opens the tree to the layer.
@@ -77,16 +82,19 @@ Only the records an edit changes are written again, and of those only the change
 rest of the file stays as its bytes. An edit of a layer inside an instance is saved as the
 instance's override, and one of a visibility or a text that a component property binds as that
 property's value, so it also changes the other layers bound to it. As in Figma, a layer inside
-an instance cannot be moved or resized.
+an instance cannot be moved, resized, or reordered by hand; where layout moves or resizes one,
+the instance saves that as its own layout.
 
 Before anything is written, the new file is read back. If an edit would not return as it is shown,
 nothing is saved and the status line names the layer and the property.
 
 ## Not yet
 
-- Auto layout is not recomputed: a layer moved inside an auto layout frame is laid out again by
-  Figma and Open Canvas. A changed text is saved without its laid-out glyphs, so until one of them
-  lays it out, this window spaces its lines as Inter does.
+- Auto layout grids keep their children where the file has them, and baseline alignment stands as
+  top alignment. Only what an edit changes is laid out: a frame the file has at a size its content
+  does not give keeps it until something in it is edited.
+- A changed text is saved without its laid-out glyphs, so until Figma or Open Canvas lays it out,
+  this window spaces its lines as Inter does.
 - An edit of a component shows in its instances only once saved.
 - A view that shows all of a very large page still paints all of it: in a release build the first
   page of the Material 3 fixture takes about a third of a second a frame and that of the Nuxt UI

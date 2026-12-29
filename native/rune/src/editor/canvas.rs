@@ -3,6 +3,7 @@
 
 use open_pencil_native_model::{
     history::Property,
+    layout::{drop_index, flow_of},
     view::{View, corners, hit_test, page_bounds},
 };
 use rune::{
@@ -153,7 +154,7 @@ impl Editor {
                     let [dx, dy] = [gesture.dx - drag.applied[0], gesture.dy - drag.applied[1]];
                     drag.applied = [gesture.dx, gesture.dy];
                     match drag.layer {
-                        Some(id) => self.move_layer(id, dx, dy),
+                        Some(id) => self.move_layer(id, [dx, dy], [gesture.x, gesture.y], tx),
                         None => self.pan(dx, dy),
                     }
                 }
@@ -162,8 +163,9 @@ impl Editor {
         }
     }
 
-    /// Moves a layer by a travel in window points.
-    fn move_layer(&mut self, id: u32, dx: f32, dy: f32) {
+    /// Moves a layer by a travel in window points, with the pointer at `pointer` on the canvas.
+    /// One that auto layout places changes its turn among its siblings instead.
+    fn move_layer(&mut self, id: u32, [dx, dy]: [f32; 2], pointer: [f32; 2], tx: &mut Tx) {
         if dx == 0.0 && dy == 0.0 {
             return;
         }
@@ -173,6 +175,23 @@ impl Editor {
             .and_then(|page| page.layer(id))
             .is_some_and(|layer| layer.in_instance)
         {
+            return;
+        }
+        if self
+            .current_page()
+            .is_some_and(|page| flow_of(page, id).is_some())
+        {
+            let point = self.view.to_page(pointer);
+            let index = self
+                .current_page()
+                .and_then(|page| drop_index(page, id, point));
+            if let Some(index) = index
+                && self.record(id, &Property::Order(index))
+            {
+                layers::follow(&mut self.tree, Some(id), tx);
+                self.inspect();
+                self.rebuild();
+            }
             return;
         }
         let zoom = self.view.zoom;

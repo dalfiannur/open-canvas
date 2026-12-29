@@ -22,6 +22,7 @@ use std::collections::{BTreeMap, HashMap};
 use open_pencil_native_model::{
     compose::Blend,
     document::{Affine, Layer, Page},
+    layout::Measure,
     text::Align as TextAlign,
     view::page_bounds,
 };
@@ -45,6 +46,26 @@ const WHITE: Color = Color {
 /// The images of rasterized paints, by layer and paint, at one resolution: a layer that only
 /// moves keeps its image.
 pub type Rasters = HashMap<(u32, usize), Pixels>;
+
+/// Sizes texts for auto layout with the fonts the window draws them in.
+pub struct TextMeasure<'a> {
+    pub fonts: &'a WebFonts,
+}
+
+impl Measure for TextMeasure<'_> {
+    fn text(&mut self, layer: &Layer, width: Option<f64>) -> Option<[f64; 2]> {
+        let mut builder = Builder {
+            notes: &mut Notes::default(),
+            fonts: Fonts::new(self.fonts),
+            resolution: 1.0,
+            rasters: &mut Rasters::new(),
+        };
+        layer
+            .text
+            .as_ref()
+            .map(|text| builder.text_size(layer, text, width))
+    }
+}
 
 /// A page built into elements, placed so that its layers' bounds start at the corner.
 pub struct Scene {

@@ -3,6 +3,8 @@ use open_pencil_fig::Document as FigDocument;
 use super::{fields::Fields, *};
 use crate::{
     document::Shape,
+    history::History,
+    layout::{Measure, Sizing},
     paint::{Fill, Rgba},
     text::Style,
 };
@@ -158,16 +160,24 @@ fn every_kind_of_edit_comes_back_across_a_page() {
     document.encode().unwrap();
 }
 
+/// What layout moves and resizes inside instances, nested and scaled ones among them, is kept as
+/// the layout the instance saves.
 #[test]
-fn a_layer_inside_an_instance_cannot_be_moved() {
+fn layers_inside_instances_keep_where_layout_puts_them() {
     let mut document = open(DESIGN);
-    let inside = pick(&document, |layer| layer.in_instance);
-    layer(&mut document, inside).transform.tx += 1.0;
-    let Err(SaveError::Unwritable(edits)) = document.encode() else {
-        panic!("a move inside an instance has no place in the file");
-    };
-    assert_eq!(edits.len(), 1);
-    assert!(edits[0].ends_with(": position"), "{edits:?}");
+    let mut moved = Vec::new();
+    each(&mut document.pages[0].layers, &mut |layer| {
+        if layer.in_instance {
+            layer.transform.tx += 1.5;
+            layer.size[0] += 2.0;
+            moved.push(layer.id);
+        }
+    });
+    assert!(!moved.is_empty());
+
+    let saved = open(&document.encode().unwrap());
+    assert_eq!(differing(&document, &saved), Vec::<u32>::new());
+    assert_eq!(differing(&open(DESIGN), &saved).len(), moved.len());
 }
 
 #[test]
@@ -183,6 +193,79 @@ fn a_saved_document_takes_more_edits_and_takes_them_back() {
     layer(&mut document, headline).opacity = before;
     let file = document.encode().unwrap();
     assert_eq!(differing(&open(DESIGN), &open(&file)), Vec::<u32>::new());
+}
+
+/// Sizes every text twice as large as it is.
+struct Doubled;
+
+impl Measure for Doubled {
+    fn text(&mut self, layer: &Layer, width: Option<f64>) -> Option<[f64; 2]> {
+        Some([width.unwrap_or(layer.size[0] * 2.0), layer.size[1] * 2.0])
+    }
+}
+
+/// An edit through the history, as the window makes it: a turn among siblings, new characters in
+/// a text that sizes to them, and a size by hand where the frame hugged, with all they lay out.
+#[test]
+fn laid_out_edits_come_back() {
+    let mut document = open(DESIGN);
+    let page = &document.pages[0];
+    let row = pick(&document, |layer| {
+        !layer.in_instance && layer.stack.is_some() && layer.children.len() > 1
+    });
+    let order: Vec<u32> = page
+        .layer(row)
+        .unwrap()
+        .children
+        .iter()
+        .map(|child| child.id)
+        .collect();
+    let text = pick(&document, |layer| {
+        let hugged = page
+            .parent_of(layer.id)
+            .and_then(|parent| parent.stack.as_ref())
+            .is_some_and(|stack| stack.hug[1]);
+        !layer.in_instance && layer.text.as_ref().is_some_and(|t| t.auto_height) && hugged
+    });
+    let hugging = pick(&document, |layer| {
+        !layer.in_instance && layer.stack.as_ref().is_some_and(|stack| stack.hug[0])
+    });
+    let size = page.layer(hugging).unwrap().size;
+
+    let mut history = History::default();
+    let mut edit = |id, property| {
+        assert!(history.set(&mut document.pages, 0, id, &property, &mut Doubled));
+        history.seal();
+    };
+    edit(row, Property::Sizing(Sizing::default()));
+    edit(order[0], Property::Order(order.len() - 1));
+    edit(text, Property::Characters("Lebih panjang".into()));
+    edit(hugging, Property::Size([size[0] + 24.0, size[1]]));
+
+    let file = document.encode().unwrap();
+    let saved = open(&file);
+    assert_eq!(differing(&document, &saved), Vec::<u32>::new());
+    // A layer read anew is told by what it is, its id by when it was read.
+    let named = |document: &Document| -> Vec<String> {
+        let row = document.pages[0].layer(row).unwrap();
+        row.children
+            .iter()
+            .map(|child| child.name.clone())
+            .collect()
+    };
+    assert_eq!(named(&saved), named(&document));
+    assert_ne!(named(&saved), named(&open(DESIGN)));
+    // Taking the file in keeps the ids the layers had.
+    document.rebase(file).unwrap();
+    let kept: Vec<u32> = document.pages[0]
+        .layer(row)
+        .unwrap()
+        .children
+        .iter()
+        .map(|child| child.id)
+        .collect();
+    assert_eq!(kept.last(), Some(&order[0]));
+    assert_eq!(document.encode().unwrap(), document.images.file());
 }
 
 /// The stretches of a text set otherwise than its layer, with how each is set.

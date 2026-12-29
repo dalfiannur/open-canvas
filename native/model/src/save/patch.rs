@@ -23,6 +23,13 @@ use crate::{
     text::splice,
 };
 
+fn transform_of(layer: &Layer) -> Vec<u8> {
+    let t = layer.transform;
+    floats(&[t.a, t.c, t.tx, t.b, t.d, t.ty].map(narrow))
+}
+
+mod layout;
+
 /// The fields a text style sets, which a layer keeps as its own once detached from it.
 const TEXT_STYLE_FIELDS: [&str; 10] = [
     "fontSize",
@@ -116,12 +123,14 @@ impl<'d> Patch<'d> {
         let placed = chain[..=outermost]
             .iter()
             .any(|&at| occurrences[at].flags.contains(OccurrenceFlags::SLOT));
-        let moves = properties
-            .iter()
-            .any(|property| matches!(property, Property::Position(_) | Property::Size(_)));
-        if placed || moves {
+        if placed {
             return Ok(false);
         }
+        // Where layout puts a layer inside an instance is what the instance saves as derived;
+        // the rest are its overrides.
+        let (moved, set): (Vec<&Property>, Vec<&Property>) = properties
+            .iter()
+            .partition(|property| matches!(property, Property::Position(_) | Property::Size(_)));
         // An override names the instances between its owner and `step`, then `step`.
         let path_to = |step: OccurrenceId| -> Vec<RecordId> {
             let from = chain.iter().position(|&between| between == step);
@@ -151,7 +160,7 @@ impl<'d> Patch<'d> {
         };
         // An instance placed at a uniform scale saves overrides in its component's units.
         let scale = self.fig.index.records[owner].scale;
-        for property in properties {
+        for &property in &set {
             if let Some(definition) = self.bound_to(occurrences[at].record, property) {
                 // What a component property binds, only its assignment changes.
                 if holder == chain[outermost] {
@@ -165,9 +174,14 @@ impl<'d> Patch<'d> {
                 self.set(&mut overrides[index], &target, &unscaled(property, scale))?;
             }
         }
-        data.set_list("symbolOverrides", &overrides)?;
-        fields.set("symbolData", data.encode())?;
-        self.drop_derived(&mut fields, &path, properties)?;
+        if !set.is_empty() {
+            data.set_list("symbolOverrides", &overrides)?;
+            fields.set("symbolData", data.encode())?;
+            self.drop_derived(&mut fields, &path, properties)?;
+        }
+        if !moved.is_empty() {
+            self.derive(&mut fields, &path, layer, &moved)?;
+        }
         self.records.insert(owner, fields);
         Ok(true)
     }
@@ -409,13 +423,10 @@ impl<'d> Patch<'d> {
                 fields.set("opacity", floats(&[*opacity]))?;
                 unbind(fields, &["OPACITY"])?;
             }
-            Property::Position(_) => {
-                let t = layer.transform;
-                fields.set(
-                    "transform",
-                    floats(&[t.a, t.c, t.tx, t.b, t.d, t.ty].map(narrow)),
-                )?;
-            }
+            Property::Position(_) => fields.set("transform", transform_of(layer))?,
+            // Written by `reorder`, which knows the layer's siblings.
+            Property::Order(_) => {}
+            Property::Sizing(sizing) => self.sizing(fields, target, *sizing)?,
             Property::Size(size) => {
                 fields.set("size", floats(&size.map(narrow)))?;
                 unbind(fields, &["WIDTH", "HEIGHT"])?;

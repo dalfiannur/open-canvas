@@ -3,6 +3,7 @@
 use open_pencil_native_model::{
     document::{Layer, Shape},
     history::Property,
+    layout::flow_of,
     paint::{Fill, GradientKind, Rgba},
 };
 use rune::{El, ScrollSpec, TextEdit, TextStyle, col, el, row, text};
@@ -167,8 +168,14 @@ fn geometry(editor: &Editor) -> El {
     let fixed = editor
         .selected_layer()
         .is_some_and(|layer| layer.in_instance);
+    // And auto layout where the layers in its flow are.
+    let placed = fixed
+        || editor
+            .current_page()
+            .zip(editor.selected)
+            .is_some_and(|(page, id)| flow_of(page, id).is_some());
     let x = number("X", &fields.x)
-        .disabled(fixed)
+        .disabled(placed)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.x)
         .on_change(|editor: &mut Editor, value| {
             if let Some(value) = value {
@@ -176,7 +183,7 @@ fn geometry(editor: &Editor) -> El {
             }
         });
     let y = number("Y", &fields.y)
-        .disabled(fixed)
+        .disabled(placed)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.y)
         .on_change(|editor: &mut Editor, value| {
             if let Some(value) = value {

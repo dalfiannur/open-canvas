@@ -86,6 +86,8 @@ pub struct Text {
     pub truncation: Option<Truncation>,
     /// The box takes its width from the characters, so only their line breaks end a line.
     pub auto_width: bool,
+    /// The box takes its height from the lines.
+    pub auto_height: bool,
     pub font: Font,
     /// The distance between baselines, or none when the font's own applies.
     pub line_height: Option<LineHeight>,
@@ -146,6 +148,10 @@ impl Text {
                 Some(TextAlignHorizontal::Right) => Align::Right,
                 _ => Align::Left,
             },
+            auto_height: matches!(
+                fields.text_auto_resize(),
+                Some(TextAutoResize::Height | TextAutoResize::WidthAndHeight)
+            ),
             auto_width: matches!(
                 fields.text_auto_resize(),
                 Some(TextAutoResize::WidthAndHeight)
@@ -487,6 +493,7 @@ mod tests {
             trim: None,
             truncation: None,
             auto_width: false,
+            auto_height: false,
             font: Font {
                 family: "Inter".into(),
                 weight: 400.0,

@@ -4,17 +4,18 @@
 
 mod archive;
 mod fields;
+mod order;
 mod patch;
 #[cfg(test)]
 mod tests;
 mod values;
 
-use std::fmt;
+use std::{collections::HashMap, fmt};
 
 use open_pencil_fig::Document as FigDocument;
 
 use crate::{
-    document::{Document, Layer, LoadError, occurrences_in_order, read_layers},
+    document::{Document, Layer, LoadError, read_layers},
     history::{Property, differences},
 };
 use patch::{PageReading, Patch};
@@ -58,20 +59,63 @@ impl From<open_pencil_fig::kiwi::Malformed> for SaveError {
     }
 }
 
-/// The layers of one page that differ from the file, with what differs.
+/// The layers of one page that differ from the file, with what differs, and those whose children
+/// are in another order.
 struct Changed {
     page: usize,
     layers: Vec<(u32, Vec<Property>)>,
+    reordered: Vec<u32>,
 }
 
-fn changed_layers(current: &[Layer], filed: &[Layer], changed: &mut Vec<(u32, Vec<Property>)>) {
-    for (current, filed) in current.iter().zip(filed) {
-        let properties = differences(current, filed);
-        if !properties.is_empty() {
-            changed.push((current.id, properties));
+impl Changed {
+    /// Compares a page's layers with the file's, by id: a layer may have moved among its
+    /// siblings.
+    fn of(page: usize, current: &[Layer], filed: &[Layer]) -> Self {
+        fn index<'a>(layers: &'a [Layer], by_id: &mut HashMap<u32, &'a Layer>) {
+            for layer in layers {
+                by_id.insert(layer.id, layer);
+                index(&layer.children, by_id);
+            }
         }
-        changed_layers(&current.children, &filed.children, changed);
+        fn walk(current: &[Layer], filed: &HashMap<u32, &Layer>, changed: &mut Changed) {
+            for layer in current {
+                if let Some(other) = filed.get(&layer.id) {
+                    let properties = differences(layer, other);
+                    if !properties.is_empty() {
+                        changed.layers.push((layer.id, properties));
+                    }
+                    if !same_order(layer, other) {
+                        changed.reordered.push(layer.id);
+                    }
+                }
+                walk(&layer.children, filed, changed);
+            }
+        }
+        let mut by_id = HashMap::new();
+        index(filed, &mut by_id);
+        let mut changed = Self {
+            page,
+            layers: Vec::new(),
+            reordered: Vec::new(),
+        };
+        walk(current, &by_id, &mut changed);
+        changed
     }
+
+    fn is_empty(&self) -> bool {
+        self.layers.is_empty() && self.reordered.is_empty()
+    }
+}
+
+fn same_order(layer: &Layer, other: &Layer) -> bool {
+    let ids = |layer: &Layer| {
+        layer
+            .children
+            .iter()
+            .map(|child| child.id)
+            .collect::<Vec<_>>()
+    };
+    ids(layer) == ids(other)
 }
 
 fn label(layer: &Layer, property: &Property) -> String {
@@ -95,40 +139,55 @@ impl Document {
         let mut changed = Vec::new();
         let mut unwritable = Vec::new();
         for (position, page) in self.pages.iter().enumerate() {
-            let Some(first_id) = page.first_id() else {
+            let Some(ids) = page.ids() else {
                 continue;
             };
-            let Some((filed, _)) = read_layers(&self.fig, &mut self.images, position, first_id)?
+            let (mut ids, mut next_id) = (ids.clone(), self.next_id);
+            let Some((filed, occurrences)) = read_layers(
+                &self.fig,
+                &mut self.images,
+                position,
+                &mut ids,
+                &mut next_id,
+            )?
             else {
                 continue;
             };
-            let mut layers = Vec::new();
-            changed_layers(&page.layers, &filed, &mut layers);
-            if layers.is_empty() {
+            let edits = Changed::of(position, &page.layers, &filed);
+            if edits.is_empty() {
                 continue;
             }
             let Some(expansion) = self.fig.expand_page(position) else {
                 continue;
             };
             let values = self.fig.properties(&expansion)?;
-            let order = occurrences_in_order(&expansion);
             let reading = PageReading {
                 expansion: &expansion,
                 values: &values,
             };
-            for (id, properties) in &layers {
-                let layer = page
-                    .layer(*id)
-                    .ok_or(open_pencil_fig::Error::NoOccurrence)?;
-                let at = order[(id - first_id) as usize];
+            let shown = |id: u32| {
+                page.layer(id)
+                    .zip(occurrences.get(&id).copied())
+                    .ok_or(open_pencil_fig::Error::NoOccurrence)
+            };
+            for (id, properties) in &edits.layers {
+                let (layer, at) = shown(*id)?;
                 if !patch.write(&reading, at, layer, properties)? {
                     unwritable.extend(properties.iter().map(|property| label(layer, property)));
                 }
             }
-            changed.push(Changed {
-                page: position,
-                layers,
-            });
+            for &id in &edits.reordered {
+                let (layer, _) = shown(id)?;
+                let children = layer
+                    .children
+                    .iter()
+                    .map(|child| shown(child.id).map(|(_, at)| at))
+                    .collect::<Result<Vec<_>, _>>()?;
+                if !patch.reorder(&reading, &children)? {
+                    unwritable.push(format!("{}: the order of its layers", layer.name));
+                }
+            }
+            changed.push(edits);
         }
         if !unwritable.is_empty() {
             return Err(SaveError::Unwritable(unwritable));
@@ -148,13 +207,28 @@ impl Document {
         let fig = FigDocument::open(file)?;
         let mut images = self.images.over(file.to_vec());
         let mut lost = Vec::new();
-        for Changed { page, layers } in changed {
+        for Changed {
+            page,
+            layers,
+            reordered,
+        } in changed
+        {
             let shown = &self.pages[*page];
-            let first_id = shown
-                .first_id()
+            let mut ids = shown
+                .ids()
+                .ok_or(open_pencil_fig::Error::NoOccurrence)?
+                .clone();
+            let mut next_id = self.next_id;
+            let (saved, _) = read_layers(&fig, &mut images, *page, &mut ids, &mut next_id)?
                 .ok_or(open_pencil_fig::Error::NoOccurrence)?;
-            let (saved, _) = read_layers(&fig, &mut images, *page, first_id)?
-                .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+            for &id in reordered {
+                let current = shown
+                    .layer(id)
+                    .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+                if find(&saved, id).is_none_or(|saved| !same_order(current, saved)) {
+                    lost.push(format!("{}: the order of its layers", current.name));
+                }
+            }
             for (id, edited) in layers {
                 let current = shown
                     .layer(*id)
@@ -187,8 +261,8 @@ impl Document {
         self.fig = FigDocument::open(&file)?;
         self.images = self.images.over(file);
         for position in 0..self.pages.len() {
-            if let Some(first_id) = self.pages[position].first_id() {
-                self.read_page(position, first_id)?;
+            if self.pages[position].ids().is_some() {
+                self.read_page(position)?;
             }
         }
         Ok(())

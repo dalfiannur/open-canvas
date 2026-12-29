@@ -1,9 +1,11 @@
-//! Undo and redo of edits, each of which gives one property of one layer a new value.
+//! Undo and redo of edits, each of which gives one property of one layer a new value, with what
+//! auto layout changes to follow it.
 
 use std::mem::{discriminant, swap};
 
 use crate::{
-    document::{Layer, Page},
+    document::{Layer, Page, siblings_mut},
+    layout::{self, Measure, Sizing},
     paint::{Fill, Rgba},
 };
 
@@ -23,6 +25,10 @@ pub enum Property {
     StrokeWeight(f32),
     Characters(String),
     FontSize(f32),
+    /// Where the layer comes among its siblings.
+    Order(usize),
+    /// What follows its content, and what fills its stack.
+    Sizing(Sizing),
 }
 
 impl Property {
@@ -41,6 +47,8 @@ impl Property {
             Self::StrokeWeight(_) => "stroke weight",
             Self::Characters(_) => "text",
             Self::FontSize(_) => "font size",
+            Self::Order(_) => "order",
+            Self::Sizing(_) => "sizing",
         }
     }
 
@@ -72,6 +80,9 @@ impl Property {
                 };
                 swap(size, &mut text.size);
             }
+            // A place among siblings is not the layer's own: `apply` moves it.
+            Self::Order(_) => return false,
+            Self::Sizing(sizing) => sizing.swap(layer),
         }
         true
     }
@@ -157,7 +168,26 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
             found.push(Property::FontSize(text.size));
         }
     }
+    let sizing = Sizing::of(layer);
+    if sizing != Sizing::of(other) {
+        found.push(Property::Sizing(sizing));
+    }
     found
+}
+
+/// Exchanges a value with that of the layer `id` on a page. False where it has none.
+fn apply(page: &mut Page, id: u32, value: &mut Property) -> bool {
+    let Property::Order(order) = value else {
+        return page.find_mut(id).is_some_and(|layer| value.swap(layer));
+    };
+    let Some((siblings, at)) = siblings_mut(&mut page.layers, id) else {
+        return false;
+    };
+    let to = (*order).min(siblings.len() - 1);
+    let layer = siblings.remove(at);
+    siblings.insert(to, layer);
+    *order = at;
+    true
 }
 
 /// A layer's property as it was on the other side of an edit.
@@ -166,6 +196,34 @@ struct Step {
     page: usize,
     layer: u32,
     value: Property,
+    /// What layout changed because of it, as it was before.
+    follows: Vec<(u32, Property)>,
+}
+
+/// Whether a new value of a layer's property can change how layers are laid out.
+fn reflows(page: &Page, id: u32, value: &Property) -> bool {
+    let parent = page.parent_of(id);
+    match value {
+        Property::Visible(_)
+        | Property::Size(_)
+        | Property::Characters(_)
+        | Property::FontSize(_)
+        | Property::Order(_)
+        | Property::Sizing(_) => true,
+        // Only a group takes its size from where its children are.
+        Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
+        Property::StrokeWeight(_) => [parent, page.layer(id)].into_iter().flatten().any(|layer| {
+            layer
+                .stack
+                .as_ref()
+                .is_some_and(|stack| stack.counts_strokes)
+        }),
+        Property::Name(_)
+        | Property::Opacity(_)
+        | Property::Radii(_)
+        | Property::Fill(..)
+        | Property::Stroke(..) => false,
+    }
 }
 
 /// The edits made to a document's pages. Edits of one property of one layer make one step until
@@ -179,26 +237,62 @@ pub struct History {
 }
 
 impl History {
-    /// Gives a layer a property's value. False if that changes nothing.
-    pub fn set(&mut self, pages: &mut [Page], page: usize, layer: u32, value: &Property) -> bool {
-        let Some(target) = pages.get_mut(page).and_then(|page| page.find_mut(layer)) else {
+    /// Gives a layer a property's value, and lays out what that changes, with `measure` sizing
+    /// the texts. False if the value changes nothing.
+    pub fn set(
+        &mut self,
+        pages: &mut [Page],
+        page: usize,
+        layer: u32,
+        value: &Property,
+        measure: &mut dyn Measure,
+    ) -> bool {
+        let Some(shown) = pages.get_mut(page) else {
             return false;
         };
+        let size = shown.layer(layer).map(|layer| layer.size);
         let mut before = value.clone();
-        if !before.swap(target) || before == *value {
+        if !apply(shown, layer, &mut before) || before == *value {
             return false;
         }
+        let mut follows = Vec::new();
+        // A side given a size by hand no longer follows its content or fills its stack.
+        if let Property::Size(_) = value
+            && let Some(old) = size
+            && let Some(sizing) = layout::released(shown, layer, old)
+        {
+            let mut held = Property::Sizing(sizing);
+            if apply(shown, layer, &mut held) {
+                follows.push((layer, held));
+            }
+        }
+        if reflows(shown, layer, value) {
+            follows.extend(layout::reflow(&mut shown.layers, layer, size, measure));
+        }
         self.undone.clear();
-        match self.done.last() {
+        match self.done.last_mut() {
             Some(last)
                 if self.open
                     && last.page == page
                     && last.layer == layer
                     && last.value.is_like(value) =>
             {
+                for (id, follow) in follows {
+                    if !last
+                        .follows
+                        .iter()
+                        .any(|(of, known)| *of == id && known.is_like(&follow))
+                    {
+                        last.follows.push((id, follow));
+                    }
+                }
                 // Back where the step began, there is nothing left of it to undo.
                 if last.value == *value {
-                    self.done.pop();
+                    if let Some(mut step) = self.done.pop() {
+                        for (id, follow) in step.follows.iter_mut().rev() {
+                            apply(shown, *id, follow);
+                        }
+                    }
                     self.open = false;
                 }
             }
@@ -207,11 +301,29 @@ impl History {
                     page,
                     layer,
                     value: before,
+                    follows,
                 });
                 self.open = true;
             }
         }
         true
+    }
+
+    /// Whether the last step changed layers besides the one edited.
+    #[must_use]
+    pub fn followed(&self) -> bool {
+        self.done
+            .last()
+            .is_some_and(|step| !step.follows.is_empty())
+    }
+
+    /// Whether the step last made or taken back changed the order of layers.
+    #[must_use]
+    pub fn reordered(&self) -> bool {
+        [self.done.last(), self.undone.last()]
+            .into_iter()
+            .flatten()
+            .any(|step| matches!(step.value, Property::Order(_)))
     }
 
     /// Ends the last step: the next edit starts another.
@@ -222,20 +334,37 @@ impl History {
     /// Takes back the last step, and names the page and layer it changed.
     pub fn undo(&mut self, pages: &mut [Page]) -> Option<(usize, u32)> {
         self.seal();
-        travel(&mut self.done, &mut self.undone, pages)
+        travel(&mut self.done, &mut self.undone, pages, false)
     }
 
     /// Makes the last step taken back again, and names the page and layer it changed.
     pub fn redo(&mut self, pages: &mut [Page]) -> Option<(usize, u32)> {
         self.seal();
-        travel(&mut self.undone, &mut self.done, pages)
+        travel(&mut self.undone, &mut self.done, pages, true)
     }
 }
 
-fn travel(from: &mut Vec<Step>, to: &mut Vec<Step>, pages: &mut [Page]) -> Option<(usize, u32)> {
+fn travel(
+    from: &mut Vec<Step>,
+    to: &mut Vec<Step>,
+    pages: &mut [Page],
+    again: bool,
+) -> Option<(usize, u32)> {
     let mut step = from.pop()?;
-    let layer = pages.get_mut(step.page)?.find_mut(step.layer)?;
-    step.value.swap(layer);
+    let page = pages.get_mut(step.page)?;
+    // What followed an edit may have changed the edited value too: it is taken back before the
+    // edit is, and made again after it.
+    if again {
+        apply(page, step.layer, &mut step.value);
+        for (id, follow) in &mut step.follows {
+            apply(page, *id, follow);
+        }
+    } else {
+        for (id, follow) in step.follows.iter_mut().rev() {
+            apply(page, *id, follow);
+        }
+        apply(page, step.layer, &mut step.value);
+    }
     let at = (step.page, step.layer);
     to.push(step);
     Some(at)
@@ -244,6 +373,7 @@ fn travel(from: &mut Vec<Step>, to: &mut Vec<Step>, pages: &mut [Page]) -> Optio
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::layout::Unmeasured;
 
     fn pages() -> [Page; 1] {
         [Page::for_test(vec![Layer::for_test(1)])]
@@ -255,7 +385,7 @@ mod tests {
     }
 
     fn move_to(history: &mut History, pages: &mut [Page], x: f64) -> bool {
-        history.set(pages, 0, 1, &Property::Position([x, 0.0]))
+        history.set(pages, 0, 1, &Property::Position([x, 0.0]), &mut Unmeasured)
     }
 
     #[test]
@@ -282,7 +412,7 @@ mod tests {
     fn another_property_is_another_step() {
         let (mut history, mut pages) = (History::default(), pages());
         move_to(&mut history, &mut pages, 1.0);
-        history.set(&mut pages, 0, 1, &Property::Opacity(0.5));
+        history.set(&mut pages, 0, 1, &Property::Opacity(0.5), &mut Unmeasured);
         history.undo(&mut pages);
         assert!((pages[0].layers[0].opacity - 1.0).abs() < f32::EPSILON);
         assert_eq!(position(&pages), [1.0, 0.0]);
@@ -322,8 +452,14 @@ mod tests {
     #[test]
     fn a_property_the_layer_lacks_is_not_recorded() {
         let (mut history, mut pages) = (History::default(), pages());
-        assert!(!history.set(&mut pages, 0, 1, &Property::FontSize(12.0)));
-        assert!(!history.set(&mut pages, 0, 1, &Property::Fill(0, Rgba([0.0; 4]))));
+        assert!(!history.set(&mut pages, 0, 1, &Property::FontSize(12.0), &mut Unmeasured));
+        assert!(!history.set(
+            &mut pages,
+            0,
+            1,
+            &Property::Fill(0, Rgba([0.0; 4])),
+            &mut Unmeasured
+        ));
         assert_eq!(history.undo(&mut pages), None);
     }
 }

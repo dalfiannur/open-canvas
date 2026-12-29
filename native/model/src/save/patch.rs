@@ -1,7 +1,7 @@
 //! Writes a layer's changed properties into the record that holds it, or, for a layer inside an
 //! instance, into that instance's override of it.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use open_pencil_fig::{
     Document as FigDocument, Expansion, Properties,
@@ -29,6 +29,7 @@ fn transform_of(layer: &Layer) -> Vec<u8> {
 }
 
 mod layout;
+mod message;
 
 /// The fields a text style sets, which a layer keeps as its own once detached from it.
 const TEXT_STYLE_FIELDS: [&str; 10] = [
@@ -70,6 +71,8 @@ struct Target<'a> {
 pub(super) struct Patch<'d> {
     fig: &'d FigDocument,
     records: HashMap<RecordId, Fields<'d>>,
+    /// The records left out of the file.
+    removed: HashSet<RecordId>,
 }
 
 impl<'d> Patch<'d> {
@@ -77,6 +80,7 @@ impl<'d> Patch<'d> {
         Self {
             fig,
             records: HashMap::new(),
+            removed: HashSet::new(),
         }
     }
 
@@ -426,8 +430,9 @@ impl<'d> Patch<'d> {
             Property::Position(_) => fields.set("transform", transform_of(layer))?,
             // Written by `reorder`, which knows the layer's siblings.
             Property::Order(_) => {}
-            // An edit of the history: a document differs by its position and size.
-            Property::Bounds { .. } => {}
+            // Edits of the history: a document differs by its position and size, and by which
+            // layers it has, which `remove` writes.
+            Property::Bounds { .. } | Property::Removed(_) => {}
             Property::Cell([row, column]) => {
                 fields.set("gridRowAnchor", guid_bytes(*row))?;
                 fields.set("gridColumnAnchor", guid_bytes(*column))?;
@@ -584,26 +589,6 @@ impl<'d> Patch<'d> {
         fields.remove("derivedTextData");
         unbind(fields, &["TEXT_DATA"])?;
         Ok(())
-    }
-
-    /// The file's message with the changed records in place of their old ones.
-    pub(super) fn message(&self) -> Vec<u8> {
-        let message = &self.fig.message;
-        let mut changed: Vec<_> = self
-            .records
-            .iter()
-            .map(|(&record, fields)| (self.fig.index.records[record].span.range(), fields))
-            .collect();
-        changed.sort_by_key(|(range, _)| range.start);
-        let mut written = Vec::with_capacity(message.len());
-        let mut copied = 0;
-        for (range, fields) in changed {
-            written.extend_from_slice(&message[copied..range.start]);
-            written.extend(fields.encode());
-            copied = range.end;
-        }
-        written.extend_from_slice(&message[copied..]);
-        written
     }
 }
 

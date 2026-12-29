@@ -7,6 +7,7 @@ use crate::{
     document::{Layer, Page, siblings_mut},
     layout::{self, Measure, Sizing},
     paint::{Fill, Rgba},
+    remove::{Slot, emptied},
 };
 
 /// One property of a layer, with a value for it. A paint is named by its position, and is a solid
@@ -36,6 +37,8 @@ pub enum Property {
         position: [f64; 2],
         size: [f64; 2],
     },
+    /// The layer taken out of its page, or put back.
+    Removed(Slot),
 }
 
 impl Property {
@@ -58,6 +61,7 @@ impl Property {
             Self::Sizing(_) => "sizing",
             Self::Cell(_) => "cell",
             Self::Bounds { .. } => "size",
+            Self::Removed(_) => "removal",
         }
     }
 
@@ -95,7 +99,7 @@ impl Property {
                 swap(size, &mut text.size);
             }
             // A place among siblings is not the layer's own: `apply` moves it.
-            Self::Order(_) => return false,
+            Self::Order(_) | Self::Removed(_) => return false,
             Self::Sizing(sizing) => sizing.swap(layer),
             Self::Cell([row, column]) => {
                 let Some(cell) = &mut layer.place.cell else {
@@ -204,6 +208,9 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
 
 /// Exchanges a value with that of the layer `id` on a page. False where it has none.
 fn apply(page: &mut Page, id: u32, value: &mut Property) -> bool {
+    if let Property::Removed(slot) = value {
+        return slot.swap(page, id);
+    }
     let Property::Order(order) = value else {
         return page.find_mut(id).is_some_and(|layer| value.swap(layer));
     };
@@ -238,7 +245,8 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::FontSize(_)
         | Property::Order(_)
         | Property::Sizing(_)
-        | Property::Cell(_) => true,
+        | Property::Cell(_)
+        | Property::Removed(_) => true,
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
         Property::StrokeWeight(_) => [parent, page.layer(id)].into_iter().flatten().any(|layer| {
@@ -371,6 +379,48 @@ impl History {
         true
     }
 
+    /// Deletes a layer of a page, with the groups it leaves empty, and lays out what that
+    /// changes. Which layers may be deleted is for [`Document::removable`] to say.
+    ///
+    /// [`Document::removable`]: crate::document::Document::removable
+    pub fn remove(
+        &mut self,
+        pages: &mut [Page],
+        page: usize,
+        layer: u32,
+        measure: &mut dyn Measure,
+    ) -> bool {
+        let Some(shown) = pages.get_mut(page) else {
+            return false;
+        };
+        let layer = emptied(shown, layer);
+        let mut slot = Slot::default();
+        if !slot.swap(shown, layer) {
+            return false;
+        }
+        let follows = slot.parent().map_or_else(Vec::new, |parent| {
+            layout::reflow(&mut shown.layers, parent, None, measure)
+        });
+        self.undone.clear();
+        self.done.push(Step {
+            page,
+            layer,
+            value: Property::Removed(slot),
+            follows,
+        });
+        // Nothing joins a removal.
+        self.open = false;
+        true
+    }
+
+    /// The layers deleted and not yet put back.
+    pub(crate) fn removed(&self) -> impl Iterator<Item = &Layer> {
+        self.done.iter().filter_map(|step| match &step.value {
+            Property::Removed(slot) => slot.held(),
+            _ => None,
+        })
+    }
+
     /// Whether the last step changed layers besides the one edited.
     #[must_use]
     pub fn followed(&self) -> bool {
@@ -379,13 +429,13 @@ impl History {
             .is_some_and(|step| !step.follows.is_empty())
     }
 
-    /// Whether the step last made or taken back changed the order of layers.
+    /// Whether the step last made or taken back changed which layers there are, or their order.
     #[must_use]
-    pub fn reordered(&self) -> bool {
+    pub fn restructured(&self) -> bool {
         [self.done.last(), self.undone.last()]
             .into_iter()
             .flatten()
-            .any(|step| matches!(step.value, Property::Order(_)))
+            .any(|step| matches!(step.value, Property::Order(_) | Property::Removed(_)))
     }
 
     /// Ends the last step: the next edit starts another.

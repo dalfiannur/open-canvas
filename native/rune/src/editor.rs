@@ -66,6 +66,8 @@ pub struct Editor {
     leaving: Option<Leaving>,
     space: bool,
     error: Option<String>,
+    /// Why the last thing asked of the selection was not done, until the selection changes.
+    notice: Option<String>,
     /// Where the scene's corner is drawn and how large, which Rune scales the built scene by.
     camera_offset: Live<[f32; 2]>,
     camera_zoom: Live<f32>,
@@ -100,6 +102,7 @@ impl Editor {
             leaving: None,
             space: false,
             error: None,
+            notice: None,
             camera_offset: Live::new([0.0, 0.0]),
             camera_zoom: Live::new(1.0),
             tree: layers::empty(),
@@ -177,7 +180,36 @@ impl Editor {
 
     fn select(&mut self, id: Option<u32>) {
         self.selected = id;
+        self.notice = None;
         self.inspect();
+    }
+
+    /// Deletes the selected layer, or says why it cannot be.
+    fn delete(&mut self, tx: &mut Tx) {
+        let (Some(document), Some(id)) = (&mut self.document, self.selected) else {
+            return;
+        };
+        if let Err(refusal) = document.removable(self.page, id, &self.history) {
+            self.notice = Some(refusal.to_string());
+            return;
+        }
+        self.history.seal();
+        let mut measure = TextMeasure {
+            fonts: &self.web_fonts,
+        };
+        if !self
+            .history
+            .remove(&mut document.pages, self.page, id, &mut measure)
+        {
+            return;
+        }
+        self.unsaved = true;
+        self.drag = None;
+        self.rasters.clear();
+        self.reorder_tree();
+        self.rebuild();
+        self.select(None);
+        layers::follow(&mut self.tree, None, tx);
     }
 
     /// Gives a layer of the shown page a property's value, as part of the history, and lays out
@@ -251,12 +283,20 @@ impl Editor {
         self.unsaved = true;
         self.show_page(page);
         self.rasters.clear();
-        if self.history.reordered() {
+        if self.history.restructured() {
             self.reorder_tree();
         }
-        self.refresh(id);
-        self.select(Some(id));
-        layers::follow(&mut self.tree, Some(id), tx);
+        // A removal made again leaves nothing to show.
+        let shown = self
+            .current_page()
+            .is_some_and(|page| page.layer(id).is_some())
+            .then_some(id);
+        match shown {
+            Some(id) => self.refresh(id),
+            None => self.rebuild(),
+        }
+        self.select(shown);
+        layers::follow(&mut self.tree, shown, tx);
     }
 
     fn pick_file(tx: &mut Tx) {
@@ -291,6 +331,7 @@ impl Editor {
             Key::Text(key) if event.mods.shift && (key == "1" || key == "!") => self.fit(),
             Key::PageDown => self.show_page(self.page + 1),
             Key::PageUp => self.show_page(self.page.saturating_sub(1)),
+            Key::Delete | Key::Backspace => self.delete(tx),
             Key::Escape => {
                 self.tree.clear_selection();
                 self.select(None);
@@ -358,8 +399,8 @@ impl Editor {
     }
 
     fn status(&self) -> El {
-        let message = match (&self.error, &self.path) {
-            (Some(error), _) => error.clone(),
+        let message = match (self.error.as_ref().or(self.notice.as_ref()), &self.path) {
+            (Some(said), _) => said.clone(),
             (None, Some(path)) if self.unsaved => format!("{}  \u{2022} edited", path.display()),
             (None, Some(path)) => path.display().to_string(),
             (None, None) => "Open a .fig file with Ctrl+O, or drop one on the window".to_owned(),

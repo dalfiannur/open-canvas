@@ -55,6 +55,9 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   group's scale with it, and vectors are drawn at the new size. What the file only holds drawn
   (lines, boolean operations, polygons, stars, and arcs) and layers inside instances have no
   handles.
+- `Delete` or `Backspace` deletes the selected layer with all it holds, and a group it leaves
+  empty. Layers inside instances stay, and so does a component while instances outside what is
+  deleted place it; the status line says why.
 - Lays out auto layout again after an edit: hugging frames and groups, filling children, gaps,
   padding, alignment, spread spacing, wrapping, minimum and maximum sizes, and the constraints of
   what stands outside the flow. Texts are measured in the window's fonts.
@@ -94,6 +97,9 @@ instance's override, and one of a visibility or a text that a component property
 property's value, so it also changes the other layers bound to it. As in Figma, a layer inside
 an instance cannot be moved, resized, or reordered by hand; where layout moves or resizes one,
 the instance saves that as its own layout.
+
+A deleted layer's records leave the file. Their bytes are kept while the window is open, so undo
+puts them back after a save too.
 
 Before anything is written, the new file is read back. If an edit would not return as it is shown,
 nothing is saved and the status line names the layer and the property.

@@ -6,6 +6,7 @@ mod archive;
 mod fields;
 mod order;
 mod patch;
+mod removed;
 #[cfg(test)]
 mod tests;
 mod values;
@@ -17,8 +18,10 @@ use open_pencil_fig::Document as FigDocument;
 use crate::{
     document::{Document, Layer, LoadError, read_layers},
     history::{Property, differences},
+    remove::records_under,
 };
 use patch::{PageReading, Patch};
+use removed::missing;
 
 #[derive(Debug)]
 pub enum SaveError {
@@ -59,12 +62,13 @@ impl From<open_pencil_fig::kiwi::Malformed> for SaveError {
     }
 }
 
-/// The layers of one page that differ from the file, with what differs, and those whose children
-/// are in another order.
+/// The layers of one page that differ from the file, with what differs, those whose children
+/// are in another order, and those the file still has that the page does not.
 struct Changed {
     page: usize,
     layers: Vec<(u32, Vec<Property>)>,
     reordered: Vec<u32>,
+    removed: Vec<u32>,
 }
 
 impl Changed {
@@ -97,13 +101,17 @@ impl Changed {
             page,
             layers: Vec::new(),
             reordered: Vec::new(),
+            removed: missing(filed, current)
+                .iter()
+                .map(|layer| layer.id)
+                .collect(),
         };
         walk(current, &by_id, &mut changed);
         changed
     }
 
     fn is_empty(&self) -> bool {
-        self.layers.is_empty() && self.reordered.is_empty()
+        self.layers.is_empty() && self.reordered.is_empty() && self.removed.is_empty()
     }
 }
 
@@ -135,7 +143,12 @@ impl Document {
     /// When an edit cannot be written so that the file gives it back, or the file cannot be
     /// rewritten.
     pub fn encode(&mut self) -> Result<Vec<u8>, SaveError> {
-        let mut patch = Patch::new(&self.fig);
+        let mut restored = self.restored()?;
+        let (fig, images) = match &mut restored {
+            Some((fig, images)) => (&*fig, images),
+            None => (&self.fig, &mut self.images),
+        };
+        let mut patch = Patch::new(fig);
         let mut changed = Vec::new();
         let mut unwritable = Vec::new();
         for (position, page) in self.pages.iter().enumerate() {
@@ -143,13 +156,8 @@ impl Document {
                 continue;
             };
             let (mut ids, mut next_id) = (ids.clone(), self.next_id);
-            let Some((filed, occurrences)) = read_layers(
-                &self.fig,
-                &mut self.images,
-                position,
-                &mut ids,
-                &mut next_id,
-            )?
+            let Some((filed, occurrences)) =
+                read_layers(fig, images, position, &mut ids, &mut next_id)?
             else {
                 continue;
             };
@@ -157,10 +165,10 @@ impl Document {
             if edits.is_empty() {
                 continue;
             }
-            let Some(expansion) = self.fig.expand_page(position) else {
+            let Some(expansion) = fig.expand_page(position) else {
                 continue;
             };
-            let values = self.fig.properties(&expansion)?;
+            let values = fig.properties(&expansion)?;
             let reading = PageReading {
                 expansion: &expansion,
                 values: &values,
@@ -170,6 +178,14 @@ impl Document {
                     .zip(occurrences.get(&id).copied())
                     .ok_or(open_pencil_fig::Error::NoOccurrence)
             };
+            for &id in &edits.removed {
+                let at = *occurrences
+                    .get(&id)
+                    .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+                let record = expansion.occurrences[at].record;
+                let records = records_under(&fig.index, record);
+                self.removed.insert(id, patch.remove(&records));
+            }
             for (id, properties) in &edits.layers {
                 let (layer, at) = shown(*id)?;
                 if !patch.write(&reading, at, layer, properties)? {
@@ -193,9 +209,9 @@ impl Document {
             return Err(SaveError::Unwritable(unwritable));
         }
         if changed.is_empty() {
-            return Ok(self.images.file().to_vec());
+            return Ok(images.file().to_vec());
         }
-        let file = archive::with_message(self.images.file(), &patch.message())?;
+        let file = archive::with_message(images.file(), &patch.message()?)?;
         self.verify(&file, &changed)?;
         Ok(file)
     }
@@ -211,6 +227,7 @@ impl Document {
             page,
             layers,
             reordered,
+            removed,
         } in changed
         {
             let shown = &self.pages[*page];
@@ -221,6 +238,11 @@ impl Document {
             let mut next_id = self.next_id;
             let (saved, _) = read_layers(&fig, &mut images, *page, &mut ids, &mut next_id)?
                 .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+            for &id in removed {
+                if let Some(saved) = find(&saved, id) {
+                    lost.push(format!("{}: its removal", saved.name));
+                }
+            }
             for &id in reordered {
                 let current = shown
                     .layer(id)

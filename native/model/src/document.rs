@@ -11,6 +11,7 @@ use std::{
 use open_pencil_fig::{
     Document as FigDocument,
     expand::{OccurrenceFlags, OccurrenceId},
+    index::RecordId,
     model::{Matrix, NodeChange, NodeType, StrokeAlign, Vector},
 };
 
@@ -126,6 +127,8 @@ pub enum StrokeSide {
 
 #[derive(Debug, Clone)]
 pub struct Layer {
+    /// The record the layer is read from.
+    pub(crate) record: RecordId,
     /// Unique in its document: the key for selection and for the tree's rows.
     pub id: u32,
     pub name: String,
@@ -203,6 +206,7 @@ impl Layer {
     #[cfg(test)]
     pub(crate) fn for_test(id: u32) -> Self {
         Self {
+            record: RecordId::NONE,
             id,
             name: String::new(),
             kind: "FRAME".into(),
@@ -348,6 +352,9 @@ pub struct Document {
     pub pages: Vec<Page>,
     pub(crate) next_id: u32,
     pub(crate) images: Images,
+    /// The records of the layers saving has left out of the file, by layer id, which an undo
+    /// puts back.
+    pub(crate) removed: HashMap<u32, Vec<Vec<u8>>>,
 }
 
 /// The file the document is opened from, and its images, decoded when a layer first shows them.
@@ -445,6 +452,7 @@ impl Document {
                 file,
                 decoded: HashMap::new(),
             },
+            removed: HashMap::new(),
         })
     }
 
@@ -590,6 +598,7 @@ impl Reading<'_, '_> {
             .map(|child| self.layer(child, below_instance, key))
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
         let mut layer = read_layer(self.fig, &fields, id, children);
+        layer.record = record;
         layer.in_instance = in_instance;
         let (fig, images) = (self.fig, &mut *self.images);
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
@@ -705,6 +714,8 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         .flatten();
     #[expect(clippy::cast_possible_truncation, reason = "opacity is 0..=1")]
     Layer {
+        // Set by `Reading::layer`, which knows the occurrence.
+        record: RecordId::NONE,
         id,
         name: fields.name().cloned().unwrap_or_default(),
         kind: kind

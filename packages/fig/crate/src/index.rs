@@ -454,6 +454,8 @@ pub struct Index {
     /// The message's blobs, which records name by position: where each one's bytes are in the
     /// message.
     pub blobs: Vec<Span>,
+    /// Where the message's `nodeChanges` array is: its count, then its records.
+    pub node_changes: Span,
 }
 
 #[derive(Default)]
@@ -918,6 +920,7 @@ impl Index {
         let mut by_guid: GuidMap<u64, RecordId> = GuidMap::default();
         let mut duplicates = 0;
         let mut blobs: Vec<Span> = Vec::new();
+        let mut node_changes = Span::default();
         let mut reader = Reader::new(message);
         reader
             .message(schema, ids.message, |reader, field| {
@@ -932,6 +935,7 @@ impl Index {
                 if field != ids.node_changes {
                     return Ok(false);
                 }
+                let from = reader.position;
                 reader.array(|reader| {
                     let start = reader.position;
                     let pooled = walk.pools.lengths();
@@ -971,6 +975,10 @@ impl Index {
                     });
                     Ok(())
                 })?;
+                node_changes = Span {
+                    start: from as u32,
+                    length: (reader.position - from) as u32,
+                };
                 Ok(true)
             })
             .map_err(|_| crate::Error::Message)?;
@@ -1033,6 +1041,7 @@ impl Index {
             pages,
             duplicates,
             blobs,
+            node_changes,
         };
         index.inherit_definition_values();
         Ok(index)

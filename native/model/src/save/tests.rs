@@ -317,3 +317,5 @@ fn the_saved_message_states_its_size() {
     let states_size = descriptor >> 6 != 0 || descriptor & 0x20 != 0;
     assert!(states_size, "frame descriptor {descriptor:#04x}");
 }
+
+mod removed;

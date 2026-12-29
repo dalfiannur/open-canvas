@@ -11,6 +11,7 @@ use super::Editor;
 use crate::{WINDOW, app};
 
 mod layout;
+mod resize;
 
 const FIXTURE: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -70,6 +71,17 @@ fn middle_of(rt: &Runtime<Editor>, id: u32) -> [f32; 2] {
     let (x, y) = to_page.apply(layer.size[0] / 2.0, layer.size[1] / 2.0);
     let (x, y) = rt.state.view.transform(canvas_corner(rt)).apply(x, y);
     [x as f32, y as f32]
+}
+
+/// Brings the middle of a layer to the middle of the canvas, four times its size.
+fn look_at(rt: &mut Runtime<Editor>, id: u32) {
+    rt.state.view.zoom = 4.0;
+    let [left, top] = canvas_corner(rt);
+    let [width, height] = rt.state.size;
+    let [x, y] = middle_of(rt, id);
+    rt.state.view.pan[0] += left + width / 2.0 - x;
+    rt.state.view.pan[1] += top + height / 2.0 - y;
+    settle(rt);
 }
 
 fn click(rt: &mut Runtime<Editor>, [x, y]: [f32; 2]) {

@@ -8,6 +8,7 @@ pub mod history;
 pub mod layout;
 mod network;
 pub mod paint;
+pub mod resize;
 pub mod save;
 pub mod text;
 pub mod view;

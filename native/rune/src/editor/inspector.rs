@@ -190,8 +190,12 @@ fn geometry(editor: &Editor) -> El {
                 editor.edit(|layer| Property::Position([layer.transform.tx, value]));
             }
         });
+    // Nor a shape the file only holds drawn.
+    let unsizable = editor
+        .selected_layer()
+        .is_some_and(|layer| !layer.resizable());
     let width = number("W", &fields.width)
-        .disabled(fixed)
+        .disabled(unsizable)
         .min(0.0)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.width)
         .on_change(|editor: &mut Editor, value| {
@@ -200,7 +204,7 @@ fn geometry(editor: &Editor) -> El {
             }
         });
     let height = number("H", &fields.height)
-        .disabled(fixed)
+        .disabled(unsizable)
         .min(0.0)
         .on_edit(|editor: &mut Editor| &mut editor.inspector.height)
         .on_change(|editor: &mut Editor, value| {

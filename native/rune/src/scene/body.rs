@@ -181,7 +181,7 @@ impl Builder<'_> {
                 StrokeSide::Inside => -layer.stroke_weight / 2.0,
                 StrokeSide::Outside => layer.stroke_weight / 2.0,
             };
-            let paths: Vec<Path> = match layer.shape {
+            let paths: Vec<Path> = match layer.body() {
                 Body::Rectangle => vec![rect_path(frame, w, h, radii, grow)],
                 Body::Ellipse => vec![ellipse_path(frame, w, h, grow)],
                 Body::Outlines => {
@@ -190,10 +190,11 @@ impl Builder<'_> {
                             "inside/outside stroke on a vector without the file's outline for it: drawn centered on its shape",
                         );
                     }
+                    let shaped = frame.shaped(layer);
                     layer
                         .shape_outlines()
                         .iter()
-                        .map(|o| outline_path(frame, o))
+                        .map(|o| outline_path(&shaped, o))
                         .collect()
                 }
                 Body::None => Vec::new(),

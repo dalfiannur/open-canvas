@@ -320,6 +320,16 @@ pub(crate) fn reflow(
         dirty: ids.iter().copied().collect(),
         before: Vec::new(),
     };
+    // Before anything reads the size of an edited group from what it holds.
+    if let Some(old) = resized_from
+        && let Some((&last, above)) = path.split_last()
+    {
+        let mut siblings = &mut *layers;
+        for &index in above {
+            siblings = &mut siblings[index].children;
+        }
+        pass.scale_group(&mut siblings[last], old);
+    }
     let mut siblings = layers;
     for &index in &path[..depth] {
         siblings = &mut siblings[index].children;
@@ -455,7 +465,39 @@ impl Pass<'_> {
         }
         self.resize(child, size);
         self.move_to(child, position);
+        self.scale_group(child, before);
         self.arrange(child, before);
+    }
+
+    /// Scales what a group holds where it is given another size than `old` from outside, by hand
+    /// or by its constraints. A child that is turned keeps its size, and only moves.
+    fn scale_group(&mut self, group: &mut Layer, old: [f64; 2]) {
+        if !group.fits_children {
+            return;
+        }
+        let by: [f64; 2] = std::array::from_fn(|axis| {
+            if old[axis] > 0.0 {
+                group.size[axis] / old[axis]
+            } else {
+                1.0
+            }
+        });
+        if close(by[0], 1.0) && close(by[1], 1.0) {
+            return;
+        }
+        for child in &mut group.children {
+            let before = child.size;
+            let position = [child.transform.tx * by[0], child.transform.ty * by[1]];
+            let size = if upright(&child.transform) {
+                [before[0] * by[0], before[1] * by[1]]
+            } else {
+                before
+            };
+            self.resize(child, size);
+            self.move_to(child, position);
+            self.scale_group(child, before);
+            self.arrange(child, before);
+        }
     }
 
     /// Fits a group to its children, which stay where they are on the page.

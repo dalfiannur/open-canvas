@@ -35,7 +35,7 @@ impl Builder<'_> {
         }
         let scale = frame.scale();
         let [x, y, w, h] = bounds_of(layer, frame, 0.0).map(f);
-        let radii = match layer.shape {
+        let radii = match layer.body() {
             Body::Rectangle => Some(layer.corner_radii.map(|r| r * scale)),
             Body::Ellipse if (w - h).abs() < 0.5 => Some([w / 2.0; 4]),
             _ => None,

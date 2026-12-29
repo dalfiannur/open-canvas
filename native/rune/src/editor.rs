@@ -5,6 +5,7 @@ mod canvas;
 mod inspector;
 mod layers;
 mod leave;
+mod resize;
 mod save;
 #[cfg(test)]
 mod tests;
@@ -20,7 +21,8 @@ use open_pencil_native_model::{
     view::View,
 };
 use rune::{
-    Color, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextStyle, Tx, Waker, col, el, row, text,
+    Color, Cursor, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextStyle, Tx, Waker, col, el,
+    row, text,
 };
 use rune_kit_core::{Button, ButtonVariant, Kit, TreeModel};
 
@@ -55,6 +57,8 @@ pub struct Editor {
     /// Pixels per page unit of `rasters`.
     resolution: f64,
     drag: Option<Dragging>,
+    /// The pointer's shape over the canvas: that of the resize handle under it.
+    cursor: Cursor,
     history: History,
     /// Edited since it was opened or saved.
     unsaved: bool,
@@ -90,6 +94,7 @@ impl Editor {
             web_fonts: WebFonts::default(),
             resolution: 1.0,
             drag: None,
+            cursor: Cursor::Default,
             history: History::default(),
             unsaved: false,
             leaving: None,

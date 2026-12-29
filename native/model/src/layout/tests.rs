@@ -216,6 +216,80 @@ fn a_group_follows_its_children_which_stay_on_the_page() {
 }
 
 #[test]
+fn a_group_given_a_size_scales_what_it_holds() {
+    let mut pages = framed([20.0, 10.0], None, children(&[[10.0, 10.0]; 2]));
+    pages[0].layers[0].fits_children = true;
+    pages[0].layers[0].children[1].transform.tx = 10.0;
+    let untouched = boxes(&pages);
+
+    let mut history = History::default();
+    edit(&mut history, &mut pages, 1, &Property::Size([40.0, 30.0]));
+    assert_eq!(
+        boxes(&pages),
+        [
+            [0.0, 0.0, 40.0, 30.0],
+            [0.0, 0.0, 20.0, 30.0],
+            [20.0, 0.0, 20.0, 30.0],
+        ]
+    );
+
+    history.undo(&mut pages);
+    assert_eq!(boxes(&pages), untouched);
+}
+
+#[test]
+fn a_dragged_handle_lays_out_from_where_it_began_and_is_one_step() {
+    let mut pages = framed([100.0, 50.0], None, children(&[[40.0, 20.0]]));
+    pages[0].layers[0].children[0].place.constraints[0] = Constraint::Stretch;
+    let untouched = boxes(&pages);
+
+    let mut history = History::default();
+    let mut pull = |pages: &mut [Page], x: f64| {
+        let bounds = Property::Bounds {
+            position: [x, 0.0],
+            size: [100.0 - x, 50.0],
+        };
+        history.set(pages, 0, 1, &bounds, &mut Unmeasured);
+    };
+    // Past the child's width, which it cannot go below, and back.
+    pull(&mut pages, 90.0);
+    assert_eq!(boxes(&pages)[1], [0.0, 0.0, 0.0, 20.0]);
+    pull(&mut pages, 10.0);
+    assert_eq!(boxes(&pages)[0], [10.0, 0.0, 90.0, 50.0]);
+    assert_eq!(boxes(&pages)[1], [0.0, 0.0, 30.0, 20.0]);
+
+    history.undo(&mut pages);
+    assert_eq!(boxes(&pages), untouched);
+    assert_eq!(history.undo(&mut pages), None);
+    history.redo(&mut pages);
+    assert_eq!(boxes(&pages)[1], [0.0, 0.0, 30.0, 20.0]);
+}
+
+#[test]
+fn a_second_drag_of_a_handle_is_a_step_of_its_own() {
+    let mut pages = framed([100.0, 50.0], None, Vec::new());
+    let mut history = History::default();
+    let pull = |history: &mut History, pages: &mut [Page], width: f64| {
+        let bounds = Property::Bounds {
+            position: [0.0, 0.0],
+            size: [width, 50.0],
+        };
+        history.set(pages, 0, 1, &bounds, &mut Unmeasured);
+    };
+    for widths in [[110.0, 120.0], [130.0, 140.0]] {
+        history.seal();
+        for width in widths {
+            pull(&mut history, &mut pages, width);
+        }
+    }
+
+    history.undo(&mut pages);
+    assert_eq!(boxes(&pages)[0], [0.0, 0.0, 120.0, 50.0]);
+    history.undo(&mut pages);
+    assert_eq!(boxes(&pages)[0], [0.0, 0.0, 100.0, 50.0]);
+}
+
+#[test]
 fn a_size_set_by_hand_stops_a_frame_hugging_until_undone() {
     let mut row = stack(Direction::Horizontal);
     row.hug = [true; 2];

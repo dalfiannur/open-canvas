@@ -50,6 +50,11 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Selects by click and moves a layer by dragging it; `Escape` clears the selection. A drag from
   inside the selected layer moves it, whatever of its own lies under the pointer, so one picked in
   the tree moves from anywhere in it; a click there still picks the layer under the pointer.
+- Resizes the selected layer by the corners and sides of its box, with `Shift` keeping its
+  proportions and `Alt` its middle. A frame's children follow their constraints and auto layout, a
+  group's scale with it, and vectors are drawn at the new size. What the file only holds drawn
+  (lines, boolean operations, polygons, stars, and arcs) and layers inside instances have no
+  handles.
 - Lays out auto layout again after an edit: hugging frames and groups, filling children, gaps,
   padding, alignment, spread spacing, wrapping, minimum and maximum sizes, and the constraints of
   what stands outside the flow. Texts are measured in the window's fonts.
@@ -97,6 +102,9 @@ nothing is saved and the status line names the layer and the property.
 
 - A grid's columns, rows, and gaps cannot be edited, and a child that names no cell stays where the
   file has it. Fixed and hugging tracks follow CSS, as no fixture has them to compare with.
+- A vector resized by hand is stroked centered on its shape, without its dashes and caps, until
+  Figma or Open Canvas draws its outlines again. Resizing snaps to nothing, and a turned layer
+  inside a group keeps its size as the group is resized.
 - Auto layout's baseline alignment stands as top alignment. Only what an edit changes is laid out: a
   frame the file has at a size its content does not give keeps it until something in it is edited.
 - A changed text is saved without its laid-out glyphs, so until Figma or Open Canvas lays it out,

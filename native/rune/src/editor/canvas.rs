@@ -11,7 +11,7 @@ use rune::{
     canvas, el,
 };
 
-use super::{Editor, layers};
+use super::{Editor, layers, resize::Grip};
 use crate::scene::Scene;
 
 const BACKGROUND: Color = Color {
@@ -38,8 +38,10 @@ const MAX_RESOLUTION: f64 = 4.0;
 /// What a primary or middle drag is doing.
 #[derive(Debug, Clone, Copy)]
 pub(super) struct Dragging {
-    /// The layer the drag moves; none pans.
+    /// The layer the drag moves, or resizes by `grip`; none pans.
     layer: Option<u32>,
+    /// The resize handle the drag holds.
+    grip: Option<Grip>,
     /// What a press that does not travel selects, where it kept the selection to drag it.
     click: Option<u32>,
     /// How much of the gesture's travel has been applied.
@@ -132,13 +134,22 @@ impl Editor {
                 // Keys go to the canvas again, not to the field or tree used last.
                 tx.blur();
                 let panning = button == PointerButton::Middle || self.space;
+                let pointer = [gesture.x, gesture.y];
+                let grip = self.grip(pointer).filter(|_| !panning);
                 let (layer, click) = if panning {
                     (None, None)
+                } else if grip.is_some() {
+                    // A press on a handle that stays put selects what is under it.
+                    (
+                        self.selected,
+                        self.hit(pointer).filter(|&hit| Some(hit) != self.selected),
+                    )
                 } else {
-                    self.press([gesture.x, gesture.y], tx)
+                    self.press(pointer, tx)
                 };
                 self.drag = Some(Dragging {
                     layer,
+                    grip,
                     click,
                     applied: [0.0; 2],
                     moved: false,
@@ -152,9 +163,15 @@ impl Editor {
                 if drag.moved {
                     let [dx, dy] = [gesture.dx - drag.applied[0], gesture.dy - drag.applied[1]];
                     drag.applied = [gesture.dx, gesture.dy];
-                    match drag.layer {
-                        Some(id) => self.move_layer(id, [dx, dy], [gesture.x, gesture.y], tx),
-                        None => self.pan(dx, dy),
+                    match (drag.layer, drag.grip) {
+                        // A handle goes by its whole travel, from the layer as it was.
+                        (Some(id), Some(grip)) => {
+                            self.resize_layer(id, grip, [gesture.dx, gesture.dy], tx);
+                        }
+                        (Some(id), None) => {
+                            self.move_layer(id, [dx, dy], [gesture.x, gesture.y], tx);
+                        }
+                        (None, _) => self.pan(dx, dy),
                     }
                 } else if gesture.phase == Phase::Up
                     && let Some(id) = drag.click
@@ -184,6 +201,11 @@ impl Editor {
             self.pick(hit, tx);
             (hit, None)
         }
+    }
+
+    /// What is on top at a canvas point.
+    fn hit(&self, pointer: [f32; 2]) -> Option<u32> {
+        hit_test(self.current_page()?, self.view.to_page(pointer))
     }
 
     /// Selects a layer from the canvas, and shows it in the tree.
@@ -241,7 +263,8 @@ impl Editor {
         }
     }
 
-    /// The selected layer's box and corner handles, in the canvas's points.
+    /// The selected layer's box, in the canvas's points, with corner handles where it can be
+    /// resized.
     fn selection(&self) -> Option<Shape> {
         let (layer, to_page) = self.current_page()?.with_world(self.selected?)?;
         let to_canvas = self.view.transform([0.0, 0.0]).then_after(&to_page);
@@ -253,7 +276,7 @@ impl Editor {
         }
         let mut shape =
             Shape::new().stroke_path_styled(&outline.close(), 1.5, &StrokeStyle::new(), SELECTION);
-        for [x, y] in points {
+        for [x, y] in points.into_iter().filter(|_| layer.resizable()) {
             let half = HANDLE_SIZE / 2.0;
             shape = shape
                 .rect([x - half, y - half, HANDLE_SIZE, HANDLE_SIZE], SELECTION)
@@ -298,6 +321,10 @@ impl Editor {
             .on_wheel(|editor: &mut Self, event, _| editor.wheel(event))
             .on_magnify(|editor: &mut Self, event, _| editor.magnify(event))
             .pointer_buttons([PointerButton::Middle])
+            .cursor(self.cursor)
+            .on_pointer_move_local(|editor: &mut Self, event, tx| {
+                editor.hover([event.x, event.y], tx);
+            })
             .on_drag(|editor: &mut Self, gesture, tx| {
                 let button = tx.button();
                 editor.drag(gesture, button, tx);

@@ -18,6 +18,22 @@ impl Frame {
         [f(px - self.origin.0), f(py - self.origin.1)]
     }
 
+    /// The frame a layer's saved outlines are placed in: stretched to the size the layer has.
+    pub(super) fn shaped(&self, layer: &Layer) -> Self {
+        let [x, y] = layer.outline_scale();
+        let world = self.world;
+        Self {
+            world: Affine {
+                a: world.a * x,
+                b: world.b * x,
+                c: world.c * y,
+                d: world.d * y,
+                ..world
+            },
+            origin: self.origin,
+        }
+    }
+
     pub(super) fn scale(&self) -> f32 {
         f(self.world.a.hypot(self.world.b))
     }
@@ -162,7 +178,7 @@ pub(super) fn outline_path(frame: &Frame, outline: &Outline) -> Path {
 /// The paths of a layer's body and the rule each fills by.
 pub(super) fn body_paths(layer: &Layer, frame: &Frame) -> Vec<(Path, FillRule)> {
     let (w, h) = (f(layer.size[0]), f(layer.size[1]));
-    match layer.shape {
+    match layer.body() {
         Body::Rectangle => vec![(
             rect_path(frame, w, h, layer.corner_radii, 0.0),
             FillRule::NonZero,
@@ -177,7 +193,7 @@ pub(super) fn body_paths(layer: &Layer, frame: &Frame) -> Vec<(Path, FillRule)> 
                 } else {
                     FillRule::NonZero
                 };
-                (outline_path(frame, outline), rule)
+                (outline_path(&frame.shaped(layer), outline), rule)
             })
             .collect(),
         Body::None => Vec::new(),
@@ -214,6 +230,7 @@ pub(super) fn encloses_area(layer: &Layer) -> bool {
 /// wide and meant to be cut to the layer's own outline.
 pub(super) fn strokes_inside_outlines(layer: &Layer) -> bool {
     layer.shape == Body::Outlines
+        && !layer.reshaped()
         && layer.stroke_side == StrokeSide::Inside
         && !layer.stroke_outlines.is_empty()
         && encloses_area(layer)

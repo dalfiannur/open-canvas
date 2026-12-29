@@ -135,6 +135,11 @@ pub struct Layer {
     pub opacity: f32,
     pub transform: Affine,
     pub size: [f64; 2],
+    /// The size the saved outlines were made at.
+    pub drawn: [f64; 2],
+    /// Whether the outlines are of an ellipse with nothing cut from it, which its size alone
+    /// draws.
+    pub full_ellipse: bool,
     pub corner_radii: [f32; 4],
     pub fills: Vec<Fill>,
     pub strokes: Vec<Fill>,
@@ -180,6 +185,7 @@ impl Layer {
         self.shape == Shape::Outlines
             && !self.stroke_outlines.is_empty()
             && self.stroke_side != StrokeSide::Inside
+            && !self.reshaped()
     }
 
     /// The outlines of the layer's shape: its `fillGeometry`, which holds only what is filled, or
@@ -205,6 +211,8 @@ impl Layer {
             opacity: 1.0,
             transform: Affine::IDENTITY,
             size: [0.0; 2],
+            drawn: [0.0; 2],
+            full_ellipse: false,
             corner_radii: [0.0; 4],
             fills: Vec::new(),
             strokes: Vec::new(),
@@ -593,6 +601,15 @@ impl Reading<'_, '_> {
     }
 }
 
+/// Whether an ellipse has no sweep or hole cut from it.
+fn whole(fields: &NodeChange) -> bool {
+    fields.arc_data().is_none_or(|arc| {
+        let sweep = arc.ending_angle.unwrap_or(0.0) - arc.starting_angle.unwrap_or(0.0);
+        (sweep.abs() - std::f64::consts::TAU).abs() < 1e-3
+            && arc.inner_radius.unwrap_or(0.0).abs() < 1e-6
+    })
+}
+
 /// The outlines of a layer's `fillGeometry` or `strokeGeometry`.
 fn outlines_of(
     fig: &FigDocument,
@@ -700,6 +717,8 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
             .transform()
             .map_or(Affine::IDENTITY, Affine::from_matrix),
         size,
+        drawn: size,
+        full_ellipse: kind == Some(NodeType::Ellipse) && whole(fields),
         corner_radii,
         // Read with the images, by `Reading::layer`.
         fills: Vec::new(),

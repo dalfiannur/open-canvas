@@ -31,6 +31,11 @@ pub enum Property {
     Sizing(Sizing),
     /// The row and column of a grid the layer starts in, by their ids.
     Cell([u64; 2]),
+    /// Position and size at once, as a dragged handle gives them.
+    Bounds {
+        position: [f64; 2],
+        size: [f64; 2],
+    },
 }
 
 impl Property {
@@ -52,6 +57,7 @@ impl Property {
             Self::Order(_) => "order",
             Self::Sizing(_) => "sizing",
             Self::Cell(_) => "cell",
+            Self::Bounds { .. } => "size",
         }
     }
 
@@ -67,6 +73,11 @@ impl Property {
                 swap(y, &mut layer.transform.ty);
             }
             Self::Size(size) => swap(size, &mut layer.size),
+            Self::Bounds { position, size } => {
+                swap(&mut position[0], &mut layer.transform.tx);
+                swap(&mut position[1], &mut layer.transform.ty);
+                swap(size, &mut layer.size);
+            }
             Self::Radii(radii) => swap(radii, &mut layer.corner_radii),
             Self::Fill(index, color) => return swap_solid(&mut layer.fills, *index, color),
             Self::Stroke(index, color) => return swap_solid(&mut layer.strokes, *index, color),
@@ -222,6 +233,7 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
     match value {
         Property::Visible(_)
         | Property::Size(_)
+        | Property::Bounds { .. }
         | Property::Characters(_)
         | Property::FontSize(_)
         | Property::Order(_)
@@ -268,26 +280,32 @@ impl History {
             return false;
         };
         let mut follows = Vec::new();
-        // A drag from cell to cell goes from where it began: what it passed over goes back.
+        // A drag from cell to cell, or of a handle, goes from where it began: what it passed over
+        // goes back, and layout starts from the layers as they were.
         let mut returned = false;
-        if let Property::Cell(cell) = *value
-            && shown
+        let starts_over = match *value {
+            Property::Cell(cell) => shown
                 .layer(layer)
                 .and_then(|layer| layer.place.cell)
-                .is_some_and(|held| [held.row, held.column] != cell)
+                .is_some_and(|held| [held.row, held.column] != cell),
+            Property::Bounds { .. } => true,
+            _ => false,
+        };
+        if starts_over
             && let Some(mut step) = self.done.pop_if(|last| {
                 self.open && last.page == page && last.layer == layer && last.value.is_like(value)
             })
         {
             revert(shown, &mut step);
             returned = true;
+            // The step before it is another: the new value does not join it.
+            self.open = false;
         }
         let size = shown.layer(layer).map(|layer| layer.size);
         let mut before = value.clone();
         if !apply(shown, layer, &mut before) || before == *value {
             if returned {
                 self.undone.clear();
-                self.open = false;
             }
             return returned;
         }
@@ -301,7 +319,7 @@ impl History {
             }
         }
         // A side given a size by hand no longer follows its content or fills its stack.
-        if let Property::Size(_) = value
+        if let Property::Size(_) | Property::Bounds { .. } = value
             && let Some(old) = size
             && let Some(sizing) = layout::released(shown, layer, old)
         {

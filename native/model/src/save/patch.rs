@@ -426,6 +426,8 @@ impl<'d> Patch<'d> {
             Property::Position(_) => fields.set("transform", transform_of(layer))?,
             // Written by `reorder`, which knows the layer's siblings.
             Property::Order(_) => {}
+            // An edit of the history: a document differs by its position and size.
+            Property::Bounds { .. } => {}
             Property::Cell([row, column]) => {
                 fields.set("gridRowAnchor", guid_bytes(*row))?;
                 fields.set("gridColumnAnchor", guid_bytes(*column))?;
@@ -609,8 +611,9 @@ impl<'d> Patch<'d> {
 /// kind and measures, or from its vector network.
 fn drop_geometry(fields: &mut Fields<'_>, target: &Target<'_>, names: &[&str]) {
     let layer = target.layer;
-    if !target.is_override && (layer.shape != Shape::Outlines || !layer.network_outlines.is_empty())
-    {
+    let remade =
+        layer.shape != Shape::Outlines || !layer.network_outlines.is_empty() || layer.full_ellipse;
+    if !target.is_override && remade {
         for name in names {
             fields.remove(name);
         }

@@ -1,13 +1,25 @@
 //! The font a text layer is set in: the bundled Inter, a family installed on this machine, or a
 //! face fetched from Google Fonts.
 
-use std::collections::HashMap;
+use std::{collections::HashMap, sync::LazyLock};
 
 use open_pencil_native_model::text::Font;
 use rune::Family;
 
-use super::Builder;
+use super::{Builder, INTER};
 use crate::webfonts::{Face, WebFonts};
+
+/// The bundled Inter, by the name it carries: asked for as "Inter" or as the window's own font,
+/// one installed on the machine would stand in for it. It is registered for the whole process,
+/// as a page is built and measured before the window has its fonts.
+fn bundled_inter() -> Family {
+    static BUNDLED: LazyLock<Family> = LazyLock::new(|| {
+        rune::text::add_font(INTER)
+            .first()
+            .map_or(Family::Sans, |name| Family::intern(name))
+    });
+    *BUNDLED
+}
 
 /// The fonts one build draws from.
 pub(super) struct Fonts<'a> {
@@ -27,7 +39,7 @@ impl<'a> Fonts<'a> {
     fn installed(&mut self, name: &str) -> Option<Family> {
         // Inter is the bundled font, the same on every machine; a layer naming none gets it too.
         if name.is_empty() || name.eq_ignore_ascii_case("Inter") {
-            return Some(Family::Sans);
+            return Some(bundled_inter());
         }
         if let Some(&found) = self.installed.get(name) {
             return found;
@@ -60,6 +72,6 @@ impl Builder<'_> {
         if !self.fonts.web.has(&face) {
             self.notes.missing_font(&face);
         }
-        self.fonts.web.family(&face).unwrap_or(Family::Sans)
+        self.fonts.web.family(&face).unwrap_or_else(bundled_inter)
     }
 }

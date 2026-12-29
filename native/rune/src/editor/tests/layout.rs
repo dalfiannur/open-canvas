@@ -108,8 +108,8 @@ fn new_characters_are_measured_with_the_fonts_and_the_stack_follows() {
     assert!(rt.state.record(id, &Property::Characters(twice)));
     settle(&mut rt);
     let [wider, same] = layer(&rt.state, id).size;
-    // Within what a space between the two, or a font's stand-in, would change.
-    assert!((wider / width - 2.0).abs() < 0.15, "{width} to {wider}");
+    // The bundled Inter, on every machine, sets this within a few percent of the file's width.
+    assert!((wider / width - 2.0).abs() < 0.05, "{width} to {wider}");
     assert!((same - height).abs() <= 1.0, "{height} to {same}");
     assert_near([layer(&rt.state, parent).size[0] - frame], [wider - width]);
 

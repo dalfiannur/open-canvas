@@ -10,7 +10,7 @@ use open_pencil_native_model::{
     text::{LineHeight, Segment, Style, Text, Truncation, VerticalAlign},
 };
 use rune::{
-    Color, LineHeightMode, TextStyle,
+    Color, LineHeightMode, OpticalSize, TextStyle,
     text::{RichLayoutOptions, measure, measure_line_metrics_styled, measure_styled},
 };
 use skrifa::{
@@ -276,6 +276,9 @@ impl Builder<'_> {
                 } else {
                     ""
                 },
+                // A variable font keeps the optical size it has on its own, as CanvasKit
+                // draws it, not one that follows the text's size.
+                optical_size: OpticalSize::FontDefault,
                 ..TextStyle::new(t.size * scale, t.font.weight)
             },
             color: color(fill, opacity),

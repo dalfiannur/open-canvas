@@ -133,6 +133,8 @@ enum Item {
         color: Color,
         characters: String,
         rich: Option<Box<rich::Rich>>,
+        /// The line it is cut short after, with an ellipsis.
+        max_lines: Option<usize>,
     },
     Clip {
         rect: [f32; 4],

@@ -35,6 +35,7 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Lays out bulleted, numbered, and check lists with their nesting and markers, paragraph spacing,
   and a first line's indent.
 - Aligns a text to the top, middle, or bottom of its box, and trims its leading to the cap height.
+- Cuts a truncated text short with an ellipsis, after its number of lines or those its box holds.
 - Draws image fills (PNG, JPEG, GIF, WebP) in the Fill, Fit, Crop, and Tile modes, and a video's
   poster frame, without the paint's color adjustments.
 - Draws drop shadows, inner shadows of boxes and circles, and layer and background blurs.
@@ -96,7 +97,6 @@ nothing is saved and the status line names the layer and the property.
   is read from the file or from a folder beside it.
 - Fonts downloaded from Google Fonts come without their small capitals, so small caps show only
   with an installed font that has them.
-- Truncation with an ellipsis is not drawn.
 - What else departs from the file, such as a background blur on a shape that is not a box, is
   counted on standard error when a page is shown.
 

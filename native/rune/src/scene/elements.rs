@@ -40,6 +40,7 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
                 color,
                 characters,
                 rich: runs,
+                max_lines,
             } => {
                 let mut t = text(characters.as_str());
                 if let Some(runs) = runs {
@@ -52,6 +53,13 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
                 let mut t = t.font(*style).color(*color).w(*width);
                 if *fixed_lines {
                     t = t.line_height_mode(LineHeightMode::Absolute);
+                }
+                if let Some(lines) = *max_lines {
+                    t = if *wrap {
+                        t.max_lines(lines)
+                    } else {
+                        t.truncate()
+                    };
                 }
                 let t = match align {
                     TextAlign::Left => t.align(Align::Start),

@@ -258,6 +258,14 @@ impl Layer {
     }
 }
 
+/// The list of a page's layers that `parent` holds, or the page's own.
+pub(crate) fn children_mut(page: &mut Page, parent: Option<u32>) -> Option<&mut Vec<Layer>> {
+    match parent {
+        Some(parent) => page.find_mut(parent).map(|parent| &mut parent.children),
+        None => Some(&mut page.layers),
+    }
+}
+
 /// The list holding the layer with this id, and where it is in it.
 pub(crate) fn siblings_mut(layers: &mut Vec<Layer>, id: u32) -> Option<(&mut Vec<Layer>, usize)> {
     if let Some(at) = layers.iter().position(|layer| layer.id == id) {
@@ -591,8 +599,11 @@ impl Reading<'_, '_> {
     ) -> open_pencil_fig::Result<Layer> {
         let fields = self.values.of(at)?;
         let record = self.expansion.occurrences[at].record;
+        // A layer outside instances is its record wherever it moves to; what an instance holds
+        // is the path to it from the instance.
         let mut hasher = DefaultHasher::new();
-        (parent_key, self.fig.index.records[record].guid).hash(&mut hasher);
+        let from = if in_instance { parent_key } else { 0 };
+        (from, self.fig.index.records[record].guid).hash(&mut hasher);
         let key = hasher.finish();
         let id = self.id(at, key);
         let below_instance = in_instance

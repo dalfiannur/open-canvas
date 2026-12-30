@@ -19,6 +19,20 @@ pub enum Refusal {
     ComponentInUse(String),
     /// A copy would share the slot content of an instance it holds.
     SlotContent(String),
+    /// Only frames, components, and sections hold layers.
+    HoldsNothing(String),
+    /// A layer cannot hold itself.
+    IntoItself,
+    /// A boolean operation's outline is saved from the layers it has.
+    BooleanOperation(String),
+    /// A component set's layers are its variants.
+    ComponentSet(String),
+    SectionInFrame,
+    ComponentInComponent(String),
+    /// The layer places a component that would hold it.
+    PlacesItself(String),
+    /// A grid has no empty cell for what would go into it.
+    GridFull(String),
     /// The file could not be read or written.
     Failed(String),
 }
@@ -38,6 +52,30 @@ impl fmt::Display for Refusal {
                 f,
                 "\u{201c}{name}\u{201d} holds slot content, which cannot be duplicated yet"
             ),
+            Self::HoldsNothing(name) => {
+                write!(f, "\u{201c}{name}\u{201d} holds no layers")
+            }
+            Self::IntoItself => write!(f, "A layer cannot be put into itself"),
+            Self::BooleanOperation(name) => write!(
+                f,
+                "The layers of the boolean operation \u{201c}{name}\u{201d} cannot change yet"
+            ),
+            Self::ComponentSet(name) => write!(
+                f,
+                "The variants of \u{201c}{name}\u{201d} cannot change yet"
+            ),
+            Self::SectionInFrame => write!(f, "A section goes on the page or in a section"),
+            Self::ComponentInComponent(name) => write!(
+                f,
+                "\u{201c}{name}\u{201d} is or holds a component, which cannot go into another"
+            ),
+            Self::PlacesItself(name) => write!(
+                f,
+                "\u{201c}{name}\u{201d} has an instance of the component it would go into"
+            ),
+            Self::GridFull(name) => {
+                write!(f, "The grid \u{201c}{name}\u{201d} has no empty cell")
+            }
             Self::Failed(error) => write!(f, "{error}"),
         }
     }
@@ -123,11 +161,7 @@ impl Document {
             return Err(Refusal::InsideInstance);
         }
         let index = &self.fig.index;
-        let under = |layer: &Layer| {
-            index
-                .find(layer.guid)
-                .map_or_else(Vec::new, |record| records_under(index, record))
-        };
+        let under = |layer: &Layer| records_of(index, layer);
         let leaving: HashSet<RecordId> = under(layer).into_iter().collect();
         let components: HashSet<u64> = leaving
             .iter()
@@ -140,22 +174,9 @@ impl Document {
         }
         let gone: HashSet<RecordId> = history.removed().flat_map(under).collect();
         let placed = (0..index.records.len()).map(RecordId::from).any(|at| {
-            if leaving.contains(&at) || gone.contains(&at) {
-                return false;
-            }
-            let record = &index.records[at];
-            let overrides = &index.overrides[record.overrides.range()];
-            let assigned = std::iter::once(record.assignments)
-                .chain(overrides.iter().map(|entry| entry.assignments))
-                .flat_map(|run| &index.assignments[run.range()])
-                .filter_map(|assignment| assignment.value.as_ref());
-            let initial = index.definitions[record.definitions.range()]
-                .iter()
-                .filter_map(|definition| definition.initial.as_ref());
-            std::iter::once(record.component)
-                .chain(overrides.iter().map(|entry| entry.swap))
-                .chain(assigned.chain(initial).map(|value| value.component))
-                .any(|component| components.contains(&component))
+            !leaving.contains(&at)
+                && !gone.contains(&at)
+                && placed_by(index, at).any(|component| components.contains(&component))
         });
         if placed {
             Err(Refusal::ComponentInUse(layer.name.clone()))
@@ -163,6 +184,43 @@ impl Document {
             Ok(())
         }
     }
+}
+
+/// The components a record places, or has an override or a property that would.
+pub(crate) fn placed_by(index: &Index, at: RecordId) -> impl Iterator<Item = u64> + '_ {
+    let record = &index.records[at];
+    let overrides = &index.overrides[record.overrides.range()];
+    let assigned = std::iter::once(record.assignments)
+        .chain(overrides.iter().map(|entry| entry.assignments))
+        .flat_map(|run| &index.assignments[run.range()])
+        .filter_map(|assignment| assignment.value.as_ref());
+    let initial = index.definitions[record.definitions.range()]
+        .iter()
+        .filter_map(|definition| definition.initial.as_ref());
+    std::iter::once(record.component)
+        .chain(overrides.iter().map(|entry| entry.swap))
+        .chain(assigned.chain(initial).map(|value| value.component))
+}
+
+/// The records of a layer and of what it holds as the page has them now, which the file may
+/// still keep under other parents. An instance's are the file's.
+pub(crate) fn records_of(index: &Index, layer: &Layer) -> Vec<RecordId> {
+    fn walk(index: &Index, layer: &Layer, found: &mut Vec<RecordId>) {
+        let Some(record) = index.find(layer.guid) else {
+            return;
+        };
+        if layer.kind == "Instance" {
+            found.extend(records_under(index, record));
+            return;
+        }
+        found.push(record);
+        for child in &layer.children {
+            walk(index, child, found);
+        }
+    }
+    let mut found = Vec::new();
+    walk(index, layer, &mut found);
+    found
 }
 
 /// A record and everything it holds, each after what holds it.

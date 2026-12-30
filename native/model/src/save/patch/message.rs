@@ -6,6 +6,7 @@ use open_pencil_fig::{
 };
 
 use super::{Patch, count};
+use crate::save::values::guid_bytes;
 
 impl Patch<'_> {
     /// Leaves records out of the file, and returns their bytes.
@@ -15,6 +16,22 @@ impl Patch<'_> {
             .iter()
             .map(|&record| self.fig.message[self.fig.index.records[record].span.range()].to_vec())
             .collect()
+    }
+
+    /// Puts a record under another at `position` among its children.
+    pub(in crate::save) fn reparent(
+        &mut self,
+        record: RecordId,
+        parent: RecordId,
+        position: &[u8],
+    ) -> Result<()> {
+        let mut place = guid_bytes(self.fig.index.records[parent].guid);
+        place.extend_from_slice(position);
+        place.push(0);
+        let mut fields = self.take(record)?;
+        fields.set("parentIndex", place)?;
+        self.records.insert(record, fields);
+        Ok(())
     }
 
     /// The file's message with the changed records in place of their old ones, and without the

@@ -2,7 +2,8 @@
 //! moves by taking a string between its neighbours'.
 
 /// The new positions of siblings given in the order they are to have, by their index: as many as
-/// possible keep the position they have.
+/// possible keep the position they have, and none where a neighbour leaves no room, as `!` leaves
+/// none before it.
 pub(super) fn between_kept(positions: &[&[u8]]) -> Vec<(usize, Vec<u8>)> {
     let kept = rising(positions);
     let mut moved = Vec::new();
@@ -18,7 +19,20 @@ pub(super) fn between_kept(positions: &[&[u8]]) -> Vec<(usize, Vec<u8>)> {
         low = between(&low, high);
         moved.push((index, low.clone()));
     }
-    moved
+    let mut placed = positions.to_vec();
+    for (index, position) in &moved {
+        placed[*index] = position;
+    }
+    if placed.windows(2).all(|pair| pair[0] < pair[1]) {
+        return moved;
+    }
+    let mut low = Vec::new();
+    (0..positions.len())
+        .map(|index| {
+            low = between(&low, None);
+            (index, low.clone())
+        })
+        .collect()
 }
 
 /// The indices of a longest strictly rising run among `positions`.
@@ -100,6 +114,14 @@ mod tests {
                 assert!(found.as_slice() < high.as_bytes(), "{found:?} < {high:?}");
             }
         }
+    }
+
+    #[test]
+    fn siblings_that_go_before_the_lowest_position_all_take_new_ones() {
+        let positions: [&[u8]; 3] = [b"P", b"!", b"a"];
+        let moved = between_kept(&positions);
+        assert_eq!(moved.len(), 3);
+        assert!(moved.windows(2).all(|pair| pair[0].1 < pair[1].1));
     }
 
     #[test]

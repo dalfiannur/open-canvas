@@ -5,10 +5,13 @@ use open_pencil_native_model::{
     document::{Layer, Page},
     view::outermost,
 };
-use rune::{El, ScrollSpec, TextStyle, Tx, col, el, row, text};
+use rune::{DragPayload, El, ScrollSpec, TextStyle, Tx, col, el, row, text};
 use rune_kit_core::{Kit, Tree, TreeItem, TreeModel};
 
-use super::{Editor, LAYERS_WIDTH};
+use super::{
+    Editor, LAYERS_WIDTH,
+    tree_drag::{self, Dragged},
+};
 
 const ROW_HEIGHT: f32 = 24.0;
 /// The most the list of pages takes before it scrolls.
@@ -19,6 +22,14 @@ pub(super) struct Node {
     id: u32,
     label: String,
     visible: bool,
+    /// Whether layers can be dropped into it.
+    holds: bool,
+}
+
+impl Node {
+    pub(super) fn holds(&self) -> bool {
+        self.holds
+    }
 }
 
 #[cfg(test)]
@@ -57,6 +68,7 @@ fn node(layer: &Layer) -> Node {
         id: layer.id,
         label: label.clone(),
         visible: layer.visible,
+        holds: !layer.in_instance && matches!(layer.kind.as_str(), "Frame" | "Symbol" | "Section"),
     }
 }
 
@@ -161,6 +173,15 @@ pub(super) fn panel(editor: &Editor) -> El {
         } else {
             item.label_color(muted)
         }
+    })
+    .on_drag_payload(|editor: &Editor, key: &str| {
+        editor
+            .tree
+            .get(key)
+            .map(|node| DragPayload::new(Dragged(node.id)))
+    })
+    .row_el(|editor: &Editor, node: &Node, _, row| {
+        tree_drag::row(editor, node.id, &node.label, row)
     })
     .checkboxes(
         |editor: &Editor, key: &str| editor.tree.get(key).map(|node| node.visible),

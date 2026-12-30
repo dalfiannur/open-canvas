@@ -1,0 +1,91 @@
+//! What a layer has that another reading of it does not: what a save has to write.
+
+use super::Property;
+use crate::{
+    document::Layer,
+    layout::Sizing,
+    paint::{Fill, Rgba},
+};
+
+/// The properties a layer has other values of than `other`, with the layer's values. Numbers
+/// compare as `f32`, which is what a `.fig` file holds them as.
+pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "compared as the file holds it"
+    )]
+    let narrow = |pair: [f64; 2]| pair.map(|value| (value as f32).to_bits());
+    // The whole transform: a layer moved into a turned parent is turned back against it.
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "compared as the file holds it"
+    )]
+    let placed = |layer: &Layer| {
+        let t = layer.transform;
+        [t.a, t.b, t.c, t.d, t.tx, t.ty].map(|value| (value as f32).to_bits())
+    };
+    let bits = |values: [f32; 4]| values.map(f32::to_bits);
+    // A scaled instance multiplies lengths saved in its component's units, which does not give
+    // back every bit.
+    let same_length = |a: f32, b: f32| (a - b).abs() <= a.abs().max(b.abs()) * 1e-5;
+    let mut found = Vec::new();
+    if layer.name != other.name {
+        found.push(Property::Name(layer.name.clone()));
+    }
+    if layer.visible != other.visible {
+        found.push(Property::Visible(layer.visible));
+    }
+    if layer.opacity.to_bits() != other.opacity.to_bits() {
+        found.push(Property::Opacity(layer.opacity));
+    }
+    if placed(layer) != placed(other) {
+        found.push(Property::Position([layer.transform.tx, layer.transform.ty]));
+    }
+    if narrow(layer.size) != narrow(other.size) {
+        found.push(Property::Size(layer.size));
+    }
+    if !layer
+        .corner_radii
+        .iter()
+        .zip(other.corner_radii)
+        .all(|(&a, b)| same_length(a, b))
+    {
+        found.push(Property::Radii(layer.corner_radii));
+    }
+    let paints = |of: &[Fill], others: &[Fill], property: fn(usize, Rgba) -> Property| {
+        of.iter()
+            .zip(others)
+            .enumerate()
+            .filter_map(|(index, pair)| match pair {
+                (Fill::Solid(Rgba(a)), Fill::Solid(Rgba(b))) if bits(*a) != bits(*b) => {
+                    Some(property(index, Rgba(*a)))
+                }
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+    };
+    found.extend(paints(&layer.fills, &other.fills, Property::Fill));
+    found.extend(paints(&layer.strokes, &other.strokes, Property::Stroke));
+    if !same_length(layer.stroke_weight, other.stroke_weight) {
+        found.push(Property::StrokeWeight(layer.stroke_weight));
+    }
+    if let (Some(text), Some(other)) = (&layer.text, &other.text) {
+        if text.characters != other.characters {
+            found.push(Property::Characters(text.characters.clone()));
+        }
+        if !same_length(text.size, other.size) {
+            found.push(Property::FontSize(text.size));
+        }
+    }
+    let sizing = Sizing::of(layer);
+    if sizing != Sizing::of(other) {
+        found.push(Property::Sizing(sizing));
+    }
+    let held = |layer: &Layer| layer.place.cell.map(|cell| [cell.row, cell.column]);
+    if let Some(cell) = held(layer)
+        && held(other) != Some(cell)
+    {
+        found.push(Property::Cell(cell));
+    }
+    found
+}

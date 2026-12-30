@@ -152,6 +152,14 @@ fn take_ids(layer: &mut Layer, read: &Layer, guids: &HashMap<u64, u64>) -> Optio
 /// The first cell of a grid, row by row, that no child of its flow covers and no copy has
 /// `claimed`, as the grid's id and the cell's row and column.
 pub(crate) fn free_cell(grid: &Layer, stack: &Stack, claimed: &[[u64; 3]]) -> Option<[u64; 2]> {
+    free_cells(grid, stack).find(|&[row, column]| !claimed.contains(&[grid.id.into(), row, column]))
+}
+
+/// The cells of a grid that no child of its flow covers, row by row, as their row and column.
+pub(crate) fn free_cells<'g>(
+    grid: &'g Layer,
+    stack: &'g Stack,
+) -> impl Iterator<Item = [u64; 2]> + 'g {
     let taken: Vec<[usize; 4]> = grid
         .children
         .iter()
@@ -167,19 +175,19 @@ pub(crate) fn free_cell(grid: &Layer, stack: &Stack, claimed: &[[u64; 3]]) -> Op
             Some([row, column, tall, wide])
         })
         .collect();
-    stack.rows.iter().enumerate().find_map(|(row, over)| {
+    stack.rows.iter().enumerate().flat_map(move |(row, over)| {
+        let taken = taken.clone();
         stack
             .columns
             .iter()
             .enumerate()
-            .find(|&(column, along)| {
-                !claimed.contains(&[grid.id.into(), over.id, along.id])
-                    && !taken.iter().any(|&[top, left, tall, wide]| {
-                        (top..top + tall.max(1)).contains(&row)
-                            && (left..left + wide.max(1)).contains(&column)
-                    })
+            .filter(move |&(column, _)| {
+                !taken.iter().any(|&[top, left, tall, wide]| {
+                    (top..top + tall.max(1)).contains(&row)
+                        && (left..left + wide.max(1)).contains(&column)
+                })
             })
-            .map(|(_, along)| [over.id, along.id])
+            .map(move |(_, along)| [over.id, along.id])
     })
 }
 

@@ -15,6 +15,7 @@ mod delete;
 mod layout;
 mod resize;
 mod select;
+mod tree;
 mod write;
 
 const FIXTURE: &str = concat!(

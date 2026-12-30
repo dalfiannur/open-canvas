@@ -432,7 +432,7 @@ impl<'d> Patch<'d> {
             Property::Order(_) => {}
             // Edits of the history: a document differs by its position and size, and by which
             // layers it has, which `remove` writes.
-            Property::Bounds { .. } | Property::Removed(_) => {}
+            Property::Bounds { .. } | Property::Removed(_) | Property::Moved(_) => {}
             Property::Cell([row, column]) => {
                 fields.set("gridRowAnchor", guid_bytes(*row))?;
                 fields.set("gridColumnAnchor", guid_bytes(*column))?;

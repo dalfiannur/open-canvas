@@ -11,6 +11,7 @@ mod resize;
 mod save;
 #[cfg(test)]
 mod tests;
+mod tree_drag;
 mod write;
 
 use std::{
@@ -65,6 +66,8 @@ pub struct Editor {
     /// The layer whose text is typed on the canvas, and what its field holds.
     writing: Option<u32>,
     written: TextEdit,
+    /// The row a drag in the tree is over, where on it, and how tall it is.
+    dropping: Option<(u32, tree_drag::Zone, f32)>,
     /// The pointer's shape over the canvas: that of the tool, or of the resize handle under it.
     cursor: Cursor,
     history: History,
@@ -107,6 +110,7 @@ impl Editor {
             tool: None,
             writing: None,
             written: TextEdit::default(),
+            dropping: None,
             cursor: Cursor::Default,
             history: History::default(),
             unsaved: false,

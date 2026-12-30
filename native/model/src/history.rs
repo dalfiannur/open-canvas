@@ -1,8 +1,11 @@
 //! Undo and redo of edits, each of which gives one property of one layer a new value, with what
 //! auto layout changes to follow it.
 
+mod differences;
 mod layers;
 mod together;
+
+pub(crate) use differences::differences;
 
 use std::mem::{discriminant, swap};
 
@@ -10,6 +13,7 @@ use crate::{
     document::{Layer, Page, siblings_mut},
     layout::{self, Measure, Sizing},
     paint::{Fill, Rgba},
+    relocate::Move,
     remove::Slot,
 };
 
@@ -42,6 +46,9 @@ pub enum Property {
     },
     /// The layer taken out of its page, or put back.
     Removed(Slot),
+    /// The layer in another parent, or at another turn among its siblings, at the same place on
+    /// the page.
+    Moved(Move),
 }
 
 impl Property {
@@ -65,6 +72,7 @@ impl Property {
             Self::Cell(_) => "cell",
             Self::Bounds { .. } => "size",
             Self::Removed(_) => "removal",
+            Self::Moved(_) => "move",
         }
     }
 
@@ -102,7 +110,7 @@ impl Property {
                 swap(size, &mut text.size);
             }
             // A place among siblings is not the layer's own: `apply` moves it.
-            Self::Order(_) | Self::Removed(_) => return false,
+            Self::Order(_) | Self::Removed(_) | Self::Moved(_) => return false,
             Self::Sizing(sizing) => sizing.swap(layer),
             Self::Cell([row, column]) => {
                 let Some(cell) = &mut layer.place.cell else {
@@ -134,85 +142,12 @@ fn swap_solid(paints: &mut [Fill], index: usize, color: &mut Rgba) -> bool {
     true
 }
 
-/// The properties a layer has other values of than `other`, with the layer's values. Numbers
-/// compare as `f32`, which is what a `.fig` file holds them as.
-pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
-    #[expect(
-        clippy::cast_possible_truncation,
-        reason = "compared as the file holds it"
-    )]
-    let narrow = |pair: [f64; 2]| pair.map(|value| (value as f32).to_bits());
-    let position = |layer: &Layer| [layer.transform.tx, layer.transform.ty];
-    let bits = |values: [f32; 4]| values.map(f32::to_bits);
-    // A scaled instance multiplies lengths saved in its component's units, which does not give
-    // back every bit.
-    let same_length = |a: f32, b: f32| (a - b).abs() <= a.abs().max(b.abs()) * 1e-5;
-    let mut found = Vec::new();
-    if layer.name != other.name {
-        found.push(Property::Name(layer.name.clone()));
-    }
-    if layer.visible != other.visible {
-        found.push(Property::Visible(layer.visible));
-    }
-    if layer.opacity.to_bits() != other.opacity.to_bits() {
-        found.push(Property::Opacity(layer.opacity));
-    }
-    if narrow(position(layer)) != narrow(position(other)) {
-        found.push(Property::Position(position(layer)));
-    }
-    if narrow(layer.size) != narrow(other.size) {
-        found.push(Property::Size(layer.size));
-    }
-    if !layer
-        .corner_radii
-        .iter()
-        .zip(other.corner_radii)
-        .all(|(&a, b)| same_length(a, b))
-    {
-        found.push(Property::Radii(layer.corner_radii));
-    }
-    let paints = |of: &[Fill], others: &[Fill], property: fn(usize, Rgba) -> Property| {
-        of.iter()
-            .zip(others)
-            .enumerate()
-            .filter_map(|(index, pair)| match pair {
-                (Fill::Solid(Rgba(a)), Fill::Solid(Rgba(b))) if bits(*a) != bits(*b) => {
-                    Some(property(index, Rgba(*a)))
-                }
-                _ => None,
-            })
-            .collect::<Vec<_>>()
-    };
-    found.extend(paints(&layer.fills, &other.fills, Property::Fill));
-    found.extend(paints(&layer.strokes, &other.strokes, Property::Stroke));
-    if !same_length(layer.stroke_weight, other.stroke_weight) {
-        found.push(Property::StrokeWeight(layer.stroke_weight));
-    }
-    if let (Some(text), Some(other)) = (&layer.text, &other.text) {
-        if text.characters != other.characters {
-            found.push(Property::Characters(text.characters.clone()));
-        }
-        if !same_length(text.size, other.size) {
-            found.push(Property::FontSize(text.size));
-        }
-    }
-    let sizing = Sizing::of(layer);
-    if sizing != Sizing::of(other) {
-        found.push(Property::Sizing(sizing));
-    }
-    let held = |layer: &Layer| layer.place.cell.map(|cell| [cell.row, cell.column]);
-    if let Some(cell) = held(layer)
-        && held(other) != Some(cell)
-    {
-        found.push(Property::Cell(cell));
-    }
-    found
-}
-
 /// Exchanges a value with that of the layer `id` on a page. False where it has none.
 fn apply(page: &mut Page, id: u32, value: &mut Property) -> bool {
-    if let Property::Removed(slot) = value {
-        return slot.swap(page, id);
+    match value {
+        Property::Removed(slot) => return slot.swap(page, id),
+        Property::Moved(to) => return to.swap(page, id),
+        _ => {}
     }
     let Property::Order(order) = value else {
         return page.find_mut(id).is_some_and(|layer| value.swap(layer));
@@ -254,7 +189,8 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Order(_)
         | Property::Sizing(_)
         | Property::Cell(_)
-        | Property::Removed(_) => true,
+        | Property::Removed(_)
+        | Property::Moved(_) => true,
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
         Property::StrokeWeight(_) => [parent, page.layer(id)].into_iter().flatten().any(|layer| {
@@ -410,7 +346,12 @@ impl History {
             .flat_map(|step| {
                 std::iter::once(&step.value).chain(step.follows.iter().map(|(_, value)| value))
             })
-            .any(|value| matches!(value, Property::Order(_) | Property::Removed(_)))
+            .any(|value| {
+                matches!(
+                    value,
+                    Property::Order(_) | Property::Removed(_) | Property::Moved(_)
+                )
+            })
     }
 
     /// Ends the last step: the next edit starts another.

@@ -9,6 +9,7 @@ mod new;
 mod order;
 mod patch;
 mod removed;
+mod settle;
 #[cfg(test)]
 mod tests;
 mod values;
@@ -66,11 +67,12 @@ impl From<open_pencil_fig::kiwi::Malformed> for SaveError {
 }
 
 /// The layers of one page that differ from the file, with what differs, those whose children
-/// are in another order, and those the file still has that the page does not.
+/// are in another order (none for the page's own), and those the file still has that the page
+/// does not.
 struct Changed {
     page: usize,
     layers: Vec<(u32, Vec<Property>)>,
-    reordered: Vec<u32>,
+    reordered: Vec<Option<u32>>,
     removed: Vec<u32>,
 }
 
@@ -92,7 +94,7 @@ impl Changed {
                         changed.layers.push((layer.id, properties));
                     }
                     if !same_order(layer, other) {
-                        changed.reordered.push(layer.id);
+                        changed.reordered.push(Some(layer.id));
                     }
                 }
                 walk(&layer.children, filed, changed);
@@ -110,6 +112,9 @@ impl Changed {
                 .collect(),
         };
         walk(current, &by_id, &mut changed);
+        if !order_of(current).eq(order_of(filed)) {
+            changed.reordered.push(None);
+        }
         changed
     }
 
@@ -124,14 +129,11 @@ fn same_order(layer: &Layer, other: &Layer) -> bool {
     if layer.in_instance || layer.kind == "Instance" {
         return true;
     }
-    let ids = |layer: &Layer| {
-        layer
-            .children
-            .iter()
-            .map(|child| child.id)
-            .collect::<Vec<_>>()
-    };
-    ids(layer) == ids(other)
+    order_of(&layer.children).eq(order_of(&other.children))
+}
+
+fn order_of(layers: &[Layer]) -> impl Iterator<Item = u32> + '_ {
+    layers.iter().map(|layer| layer.id)
 }
 
 fn label(layer: &Layer, property: &Property) -> String {
@@ -151,11 +153,8 @@ impl Document {
     /// When an edit cannot be written so that the file gives it back, or the file cannot be
     /// rewritten.
     pub fn encode(&mut self) -> Result<Vec<u8>, SaveError> {
-        let mut restored = self.restored()?;
-        let (fig, images) = match &mut restored {
-            Some((fig, images)) => (&*fig, images),
-            None => (&self.fig, &mut self.images),
-        };
+        self.restore_file()?;
+        let (fig, images) = (&self.fig, &mut self.images);
         let mut patch = Patch::new(fig);
         let mut changed = Vec::new();
         let mut unwritable = Vec::new();
@@ -201,14 +200,19 @@ impl Document {
                 }
             }
             for &id in &edits.reordered {
-                let (layer, _) = shown(id)?;
-                let children = layer
-                    .children
+                let (holder, held) = match id {
+                    Some(id) => {
+                        let (layer, _) = shown(id)?;
+                        (layer.name.as_str(), &layer.children)
+                    }
+                    None => (page.name.as_str(), &page.layers),
+                };
+                let children = held
                     .iter()
                     .map(|child| shown(child.id).map(|(_, at)| at))
                     .collect::<Result<Vec<_>, _>>()?;
                 if !patch.reorder(&reading, &children)? {
-                    unwritable.push(format!("{}: the order of its layers", layer.name));
+                    unwritable.push(format!("{holder}: the order of its layers"));
                 }
             }
             changed.push(edits);
@@ -252,6 +256,12 @@ impl Document {
                 }
             }
             for &id in reordered {
+                let Some(id) = id else {
+                    if !order_of(&shown.layers).eq(order_of(&saved)) {
+                        lost.push(format!("{}: the order of its layers", shown.name));
+                    }
+                    continue;
+                };
                 let current = shown
                     .layer(id)
                     .ok_or(open_pencil_fig::Error::NoOccurrence)?;

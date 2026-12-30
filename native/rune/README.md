@@ -87,6 +87,13 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - `PageUp` and `PageDown` change pages, as does the list of pages.
 - Shows the page's layers as a tree with a checkbox for each one's visibility. Selecting on the
   canvas opens the tree to the layer.
+- Moves layers by dragging their rows: between rows to take a turn among their siblings, or onto a
+  frame, group, component, or section to go on top of what it holds, staying where they are on the
+  page unless auto layout or a grid places them. A selected row carries the selection, as one undo
+  step, and a group left empty is deleted. The status line says why a move cannot be: layers do not
+  leave or enter instances, boolean operations, or component sets, a component goes into no other
+  component nor a layer into a component it has an instance of, a section stays on the page or in a
+  section, and a grid needs an empty cell.
 - Edits name, position, size, opacity, visibility, radius, solid colors and their alpha, stroke
   weight, and text in the properties panel. A number is typed, or dragged sideways.
 - `Ctrl+Z` undoes an edit and `Ctrl+Shift+Z` or `Ctrl+Y` redoes it, showing the layer it changed,
@@ -129,6 +136,8 @@ nothing is saved and the status line names the layer and the property.
 
 - A grid's columns, rows, and gaps cannot be edited, and a child that names no cell stays where the
   file has it. Fixed and hugging tracks follow CSS, as no fixture has them to compare with.
+- A closed row of the tree does not open while a drag is held over it, and a layer moved out of
+  auto layout keeps its fill sizing, which shows again only in another.
 - While a text is typed it shows in its layer's one style: list markers, paragraph spacing and
   indent, ranges styled on their own, and upper, lower, or title case show again once it is left.
 - A new text is set in Inter Regular 12, and there is no tool for lines, polygons, stars, vectors,

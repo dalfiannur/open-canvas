@@ -10,6 +10,7 @@ pub mod history;
 pub mod layout;
 mod network;
 pub mod paint;
+pub mod relocate;
 pub mod remove;
 pub mod resize;
 pub mod save;

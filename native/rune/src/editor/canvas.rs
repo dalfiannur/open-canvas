@@ -21,7 +21,7 @@ const BACKGROUND: Color = Color {
     a: 1.0,
 };
 /// The selection's blue, `#0d99ff`, in linear light.
-const SELECTION: Color = Color {
+pub(super) const SELECTION: Color = Color {
     r: 0.004,
     g: 0.318_5,
     b: 1.0,

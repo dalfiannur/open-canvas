@@ -30,6 +30,30 @@ pub enum Blend {
 }
 
 impl Blend {
+    /// The name a `.fig` file gives the mode.
+    pub(crate) fn mode(self) -> &'static str {
+        match self {
+            Self::Normal => "NORMAL",
+            Self::Multiply => "MULTIPLY",
+            Self::Screen => "SCREEN",
+            Self::Lighten => "LIGHTEN",
+            Self::Add => "LINEAR_DODGE",
+            Self::Darken => "DARKEN",
+            Self::ColorBurn => "COLOR_BURN",
+            Self::LinearBurn => "LINEAR_BURN",
+            Self::ColorDodge => "COLOR_DODGE",
+            Self::Overlay => "OVERLAY",
+            Self::SoftLight => "SOFT_LIGHT",
+            Self::HardLight => "HARD_LIGHT",
+            Self::Difference => "DIFFERENCE",
+            Self::Exclusion => "EXCLUSION",
+            Self::Hue => "HUE",
+            Self::Saturation => "SATURATION",
+            Self::Color => "COLOR",
+            Self::Luminosity => "LUMINOSITY",
+        }
+    }
+
     #[must_use]
     pub fn of(mode: Option<&BlendMode>) -> Self {
         match mode {

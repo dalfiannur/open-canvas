@@ -144,7 +144,7 @@ fn text(fields: &mut Fields<'_>, new: &NewRecord<'_>) -> Result<(), Malformed> {
 }
 
 /// The bytes of a member of the enum a field holds.
-fn choice(fields: &Fields<'_>, name: &str, member: &str) -> Result<Vec<u8>, Malformed> {
+pub(super) fn choice(fields: &Fields<'_>, name: &str, member: &str) -> Result<Vec<u8>, Malformed> {
     let value = fields.member(name, member).ok_or(Malformed)?;
     let mut bytes = Vec::new();
     varuint(&mut bytes, value);

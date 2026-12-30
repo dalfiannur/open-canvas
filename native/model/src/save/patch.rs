@@ -18,7 +18,7 @@ use super::{
 };
 use crate::{
     document::{Layer, Shape},
-    history::Property,
+    history::{PaintList, Property},
     paint::Rgba,
     text::splice,
 };
@@ -30,6 +30,7 @@ fn transform_of(layer: &Layer) -> Vec<u8> {
 
 mod layout;
 mod message;
+mod paints;
 
 /// The fields a text style sets, which a layer keeps as its own once detached from it.
 const TEXT_STYLE_FIELDS: [&str; 10] = [
@@ -432,7 +433,10 @@ impl<'d> Patch<'d> {
             Property::Order(_) => {}
             // Edits of the history: a document differs by its position and size, and by which
             // layers it has, which `remove` writes.
-            Property::Bounds { .. } | Property::Removed(_) | Property::Moved(_) => {}
+            Property::Bounds { .. }
+            | Property::Removed(_)
+            | Property::Moved(_)
+            | Property::Paint(_) => {}
             Property::Cell([row, column]) => {
                 fields.set("gridRowAnchor", guid_bytes(*row))?;
                 fields.set("gridColumnAnchor", guid_bytes(*column))?;
@@ -465,25 +469,12 @@ impl<'d> Patch<'d> {
                 drop_geometry(fields, target, &["fillGeometry", "strokeGeometry"]);
             }
             Property::Fill(index, color) => {
-                self.paint(
-                    fields,
-                    target,
-                    "fillPaints",
-                    "styleIdForFill",
-                    *index,
-                    *color,
-                )?;
+                self.paint(fields, target, PaintList::Fills, *index, *color)?;
             }
             Property::Stroke(index, color) => {
-                self.paint(
-                    fields,
-                    target,
-                    "strokePaints",
-                    "styleIdForStrokeFill",
-                    *index,
-                    *color,
-                )?;
+                self.paint(fields, target, PaintList::Strokes, *index, *color)?;
             }
+            Property::Repaint(list, sources) => self.repaint(fields, target, *list, sources)?,
             Property::StrokeWeight(weight) => {
                 fields.set("strokeWeight", floats(&[*weight]))?;
                 let sides = "borderStrokeWeightsIndependent";
@@ -520,32 +511,6 @@ impl<'d> Patch<'d> {
             }
         }
         Ok(())
-    }
-
-    /// Gives the paint shown at `index` a solid color, its alpha as the paint's opacity.
-    fn paint(
-        &self,
-        fields: &mut Fields<'d>,
-        target: &Target<'_>,
-        name: &str,
-        style: &str,
-        index: usize,
-        Rgba([r, g, b, a]): Rgba,
-    ) -> Result<()> {
-        let mut holder = fields.clone();
-        holder.set(name, self.effective(target, name)?.ok_or(Malformed)?)?;
-        let mut paints = holder.list(name)?;
-        // The layer's paints are the visible ones, in the file's order.
-        let paint = paints
-            .iter_mut()
-            .filter(|paint| paint.get("visible") != Some(&[0][..]))
-            .nth(index)
-            .ok_or(Malformed)?;
-        paint.set("color", floats(&[r, g, b, 1.0]))?;
-        paint.set("opacity", floats(&[a]))?;
-        paint.remove("colorVar");
-        fields.set_list(name, &paints)?;
-        self.detach(fields, target, style)
     }
 
     /// Gives a text other characters, and the per-character and per-line data to match.

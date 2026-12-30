@@ -4,7 +4,7 @@
 use open_pencil_fig::kiwi::{Malformed, Reader, Result};
 
 use super::fields::{Fields, boolean, string, varuint};
-use crate::history::Property;
+use crate::history::{PaintList, Property};
 
 /// Gives an instance's component property a layer's visibility or text.
 pub(super) fn assign(holder: &mut Fields<'_>, definition: u64, property: &Property) -> Result<()> {
@@ -59,8 +59,8 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         Property::Position(_) => "transform",
         Property::Size(_) => "size",
         Property::Radii(_) => "cornerRadius",
-        Property::Fill(..) => "fillPaints",
-        Property::Stroke(..) => "strokePaints",
+        Property::Fill(..) | Property::Repaint(PaintList::Fills, _) => "fillPaints",
+        Property::Stroke(..) | Property::Repaint(PaintList::Strokes, _) => "strokePaints",
         Property::StrokeWeight(_) => "strokeWeight",
         Property::Characters(_) => "textData",
         Property::FontSize(_) => "fontSize",
@@ -69,7 +69,8 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Cell(_)
         | Property::Bounds { .. }
         | Property::Removed(_)
-        | Property::Moved(_) => {
+        | Property::Moved(_)
+        | Property::Paint(_) => {
             return None;
         }
     })

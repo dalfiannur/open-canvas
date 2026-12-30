@@ -322,5 +322,6 @@ mod created;
 mod duplicated;
 mod grouped;
 mod moved;
+mod painted;
 mod pasted;
 mod removed;

@@ -1,14 +1,16 @@
 //! The right panel: the selected layer's name, geometry, paints, and text, edited in place.
 
 use open_pencil_native_model::{
+    compose::Blend,
     document::{Layer, Shape},
-    history::Property,
+    history::{PaintList, PaintSlot, Property},
     layout::flow_of,
     paint::{Fill, GradientKind, Rgba},
 };
 use rune::{El, ScrollSpec, TextEdit, TextStyle, col, el, row, text};
 use rune_kit_core::{
-    Checkbox, ColorPicker, Hsv, Kit, NumberField, NumberFieldState, Slider, TextArea, TextInput,
+    Button, ButtonVariant, Checkbox, ColorPicker, Hsv, Kit, NumberField, NumberFieldState, Slider,
+    TextArea, TextInput,
 };
 
 use super::{Editor, INSPECTOR_WIDTH};
@@ -17,33 +19,15 @@ const PADDING: f32 = 10.0;
 /// The width of the panel's content.
 const CONTENT: f32 = INSPECTOR_WIDTH - 2.0 * PADDING;
 const HALF: f32 = (CONTENT - 8.0) / 2.0;
+/// The fill a shape or frame is given, as Figma's `#d9d9d9`.
+const SHAPE_FILL: Rgba = Rgba([217.0 / 255.0, 217.0 / 255.0, 217.0 / 255.0, 1.0]);
+/// The fill a text is given, and any stroke.
+const BLACK: Rgba = Rgba([0.0, 0.0, 0.0, 1.0]);
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Paints {
-    Fill,
-    Stroke,
-}
-
-impl Paints {
-    fn of(self, layer: &Layer) -> &[Fill] {
-        match self {
-            Self::Fill => &layer.fills,
-            Self::Stroke => &layer.strokes,
-        }
-    }
-
-    fn property(self, index: usize, color: Rgba) -> Property {
-        match self {
-            Self::Fill => Property::Fill(index, color),
-            Self::Stroke => Property::Stroke(index, color),
-        }
-    }
-
-    fn title(self) -> &'static str {
-        match self {
-            Self::Fill => "Fill",
-            Self::Stroke => "Stroke",
-        }
+fn title(list: PaintList) -> &'static str {
+    match list {
+        PaintList::Fills => "Fill",
+        PaintList::Strokes => "Stroke",
     }
 }
 
@@ -61,7 +45,7 @@ pub(super) struct Inspector {
     pub(super) characters: TextEdit,
     /// The solid paint whose color picker is open, and the color it shows: a hue stays while
     /// the color passes through gray.
-    picker: Option<(Paints, usize, Hsv)>,
+    picker: Option<(PaintList, usize, Hsv)>,
     hex: TextEdit,
     alpha: NumberFieldState,
 }
@@ -133,40 +117,86 @@ impl Editor {
         }
     }
 
-    fn open_picker(&mut self, paints: Paints, index: usize) {
-        if matches!(self.inspector.picker, Some((open, at, _)) if open == paints && at == index) {
+    /// Adds a solid paint over the selected layer's, and opens its color. A first stroke also
+    /// takes a weight that shows.
+    fn add_paint(&mut self, list: PaintList) {
+        let Some(layer) = self.selected_layer() else {
+            return;
+        };
+        let index = list.of(layer).len();
+        let color = if list == PaintList::Fills && layer.text.is_none() {
+            SHAPE_FILL
+        } else {
+            BLACK
+        };
+        let unweighted = list == PaintList::Strokes && layer.stroke_weight <= 0.0;
+        self.history.seal();
+        let mark = self.history.mark();
+        if unweighted {
+            self.edit(|_| Property::StrokeWeight(1.0));
+        }
+        self.edit(|_| {
+            Property::Paint(PaintSlot {
+                list,
+                index,
+                held: Some((color, Blend::Normal)),
+            })
+        });
+        self.history.join(mark, false);
+        self.history.seal();
+        self.inspect();
+        self.open_picker(list, index);
+    }
+
+    fn remove_paint(&mut self, list: PaintList, index: usize) {
+        self.edit(|_| {
+            Property::Paint(PaintSlot {
+                list,
+                index,
+                held: None,
+            })
+        });
+        self.history.seal();
+        self.inspect();
+    }
+
+    fn open_picker(&mut self, list: PaintList, index: usize) {
+        if matches!(self.inspector.picker, Some((open, at, _)) if open == list && at == index) {
             self.inspector.picker = None;
             return;
         }
         let Some(Fill::Solid(Rgba([r, g, b, a]))) = self
             .selected_layer()
-            .and_then(|layer| paints.of(layer).get(index))
+            .and_then(|layer| list.of(layer).get(index))
         else {
             return;
         };
         let hsv = Hsv::from_srgb([*r, *g, *b]);
         self.inspector.alpha = NumberFieldState::new(Some(f64::from(*a) * 100.0));
         self.inspector.hex = TextEdit::new(hsv.hex());
-        self.inspector.picker = Some((paints, index, hsv));
+        self.inspector.picker = Some((list, index, hsv));
     }
 
     fn set_paint(&mut self, change: impl FnOnce(&mut Rgba)) {
-        let Some((paints, index, _)) = self.inspector.picker else {
+        let Some((list, index, _)) = self.inspector.picker else {
             return;
         };
         let Some(&Fill::Solid(mut color)) = self
             .selected_layer()
-            .and_then(|layer| paints.of(layer).get(index))
+            .and_then(|layer| list.of(layer).get(index))
         else {
             return;
         };
         change(&mut color);
-        self.edit(|_| paints.property(index, color));
+        self.edit(|_| match list {
+            PaintList::Fills => Property::Fill(index, color),
+            PaintList::Strokes => Property::Stroke(index, color),
+        });
     }
 
     fn set_color(&mut self, hsv: Hsv) {
-        if let Some((paints, index, _)) = self.inspector.picker {
-            self.inspector.picker = Some((paints, index, hsv));
+        if let Some((list, index, _)) = self.inspector.picker {
+            self.inspector.picker = Some((list, index, hsv));
         }
         let [r, g, b] = hsv.to_srgb();
         self.set_paint(|Rgba(color)| *color = [r, g, b, color[3]]);
@@ -272,26 +302,42 @@ fn geometry(editor: &Editor) -> El {
     clippy::cast_possible_truncation,
     reason = "a layer's measures are f32"
 )]
-fn paint_rows(editor: &Editor, layer: &Layer, paints: Paints, mut panel: El) -> El {
+fn paint_rows(editor: &Editor, layer: &Layer, list: PaintList, mut panel: El) -> El {
     let (kit, fields) = (&editor.kit, &editor.inspector);
-    if paints.of(layer).is_empty() {
-        return panel;
-    }
-    panel = panel.child(heading(paints.title(), kit));
-    for (index, paint) in paints.of(layer).iter().enumerate() {
+    let button = |glyph: &str, name: String| {
+        Button::new(glyph)
+            .variant(ButtonVariant::Ghost)
+            .build(kit)
+            .label(name.clone())
+            .key(name)
+    };
+    let named = title(list);
+    panel = panel.child(
+        row()
+            .w_full()
+            .center_y()
+            .pt(8.0)
+            .child(heading(named, kit).pt(0.0))
+            .child(el().grow(1.0))
+            .child(
+                button("+", format!("Add {named}"))
+                    .on_press(move |editor: &mut Editor| editor.add_paint(list)),
+            ),
+    );
+    for (index, paint) in list.of(layer).iter().enumerate() {
         let name = match paint {
             Fill::Solid(Rgba([r, g, b, a])) => {
                 let hsv = Hsv::from_srgb([*r, *g, *b]);
                 let mut color = hsv.to_color();
                 color.a = *a;
                 let swatch = row()
-                    .key(format!("{}-{index}", paints.title()))
-                    .w_full()
+                    .key(format!("{named}-{index}"))
+                    .grow(1.0)
                     .h(24.0)
                     .gap(8.0)
                     .center_y()
-                    .label(format!("{} color", paints.title()))
-                    .on_press(move |editor: &mut Editor| editor.open_picker(paints, index))
+                    .label(format!("{named} color"))
+                    .on_press(move |editor: &mut Editor| editor.open_picker(list, index))
                     .child(
                         el().size(18.0, 18.0)
                             .radius(4.0)
@@ -299,15 +345,17 @@ fn paint_rows(editor: &Editor, layer: &Layer, paints: Paints, mut panel: El) -> 
                             .fill(color),
                     )
                     .child(label(format!("{}  {:.0}%", hsv.hex(), a * 100.0), kit));
-                panel = panel.child(swatch);
+                let remove = button("\u{2212}", format!("Remove {named} {index}"))
+                    .on_press(move |editor: &mut Editor| editor.remove_paint(list, index));
+                panel = panel.child(row().w_full().center_y().child(swatch).child(remove));
                 if let Some((open, at, shown)) = fields.picker
-                    && open == paints
+                    && open == list
                     && at == index
                 {
                     panel = panel
                         .child(
                             ColorPicker::new(shown)
-                                .label(paints.title())
+                                .label(named)
                                 .size(CONTENT, 140.0)
                                 .hex_field(&fields.hex, |editor: &mut Editor| {
                                     &mut editor.inspector.hex
@@ -328,7 +376,8 @@ fn paint_rows(editor: &Editor, layer: &Layer, paints: Paints, mut panel: El) -> 
                                         });
                                     }
                                 })
-                                .build(kit),
+                                .build(kit)
+                                .key("alpha"),
                         );
                 }
                 continue;
@@ -398,8 +447,11 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                 .build(kit),
         );
     }
-    panel = paint_rows(editor, layer, Paints::Fill, panel);
-    panel = paint_rows(editor, layer, Paints::Stroke, panel);
+    // A group paints nothing of its own.
+    if !layer.fits_children {
+        panel = paint_rows(editor, layer, PaintList::Fills, panel);
+        panel = paint_rows(editor, layer, PaintList::Strokes, panel);
+    }
     if !layer.strokes.is_empty() {
         panel = panel.child(
             number("Weight", &fields.weight)

@@ -1,6 +1,6 @@
 //! What a layer has that another reading of it does not: what a save has to write.
 
-use super::Property;
+use super::{PaintList, Property};
 use crate::{
     document::Layer,
     layout::Sizing,
@@ -52,20 +52,21 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     {
         found.push(Property::Radii(layer.corner_radii));
     }
-    let paints = |of: &[Fill], others: &[Fill], property: fn(usize, Rgba) -> Property| {
-        of.iter()
-            .zip(others)
-            .enumerate()
-            .filter_map(|(index, pair)| match pair {
-                (Fill::Solid(Rgba(a)), Fill::Solid(Rgba(b))) if bits(*a) != bits(*b) => {
-                    Some(property(index, Rgba(*a)))
-                }
-                _ => None,
-            })
-            .collect::<Vec<_>>()
+    let mut paints = |list: PaintList, property: fn(usize, Rgba) -> Property| {
+        if list.rearranged(layer, other) {
+            found.push(Property::Repaint(list, list.sources(layer, other)));
+            return;
+        }
+        let pairs = list.of(layer).iter().zip(list.of(other)).enumerate();
+        found.extend(pairs.filter_map(|(index, pair)| match pair {
+            (Fill::Solid(Rgba(a)), Fill::Solid(Rgba(b))) if bits(*a) != bits(*b) => {
+                Some(property(index, Rgba(*a)))
+            }
+            _ => None,
+        }));
     };
-    found.extend(paints(&layer.fills, &other.fills, Property::Fill));
-    found.extend(paints(&layer.strokes, &other.strokes, Property::Stroke));
+    paints(PaintList::Fills, Property::Fill);
+    paints(PaintList::Strokes, Property::Stroke);
     if !same_length(layer.stroke_weight, other.stroke_weight) {
         found.push(Property::StrokeWeight(layer.stroke_weight));
     }

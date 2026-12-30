@@ -4,9 +4,11 @@
 mod differences;
 mod grouping;
 mod layers;
+mod paints;
 mod together;
 
 pub(crate) use differences::differences;
+pub use paints::{PaintList, PaintSlot, Source};
 
 use std::mem::{discriminant, swap};
 
@@ -31,6 +33,11 @@ pub enum Property {
     Radii([f32; 4]),
     Fill(usize, Rgba),
     Stroke(usize, Rgba),
+    /// A solid paint added or removed.
+    Paint(PaintSlot),
+    /// The paints of a list, each by the one of the file it is written over, where they are not
+    /// the file's one for one: what a save writes of added and removed paints.
+    Repaint(PaintList, Vec<Source>),
     StrokeWeight(f32),
     Characters(String),
     FontSize(f32),
@@ -63,8 +70,18 @@ impl Property {
             Self::Position(_) => "position",
             Self::Size(_) => "size",
             Self::Radii(_) => "radius",
-            Self::Fill(..) => "fill",
-            Self::Stroke(..) => "stroke",
+            Self::Fill(..)
+            | Self::Paint(PaintSlot {
+                list: PaintList::Fills,
+                ..
+            })
+            | Self::Repaint(PaintList::Fills, _) => "fill",
+            Self::Stroke(..)
+            | Self::Paint(PaintSlot {
+                list: PaintList::Strokes,
+                ..
+            })
+            | Self::Repaint(PaintList::Strokes, _) => "stroke",
             Self::StrokeWeight(_) => "stroke weight",
             Self::Characters(_) => "text",
             Self::FontSize(_) => "font size",
@@ -97,6 +114,7 @@ impl Property {
             Self::Radii(radii) => swap(radii, &mut layer.corner_radii),
             Self::Fill(index, color) => return swap_solid(&mut layer.fills, *index, color),
             Self::Stroke(index, color) => return swap_solid(&mut layer.strokes, *index, color),
+            Self::Paint(slot) => return slot.swap(layer),
             Self::StrokeWeight(weight) => swap(weight, &mut layer.stroke_weight),
             Self::Characters(characters) => {
                 let Some(text) = &mut layer.text else {
@@ -111,7 +129,7 @@ impl Property {
                 swap(size, &mut text.size);
             }
             // A place among siblings is not the layer's own: `apply` moves it.
-            Self::Order(_) | Self::Removed(_) | Self::Moved(_) => return false,
+            Self::Order(_) | Self::Removed(_) | Self::Moved(_) | Self::Repaint(..) => return false,
             Self::Sizing(sizing) => sizing.swap(layer),
             Self::Cell([row, column]) => {
                 let Some(cell) = &mut layer.place.cell else {
@@ -130,6 +148,11 @@ impl Property {
             (Self::Fill(a, _), Self::Fill(b, _)) | (Self::Stroke(a, _), Self::Stroke(b, _)) => {
                 a == b
             }
+            (Self::Paint(a), Self::Paint(b)) => a.list == b.list,
+            (Self::Repaint(a, _), Self::Repaint(b, _)) => a == b,
+            // A color of a list written whole is checked with the list.
+            (Self::Repaint(PaintList::Fills, _), Self::Fill(..))
+            | (Self::Repaint(PaintList::Strokes, _), Self::Stroke(..)) => true,
             _ => discriminant(self) == discriminant(other),
         }
     }
@@ -194,7 +217,11 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Moved(_) => true,
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
-        Property::StrokeWeight(_) => [parent, page.layer(id)].into_iter().flatten().any(|layer| {
+        Property::StrokeWeight(_)
+        | Property::Paint(PaintSlot {
+            list: PaintList::Strokes,
+            ..
+        }) => [parent, page.layer(id)].into_iter().flatten().any(|layer| {
             layer
                 .stack
                 .as_ref()
@@ -204,7 +231,9 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Opacity(_)
         | Property::Radii(_)
         | Property::Fill(..)
-        | Property::Stroke(..) => false,
+        | Property::Stroke(..)
+        | Property::Paint(_)
+        | Property::Repaint(..) => false,
     }
 }
 
@@ -288,8 +317,10 @@ impl History {
         }
         self.undone.clear();
         match self.done.last_mut() {
+            // A paint added or removed is a step of its own.
             Some(last)
                 if self.open
+                    && !matches!(value, Property::Paint(_))
                     && last.page == page
                     && last.layer == layer
                     && last.value.is_like(value) =>

@@ -110,6 +110,22 @@ fn layers_move_to_the_page_and_among_its_own() {
 }
 
 #[test]
+fn layers_restacked_on_the_page_are_saved_in_their_turns() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let moved = nested(&document);
+    // Two layers of the page to trade turns.
+    relocate(&mut document, &mut history, moved, None, None);
+    saved(&mut document);
+    let back = crate::history::Property::Order(0);
+    assert!(history.set(&mut document.pages, 0, moved, &back, &mut Doubled));
+    assert_eq!(document.pages[0].layers[0].id, moved);
+    let read = saved(&mut document);
+    same(&document, &read);
+    assert_eq!(lineage(&document), lineage(&read));
+}
+
+#[test]
 fn a_group_left_empty_goes_and_comes_back() {
     let mut document = open(DESIGN);
     let mut history = History::default();

@@ -1,8 +1,10 @@
-//! Aligning and spacing the selected layers: the row of buttons in the panel, and Figma's keys.
+//! Arranging the selected layers: aligning and spacing them, by the row of buttons in the panel
+//! and Figma's keys, and taking them over and under their siblings with `[` and `]`.
 
 use open_pencil_native_model::{
     align::{Arrangement, Edge, arranged},
     history::Property,
+    restack::{Restack, restacked},
 };
 use rune::{Color, El, Key, KeyEvent, Shape, Tx, canvas, row};
 use rune_kit_core::{IconButton, IconButtonVariant};
@@ -99,6 +101,48 @@ impl Editor {
         self.history.seal();
         self.inspect();
         self.rebuild();
+    }
+
+    /// Moves the selected layers among their siblings, as one step of the history.
+    fn restack(&mut self, to: Restack) {
+        let Some(page) = self.current_page() else {
+            return;
+        };
+        let movable = self
+            .selection
+            .iter()
+            .any(|&id| page.layer(id).is_some_and(|layer| !layer.in_instance));
+        if !movable {
+            self.notice = Some("Layers inside instances keep their order".into());
+            return;
+        }
+        let turns = restacked(page, &self.selection, to);
+        self.history.seal();
+        let mark = self.history.mark();
+        for (id, turn) in turns {
+            self.record(id, &Property::Order(turn));
+        }
+        self.history.join(mark, false);
+        self.history.seal();
+        self.inspect();
+        self.rebuild();
+    }
+
+    /// Takes `[` and `]`, to the back and front, or with `Ctrl` one sibling that way; false for
+    /// any other key, and with nothing selected.
+    pub(super) fn restack_key(&mut self, event: &KeyEvent) -> bool {
+        let to = match &event.key {
+            Key::Text(key) if key == "]" => Restack::Front,
+            Key::Text(key) if key == "[" => Restack::Back,
+            Key::Command(']') => Restack::Forward,
+            Key::Command('[') => Restack::Backward,
+            _ => return false,
+        };
+        if self.selection.is_empty() || event.mods.alt {
+            return false;
+        }
+        self.restack(to);
+        true
     }
 
     /// Takes the key of an arrangement; false for any other, and with nothing selected.

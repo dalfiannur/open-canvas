@@ -22,6 +22,7 @@ mod layout;
 mod nudge;
 mod paint;
 mod resize;
+mod restack;
 mod saving;
 mod select;
 mod tree;

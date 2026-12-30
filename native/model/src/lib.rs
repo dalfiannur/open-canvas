@@ -16,6 +16,7 @@ pub mod paint;
 pub mod relocate;
 pub mod remove;
 pub mod resize;
+pub mod restack;
 pub mod save;
 pub mod text;
 pub mod view;

@@ -453,11 +453,11 @@ impl Editor {
         if self.leaving.is_some() || tx.text_focused() && !matches!(event.key, Key::Command(_)) {
             return false;
         }
-        // A field keeps the clipboard for its text.
-        if tx.text_focused() && matches!(event.key, Key::Command('c' | 'x' | 'v')) {
+        // A field keeps the clipboard for its text, and the brackets.
+        if tx.text_focused() && matches!(event.key, Key::Command('c' | 'x' | 'v' | '[' | ']')) {
             return false;
         }
-        if self.arrange_key(event, tx) {
+        if self.arrange_key(event, tx) || self.restack_key(event) {
             return true;
         }
         match &event.key {
@@ -562,7 +562,9 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
             // so.
             if editor.leaving.is_none()
                 && tx.focus_within("layers")
-                && (editor.arrow_key(event, tx) || editor.arrange_key(event, tx))
+                && (editor.arrow_key(event, tx)
+                    || editor.arrange_key(event, tx)
+                    || editor.restack_key(event))
             {
                 return true;
             }

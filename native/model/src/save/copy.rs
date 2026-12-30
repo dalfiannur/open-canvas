@@ -35,7 +35,7 @@ impl Document {
         record: RecordId,
     ) -> Result<HashMap<u64, u64>, SaveError> {
         let records = records_under(&self.fig.index, record);
-        let (session, mut local) = self.minted.unwrap_or_else(|| (self.unused_session(), 0));
+        let (session, mut local) = self.minting();
         let guids: HashMap<u64, u64> = records
             .iter()
             .map(|&record| {
@@ -82,13 +82,28 @@ impl Document {
             }
             copies.push(fields.encode());
         }
-        let message = with_records(&self.fig, &copies)?;
-        // Records are added after all others, so those read keep their places.
+        self.add_records(&copies, (session, local))?;
+        Ok(guids)
+    }
+
+    /// The session of the GUIDs given to new records, and how many it has given.
+    pub(super) fn minting(&self) -> (u32, u32) {
+        self.minted.unwrap_or_else(|| (self.unused_session(), 0))
+    }
+
+    /// Adds records after all others of the file, so that those read keep their places, with
+    /// GUIDs given up to `minted`.
+    pub(super) fn add_records(
+        &mut self,
+        records: &[Vec<u8>],
+        minted: (u32, u32),
+    ) -> Result<(), SaveError> {
+        let message = with_records(&self.fig, records)?;
         self.fig.index = Index::build(&self.fig.schema, &message)?;
         self.fig.message = message;
-        self.minted = Some((session, local));
+        self.minted = Some(minted);
         self.grown = true;
-        Ok(guids)
+        Ok(())
     }
 
     /// A session number no record's GUID has, for GUIDs that are new.

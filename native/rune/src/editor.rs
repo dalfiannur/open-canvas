@@ -2,6 +2,7 @@
 //! selected layer, over one opened document.
 
 mod canvas;
+mod create;
 mod inspector;
 mod layers;
 mod leave;
@@ -16,6 +17,7 @@ use std::{
 };
 
 use open_pencil_native_model::{
+    create::NewLayer,
     document::{Document, Layer, Page},
     history::{History, Property},
     view::{View, outermost},
@@ -58,7 +60,9 @@ pub struct Editor {
     /// Pixels per page unit of `rasters`.
     resolution: f64,
     drag: Option<Dragging>,
-    /// The pointer's shape over the canvas: that of the resize handle under it.
+    /// The kind of layer the next drag on the canvas makes, instead of selecting.
+    tool: Option<NewLayer>,
+    /// The pointer's shape over the canvas: that of the tool, or of the resize handle under it.
     cursor: Cursor,
     history: History,
     /// Edited since it was opened or saved.
@@ -97,6 +101,7 @@ impl Editor {
             web_fonts: WebFonts::default(),
             resolution: 1.0,
             drag: None,
+            tool: None,
             cursor: Cursor::Default,
             history: History::default(),
             unsaved: false,
@@ -428,10 +433,15 @@ impl Editor {
             Key::PageDown => self.show_page(self.page + 1),
             Key::PageUp => self.show_page(self.page.saturating_sub(1)),
             Key::Delete | Key::Backspace => self.delete(tx),
+            Key::Escape if self.tool.is_some() => self.pick_tool(None),
             Key::Escape => {
                 self.tree.clear_selection();
                 self.select(None);
             }
+            Key::Text(key) => match create::tool_of(key) {
+                Some(tool) => self.pick_tool(tool),
+                None => return false,
+            },
             _ => return false,
         }
         true
@@ -497,6 +507,10 @@ impl Editor {
     fn status(&self) -> El {
         let message = match (self.error.as_ref().or(self.notice.as_ref()), &self.path) {
             (Some(said), _) => said.clone(),
+            _ if self.tool.is_some() => format!(
+                "{}: drag to draw it, or click. Esc cancels",
+                self.tool.map_or("", NewLayer::label)
+            ),
             (None, Some(path)) if self.unsaved => format!("{}  \u{2022} edited", path.display()),
             (None, Some(path)) => path.display().to_string(),
             (None, None) => "Open a .fig file with Ctrl+O, or drop one on the window".to_owned(),

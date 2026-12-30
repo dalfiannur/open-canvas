@@ -45,11 +45,7 @@ impl Document {
             }
         }
         // Layers an undo brought back since a save are copied from the file too.
-        if let Some((fig, images)) = self.restored().map_err(|error| failed(&error))? {
-            self.fig = fig;
-            self.images = images;
-            self.grown = true;
-        }
+        self.restore_file().map_err(|error| failed(&error))?;
         let shown = &self.pages[page];
         let index = &self.fig.index;
         // Copies of layers of the page itself stand together, right of all they copy.
@@ -128,7 +124,7 @@ fn apart(page: &Page, ids: &[u32]) -> f64 {
 }
 
 /// The layer of this GUID, outside instances.
-fn placed(layer: &Layer, guid: u64) -> Option<&Layer> {
+pub(crate) fn placed(layer: &Layer, guid: u64) -> Option<&Layer> {
     if layer.guid == guid && !layer.in_instance {
         return Some(layer);
     }
@@ -155,7 +151,7 @@ fn take_ids(layer: &mut Layer, read: &Layer, guids: &HashMap<u64, u64>) -> Optio
 
 /// The first cell of a grid, row by row, that no child of its flow covers and no copy has
 /// `claimed`, as the grid's id and the cell's row and column.
-fn free_cell(grid: &Layer, stack: &Stack, claimed: &[[u64; 3]]) -> Option<[u64; 2]> {
+pub(crate) fn free_cell(grid: &Layer, stack: &Stack, claimed: &[[u64; 3]]) -> Option<[u64; 2]> {
     let taken: Vec<[usize; 4]> = grid
         .children
         .iter()

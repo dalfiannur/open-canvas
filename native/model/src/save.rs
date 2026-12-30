@@ -5,6 +5,7 @@
 mod archive;
 mod copy;
 mod fields;
+mod new;
 mod order;
 mod patch;
 mod removed;
@@ -21,6 +22,7 @@ use crate::{
     history::{Property, differences},
     remove::records_under,
 };
+pub(crate) use new::NewRecord;
 use patch::{PageReading, Patch};
 use removed::missing;
 

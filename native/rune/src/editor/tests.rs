@@ -10,6 +10,7 @@ use rune::{
 use super::Editor;
 use crate::{WINDOW, app};
 
+mod create;
 mod delete;
 mod layout;
 mod resize;

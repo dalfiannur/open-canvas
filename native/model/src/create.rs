@@ -1,0 +1,134 @@
+//! Making a new layer: a record for it in the file, and the layer as read from it.
+
+use crate::{
+    document::{Document, Layer, Page, read_layers},
+    duplicate::{free_cell, placed},
+    layout::{Direction, Measure},
+    remove::Refusal,
+    save::NewRecord,
+};
+
+/// What a new shape measures where no size is drawn for it.
+const SIZE: [f64; 2] = [100.0, 100.0];
+/// What a new text measures until fonts say otherwise.
+const TEXT_SIZE: [f64; 2] = [25.0, 15.0];
+
+/// A kind of layer that can be made.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NewLayer {
+    Frame,
+    Rectangle,
+    Ellipse,
+    Text,
+}
+
+impl NewLayer {
+    #[must_use]
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Frame => "Frame",
+            Self::Rectangle => "Rectangle",
+            Self::Ellipse => "Ellipse",
+            Self::Text => "Text",
+        }
+    }
+}
+
+impl Document {
+    /// A new layer of a page, to be put on top of what `parent` holds, or of the page. It stands
+    /// at `origin` there with `size`, or else with that of its kind: a text then takes the size of
+    /// its characters. In a grid it takes the first cell left empty, and in a full one it stays
+    /// where it is made.
+    ///
+    /// # Errors
+    /// Why no layer can be made there.
+    pub fn create(
+        &mut self,
+        page: usize,
+        parent: Option<u32>,
+        kind: NewLayer,
+        origin: [f64; 2],
+        size: Option<[f64; 2]>,
+        measure: &mut dyn Measure,
+    ) -> Result<Layer, Refusal> {
+        let failed = |error: &dyn std::fmt::Display| Refusal::Failed(error.to_string());
+        let missing = || Refusal::Failed("there is no such layer".into());
+        // A parent an undo brought back since a save is not in the file yet.
+        self.restore_file().map_err(|error| failed(&error))?;
+        let shown = self.pages.get(page).ok_or_else(missing)?;
+        let (record, cell, full) = match parent {
+            Some(id) => {
+                let holder = shown.layer(id).ok_or_else(missing)?;
+                if holder.in_instance || holder.kind == "Instance" {
+                    return Err(Refusal::InsideInstance);
+                }
+                let grid = holder
+                    .stack
+                    .as_deref()
+                    .filter(|stack| stack.direction == Direction::Grid);
+                let cell = grid.and_then(|stack| free_cell(holder, stack, &[]));
+                (
+                    self.fig.index.find(holder.guid),
+                    cell,
+                    grid.is_some() && cell.is_none(),
+                )
+            }
+            None => (self.fig.index.pages.get(page).copied(), None, false),
+        };
+        let record = record.ok_or(Refusal::Failed("the file has no such layer".into()))?;
+        let auto_size = kind == NewLayer::Text && size.is_none();
+        let name = match kind {
+            NewLayer::Text => kind.label().to_owned(),
+            _ => format!("{} {}", kind.label(), next_number(shown, kind.label())),
+        };
+        let guid = self
+            .add_layer_record(
+                record,
+                &NewRecord {
+                    kind,
+                    name: &name,
+                    origin,
+                    size: size.unwrap_or(if auto_size { TEXT_SIZE } else { SIZE }),
+                    auto_size,
+                    cell,
+                    absolute: full,
+                },
+            )
+            .map_err(|error| failed(&error))?;
+        let ids = self.pages[page]
+            .ids_mut()
+            .ok_or(Refusal::Failed("the page is not read".into()))?;
+        let (read, _) = read_layers(&self.fig, &mut self.images, page, ids, &mut self.next_id)
+            .map_err(|error| failed(&error))?
+            .ok_or(Refusal::Failed("the page cannot be read".into()))?;
+        let mut layer = read
+            .iter()
+            .find_map(|layer| placed(layer, guid))
+            .cloned()
+            .ok_or(Refusal::Failed("the new layer cannot be read back".into()))?;
+        if auto_size && let Some(size) = measure.text(&layer, None) {
+            layer.size = size;
+        }
+        Ok(layer)
+    }
+}
+
+/// The number after the highest a layer of the page is named `label` with.
+fn next_number(page: &Page, label: &str) -> u32 {
+    fn highest(layers: &[Layer], label: &str) -> u32 {
+        layers
+            .iter()
+            .map(|layer| {
+                let own = layer
+                    .name
+                    .strip_prefix(label)
+                    .and_then(|rest| rest.strip_prefix(' '))
+                    .and_then(|number| number.parse().ok())
+                    .unwrap_or(0);
+                own.max(highest(&layer.children, label))
+            })
+            .max()
+            .unwrap_or(0)
+    }
+    highest(&page.layers, label).saturating_add(1)
+}

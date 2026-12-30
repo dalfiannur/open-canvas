@@ -3,6 +3,7 @@
 
 pub mod bitmap;
 pub mod compose;
+pub mod create;
 pub mod document;
 pub mod duplicate;
 pub mod history;

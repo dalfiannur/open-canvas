@@ -47,6 +47,12 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Pans with the wheel, middle drag, or space and drag; zooms with `Ctrl`
   and the wheel, a pinch, or `Ctrl` with `+` and `-`.
 - `Ctrl+0` zooms to 100% and `Shift+1` fits the page.
+- Makes layers: `F` a frame, `R` a rectangle, `O` an ellipse, `T` a text, then a drag to draw it,
+  with `Shift` for even sides and `Alt` around the press, or a click for one 100 units square. It
+  goes on top of the deepest frame under the press, or of the page; in auto layout it takes the
+  turn pointed at, in a grid an empty cell, and in a full grid it stays where drawn. A new text is
+  typed in the properties panel, and a clicked one takes the size of its characters. `V` or
+  `Escape` puts the tool away.
 - Selects several layers with `Shift` and click, with `Ctrl` or `Shift` in the tree, or with a box
   dragged from empty canvas or the bare part of a frame of the page, which takes what it crosses.
   `Ctrl+A` takes every layer beside the selected one. Several are moved, deleted, and duplicated
@@ -106,7 +112,8 @@ property's value, so it also changes the other layers bound to it. As in Figma, 
 an instance cannot be moved, resized, or reordered by hand; where layout moves or resizes one,
 the instance saves that as its own layout.
 
-A copy's records are those of the layer it copies under new GUIDs.
+A copy's records are those of the layer it copies under new GUIDs, and a new layer's record holds
+what Figma gives a new one.
 
 A deleted layer's records leave the file. Their bytes are kept while the window is open, so undo
 puts them back after a save too.
@@ -118,6 +125,9 @@ nothing is saved and the status line names the layer and the property.
 
 - A grid's columns, rows, and gaps cannot be edited, and a child that names no cell stays where the
   file has it. Fixed and hugging tracks follow CSS, as no fixture has them to compare with.
+- Text is not typed on the canvas, a new text is set in Inter Regular 12, and there is no tool for
+  lines, polygons, stars, vectors, sections, or components. A layer's name does not follow the
+  text typed into it until Figma renames it.
 - A vector resized by hand is stroked centered on its shape, without its dashes and caps, until
   Figma or Open Canvas draws its outlines again. Resizing snaps to nothing, and a turned layer
   inside a group keeps its size as the group is resized.

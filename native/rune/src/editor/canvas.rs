@@ -11,7 +11,7 @@ use rune::{
     canvas, el,
 };
 
-use super::{Editor, layers, resize::Grip};
+use super::{Editor, create::Drawing, layers, resize::Grip};
 use crate::scene::{Scene, TextMeasure};
 
 const BACKGROUND: Color = Color {
@@ -55,6 +55,8 @@ enum Held {
     Layers,
     /// A resize handle of the layer.
     Handle(u32, Grip),
+    /// The box of a layer being drawn.
+    Draw(Drawing),
     /// A box from one page point to another, which selects what it crosses of the frame
     /// `within`, or of the page, besides what was `kept`.
     Box {
@@ -162,6 +164,8 @@ impl Editor {
                 let grip = self.grip(pointer).zip(self.selected());
                 let (held, click) = if panning {
                     (Held::View, None)
+                } else if let Some(drawing) = self.start_drawing(pointer) {
+                    (Held::Draw(drawing), None)
                 } else if let Some((grip, id)) = grip {
                     // A press on a handle that stays put selects what is under it.
                     let under = self.hit(pointer).filter(|&hit| hit != id);
@@ -203,6 +207,10 @@ impl Editor {
                             *to = reached;
                             self.take_within(*from, reached, *within, kept, tx);
                         }
+                        Held::Draw(drawing) => {
+                            let mods = tx.mods();
+                            drawing.reach(self.view.to_page(pointer), mods.shift, mods.alt);
+                        }
                         Held::Nothing => {}
                     }
                 } else if gesture.phase == Phase::Up {
@@ -211,6 +219,12 @@ impl Editor {
                         Some(Click::Toggle(id)) => self.toggle(id, tx),
                         None => {}
                     }
+                }
+                if gesture.phase == Phase::Up
+                    && let Held::Draw(drawing) = &drag.held
+                {
+                    self.make(drawing, drag.moved, tx);
+                    return;
                 }
                 self.drag = (gesture.phase == Phase::Move).then_some(drag);
             }
@@ -483,12 +497,20 @@ impl Editor {
                     );
             }
         }
-        if let Some(Dragging {
-            held: Held::Box { from, to, .. },
-            moved: true,
-            ..
-        }) = &self.drag
-        {
+        let drawn = match &self.drag {
+            Some(Dragging {
+                held: Held::Box { from, to, .. },
+                moved: true,
+                ..
+            }) => Some([*from, *to]),
+            Some(Dragging {
+                held: Held::Draw(drawing),
+                moved: true,
+                ..
+            }) => Some(drawing.corners),
+            _ => None,
+        };
+        if let Some([from, to]) = drawn {
             marked = true;
             #[expect(clippy::cast_possible_truncation, reason = "window points")]
             let at = |x: f64, y: f64| {

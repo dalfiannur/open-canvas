@@ -80,6 +80,48 @@ impl History {
             return false;
         };
         siblings.insert(at + 1, copy);
+        self.added(shown, page, parent, id, measure);
+        true
+    }
+
+    /// Puts a new layer on top of what `parent` of a page holds, or of the page itself, as a
+    /// step that takes it out again, and lays out what that changes. [`Document::create`] makes
+    /// the layer.
+    ///
+    /// [`Document::create`]: crate::document::Document::create
+    pub fn append(
+        &mut self,
+        pages: &mut [Page],
+        page: usize,
+        parent: Option<u32>,
+        layer: Layer,
+        measure: &mut dyn Measure,
+    ) -> bool {
+        let Some(shown) = pages.get_mut(page) else {
+            return false;
+        };
+        let id = layer.id;
+        let siblings = match parent {
+            Some(parent) => shown.find_mut(parent).map(|parent| &mut parent.children),
+            None => Some(&mut shown.layers),
+        };
+        let Some(siblings) = siblings else {
+            return false;
+        };
+        siblings.push(layer);
+        self.added(shown, page, parent, id, measure);
+        true
+    }
+
+    /// Records the step that added the layer `id` to what `parent` holds.
+    fn added(
+        &mut self,
+        shown: &mut Page,
+        page: usize,
+        parent: Option<u32>,
+        id: u32,
+        measure: &mut dyn Measure,
+    ) {
         let follows = parent.map_or_else(Vec::new, |parent| {
             layout::reflow(&mut shown.layers, parent, None, measure)
         });
@@ -93,6 +135,5 @@ impl History {
             joined: false,
         });
         self.open = false;
-        true
     }
 }

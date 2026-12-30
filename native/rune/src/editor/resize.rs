@@ -92,12 +92,15 @@ impl Editor {
             tx.live_only();
             return;
         }
-        let cursor = self
-            .handle_at(pointer)
-            .zip(self.resizable())
-            .map_or(Cursor::Default, |(handle, (_, _, on_canvas))| {
-                cursor_of(handle, &on_canvas)
-            });
+        let cursor = if self.tool.is_some() {
+            Cursor::Crosshair
+        } else {
+            self.handle_at(pointer)
+                .zip(self.resizable())
+                .map_or(Cursor::Default, |(handle, (_, _, on_canvas))| {
+                    cursor_of(handle, &on_canvas)
+                })
+        };
         if cursor == self.cursor {
             tx.live_only();
         } else {

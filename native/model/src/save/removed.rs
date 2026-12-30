@@ -53,6 +53,16 @@ pub(super) fn with_records(fig: &FigDocument, records: &[Vec<u8>]) -> Result<Vec
 }
 
 impl Document {
+    /// Takes the file [`Document::restored`] gives as the one the document is opened from.
+    pub(crate) fn restore_file(&mut self) -> Result<(), SaveError> {
+        if let Some((fig, images)) = self.restored()? {
+            self.fig = fig;
+            self.images = images;
+            self.grown = true;
+        }
+        Ok(())
+    }
+
     /// The file with the records of the layers brought back since it left them out, to write the
     /// document's edits over; none where no layer is missing from it.
     pub(crate) fn restored(&mut self) -> Result<Option<(FigDocument, Images)>, SaveError> {

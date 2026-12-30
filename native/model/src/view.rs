@@ -192,6 +192,39 @@ pub fn hit_test(page: &Page, [x, y]: [f64; 2]) -> Option<u32> {
     walk(&page.layers, &Affine::IDENTITY, x, y)
 }
 
+/// The frame a layer made at a page point goes into: the deepest under it that can take one,
+/// which a group does not, nor an instance or what it holds.
+#[must_use]
+pub fn frame_at(page: &Page, [x, y]: [f64; 2]) -> Option<u32> {
+    fn walk(layers: &[Layer], parent: &Affine, x: f64, y: f64) -> Option<u32> {
+        for layer in layers.iter().rev() {
+            if !layer.visible || layer.kind == "Instance" {
+                continue;
+            }
+            let world = parent.then_after(&layer.transform);
+            let inside = world.inverse().is_some_and(|inverse| {
+                let (lx, ly) = inverse.apply(x, y);
+                (0.0..=layer.size[0]).contains(&lx) && (0.0..=layer.size[1]).contains(&ly)
+            });
+            if layer.clips && !inside {
+                continue;
+            }
+            if let Some(found) = walk(&layer.children, &world, x, y) {
+                return Some(found);
+            }
+            // A group is saved as a frame that fits its children.
+            if inside
+                && !layer.fits_children
+                && matches!(layer.kind.as_str(), "Frame" | "Symbol" | "Section")
+            {
+                return Some(layer.id);
+            }
+        }
+        None
+    }
+    walk(&page.layers, &Affine::IDENTITY, x, y)
+}
+
 /// Whether a drag from a page point takes the layer `selected` with it, where `hit` is what lies
 /// on top there: the point is inside the layer's box, and what is on top is the layer, something
 /// it holds, something that holds it, or nothing.

@@ -58,12 +58,20 @@ pub(super) struct Inspector {
     radius: NumberFieldState,
     weight: NumberFieldState,
     size: NumberFieldState,
-    characters: TextEdit,
+    pub(super) characters: TextEdit,
     /// The solid paint whose color picker is open, and the color it shows: a hue stays while
     /// the color passes through gray.
     picker: Option<(Paints, usize, Hsv)>,
     hex: TextEdit,
     alpha: NumberFieldState,
+}
+
+#[cfg(test)]
+impl Inspector {
+    /// The width the properties show.
+    pub(super) fn width_value(&self) -> Option<f64> {
+        self.width.value()
+    }
 }
 
 impl Editor {
@@ -72,10 +80,6 @@ impl Editor {
         let mut inspector = Inspector::default();
         if let Some(layer) = self.selected_layer() {
             inspector.name = TextEdit::new(layer.name.as_str());
-            inspector.x = NumberFieldState::new(Some(layer.transform.tx));
-            inspector.y = NumberFieldState::new(Some(layer.transform.ty));
-            inspector.width = NumberFieldState::new(Some(layer.size[0]));
-            inspector.height = NumberFieldState::new(Some(layer.size[1]));
             inspector.radius = NumberFieldState::new(Some(f64::from(layer.corner_radii[0])));
             inspector.weight = NumberFieldState::new(Some(f64::from(layer.stroke_weight)));
             if let Some(content) = &layer.text {
@@ -84,6 +88,20 @@ impl Editor {
             }
         }
         self.inspector = inspector;
+        self.inspect_geometry();
+    }
+
+    /// Fills the position and size fields again, leaving what is being typed in the others.
+    fn inspect_geometry(&mut self) {
+        let Some((position, size)) = self
+            .selected_layer()
+            .map(|layer| ([layer.transform.tx, layer.transform.ty], layer.size))
+        else {
+            return;
+        };
+        [self.inspector.x, self.inspector.y] = position.map(|at| NumberFieldState::new(Some(at)));
+        [self.inspector.width, self.inspector.height] =
+            size.map(|side| NumberFieldState::new(Some(side)));
     }
 
     /// Gives the selected layer a property's value and draws it again.
@@ -95,6 +113,10 @@ impl Editor {
             && self.record(id, &property)
         {
             self.refresh(id);
+            // A text takes the size of what it says, and layout may move it.
+            if matches!(property, Property::Characters(_) | Property::FontSize(_)) {
+                self.inspect_geometry();
+            }
         }
     }
 
@@ -391,6 +413,7 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                         editor.edit(|_| Property::Characters(characters));
                     })
                     .build(kit)
+                    .key(super::create::CHARACTERS)
                     .w(CONTENT),
             )
             .child(

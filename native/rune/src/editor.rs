@@ -10,6 +10,7 @@ mod hover;
 mod inspector;
 mod layers;
 mod leave;
+mod nudge;
 mod resize;
 mod save;
 #[cfg(test)]
@@ -81,6 +82,8 @@ pub struct Editor {
     hovered: Option<u32>,
     hover_outline: LiveShape,
     history: History,
+    /// Where the steps of the arrow key being held begin.
+    nudged: usize,
     /// Edited since it was opened or saved.
     unsaved: bool,
     /// What asked to leave the unsaved edits behind.
@@ -126,6 +129,7 @@ impl Editor {
             hovered: None,
             hover_outline: LiveShape::default(),
             history: History::default(),
+            nudged: 0,
             unsaved: false,
             leaving: None,
             space: false,
@@ -488,7 +492,7 @@ impl Editor {
                 Some(tool) => self.pick_tool(tool),
                 None => return false,
             },
-            _ => return false,
+            _ => return self.arrow_key(event, tx),
         }
         true
     }
@@ -550,7 +554,12 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
                 tx.blur();
                 return true;
             }
-            // Ahead of the tree, which would select its rows without saying so.
+            // Ahead of the tree, which would move among its rows and select them without saying
+            // so.
+            if editor.leaving.is_none() && tx.focus_within("layers") && editor.arrow_key(event, tx)
+            {
+                return true;
+            }
             let all = matches!(event.key, Key::Command('a'))
                 && !tx.text_focused()
                 && editor.leaving.is_none();

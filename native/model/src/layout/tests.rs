@@ -401,6 +401,28 @@ fn a_child_drops_on_an_empty_cell_or_trades_with_one_of_its_size() {
     assert_eq!(drop_cell(&pages[0], 2, [50.0, 35.0]), None);
     // Which starts no later than lets both its columns be.
     assert_eq!(drop_cell(&pages[0], 4, [150.0, 10.0]), None);
+
+    // By a step: onto the neighbor to trade, and nowhere past the edge or into the wide one.
+    assert_eq!(step_cell(&pages[0], 2, [1, 0]), Some([20, 11]));
+    assert_eq!(step_cell(&pages[0], 2, [-1, 0]), None);
+    assert_eq!(step_cell(&pages[0], 2, [0, 1]), None);
+    assert_eq!(step_cell(&pages[0], 4, [1, 0]), None);
+}
+
+#[test]
+fn a_step_in_a_stack_passes_the_next_layer_the_flow_places() {
+    let mut floating = layer(3, [0.0, 0.0], [10.0, 10.0]);
+    floating.place.absolute = true;
+    let mut held = children(&[[10.0, 10.0], [10.0, 10.0], [10.0, 10.0]]);
+    held[1] = floating;
+    let pages = framed([100.0, 10.0], Some(stack(Direction::Horizontal)), held);
+
+    assert_eq!(step_index(&pages[0], 2, true), Some(2));
+    assert_eq!(step_index(&pages[0], 4, false), Some(0));
+    assert_eq!(step_index(&pages[0], 2, false), None);
+    assert_eq!(step_index(&pages[0], 4, true), None);
+    // The one out of the flow has no turn to take.
+    assert_eq!(step_index(&pages[0], 3, true), None);
 }
 
 #[test]

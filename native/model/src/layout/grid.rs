@@ -265,15 +265,48 @@ pub fn drop_cell(page: &Page, id: u32, [x, y]: [f64; 2]) -> Option<[u64; 2]> {
         // A child across several tracks starts no later than lets them all be.
         at[axis] = found.min(tracks.len().saturating_sub(cell.span[axis]));
     }
+    enter(parent, stack, id, cell, at)
+}
+
+/// The cell beside the one a grid's child stands in, by a step of -1, 0, or 1 across and down, as
+/// the ids of its row and column. None past the grid's edge or where the child cannot go.
+#[must_use]
+pub fn step_cell(page: &Page, id: u32, step: [i8; 2]) -> Option<[u64; 2]> {
+    let parent = page.parent_of(id)?;
+    let stack = parent
+        .stack
+        .as_deref()
+        .filter(|stack| stack.direction == Direction::Grid)?;
+    let layer = page.layer(id)?;
+    let cell = layer.place.cell.filter(|_| !layer.place.absolute)?;
+    let covers = covered(stack, cell)?;
+    let tracks = [stack.columns.len(), stack.rows.len()];
+    let mut at = [0; 2];
+    for axis in 0..2 {
+        at[axis] = covers[axis]
+            .start
+            .checked_add_signed(isize::from(step[axis]))
+            .filter(|&start| start + cell.span[axis] <= tracks[axis])?;
+    }
+    enter(parent, stack, id, cell, at)
+}
+
+/// The cell at a column and row, as the ids of its row and column, if the child of `cell` can
+/// start there: in an empty place, or that of a child spanning as much, to trade with. None where
+/// the child is already there.
+fn enter(parent: &Layer, stack: &Stack, id: u32, cell: Cell, at: [usize; 2]) -> Option<[u64; 2]> {
     let target = [stack.rows[at[1]].id, stack.columns[at[0]].id];
     if target == [cell.row, cell.column] {
         return None;
     }
     let area = [at[0]..at[0] + cell.span[0], at[1]..at[1] + cell.span[1]];
     let overlap = |a: &Range<usize>, b: &Range<usize>| a.start < b.end && b.start < a.end;
-    let mut in_the_way = flow().filter(|(child, covers)| {
-        child.id != id && overlap(&covers[0], &area[0]) && overlap(&covers[1], &area[1])
-    });
+    let mut in_the_way = parent
+        .children
+        .iter()
+        .filter(|child| child.id != id && child.visible && !child.place.absolute)
+        .filter_map(|child| Some((child, covered(stack, child.place.cell?)?)))
+        .filter(|(_, covers)| overlap(&covers[0], &area[0]) && overlap(&covers[1], &area[1]));
     let free = match in_the_way.next() {
         None => true,
         Some((other, _)) => {

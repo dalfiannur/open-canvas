@@ -12,7 +12,7 @@ use crate::{
     history::Property,
 };
 
-pub use grid::drop_cell;
+pub use grid::{drop_cell, step_cell};
 pub(crate) use read::{fits_children, place_of, stack_of};
 
 /// Sizes and places closer than this to what a layer has are no change: layout computes in
@@ -263,6 +263,21 @@ pub fn drop_index(page: &Page, id: u32, [x, y]: [f64; 2]) -> Option<usize> {
         }
     }
     index
+}
+
+/// The turn among its siblings one step on from a layer's in a stack's flow, or one back: past
+/// the next shown layer the flow places. None at the end of the flow, and in a grid.
+#[must_use]
+pub fn step_index(page: &Page, id: u32, on: bool) -> Option<usize> {
+    flow_of(page, id).filter(|stack| stack.direction != Direction::Grid)?;
+    let siblings = &page.parent_of(id)?.children;
+    let at = siblings.iter().position(|child| child.id == id)?;
+    let placed = |&to: &usize| siblings[to].visible && !siblings[to].place.absolute;
+    if on {
+        (at + 1..siblings.len()).find(placed)
+    } else {
+        (0..at).rev().find(placed)
+    }
 }
 
 /// The size a text takes: at a width it wraps at, or at its own without one.

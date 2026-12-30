@@ -18,6 +18,7 @@ mod delete;
 mod grouping;
 mod hover;
 mod layout;
+mod nudge;
 mod paint;
 mod resize;
 mod saving;

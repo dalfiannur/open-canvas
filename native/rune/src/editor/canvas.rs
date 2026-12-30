@@ -100,6 +100,15 @@ pub(super) fn outline(shape: Shape, points: [[f32; 2]; 4], width: f32) -> Shape 
     shape.stroke_path_styled(&path.close(), width, &StrokeStyle::new(), SELECTION)
 }
 
+/// The layers among `ids` that can be put anywhere: not where a component or auto layout places
+/// them.
+pub(super) fn free_to_move(page: &Page, ids: &[u32]) -> Vec<u32> {
+    let free = |id: &u32| {
+        page.layer(*id).is_some_and(|layer| !layer.in_instance) && flow_of(page, *id).is_none()
+    };
+    ids.iter().copied().filter(free).collect()
+}
+
 impl Editor {
     /// Builds the page again at the resolution its paints are rasterized at.
     pub(super) fn rebuild(&mut self) {
@@ -289,16 +298,7 @@ impl Editor {
         let Some(page) = document.pages.get(shown) else {
             return;
         };
-        // What a component or auto layout places stays where it is.
-        let free: Vec<u32> = self
-            .selection
-            .iter()
-            .copied()
-            .filter(|&id| {
-                page.layer(id).is_some_and(|layer| !layer.in_instance)
-                    && flow_of(page, id).is_none()
-            })
-            .collect();
+        let free = free_to_move(page, &self.selection);
         if free.is_empty() {
             self.notice = Some("Layers that auto layout places are moved one at a time".into());
             return;

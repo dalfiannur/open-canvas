@@ -10,7 +10,8 @@ cd native/rune
 cargo run --release -- design.fig
 ```
 
-Without an argument, open a file with `Ctrl+O` or drop one on the window. Building needs the
+Without an argument, open a file with `Ctrl+O` or drop one on the window. On Linux the Open and
+Save as dialogs are the desktop's own, through `xdg-desktop-portal`. Building needs the
 system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 
 > [!WARNING]

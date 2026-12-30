@@ -205,7 +205,7 @@ fn escape_and_v_put_the_tool_away() {
     let mut rt = opened();
     let id = layer_id(&rt.state, HEADLINE);
     let at = middle_of(&rt, id);
-    click(&mut rt, at);
+    reach(&mut rt, at);
 
     tool(&mut rt, "r");
     press(&mut rt, Key::Escape);
@@ -214,6 +214,6 @@ fn escape_and_v_put_the_tool_away() {
     assert_eq!(rt.state.selection, [id]);
     tool(&mut rt, "o");
     tool(&mut rt, "v");
-    click(&mut rt, at);
+    reach(&mut rt, at);
     assert!(!rt.state.unsaved);
 }

@@ -192,6 +192,72 @@ pub fn hit_test(page: &Page, [x, y]: [f64; 2]) -> Option<u32> {
     walk(&page.layers, &Affine::IDENTITY, x, y)
 }
 
+/// The layer `id` and what holds it, the page's own layer first.
+fn path_to(layers: &[Layer], id: u32) -> Option<Vec<&Layer>> {
+    for layer in layers {
+        if layer.id == id {
+            return Some(vec![layer]);
+        }
+        if let Some(mut path) = path_to(&layer.children, id) {
+            path.insert(0, layer);
+            return Some(path);
+        }
+    }
+    None
+}
+
+/// How many of a path's first layers a click goes through to what they hold: a frame or
+/// component of the page, and sections.
+fn seen_through(path: &[&Layer]) -> usize {
+    path.iter()
+        .enumerate()
+        .take(path.len().saturating_sub(1))
+        .take_while(|&(depth, layer)| {
+            layer.kind == "Section"
+                || (depth == 0
+                    && !layer.fits_children
+                    && matches!(layer.kind.as_str(), "Frame" | "Symbol"))
+        })
+        .count()
+}
+
+/// What a click selects where `hit` lies on top, with `selection` as it is: a selected layer
+/// that holds it, or else what holds it beside one, or else the outermost layer a click does not
+/// see through.
+#[must_use]
+pub fn click_target(page: &Page, hit: u32, selection: &[u32]) -> u32 {
+    let Some(path) = path_to(&page.layers, hit) else {
+        return hit;
+    };
+    let through = seen_through(&path);
+    let reachable = &path[through..];
+    if let Some(selected) = reachable.iter().find(|layer| selection.contains(&layer.id)) {
+        return selected.id;
+    }
+    // The innermost layer on the way that holds something selected shows its children.
+    let entered = path
+        .iter()
+        .enumerate()
+        .rev()
+        .skip(1)
+        .find(|(_, layer)| {
+            selection
+                .iter()
+                .any(|&id| id != layer.id && layer.find(id).is_some())
+        })
+        .map(|(depth, _)| depth + 1);
+    path[entered.unwrap_or(through).max(through)].id
+}
+
+/// What a second click selects: the layer one step further in from `selected` towards `hit`.
+/// None where `selected` is `hit` itself or does not hold it.
+#[must_use]
+pub fn deeper(page: &Page, hit: u32, selected: u32) -> Option<u32> {
+    let path = path_to(&page.layers, hit)?;
+    let at = path.iter().position(|layer| layer.id == selected)?;
+    path.get(at + 1).map(|layer| layer.id)
+}
+
 /// The frame a layer made at a page point goes into: the deepest under it that can take one,
 /// which a group does not, nor an instance or what it holds.
 #[must_use]

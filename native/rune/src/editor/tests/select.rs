@@ -44,11 +44,14 @@ fn hold(rt: &mut Runtime<Editor>, mods: Mods) {
     rt.physical_input(PhysicalInput::Modifiers(mods));
 }
 
+/// Adds or takes out the layer on top at a point, however deep it is.
 fn shift_click(rt: &mut Runtime<Editor>, at: [f32; 2]) {
     hold(
         rt,
         Mods {
             shift: true,
+            cmd: true,
+            ctrl: true,
             ..Mods::NONE
         },
     );
@@ -80,7 +83,7 @@ fn shift_click_adds_layers_to_the_selection_and_takes_them_out() {
     let at_a = middle_of(&rt, a);
     let at_b = middle_of(&rt, b);
 
-    click(&mut rt, at_a);
+    reach(&mut rt, at_a);
     shift_click(&mut rt, at_b);
     assert_eq!(rt.state.selection, [a, b]);
     assert!(rt.state.tree.is_selected(&a.to_string()));

@@ -8,7 +8,7 @@ fn delete_takes_the_selection_out_and_undo_and_redo_bring_it_back_and_again() {
     let id = layer_id(&rt.state, HEADLINE);
     look_at(&mut rt, id);
     let at = middle_of(&rt, id);
-    click(&mut rt, at);
+    reach(&mut rt, at);
     assert_eq!(rt.state.selected(), Some(id));
 
     press(&mut rt, Key::Delete);

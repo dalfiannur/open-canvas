@@ -53,17 +53,20 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   turn pointed at, in a grid an empty cell, and in a full grid it stays where drawn. A new text is
   typed where it stands, and a clicked one takes the size of its characters. `V` or `Escape` puts
   the tool away.
-- Types a text on the canvas after a double click, or `Enter` with it selected: a field set in the
-  text's font stands in its place, with the layout following each key. `Enter` breaks a line;
+- Types a text on the canvas after a double click on it once selected, or `Enter`: a field set in
+  the text's font stands in its place, with the layout following each key. `Enter` breaks a line;
   `Escape`, `Ctrl+Enter`, or a press elsewhere leaves it. A text left empty is deleted, and one
   undo takes back what was typed in one go.
 - Selects several layers with `Shift` and click, with `Ctrl` or `Shift` in the tree, or with a box
   dragged from empty canvas or the bare part of a frame of the page, which takes what it crosses.
   `Ctrl+A` takes every layer beside the selected one. Several are moved, deleted, and duplicated
   at once, as one undo step; those auto layout places are moved one at a time.
-- Selects by click and moves a layer by dragging it; `Escape` clears the selection. A drag from
-  inside the selected layer moves it, whatever of its own lies under the pointer, so one picked in
-  the tree moves from anywhere in it; a click there still picks the layer under the pointer.
+- Selects by click a level at a time, as Figma does: what the page's frames, components, and
+  sections hold, then with each double click one level further into it, and beside a selected layer
+  at its own level. `Ctrl` and click takes the layer on top, however deep it is. `Escape` clears the
+  selection.
+- Moves a layer by dragging it. A drag from inside the selected layer moves it, whatever of its own
+  lies under the pointer, so one picked in the tree moves from anywhere in it.
 - Resizes the selected layer by the corners and sides of its box, with `Shift` keeping its
   proportions and `Alt` its middle. A frame's children follow their constraints and auto layout, a
   group's scale with it, and vectors are drawn at the new size. What the file only holds drawn

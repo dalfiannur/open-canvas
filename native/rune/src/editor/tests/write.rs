@@ -18,6 +18,8 @@ fn characters(rt: &Runtime<Editor>, id: u32) -> String {
 fn word(rt: &mut Runtime<Editor>) -> (u32, [f32; 2]) {
     let id = layer_id(&rt.state, HEADLINE);
     look_at(rt, id);
+    rt.state.choose(vec![id]);
+    settle(rt);
     (id, middle_of(rt, id))
 }
 

@@ -55,7 +55,7 @@ fn a_drag_in_auto_layout_changes_the_layers_turn_and_not_its_place_alone() {
     look_at(&mut rt, id);
     let from = middle_of(&rt, id);
     let to = middle_of(&rt, *before.last().unwrap());
-    drag(&mut rt, from, [to[0] - from[0] + 8.0, 0.0]);
+    commanding(&mut rt, |rt| drag(rt, from, [to[0] - from[0] + 8.0, 0.0]));
 
     let after = order(&rt.state, parent);
     assert_eq!(after.last(), Some(&id), "{before:?} {after:?}");
@@ -69,7 +69,7 @@ fn a_drag_in_auto_layout_changes_the_layers_turn_and_not_its_place_alone() {
 }
 
 #[test]
-fn a_selected_layer_is_dragged_by_its_content_and_a_click_still_picks_what_is_under() {
+fn a_selected_layer_is_dragged_by_its_content_and_a_click_there_keeps_it() {
     let mut rt = opened();
     let page = rt.state.current_page().unwrap();
     let under = |layer: &Layer| {
@@ -104,8 +104,12 @@ fn a_selected_layer_is_dragged_by_its_content_and_a_click_still_picks_what_is_un
     assert_eq!(rt.state.selected(), Some(id));
     assert_near(position(&rt.state, content), inner);
 
+    rt.frame(2.0);
     let at = middle_of(&rt, id);
     click(&mut rt, at);
+    assert_eq!(rt.state.selected(), Some(id));
+    // The command key reaches through it.
+    reach(&mut rt, at);
     assert_eq!(rt.state.selected(), Some(content));
     assert!(rt.state.tree.is_selected(&content.to_string()));
 }

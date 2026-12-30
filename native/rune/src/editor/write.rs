@@ -1,6 +1,6 @@
 //! Typing a text on the canvas: a field over the layer, set as its text is, in place of it.
 
-use open_pencil_native_model::{history::Property, text::Align as TextAlign};
+use open_pencil_native_model::{history::Property, text::Align as TextAlign, view::deeper};
 use rune::{Align, El, TextEdit, Tx, text_input};
 
 use super::{Editor, layers};
@@ -32,29 +32,34 @@ impl Editor {
         tx.focus_when_shown(FIELD, false);
     }
 
-    /// What a press at a canvas point means for typing: one on the text being written is its
-    /// field's, one elsewhere leaves it, and a second one on a text types it. True where that is
-    /// all the press does.
-    pub(super) fn write_press(&mut self, hit: Option<u32>, clicks: u32, tx: &mut Tx) -> bool {
+    /// What a press at a canvas point does before it takes hold of anything. One on the text
+    /// being written is its field's, and one elsewhere leaves it. A second one goes a level
+    /// further into the selected layer, or types the selected text. True where that is all the
+    /// press does.
+    pub(super) fn press_twice(&mut self, hit: Option<u32>, clicks: u32, tx: &mut Tx) -> bool {
         if self.writing.is_some() {
             if hit == self.writing {
                 return true;
             }
             self.stop_writing();
         }
-        let text = hit.filter(|&id| {
-            clicks > 1
-                && self.tool.is_none()
-                && self
-                    .current_page()
-                    .and_then(|page| page.layer(id))
-                    .is_some_and(|layer| layer.text.is_some())
-        });
-        if let Some(id) = text {
-            self.drag = None;
-            self.write(id, tx);
+        let Some(hit) = hit.filter(|_| clicks > 1 && self.tool.is_none()) else {
+            return false;
+        };
+        let (Some(page), Some(selected)) = (self.current_page(), self.selected()) else {
+            return false;
+        };
+        if let Some(next) = deeper(page, hit, selected) {
+            self.select(Some(next));
+            layers::follow(&mut self.tree, &self.selection, tx);
+            return false;
         }
-        text.is_some()
+        let text = selected == hit && page.layer(hit).is_some_and(|layer| layer.text.is_some());
+        if text {
+            self.drag = None;
+            self.write(hit, tx);
+        }
+        text
     }
 
     /// Leaves the text being written as it is, and takes out one that was left empty where it

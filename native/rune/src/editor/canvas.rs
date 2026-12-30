@@ -4,12 +4,14 @@
 use open_pencil_native_model::{
     history::Property,
     layout::{Direction, drop_cell, drop_index, flow_of},
-    view::{View, corners, drags_selection, hit_test, marquee, outermost, page_bounds},
+    view::{View, corners, page_bounds},
 };
 use rune::{
     Color, Drag, El, MagnifyEvent, Phase, PointerButton, Shape, StrokeStyle, Tx, WheelEvent,
     canvas, el,
 };
+
+mod press;
 
 use super::{Editor, create::Drawing, layers, resize::Grip};
 use crate::scene::{Scene, TextMeasure};
@@ -171,7 +173,7 @@ impl Editor {
                     // Keys go to the canvas again, not to the field or tree used last.
                     tx.blur();
                 }
-                if !panning && self.write_press(hit, gesture.clicks, tx) {
+                if !panning && self.press_twice(hit, gesture.clicks, tx) {
                     return;
                 }
                 let grip = self.grip(pointer).zip(self.selected());
@@ -241,124 +243,6 @@ impl Editor {
                 }
                 self.drag = (gesture.phase == Phase::Move).then_some(drag);
             }
-        }
-    }
-
-    /// What a press at a canvas point takes hold of, and what it selects if it stays put.
-    ///
-    /// The selection is taken from anywhere inside one of its layers, so that one covered by its
-    /// own content still moves. Off every layer, or on the bare part of a frame of the page that
-    /// is not selected, a drag draws a box that selects. Elsewhere a press selects what is under
-    /// the pointer and takes that; with `Shift` it adds it to the selection, or takes it out.
-    fn press(&mut self, pointer: [f32; 2], tx: &mut Tx) -> (Held, Option<Click>) {
-        let point = self.view.to_page(pointer);
-        let shift = tx.mods().shift;
-        let Some(page) = self.current_page() else {
-            return (Held::Nothing, None);
-        };
-        let hit = hit_test(page, point);
-        let inside = self
-            .selection
-            .iter()
-            .any(|&selected| drags_selection(page, selected, hit, point));
-        if inside && !shift {
-            let click = hit.filter(|&hit| self.selection != [hit]);
-            return (Held::Layers, click.map(|hit| Click::Select(Some(hit))));
-        }
-        let bare = hit.is_none_or(|hit| {
-            !self.selection.contains(&hit)
-                && page.layers.iter().any(|layer| {
-                    layer.id == hit && !layer.fits_children && !layer.children.is_empty()
-                })
-        });
-        if bare {
-            let kept = if shift {
-                self.selection.clone()
-            } else {
-                self.pick(None, tx);
-                Vec::new()
-            };
-            let click = match (shift, hit) {
-                (true, hit) => hit.map(Click::Toggle),
-                (false, hit) => Some(Click::Select(hit)),
-            };
-            let held = Held::Box {
-                from: point,
-                to: point,
-                within: hit,
-                kept,
-            };
-            (held, click)
-        } else if let Some(hit) = hit.filter(|_| shift) {
-            self.toggle(hit, tx);
-            let held = if self.selection.contains(&hit) {
-                Held::Layers
-            } else {
-                Held::Nothing
-            };
-            (held, None)
-        } else {
-            self.pick(hit, tx);
-            (Held::Layers, None)
-        }
-    }
-
-    /// What is on top at a canvas point.
-    fn hit(&self, pointer: [f32; 2]) -> Option<u32> {
-        hit_test(self.current_page()?, self.view.to_page(pointer))
-    }
-
-    /// Selects a layer from the canvas, and shows it in the tree.
-    fn pick(&mut self, id: Option<u32>, tx: &mut Tx) {
-        self.select(id);
-        layers::follow(&mut self.tree, &self.selection, tx);
-    }
-
-    /// Takes the selected layer that is `id` or holds it out of the selection, or else adds `id`
-    /// to it, in place of what it holds.
-    fn toggle(&mut self, id: u32, tx: &mut Tx) {
-        let Some(page) = self.current_page() else {
-            return;
-        };
-        let holds = |holder: u32, id: u32| {
-            page.layer(holder)
-                .is_some_and(|layer| layer.find(id).is_some())
-        };
-        let mut selection = self.selection.clone();
-        if let Some(at) = selection.iter().position(|&held| holds(held, id)) {
-            selection.remove(at);
-        } else {
-            selection.retain(|&held| !holds(id, held));
-            selection.push(id);
-        }
-        self.choose(selection);
-        layers::follow(&mut self.tree, &self.selection, tx);
-    }
-
-    /// Selects what a box between two page points crosses, besides `kept`.
-    fn take_within(
-        &mut self,
-        from: [f64; 2],
-        to: [f64; 2],
-        within: Option<u32>,
-        kept: &[u32],
-        tx: &mut Tx,
-    ) {
-        let Some(page) = self.current_page() else {
-            return;
-        };
-        let area = [
-            from[0].min(to[0]),
-            from[1].min(to[1]),
-            from[0].max(to[0]),
-            from[1].max(to[1]),
-        ];
-        let mut ids = kept.to_vec();
-        ids.extend(marquee(page, area, within));
-        let ids = outermost(page, &ids);
-        if ids != self.selection {
-            self.choose(ids);
-            layers::follow(&mut self.tree, &self.selection, tx);
         }
     }
 

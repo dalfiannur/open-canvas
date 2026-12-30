@@ -33,6 +33,8 @@ pub enum Refusal {
     PlacesItself(String),
     /// A grid has no empty cell for what would go into it.
     GridFull(String),
+    /// Only a group, a frame, or a section that holds layers is ungrouped.
+    NotGrouped(String),
     /// The file could not be read or written.
     Failed(String),
 }
@@ -72,6 +74,10 @@ impl fmt::Display for Refusal {
             Self::PlacesItself(name) => write!(
                 f,
                 "\u{201c}{name}\u{201d} has an instance of the component it would go into"
+            ),
+            Self::NotGrouped(name) => write!(
+                f,
+                "\u{201c}{name}\u{201d} cannot be ungrouped: a group, frame, or section with layers can"
             ),
             Self::GridFull(name) => {
                 write!(f, "The grid \u{201c}{name}\u{201d} has no empty cell")

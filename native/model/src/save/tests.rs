@@ -320,5 +320,6 @@ fn the_saved_message_states_its_size() {
 
 mod created;
 mod duplicated;
+mod grouped;
 mod moved;
 mod removed;

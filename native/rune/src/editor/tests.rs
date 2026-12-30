@@ -12,6 +12,7 @@ use crate::{WINDOW, app};
 
 mod create;
 mod delete;
+mod grouping;
 mod layout;
 mod resize;
 mod select;

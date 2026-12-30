@@ -4,6 +4,7 @@
 mod bars;
 mod canvas;
 mod create;
+mod grouping;
 mod inspector;
 mod layers;
 mod leave;
@@ -438,6 +439,8 @@ impl Editor {
             Key::Command('s') => self.save(),
             Key::Command('z' | 'Z') if event.mods.shift => self.travel(History::redo, tx),
             Key::Command('d') => self.duplicate(tx),
+            Key::Command('g' | 'G') if event.mods.shift => self.ungroup(tx),
+            Key::Command('g') => self.group(tx),
             Key::Command('y') => self.travel(History::redo, tx),
             Key::Command('z') => self.travel(History::undo, tx),
             Key::Command('=' | '+') => self.zoom_about_center(ZOOM_STEP),

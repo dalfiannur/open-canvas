@@ -27,6 +27,7 @@ impl History {
             first.follows.push((step.layer, step.value));
             first.follows.extend(step.follows);
             first.also.push(step.layer);
+            first.also.extend(step.also);
         }
         first.joined = true;
         self.open = replaceable;

@@ -94,12 +94,7 @@ impl Document {
             }
             entering += 1;
             for side in [from, into].into_iter().flatten() {
-                if side.kind == "BooleanOperation" {
-                    return Err(Refusal::BooleanOperation(side.name.clone()));
-                }
-                if self.variants(side) {
-                    return Err(Refusal::ComponentSet(side.name.clone()));
-                }
+                self.keeps_layers(side)?;
             }
             if layer.kind == "Section" && into.is_some_and(|into| into.kind != "Section") {
                 return Err(Refusal::SectionInFrame);
@@ -114,6 +109,19 @@ impl Document {
             return Err(Refusal::GridFull(into.name.clone()));
         }
         Ok(())
+    }
+
+    /// Refuses a parent whose layers cannot change.
+    pub(crate) fn keeps_layers(&self, layer: &Layer) -> Result<(), Refusal> {
+        if layer.in_instance || layer.kind == "Instance" {
+            Err(Refusal::InsideInstance)
+        } else if layer.kind == "BooleanOperation" {
+            Err(Refusal::BooleanOperation(layer.name.clone()))
+        } else if self.variants(layer) {
+            Err(Refusal::ComponentSet(layer.name.clone()))
+        } else {
+            Ok(())
+        }
     }
 
     /// Whether a layer is a component set, whose variants its components are.

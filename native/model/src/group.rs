@@ -1,0 +1,136 @@
+//! What grouping layers takes: the group, made in the file, and where it goes. And which layers
+//! can be ungrouped.
+
+use crate::{
+    create::NewLayer,
+    document::{Document, Layer, Page},
+    remove::Refusal,
+    view::corners,
+};
+
+/// A group ready to take its layers.
+#[derive(Debug)]
+pub struct Grouping {
+    pub(crate) group: Layer,
+    /// Where it goes: into this layer or the page, under this sibling or on top.
+    pub(crate) parent: Option<u32>,
+    pub(crate) before: Option<u32>,
+    /// The layers it takes, in the order the page has them.
+    pub(crate) layers: Vec<u32>,
+}
+
+impl Grouping {
+    #[must_use]
+    pub fn id(&self) -> u32 {
+        self.group.id
+    }
+}
+
+impl Document {
+    /// A group for layers of a page, none held by another, which [`History::group`] puts them
+    /// into. It goes where the topmost of them is, and holds their boxes.
+    ///
+    /// # Errors
+    /// Why they cannot be grouped.
+    ///
+    /// [`History::group`]: crate::history::History::group
+    pub fn group(&mut self, page: usize, ids: &[u32]) -> Result<Grouping, Refusal> {
+        let missing = || Refusal::Failed("there is no such layer".into());
+        let shown = self.pages.get(page).ok_or_else(missing)?;
+        let layers = in_order(shown, ids);
+        let &top = layers.last().ok_or_else(missing)?;
+        let holder = shown.parent_of(top);
+        let parent = holder.map(|holder| holder.id);
+        // As a move into the group's parent, which the layers not there make; the group then
+        // takes one cell of a grid, not one for each.
+        match self.movable(page, &layers, parent) {
+            Ok(()) | Err(Refusal::GridFull(_)) => {}
+            Err(refusal) => return Err(refusal),
+        }
+        if let Some(holder) = holder {
+            self.keeps_layers(holder)?;
+        }
+        let (top, _) = shown.with_world(top).ok_or_else(missing)?;
+        let place = top.place;
+        let siblings = holder.map_or(&shown.layers, |holder| &holder.children);
+        let before = siblings
+            .iter()
+            .skip_while(|layer| layer.id != top.id)
+            .find(|layer| !layers.contains(&layer.id))
+            .map(|layer| layer.id);
+        let [left, upper, right, lower] = bounds(shown, parent, &layers).ok_or_else(missing)?;
+        // Where the topmost stands in its parent's layout, the group does.
+        let group = self.create_standing(
+            page,
+            parent,
+            NewLayer::Group,
+            [left, upper],
+            Some([right - left, lower - upper]),
+            Some(place),
+            &mut crate::layout::Unmeasured,
+        )?;
+        Ok(Grouping {
+            group,
+            parent,
+            before,
+            layers,
+        })
+    }
+
+    /// Whether a layer of a page is a group, a frame, or a section whose layers can be put in
+    /// its place.
+    ///
+    /// # Errors
+    /// Why it cannot be ungrouped.
+    pub fn ungroupable(&self, page: usize, id: u32) -> Result<(), Refusal> {
+        let missing = || Refusal::Failed("there is no such layer".into());
+        let shown = self.pages.get(page).ok_or_else(missing)?;
+        let layer = shown.layer(id).ok_or_else(missing)?;
+        if layer.in_instance {
+            return Err(Refusal::InsideInstance);
+        }
+        if !matches!(layer.kind.as_str(), "Frame" | "Section") || layer.children.is_empty() {
+            return Err(Refusal::NotGrouped(layer.name.clone()));
+        }
+        self.keeps_layers(layer)?;
+        let held: Vec<u32> = layer.children.iter().map(|child| child.id).collect();
+        let parent = shown.parent_of(id).map(|parent| parent.id);
+        self.movable(page, &held, parent)
+    }
+}
+
+/// The layers of `ids` as the page has them, those under before those over.
+fn in_order(page: &Page, ids: &[u32]) -> Vec<u32> {
+    fn walk(layers: &[Layer], ids: &[u32], found: &mut Vec<u32>) {
+        for layer in layers {
+            if ids.contains(&layer.id) {
+                found.push(layer.id);
+            }
+            walk(&layer.children, ids, found);
+        }
+    }
+    let mut found = Vec::with_capacity(ids.len());
+    walk(&page.layers, ids, &mut found);
+    found
+}
+
+/// The box around the layers, `[left, top, right, bottom]` in the space of `parent`.
+fn bounds(page: &Page, parent: Option<u32>, ids: &[u32]) -> Option<[f64; 4]> {
+    let into = match parent {
+        Some(parent) => page.with_world(parent)?.1.inverse()?,
+        None => crate::document::Affine::IDENTITY,
+    };
+    let mut found = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
+    for &id in ids {
+        let (layer, world) = page.with_world(id)?;
+        for (x, y) in corners(layer, &into.then_after(&world)) {
+            found = [
+                found[0].min(x),
+                found[1].min(y),
+                found[2].max(x),
+                found[3].max(y),
+            ];
+        }
+    }
+    (found[0] <= found[2]).then_some(found)
+}

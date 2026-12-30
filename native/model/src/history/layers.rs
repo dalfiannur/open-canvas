@@ -196,7 +196,12 @@ impl History {
 
 /// Where the layer `id` stands once put into `parent` under `before`; none where it is there
 /// already or cannot be.
-fn destination(page: &Page, id: u32, parent: Option<u32>, before: Option<u32>) -> Option<Move> {
+pub(super) fn destination(
+    page: &Page,
+    id: u32,
+    parent: Option<u32>,
+    before: Option<u32>,
+) -> Option<Move> {
     let (layer, world) = page.with_world(id)?;
     let from = page.parent_of(id);
     let (into, turned) = match parent {

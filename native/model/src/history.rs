@@ -2,6 +2,7 @@
 //! auto layout changes to follow it.
 
 mod differences;
+mod grouping;
 mod layers;
 mod together;
 

@@ -50,7 +50,7 @@ impl Document {
         fields.set("phase", choice(&fields, "phase", "CREATED")?)?;
         fields.set("parentIndex", place)?;
         let ty = match new.kind {
-            NewLayer::Frame => "FRAME",
+            NewLayer::Frame | NewLayer::Group => "FRAME",
             NewLayer::Rectangle => "ROUNDED_RECTANGLE",
             NewLayer::Ellipse => "ELLIPSE",
             NewLayer::Text => "TEXT",
@@ -65,18 +65,22 @@ impl Document {
         fields.set("strokeWeight", floats(&[1.0]))?;
         fields.set("strokeAlign", choice(&fields, "strokeAlign", "INSIDE")?)?;
         fields.set("strokeJoin", choice(&fields, "strokeJoin", "MITER")?)?;
+        // A group paints nothing of its own.
         let shade = match new.kind {
-            NewLayer::Frame => 1.0,
-            NewLayer::Rectangle | NewLayer::Ellipse => 217.0 / 255.0,
-            NewLayer::Text => 0.0,
+            NewLayer::Frame => Some(1.0),
+            NewLayer::Rectangle | NewLayer::Ellipse => Some(217.0 / 255.0),
+            NewLayer::Text => Some(0.0),
+            NewLayer::Group => None,
         };
-        let mut paint = fields.blank("fillPaints")?;
-        paint.set("type", choice(&paint, "type", "SOLID")?)?;
-        paint.set("color", floats(&[shade, shade, shade, 1.0]))?;
-        paint.set("opacity", floats(&[1.0]))?;
-        paint.set("visible", boolean(true))?;
-        paint.set("blendMode", choice(&paint, "blendMode", "NORMAL")?)?;
-        fields.set_list("fillPaints", &[paint])?;
+        if let Some(shade) = shade {
+            let mut paint = fields.blank("fillPaints")?;
+            paint.set("type", choice(&paint, "type", "SOLID")?)?;
+            paint.set("color", floats(&[shade, shade, shade, 1.0]))?;
+            paint.set("opacity", floats(&[1.0]))?;
+            paint.set("visible", boolean(true))?;
+            paint.set("blendMode", choice(&paint, "blendMode", "NORMAL")?)?;
+            fields.set_list("fillPaints", &[paint])?;
+        }
         if let Some([row, column]) = new.cell {
             fields.set("gridRowAnchor", guid_bytes(row))?;
             fields.set("gridColumnAnchor", guid_bytes(column))?;
@@ -88,6 +92,11 @@ impl Document {
         match new.kind {
             // A frame clips what it holds.
             NewLayer::Frame => fields.set("frameMaskDisabled", boolean(false))?,
+            // As Figma writes a group, which does not clip.
+            NewLayer::Group => {
+                fields.set("frameMaskDisabled", boolean(false))?;
+                fields.set("resizeToFit", boolean(true))?;
+            }
             NewLayer::Text => text(&mut fields, new)?,
             NewLayer::Rectangle | NewLayer::Ellipse => {}
         }

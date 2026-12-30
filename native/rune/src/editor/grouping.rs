@@ -1,0 +1,77 @@
+//! Grouping the selected layers, and ungrouping them.
+
+use rune::Tx;
+
+use super::{Editor, layers};
+use crate::scene::TextMeasure;
+
+impl Editor {
+    /// Groups the selected layers and selects the group, or says why it cannot.
+    pub(super) fn group(&mut self, tx: &mut Tx) {
+        self.stop_writing();
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        if self.selection.is_empty() {
+            return;
+        }
+        let grouping = match document.group(self.page, &self.selection) {
+            Ok(grouping) => grouping,
+            Err(refusal) => {
+                self.notice = Some(refusal.to_string());
+                return;
+            }
+        };
+        let id = grouping.id();
+        self.history.seal();
+        let mut measure = TextMeasure {
+            fonts: &self.web_fonts,
+        };
+        if !self
+            .history
+            .group(&mut document.pages, self.page, grouping, &mut measure)
+        {
+            return;
+        }
+        self.restructure();
+        self.choose(vec![id]);
+        layers::follow(&mut self.tree, &self.selection, tx);
+    }
+
+    /// Puts what the selected groups, frames, and sections hold in their places, as one step,
+    /// and selects it; says why where one cannot be.
+    pub(super) fn ungroup(&mut self, tx: &mut Tx) {
+        self.stop_writing();
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        self.history.seal();
+        let mark = self.history.mark();
+        let mut measure = TextMeasure {
+            fonts: &self.web_fonts,
+        };
+        let mut selected = Vec::new();
+        let mut refused = None;
+        for &id in &self.selection {
+            match document.ungroupable(self.page, id) {
+                Ok(()) => selected.extend(self.history.ungroup(
+                    &mut document.pages,
+                    self.page,
+                    id,
+                    &mut measure,
+                )),
+                Err(refusal) => {
+                    refused = Some(refusal);
+                    selected.push(id);
+                }
+            }
+        }
+        if self.history.mark() > mark {
+            self.history.join(mark, false);
+            self.restructure();
+            self.choose(selected);
+            layers::follow(&mut self.tree, &self.selection, tx);
+        }
+        self.notice = refused.map(|refusal| refusal.to_string());
+    }
+}

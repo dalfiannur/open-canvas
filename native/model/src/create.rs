@@ -3,7 +3,7 @@
 use crate::{
     document::{Document, Layer, Page, read_layers},
     duplicate::{free_cell, placed},
-    layout::{Direction, Measure},
+    layout::{Direction, Measure, Place},
     remove::Refusal,
     save::NewRecord,
 };
@@ -20,6 +20,8 @@ pub enum NewLayer {
     Rectangle,
     Ellipse,
     Text,
+    /// A frame sized to what it holds, made by grouping layers.
+    Group,
 }
 
 impl NewLayer {
@@ -30,6 +32,7 @@ impl NewLayer {
             Self::Rectangle => "Rectangle",
             Self::Ellipse => "Ellipse",
             Self::Text => "Text",
+            Self::Group => "Group",
         }
     }
 }
@@ -51,12 +54,28 @@ impl Document {
         size: Option<[f64; 2]>,
         measure: &mut dyn Measure,
     ) -> Result<Layer, Refusal> {
+        self.create_standing(page, parent, kind, origin, size, None, measure)
+    }
+
+    /// [`Document::create`], standing in the parent's layout as `standing` does rather than in
+    /// a place of its own.
+    #[expect(clippy::too_many_arguments, reason = "what a new record is made of")]
+    pub(crate) fn create_standing(
+        &mut self,
+        page: usize,
+        parent: Option<u32>,
+        kind: NewLayer,
+        origin: [f64; 2],
+        size: Option<[f64; 2]>,
+        standing: Option<Place>,
+        measure: &mut dyn Measure,
+    ) -> Result<Layer, Refusal> {
         let failed = |error: &dyn std::fmt::Display| Refusal::Failed(error.to_string());
         let missing = || Refusal::Failed("there is no such layer".into());
         // A parent an undo brought back since a save is not in the file yet.
         self.restore_file().map_err(|error| failed(&error))?;
         let shown = self.pages.get(page).ok_or_else(missing)?;
-        let (record, cell, full) = match parent {
+        let (record, cell, absolute) = match parent {
             Some(id) => {
                 let holder = shown.layer(id).ok_or_else(missing)?;
                 if holder.in_instance || holder.kind == "Instance" {
@@ -67,11 +86,15 @@ impl Document {
                     .as_deref()
                     .filter(|stack| stack.direction == Direction::Grid);
                 let cell = grid.and_then(|stack| free_cell(holder, stack, &[]));
-                (
-                    self.fig.index.find(holder.guid),
-                    cell,
-                    grid.is_some() && cell.is_none(),
-                )
+                let full = grid.is_some() && cell.is_none();
+                let (cell, absolute) = match standing {
+                    Some(place) => (
+                        place.cell.map(|cell| [cell.row, cell.column]),
+                        holder.stack.is_some() && place.absolute,
+                    ),
+                    None => (cell, full),
+                };
+                (self.fig.index.find(holder.guid), cell, absolute)
             }
             None => (self.fig.index.pages.get(page).copied(), None, false),
         };
@@ -91,7 +114,7 @@ impl Document {
                     size: size.unwrap_or(if auto_size { TEXT_SIZE } else { SIZE }),
                     auto_size,
                     cell,
-                    absolute: full,
+                    absolute,
                 },
             )
             .map_err(|error| failed(&error))?;

@@ -94,6 +94,9 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   leave or enter instances, boolean operations, or component sets, a component goes into no other
   component nor a layer into a component it has an instance of, a section stays on the page or in a
   section, and a grid needs an empty cell.
+- `Ctrl+G` groups the selected layers where the topmost of them is, without moving any, and
+  `Ctrl+Shift+G` puts what a selected group, frame, or section holds in its place. In auto layout
+  the group takes the turn of what it holds.
 - Edits name, position, size, opacity, visibility, radius, solid colors and their alpha, stroke
   weight, and text in the properties panel. A number is typed, or dragged sideways.
 - `Ctrl+Z` undoes an edit and `Ctrl+Shift+Z` or `Ctrl+Y` redoes it, showing the layer it changed,

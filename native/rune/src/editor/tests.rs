@@ -15,6 +15,7 @@ mod delete;
 mod layout;
 mod resize;
 mod select;
+mod write;
 
 const FIXTURE: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),

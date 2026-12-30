@@ -86,7 +86,13 @@ impl Editor {
             self.scene = None;
             return;
         };
-        let scene = Scene::build(page, self.resolution, &mut self.rasters, &self.web_fonts);
+        let scene = Scene::build(
+            page,
+            self.resolution,
+            &mut self.rasters,
+            &self.web_fonts,
+            self.writing,
+        );
         self.web_fonts
             .want(scene.notes.missing_fonts.keys().cloned());
         self.scene = Some(scene);
@@ -158,9 +164,16 @@ impl Editor {
         let pointer = [gesture.x, gesture.y];
         match gesture.phase {
             Phase::Down => {
-                // Keys go to the canvas again, not to the field or tree used last.
-                tx.blur();
                 let panning = button == PointerButton::Middle || self.space;
+                let hit = self.hit(pointer);
+                // The field keeps the keys for a press on its text.
+                if self.writing.is_none_or(|id| hit != Some(id)) {
+                    // Keys go to the canvas again, not to the field or tree used last.
+                    tx.blur();
+                }
+                if !panning && self.write_press(hit, gesture.clicks, tx) {
+                    return;
+                }
                 let grip = self.grip(pointer).zip(self.selected());
                 let (held, click) = if panning {
                     (Held::View, None)
@@ -476,7 +489,7 @@ impl Editor {
             shape = outline(shape, points);
             for [x, y] in points
                 .into_iter()
-                .filter(|_| alone.is_some() && layer.resizable())
+                .filter(|_| alone.is_some() && self.writing.is_none() && layer.resizable())
             {
                 let half = HANDLE_SIZE / 2.0;
                 shape = shape
@@ -570,7 +583,8 @@ impl Editor {
                     .origin(0.0, 0.0)
                     .live_offset(&self.camera_offset)
                     .live_scale(&self.camera_zoom)
-                    .children(scene.elements(self.visible(scene), zoom)),
+                    .children(scene.elements(self.visible(scene), zoom))
+                    .children(scene.field.as_ref().map(|field| self.field(field))),
             );
         }
         if let Some(shape) = self.marks() {

@@ -74,6 +74,14 @@ impl Inspector {
     }
 }
 
+#[cfg(test)]
+impl Editor {
+    /// As the properties' text field commits `characters`.
+    pub(super) fn edit_characters(&mut self, characters: &str) {
+        self.edit(|_| Property::Characters(characters.to_owned()));
+    }
+}
+
 impl Editor {
     /// Fills the fields from the selected layer.
     pub(super) fn inspect(&mut self) {
@@ -92,7 +100,7 @@ impl Editor {
     }
 
     /// Fills the position and size fields again, leaving what is being typed in the others.
-    fn inspect_geometry(&mut self) {
+    pub(super) fn inspect_geometry(&mut self) {
         let Some((position, size)) = self
             .selected_layer()
             .map(|layer| ([layer.transform.tx, layer.transform.ty], layer.size))
@@ -112,6 +120,11 @@ impl Editor {
         if let Some(id) = self.selected()
             && self.record(id, &property)
         {
+            if let Property::Characters(characters) = &property
+                && self.writing == Some(id)
+            {
+                self.written = TextEdit::new(characters.as_str());
+            }
             self.refresh(id);
             // A text takes the size of what it says, and layout may move it.
             if matches!(property, Property::Characters(_) | Property::FontSize(_)) {
@@ -413,7 +426,6 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                         editor.edit(|_| Property::Characters(characters));
                     })
                     .build(kit)
-                    .key(super::create::CHARACTERS)
                     .w(CONTENT),
             )
             .child(

@@ -11,9 +11,6 @@ use rune::{Cursor, Tx};
 use super::{Editor, layers};
 use crate::scene::TextMeasure;
 
-/// The key of the field a text's characters are typed in.
-pub(super) const CHARACTERS: &str = "characters";
-
 /// A box being drawn for a new layer.
 #[derive(Debug)]
 pub(super) struct Drawing {
@@ -57,6 +54,9 @@ pub(super) fn tool_of(key: &str) -> Option<Option<NewLayer>> {
 
 impl Editor {
     pub(super) fn pick_tool(&mut self, tool: Option<NewLayer>) {
+        if tool.is_some() {
+            self.stop_writing();
+        }
         self.tool = tool;
         self.notice = None;
         self.cursor = if tool.is_some() {
@@ -80,7 +80,7 @@ impl Editor {
     }
 
     /// Makes the layer of a box that was `dragged` out, or of the kind's own size where the press
-    /// stayed put, and selects it. A text is then typed in the properties.
+    /// stayed put, and selects it. A text is then typed where it stands.
     pub(super) fn make(&mut self, drawing: &Drawing, dragged: bool, tx: &mut Tx) {
         let Drawing {
             kind,
@@ -147,9 +147,7 @@ impl Editor {
         self.select(Some(id));
         layers::follow(&mut self.tree, &self.selection, tx);
         if kind == NewLayer::Text {
-            let length = self.inspector.characters.text.len();
-            self.inspector.characters.set_selection(0, length);
-            tx.focus_when_shown(CHARACTERS, false);
+            self.write(id, tx);
         }
     }
 }

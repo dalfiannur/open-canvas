@@ -51,8 +51,12 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   with `Shift` for even sides and `Alt` around the press, or a click for one 100 units square. It
   goes on top of the deepest frame under the press, or of the page; in auto layout it takes the
   turn pointed at, in a grid an empty cell, and in a full grid it stays where drawn. A new text is
-  typed in the properties panel, and a clicked one takes the size of its characters. `V` or
-  `Escape` puts the tool away.
+  typed where it stands, and a clicked one takes the size of its characters. `V` or `Escape` puts
+  the tool away.
+- Types a text on the canvas after a double click, or `Enter` with it selected: a field set in the
+  text's font stands in its place, with the layout following each key. `Enter` breaks a line;
+  `Escape`, `Ctrl+Enter`, or a press elsewhere leaves it. A text left empty is deleted, and one
+  undo takes back what was typed in one go.
 - Selects several layers with `Shift` and click, with `Ctrl` or `Shift` in the tree, or with a box
   dragged from empty canvas or the bare part of a frame of the page, which takes what it crosses.
   `Ctrl+A` takes every layer beside the selected one. Several are moved, deleted, and duplicated
@@ -125,9 +129,11 @@ nothing is saved and the status line names the layer and the property.
 
 - A grid's columns, rows, and gaps cannot be edited, and a child that names no cell stays where the
   file has it. Fixed and hugging tracks follow CSS, as no fixture has them to compare with.
-- Text is not typed on the canvas, a new text is set in Inter Regular 12, and there is no tool for
-  lines, polygons, stars, vectors, sections, or components. A layer's name does not follow the
-  text typed into it until Figma renames it.
+- While a text is typed it shows in its layer's one style: list markers, paragraph spacing and
+  indent, ranges styled on their own, and upper, lower, or title case show again once it is left.
+- A new text is set in Inter Regular 12, and there is no tool for lines, polygons, stars, vectors,
+  sections, or components. A layer's name does not follow the text typed into it until Figma
+  renames it.
 - A vector resized by hand is stroked centered on its shape, without its dashes and caps, until
   Figma or Open Canvas draws its outlines again. Resizing snaps to nothing, and a turned layer
   inside a group keeps its size as the group is resized.

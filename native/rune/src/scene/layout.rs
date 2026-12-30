@@ -7,7 +7,7 @@ use std::{borrow::Cow, cell::Cell, ops::Range, sync::LazyLock};
 use open_pencil_native_model::{
     document::Layer,
     paint::{Fill, Rgba},
-    text::{LineHeight, Segment, Style, Text, Truncation, VerticalAlign},
+    text::{Align, LineHeight, Segment, Style, Text, Truncation, VerticalAlign},
 };
 use rune::{
     Color, LineHeightMode, OpticalSize, TextStyle,
@@ -21,7 +21,7 @@ use skrifa::{
 mod paragraphs;
 
 use super::{
-    Builder, INTER, Item,
+    Builder, Field, INTER, Item,
     compose::blended,
     cull::painted,
     geometry::{Frame, f},
@@ -249,6 +249,57 @@ impl Builder<'_> {
         }
         let blend = layer.fill_blends.first().copied().unwrap_or_default();
         blended(blend, painted(layer, frame), lines, out);
+    }
+
+    /// Where a field writing a layer's text stands, set as [`Builder::text`] sets the text, so
+    /// that its characters stand where the drawn ones do. It is one block: paragraph spacing,
+    /// list markers, and styled ranges show again once it is left.
+    pub(super) fn field_of(
+        &mut self,
+        layer: &Layer,
+        t: &Text,
+        frame: &Frame,
+        opacity: f32,
+    ) -> Field {
+        let scale = frame.scale();
+        // From the scene's corner, not a clip's: the field stands over everything.
+        let (x, y) = frame.world.apply(0.0, 0.0);
+        let Prepared {
+            setting,
+            characters,
+            segments,
+            apart,
+            ..
+        } = self.prepare(layer, t, scale, opacity, f(x));
+        let y = f(y)
+            + self.lift(
+                &setting,
+                f(layer.size[1]) * scale,
+                &characters,
+                &segments,
+                apart,
+            );
+        let (mut x, mut width) = (f(x), setting.width);
+        if !setting.wrap {
+            // Room to grow by, on the side the alignment leaves open, so that typing does not
+            // wrap a line that the drawn text does not.
+            let room = measure(&characters, &[], setting.style, None).0.max(width)
+                + 2.0 * setting.style.size;
+            x -= (room - width)
+                * match t.align {
+                    Align::Left => 0.0,
+                    Align::Center => 0.5,
+                    Align::Right => 1.0,
+                };
+            width = room;
+        }
+        Field {
+            at: [x, y],
+            width,
+            align: t.align,
+            style: setting.style,
+            color: setting.color,
+        }
     }
 
     /// What every element of a layer's text shares, drawn at `scale` from `x`.

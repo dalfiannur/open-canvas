@@ -1,6 +1,7 @@
 //! The editor window: a toolbar, the pages and layer tree, the canvas, and the properties of the
 //! selected layer, over one opened document.
 
+mod bars;
 mod canvas;
 mod create;
 mod inspector;
@@ -10,6 +11,7 @@ mod resize;
 mod save;
 #[cfg(test)]
 mod tests;
+mod write;
 
 use std::{
     collections::HashSet,
@@ -23,21 +25,19 @@ use open_pencil_native_model::{
     view::{View, outermost},
 };
 use rune::{
-    Color, Cursor, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextStyle, Tx, Waker, col, el,
-    row, text,
+    Cursor, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextEdit, Tx, Waker, col, el, row,
 };
-use rune_kit_core::{Button, ButtonVariant, Kit, TreeModel};
+use rune_kit_core::{Kit, TreeModel};
 
 use crate::scene::{Rasters, Scene, TextMeasure};
 use crate::webfonts::WebFonts;
+use bars::{STATUS_HEIGHT, TOOLBAR_HEIGHT};
 use canvas::Dragging;
 use inspector::Inspector;
 use leave::Leaving;
 
 const LAYERS_WIDTH: f32 = 240.0;
 const INSPECTOR_WIDTH: f32 = 260.0;
-const TOOLBAR_HEIGHT: f32 = 40.0;
-const STATUS_HEIGHT: f32 = 24.0;
 const ZOOM_STEP: f32 = 1.25;
 
 /// [`History::undo`] or [`History::redo`].
@@ -62,6 +62,9 @@ pub struct Editor {
     drag: Option<Dragging>,
     /// The kind of layer the next drag on the canvas makes, instead of selecting.
     tool: Option<NewLayer>,
+    /// The layer whose text is typed on the canvas, and what its field holds.
+    writing: Option<u32>,
+    written: TextEdit,
     /// The pointer's shape over the canvas: that of the tool, or of the resize handle under it.
     cursor: Cursor,
     history: History,
@@ -102,6 +105,8 @@ impl Editor {
             resolution: 1.0,
             drag: None,
             tool: None,
+            writing: None,
+            written: TextEdit::default(),
             cursor: Cursor::Default,
             history: History::default(),
             unsaved: false,
@@ -131,6 +136,7 @@ impl Editor {
             });
         match result {
             Ok(document) => {
+                self.writing = None;
                 self.document = Some(document);
                 self.path = Some(path.to_owned());
                 self.error = None;
@@ -156,6 +162,7 @@ impl Editor {
     }
 
     fn enter_page(&mut self, page: usize) {
+        self.stop_writing();
         self.page = page;
         self.drag = None;
         self.tree = self
@@ -197,6 +204,9 @@ impl Editor {
     }
 
     fn choose(&mut self, selection: Vec<u32>) {
+        if self.writing.is_some_and(|id| selection != [id]) {
+            self.stop_writing();
+        }
         self.selection = selection;
         self.notice = None;
         self.inspect();
@@ -363,6 +373,7 @@ impl Editor {
 
     /// Undoes or redoes a step, then shows and selects the layer it changed.
     fn travel(&mut self, step: Travel, tx: &mut Tx) {
+        self.stop_writing();
         let Some(document) = &mut self.document else {
             return;
         };
@@ -433,6 +444,10 @@ impl Editor {
             Key::PageDown => self.show_page(self.page + 1),
             Key::PageUp => self.show_page(self.page.saturating_sub(1)),
             Key::Delete | Key::Backspace => self.delete(tx),
+            Key::Enter => match self.selected() {
+                Some(id) => self.write(id, tx),
+                None => return false,
+            },
             Key::Escape if self.tool.is_some() => self.pick_tool(None),
             Key::Escape => {
                 self.tree.clear_selection();
@@ -473,68 +488,6 @@ impl Editor {
         }
         released
     }
-
-    fn toolbar(&self) -> El {
-        let button = |label: &str| Button::new(label).variant(ButtonVariant::Ghost);
-        row()
-            .w_full()
-            .h(TOOLBAR_HEIGHT)
-            .px(8.0)
-            .gap(4.0)
-            .center_y()
-            .child(
-                button("Open")
-                    .on_press(|_: &mut Self, tx: &mut Tx| Self::pick_file(tx))
-                    .build(&self.kit),
-            )
-            .child(
-                button("Save")
-                    .on_press(|editor: &mut Self| editor.save())
-                    .build(&self.kit),
-            )
-            .child(
-                button("Fit")
-                    .on_press(|editor: &mut Self| editor.fit())
-                    .build(&self.kit),
-            )
-            .child(
-                button("100%")
-                    .on_press(|editor: &mut Self| editor.zoom_to_actual_size())
-                    .build(&self.kit),
-            )
-    }
-
-    fn status(&self) -> El {
-        let message = match (self.error.as_ref().or(self.notice.as_ref()), &self.path) {
-            (Some(said), _) => said.clone(),
-            _ if self.tool.is_some() => format!(
-                "{}: drag to draw it, or click. Esc cancels",
-                self.tool.map_or("", NewLayer::label)
-            ),
-            (None, Some(path)) if self.unsaved => format!("{}  \u{2022} edited", path.display()),
-            (None, Some(path)) => path.display().to_string(),
-            (None, None) => "Open a .fig file with Ctrl+O, or drop one on the window".to_owned(),
-        };
-        let color = if self.error.is_some() {
-            self.kit.c.danger.fg
-        } else {
-            self.kit.c.text_muted
-        };
-        let label = |content: String, color: Color| {
-            text(content).font(TextStyle::new(12.0, 400.0)).color(color)
-        };
-        row()
-            .w_full()
-            .h(STATUS_HEIGHT)
-            .px(10.0)
-            .center_y()
-            .child(label(message, color))
-            .child(el().grow(1.0))
-            .child(label(
-                format!("{:.0}%", self.view.zoom * 100.0),
-                self.kit.c.text_muted,
-            ))
-    }
 }
 
 fn fig_files() -> Vec<(String, Vec<String>)> {
@@ -560,6 +513,11 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
         .on_key_preview(|editor: &mut Editor, event, tx| {
             if matches!(event.key, Key::Enter | Key::Tab) {
                 editor.history.seal();
+            }
+            if matches!(event.key, Key::Escape) && editor.writing.is_some() {
+                editor.stop_writing();
+                tx.blur();
+                return true;
             }
             // Ahead of the tree, which would select its rows without saying so.
             let all = matches!(event.key, Key::Command('a'))

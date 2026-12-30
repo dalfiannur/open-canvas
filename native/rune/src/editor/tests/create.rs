@@ -146,7 +146,7 @@ fn a_click_off_every_frame_puts_a_layer_of_the_tools_own_size_on_the_page() {
 }
 
 #[test]
-fn a_new_text_is_typed_in_its_properties_and_takes_their_size() {
+fn a_new_text_is_typed_where_it_stands_and_takes_the_size_of_what_is_typed() {
     let mut rt = opened();
     let at = within(&rt, [-60.0, -40.0]);
 
@@ -158,6 +158,7 @@ fn a_new_text_is_typed_in_its_properties_and_takes_their_size() {
     assert_eq!(new.text.as_ref().unwrap().characters, "Text");
     assert!(width > 0.0 && height > 0.0);
 
+    assert_eq!(rt.state.writing, Some(id));
     // The field has the keys, with what it holds selected: letters are not tools there.
     for character in "Rotor frames".chars() {
         press(&mut rt, Key::Text(character.to_string()));

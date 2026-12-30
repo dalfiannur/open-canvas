@@ -55,6 +55,8 @@ pub struct TextMeasure<'a> {
 impl Measure for TextMeasure<'_> {
     fn text(&mut self, layer: &Layer, width: Option<f64>) -> Option<[f64; 2]> {
         let mut builder = Builder {
+            written: None,
+            field: None,
             notes: &mut Notes::default(),
             fonts: Fonts::new(self.fonts),
             resolution: 1.0,
@@ -76,14 +78,33 @@ pub struct Scene {
     items: Vec<Item>,
     /// Where the picture departs from what the layers say.
     pub notes: Notes,
+    /// How the field typed into stands, for the text left out to be written.
+    pub field: Option<Field>,
+}
+
+/// Where a text being written stands, and how it is set.
+pub struct Field {
+    /// Its top left corner, in the scene's units.
+    pub at: [f32; 2],
+    pub width: f32,
+    pub align: TextAlign,
+    pub style: TextStyle,
+    pub color: Color,
 }
 
 impl Scene {
     /// Builds a page, rasterizing what Rune cannot paint at `resolution` pixels per page unit
-    /// unless `rasters`, made at that resolution, holds it already.
+    /// unless `rasters`, made at that resolution, holds it already. The text of the layer
+    /// `written` is left for a field to show.
     #[must_use]
     #[expect(clippy::cast_possible_truncation, reason = "a page is screen-scale")]
-    pub fn build(page: &Page, resolution: f64, rasters: &mut Rasters, fonts: &WebFonts) -> Self {
+    pub fn build(
+        page: &Page,
+        resolution: f64,
+        rasters: &mut Rasters,
+        fonts: &WebFonts,
+        written: Option<u32>,
+    ) -> Self {
         let [left, top, right, bottom] = page_bounds(page).unwrap_or([0.0; 4]);
         let mut notes = Notes::default();
         let mut items = Vec::new();
@@ -93,17 +114,21 @@ impl Scene {
             ..Affine::IDENTITY
         };
         let mut builder = Builder {
+            written,
+            field: None,
             notes: &mut notes,
             fonts: Fonts::new(fonts),
             resolution,
             rasters,
         };
         builder.siblings(&page.layers, &page_to_scene, (0.0, 0.0), 1.0, &mut items);
+        let field = builder.field.take();
         Self {
             origin: [left as f32, top as f32],
             size: ((right - left) as f32, (bottom - top) as f32),
             items,
             notes,
+            field,
         }
     }
 
@@ -199,6 +224,9 @@ enum Item {
 
 /// What a layer's tree adds to the picture, in order.
 struct Builder<'a> {
+    /// The layer whose text a field shows, and where that field stands once it is reached.
+    written: Option<u32>,
+    field: Option<Field>,
     notes: &'a mut Notes,
     fonts: Fonts<'a>,
     /// Pixels per page unit of the images of rasterized paints.
@@ -234,7 +262,11 @@ impl Builder<'_> {
             items.push(masked);
         }
         if let Some(t) = &layer.text {
-            self.text(layer, t, &frame, opacity, &mut items);
+            if self.written == Some(layer.id) {
+                self.field = Some(self.field_of(layer, t, &frame, opacity));
+            } else {
+                self.text(layer, t, &frame, opacity, &mut items);
+            }
         }
         let children = self.children(layer, &frame, opacity, &mut items);
         let bounds = cull::reach(

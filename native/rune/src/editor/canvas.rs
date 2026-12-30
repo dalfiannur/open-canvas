@@ -2,13 +2,14 @@
 //! them.
 
 use open_pencil_native_model::{
+    document::{Affine, Layer, Page},
     history::Property,
     layout::{Direction, drop_cell, drop_index, flow_of},
     view::{View, corners, page_bounds},
 };
 use rune::{
     Color, Drag, El, MagnifyEvent, Phase, PointerButton, Shape, StrokeStyle, Tx, WheelEvent,
-    canvas, el,
+    canvas, canvas_live, el,
 };
 
 mod press;
@@ -75,6 +76,28 @@ enum Held {
 enum Click {
     Select(Option<u32>),
     Toggle(u32),
+}
+
+/// The layer `id` of the page, and the corners of its box on the canvas.
+pub(super) fn boxed<'a>(
+    page: &'a Page,
+    on_canvas: &Affine,
+    id: u32,
+) -> Option<(&'a Layer, [[f32; 2]; 4])> {
+    let (layer, to_page) = page.with_world(id)?;
+    let to_canvas = on_canvas.then_after(&to_page);
+    #[expect(clippy::cast_possible_truncation, reason = "window points")]
+    let points = corners(layer, &to_canvas).map(|(x, y)| [x as f32, y as f32]);
+    Some((layer, points))
+}
+
+/// `shape` with a box's sides drawn on it, `width` points thick.
+pub(super) fn outline(shape: Shape, points: [[f32; 2]; 4], width: f32) -> Shape {
+    let mut path = rune::Path::new().move_to(points[0]);
+    for point in &points[1..] {
+        path = path.line_to(*point);
+    }
+    shape.stroke_path_styled(&path.close(), width, &StrokeStyle::new(), SELECTION)
 }
 
 impl Editor {
@@ -154,6 +177,8 @@ impl Editor {
         } else {
             self.pan(event.dx, event.dy);
         }
+        // The canvas moved under the pointer.
+        self.hovered = self.under([event.x, event.y], event.mods);
         true
     }
 
@@ -166,6 +191,8 @@ impl Editor {
         let pointer = [gesture.x, gesture.y];
         match gesture.phase {
             Phase::Down => {
+                // What the press selects is not yet what a later click would.
+                self.hovered = None;
                 let panning = button == PointerButton::Middle || self.space;
                 let hit = self.hit(pointer);
                 // The field keeps the keys for a press on its text.
@@ -353,24 +380,14 @@ impl Editor {
         let page = self.current_page()?;
         let on_canvas = self.view.transform([0.0, 0.0]);
         let mut shape = Shape::new();
-        let outline = |shape: Shape, points: [[f32; 2]; 4]| {
-            let mut path = rune::Path::new().move_to(points[0]);
-            for point in &points[1..] {
-                path = path.line_to(*point);
-            }
-            shape.stroke_path_styled(&path.close(), 1.5, &StrokeStyle::new(), SELECTION)
-        };
         let alone = self.selected();
         let mut marked = false;
         for &id in &self.selection {
-            let Some((layer, to_page)) = page.with_world(id) else {
+            let Some((layer, points)) = boxed(page, &on_canvas, id) else {
                 continue;
             };
             marked = true;
-            let to_canvas = on_canvas.then_after(&to_page);
-            #[expect(clippy::cast_possible_truncation, reason = "window points")]
-            let points = corners(layer, &to_canvas).map(|(x, y)| [x as f32, y as f32]);
-            shape = outline(shape, points);
+            shape = outline(shape, points, 1.5);
             for [x, y] in points
                 .into_iter()
                 .filter(|_| alone.is_some() && self.writing.is_none() && layer.resizable())
@@ -420,7 +437,7 @@ impl Editor {
                 at(to[0], to[1]),
                 at(from[0], to[1]),
             ];
-            shape = outline(shape, points);
+            shape = outline(shape, points, 1.5);
         }
         marked.then_some(shape)
     }
@@ -452,6 +469,13 @@ impl Editor {
             .on_pointer_move_local(|editor: &mut Self, event, tx| {
                 editor.hover([event.x, event.y], tx);
             })
+            .on_hover_change(|editor: &mut Self, inside, tx| {
+                if !inside {
+                    editor.hovered = None;
+                    editor.outline_hovered();
+                }
+                tx.live_only();
+            })
             .on_drag(|editor: &mut Self, gesture, tx| {
                 let button = tx.button();
                 editor.drag(gesture, button, tx);
@@ -471,6 +495,13 @@ impl Editor {
                     .children(scene.field.as_ref().map(|field| self.field(field))),
             );
         }
+        // Painted live, so that pointing at another layer builds nothing again.
+        self.outline_hovered();
+        surface = surface.child(
+            canvas_live(&self.hover_outline)
+                .size(width, height)
+                .absolute(0.0, 0.0),
+        );
         if let Some(shape) = self.marks() {
             surface = surface.child(canvas(shape).size(width, height).absolute(0.0, 0.0));
         }

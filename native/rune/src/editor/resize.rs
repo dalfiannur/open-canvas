@@ -89,27 +89,11 @@ impl Editor {
         }
     }
 
-    /// Shows the resize cursor of the handle under a canvas point.
-    pub(super) fn hover(&mut self, pointer: [f32; 2], tx: &mut Tx) {
-        // A handle being dragged keeps its cursor.
-        if self.drag.is_some() {
-            tx.live_only();
-            return;
-        }
-        let cursor = if self.tool.is_some() {
-            Cursor::Crosshair
-        } else {
-            self.handle_at(pointer)
-                .zip(self.resizable())
-                .map_or(Cursor::Default, |(handle, (_, _, on_canvas))| {
-                    cursor_of(handle, &on_canvas)
-                })
-        };
-        if cursor == self.cursor {
-            tx.live_only();
-        } else {
-            self.cursor = cursor;
-        }
+    /// The resize cursor of the handle under a canvas point.
+    pub(super) fn handle_cursor(&self, pointer: [f32; 2]) -> Option<Cursor> {
+        let handle = self.handle_at(pointer)?;
+        let (_, _, on_canvas) = self.resizable()?;
+        Some(cursor_of(handle, &on_canvas))
     }
 }
 

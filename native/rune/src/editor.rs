@@ -6,6 +6,7 @@ mod canvas;
 mod clipboard;
 mod create;
 mod grouping;
+mod hover;
 mod inspector;
 mod layers;
 mod leave;
@@ -29,7 +30,8 @@ use open_pencil_native_model::{
     view::{View, outermost},
 };
 use rune::{
-    Cursor, Cx, El, FileDialogOptions, Key, KeyEvent, Live, TextEdit, Tx, Waker, col, el, row,
+    Cursor, Cx, El, FileDialogOptions, Key, KeyEvent, Live, LiveShape, TextEdit, Tx, Waker, col,
+    el, row,
 };
 use rune_kit_core::{Kit, TreeModel};
 
@@ -75,6 +77,9 @@ pub struct Editor {
     clip: Option<Clip>,
     /// The pointer's shape over the canvas: that of the tool, or of the resize handle under it.
     cursor: Cursor,
+    /// The layer a click at the pointer would select, outlined on the canvas.
+    hovered: Option<u32>,
+    hover_outline: LiveShape,
     history: History,
     /// Edited since it was opened or saved.
     unsaved: bool,
@@ -118,6 +123,8 @@ impl Editor {
             dropping: None,
             clip: None,
             cursor: Cursor::Default,
+            hovered: None,
+            hover_outline: LiveShape::default(),
             history: History::default(),
             unsaved: false,
             leaving: None,
@@ -177,6 +184,7 @@ impl Editor {
         self.stop_writing();
         self.page = page;
         self.drag = None;
+        self.hovered = None;
         self.tree = self
             .current_page()
             .map_or_else(layers::empty, layers::model);

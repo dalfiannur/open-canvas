@@ -16,6 +16,7 @@ mod clipboard;
 mod create;
 mod delete;
 mod grouping;
+mod hover;
 mod layout;
 mod resize;
 mod saving;

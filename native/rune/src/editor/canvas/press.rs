@@ -1,7 +1,7 @@
 //! What a press on the canvas takes hold of, and what it selects.
 
 use open_pencil_native_model::view::{click_target, drags_selection, hit_test, marquee, outermost};
-use rune::Tx;
+use rune::{Mods, Tx};
 
 use super::{Click, Held};
 use crate::editor::{Editor, layers};
@@ -17,18 +17,10 @@ impl Editor {
         let point = self.view.to_page(pointer);
         let mods = tx.mods();
         let shift = mods.shift;
+        let (hit, target) = self.aim(point, mods);
         let Some(page) = self.current_page() else {
             return (Held::Nothing, None);
         };
-        let hit = hit_test(page, point);
-        // With the command key, the layer on top; else what its level gives.
-        let target = hit.map(|hit| {
-            if mods.cmd || mods.ctrl {
-                hit
-            } else {
-                click_target(page, hit, &self.selection)
-            }
-        });
         let inside = self
             .selection
             .iter()
@@ -76,6 +68,23 @@ impl Editor {
             self.pick(target, tx);
             (Held::Layers, None)
         }
+    }
+
+    /// What is on top at a page point, and what a click there selects: that layer with the
+    /// command key, or else what its level gives.
+    pub(crate) fn aim(&self, point: [f64; 2], mods: Mods) -> (Option<u32>, Option<u32>) {
+        let Some(page) = self.current_page() else {
+            return (None, None);
+        };
+        let hit = hit_test(page, point);
+        let target = hit.map(|hit| {
+            if mods.cmd || mods.ctrl {
+                hit
+            } else {
+                click_target(page, hit, &self.selection)
+            }
+        });
+        (hit, target)
     }
 
     /// What is on top at a canvas point.

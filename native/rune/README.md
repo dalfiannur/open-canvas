@@ -66,6 +66,7 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   sections hold, then with each double click one level further into it, and beside a selected layer
   at its own level. `Ctrl` and click takes the layer on top, however deep it is. `Escape` clears the
   selection.
+- Outlines what a click at the pointer would select.
 - Moves a layer by dragging it. A drag from inside the selected layer moves it, whatever of its own
   lies under the pointer, so one picked in the tree moves from anywhere in it.
 - Resizes the selected layer by the corners and sides of its box, with `Shift` keeping its

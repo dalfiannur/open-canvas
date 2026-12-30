@@ -35,6 +35,8 @@ pub enum Refusal {
     GridFull(String),
     /// Only a group, a frame, or a section that holds layers is ungrouped.
     NotGrouped(String),
+    /// What is pasted places a component that has been deleted.
+    ComponentGone(String),
     /// The file could not be read or written.
     Failed(String),
 }
@@ -74,6 +76,10 @@ impl fmt::Display for Refusal {
             Self::PlacesItself(name) => write!(
                 f,
                 "\u{201c}{name}\u{201d} has an instance of the component it would go into"
+            ),
+            Self::ComponentGone(name) => write!(
+                f,
+                "\u{201c}{name}\u{201d} has an instance of a component that was deleted"
             ),
             Self::NotGrouped(name) => write!(
                 f,

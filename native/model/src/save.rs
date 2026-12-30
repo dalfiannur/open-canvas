@@ -23,9 +23,15 @@ use crate::{
     history::{Property, differences},
     remove::records_under,
 };
+pub(crate) use copy::Records;
 pub(crate) use new::NewRecord;
 use patch::{PageReading, Patch};
 use removed::missing;
+
+/// A sibling position on top of `low`.
+pub(crate) fn order_between(low: &[u8]) -> Vec<u8> {
+    order::between(low, None)
+}
 
 #[derive(Debug)]
 pub enum SaveError {

@@ -322,4 +322,5 @@ mod created;
 mod duplicated;
 mod grouped;
 mod moved;
+mod pasted;
 mod removed;

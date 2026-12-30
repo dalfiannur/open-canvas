@@ -12,6 +12,7 @@ use super::Editor;
 use crate::{WINDOW, app};
 
 mod clicking;
+mod clipboard;
 mod create;
 mod delete;
 mod grouping;

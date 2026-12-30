@@ -98,6 +98,11 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   leave or enter instances, boolean operations, or component sets, a component goes into no other
   component nor a layer into a component it has an instance of, a section stays on the page or in a
   section, and a grid needs an empty cell.
+- `Ctrl+C`, `Ctrl+X`, and `Ctrl+V` copy, cut, and paste layers within the opened file, also across
+  its pages, with their edits as they were when copied. They go into the selected frame, component,
+  or section, else over the topmost selected layer, else on top of the page; they keep their place
+  on the page where that shows, and else come to the middle of the frame or the view. A field being
+  typed in keeps these keys for its text.
 - `Ctrl+G` groups the selected layers where the topmost of them is, without moving any, and
   `Ctrl+Shift+G` puts what a selected group, frame, or section holds in its place. In auto layout
   the group takes the turn of what it holds.
@@ -143,6 +148,8 @@ nothing is saved and the status line names the layer and the property.
 
 - A grid's columns, rows, and gaps cannot be edited, and a child that names no cell stays where the
   file has it. Fixed and hugging tracks follow CSS, as no fixture has them to compare with.
+- Layers are not pasted from or into other files or other apps, Figma included, and opening another
+  file empties what was copied.
 - A closed row of the tree does not open while a drag is held over it, and a layer moved out of
   auto layout keeps its fill sizing, which shows again only in another.
 - While a text is typed it shows in its layer's one style: list markers, paragraph spacing and

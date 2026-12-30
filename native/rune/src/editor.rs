@@ -3,6 +3,7 @@
 
 mod bars;
 mod canvas;
+mod clipboard;
 mod create;
 mod grouping;
 mod inspector;
@@ -21,6 +22,7 @@ use std::{
 };
 
 use open_pencil_native_model::{
+    clipboard::Clip,
     create::NewLayer,
     document::{Document, Layer, Page},
     history::{History, Property},
@@ -69,6 +71,8 @@ pub struct Editor {
     written: TextEdit,
     /// The row a drag in the tree is over, where on it, and how tall it is.
     dropping: Option<(u32, tree_drag::Zone, f32)>,
+    /// The layers last copied from the document.
+    clip: Option<Clip>,
     /// The pointer's shape over the canvas: that of the tool, or of the resize handle under it.
     cursor: Cursor,
     history: History,
@@ -112,6 +116,7 @@ impl Editor {
             writing: None,
             written: TextEdit::default(),
             dropping: None,
+            clip: None,
             cursor: Cursor::Default,
             history: History::default(),
             unsaved: false,
@@ -142,6 +147,8 @@ impl Editor {
         match result {
             Ok(document) => {
                 self.writing = None;
+                // Its layers are records of the file left behind.
+                self.clip = None;
                 self.document = Some(document);
                 self.path = Some(path.to_owned());
                 self.error = None;
@@ -433,7 +440,16 @@ impl Editor {
         if self.leaving.is_some() || tx.text_focused() && !matches!(event.key, Key::Command(_)) {
             return false;
         }
+        // A field keeps the clipboard for its text.
+        if tx.text_focused() && matches!(event.key, Key::Command('c' | 'x' | 'v')) {
+            return false;
+        }
         match &event.key {
+            Key::Command('c') => {
+                self.copy();
+            }
+            Key::Command('x') => self.cut(tx),
+            Key::Command('v') => self.paste(tx),
             Key::Command('o') => Self::pick_file(tx),
             Key::Command('s' | 'S') if event.mods.shift => self.save_as(tx),
             Key::Command('s') => self.save(),

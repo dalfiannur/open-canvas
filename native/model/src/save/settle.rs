@@ -24,19 +24,13 @@ impl Document {
         if moved.is_empty() {
             return Ok(());
         }
-        let index = &self.fig.index;
-        let message = &self.fig.message;
-        let position = |record: RecordId| &message[index.records[record].position.range()];
         // Each goes on top of its new parent's: the order among siblings is written on saving.
         let mut tops: HashMap<RecordId, Vec<u8>> = HashMap::new();
         let mut patch = Patch::new(&self.fig);
         for (record, parent) in moved {
-            let top = tops.entry(parent).or_insert_with(|| {
-                index
-                    .children(parent)
-                    .last()
-                    .map_or_else(Vec::new, |&top| position(top).to_vec())
-            });
+            let top = tops
+                .entry(parent)
+                .or_insert_with(|| self.top_position(parent));
             *top = order::between(top, None);
             patch.reparent(record, parent, top)?;
         }

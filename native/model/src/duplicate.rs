@@ -133,7 +133,7 @@ pub(crate) fn placed(layer: &Layer, guid: u64) -> Option<&Layer> {
 
 /// Gives a layer and those it holds the ids and GUIDs of their copies as the file reads them.
 /// None where one has no copy.
-fn take_ids(layer: &mut Layer, read: &Layer, guids: &HashMap<u64, u64>) -> Option<()> {
+pub(crate) fn take_ids(layer: &mut Layer, read: &Layer, guids: &HashMap<u64, u64>) -> Option<()> {
     layer.id = read.id;
     layer.guid = read.guid;
     for child in &mut layer.children {

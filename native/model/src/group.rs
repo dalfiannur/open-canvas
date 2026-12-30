@@ -2,6 +2,7 @@
 //! can be ungrouped.
 
 use crate::{
+    clipboard::in_order,
     create::NewLayer,
     document::{Document, Layer, Page},
     remove::Refusal,
@@ -97,21 +98,6 @@ impl Document {
         let parent = shown.parent_of(id).map(|parent| parent.id);
         self.movable(page, &held, parent)
     }
-}
-
-/// The layers of `ids` as the page has them, those under before those over.
-fn in_order(page: &Page, ids: &[u32]) -> Vec<u32> {
-    fn walk(layers: &[Layer], ids: &[u32], found: &mut Vec<u32>) {
-        for layer in layers {
-            if ids.contains(&layer.id) {
-                found.push(layer.id);
-            }
-            walk(&layer.children, ids, found);
-        }
-    }
-    let mut found = Vec::with_capacity(ids.len());
-    walk(&page.layers, ids, &mut found);
-    found
 }
 
 /// The box around the layers, `[left, top, right, bottom]` in the space of `parent`.

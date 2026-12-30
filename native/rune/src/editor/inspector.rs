@@ -505,7 +505,8 @@ pub(super) fn panel(editor: &Editor) -> El {
         .py(8.0)
         .gap(6.0)
         .scroll(ScrollSpec::default())
-        .child(heading("Properties", kit));
+        .child(heading("Properties", kit))
+        .children((!editor.selection.is_empty()).then(|| editor.arrange_bar()));
     match editor.selected_layer() {
         // Keyed by layer, so a field keeps nothing of the layer selected before.
         Some(layer) => panel.child(properties(

@@ -11,6 +11,7 @@ use rune::{
 use super::Editor;
 use crate::{WINDOW, app};
 
+mod arrange;
 mod clicking;
 mod clipboard;
 mod create;

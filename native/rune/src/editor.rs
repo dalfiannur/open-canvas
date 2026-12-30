@@ -1,6 +1,7 @@
 //! The editor window: a toolbar, the pages and layer tree, the canvas, and the properties of the
 //! selected layer, over one opened document.
 
+mod arrange;
 mod bars;
 mod canvas;
 mod clipboard;
@@ -456,6 +457,9 @@ impl Editor {
         if tx.text_focused() && matches!(event.key, Key::Command('c' | 'x' | 'v')) {
             return false;
         }
+        if self.arrange_key(event, tx) {
+            return true;
+        }
         match &event.key {
             Key::Command('c') => {
                 self.copy();
@@ -556,7 +560,9 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
             }
             // Ahead of the tree, which would move among its rows and select them without saying
             // so.
-            if editor.leaving.is_none() && tx.focus_within("layers") && editor.arrow_key(event, tx)
+            if editor.leaving.is_none()
+                && tx.focus_within("layers")
+                && (editor.arrow_key(event, tx) || editor.arrange_key(event, tx))
             {
                 return true;
             }

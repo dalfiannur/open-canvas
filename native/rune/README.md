@@ -67,6 +67,10 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   at its own level. `Ctrl` and click takes the layer on top, however deep it is. `Escape` clears the
   selection.
 - Outlines what a click at the pointer would select.
+- Aligns the selected layers to the box around them, or one alone to what holds it, and spaces
+  three or more evenly, with the buttons atop the properties panel or Figma's keys: `Alt` with `A`,
+  `H`, `D`, `W`, `V`, or `S`, and `Alt+Shift` with `H` or `V` to space. What auto layout places
+  stays.
 - Moves the selected layers with the arrow keys by 1, or by 10 with `Shift`, and gives one that
   auto layout places the next turn or grid cell that way. They work from the tree too. A held key is
   one undo step.

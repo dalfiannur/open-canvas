@@ -14,6 +14,7 @@ use crate::{WINDOW, app};
 mod arrange;
 mod clicking;
 mod clipboard;
+mod corners;
 mod create;
 mod delete;
 mod grouping;

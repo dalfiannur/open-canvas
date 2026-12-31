@@ -5,6 +5,7 @@ mod arrange;
 mod bars;
 mod canvas;
 mod clipboard;
+mod corners;
 mod create;
 mod grouping;
 mod hover;

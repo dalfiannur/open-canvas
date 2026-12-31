@@ -13,7 +13,7 @@ use rune_kit_core::{
     TextArea, TextInput,
 };
 
-use super::{Editor, INSPECTOR_WIDTH};
+use super::{Editor, INSPECTOR_WIDTH, corners::Corners};
 
 const PADDING: f32 = 10.0;
 /// The width of the panel's content.
@@ -39,7 +39,7 @@ pub(super) struct Inspector {
     y: NumberFieldState,
     width: NumberFieldState,
     height: NumberFieldState,
-    radius: NumberFieldState,
+    pub(super) corners: Corners,
     weight: NumberFieldState,
     size: NumberFieldState,
     pub(super) characters: TextEdit,
@@ -69,10 +69,15 @@ impl Editor {
 impl Editor {
     /// Fills the fields from the selected layer.
     pub(super) fn inspect(&mut self) {
-        let mut inspector = Inspector::default();
+        let radii = self
+            .selected_layer()
+            .map_or([0.0; 4], |layer| layer.corner_radii);
+        let mut inspector = Inspector {
+            corners: Corners::new(radii, &self.inspector.corners),
+            ..Inspector::default()
+        };
         if let Some(layer) = self.selected_layer() {
             inspector.name = TextEdit::new(layer.name.as_str());
-            inspector.radius = NumberFieldState::new(Some(f64::from(layer.corner_radii[0])));
             inspector.weight = NumberFieldState::new(Some(f64::from(layer.stroke_weight)));
             if let Some(content) = &layer.text {
                 inspector.size = NumberFieldState::new(Some(f64::from(content.size)));
@@ -97,7 +102,7 @@ impl Editor {
     }
 
     /// Gives the selected layer a property's value and draws it again.
-    fn edit(&mut self, property: impl FnOnce(&Layer) -> Property) {
+    pub(super) fn edit(&mut self, property: impl FnOnce(&Layer) -> Property) {
         let Some(property) = self.selected_layer().map(property) else {
             return;
         };
@@ -217,7 +222,7 @@ fn heading(content: &str, kit: &Kit) -> El {
 }
 
 /// A number field with its name inside it, which scrubs when dragged.
-fn number(name: &str, state: &NumberFieldState) -> NumberField {
+pub(super) fn number(name: &str, state: &NumberFieldState) -> NumberField {
     NumberField::new(state)
         .prefix(name)
         .label(name)
@@ -434,18 +439,8 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                 .build(kit)
                 .key("visible"),
         );
-    if layer.shape != Shape::None && layer.shape != Shape::Outlines {
-        panel = panel.child(
-            number("Radius", &fields.radius)
-                .min(0.0)
-                .on_edit(|editor: &mut Editor| &mut editor.inspector.radius)
-                .on_change(|editor: &mut Editor, value| {
-                    if let Some(value) = value {
-                        editor.edit(|_| Property::Radii([value as f32; 4]));
-                    }
-                })
-                .build(kit),
-        );
+    if layer.shape == Shape::Rectangle {
+        panel = panel.child(editor.radius_fields(layer));
     }
     // A group paints nothing of its own.
     if !layer.fits_children {

@@ -118,6 +118,8 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   the group takes the turn of what it holds.
 - Edits name, position, size, opacity, visibility, radius, solid colors and their alpha, stroke
   weight, and text in the properties panel. A number is typed, or dragged sideways.
+- Rounds a rectangle's corners together, or one by one behind the button beside `Radius`, which
+  reads `Mixed` while they differ.
 - Adds a solid fill or stroke with `+` in the properties panel, over the ones the layer has, and
   removes one with `−`. A first stroke is 1 wide. Gradient and image paints are kept, and cannot be
   removed or changed.

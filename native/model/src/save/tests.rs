@@ -3,7 +3,7 @@ use open_pencil_fig::Document as FigDocument;
 use super::{fields::Fields, *};
 use crate::{
     document::Shape,
-    history::History,
+    history::{History, Property},
     layout::{Measure, Sizing},
     paint::{Fill, Rgba},
     text::Style,
@@ -191,6 +191,29 @@ fn a_saved_document_takes_more_edits_and_takes_them_back() {
     assert_eq!(document.encode().unwrap(), document.images.file());
 
     layer(&mut document, headline).opacity = before;
+    let file = document.encode().unwrap();
+    assert_eq!(differing(&open(DESIGN), &open(&file)), Vec::<u32>::new());
+}
+
+#[test]
+fn corners_rounded_one_by_one_come_back_and_are_undone() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    // One layer of the file's own, and one that only an instance's override can round.
+    let ids = [false, true].map(|in_instance| {
+        pick(&document, |layer| {
+            layer.in_instance == in_instance && layer.shape == Shape::Rectangle
+        })
+    });
+    let radii = Property::Radii([4.0, 0.0, 12.0, 2.0]);
+    for id in ids {
+        assert!(history.set(&mut document.pages, 0, id, &radii, &mut Doubled));
+    }
+    let file = document.encode().unwrap();
+    assert_eq!(differing(&document, &open(&file)), Vec::<u32>::new());
+    document.rebase(file).unwrap();
+
+    while history.undo(&mut document.pages).is_some() {}
     let file = document.encode().unwrap();
     assert_eq!(differing(&open(DESIGN), &open(&file)), Vec::<u32>::new());
 }

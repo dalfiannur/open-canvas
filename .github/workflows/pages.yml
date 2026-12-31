@@ -1,14 +1,13 @@
 name: Deploy website
 
-# Publishes Open Canvas's page to GitHub Pages. The page is static: the mark and the screenshot are
-# taken from where the repository already keeps them.
+# Publishes Open Canvas's page to GitHub Pages. The page is static: the mark is taken from where the
+# repository already keeps it.
 on:
   push:
     branches: [master]
     paths:
       - 'site/**'
       - 'assets/brand/mark.svg'
-      - 'packages/docs/public/screenshot.png'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -36,7 +35,7 @@ jobs:
           persist-credentials: false
 
       - name: Assemble the site
-        run: install -D -t _site site/index.html assets/brand/mark.svg packages/docs/public/screenshot.png
+        run: install -D -t _site site/index.html site/screenshot.png assets/brand/mark.svg
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

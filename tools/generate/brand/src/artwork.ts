@@ -24,9 +24,7 @@ export function recolor(
     for (const [part, color] of Object.entries(brand.darkPalette)) {
       for (const path of svg.find(`[data-part="${part}"]`)) path.fill(color)
     }
-    for (const grid of svg.find('[data-detail="grid"]')) grid.opacity(brand.darkGridOpacity)
   } else {
-    for (const detail of svg.find('[data-detail]')) detail.remove()
     for (const path of svg.find('[data-part]')) {
       path.fill(mode === 'mono' ? brand.darkBackground : brand.background)
     }
@@ -61,8 +59,7 @@ const BIMI_SIZE = 256
 /**
  * The mark for BIMI, the logo mail apps show beside the domain's messages: SVG Tiny Portable/Secure,
  * which has no patterns, clipping, references, or arcs, on the ivory tile, and sized to stay
- * inside the circle most apps crop it to. The grid is left out, as in the monochrome mark, and an
- * arc becomes the circle it draws.
+ * inside the circle most apps crop it to. A path with arcs becomes the circle it draws.
  */
 export function bimiArtwork(source: string, adapter: ImageAdapter): string {
   const mark = stringToSVG(source, adapter)

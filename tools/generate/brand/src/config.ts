@@ -10,15 +10,10 @@ export const brand = {
   background: '#F5F5EF',
   darkBackground: '#202B2D',
   darkPalette: {
-    body: '#55BAAC',
-    upper: '#258E83',
-    middle: '#86D5C6',
-    lower: '#45AFA0',
-    point: '#29978A',
-    handle: '#438CFF',
-    'handle-surface': '#F4FBFA'
+    body: '#FF7A54',
+    handle: '#5B8DEF',
+    'handle-surface': '#FFF7F4'
   },
-  darkGridOpacity: 0.6,
   tileInset: 64,
   tileRadius: 200,
   appScale: 0.82,

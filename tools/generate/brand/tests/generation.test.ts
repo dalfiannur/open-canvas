@@ -28,28 +28,30 @@ describe('brand generation', () => {
 
   test('preserves transparent counters and renders the micro master at 16px', async () => {
     const main = await sharp(file('brand/mark.svg')).ensureAlpha().raw().toBuffer()
-    expect(main[(80 * 256 + 130) * 4 + 3]).toBe(0)
-    expect(main[(80 * 256 + 90) * 4 + 3]).toBe(255)
+    expect(main[(128 * 256 + 128) * 4 + 3]).toBe(0)
+    expect(main[(128 * 256 + 41) * 4 + 3]).toBe(255)
     const micro = await sharp(file('brand/mark-micro.svg')).ensureAlpha().raw().toBuffer()
-    expect(micro[(6 * 16 + 8) * 4 + 3]).toBe(0)
-    expect(micro[(6 * 16 + 4) * 4 + 3]).toBe(255)
+    expect(micro[(8 * 16 + 8) * 4 + 3]).toBe(0)
+    expect(micro[(8 * 16 + 2) * 4 + 3]).toBe(255)
     expect(micro.length).toBe(16 * 16 * 4)
   })
 
   test('preserves blue handle borders and white centers in both themes and sizes', async () => {
-    for (const name of ['mark', 'mark-micro']) {
+    for (const [name, x, borderY] of [
+      ['mark', 215, 109],
+      ['mark-micro', 207, 102]
+    ] as const) {
       for (const suffix of ['', '-dark']) {
         const pixels = await sharp(file(`brand/${name}${suffix}.svg`), { density: 1152 })
           .resize(256, 256)
           .ensureAlpha()
           .raw()
           .toBuffer()
-        const center = suffix ? [244, 251, 250, 255] : [255, 255, 255, 255]
-        const border = suffix ? [67, 140, 255, 255] : [0, 92, 255, 255]
-        for (const [x, y, rgba] of [
-          [54, 27, center],
-          [202, 101, center],
-          [name === 'mark' ? 38 : 32, 27, border]
+        const center = suffix ? [255, 247, 244, 255] : [255, 255, 255, 255]
+        const border = suffix ? [91, 141, 239, 255] : [37, 99, 235, 255]
+        for (const [y, rgba] of [
+          [128, center],
+          [borderY, border]
         ] as const) {
           const offset = (y * 256 + x) * 4
           expect([...pixels.subarray(offset, offset + 4)]).toEqual([...rgba])
@@ -64,7 +66,7 @@ describe('brand generation', () => {
     expect(file('brand/mark-micro-dark.svg').equals(file('brand/mark-micro.svg'))).toBe(false)
   })
 
-  test('keeps monochrome artwork flat rather than retaining the decorative grid', async () => {
+  test('keeps monochrome artwork in one flat color', async () => {
     for (const suffix of ['', '-dark']) {
       const pixels = await sharp(file(`brand/mark-mono${suffix}.svg`))
         .ensureAlpha()

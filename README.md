@@ -11,7 +11,7 @@
 
 Open Canvas is an independent fork of [OpenPencil](https://github.com/open-pencil/open-pencil) by Danila Poyarkov, under the same [MIT license](LICENSE). It installs beside OpenPencil: its own application ID, data folders, `opencanvas://` links, and MCP port (7650). The `@open-pencil/*` npm packages and the guides at [openpencil.dev](https://openpencil.dev) are OpenPencil's.
 
-![Open Canvas](packages/docs/public/screenshot.png)
+![Open Canvas](site/screenshot.png)
 
 ## Installation
 

@@ -101,7 +101,7 @@ impl Document {
 }
 
 /// The box around the layers, `[left, top, right, bottom]` in the space of `parent`.
-fn bounds(page: &Page, parent: Option<u32>, ids: &[u32]) -> Option<[f64; 4]> {
+pub(crate) fn bounds(page: &Page, parent: Option<u32>, ids: &[u32]) -> Option<[f64; 4]> {
     let into = match parent {
         Some(parent) => page.with_world(parent)?.1.inverse()?,
         None => crate::document::Affine::IDENTITY,

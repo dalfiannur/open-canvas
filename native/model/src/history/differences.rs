@@ -82,6 +82,9 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
             found.push(Property::FontSize(text.size));
         }
     }
+    if layer.stack != other.stack {
+        found.push(Property::Stack(layer.stack.clone()));
+    }
     let sizing = Sizing::of(layer);
     if sizing != Sizing::of(other) {
         found.push(Property::Sizing(sizing));

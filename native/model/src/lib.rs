@@ -2,6 +2,7 @@
 //! canvas can paint, and the arithmetic of looking at it.
 
 pub mod align;
+pub mod autolayout;
 pub mod bitmap;
 pub mod clipboard;
 pub mod compose;

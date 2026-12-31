@@ -349,3 +349,4 @@ mod moved;
 mod painted;
 mod pasted;
 mod removed;
+mod stacked;

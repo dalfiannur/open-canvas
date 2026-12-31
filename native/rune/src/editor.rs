@@ -16,6 +16,7 @@ mod leave;
 mod nudge;
 mod resize;
 mod save;
+mod stack;
 #[cfg(test)]
 mod tests;
 mod tree_drag;
@@ -482,6 +483,9 @@ impl Editor {
             Key::Command('0') => self.zoom_to_actual_size(),
             Key::Text(key) if key == " " => self.space = true,
             Key::Text(key) if event.mods.shift && (key == "1" || key == "!") => self.fit(),
+            Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("a") => {
+                self.auto_layout(tx);
+            }
             Key::PageDown => self.show_page(self.page + 1),
             Key::PageUp => self.show_page(self.page.saturating_sub(1)),
             Key::Delete | Key::Backspace => self.delete(tx),

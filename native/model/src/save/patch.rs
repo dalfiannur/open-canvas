@@ -447,6 +447,7 @@ impl<'d> Patch<'d> {
                 fields.set("gridColumnAnchor", guid_bytes(*column))?;
             }
             Property::Sizing(sizing) => self.sizing(fields, target, *sizing)?,
+            Property::Stack(stack) => self.stack(fields, target, stack.as_deref())?,
             Property::Size(size) => {
                 fields.set("size", floats(&size.map(narrow)))?;
                 unbind(fields, &["WIDTH", "HEIGHT"])?;

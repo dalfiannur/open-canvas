@@ -54,7 +54,7 @@ fn all_of(radii: [f32; 4]) -> NumberFieldState {
 }
 
 /// Four corners of a box.
-fn picture(color: Color) -> Shape {
+pub(super) fn picture(color: Color) -> Shape {
     let [near, far, arm, thick] = [1.0, PICTURE - 1.0, 4.0, 1.5];
     let mut shape = Shape::new();
     for (x, across) in [(near, near), (far, far - arm)] {

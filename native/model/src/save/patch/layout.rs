@@ -1,8 +1,8 @@
 //! Writing what auto layout changes: the geometry an instance derives, the turn of siblings, and
 //! what follows a layer's content or fills its stack.
 
-use super::{super::order, *};
-use crate::layout::{Across, Direction, Sizing};
+use super::{super::new::choice, super::order, *};
+use crate::layout::{Across, Direction, Justify, Sizing, Stack};
 
 impl<'d> Patch<'d> {
     /// Saves a layer's place and size in what an instance keeps as derived from its layout.
@@ -104,6 +104,74 @@ impl<'d> Patch<'d> {
             fields.set(name, value)?;
         }
         Ok(())
+    }
+
+    /// Writes a frame's auto layout where it is not as the file has it, or that it has none.
+    pub(super) fn stack(
+        &self,
+        fields: &mut Fields<'d>,
+        target: &Target<'_>,
+        stack: Option<&Stack>,
+    ) -> Result<()> {
+        let Some(stack) = stack else {
+            self.choose(fields, target, "stackMode", "NONE", "NONE")?;
+            // A frame that fits what it holds and stacks nothing is a group.
+            if self.effective(target, "resizeToFit")? == Some(boolean(true)) {
+                fields.set("resizeToFit", boolean(false))?;
+            }
+            return Ok(());
+        };
+        let mode = match stack.direction {
+            Direction::Horizontal => "HORIZONTAL",
+            Direction::Vertical => "VERTICAL",
+            Direction::Grid => "GRID",
+        };
+        self.choose(fields, target, "stackMode", mode, "NONE")?;
+        // A grid's own settings are not the window's to change.
+        if stack.direction != Direction::Grid {
+            let [top, right, bottom, left] = stack.padding;
+            for (name, value) in [
+                ("stackSpacing", stack.gap),
+                ("stackCounterSpacing", stack.line_gap),
+                ("stackVerticalPadding", top),
+                ("stackPaddingRight", right),
+                ("stackPaddingBottom", bottom),
+                ("stackHorizontalPadding", left),
+            ] {
+                let value = floats(&[narrow(value)]);
+                if self.effective(target, name)?.as_ref() != Some(&value) {
+                    fields.set(name, value)?;
+                }
+            }
+            let justify = match stack.justify {
+                Justify::Start => "MIN",
+                Justify::Center => "CENTER",
+                Justify::End => "MAX",
+                Justify::Between => "SPACE_BETWEEN",
+                Justify::Evenly => "SPACE_EVENLY",
+            };
+            fields.set(
+                "stackPrimaryAlignItems",
+                choice(fields, "stackPrimaryAlignItems", justify)?,
+            )?;
+            // Stretched children are how the file's older field says it, which stays.
+            let align = match stack.align {
+                Across::Start => Some("MIN"),
+                Across::Center => Some("CENTER"),
+                Across::End => Some("MAX"),
+                Across::Fill => None,
+            };
+            if let Some(align) = align {
+                fields.set(
+                    "stackCounterAlignItems",
+                    choice(fields, "stackCounterAlignItems", align)?,
+                )?;
+            }
+            let wrap = if stack.wrap { "WRAP" } else { "NO_WRAP" };
+            self.choose(fields, target, "stackWrap", wrap, "NO_WRAP")?;
+        }
+        // Left out, the size along a stack hugs, whether or not the layer's did before.
+        self.sizing(fields, target, Sizing::of(target.layer))
     }
 
     /// Writes what follows a layer's content and what fills its stack.

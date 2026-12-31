@@ -116,6 +116,10 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   or section, else over the topmost selected layer, else on top of the page; they keep their place
   on the page where that shows, and else come to the middle of the frame or the view. A field being
   typed in keeps these keys for its text.
+- `Shift+A` gives the selected frame or component the auto layout its layers already stand in (a row
+  or column, with their gap, the room around them, and their alignment), and wraps any other
+  selection in a new frame that has it. Direction, gap, padding, alignment, hugging, and wrapping
+  are set in the properties panel, where auto layout is added and removed too.
 - `Ctrl+G` groups the selected layers where the topmost of them is, without moving any, and
   `Ctrl+Shift+G` puts what a selected group, frame, or section holds in its place. In auto layout
   the group takes the turn of what it holds.
@@ -168,6 +172,8 @@ nothing is saved and the status line names the layer and the property.
 
 ## Not yet
 
+- A layer's own place in auto layout (filling, alignment of its own, absolute position, and least
+  and most sizes) is kept and followed, but cannot be set.
 - A grid's columns, rows, and gaps cannot be edited, and a child that names no cell stays where the
   file has it. Fixed and hugging tracks follow CSS, as no fixture has them to compare with.
 - Layers are not pasted from or into other files or other apps, Figma included, and opening another

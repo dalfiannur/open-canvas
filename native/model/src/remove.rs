@@ -33,6 +33,8 @@ pub enum Refusal {
     PlacesItself(String),
     /// A grid has no empty cell for what would go into it.
     GridFull(String),
+    /// Only a frame or a component has auto layout.
+    NotFramed(String),
     /// Only a group, a frame, or a section that holds layers is ungrouped.
     NotGrouped(String),
     /// What is pasted places a component that has been deleted.
@@ -80,6 +82,10 @@ impl fmt::Display for Refusal {
             Self::ComponentGone(name) => write!(
                 f,
                 "\u{201c}{name}\u{201d} has an instance of a component that was deleted"
+            ),
+            Self::NotFramed(name) => write!(
+                f,
+                "\u{201c}{name}\u{201d} takes no auto layout: a frame or a component does"
             ),
             Self::NotGrouped(name) => write!(
                 f,

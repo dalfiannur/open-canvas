@@ -28,6 +28,7 @@ mod restack;
 mod saving;
 mod select;
 mod snap;
+mod stack;
 mod tree;
 mod write;
 

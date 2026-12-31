@@ -6,6 +6,7 @@ use open_pencil_fig::kiwi::{Malformed, Reader, Result};
 use super::fields::{Fields, boolean, string, varuint};
 use crate::{
     history::{EffectSource, PaintList, Property},
+    layout::Stack,
     paint::{Effect, Shadow},
 };
 
@@ -49,6 +50,15 @@ pub(super) fn unscaled(property: &Property, scale: f32) -> Property {
         Property::Radii(radii) => Property::Radii(radii.map(|radius| radius / scale)),
         Property::StrokeWeight(weight) => Property::StrokeWeight(weight / scale),
         Property::FontSize(size) => Property::FontSize(size / scale),
+        Property::Stack(Some(stack)) => {
+            let scale = f64::from(scale);
+            Property::Stack(Some(Box::new(Stack {
+                gap: stack.gap / scale,
+                line_gap: stack.line_gap / scale,
+                padding: stack.padding.map(|room| room / scale),
+                ..(**stack).clone()
+            })))
+        }
         Property::Recast(effects) => Property::Recast(
             effects
                 .iter()
@@ -108,7 +118,8 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Removed(_)
         | Property::Moved(_)
         | Property::Paint(_)
-        | Property::Effects(_) => {
+        | Property::Effects(_)
+        | Property::Stack(_) => {
             return None;
         }
     })

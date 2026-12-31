@@ -16,7 +16,7 @@ use std::mem::{discriminant, swap};
 
 use crate::{
     document::{Layer, Page, siblings_mut},
-    layout::{self, Measure, Sizing},
+    layout::{self, Measure, Sizing, Stack},
     paint::{Effect, Fill, Rgba},
     relocate::Move,
     remove::Slot,
@@ -43,6 +43,8 @@ pub enum Property {
     StrokeWeight(f32),
     /// The shadows and blurs, whole.
     Effects(Vec<Effect>),
+    /// A frame's auto layout, or none.
+    Stack(Option<Box<Stack>>),
     /// The effects, each by the one of the file it is written over: what a save writes of them.
     Recast(Vec<(Effect, EffectSource)>),
     Characters(String),
@@ -90,6 +92,7 @@ impl Property {
             | Self::Repaint(PaintList::Strokes, _) => "stroke",
             Self::StrokeWeight(_) => "stroke weight",
             Self::Effects(_) | Self::Recast(_) => "effect",
+            Self::Stack(_) => "auto layout",
             Self::Characters(_) => "text",
             Self::FontSize(_) => "font size",
             Self::Order(_) => "order",
@@ -124,6 +127,7 @@ impl Property {
             Self::Paint(slot) => return slot.swap(layer),
             Self::StrokeWeight(weight) => swap(weight, &mut layer.stroke_weight),
             Self::Effects(effects) => swap(effects, &mut layer.effects),
+            Self::Stack(stack) => swap(stack, &mut layer.stack),
             Self::Characters(characters) => {
                 let Some(text) = &mut layer.text else {
                     return false;
@@ -227,7 +231,8 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Sizing(_)
         | Property::Cell(_)
         | Property::Removed(_)
-        | Property::Moved(_) => true,
+        | Property::Moved(_)
+        | Property::Stack(_) => true,
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
         Property::StrokeWeight(_)

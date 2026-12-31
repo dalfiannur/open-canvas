@@ -17,6 +17,7 @@ use super::{
     Editor, INSPECTOR_WIDTH,
     corners::Corners,
     effects::{EffectFields, shadow_of, with_shadow},
+    stack::StackFields,
 };
 
 const PADDING: f32 = 10.0;
@@ -60,6 +61,7 @@ pub(super) struct Inspector {
     /// passes through gray.
     pub(super) picker: Option<(Picked, Hsv)>,
     pub(super) effects: EffectFields,
+    pub(super) stack: StackFields,
     hex: TextEdit,
     alpha: NumberFieldState,
 }
@@ -88,6 +90,11 @@ impl Editor {
             .map_or([0.0; 4], |layer| layer.corner_radii);
         let mut inspector = Inspector {
             corners: Corners::new(radii, &self.inspector.corners),
+            stack: StackFields::new(
+                self.selected_layer()
+                    .and_then(|layer| layer.stack.as_deref()),
+                &self.inspector.stack,
+            ),
             ..Inspector::default()
         };
         if let Some(layer) = self.selected_layer() {
@@ -480,6 +487,7 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
     if layer.shape == Shape::Rectangle {
         panel = panel.child(editor.radius_fields(layer));
     }
+    panel = editor.stack_rows(layer, panel);
     // A group paints nothing of its own.
     if !layer.fits_children {
         panel = paint_rows(editor, layer, PaintList::Fills, panel);

@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://dalfiannur.github.io/open-canvas/">Website</a> ·
   <a href="https://github.com/dalfiannur/open-canvas/releases">Download</a>
 </p>
 

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Canvas — open-source desktop design editor</title>
+    <meta
+      name="description"
+      content="Open-source desktop design editor for Linux and Windows. Opens .fig, .pen, and .sketch files and includes built-in AI."
+    />
+    <link rel="canonical" href="https://dalfiannur.github.io/open-canvas/" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Open Canvas" />
+    <meta
+      property="og:description"
+      content="Open-source desktop design editor for Linux and Windows."
+    />
+    <meta property="og:url" content="https://dalfiannur.github.io/open-canvas/" />
+    <meta property="og:image" content="https://dalfiannur.github.io/open-canvas/screenshot.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fafaf7, #101312);
+        --surface: light-dark(#ffffff, #181d1c);
+        --border: light-dark(#e3e3dc, #2b3331);
+        --text: light-dark(#16201e, #eef3f1);
+        --muted: light-dark(#56625f, #9daaa7);
+        --accent: light-dark(#0a6c65, #65c2b1);
+        --on-accent: light-dark(#ffffff, #06201d);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 Inter,
+          system-ui,
+          sans-serif;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        width: min(1080px, 100% - 2rem);
+        margin-inline: auto;
+      }
+
+      header,
+      nav,
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      header {
+        justify-content: space-between;
+        padding-block: 1.25rem;
+      }
+
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        color: var(--text);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+      }
+
+      .hero {
+        padding-block: 3.5rem 2.5rem;
+        text-align: center;
+      }
+
+      h1 {
+        max-width: 18ch;
+        margin: 0 auto 1rem;
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      .hero p {
+        max-width: 58ch;
+        margin: 0 auto 1.75rem;
+        color: var(--muted);
+        font-size: 1.15rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 0.65rem 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+
+      .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      section {
+        padding-block: 3rem 0;
+      }
+
+      h2 {
+        margin: 0 0 1.25rem;
+        font-size: 1.7rem;
+        letter-spacing: -0.02em;
+      }
+
+      h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1.05rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .card ul {
+        margin: 0.5rem 0 1rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .card li {
+        padding-block: 0.2rem;
+      }
+
+      .note {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      footer {
+        justify-content: space-between;
+        margin-top: 4rem;
+        padding-block: 1.75rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <span class="brand">
+        <img src="mark.svg" alt="" width="28" height="28" />
+        Open Canvas
+      </span>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/dalfiannur/open-canvas">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="hero">
+        <h1>Open-source desktop design editor</h1>
+        <p>
+          Open Canvas opens <code>.fig</code>, <code>.pen</code>, and <code>.sketch</code> files on
+          Linux and Windows, with built-in AI and no account.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#download">Download</a>
+          <a class="button" href="https://github.com/dalfiannur/open-canvas">View source</a>
+        </div>
+      </div>
+
+      <img
+        class="shot"
+        src="screenshot.png"
+        width="2784"
+        height="1886"
+        alt="The editor with a music app design open: pages and layers on the left, mobile screens on the canvas, design properties on the right"
+      />
+
+      <section id="features">
+        <h2>Features</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Your design files</h3>
+            <p>
+              Read and write native Figma files, open supported pen.dev and Sketch documents, and
+              copy and paste layers between apps.
+            </p>
+          </div>
+          <div class="card">
+            <h3>AI that builds designs</h3>
+            <p>
+              Describe what you want in chat and 100+ tools create and edit layers. Bring your own
+              API key for major providers or any compatible endpoint.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Scriptable</h3>
+            <p>
+              A headless CLI, XPath queries, the Figma Plugin API through <code>eval</code>, and an
+              MCP server for coding agents.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Components and auto layout</h3>
+            <p>
+              Reusable components, variants, variables, and flex and grid layout with live previews
+              of working controls.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Design to code</h3>
+            <p>
+              Export selections as JSX and Tailwind, generate design tokens, and render to PNG, SVG,
+              PDF, and more.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Collaboration</h3>
+            <p>
+              Share a peer-to-peer room over WebRTC with cursors, follow mode, and voice calls. No
+              server or account needed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="download">
+        <h2>Download</h2>
+        <p class="note">
+          Current builds are nightly pre-releases. Verify downloads against
+          <a href="https://github.com/dalfiannur/open-canvas/releases/download/nightly/SHA256SUMS"
+            >SHA256SUMS</a
+          >, or browse
+          <a href="https://github.com/dalfiannur/open-canvas/releases">all releases</a>.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Linux (x86_64)</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/dalfiannur/open-canvas/releases/download/nightly/OpenCanvas_nightly_amd64.AppImage"
+                  >AppImage</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/dalfiannur/open-canvas/releases/download/nightly/OpenCanvas_nightly_amd64.deb"
+                  >Debian and Ubuntu (.deb)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/dalfiannur/open-canvas/releases/download/nightly/OpenCanvas-nightly-1.x86_64.rpm"
+                  >Fedora (.rpm)</a
+                >
+              </li>
+            </ul>
+            <p class="note">
+              Requires glibc 2.39 or later (Ubuntu 24.04, Debian 13, Fedora 40). The .deb and .rpm
+              also need WebKitGTK 2.40+.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Windows</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/dalfiannur/open-canvas/releases/download/nightly/OpenCanvas_nightly_x64-setup.exe"
+                  >Installer for x64</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/dalfiannur/open-canvas/releases/download/nightly/OpenCanvas_nightly_arm64-setup.exe"
+                  >Installer for ARM64</a
+                >
+              </li>
+            </ul>
+            <p class="note">Requires Windows 10 or later.</p>
+          </div>
+        </div>
+        <p class="note">Official builds send no pings, usage stats, or error reports.</p>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>
+        An independent fork of
+        <a href="https://github.com/open-pencil/open-pencil">OpenPencil</a> by Danila Poyarkov.
+      </span>
+      <span>
+        <a href="https://openpencil.dev">OpenPencil guides</a> ·
+        <a href="https://github.com/dalfiannur/open-canvas/blob/master/LICENSE">MIT License</a>
+      </span>
+    </footer>
+  </body>
+</html>

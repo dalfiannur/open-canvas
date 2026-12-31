@@ -41,7 +41,8 @@ This file holds the repository map and the rules that apply everywhere. Rules fo
 | `desktop` | Tauri v2 shell, capabilities, native credentials, menus | `desktop/AGENTS.md` |
 | `native` | The all-Rust editor window, with no webview: the `.fig` reader's layers as a document model (`model/`) and the window drawn with Rune (`rune/`, its own workspace and toolchain); the READMEs list what it draws and leaves out | `native/README.md` |
 | `packaging` | Store and package-manager definitions for the desktop app, one folder per channel (Snap), built from release artifacts | `packaging/AGENTS.md` |
-| `vite` | The app's Vite plugins, aliases, and dev server; `appSourceConfig()` lends the aliases, icons, and build constants to the docs landing | — |
+|`vite`|The app's Vite plugins, aliases, and dev server; `appSourceConfig()` lends the aliases, icons, and build constants to the docs landing|—|
+|`site`|Open Canvas's one-page website on GitHub Pages, static HTML that `.github/workflows/pages.yml` publishes|—|
 | `tests` | Central app, integration, E2E, native, and Figma acceptance tests | `tests/AGENTS.md` |
 | `tools`, `.github` | Private repo tooling, CI classification, releases, brand generation | `tools/AGENTS.md` |
 | `skills/open-pencil` | Installable agent skill | `packages/core/AGENTS.md` (Tools) |

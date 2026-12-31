@@ -31,6 +31,7 @@ mod shapes;
 mod snap;
 mod stack;
 mod tree;
+mod typography;
 mod write;
 
 const FIXTURE: &str = concat!(

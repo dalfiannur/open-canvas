@@ -321,7 +321,7 @@ impl Builder<'_> {
             style: TextStyle {
                 family: self.family(&t.font),
                 italic: t.font.italic && segments.is_empty(),
-                tracking: t.letter_spacing * scale,
+                tracking: t.letter_spacing.pixels(t.size) * scale,
                 features: if segments.is_empty() {
                     small_caps(t.case)
                 } else {

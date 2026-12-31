@@ -20,6 +20,7 @@ use super::{
     points::PointFields,
     sizing::LimitFields,
     stack::StackFields,
+    typography::TypeFields,
 };
 
 const PADDING: f32 = 10.0;
@@ -64,6 +65,7 @@ pub(super) struct Inspector {
     pub(super) picker: Option<(Picked, Hsv)>,
     pub(super) effects: EffectFields,
     pub(super) stack: StackFields,
+    pub(super) typography: TypeFields,
     pub(super) limits: LimitFields,
     pub(super) points: PointFields,
     hex: TextEdit,
@@ -95,6 +97,7 @@ impl Editor {
         let mut inspector = Inspector {
             corners: Corners::new(radii, &self.inspector.corners),
             limits: LimitFields::new(self.selected_layer()),
+            typography: TypeFields::new(self.selected_layer(), &self.inspector.typography),
             points: PointFields::new(self.selected_layer().and_then(|layer| layer.regular)),
             stack: StackFields::new(
                 self.selected_layer()
@@ -459,7 +462,7 @@ fn paint_rows(editor: &Editor, layer: &Layer, list: PaintList, mut panel: El) ->
     clippy::cast_possible_truncation,
     reason = "a layer's measures are f32"
 )]
-fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
+fn properties(editor: &Editor, layer: &Layer, mut panel: El, overlays: &mut Vec<El>) -> El {
     let (kit, fields) = (&editor.kit, &editor.inspector);
     let opacity = Slider::new("opacity", layer.opacity)
         .label(format!("Opacity {:.0}%", layer.opacity * 100.0))
@@ -543,10 +546,11 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                     .build(kit),
             );
     }
+    panel = editor.type_rows(layer, panel, overlays);
     panel
 }
 
-pub(super) fn panel(editor: &Editor) -> El {
+pub(super) fn panel(editor: &Editor, overlays: &mut Vec<El>) -> El {
     let kit = &editor.kit;
     let panel = col()
         .key("properties")
@@ -564,6 +568,7 @@ pub(super) fn panel(editor: &Editor) -> El {
             editor,
             layer,
             col().key(layer.id.to_string()).w_full().gap(6.0),
+            overlays,
         )),
         None if editor.selection.len() > 1 => panel.child(label(
             format!("{} layers selected.", editor.selection.len()),

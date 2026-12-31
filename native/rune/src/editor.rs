@@ -22,6 +22,7 @@ mod stack;
 #[cfg(test)]
 mod tests;
 mod tree_drag;
+mod typography;
 mod write;
 
 use std::{
@@ -40,7 +41,7 @@ use rune::{
     Cursor, Cx, El, FileDialogOptions, Key, KeyEvent, Live, LiveShape, TextEdit, Tx, Waker, col,
     el, row,
 };
-use rune_kit_core::{Kit, TreeModel};
+use rune_kit_core::{Kit, TreeModel, root};
 
 use crate::scene::{Rasters, Scene, TextMeasure};
 use crate::webfonts::WebFonts;
@@ -552,7 +553,8 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
     let (width, height) = cx.window_size();
     let border = editor.kit.c.border_weak;
     let rule = || el().w_full().h(1.0).fill(border);
-    col()
+    let mut overlays = Vec::new();
+    let window = col()
         .size(width, height)
         .fill(editor.kit.c.bg_base)
         // Each press begins another step of the history, and so does committing a field.
@@ -600,9 +602,10 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
                 .child(el().w(1.0).h_full().fill(border))
                 .child(editor.canvas())
                 .child(el().w(1.0).h_full().fill(border))
-                .child(inspector::panel(editor)),
+                .child(inspector::panel(editor, &mut overlays)),
         )
         .child(rule())
         .child(editor.status())
-        .children(leave::dialog(editor))
+        .children(leave::dialog(editor));
+    root(window, overlays)
 }

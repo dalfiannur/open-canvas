@@ -33,6 +33,7 @@ mod effects;
 mod layout;
 mod message;
 mod paints;
+mod text;
 
 /// The fields a text style sets, which a layer keeps as its own once detached from it.
 const TEXT_STYLE_FIELDS: [&str; 10] = [
@@ -314,7 +315,7 @@ impl<'d> Patch<'d> {
         let mut stale: Vec<&str> = Vec::new();
         for property in properties {
             match property {
-                Property::Characters(_) => stale.push("derivedTextData"),
+                Property::Characters(_) | Property::Relook(_) => stale.push("derivedTextData"),
                 Property::FontSize(_) => stale.extend(["derivedTextData", "fontSize"]),
                 Property::Radii(_) | Property::StrokeWeight(_) => {
                     stale.extend(["fillGeometry", "strokeGeometry"]);
@@ -520,21 +521,29 @@ impl<'d> Patch<'d> {
             Property::Characters(characters) => {
                 self.characters(fields, target, characters)?;
             }
+            // The window's own form of the edit, which a save gets with what was.
+            Property::Look(_) => {}
+            Property::Relook(looks) => self.look(fields, target, &looks[0], &looks[1])?,
             Property::FontSize(size) => {
-                for name in TEXT_STYLE_FIELDS {
-                    if self.effective(target, "styleIdForText")?.is_some()
-                        && let Some(value) = self.effective(target, name)?
-                    {
-                        fields.set(name, value)?;
-                    }
-                }
-                self.detach(fields, target, "styleIdForText")?;
+                self.unstyle(fields, target)?;
                 fields.set("fontSize", floats(&[*size]))?;
                 fields.remove("derivedTextData");
                 unbind(fields, &["FONT_SIZE"])?;
             }
         }
         Ok(())
+    }
+
+    /// Takes a layer off its text style, keeping what the style gave it as its own.
+    fn unstyle(&self, fields: &mut Fields<'d>, target: &Target<'_>) -> Result<()> {
+        if self.effective(target, "styleIdForText")?.is_some() {
+            for name in TEXT_STYLE_FIELDS {
+                if let Some(value) = self.effective(target, name)? {
+                    fields.set(name, value)?;
+                }
+            }
+        }
+        self.detach(fields, target, "styleIdForText")
     }
 
     /// Gives a text other characters, and the per-character and per-line data to match.

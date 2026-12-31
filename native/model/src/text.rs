@@ -3,12 +3,14 @@
 //! the characters).
 
 mod fit;
+mod look;
 mod paragraphs;
 
 use std::{borrow::Cow, ops::Range, sync::Arc};
 
 pub use fit::{CapTrim, Truncation, VerticalAlign};
 use fit::{cap_height_of, truncation_of};
+pub use look::{AUTO, Look, Spacing, style_name, weights};
 pub use paragraphs::{Item, Items, ListType, Paragraph, Paragraphs};
 
 use open_pencil_fig::model::{
@@ -95,8 +97,7 @@ pub struct Text {
     /// holds where the font is not at hand. None when the file keeps no layout, or the layer
     /// states its line height in pixels.
     pub natural_line_height: Option<f32>,
-    /// Extra space after each glyph in pixels.
-    pub letter_spacing: f32,
+    pub letter_spacing: Spacing,
     pub decoration: Decoration,
     pub case: Case,
     pub paragraphs: Paragraphs,
@@ -165,8 +166,8 @@ impl Text {
             natural_line_height: natural_line_height_of(fields, first_line, line_height),
             letter_spacing: fields
                 .letter_spacing()
-                .and_then(|n| pixels_of(n, size))
-                .unwrap_or(0.0),
+                .and_then(spacing_of)
+                .unwrap_or(Spacing::Pixels(0.0)),
             decoration: fields
                 .text_decoration()
                 .map_or_else(Decoration::default, decoration_of),
@@ -392,6 +393,16 @@ fn line_height_of(number: &Number) -> Option<LineHeight> {
     }
 }
 
+/// A layer's letter spacing in the unit it states; none for a raw or unlisted one.
+#[expect(clippy::cast_possible_truncation, reason = "font metrics are small")]
+fn spacing_of(number: &Number) -> Option<Spacing> {
+    match number.units {
+        NumberUnits::Pixels => Some(Spacing::Pixels(number.value as f32)),
+        NumberUnits::Percent => Some(Spacing::Percent(number.value as f32)),
+        _ => None,
+    }
+}
+
 /// A letter spacing in pixels from a Figma number in pixels or percent of the font size; none
 /// for a raw or unlisted unit.
 #[expect(clippy::cast_possible_truncation, reason = "font metrics are small")]
@@ -501,7 +512,7 @@ mod tests {
             },
             line_height: None,
             natural_line_height: None,
-            letter_spacing: 0.0,
+            letter_spacing: Spacing::Pixels(0.0),
             decoration: Decoration::None,
             case: Case::Original,
             paragraphs: Paragraphs::default(),

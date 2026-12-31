@@ -8,6 +8,7 @@ use crate::{
     history::{EffectSource, PaintList, Property},
     layout::Stack,
     paint::{Effect, Shadow},
+    text::{LineHeight, Look, Spacing},
 };
 
 /// Gives an instance's component property a layer's visibility or text.
@@ -50,6 +51,19 @@ pub(super) fn unscaled(property: &Property, scale: f32) -> Property {
         Property::Radii(radii) => Property::Radii(radii.map(|radius| radius / scale)),
         Property::StrokeWeight(weight) => Property::StrokeWeight(weight / scale),
         Property::FontSize(size) => Property::FontSize(size / scale),
+        Property::Relook(looks) => {
+            let shrunk = |mut look: Look| {
+                if let Some(LineHeight::Pixels(height)) = &mut look.line_height {
+                    *height /= scale;
+                }
+                if let Spacing::Pixels(spacing) = &mut look.letter_spacing {
+                    *spacing /= scale;
+                }
+                look
+            };
+            let [look, was] = (**looks).clone();
+            Property::Relook(Box::new([shrunk(look), shrunk(was)]))
+        }
         Property::Stack(Some(stack)) => {
             let scale = f64::from(scale);
             Property::Stack(Some(Box::new(Stack {
@@ -122,7 +136,9 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Stack(_)
         | Property::Absolute(_)
         | Property::Regular(_)
-        | Property::Limits { .. } => {
+        | Property::Limits { .. }
+        | Property::Look(_)
+        | Property::Relook(_) => {
             return None;
         }
     })

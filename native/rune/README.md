@@ -131,6 +131,9 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   the group takes the turn of what it holds.
 - Edits name, position, size, opacity, visibility, radius, solid colors and their alpha, stroke
   weight, and text in the properties panel. A number is typed, or dragged sideways.
+- Sets a text's font, found by typing in the list of Inter, the machine's families, and those the
+  file names, its weight and slant, line height, letter spacing, and alignment across and down.
+  Ranges styled on their own keep their styles.
 - Rounds a rectangle's corners together, or one by one behind the button beside `Radius`, which
   reads `Mixed` while they differ.
 - Adds a solid fill or stroke with `+` in the properties panel, over the ones the layer has, and

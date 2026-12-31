@@ -81,6 +81,10 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
         if !same_length(text.size, other.size) {
             found.push(Property::FontSize(text.size));
         }
+        let [look, was] = [text.look(), other.look()];
+        if !look.says(&was) {
+            found.push(Property::Relook(Box::new([look, was])));
+        }
     }
     if layer.stack != other.stack {
         found.push(Property::Stack(layer.stack.clone()));

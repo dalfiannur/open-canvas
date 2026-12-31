@@ -22,6 +22,7 @@ use crate::network::Network;
 use crate::pages::background_of;
 use crate::paint::{Effect, Fill, Hidden, Rgba, effects_of, every_paint, split};
 use crate::regular::{POINTS, Regular, STAR_INNER};
+use crate::save::Dropped;
 use crate::text::Text;
 
 /// A transform from a layer's own space to its parent's: `x' = a·x + c·y + tx`.
@@ -431,11 +432,9 @@ pub struct Document {
     pub pages: Vec<Page>,
     pub(crate) next_id: u32,
     pub(crate) images: Images,
-    /// The records of the layers saving has left out of the file, by layer id, which an undo
-    /// puts back.
-    pub(crate) removed: HashMap<u32, Vec<Vec<u8>>>,
-    /// The records of the pages a save left out, by their GUIDs.
-    pub(crate) removed_pages: HashMap<u64, Vec<Vec<u8>>>,
+    /// The records saving has left out of the file, of layers and pages, which an undo puts
+    /// back.
+    pub(crate) dropped: Dropped,
     /// Whether records were added to `fig` that the file in `images` does not have.
     pub(crate) grown: bool,
     /// The session of the GUIDs given to copies, and how many it has given.
@@ -543,8 +542,7 @@ impl Document {
                 file,
                 decoded: HashMap::new(),
             },
-            removed: HashMap::new(),
-            removed_pages: HashMap::new(),
+            dropped: Dropped::new(),
             grown: false,
             minted: None,
         })

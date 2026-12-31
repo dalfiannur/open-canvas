@@ -163,3 +163,26 @@ fn a_child_turned_in_auto_layout_takes_the_room_of_its_box() {
     let read = saved(&mut document);
     same(&document, &read);
 }
+
+#[test]
+fn a_mirrored_layer_that_stands_upright_is_saved() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let rectangle = document
+        .create(
+            0,
+            None,
+            NewLayer::Rectangle,
+            [5000.0, 0.0],
+            Some([20.0, 10.0]),
+            &mut Unmeasured,
+        )
+        .unwrap();
+    let id = rectangle.id;
+    assert!(history.append(&mut document.pages, 0, None, rectangle, &mut Unmeasured));
+    // Its transform has zeros with a sign, which the file writes without one.
+    let moves = turned(&document.pages[0], &[id], Turn::FlipHorizontal);
+    give(&mut document, &mut history, moves);
+    let read = saved(&mut document);
+    same(&document, &read);
+}

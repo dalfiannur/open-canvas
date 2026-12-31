@@ -227,7 +227,8 @@ impl Editor {
                 );
             }
         }
-        if frame {
+        // A group is as large as what it holds: it has nothing to clip.
+        if frame && !layer.fits_children {
             body.push(
                 col().key("clip").child(
                     Checkbox::new(layer.clips)

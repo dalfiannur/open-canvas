@@ -6,16 +6,17 @@ use open_pencil_fig::{
 };
 
 use super::{Patch, count};
-use crate::save::values::guid_bytes;
+use crate::save::{Dropped, values::guid_bytes};
 
 impl Patch<'_> {
-    /// Leaves records out of the file, and returns their bytes.
-    pub(in crate::save) fn remove(&mut self, records: &[RecordId]) -> Vec<Vec<u8>> {
+    /// Leaves records out of the file, and keeps them in `dropped`.
+    pub(in crate::save) fn remove(&mut self, records: &[RecordId], dropped: &mut Dropped) {
         self.removed.extend(records);
-        records
-            .iter()
-            .map(|&record| self.fig.message[self.fig.index.records[record].span.range()].to_vec())
-            .collect()
+        for &record in records {
+            let record = &self.fig.index.records[record];
+            let bytes = self.fig.message[record.span.range()].to_vec();
+            dropped.insert(record.guid, (record.parent, bytes));
+        }
     }
 
     /// Puts a record under another at `position` among its children.

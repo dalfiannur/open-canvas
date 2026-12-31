@@ -155,3 +155,17 @@ fn a_strokes_position_and_a_frames_clipping_are_saved() {
     history.undo(&mut document.pages).unwrap();
     same(&saved(&mut document), &open(DESIGN));
 }
+
+#[test]
+fn a_group_clips_nothing_to_set() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let group = pick(&document, |layer| layer.fits_children && !layer.in_instance);
+    assert!(!history.set(
+        &mut document.pages,
+        0,
+        group,
+        &Property::Clips(true),
+        &mut crate::layout::Unmeasured,
+    ));
+}

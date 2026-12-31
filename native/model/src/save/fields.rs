@@ -87,6 +87,36 @@ impl<'s> Fields<'s> {
         }
     }
 
+    /// Gives each field this message sets the value `after` has for it, where that is not the
+    /// value `before` had: none where `after` leaves it out. Whether any changed.
+    pub(super) fn follow(&mut self, before: &Self, after: &Self) -> bool {
+        let value = |of: &Self, at: usize| {
+            of.entries
+                .iter()
+                .find(|(index, _)| *index == at)
+                .map(|(_, value)| value.clone())
+        };
+        let mut changed = false;
+        self.entries.retain_mut(|(index, held)| {
+            let now = value(after, *index);
+            if value(before, *index) == now {
+                return true;
+            }
+            match now {
+                Some(now) => {
+                    changed |= *held != now;
+                    *held = now;
+                    true
+                }
+                None => {
+                    changed = true;
+                    false
+                }
+            }
+        });
+        changed
+    }
+
     /// Gives this message every field `other` sets but those of `except`.
     pub(super) fn overlay(&mut self, other: &Self, except: &[&str]) {
         let fields = &self.schema.definitions[self.definition].fields;

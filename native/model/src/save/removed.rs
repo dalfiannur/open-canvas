@@ -1,16 +1,19 @@
-//! The records of deleted layers: a save leaves them out of the file, and keeps their bytes so
-//! that the save after an undo can put them back.
+//! The records of deleted layers and pages: a save leaves them out of the file, and keeps them
+//! so that the save after an undo can put them back.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use open_pencil_fig::{Document as FigDocument, kiwi::Reader};
 
-use super::{SaveError, archive, fields::count, label, pages::missing_pages};
+use super::{SaveError, archive, fields::count, label};
 use crate::{
     document::{Document, Images, Layer, read_layers},
     history::Property,
     remove::Slot,
 };
+
+/// The records a save left out of the file, by their GUIDs, each with the GUID of what held it.
+pub(crate) type Dropped = HashMap<u64, (u64, Vec<u8>)>;
 
 /// The layers that `other` does not have, outside instances, each standing for all it holds.
 pub(super) fn missing<'a>(layers: &'a [Layer], other: &[Layer]) -> Vec<&'a Layer> {
@@ -64,47 +67,75 @@ impl Document {
         self.settle()
     }
 
-    /// The file with the records of the layers brought back since it left them out; none where no
-    /// layer is missing from it.
+    /// The file with the records of the layers and pages brought back since it left them out;
+    /// none where none is missing from it.
     fn restored(&mut self) -> Result<Option<(FigDocument, Images)>, SaveError> {
         let mut restored: Option<(FigDocument, Images)> = None;
-        if self.removed.is_empty() && self.removed_pages.is_empty() {
+        if self.dropped.is_empty() {
             return Ok(restored);
         }
-        // A layer brought back into one that is missing too waits for it.
-        let mut tried = HashSet::new();
+        // What each record left out held, which comes back with it.
+        let mut held: HashMap<u64, Vec<u64>> = HashMap::new();
+        for (&guid, &(parent, _)) in &self.dropped {
+            held.entry(parent).or_default().push(guid);
+        }
         loop {
             let (fig, images) = match &mut restored {
                 Some((fig, images)) => (&*fig, images),
                 None => (&self.fig, &mut self.images),
             };
-            let mut records = missing_pages(&self.pages, &self.removed_pages, fig);
+            let absent = |guid: u64| fig.index.find(guid).is_none();
+            let mut wanted = Vec::new();
             for page in &self.pages {
-                let Some(ids) = page.ids().filter(|_| !page.removed) else {
+                if page.removed {
+                    continue;
+                }
+                if absent(page.guid) {
+                    wanted.push(page.guid);
+                }
+                let Some(ids) = page.ids() else {
                     continue;
                 };
                 let (mut ids, mut next_id) = (ids.clone(), self.next_id);
-                let Some((filed, _)) = read_layers(fig, images, page.guid, &mut ids, &mut next_id)?
-                else {
-                    continue;
-                };
-                for layer in missing(&page.layers, &filed) {
-                    let held = self
-                        .removed
-                        .get(&layer.id)
-                        .filter(|_| tried.insert(layer.id))
-                        .ok_or_else(|| {
-                            let removal = Property::Removed(Slot::default());
-                            SaveError::Unwritable(vec![label(layer, &removal)])
-                        })?;
-                    records.extend_from_slice(held);
+                // A page that is missing too has all its layers to be found.
+                let filed = read_layers(fig, images, page.guid, &mut ids, &mut next_id)?
+                    .map(|(filed, _)| filed);
+                for layer in missing(&page.layers, filed.as_deref().unwrap_or_default()) {
+                    if absent(layer.guid) && !self.dropped.contains_key(&layer.guid) {
+                        let removal = Property::Removed(Slot::default());
+                        return Err(SaveError::Unwritable(vec![label(layer, &removal)]));
+                    }
+                    // With all it holds as the page has it, which may have come from elsewhere.
+                    own(layer, &mut wanted);
                 }
             }
+            let mut seen: HashSet<u64> = wanted.iter().copied().collect();
+            let mut at = 0;
+            while let Some(&guid) = wanted.get(at) {
+                let under = held.get(&guid).into_iter().flatten();
+                wanted.extend(under.copied().filter(|&guid| seen.insert(guid)));
+                at += 1;
+            }
+            let mut taken = HashSet::new();
+            let records: Vec<Vec<u8>> = wanted
+                .into_iter()
+                .filter(|&guid| absent(guid) && taken.insert(guid))
+                .filter_map(|guid| self.dropped.get(&guid))
+                .map(|(_, bytes)| bytes.clone())
+                .collect();
             if records.is_empty() {
                 return Ok(restored);
             }
             let file = archive::with_message(images.file(), &with_records(fig, &records)?)?;
             restored = Some((FigDocument::open(&file)?, self.images.over(file)));
         }
+    }
+}
+
+/// The GUIDs of the records of `layer` and of what it holds outside instances.
+fn own(layer: &Layer, found: &mut Vec<u64>) {
+    found.push(layer.guid);
+    for child in layer.children.iter().filter(|child| !child.in_instance) {
+        own(child, found);
     }
 }

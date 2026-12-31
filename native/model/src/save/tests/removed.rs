@@ -134,3 +134,21 @@ fn a_deletion_in_a_component_with_instances_is_undone_after_saving() {
     saved(&mut document);
     assert_eq!(all(&document.pages[0].layers).len(), before);
 }
+
+#[test]
+fn a_layer_comes_back_without_the_frame_it_was_deleted_in() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let inner = pick(&document, |layer| layer.name == HEADLINE);
+    let frame = history
+        .wrap(&mut document, 0, &[inner], &mut Doubled)
+        .unwrap();
+    saved(&mut document);
+    assert!(history.remove(&mut document.pages, 0, frame, &mut Doubled));
+    saved(&mut document);
+    // The frame back with its layer, and then the layer out of it again: nothing saved between
+    // the two, so the layer returns without the frame.
+    history.undo(&mut document.pages).unwrap();
+    history.undo(&mut document.pages).unwrap();
+    same(&saved(&mut document), &open(DESIGN));
+}

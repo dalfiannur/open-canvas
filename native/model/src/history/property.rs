@@ -202,7 +202,13 @@ impl Property {
             }
             Self::Shown(list, index, shown) => return list.show(layer, *index, shown),
             Self::StrokeSide(side) => swap(side, &mut layer.stroke_side),
-            Self::Clips(clips) => swap(clips, &mut layer.clips),
+            // A group is as large as what it holds, which the file says it clips none of.
+            Self::Clips(clips) => {
+                if layer.fits_children {
+                    return false;
+                }
+                swap(clips, &mut layer.clips);
+            }
             Self::Constraints(constraints) => swap(constraints, &mut layer.place.constraints),
             Self::Paint(slot) => return slot.swap(layer),
             Self::StrokeWeight(weight) => swap(weight, &mut layer.stroke_weight),

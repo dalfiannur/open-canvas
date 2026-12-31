@@ -28,6 +28,7 @@ use crate::{
 pub(crate) use copy::Records;
 pub(crate) use new::NewRecord;
 use patch::{PageReading, Patch};
+pub(crate) use removed::Dropped;
 use removed::missing;
 
 /// A sibling position on top of `low`.
@@ -296,7 +297,7 @@ impl Document {
                     .ok_or(open_pencil_fig::Error::NoOccurrence)?;
                 let record = expansion.occurrences[at].record;
                 let records = records_under(&fig.index, record);
-                self.removed.insert(id, patch.remove(&records));
+                patch.remove(&records, &mut self.dropped);
             }
             for (id, properties) in &edits.layers {
                 let (layer, at) = shown(*id)?;
@@ -325,7 +326,7 @@ impl Document {
         if !unwritable.is_empty() {
             return Err(SaveError::Unwritable(unwritable));
         }
-        let paged = pages::write_pages(fig, &self.pages, &mut self.removed_pages, &mut patch)?;
+        let paged = pages::write_pages(fig, &self.pages, &mut self.dropped, &mut patch)?;
         if changed.is_empty() && !paged && !self.grown {
             return Ok(None);
         }

@@ -354,6 +354,7 @@ mod paged;
 mod painted;
 mod pasted;
 mod removed;
+mod resized;
 mod shaped;
 mod stacked;
 mod styled;

@@ -312,6 +312,7 @@ impl<'d> Patch<'d> {
             layer,
             is_override: false,
         };
+        let before = fields.clone();
         for property in properties {
             self.set(&mut fields, &target, property)?;
         }
@@ -320,6 +321,7 @@ impl<'d> Patch<'d> {
         {
             target.is_override = true;
             let root = [occurrence.component];
+            let written = fields.clone();
             let mut data = fields.child("symbolData")?;
             let mut overrides = data.list("symbolOverrides")?;
             let mut changed = false;
@@ -333,6 +335,8 @@ impl<'d> Patch<'d> {
                         changed = true;
                     }
                 }
+                // A property written in several fields, such as auto layout.
+                changed |= entry.follow(&before, &written);
             }
             if changed {
                 data.set_list("symbolOverrides", &overrides)?;

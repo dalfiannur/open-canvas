@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use open_pencil_fig::{Document as FigDocument, index::RecordId, kiwi::Malformed};
 
 use super::{
-    Patch, SaveError,
+    Dropped, Patch, SaveError,
     fields::{Fields, boolean, floats, string},
     new::choice,
     values::guid_bytes,
@@ -118,11 +118,11 @@ impl Document {
 }
 
 /// Writes what the pages say of themselves, and leaves out the records of the deleted ones,
-/// keeping them in `removed`. Whether anything of them changed.
+/// keeping them in `dropped`. Whether anything of them changed.
 pub(super) fn write_pages(
     fig: &FigDocument,
     pages: &[Page],
-    removed: &mut HashMap<u64, Vec<Vec<u8>>>,
+    dropped: &mut Dropped,
     patch: &mut Patch<'_>,
 ) -> Result<bool, SaveError> {
     let mut changed = false;
@@ -131,8 +131,7 @@ pub(super) fn write_pages(
             continue;
         };
         if page.removed {
-            let records = records_under(&fig.index, record);
-            removed.insert(page.guid, patch.remove(&records));
+            patch.remove(&records_under(&fig.index, record), dropped);
             changed = true;
             continue;
         }
@@ -156,21 +155,7 @@ pub(super) fn write_pages(
     Ok(changed)
 }
 
-/// The records of the live pages of `pages` a save left out of `fig`, to be put back.
-pub(super) fn missing_pages(
-    pages: &[Page],
-    removed: &HashMap<u64, Vec<Vec<u8>>>,
-    fig: &FigDocument,
-) -> Vec<Vec<u8>> {
-    pages
-        .iter()
-        .filter(|page| !page.removed && fig.index.find(page.guid).is_none())
-        .filter_map(|page| removed.get(&page.guid))
-        .flatten()
-        .cloned()
-        .collect()
-}
-
 fn same_color(filed: Option<Rgba>, color: Rgba) -> bool {
-    filed.is_some_and(|filed| filed.0.map(f32::to_bits) == color.0.map(f32::to_bits))
+    // By value: a zero is written without its sign.
+    filed.is_some_and(|filed| filed == color)
 }

@@ -7,6 +7,12 @@ use crate::{
     paint::{Fill, Rgba},
 };
 
+/// A number as the file holds it: a `.fig` file writes a zero with no sign, which a mirrored
+/// layer's transform has.
+fn filed(value: f32) -> u32 {
+    if value == 0.0 { 0 } else { value.to_bits() }
+}
+
 /// The properties a layer has other values of than `other`, with the layer's values. Numbers
 /// compare as `f32`, which is what a `.fig` file holds them as.
 pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
@@ -14,7 +20,7 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
         clippy::cast_possible_truncation,
         reason = "compared as the file holds it"
     )]
-    let narrow = |pair: [f64; 2]| pair.map(|value| (value as f32).to_bits());
+    let narrow = |pair: [f64; 2]| pair.map(|value| filed(value as f32));
     // The whole transform: a layer moved into a turned parent is turned back against it.
     #[expect(
         clippy::cast_possible_truncation,
@@ -22,9 +28,9 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     )]
     let placed = |layer: &Layer| {
         let t = layer.transform;
-        [t.a, t.b, t.c, t.d, t.tx, t.ty].map(|value| (value as f32).to_bits())
+        [t.a, t.b, t.c, t.d, t.tx, t.ty].map(|value| filed(value as f32))
     };
-    let bits = |values: [f32; 4]| values.map(f32::to_bits);
+    let bits = |values: [f32; 4]| values.map(filed);
     // A scaled instance multiplies lengths saved in its component's units, which does not give
     // back every bit.
     let same_length = |a: f32, b: f32| (a - b).abs() <= a.abs().max(b.abs()) * 1e-5;
@@ -38,7 +44,7 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     if layer.visible != other.visible {
         found.push(Property::Visible(layer.visible));
     }
-    if layer.opacity.to_bits() != other.opacity.to_bits() {
+    if filed(layer.opacity) != filed(other.opacity) {
         found.push(Property::Opacity(layer.opacity));
     }
     if placed(layer) != placed(other) {

@@ -17,6 +17,7 @@ use super::{
     Editor, INSPECTOR_WIDTH,
     corners::Corners,
     effects::{EffectFields, shadow_of, with_shadow},
+    sizing::LimitFields,
     stack::StackFields,
 };
 
@@ -62,6 +63,7 @@ pub(super) struct Inspector {
     pub(super) picker: Option<(Picked, Hsv)>,
     pub(super) effects: EffectFields,
     pub(super) stack: StackFields,
+    pub(super) limits: LimitFields,
     hex: TextEdit,
     alpha: NumberFieldState,
 }
@@ -90,6 +92,7 @@ impl Editor {
             .map_or([0.0; 4], |layer| layer.corner_radii);
         let mut inspector = Inspector {
             corners: Corners::new(radii, &self.inspector.corners),
+            limits: LimitFields::new(self.selected_layer()),
             stack: StackFields::new(
                 self.selected_layer()
                     .and_then(|layer| layer.stack.as_deref()),
@@ -487,6 +490,7 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
     if layer.shape == Shape::Rectangle {
         panel = panel.child(editor.radius_fields(layer));
     }
+    panel = editor.sizing_rows(layer, panel);
     panel = editor.stack_rows(layer, panel);
     // A group paints nothing of its own.
     if !layer.fits_children {

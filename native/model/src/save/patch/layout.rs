@@ -1,7 +1,7 @@
 //! Writing what auto layout changes: the geometry an instance derives, the turn of siblings, and
 //! what follows a layer's content or fills its stack.
 
-use super::{super::new::choice, super::order, *};
+use super::{super::new::choice, super::order, super::values::unbind, *};
 use crate::layout::{Across, Direction, Justify, Sizing, Stack};
 
 impl<'d> Patch<'d> {
@@ -172,6 +172,45 @@ impl<'d> Patch<'d> {
         }
         // Left out, the size along a stack hugs, whether or not the layer's did before.
         self.sizing(fields, target, Sizing::of(target.layer))
+    }
+
+    /// Writes whether auto layout leaves the layer out of its flow.
+    pub(super) fn positioning(
+        &self,
+        fields: &mut Fields<'d>,
+        target: &Target<'_>,
+        absolute: bool,
+    ) -> Result<()> {
+        let member = if absolute { "ABSOLUTE" } else { "AUTO" };
+        self.choose(fields, target, "stackPositioning", member, "AUTO")
+    }
+
+    /// Writes a layer's least and most sizes: a side with no least is 0, and with no most,
+    /// infinity, as `packages/fig` writes them.
+    pub(super) fn limits(
+        &self,
+        fields: &mut Fields<'d>,
+        target: &Target<'_>,
+        min: [Option<f64>; 2],
+        max: [Option<f64>; 2],
+    ) -> Result<()> {
+        for (name, sides, none, bound) in [
+            ("minSize", min, 0.0, ["MIN_WIDTH", "MIN_HEIGHT"]),
+            ("maxSize", max, f64::INFINITY, ["MAX_WIDTH", "MAX_HEIGHT"]),
+        ] {
+            let encoded = |sides: [f64; 2]| {
+                let mut size = fields.blank(name)?;
+                size.set("value", floats(&sides.map(narrow)))?;
+                Ok::<_, Malformed>(size.encode())
+            };
+            let value = encoded(sides.map(|side| side.unwrap_or(none)))?;
+            let unset = encoded([none; 2])?;
+            if self.effective(target, name)?.unwrap_or(unset) != value {
+                fields.set(name, value)?;
+                unbind(fields, &bound)?;
+            }
+        }
+        Ok(())
     }
 
     /// Writes what follows a layer's content and what fills its stack.

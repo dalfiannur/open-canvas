@@ -45,6 +45,13 @@ pub enum Property {
     Effects(Vec<Effect>),
     /// A frame's auto layout, or none.
     Stack(Option<Box<Stack>>),
+    /// Whether auto layout leaves the layer where its constraints keep it.
+    Absolute(bool),
+    /// The least and most sizes auto layout gives the layer, across then down.
+    Limits {
+        min: [Option<f64>; 2],
+        max: [Option<f64>; 2],
+    },
     /// The effects, each by the one of the file it is written over: what a save writes of them.
     Recast(Vec<(Effect, EffectSource)>),
     Characters(String),
@@ -93,6 +100,8 @@ impl Property {
             Self::StrokeWeight(_) => "stroke weight",
             Self::Effects(_) | Self::Recast(_) => "effect",
             Self::Stack(_) => "auto layout",
+            Self::Absolute(_) => "positioning",
+            Self::Limits { .. } => "size limits",
             Self::Characters(_) => "text",
             Self::FontSize(_) => "font size",
             Self::Order(_) => "order",
@@ -128,6 +137,11 @@ impl Property {
             Self::StrokeWeight(weight) => swap(weight, &mut layer.stroke_weight),
             Self::Effects(effects) => swap(effects, &mut layer.effects),
             Self::Stack(stack) => swap(stack, &mut layer.stack),
+            Self::Absolute(absolute) => swap(absolute, &mut layer.place.absolute),
+            Self::Limits { min, max } => {
+                swap(min, &mut layer.place.min);
+                swap(max, &mut layer.place.max);
+            }
             Self::Characters(characters) => {
                 let Some(text) = &mut layer.text else {
                     return false;
@@ -232,7 +246,9 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Cell(_)
         | Property::Removed(_)
         | Property::Moved(_)
-        | Property::Stack(_) => true,
+        | Property::Stack(_)
+        | Property::Absolute(_)
+        | Property::Limits { .. } => true,
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
         Property::StrokeWeight(_)

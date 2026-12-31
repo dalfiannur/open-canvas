@@ -6,7 +6,7 @@ use crate::{
     create::NewLayer,
     document::{Document, Layer, Page},
     history::{History, PaintList, PaintSlot, Property},
-    layout::{Across, Direction, Justify, Measure, Stack},
+    layout::{Across, Direction, Justify, Measure, Sizing, Stack, flow_of},
     remove::Refusal,
     snap::Area,
 };
@@ -240,6 +240,126 @@ impl History {
         self.join(mark, false);
         self.seal();
         Ok(id)
+    }
+}
+
+/// How a side of a layer in auto layout, or of a frame that has it, comes by its size.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mode {
+    Fixed,
+    /// As large as what it holds, or a text's characters.
+    Hug,
+    /// As large as the room its frame leaves it.
+    Fill,
+}
+
+/// The row or column whose flow holds the layer: the one it can fill.
+fn row_or_column(page: &Page, id: u32) -> Option<&Stack> {
+    flow_of(page, id).filter(|stack| stack.direction != Direction::Grid)
+}
+
+fn hugging(layer: &Layer) -> Option<[bool; 2]> {
+    match (&layer.stack, &layer.text) {
+        (Some(stack), _) if stack.direction != Direction::Grid => Some(stack.hug),
+        (None, Some(text)) => Some([text.auto_width, text.auto_height]),
+        _ => None,
+    }
+}
+
+/// The modes a side of the layer can take, across at `axis` 0 and down at 1.
+#[must_use]
+pub fn modes(page: &Page, id: u32) -> Vec<Mode> {
+    let Some(layer) = page.layer(id).filter(|layer| !layer.in_instance) else {
+        return Vec::new();
+    };
+    let hugs = hugging(layer).is_some().then_some(Mode::Hug);
+    let fills = row_or_column(page, id).is_some().then_some(Mode::Fill);
+    std::iter::once(Mode::Fixed)
+        .chain(hugs)
+        .chain(fills)
+        .collect()
+}
+
+/// The mode the layer's side along `axis` is in.
+#[must_use]
+pub fn mode_of(page: &Page, id: u32, axis: usize) -> Mode {
+    let Some(layer) = page.layer(id) else {
+        return Mode::Fixed;
+    };
+    let filled = row_or_column(page, id).is_some_and(|stack| {
+        if axis == usize::from(stack.direction == Direction::Vertical) {
+            layer.place.grow
+        } else {
+            layer.place.align.unwrap_or(stack.align) == Across::Fill
+        }
+    });
+    if filled {
+        Mode::Fill
+    } else if hugging(layer).is_some_and(|hug| hug[axis]) {
+        Mode::Hug
+    } else {
+        Mode::Fixed
+    }
+}
+
+impl History {
+    /// Gives a side of a layer a mode, as one step. A frame that hugs the side its child is to
+    /// fill keeps its size there instead. False where nothing changes.
+    pub fn set_mode(
+        &mut self,
+        pages: &mut [Page],
+        page: usize,
+        id: u32,
+        axis: usize,
+        mode: Mode,
+        measure: &mut dyn Measure,
+    ) -> bool {
+        let Some(shown) = pages.get(page) else {
+            return false;
+        };
+        let Some(layer) = shown.layer(id) else {
+            return false;
+        };
+        let mut sizing = Sizing::of(layer);
+        sizing.hug[axis] = mode == Mode::Hug && layer.stack.is_some();
+        if layer.text.is_some() {
+            let hug = mode == Mode::Hug;
+            // A width that follows the characters takes the height with it.
+            sizing.text_auto = match (axis, hug) {
+                (0, true) => [true, true],
+                (0, false) => [false, sizing.text_auto[1]],
+                (_, true) => [sizing.text_auto[0], true],
+                (_, false) => [false, false],
+            };
+        }
+        let mut holder = None;
+        if let Some(stack) = row_or_column(shown, id) {
+            if axis == usize::from(stack.direction == Direction::Vertical) {
+                sizing.grow = mode == Mode::Fill;
+            } else if mode == Mode::Fill {
+                sizing.align = Some(Across::Fill);
+            } else if sizing.align.unwrap_or(stack.align) == Across::Fill {
+                sizing.align = Some(Across::Start);
+            }
+            if mode == Mode::Fill
+                && stack.hug[axis]
+                && let Some(parent) = shown.parent_of(id)
+            {
+                let mut kept = Sizing::of(parent);
+                kept.hug[axis] = false;
+                holder = Some((parent.id, kept));
+            }
+        }
+        self.seal();
+        let mark = self.mark();
+        if let Some((parent, kept)) = holder {
+            self.set(pages, page, parent, &Property::Sizing(kept), measure);
+        }
+        self.set(pages, page, id, &Property::Sizing(sizing), measure);
+        let changed = self.mark() > mark;
+        self.join(mark, false);
+        self.seal();
+        changed
     }
 }
 

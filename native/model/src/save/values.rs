@@ -119,7 +119,9 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Moved(_)
         | Property::Paint(_)
         | Property::Effects(_)
-        | Property::Stack(_) => {
+        | Property::Stack(_)
+        | Property::Absolute(_)
+        | Property::Limits { .. } => {
             return None;
         }
     })

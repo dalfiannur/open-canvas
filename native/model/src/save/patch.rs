@@ -448,6 +448,8 @@ impl<'d> Patch<'d> {
             }
             Property::Sizing(sizing) => self.sizing(fields, target, *sizing)?,
             Property::Stack(stack) => self.stack(fields, target, stack.as_deref())?,
+            Property::Absolute(absolute) => self.positioning(fields, target, *absolute)?,
+            Property::Limits { min, max } => self.limits(fields, target, *min, *max)?,
             Property::Size(size) => {
                 fields.set("size", floats(&size.map(narrow)))?;
                 unbind(fields, &["WIDTH", "HEIGHT"])?;

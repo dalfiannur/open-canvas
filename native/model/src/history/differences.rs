@@ -85,6 +85,15 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     if layer.stack != other.stack {
         found.push(Property::Stack(layer.stack.clone()));
     }
+    if layer.place.absolute != other.place.absolute {
+        found.push(Property::Absolute(layer.place.absolute));
+    }
+    if (layer.place.min, layer.place.max) != (other.place.min, other.place.max) {
+        found.push(Property::Limits {
+            min: layer.place.min,
+            max: layer.place.max,
+        });
+    }
     let sizing = Sizing::of(layer);
     if sizing != Sizing::of(other) {
         found.push(Property::Sizing(sizing));

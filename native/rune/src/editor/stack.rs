@@ -3,7 +3,7 @@
 use open_pencil_native_model::{
     document::Layer,
     history::Property,
-    layout::{Across, Direction, Justify, Sizing, Stack},
+    layout::{Across, Direction, Justify, Stack},
 };
 use rune::{El, Tx, canvas, col, el, row};
 use rune_kit_core::{
@@ -192,18 +192,6 @@ impl Editor {
         self.rebuild();
     }
 
-    fn hug(&mut self, axis: usize) {
-        self.history.seal();
-        self.edit(|layer| {
-            let mut sizing = Sizing::of(layer);
-            sizing.hug[axis] = !sizing.hug[axis];
-            Property::Sizing(sizing)
-        });
-        self.history.seal();
-        self.inspect_geometry();
-        self.rebuild();
-    }
-
     fn room_field(&self, room: Room) -> NumberField {
         let at = room.at();
         let (prefix, name) = match room {
@@ -328,19 +316,6 @@ impl Editor {
             .child(justify.build(kit))
             .child(label("Across", kit))
             .child(align.build(kit));
-        let check = |on: bool, name: &str, key: &str, axis: usize| {
-            Checkbox::new(on)
-                .label(name)
-                .on_toggle(move |editor: &mut Self| editor.hug(axis))
-                .build(kit)
-                .key(key)
-        };
-        settings = settings.child(
-            row()
-                .gap(12.0)
-                .child(check(stack.hug[0], "Hug width", "hug-width", 0))
-                .child(check(stack.hug[1], "Hug height", "hug-height", 1)),
-        );
         if stack.direction == Direction::Horizontal {
             let wrap = stack.wrap;
             settings = settings.child(

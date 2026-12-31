@@ -1,6 +1,10 @@
 //! Adding auto layout with `Shift+A` or the panel, and setting it there.
 
-use open_pencil_native_model::{document::Layer, layout::Direction};
+use open_pencil_native_model::{
+    autolayout::{Mode, mode_of},
+    document::Layer,
+    layout::Direction,
+};
 
 use super::*;
 
@@ -31,6 +35,13 @@ fn shift_a(rt: &mut Runtime<Editor>) {
     settle(rt);
 }
 
+/// Selects a layer as no event of the window's did, so the view is told to build again.
+fn choose(rt: &mut Runtime<Editor>, id: u32) {
+    rt.state.choose(vec![id]);
+    rt.invalidate();
+    settle(rt);
+}
+
 fn chosen(rt: &Runtime<Editor>) -> &Layer {
     layer(&rt.state, rt.state.selected().unwrap())
 }
@@ -40,6 +51,12 @@ fn scroll_down(rt: &mut Runtime<Editor>) {
     let (x, y) = rt.find("properties").unwrap();
     rt.wheel(x, y, -2000.0);
     settle(rt);
+}
+
+/// Presses a segmented control `across` points from its middle.
+fn pick(rt: &mut Runtime<Editor>, key: &str, across: f32) {
+    let (x, y) = rt.find(key).unwrap();
+    click(rt, [x + across, y]);
 }
 
 /// How far the second of two layers in a frame stands past the first, across and down.
@@ -101,10 +118,9 @@ fn a_frame_takes_and_loses_auto_layout_from_the_panel() {
     assert_eq!(added.direction, Direction::Horizontal);
     assert_eq!(added.hug, [true; 2]);
 
-    scroll_down(&mut rt);
     let width = chosen(&rt).size[0];
-    rt.click("hug-width");
-    settle(&mut rt);
+    // `Fixed`, the first of the two a frame can take.
+    pick(&mut rt, "size-width", -60.0);
     assert_eq!(chosen(&rt).stack.as_ref().unwrap().hug, [false, true]);
     assert_near([chosen(&rt).size[0]], [width]);
 }
@@ -112,11 +128,57 @@ fn a_frame_takes_and_loses_auto_layout_from_the_panel() {
 #[test]
 fn a_rectangle_takes_no_auto_layout_but_is_wrapped() {
     let (mut rt, first, _) = with_a_row();
-    rt.state.choose(vec![first]);
-    settle(&mut rt);
+    choose(&mut rt, first);
     assert!(rt.find("Add auto layout").is_none());
 
     shift_a(&mut rt);
     assert_eq!(chosen(&rt).children.len(), 1);
     assert!(chosen(&rt).stack.is_some());
+}
+
+fn mode(rt: &Runtime<Editor>, id: u32, axis: usize) -> Mode {
+    mode_of(rt.state.current_page().unwrap(), id, axis)
+}
+
+#[test]
+fn a_child_fills_its_row_within_a_most_and_leaves_its_flow() {
+    let (mut rt, first, second) = with_a_row();
+    shift_a(&mut rt);
+    let row = rt.state.selected().unwrap();
+    // A fixed row, wider than what it holds.
+    pick(&mut rt, "size-width", -60.0);
+    enter(&mut rt, "width", "900");
+    choose(&mut rt, first);
+
+    // `Fill`, the second of the two a rectangle can take.
+    pick(&mut rt, "size-width", 60.0);
+    assert_eq!(mode(&rt, first, 0), Mode::Fill);
+    let filled = layer(&rt.state, first).size[0];
+    assert!(filled > 300.0, "{filled}");
+
+    // Typed, a most holds only once it is whole.
+    scroll_down(&mut rt);
+    enter(&mut rt, "max-width", "150");
+    assert_near([layer(&rt.state, first).size[0]], [150.0]);
+    assert_eq!(layer(&rt.state, first).place.max, [Some(150.0), None]);
+    rt.click("max-width");
+    shortcut(&mut rt, 'a', false);
+    press(&mut rt, Key::Backspace);
+    press(&mut rt, Key::Enter);
+    assert_eq!(layer(&rt.state, first).place.max, [None, None]);
+    assert_near([layer(&rt.state, first).size[0]], [filled]);
+
+    let before = position(&rt.state, second);
+    rt.click("absolute");
+    settle(&mut rt);
+    assert!(layer(&rt.state, first).place.absolute);
+    // The other then stands where the flow starts.
+    assert_near(position(&rt.state, second), [0.0, before[1]]);
+
+    let at = middle_of(&rt, second);
+    click(&mut rt, at);
+    undo(&mut rt);
+    assert!(!layer(&rt.state, first).place.absolute);
+    assert_near(position(&rt.state, second), before);
+    assert!(rt.state.current_page().unwrap().layer(row).is_some());
 }

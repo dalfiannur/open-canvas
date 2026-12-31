@@ -16,6 +16,7 @@ mod leave;
 mod nudge;
 mod resize;
 mod save;
+mod sizing;
 mod stack;
 #[cfg(test)]
 mod tests;

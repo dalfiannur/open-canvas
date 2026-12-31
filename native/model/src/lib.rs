@@ -18,5 +18,6 @@ pub mod remove;
 pub mod resize;
 pub mod restack;
 pub mod save;
+pub mod snap;
 pub mod text;
 pub mod view;

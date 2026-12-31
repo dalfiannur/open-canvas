@@ -78,6 +78,9 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   one undo step.
 - Moves a layer by dragging it. A drag from inside the selected layer moves it, whatever of its own
   lies under the pointer, so one picked in the tree moves from anywhere in it.
+- Snaps a dragged layer or handle to the sides and middles of the layers beside it and of the
+  frame that holds them, showing the line it lined up on, and else moves by whole pixels. `Ctrl`
+  held during the drag turns this off.
 - Resizes the selected layer by the corners and sides of its box, with `Shift` keeping its
   proportions and `Alt` its middle. A frame's children follow their constraints and auto layout, a
   group's scale with it, and vectors are drawn at the new size. What the file only holds drawn
@@ -177,8 +180,10 @@ nothing is saved and the status line names the layer and the property.
   sections, or components. A layer's name does not follow the text typed into it until Figma
   renames it.
 - A vector resized by hand is stroked centered on its shape, without its dashes and caps, until
-  Figma or Open Canvas draws its outlines again. Resizing snaps to nothing, and a turned layer
-  inside a group keeps its size as the group is resized.
+  Figma or Open Canvas draws its outlines again. A turned layer inside a group keeps its size as
+  the group is resized.
+- Snapping knows no ruler or layout guides, equal spacing, or layers outside the dragged one's
+  parent. A turned layer's sides and a resize with `Shift` snap to nothing.
 - Duplicating reads the page again, which takes about 0.15 s on a page of the Material 3 fixture
   and 1.6 s on one of the Nuxt UI fixture in a release build.
 - Auto layout's baseline alignment stands as top alignment. Only what an edit changes is laid out: a

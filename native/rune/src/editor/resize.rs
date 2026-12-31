@@ -4,7 +4,9 @@
 use open_pencil_native_model::{
     document::{Affine, Layer},
     history::Property,
+    layout::flow_of,
     resize::{Handle, resized},
+    snap::{self, Anchor, Guide},
 };
 use rune::{Cursor, Tx};
 
@@ -24,6 +26,29 @@ pub(super) struct Grip {
     transform: Affine,
     /// The layer's place on the page.
     world: Affine,
+}
+
+impl Grip {
+    /// The box of the layer as it was taken hold of; none for one turned or mirrored, whose
+    /// sides follow no line of the page.
+    fn area(&self) -> Option<snap::Area> {
+        let Affine { a, b, c, d, tx, ty } = self.world;
+        let straight = b.abs() < 1e-6 && c.abs() < 1e-6 && a > 0.0 && d > 0.0;
+        let [width, height] = self.size;
+        straight.then_some([[tx, ty], [tx + a * width, ty + d * height]])
+    }
+
+    /// The sides the handle drags, along each axis.
+    fn sides(&self) -> Option<[&'static [Anchor]; 2]> {
+        self.area()?;
+        Some(self.handle.map(|side| -> &[Anchor] {
+            match side {
+                0 => &[],
+                1.. => &[Anchor::High],
+                _ => &[Anchor::Low],
+            }
+        }))
+    }
 }
 
 impl Editor {
@@ -67,14 +92,41 @@ impl Editor {
     }
 
     /// Resizes a layer as its handle stands `travel` window points from where it was taken.
-    pub(super) fn resize_layer(&mut self, id: u32, grip: Grip, travel: [f32; 2], tx: &mut Tx) {
+    /// Returns what the dragged sides lined up with, which `Ctrl` keeps them from doing.
+    pub(super) fn resize_layer(
+        &mut self,
+        id: u32,
+        grip: Grip,
+        travel: [f32; 2],
+        tx: &mut Tx,
+    ) -> Vec<Guide> {
         let Some(inverse) = grip.world.inverse() else {
-            return;
+            return Vec::new();
         };
         let zoom = f64::from(self.view.zoom);
-        let from = inverse.apply(0.0, 0.0);
-        let to = inverse.apply(f64::from(travel[0]) / zoom, f64::from(travel[1]) / zoom);
+        let mut by = travel.map(|travel| f64::from(travel) / zoom);
         let mods = tx.mods();
+        let sides = grip.sides();
+        // A kept shape would leave the line one side was drawn to, and auto layout moves what
+        // its flow holds.
+        let targets = self
+            .current_page()
+            .filter(|page| !mods.cmd && !mods.shift && flow_of(page, id).is_none())
+            .zip(sides)
+            .map(|(page, sides)| (snap::targets(page, &[id]), sides));
+        if let (Some((targets, anchors)), Some([low, high])) = (&targets, grip.area()) {
+            let mut moved = [low, high];
+            for axis in 0..2 {
+                let side = usize::from(grip.handle[axis] > 0);
+                if grip.handle[axis] != 0 {
+                    moved[side][axis] += by[axis];
+                }
+            }
+            let found = snap::correction(moved, *anchors, targets, snap::REACH / zoom);
+            by = [0, 1].map(|axis| by[axis] + found[axis].unwrap_or(0.0));
+        }
+        let from = inverse.apply(0.0, 0.0);
+        let to = inverse.apply(by[0], by[1]);
         let (position, size) = resized(
             &grip.transform,
             grip.size,
@@ -87,6 +139,11 @@ impl Editor {
             self.refresh(id);
             self.inspect();
         }
+        targets.map_or_else(Vec::new, |(targets, anchors)| {
+            self.current_page()
+                .and_then(|page| snap::area_of(page, id))
+                .map_or_else(Vec::new, |area| snap::guides(area, anchors, &targets))
+        })
     }
 
     /// The resize cursor of the handle under a canvas point.

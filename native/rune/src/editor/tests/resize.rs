@@ -6,7 +6,7 @@ use super::*;
 
 /// The window point over the corner or side of a layer that `handle` names.
 #[expect(clippy::cast_possible_truncation, reason = "window points")]
-fn handle_of(rt: &Runtime<Editor>, id: u32, [across, down]: [i8; 2]) -> [f32; 2] {
+pub(super) fn handle_of(rt: &Runtime<Editor>, id: u32, [across, down]: [i8; 2]) -> [f32; 2] {
     let (layer, to_page) = rt.state.current_page().unwrap().with_world(id).unwrap();
     let at = |side: i8, length: f64| length * f64::from(side + 1) / 2.0;
     let (x, y) = to_page.apply(at(across, layer.size[0]), at(down, layer.size[1]));
@@ -29,7 +29,7 @@ fn hold(rt: &mut Runtime<Editor>, mods: Mods) {
     rt.physical_input(PhysicalInput::Modifiers(mods));
 }
 
-fn bounds(editor: &Editor, id: u32) -> [f64; 4] {
+pub(super) fn bounds(editor: &Editor, id: u32) -> [f64; 4] {
     let [x, y] = position(editor, id);
     let [width, height] = layer(editor, id).size;
     [x, y, width, height]
@@ -41,7 +41,7 @@ fn a_dragged_corner_and_side_resize_the_selection_in_steps_that_undo() {
     let [x, y, width, height] = bounds(&rt.state, id);
 
     let corner = handle_of(&rt, id, [1, 1]);
-    drag(&mut rt, corner, [40.0, 20.0]);
+    drag_freely(&mut rt, corner, [40.0, 20.0]);
     let grown = bounds(&rt.state, id);
     assert_near(
         grown,
@@ -50,7 +50,7 @@ fn a_dragged_corner_and_side_resize_the_selection_in_steps_that_undo() {
 
     // The left side takes the position with it.
     let side = handle_of(&rt, id, [-1, 0]);
-    drag(&mut rt, side, [-32.0, 12.0]);
+    drag_freely(&mut rt, side, [-32.0, 12.0]);
     let [left, top, wider, kept] = bounds(&rt.state, id);
     assert_near([top, kept], [grown[1], grown[3]]);
     assert_near([left + wider], [grown[0] + grown[2]]);

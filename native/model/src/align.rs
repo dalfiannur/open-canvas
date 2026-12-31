@@ -21,7 +21,7 @@ pub enum Arrangement {
 }
 
 /// The box around a layer under `world`: its low and high corners.
-fn bounds(layer: &Layer, world: &Affine) -> [[f64; 2]; 2] {
+pub(crate) fn bounds(layer: &Layer, world: &Affine) -> [[f64; 2]; 2] {
     let points = corners(layer, world);
     points[1..]
         .iter()

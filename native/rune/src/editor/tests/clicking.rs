@@ -109,7 +109,7 @@ fn a_group_is_clicked_and_dragged_as_one() {
 
     later(&mut rt, 2.0);
     let zoom = f64::from(rt.state.view.zoom);
-    drag(&mut rt, at, [40.0, 20.0]);
+    drag_freely(&mut rt, at, [40.0, 20.0]);
     assert_near(
         position(&rt.state, group),
         [x + 40.0 / zoom, y + 20.0 / zoom],

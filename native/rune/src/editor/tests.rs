@@ -27,6 +27,7 @@ mod resize;
 mod restack;
 mod saving;
 mod select;
+mod snap;
 mod tree;
 mod write;
 
@@ -112,6 +113,18 @@ fn drag(rt: &mut Runtime<Editor>, [x, y]: [f32; 2], [dx, dy]: [f32; 2]) {
     rt.pointer_move(x + dx / 2.0, y + dy / 2.0);
     rt.pointer_move(x + dx, y + dy);
     rt.pointer_up(x + dx, y + dy);
+    settle(rt);
+}
+
+/// Drags with the command key held once the press has landed, which keeps the layers from
+/// snapping, so that they go by the travel alone.
+fn drag_freely(rt: &mut Runtime<Editor>, [x, y]: [f32; 2], [dx, dy]: [f32; 2]) {
+    rt.pointer_down(x, y);
+    commanding(rt, |rt| {
+        rt.pointer_move(x + dx / 2.0, y + dy / 2.0);
+        rt.pointer_move(x + dx, y + dy);
+        rt.pointer_up(x + dx, y + dy);
+    });
     settle(rt);
 }
 

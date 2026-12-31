@@ -5,6 +5,7 @@ use open_pencil_native_model::{
     document::{Affine, Layer, Page},
     history::Property,
     layout::{Direction, drop_cell, drop_index, flow_of},
+    snap::{self, Anchor, Guide},
     view::{View, corners, page_bounds},
 };
 use rune::{
@@ -30,6 +31,15 @@ pub(super) const SELECTION: Color = Color {
     b: 1.0,
     a: 1.0,
 };
+/// The lines that show what a dragged layer snapped to, `#ff3b30`, in linear light.
+const GUIDE: Color = Color {
+    r: 1.0,
+    g: 0.044,
+    b: 0.029,
+    a: 1.0,
+};
+/// What of a moved box can line up: both sides and the middle, along each axis.
+const SIDES: &[Anchor] = &[Anchor::Low, Anchor::Middle, Anchor::High];
 const HANDLE_SIZE: f32 = 7.0;
 /// A press that travels less than this, in window points, selects without moving anything.
 const DRAG_THRESHOLD: f32 = 4.0;
@@ -47,6 +57,8 @@ pub(super) struct Dragging {
     /// How much of the gesture's travel has been applied.
     applied: [f32; 2],
     moved: bool,
+    /// What the dragged layers line up with, shown while the drag lasts.
+    guides: Vec<Guide>,
 }
 
 /// What a drag has hold of.
@@ -232,6 +244,7 @@ impl Editor {
                     click,
                     applied: [0.0; 2],
                     moved: false,
+                    guides: Vec::new(),
                 });
             }
             Phase::Move | Phase::Up => {
@@ -245,9 +258,13 @@ impl Editor {
                     drag.applied = total;
                     match &mut drag.held {
                         Held::View => self.pan(step[0], step[1]),
-                        Held::Layers => self.move_selection(step, total, pointer, tx),
+                        Held::Layers => {
+                            drag.guides = self.move_selection(step, total, pointer, tx);
+                        }
                         // A handle goes by its whole travel, from the layer as it was.
-                        Held::Handle(id, grip) => self.resize_layer(*id, *grip, total, tx),
+                        Held::Handle(id, grip) => {
+                            drag.guides = self.resize_layer(*id, *grip, total, tx);
+                        }
                         Held::Box {
                             from,
                             to,
@@ -282,34 +299,65 @@ impl Editor {
         }
     }
 
+    /// The lines the drag in progress shows.
+    #[cfg(test)]
+    pub(super) fn guides(&self) -> &[Guide] {
+        self.drag.as_ref().map_or(&[], |drag| &drag.guides)
+    }
+
     /// Moves the selected layers with a drag: by `step` since it last did, or `total` since it
-    /// began, with the pointer at `pointer` on the canvas.
-    fn move_selection(&mut self, step: [f32; 2], total: [f32; 2], pointer: [f32; 2], tx: &mut Tx) {
-        if let Some(id) = self.selected() {
-            self.move_layer(id, step, pointer, tx);
-            return;
+    /// began, with the pointer at `pointer` on the canvas. Returns what they lined up with,
+    /// which `Ctrl` keeps them from doing.
+    fn move_selection(
+        &mut self,
+        step: [f32; 2],
+        total: [f32; 2],
+        pointer: [f32; 2],
+        tx: &mut Tx,
+    ) -> Vec<Guide> {
+        // One that auto layout or a component places goes by turns, not by travel.
+        if let Some(id) = self.selected()
+            && self.current_page().is_some_and(|page| {
+                flow_of(page, id).is_some() || page.layer(id).is_some_and(|layer| layer.in_instance)
+            })
+        {
+            self.reorder_layer(id, step, pointer, tx);
+            return Vec::new();
         }
-        let zoom = self.view.zoom;
-        let [dx, dy] = total.map(|travel| f64::from(travel / zoom));
+        let zoom = f64::from(self.view.zoom);
+        let mut by = total.map(|travel| f64::from(travel) / zoom);
         let shown = self.page;
         let Some(document) = &mut self.document else {
-            return;
+            return Vec::new();
         };
         let Some(page) = document.pages.get(shown) else {
-            return;
+            return Vec::new();
         };
         let free = free_to_move(page, &self.selection);
         if free.is_empty() {
             self.notice = Some("Layers that auto layout places are moved one at a time".into());
-            return;
+            return Vec::new();
         }
         // From where the drag began, so that a group that refits moves none of them twice.
         self.history.retake(&mut document.pages);
         let mark = self.history.mark();
+        let page = &document.pages[shown];
+        let held = snap::around(free.iter().filter_map(|&id| snap::area_of(page, id)));
+        let targets = (!tx.mods().cmd).then(|| snap::targets(page, &free));
+        if let (Some([low, high]), Some(targets)) = (held, &targets) {
+            let moved = [low, high].map(|[x, y]| [x + by[0], y + by[1]]);
+            let found = snap::correction(moved, [SIDES, SIDES], targets, snap::REACH / zoom);
+            // Along an axis where nothing is near, to a whole pixel.
+            by = [0, 1].map(|axis| {
+                let whole = moved[0][axis].round() - moved[0][axis];
+                by[axis] + found[axis].unwrap_or(whole)
+            });
+        }
+        let [dx, dy] = by;
         let mut measure = TextMeasure {
             fonts: &self.web_fonts,
         };
-        for id in free {
+        for &id in &free {
             if let Some(position) = document.pages[shown].moved(id, dx, dy) {
                 let position = Property::Position(position);
                 self.history
@@ -317,17 +365,25 @@ impl Editor {
             }
         }
         self.history.join(mark, true);
-        self.unsaved = true;
+        self.unsaved |= self.history.mark() > mark;
         if self.history.followed() {
             self.rasters.clear();
         }
+        let page = &document.pages[shown];
+        let guides = targets.map_or_else(Vec::new, |targets| {
+            snap::around(free.iter().filter_map(|&id| snap::area_of(page, id)))
+                .map_or_else(Vec::new, |area| {
+                    snap::guides(area, [SIDES, SIDES], &targets)
+                })
+        });
         self.inspect();
         self.rebuild();
+        guides
     }
 
-    /// Moves a layer by a travel in window points, with the pointer at `pointer` on the canvas.
-    /// One that auto layout places changes its turn among its siblings instead.
-    fn move_layer(&mut self, id: u32, [dx, dy]: [f32; 2], pointer: [f32; 2], tx: &mut Tx) {
+    /// Changes the turn among its siblings of a layer that auto layout places, as a drag with
+    /// the pointer at `pointer` on the canvas has travelled since it last did.
+    fn reorder_layer(&mut self, id: u32, [dx, dy]: [f32; 2], pointer: [f32; 2], tx: &mut Tx) {
         if dx == 0.0 && dy == 0.0 {
             return;
         }
@@ -360,17 +416,6 @@ impl Editor {
                 self.inspect();
                 self.rebuild();
             }
-            return;
-        }
-        let zoom = self.view.zoom;
-        let moved = self
-            .current_page()
-            .and_then(|page| page.moved(id, f64::from(dx / zoom), f64::from(dy / zoom)));
-        if let Some(position) = moved
-            && self.record(id, &Property::Position(position))
-        {
-            self.inspect();
-            self.rebuild();
         }
     }
 
@@ -424,6 +469,26 @@ impl Editor {
             }) => Some(drawing.corners),
             _ => None,
         };
+        #[expect(clippy::cast_possible_truncation, reason = "window points")]
+        for guide in self.drag.iter().flat_map(|drag| &drag.guides) {
+            let end = |across: f64| {
+                let point = if guide.axis == 0 {
+                    on_canvas.apply(guide.at, across)
+                } else {
+                    on_canvas.apply(across, guide.at)
+                };
+                [point.0 as f32, point.1 as f32]
+            };
+            let ([x, y], [right, bottom]) = (end(guide.from), end(guide.to));
+            // One point wide across the line.
+            let line = if guide.axis == 0 {
+                [x - 0.5, y, 1.0, bottom - y]
+            } else {
+                [x, y - 0.5, right - x, 1.0]
+            };
+            shape = shape.rect(line, GUIDE);
+            marked = true;
+        }
         if let Some([from, to]) = drawn {
             marked = true;
             #[expect(clippy::cast_possible_truncation, reason = "window points")]

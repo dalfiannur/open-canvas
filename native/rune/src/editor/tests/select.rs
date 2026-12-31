@@ -192,7 +192,7 @@ fn selected_layers_are_moved_duplicated_and_deleted_at_once() {
 
     let from = middle_of(&rt, a);
     let zoom = f64::from(rt.state.view.zoom);
-    drag(&mut rt, from, [30.0, 20.0]);
+    drag_freely(&mut rt, from, [30.0, 20.0]);
     let moved = |[x, y]: [f64; 2]| [x + 30.0 / zoom, y + 20.0 / zoom];
     assert_near(position(&rt.state, a), moved(at_a));
     assert_near(position(&rt.state, b), moved(at_b));

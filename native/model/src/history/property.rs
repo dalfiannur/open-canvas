@@ -2,11 +2,14 @@
 
 use std::mem::{discriminant, swap};
 
-use super::{EffectSource, PaintList, PaintSlot, Source};
+use super::{
+    EffectSource, PaintList, PaintSlot, Source,
+    effects::{effect_entries, set_effect_entries},
+};
 use crate::{
-    document::{Affine, Layer},
+    document::{Affine, Layer, StrokeSide},
     layout::{Sizing, Stack},
-    paint::{Effect, Fill, Rgba},
+    paint::{Effect, Rgba},
     regular::Regular,
     relocate::Move,
     remove::Slot,
@@ -63,8 +66,20 @@ pub enum Property {
     /// the file's one for one: what a save writes of added and removed paints.
     Repaint(PaintList, Vec<Source>),
     StrokeWeight(f32),
-    /// The shadows and blurs, whole.
-    Effects(Vec<Effect>),
+    /// Which side of the outline the stroke is drawn on.
+    StrokeSide(StrokeSide),
+    /// Whether the paint at this place among all of a list shows.
+    Shown(PaintList, usize, bool),
+    /// Whether a frame clips what it holds.
+    Clips(bool),
+    /// A page's name, which is of no layer.
+    PageName(String),
+    /// What a page's canvas is painted.
+    PageColor(Option<Rgba>),
+    /// Whether a page is deleted.
+    PageRemoved(bool),
+    /// The shadows and blurs, whole, those switched off among them.
+    Effects(Vec<(Effect, bool)>),
     /// A frame's auto layout, or none.
     Stack(Option<Box<Stack>>),
     /// Whether auto layout leaves the layer where its constraints keep it.
@@ -77,7 +92,7 @@ pub enum Property {
         max: [Option<f64>; 2],
     },
     /// The effects, each by the one of the file it is written over: what a save writes of them.
-    Recast(Vec<(Effect, EffectSource)>),
+    Recast(Vec<(Effect, bool, EffectSource)>),
     Characters(String),
     FontSize(f32),
     /// A text's own style: font, alignment, and spacing.
@@ -120,14 +135,21 @@ impl Property {
                 list: PaintList::Fills,
                 ..
             })
-            | Self::Repaint(PaintList::Fills, _) => "fill",
+            | Self::Repaint(PaintList::Fills, _)
+            | Self::Shown(PaintList::Fills, ..) => "fill",
             Self::Stroke(..)
             | Self::Paint(PaintSlot {
                 list: PaintList::Strokes,
                 ..
             })
-            | Self::Repaint(PaintList::Strokes, _) => "stroke",
+            | Self::Repaint(PaintList::Strokes, _)
+            | Self::Shown(PaintList::Strokes, ..) => "stroke",
             Self::StrokeWeight(_) => "stroke weight",
+            Self::StrokeSide(_) => "stroke position",
+            Self::Clips(_) => "clipping",
+            Self::PageName(_) => "page name",
+            Self::PageColor(_) => "page color",
+            Self::PageRemoved(_) => "page",
             Self::Effects(_) | Self::Recast(_) => "effect",
             Self::Stack(_) => "auto layout",
             Self::Absolute(_) => "positioning",
@@ -165,11 +187,20 @@ impl Property {
                 swap(size, &mut layer.size);
             }
             Self::Radii(radii) => swap(radii, &mut layer.corner_radii),
-            Self::Fill(index, color) => return swap_solid(&mut layer.fills, *index, color),
-            Self::Stroke(index, color) => return swap_solid(&mut layer.strokes, *index, color),
+            Self::Fill(index, color) => return PaintList::Fills.recolor(layer, *index, color),
+            Self::Stroke(index, color) => {
+                return PaintList::Strokes.recolor(layer, *index, color);
+            }
+            Self::Shown(list, index, shown) => return list.show(layer, *index, shown),
+            Self::StrokeSide(side) => swap(side, &mut layer.stroke_side),
+            Self::Clips(clips) => swap(clips, &mut layer.clips),
             Self::Paint(slot) => return slot.swap(layer),
             Self::StrokeWeight(weight) => swap(weight, &mut layer.stroke_weight),
-            Self::Effects(effects) => swap(effects, &mut layer.effects),
+            Self::Effects(effects) => {
+                let held = effect_entries(layer);
+                set_effect_entries(layer, effects);
+                *effects = held;
+            }
             Self::Stack(stack) => swap(stack, &mut layer.stack),
             Self::Absolute(absolute) => swap(absolute, &mut layer.place.absolute),
             Self::Regular(shape) => {
@@ -201,8 +232,12 @@ impl Property {
                 };
                 text.restyle(look);
             }
-            // A place among siblings is not the layer's own: `apply` moves it.
+            // A place among siblings is not the layer's own: `apply` moves it, and changes
+            // what is a page's.
             Self::Order(_)
+            | Self::PageName(_)
+            | Self::PageColor(_)
+            | Self::PageRemoved(_)
             | Self::Removed(_)
             | Self::Moved(_)
             | Self::Repaint(..)
@@ -228,20 +263,19 @@ impl Property {
             }
             (Self::Paint(a), Self::Paint(b)) => a.list == b.list,
             (Self::Repaint(a, _), Self::Repaint(b, _)) => a == b,
+            (Self::Shown(a, one, _), Self::Shown(b, other, _)) => a == b && one == other,
             // A color of a list written whole is checked with the list.
             (Self::Recast(_), Self::Effects(_))
             | (Self::Relook(_), Self::Look(_))
-            | (Self::Repaint(PaintList::Fills, _), Self::Fill(..))
-            | (Self::Repaint(PaintList::Strokes, _), Self::Stroke(..)) => true,
+            | (
+                Self::Repaint(PaintList::Fills, _),
+                Self::Fill(..) | Self::Shown(PaintList::Fills, ..),
+            )
+            | (
+                Self::Repaint(PaintList::Strokes, _),
+                Self::Stroke(..) | Self::Shown(PaintList::Strokes, ..),
+            ) => true,
             _ => discriminant(self) == discriminant(other),
         }
     }
-}
-
-fn swap_solid(paints: &mut [Fill], index: usize, color: &mut Rgba) -> bool {
-    let Some(Fill::Solid(current)) = paints.get_mut(index) else {
-        return false;
-    };
-    swap(color, current);
-    true
 }

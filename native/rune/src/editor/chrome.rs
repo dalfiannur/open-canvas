@@ -32,6 +32,9 @@ pub(super) enum Popup {
     /// The scale, and the format, of the export row at this index.
     ExportScale(usize),
     ExportFormat(usize),
+    StrokeSide,
+    /// What a right click on the page at this index offers.
+    Page(usize),
 }
 
 /// The navigation bar's tab, which the left sidebar shows.
@@ -48,6 +51,8 @@ pub(super) enum Tab {
 /// What of the surroundings stays as it was left.
 pub(super) struct Chrome {
     pub(super) popup: Option<Popup>,
+    /// The window point of the right click that opened a menu.
+    pub(super) menu_at: [f32; 2],
     /// The open submenu of the main menu.
     submenu: Option<&'static str>,
     tab: Tab,
@@ -65,6 +70,7 @@ impl Default for Chrome {
     fn default() -> Self {
         Self {
             popup: None,
+            menu_at: [0.0; 2],
             submenu: None,
             tab: Tab::File,
             prototype: false,

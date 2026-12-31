@@ -26,6 +26,11 @@ pub(super) fn srgb_decode(c: f32) -> f32 {
 }
 
 /// A document color, in sRGB, as the linear-light `Color` Rune takes; alpha is not encoded.
+/// A color of the file as Rune takes it.
+pub(crate) fn scene_color(c: Rgba) -> Color {
+    color(c, 1.0)
+}
+
 pub(super) fn color(c: Rgba, opacity: f32) -> Color {
     let [r, g, b, a] = c.0;
     Color {

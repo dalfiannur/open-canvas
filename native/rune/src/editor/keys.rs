@@ -35,6 +35,7 @@ impl Editor {
             Key::Command('z' | 'Z') if event.mods.shift => self.travel(History::redo, tx),
             Key::Command('d') => self.duplicate(tx),
             Key::Command('g' | 'G') if event.mods.shift => self.ungroup(tx),
+            Key::Command('g') if event.mods.alt => self.frame_selection(tx),
             Key::Command('g') => self.group(tx),
             Key::Command('y') => self.travel(History::redo, tx),
             Key::Command('z') => self.travel(History::undo, tx),
@@ -52,14 +53,17 @@ impl Editor {
             Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("a") => {
                 self.auto_layout(tx);
             }
-            Key::PageDown => self.show_page(self.page + 1),
-            Key::PageUp => self.show_page(self.page.saturating_sub(1)),
+            Key::PageDown => self.turn_page(true),
+            Key::PageUp => self.turn_page(false),
             Key::Delete | Key::Backspace => self.delete(tx),
             Key::Enter => match self.selected() {
                 Some(id) => self.write(id, tx),
                 None => return false,
             },
-            Key::Escape if self.tool.is_some() => self.pick_tool(None),
+            Key::Escape if self.tool.is_some() || self.hand => self.pick_tool(None),
+            Key::Text(key) if key.eq_ignore_ascii_case("h") && !event.mods.shift => {
+                self.pick_hand();
+            }
             Key::Escape => {
                 self.tree.clear_selection();
                 self.select(None);
@@ -88,7 +92,6 @@ impl Editor {
 /// Figma's tool on a key of its own that this window has not.
 fn missing_tool(key: &str) -> Option<&'static str> {
     Some(match key {
-        "h" => "The hand tool",
         "k" => "The scale tool",
         "p" => "The pen tool",
         "s" => "Slices",

@@ -15,6 +15,8 @@ use open_pencil_native_model::{
 use rune::{El, Icon, ScrollSpec, TextEdit, Tx, col, el, icon, row};
 use rune_kit_core::{ColorPicker, Hsv, NumberFieldState, Placement, Popover};
 
+use crate::scene::scene_color;
+
 use super::{
     Editor, INSPECTOR_WIDTH,
     chrome::{icon_button, rule, title, words},
@@ -57,6 +59,8 @@ pub(super) enum Picked {
     Paint(PaintList, usize),
     /// The shadow of the effect at this index.
     Shadow(usize),
+    /// The canvas of the shown page.
+    Page,
 }
 
 /// What the panel's fields hold while they are edited.
@@ -173,7 +177,7 @@ impl Editor {
         let Some(layer) = self.selected_layer() else {
             return;
         };
-        let index = list.of(layer).len();
+        let index = list.entries(layer).len();
         let color = if list == PaintList::Fills && layer.text.is_none() {
             SHAPE_FILL
         } else {
@@ -189,13 +193,20 @@ impl Editor {
             Property::Paint(PaintSlot {
                 list,
                 index,
-                held: Some((color, Blend::Normal)),
+                held: Some((color, Blend::Normal, true)),
             })
         });
         self.history.join(mark, false);
         self.history.seal();
         self.inspect();
         self.open_picker(list, index);
+    }
+
+    fn show_paint(&mut self, list: PaintList, index: usize, shown: bool) {
+        self.history.seal();
+        self.edit(|_| Property::Shown(list, index, shown));
+        self.history.seal();
+        self.inspect();
     }
 
     fn remove_paint(&mut self, list: PaintList, index: usize) {
@@ -224,13 +235,15 @@ impl Editor {
     }
 
     fn picked_color(&self, picked: Picked) -> Option<Rgba> {
-        let layer = self.selected_layer()?;
         match picked {
-            Picked::Paint(list, index) => match list.of(layer).get(index) {
-                Some(&Fill::Solid(color)) => Some(color),
-                _ => None,
-            },
-            Picked::Shadow(index) => Some(shadow_of(*layer.effects.get(index)?)?.color),
+            Picked::Paint(list, index) => {
+                match list.entries(self.selected_layer()?).get(index)?.fill {
+                    Fill::Solid(color) => Some(color),
+                    _ => None,
+                }
+            }
+            Picked::Shadow(index) => Some(shadow_of(self.effect(index)?)?.color),
+            Picked::Page => Some(self.page_color()),
         }
     }
 
@@ -258,6 +271,7 @@ impl Editor {
             Picked::Shadow(index) => self.set_effect(index, |effect| {
                 with_shadow(effect, |cast| cast.color = color)
             }),
+            Picked::Page => self.paint_page(color),
         }
     }
 
@@ -402,7 +416,8 @@ impl Editor {
     /// What the tab shows with nothing selected: the page.
     fn page_sections(&self, overlays: &mut Vec<El>) -> Vec<El> {
         let t = self.tokens();
-        let canvas = if self.dark.get() { "1E1E1E" } else { "F5F5F5" };
+        let painted @ Rgba([r, g, b, a]) = self.page_color();
+        let hex = Hsv::from_srgb([r, g, b]).hex();
         let color = row()
             .key("page-color")
             .w(CONTENT)
@@ -413,16 +428,26 @@ impl Editor {
             .center_y()
             .fill(t.field)
             .label("Page color")
-            .on_press(|editor: &mut Self| editor.soon("Page colors"))
+            .on_press(|editor: &mut Self| editor.open_page_picker())
             .child(
                 el().size(16.0, 16.0)
                     .radius(3.0)
-                    .fill(t.canvas)
+                    .fill(scene_color(painted))
                     .border(1.0, t.border),
             )
-            .child(words(canvas, t.text))
+            .child(words(hex.trim_start_matches('#').to_uppercase(), t.text))
             .child(el().grow(1.0))
-            .child(words("100%", t.text));
+            .child(words(format!("{:.0}%", a * 100.0), t.text));
+        if matches!(self.inspector.picker, Some((Picked::Page, _))) {
+            let picker = self.color_picker("Page", col().w_full().gap(8.0));
+            self.floating(
+                "page-picker",
+                "page-color".to_owned(),
+                picker,
+                |editor| editor.inspector.picker = None,
+                overlays,
+            );
+        }
         let page = pair_with(
             color,
             self.dummy(&icons::EYE, "Hide page color", "Page colors"),

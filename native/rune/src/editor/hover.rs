@@ -15,7 +15,7 @@ const HOVER_WIDTH: f32 = 2.5;
 impl Editor {
     pub(super) fn hover(&mut self, pointer: [f32; 2], tx: &mut Tx) {
         // A handle being dragged keeps its cursor.
-        if self.drag.is_some() {
+        if self.drag.is_some() || self.hand {
             tx.live_only();
             return;
         }

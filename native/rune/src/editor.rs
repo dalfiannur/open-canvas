@@ -18,6 +18,7 @@ mod keys;
 mod layers;
 mod leave;
 mod nudge;
+mod pages;
 mod points;
 mod resize;
 mod save;
@@ -86,6 +87,11 @@ pub struct Editor {
     drag: Option<Dragging>,
     /// The kind of layer the next drag on the canvas makes, instead of selecting.
     tool: Option<NewLayer>,
+    /// A drag on the canvas moves the view, as with the hand tool.
+    hand: bool,
+    /// The page whose name is being typed, and what the field holds.
+    renaming_page: Option<usize>,
+    page_name: TextEdit,
     /// The layer whose text is typed on the canvas, and what its field holds.
     writing: Option<u32>,
     written: TextEdit,
@@ -148,6 +154,9 @@ impl Editor {
             resolution: 1.0,
             drag: None,
             tool: None,
+            hand: false,
+            renaming_page: None,
+            page_name: TextEdit::default(),
             writing: None,
             written: TextEdit::default(),
             dropping: None,
@@ -205,12 +214,16 @@ impl Editor {
             .map_err(|error| error.to_string())
             .and_then(|bytes| Document::open(bytes).map_err(|error| error.to_string()))
             .and_then(|mut document| {
-                document.load_page(0).map_err(|error| error.to_string())?;
-                Ok(document)
+                let first = document.pages.iter().position(pages::listed).unwrap_or(0);
+                document
+                    .load_page(first)
+                    .map_err(|error| error.to_string())?;
+                Ok((document, first))
             });
         match result {
-            Ok(document) => {
+            Ok((document, first)) => {
                 self.writing = None;
+                self.renaming_page = None;
                 // Its layers are records of the file left behind.
                 self.clip = None;
                 self.exports.forget();
@@ -219,7 +232,7 @@ impl Editor {
                 self.error = None;
                 self.history = History::default();
                 self.unsaved = false;
-                self.enter_page(0);
+                self.enter_page(first);
             }
             Err(error) => self.error = Some(format!("{}: {error}", path.display())),
         }
@@ -463,6 +476,8 @@ impl Editor {
         self.drag = None;
         self.edited();
         self.show_page(page);
+        // A page deleted again, or one that was added and is taken back.
+        self.leave_removed_page();
         self.rasters.clear();
         if self.history.restructured() {
             self.reorder_tree();

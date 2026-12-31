@@ -1,6 +1,6 @@
 //! How layers combine with what is under them: blend modes, and the masks among siblings.
 
-use open_pencil_fig::model::{BlendMode, MaskType, Paint};
+use open_pencil_fig::model::{BlendMode, MaskType};
 
 use crate::document::Layer;
 
@@ -84,17 +84,6 @@ impl Blend {
             Some(BlendMode::Luminosity) => Self::Luminosity,
         }
     }
-}
-
-/// The blend of each visible paint, in the order of `fills_of`.
-#[must_use]
-pub fn blends_of(paints: Option<&Vec<Paint>>) -> Vec<Blend> {
-    paints
-        .into_iter()
-        .flatten()
-        .filter(|paint| paint.visible != Some(false))
-        .map(|paint| Blend::of(paint.blend_mode.as_ref()))
-        .collect()
 }
 
 /// What of a mask layer lets the layers it masks through.

@@ -18,6 +18,7 @@ mod layout;
 mod paint;
 mod rich;
 
+pub(crate) use paint::scene_color;
 use std::collections::{BTreeMap, HashMap};
 
 use open_pencil_native_model::{

@@ -106,10 +106,11 @@ impl Document {
                 self.copy_records(record).map_err(|error| failed(&error))?
             });
         }
+        let canvas = self.pages[page].guid;
         let ids = self.pages[page]
             .ids_mut()
             .ok_or(Refusal::Failed("the page is not read".into()))?;
-        let (read, _) = read_layers(&self.fig, &mut self.images, page, ids, &mut self.next_id)
+        let (read, _) = read_layers(&self.fig, &mut self.images, canvas, ids, &mut self.next_id)
             .map_err(|error| failed(&error))?
             .ok_or(Refusal::Failed("the page cannot be read".into()))?;
         copies

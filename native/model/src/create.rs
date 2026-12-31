@@ -131,7 +131,7 @@ impl Document {
                 };
                 (self.fig.index.find(holder.guid), cell, absolute)
             }
-            None => (self.fig.index.pages.get(page).copied(), None, false),
+            None => (self.page_record(page), None, false),
         };
         let record = record.ok_or(Refusal::Failed("the file has no such layer".into()))?;
         let auto_size = kind == NewLayer::Text && size.is_none();
@@ -158,10 +158,11 @@ impl Document {
                 },
             )
             .map_err(|error| failed(&error))?;
+        let canvas = self.pages[page].guid;
         let ids = self.pages[page]
             .ids_mut()
             .ok_or(Refusal::Failed("the page is not read".into()))?;
-        let (read, _) = read_layers(&self.fig, &mut self.images, page, ids, &mut self.next_id)
+        let (read, _) = read_layers(&self.fig, &mut self.images, canvas, ids, &mut self.next_id)
             .map_err(|error| failed(&error))?
             .ok_or(Refusal::Failed("the page cannot be read".into()))?;
         let mut layer = read

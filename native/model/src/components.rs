@@ -14,9 +14,6 @@ use crate::{
     save::SaveError,
 };
 
-/// The canvas a file keeps what it takes from libraries on.
-const LIBRARY: &str = "Internal Only Canvas";
-
 /// A main component of the file.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Component {
@@ -41,7 +38,7 @@ impl Document {
                 }
                 let page = self.page_of(at)?;
                 let shown = self.pages.get(page)?;
-                if shown.name == LIBRARY {
+                if shown.internal {
                     return None;
                 }
                 let name = self.fig.record(at).ok()?.name()?.clone();
@@ -64,8 +61,12 @@ impl Document {
         let index = &self.fig.index;
         // As deep as records could nest, should parents go round.
         for _ in 0..index.records.len() {
-            if let Some(page) = index.pages.iter().position(|&page| page == record) {
-                return Some(page);
+            if index.pages.contains(&record) {
+                let guid = index.records[record].guid;
+                return self
+                    .pages
+                    .iter()
+                    .position(|page| page.guid == guid && !page.removed);
             }
             record = index.find(index.records[record].parent)?;
         }
@@ -144,7 +145,7 @@ impl Document {
                 }
                 self.fig.index.find(into.guid)
             }
-            None => self.fig.index.pages.get(page).copied(),
+            None => self.page_record(page),
         };
         let holder = holder.ok_or_else(|| failed(&"the file has no such layer"))?;
         let component = self.placeable(guid, history)?;
@@ -178,12 +179,17 @@ impl Document {
     /// Reads a page again, without taking it as the document's, and returns the layer of the
     /// record of this GUID.
     pub(crate) fn read_back(&mut self, page: usize, guid: u64) -> Result<Layer, Refusal> {
+        let canvas = self
+            .pages
+            .get(page)
+            .map(|page| page.guid)
+            .ok_or_else(missing_layer)?;
         let ids = self
             .pages
             .get_mut(page)
             .and_then(Page::ids_mut)
             .ok_or_else(|| failed(&"the page is not read"))?;
-        let (read, _) = read_layers(&self.fig, &mut self.images, page, ids, &mut self.next_id)
+        let (read, _) = read_layers(&self.fig, &mut self.images, canvas, ids, &mut self.next_id)
             .map_err(|error| failed(&error))?
             .ok_or_else(|| failed(&"the page cannot be read"))?;
         read.iter()
@@ -220,7 +226,7 @@ impl Document {
                 .any(|at| placed_by(index, at).any(|component| component == guid))
         };
         self.pages.iter().any(|page| {
-            if page.ids().is_none() {
+            if page.ids().is_none() || page.removed {
                 return false;
             }
             let shown = main_components(&page.layers);

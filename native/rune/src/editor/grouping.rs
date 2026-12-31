@@ -74,4 +74,29 @@ impl Editor {
         }
         self.notice = refused.map(|refusal| refusal.to_string());
     }
+
+    /// Puts the selected layers into a new frame and selects it, or says why it cannot.
+    pub(super) fn frame_selection(&mut self, tx: &mut Tx) {
+        self.stop_writing();
+        if self.selection.is_empty() {
+            return;
+        }
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        let mut measure = TextMeasure {
+            fonts: &self.web_fonts,
+        };
+        match self
+            .history
+            .wrap(document, self.page, &self.selection, &mut measure)
+        {
+            Ok(id) => {
+                self.restructure();
+                self.choose(vec![id]);
+                layers::follow(&mut self.tree, &self.selection, tx);
+            }
+            Err(refusal) => self.notice = Some(refusal.to_string()),
+        }
+    }
 }

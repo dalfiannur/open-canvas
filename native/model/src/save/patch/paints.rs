@@ -22,12 +22,8 @@ fn color(paint: &mut Fields<'_>, Rgba([r, g, b, a]): Rgba) -> Result<()> {
     Ok(())
 }
 
-fn hidden(paint: &Fields<'_>) -> bool {
-    paint.get("visible") == Some(&[0][..])
-}
-
 impl<'d> Patch<'d> {
-    /// Gives the paint shown at `index` a solid color.
+    /// Gives the paint at `index` among all of a list a solid color.
     pub(super) fn paint(
         &self,
         fields: &mut Fields<'d>,
@@ -40,19 +36,13 @@ impl<'d> Patch<'d> {
         let mut holder = fields.clone();
         holder.set(name, self.effective(target, name)?.ok_or(Malformed)?)?;
         let mut paints = holder.list(name)?;
-        // The layer's paints are the visible ones, in the file's order.
-        let paint = paints
-            .iter_mut()
-            .filter(|paint| !hidden(paint))
-            .nth(index)
-            .ok_or(Malformed)?;
-        color(paint, rgba)?;
+        color(paints.get_mut(index).ok_or(Malformed)?, rgba)?;
         fields.set_list(name, &paints)?;
         self.detach(fields, target, style)
     }
 
-    /// Writes a layer's visible paints as it has them, keeping those of the file it still has,
-    /// and the hidden ones in their places among them.
+    /// Writes a layer's paints as it has them, keeping those of the file it still has, each
+    /// switched on or off as it is now.
     pub(super) fn repaint(
         &self,
         fields: &mut Fields<'d>,
@@ -65,49 +55,28 @@ impl<'d> Patch<'d> {
         if let Some(value) = self.effective(target, name)? {
             holder.set(name, value)?;
         }
-        // The visible paints by their place among them, and each hidden one with how many of
-        // those lie under it.
-        let (mut shown, mut unseen) = (Vec::new(), Vec::new());
-        for paint in holder.list(name)? {
-            if hidden(&paint) {
-                unseen.push((shown.len(), paint));
-            } else {
-                shown.push(paint);
-            }
-        }
-        let mut unseen = unseen.into_iter().peekable();
-        let layer = target.layer;
+        let file = holder.list(name)?;
         let mut written = Vec::new();
-        for (index, (fill, &source)) in list.of(layer).iter().zip(sources).enumerate() {
+        for (entry, &source) in list.entries(target.layer).iter().zip(sources) {
             let mut paint = match source {
-                From::Kept(at) | From::Recolored(at) => {
-                    while let Some((_, below)) = unseen.next_if(|&(under, _)| under <= at) {
-                        written.push(below);
-                    }
-                    shown.get(at).ok_or(Malformed)?.clone()
-                }
+                From::Kept(at) | From::Recolored(at) => file.get(at).ok_or(Malformed)?.clone(),
                 From::New => {
-                    // One over every paint the file had goes over the hidden ones too.
-                    if sources[index..].iter().all(|&source| source == From::New) {
-                        written.extend(unseen.by_ref().map(|(_, paint)| paint));
-                    }
                     let mut paint = holder.blank(name)?;
                     paint.set("type", choice(&paint, "type", "SOLID")?)?;
-                    paint.set("visible", boolean(true))?;
-                    let blend = list.blend(layer, index).mode();
+                    let blend = entry.blend.mode();
                     paint.set("blendMode", choice(&paint, "blendMode", blend)?)?;
                     paint
                 }
             };
+            paint.set("visible", boolean(entry.shown))?;
             if !matches!(source, From::Kept(_)) {
-                let &Fill::Solid(rgba) = fill else {
+                let Fill::Solid(rgba) = entry.fill else {
                     return Err(Malformed);
                 };
                 color(&mut paint, rgba)?;
             }
             written.push(paint);
         }
-        written.extend(unseen.map(|(_, paint)| paint));
         fields.set_list(name, &written)?;
         self.detach(fields, target, style)
     }

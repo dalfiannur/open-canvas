@@ -12,6 +12,7 @@ use super::Editor;
 use crate::{WINDOW, app};
 
 mod arrange;
+mod basics;
 mod clicking;
 mod clipboard;
 mod components;
@@ -48,6 +49,13 @@ fn opened() -> Runtime<Editor> {
     let mut rt = app(Some(PathBuf::from(FIXTURE))).headless_runtime(WINDOW, Env::default());
     settle(&mut rt);
     rt
+}
+
+/// Gives the document a second page, and shows the first again.
+fn with_two_pages(rt: &mut Runtime<Editor>) {
+    rt.click("Add new page");
+    settle(rt);
+    press(rt, Key::PageUp);
 }
 
 /// Builds the frame, and the one its layout asks for.
@@ -201,16 +209,10 @@ fn rename(rt: &mut Runtime<Editor>, id: u32, name: &str) {
     let key = id.to_string();
     // The row it is scrolled to springs into place.
     rt.settle_all();
-    let elements = rt.elements();
-    let top = elements
+    let [x, y, width, height] = rt
+        .elements()
         .iter()
-        .find(|element| element.key.as_deref() == Some("layers"))
-        .unwrap()
-        .rect[1];
-    // The pages' rows are keyed by position, above the tree.
-    let [x, y, width, height] = elements
-        .iter()
-        .find(|element| element.key.as_deref() == Some(&key) && element.rect[1] >= top)
+        .find(|element| element.key.as_deref() == Some(&key))
         .unwrap()
         .rect;
     let at = [x + width / 2.0, y + height / 2.0];
@@ -440,12 +442,13 @@ fn undo_shows_a_hidden_layer_again_in_the_tree_too() {
 #[test]
 fn undo_goes_back_to_the_page_of_the_edit_and_selects_the_layer() {
     let mut rt = opened();
+    with_two_pages(&mut rt);
     let id = layer_id(&rt.state, HEADLINE);
     let start = position(&rt.state, id);
     let at = middle_of(&rt, id);
     commanding(&mut rt, |rt| drag(rt, at, [40.0, 20.0]));
     press(&mut rt, Key::PageDown);
-    assert_eq!(rt.state.page, 1);
+    assert_ne!(rt.state.page, 0);
     undo(&mut rt);
     assert_eq!((rt.state.page, rt.state.selected()), (0, Some(id)));
     assert_near(position(&rt.state, id), start);
@@ -454,11 +457,13 @@ fn undo_goes_back_to_the_page_of_the_edit_and_selects_the_layer() {
 #[test]
 fn page_keys_change_pages_and_drop_the_selection() {
     let mut rt = opened();
+    with_two_pages(&mut rt);
     let id = layer_id(&rt.state, HEADLINE);
     let at = middle_of(&rt, id);
     reach(&mut rt, at);
     press(&mut rt, Key::PageDown);
-    assert_eq!((rt.state.page, rt.state.selected()), (1, None));
+    assert_ne!(rt.state.page, 0);
+    assert_eq!(rt.state.selected(), None);
     press(&mut rt, Key::PageUp);
     assert_eq!(rt.state.page, 0);
 }

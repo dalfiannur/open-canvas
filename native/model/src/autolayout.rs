@@ -173,12 +173,33 @@ impl History {
         added
     }
 
-    /// Puts layers of a page into a new frame that stacks them and paints nothing, where the
-    /// topmost of them is, as one step. Returns the frame.
+    /// [`History::wrap`] in a frame that stacks them.
     ///
     /// # Errors
     /// Why they cannot be wrapped.
     pub fn wrap_in_stack(
+        &mut self,
+        document: &mut Document,
+        page: usize,
+        ids: &[u32],
+        measure: &mut dyn Measure,
+    ) -> Result<u32, Refusal> {
+        self.seal();
+        let mark = self.mark();
+        let id = self.wrap(document, page, ids, measure)?;
+        // `add_stack` seals what it does into a step of its own, which joins the frame's.
+        self.add_stack(&mut document.pages, page, id, measure);
+        self.join(mark, false);
+        self.seal();
+        Ok(id)
+    }
+
+    /// Puts layers of a page into a new frame that paints nothing, where the topmost of them
+    /// is, as one step. Returns the frame.
+    ///
+    /// # Errors
+    /// Why they cannot be wrapped.
+    pub fn wrap(
         &mut self,
         document: &mut Document,
         page: usize,
@@ -236,8 +257,6 @@ impl History {
             };
             self.set(pages, page, id, &Property::Paint(fill), measure);
         }
-        // `add_stack` seals what it does into a step of its own, which joins this one.
-        self.add_stack(pages, page, id, measure);
         self.join(mark, false);
         self.seal();
         Ok(id)

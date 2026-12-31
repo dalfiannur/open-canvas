@@ -3,7 +3,7 @@
 
 use open_pencil_native_model::{
     document::Layer,
-    history::Property,
+    history::{Property, effect_entries},
     paint::{Effect, Rgba, Shadow},
 };
 use rune::{El, col, icon, row};
@@ -104,13 +104,15 @@ pub(super) struct EffectFields {
 }
 
 impl Editor {
-    fn effect(&self, index: usize) -> Option<Effect> {
-        self.selected_layer()?.effects.get(index).copied()
+    /// The selected layer's effect at `index` among all of them, those switched off too.
+    pub(super) fn effect(&self, index: usize) -> Option<Effect> {
+        let entries = effect_entries(self.selected_layer()?);
+        entries.get(index).map(|&(effect, _)| effect)
     }
 
-    /// Gives the selected layer these effects.
-    fn set_effects(&mut self, change: impl FnOnce(&mut Vec<Effect>)) {
-        let Some(mut effects) = self.selected_layer().map(|layer| layer.effects.clone()) else {
+    /// Gives the selected layer these effects, each shown or not.
+    fn set_effects(&mut self, change: impl FnOnce(&mut Vec<(Effect, bool)>)) {
+        let Some(mut effects) = self.selected_layer().map(effect_entries) else {
             return;
         };
         change(&mut effects);
@@ -120,7 +122,7 @@ impl Editor {
     /// Changes the effect at `index`.
     pub(super) fn set_effect(&mut self, index: usize, change: impl FnOnce(Effect) -> Effect) {
         self.set_effects(|effects| {
-            if let Some(effect) = effects.get_mut(index) {
+            if let Some((effect, _)) = effects.get_mut(index) {
                 *effect = change(*effect);
             }
         });
@@ -156,14 +158,28 @@ impl Editor {
 
     /// Adds a drop shadow over the selected layer's effects, and opens it.
     fn add_effect(&mut self) {
-        let Some(index) = self.selected_layer().map(|layer| layer.effects.len()) else {
+        let Some(index) = self
+            .selected_layer()
+            .map(|layer| effect_entries(layer).len())
+        else {
             return;
         };
         self.history.seal();
-        self.set_effects(|effects| effects.push(ADDED));
+        self.set_effects(|effects| effects.push((ADDED, true)));
         self.history.seal();
         self.inspect();
         self.open_effect(index);
+    }
+
+    fn show_effect(&mut self, index: usize, shown: bool) {
+        self.history.seal();
+        self.set_effects(|effects| {
+            if let Some(effect) = effects.get_mut(index) {
+                effect.1 = shown;
+            }
+        });
+        self.history.seal();
+        self.inspect();
     }
 
     fn remove_effect(&mut self, index: usize) {
@@ -261,7 +277,7 @@ impl Editor {
         let add = icon_button(self, &icons::PLUS, "Add Effect", false)
             .on_press(|editor: &mut Self| editor.add_effect());
         let mut body = Vec::new();
-        for (index, &effect) in layer.effects.iter().enumerate() {
+        for (index, (effect, shown)) in effect_entries(layer).into_iter().enumerate() {
             let named = KINDS[kind(effect)].1;
             let opened = self.inspector.effects.open == Some(index);
             let open = row()
@@ -276,11 +292,16 @@ impl Editor {
                 .label(format!("{named} settings"))
                 .on_press(move |editor: &mut Self| editor.toggle_effect(index))
                 .child(icon(&icons::STYLES, 16.0).color(t.muted))
-                .child(words(named, t.text))
+                .child(words(named, if shown { t.text } else { t.faint }))
                 .child(rune::el().grow(1.0))
                 .child(icon(&icons::CHEVRON, 14.0).color(t.muted));
-            let eye = icon_button(self, &icons::EYE, &format!("Hide Effect {index}"), false)
-                .on_press(|editor: &mut Self| editor.soon("Hiding an effect"));
+            let (glyph, does) = if shown {
+                (&icons::EYE, "Hide")
+            } else {
+                (&icons::EYE_OFF, "Show")
+            };
+            let eye = icon_button(self, glyph, &format!("{does} Effect {index}"), false)
+                .on_press(move |editor: &mut Self| editor.show_effect(index, !shown));
             let remove = icon_button(
                 self,
                 &icons::MINUS,

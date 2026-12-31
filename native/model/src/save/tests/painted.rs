@@ -16,7 +16,7 @@ fn slot(list: PaintList, index: usize, color: Option<Rgba>) -> Property {
     Property::Paint(PaintSlot {
         list,
         index,
-        held: color.map(|color| (color, Blend::Normal)),
+        held: color.map(|color| (color, Blend::Normal, true)),
     })
 }
 
@@ -166,7 +166,7 @@ fn a_new_paint_goes_over_the_files_hidden_ones() {
         &mut document,
         &mut history,
         id,
-        &slot(PaintList::Fills, 0, Some(RED)),
+        &slot(PaintList::Fills, hidden.len(), Some(RED)),
     );
     let file = document.encode().unwrap();
     let written = paints_of(&file, FRAME);

@@ -8,6 +8,7 @@ mod detach;
 mod fields;
 mod new;
 mod order;
+mod pages;
 mod patch;
 mod removed;
 mod settle;
@@ -32,6 +33,11 @@ use removed::missing;
 /// A sibling position on top of `low`.
 pub(crate) fn order_between(low: &[u8]) -> Vec<u8> {
     order::between(low, None)
+}
+
+/// A position after `low` and before `high`, or after `low` where there is none.
+pub(crate) fn order_between_two(low: &[u8], high: Option<&[u8]>) -> Vec<u8> {
+    order::between(low, high.filter(|&high| high > low))
 }
 
 #[derive(Debug)]
@@ -212,15 +218,16 @@ impl Document {
     ) -> Result<Vec<(usize, Vec<Layer>, LayerIds)>, SaveError> {
         self.fig.index = Index::build(&self.fig.schema, &self.fig.message)?;
         let mut read = Vec::new();
+        self.check_pages(&self.fig)?;
         for (position, page) in self.pages.iter().enumerate() {
-            let Some(ids) = page.ids() else {
+            let Some(ids) = page.ids().filter(|_| !page.removed) else {
                 continue;
             };
             let mut ids = ids.clone();
             let (layers, _) = read_layers(
                 &self.fig,
                 &mut self.images,
-                position,
+                page.guid,
                 &mut ids,
                 &mut self.next_id,
             )?
@@ -245,12 +252,12 @@ impl Document {
         let mut changed = Vec::new();
         let mut unwritable = Vec::new();
         for (position, page) in self.pages.iter().enumerate() {
-            let Some(ids) = page.ids() else {
+            let Some(ids) = page.ids().filter(|_| !page.removed) else {
                 continue;
             };
             let (mut ids, mut next_id) = (ids.clone(), self.next_id);
             let Some((filed, occurrences)) =
-                read_layers(fig, images, position, &mut ids, &mut next_id)?
+                read_layers(fig, images, page.guid, &mut ids, &mut next_id)?
             else {
                 continue;
             };
@@ -258,7 +265,13 @@ impl Document {
             if edits.is_empty() {
                 continue;
             }
-            let Some(expansion) = fig.expand_page(position) else {
+            let Some(expansion) = fig
+                .index
+                .pages
+                .iter()
+                .position(|&record| fig.index.records[record].guid == page.guid)
+                .and_then(|at| fig.expand_page(at))
+            else {
                 continue;
             };
             let values = fig.properties(&expansion)?;
@@ -306,7 +319,8 @@ impl Document {
         if !unwritable.is_empty() {
             return Err(SaveError::Unwritable(unwritable));
         }
-        if changed.is_empty() && !self.grown {
+        let paged = pages::write_pages(fig, &self.pages, &mut self.removed_pages, &mut patch)?;
+        if changed.is_empty() && !paged && !self.grown {
             return Ok(None);
         }
         Ok(Some(Rewritten {
@@ -320,6 +334,7 @@ impl Document {
     /// component property change together.
     fn verify(&self, file: &[u8], changed: &[Changed]) -> Result<(), SaveError> {
         let fig = FigDocument::open(file)?;
+        self.check_pages(&fig)?;
         let mut images = self.images.over(file.to_vec());
         let mut read = Vec::new();
         for edits in changed {
@@ -329,7 +344,7 @@ impl Document {
                 .ok_or(open_pencil_fig::Error::NoOccurrence)?
                 .clone();
             let mut next_id = self.next_id;
-            let (saved, _) = read_layers(&fig, &mut images, edits.page, &mut ids, &mut next_id)?
+            let (saved, _) = read_layers(&fig, &mut images, shown.guid, &mut ids, &mut next_id)?
                 .ok_or(open_pencil_fig::Error::NoOccurrence)?;
             read.push((edits.page, saved));
         }

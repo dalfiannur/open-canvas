@@ -1,6 +1,6 @@
 //! What a layer has that another reading of it does not: what a save has to write.
 
-use super::{PaintList, Property, Role, effects};
+use super::{PaintList, Property, Role, effect_entries, effects};
 use crate::{
     document::Layer,
     layout::{Sizing, Stack},
@@ -60,19 +60,28 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
             found.push(Property::Repaint(list, list.sources(layer, other)));
             return;
         }
-        let pairs = list.of(layer).iter().zip(list.of(other)).enumerate();
-        found.extend(pairs.filter_map(|(index, pair)| match pair {
-            (Fill::Solid(Rgba(a)), Fill::Solid(Rgba(b))) if bits(*a) != bits(*b) => {
-                Some(property(index, Rgba(*a)))
-            }
-            _ => None,
-        }));
+        let (now, was) = (list.entries(layer), list.entries(other));
+        let pairs = now.iter().zip(&was).enumerate();
+        found.extend(
+            pairs.filter_map(|(index, (now, was))| match (&now.fill, &was.fill) {
+                (Fill::Solid(Rgba(a)), Fill::Solid(Rgba(b))) if bits(*a) != bits(*b) => {
+                    Some(property(index, Rgba(*a)))
+                }
+                _ => None,
+            }),
+        );
     };
     paints(PaintList::Fills, Property::Fill);
     paints(PaintList::Strokes, Property::Stroke);
-    if layer.effects != other.effects {
-        let sources = effects::sources(&layer.effects, &other.effects);
-        found.push(Property::Recast(sources));
+    let [now, was] = [layer, other].map(effect_entries);
+    if now != was {
+        found.push(Property::Recast(effects::sources(&now, &was)));
+    }
+    if layer.stroke_side != other.stroke_side {
+        found.push(Property::StrokeSide(layer.stroke_side));
+    }
+    if layer.clips != other.clips {
+        found.push(Property::Clips(layer.clips));
     }
     if !same_length(layer.stroke_weight, other.stroke_weight) {
         found.push(Property::StrokeWeight(layer.stroke_weight));

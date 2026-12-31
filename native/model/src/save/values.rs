@@ -76,14 +76,14 @@ pub(super) fn unscaled(property: &Property, scale: f32) -> Property {
         Property::Recast(effects) => Property::Recast(
             effects
                 .iter()
-                .map(|&(effect, source)| {
+                .map(|&(effect, shown, source)| {
                     let source = match source {
                         EffectSource::Changed(at, was) => {
                             EffectSource::Changed(at, shrunk(was, scale))
                         }
                         other => other,
                     };
-                    (shrunk(effect, scale), source)
+                    (shrunk(effect, scale), shown, source)
                 })
                 .collect(),
         ),
@@ -119,8 +119,14 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         Property::Position(_) => "transform",
         Property::Size(_) => "size",
         Property::Radii(_) => "cornerRadius",
-        Property::Fill(..) | Property::Repaint(PaintList::Fills, _) => "fillPaints",
-        Property::Stroke(..) | Property::Repaint(PaintList::Strokes, _) => "strokePaints",
+        Property::Fill(..)
+        | Property::Repaint(PaintList::Fills, _)
+        | Property::Shown(PaintList::Fills, ..) => "fillPaints",
+        Property::Stroke(..)
+        | Property::Repaint(PaintList::Strokes, _)
+        | Property::Shown(PaintList::Strokes, ..) => "strokePaints",
+        Property::StrokeSide(_) => "strokeAlign",
+        Property::Clips(_) => "frameMaskDisabled",
         Property::StrokeWeight(_) => "strokeWeight",
         Property::Recast(_) => "effects",
         Property::Characters(_) => "textData",
@@ -135,6 +141,9 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Moved(_)
         | Property::Paint(_)
         | Property::Effects(_)
+        | Property::PageName(_)
+        | Property::PageColor(_)
+        | Property::PageRemoved(_)
         | Property::Stack(_)
         | Property::Absolute(_)
         | Property::Regular(_)

@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use rune::{DragPayload, El, ScrollSpec, col, el, icon, row};
+use rune::{DragPayload, El, col, el, icon, row};
 use rune_kit_core::{Placement, Tree, TreeItem, TreeStyle};
 
 use super::{Popup, Tab, icon_button, menu::Command, rule, title, words};
@@ -14,9 +14,6 @@ use crate::editor::{
 };
 
 const ROW_HEIGHT: f32 = 32.0;
-/// The most the list of pages takes before it scrolls.
-const PAGES_HEIGHT: f32 = 160.0;
-
 /// The file's name as its header shows it.
 fn file_name(path: Option<&Path>) -> String {
     path.and_then(Path::file_stem).map_or_else(
@@ -108,38 +105,6 @@ impl Editor {
             .child(actions)
     }
 
-    fn pages(&self) -> El {
-        let t = self.tokens();
-        let mut list = col()
-            .key("pages")
-            .w_full()
-            .max_h(PAGES_HEIGHT)
-            .px(8.0)
-            .pb(4.0)
-            .scroll(ScrollSpec::default());
-        let Some(document) = &self.document else {
-            return list;
-        };
-        for (position, page) in document.pages.iter().enumerate() {
-            let mut entry = row()
-                .key(position.to_string())
-                .w_full()
-                .h(ROW_HEIGHT)
-                .px(8.0)
-                .radius(5.0)
-                .center_y()
-                .on_press(move |editor: &mut Self| editor.show_page(position))
-                .child(words(page.name.as_str(), t.text).truncate());
-            entry = if position == self.page {
-                entry.fill(t.field)
-            } else {
-                entry.hover(t.hover)
-            };
-            list = list.child(entry);
-        }
-        list
-    }
-
     fn layer_tree(&self) -> El {
         let t = self.tokens();
         let kit = self.kit();
@@ -226,10 +191,10 @@ impl Editor {
         shown
     }
 
-    fn file_tab(&self) -> El {
+    fn file_tab(&self, overlays: &mut Vec<El>) -> El {
         let t = self.tokens();
         let add = icon_button(self, &icons::PLUS, "Add new page", false)
-            .on_press(|editor: &mut Self| editor.soon("Adding a page"));
+            .on_press(|editor: &mut Self| editor.add_page());
         let collapse = icon_button(self, &icons::COLLAPSE, "Collapse all layers", false)
             .on_press(|editor: &mut Self| editor.tree.collapse_all());
         let mut tab = col().w_full().grow(1.0).min_h(0.0).child(self.fold(
@@ -241,7 +206,7 @@ impl Editor {
             },
         ));
         if !self.chrome.pages_closed {
-            tab = tab.child(self.pages());
+            tab = tab.child(self.page_list(overlays));
         }
         tab = tab.child(rule(t.border)).child(self.fold(
             "Layers",
@@ -285,7 +250,7 @@ impl Editor {
     pub(in crate::editor) fn sidebar(&self, overlays: &mut Vec<El>) -> El {
         let t = self.tokens();
         let body = match self.chrome.tab {
-            Tab::File => self.file_tab(),
+            Tab::File => self.file_tab(overlays),
             Tab::Agents => self.empty_tab("Agents", "Agents aren\u{2019}t available yet."),
             Tab::Assets => self.assets_tab(),
             Tab::Tools => self.empty_tab("Tools", "Plugins and widgets will show here."),

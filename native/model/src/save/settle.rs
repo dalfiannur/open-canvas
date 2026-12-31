@@ -17,7 +17,7 @@ impl Document {
             if page.ids().is_none() {
                 continue;
             }
-            if let Some(&canvas) = self.fig.index.pages.get(position) {
+            if let Some(canvas) = self.page_record(position) {
                 misplaced(&self.fig.index, canvas, &page.layers, &mut moved);
             }
         }

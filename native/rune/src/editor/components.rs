@@ -221,13 +221,21 @@ impl Editor {
             self.notice = Some("The main component was deleted".to_owned());
             return;
         };
+        let library = self
+            .document
+            .as_ref()
+            .and_then(|document| document.pages.get(home))
+            .is_some_and(|page| page.internal);
+        if library {
+            self.notice = Some("The main component is in a library".to_owned());
+            return;
+        }
         self.show_page(home);
         let main = self
             .document
             .as_ref()
             .and_then(|document| document.layer_of(home, guid));
         let Some(id) = main.filter(|_| self.page == home) else {
-            self.notice = Some("The main component is in a library".to_owned());
             return;
         };
         self.choose(vec![id]);

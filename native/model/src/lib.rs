@@ -14,6 +14,7 @@ pub mod group;
 pub mod history;
 pub mod layout;
 mod network;
+pub mod pages;
 pub mod paint;
 pub mod regular;
 pub mod relocate;

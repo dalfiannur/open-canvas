@@ -5,7 +5,7 @@ use std::collections::HashSet;
 
 use open_pencil_fig::{Document as FigDocument, kiwi::Reader};
 
-use super::{SaveError, archive, fields::count, label};
+use super::{SaveError, archive, fields::count, label, pages::missing_pages};
 use crate::{
     document::{Document, Images, Layer, read_layers},
     history::Property,
@@ -68,7 +68,7 @@ impl Document {
     /// layer is missing from it.
     fn restored(&mut self) -> Result<Option<(FigDocument, Images)>, SaveError> {
         let mut restored: Option<(FigDocument, Images)> = None;
-        if self.removed.is_empty() {
+        if self.removed.is_empty() && self.removed_pages.is_empty() {
             return Ok(restored);
         }
         // A layer brought back into one that is missing too waits for it.
@@ -78,13 +78,13 @@ impl Document {
                 Some((fig, images)) => (&*fig, images),
                 None => (&self.fig, &mut self.images),
             };
-            let mut records = Vec::new();
-            for (position, page) in self.pages.iter().enumerate() {
-                let Some(ids) = page.ids() else {
+            let mut records = missing_pages(&self.pages, &self.removed_pages, fig);
+            for page in &self.pages {
+                let Some(ids) = page.ids().filter(|_| !page.removed) else {
                     continue;
                 };
                 let (mut ids, mut next_id) = (ids.clone(), self.next_id);
-                let Some((filed, _)) = read_layers(fig, images, position, &mut ids, &mut next_id)?
+                let Some((filed, _)) = read_layers(fig, images, page.guid, &mut ids, &mut next_id)?
                 else {
                     continue;
                 };

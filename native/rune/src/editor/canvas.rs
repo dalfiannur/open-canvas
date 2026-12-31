@@ -19,7 +19,7 @@ mod press;
 use super::{
     Editor, components::CarriedComponent, create::Drawing, layers, resize::Grip, turning::Spin,
 };
-use crate::scene::{Scene, TextMeasure};
+use crate::scene::{Scene, TextMeasure, scene_color};
 
 /// The selection's blue, `#0d99ff`, in linear light.
 pub(super) const SELECTION: Color = Color {
@@ -213,7 +213,7 @@ impl Editor {
             Phase::Down => {
                 // What the press selects is not yet what a later click would.
                 self.hovered = None;
-                let panning = button == PointerButton::Middle || self.space;
+                let panning = button == PointerButton::Middle || self.space || self.hand;
                 let hit = self.hit(pointer);
                 // The field keeps the keys for a press on its text.
                 if self.writing.is_none_or(|id| hit != Some(id)) {
@@ -538,7 +538,7 @@ impl Editor {
             .grow(1.0)
             .min_w(0.0)
             .h_full()
-            .fill(self.tokens().canvas)
+            .fill(scene_color(self.page_color()))
             .clip_rounded(0.0)
             .on_layout(Self::laid_out)
             .on_wheel(|editor: &mut Self, event, _| editor.wheel(event))

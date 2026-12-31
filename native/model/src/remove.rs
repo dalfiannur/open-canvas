@@ -37,6 +37,8 @@ pub enum Refusal {
     NotFramed(String),
     /// Only a group, a frame, or a section that holds layers is ungrouped.
     NotGrouped(String),
+    /// A document keeps at least one page.
+    LastPage,
     /// The layer is a main component as it is.
     AlreadyComponent(String),
     /// What is pasted places a component that has been deleted.
@@ -81,6 +83,7 @@ impl fmt::Display for Refusal {
                 f,
                 "\u{201c}{name}\u{201d} has an instance of the component it would go into"
             ),
+            Self::LastPage => write!(f, "The only page cannot be deleted"),
             Self::AlreadyComponent(name) => {
                 write!(f, "\u{201c}{name}\u{201d} is a component already")
             }

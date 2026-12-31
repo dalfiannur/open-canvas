@@ -1,19 +1,29 @@
 //! The `Fill` and `Stroke` sections: each paint a row of its color, and the stroke's weight.
 
 use open_pencil_native_model::{
-    document::{Layer, StrokeSide},
-    history::{PaintList, Property},
+    document::{Layer, Shape, StrokeSide},
+    history::{Entry, PaintList, Property},
     paint::{Fill, GradientKind, Rgba},
 };
 use rune::{El, col, el, icon, row};
 use rune_kit_core::Hsv;
 
+use rune_kit_core::Placement;
+
 use super::{CONTENT, Picked, number, section, title_of};
 use crate::editor::{
     Editor,
-    chrome::{icon_button, words},
+    chrome::{Popup, icon_button, menu::Command, words},
     icons,
 };
+
+fn side_name(side: StrokeSide) -> &'static str {
+    match side {
+        StrokeSide::Center => "Center",
+        StrokeSide::Inside => "Inside",
+        StrokeSide::Outside => "Outside",
+    }
+}
 
 /// What a paint that is not a plain color is called.
 fn described(paint: &Fill) -> String {
@@ -34,10 +44,13 @@ fn described(paint: &Fill) -> String {
 }
 
 impl Editor {
-    /// One paint of `list`: its swatch and color in a box, then its eye and its removal.
-    fn paint_row(&self, list: PaintList, index: usize, paint: &Fill) -> El {
+    /// One paint of `list`: its swatch and color in a box, then its eye and its removal. One
+    /// switched off is faint.
+    fn paint_row(&self, list: PaintList, index: usize, paint: &Entry) -> El {
         let t = self.tokens();
         let named = title_of(list);
+        let shown = paint.shown;
+        let text = if shown { t.text } else { t.faint };
         let mut entry = row()
             .key(format!("{named}-{index}"))
             .w(CONTENT - 24.0)
@@ -47,11 +60,11 @@ impl Editor {
             .radius(5.0)
             .center_y()
             .fill(t.field);
-        entry = match paint {
+        entry = match &paint.fill {
             Fill::Solid(Rgba([r, g, b, a])) => {
                 let hsv = Hsv::from_srgb([*r, *g, *b]);
                 let mut color = hsv.to_color();
-                color.a = *a;
+                color.a = if shown { *a } else { *a / 4.0 };
                 entry
                     .label(format!("{named} color"))
                     .on_press(move |editor: &mut Self| editor.open_picker(list, index))
@@ -63,43 +76,44 @@ impl Editor {
                     )
                     .child(words(
                         hsv.hex().trim_start_matches('#').to_uppercase(),
-                        t.text,
+                        text,
                     ))
                     .child(el().grow(1.0))
-                    .child(words(format!("{:.0}%", a * 100.0), t.text))
+                    .child(words(format!("{:.0}%", a * 100.0), text))
             }
             other => entry.child(words(described(other), t.muted).truncate()),
         };
-        let solid = matches!(paint, Fill::Solid(_));
-        let mut shown = row()
+        let solid = matches!(paint.fill, Fill::Solid(_));
+        let (glyph, does) = if shown {
+            (&icons::EYE, "Hide")
+        } else {
+            (&icons::EYE_OFF, "Show")
+        };
+        let mut line = row()
             .key(format!("{named}-row-{index}"))
             .gap(0.0)
             .center_y()
             .child(entry)
             .child(
-                icon_button(self, &icons::EYE, &format!("Hide {named} {index}"), false)
-                    .on_press(|editor: &mut Self| editor.soon("Hiding a paint")),
+                icon_button(self, glyph, &format!("{does} {named} {index}"), false)
+                    .on_press(move |editor: &mut Self| editor.show_paint(list, index, !shown)),
             );
         // Gradient and image paints are kept, and cannot be removed.
         if solid {
             let name = format!("Remove {named} {index}");
-            shown = shown.child(
+            line = line.child(
                 icon_button(self, &icons::MINUS, &name, false)
                     .on_press(move |editor: &mut Self| editor.remove_paint(list, index)),
             );
         }
-        shown
+        line
     }
 
     /// The stroke's position and weight.
-    fn stroke_settings(&self, layer: &Layer) -> El {
+    fn stroke_settings(&self, layer: &Layer, overlays: &mut Vec<El>) -> El {
         let t = self.tokens();
-        let position = match layer.stroke_side {
-            StrokeSide::Center => "Center",
-            StrokeSide::Inside => "Inside",
-            StrokeSide::Outside => "Outside",
-        };
-        let side = row()
+        let position = side_name(layer.stroke_side);
+        let trigger = row()
             .key("stroke-position")
             .w(super::HALF)
             .h(24.0)
@@ -108,10 +122,20 @@ impl Editor {
             .center_y()
             .fill(t.field)
             .label("Stroke position")
-            .on_press(|editor: &mut Self| editor.soon("Moving a stroke"))
             .child(words(position, t.text))
             .child(el().grow(1.0))
             .child(icon(&icons::CHEVRON, 14.0).color(t.muted));
+        let items = [StrokeSide::Inside, StrokeSide::Center, StrokeSide::Outside].map(|side| {
+            let item = (side_name(side), "", Command::StrokeSide(side));
+            (item, None)
+        });
+        let side = self.dropdown(
+            Popup::StrokeSide,
+            trigger,
+            &items,
+            Placement::BottomStart,
+            overlays,
+        );
         let weight = number("W", &self.inspector.weight)
             .label("Weight")
             .min(0.0)
@@ -141,8 +165,8 @@ impl Editor {
         let add = icon_button(self, &icons::PLUS, &format!("Add {named}"), false)
             .on_press(move |editor: &mut Self| editor.add_paint(list));
         let styles = self.dummy(&icons::STYLES, &format!("{named} styles"), "Styles");
-        let mut body: Vec<El> = list
-            .of(layer)
+        let entries = list.entries(layer);
+        let mut body: Vec<El> = entries
             .iter()
             .enumerate()
             .map(|(index, paint)| self.paint_row(list, index, paint))
@@ -159,9 +183,29 @@ impl Editor {
                 overlays,
             );
         }
-        if list == PaintList::Strokes && !layer.strokes.is_empty() {
-            body.push(self.stroke_settings(layer));
+        if list == PaintList::Strokes && !entries.is_empty() {
+            body.push(self.stroke_settings(layer, overlays));
         }
         section(self, named, vec![styles, add], body)
+    }
+}
+
+impl Editor {
+    /// Draws the selected layer's stroke inside, on, or outside its outline, where the window
+    /// can draw that.
+    pub(in crate::editor) fn set_stroke_side(&mut self, side: StrokeSide) {
+        self.chrome.popup = None;
+        let Some(layer) = self.selected_layer() else {
+            return;
+        };
+        // Its outlines are of the side the file has.
+        if layer.shape == Shape::Outlines && !layer.stroke_outlines.is_empty() {
+            self.notice =
+                Some("This vector\u{2019}s stroke is drawn as the file has it".to_owned());
+            return;
+        }
+        self.history.seal();
+        self.edit(|_| Property::StrokeSide(side));
+        self.history.seal();
     }
 }

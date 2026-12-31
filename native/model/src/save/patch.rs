@@ -18,7 +18,7 @@ use super::{
     values::{assign, field_of, guid_bytes, guids_of, narrow, unbind, unscaled},
 };
 use crate::{
-    document::{Layer, Shape},
+    document::{Layer, Shape, StrokeSide},
     history::{PaintList, Property},
     paint::Rgba,
     regular::Regular,
@@ -103,6 +103,28 @@ impl<'d> Patch<'d> {
             Some(fields) => Ok(fields),
             None => self.parse(self.fig.index.records[record].span.start),
         }
+    }
+
+    /// Gives a page's record another name, or another color.
+    pub(super) fn page(
+        &mut self,
+        record: RecordId,
+        name: Option<&str>,
+        color: Option<Rgba>,
+    ) -> Result<()> {
+        let mut fields = self.take(record)?;
+        if let Some(name) = name {
+            fields.set("name", string(name))?;
+        }
+        if let Some(Rgba([r, g, b, a])) = color {
+            fields.set("backgroundColor", floats(&[r, g, b, 1.0]))?;
+            fields.set("backgroundOpacity", floats(&[a]))?;
+            fields.set("backgroundEnabled", boolean(true))?;
+            // Which a reader takes over the color, so it goes with it.
+            fields.remove("backgroundPaints");
+        }
+        self.records.insert(record, fields);
+        Ok(())
     }
 
     /// Has an instance's record place the component of this GUID.
@@ -450,6 +472,8 @@ impl<'d> Patch<'d> {
                 let ty = if role.component { "SYMBOL" } else { "FRAME" };
                 fields.set("type", choice(fields, "type", ty)?)?;
                 fields.set("resizeToFit", boolean(role.group))?;
+                // As a layer that clips or not is read, whichever it was made of.
+                fields.set("frameMaskDisabled", boolean(!layer.clips))?;
             }
             // Written by `reorder`, which knows the layer's siblings.
             Property::Order(_) => {}
@@ -460,7 +484,22 @@ impl<'d> Patch<'d> {
             | Property::Removed(_)
             | Property::Moved(_)
             | Property::Paint(_)
-            | Property::Effects(_) => {}
+            | Property::Shown(..)
+            | Property::Effects(_)
+            // Written by `page`, on the page's record.
+            | Property::PageName(_)
+            | Property::PageColor(_)
+            | Property::PageRemoved(_) => {}
+            Property::Clips(clips) => fields.set("frameMaskDisabled", boolean(!clips))?,
+            Property::StrokeSide(side) => {
+                let align = match side {
+                    StrokeSide::Center => "CENTER",
+                    StrokeSide::Inside => "INSIDE",
+                    StrokeSide::Outside => "OUTSIDE",
+                };
+                fields.set("strokeAlign", choice(fields, "strokeAlign", align)?)?;
+                drop_geometry(fields, target, &["strokeGeometry"]);
+            }
             Property::Recast(effects) => self.recast(fields, target, effects)?,
             Property::Cell([row, column]) => {
                 fields.set("gridRowAnchor", guid_bytes(*row))?;

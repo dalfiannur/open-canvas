@@ -40,7 +40,6 @@ pub(super) struct Tokens {
     pub selected: Color,
     /// A toggle that is on.
     pub toggled: Color,
-    pub canvas: Color,
     /// Components and their instances.
     pub component: Color,
 }
@@ -61,7 +60,6 @@ impl Tokens {
                 brand: Color::srgb(0x0c_8ce9),
                 selected: Color::srgb(0x39_4360),
                 toggled: Color::srgb(0x39_4360),
-                canvas: Color::srgb(0x1e_1e1e),
                 component: Color::srgb(0xc4_a7ff),
             }
         } else {
@@ -76,7 +74,6 @@ impl Tokens {
                 brand: Color::srgb(0x0d_99ff),
                 selected: Color::srgb(0xe5_f4ff),
                 toggled: Color::srgb(0xe5_f4ff),
-                canvas: Color::srgb(0xf5_f5f5),
                 component: Color::srgb(0x86_38e5),
             }
         }

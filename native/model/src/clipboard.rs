@@ -149,11 +149,7 @@ impl Document {
                 }
                 (self.fig.index.find(into.guid), turned, cells)
             }
-            None => (
-                self.fig.index.pages.get(page).copied(),
-                Affine::IDENTITY,
-                None,
-            ),
+            None => (self.page_record(page), Affine::IDENTITY, None),
         };
         let record = record.ok_or(Refusal::Failed("the file has no such layer".into()))?;
         let into = turned
@@ -176,10 +172,11 @@ impl Document {
                 (guids, false)
             });
         }
+        let canvas = self.pages[page].guid;
         let ids = self.pages[page]
             .ids_mut()
             .ok_or(Refusal::Failed("the page is not read".into()))?;
-        let (read, _) = read_layers(&self.fig, &mut self.images, page, ids, &mut self.next_id)
+        let (read, _) = read_layers(&self.fig, &mut self.images, canvas, ids, &mut self.next_id)
             .map_err(|error| failed(&error))?
             .ok_or(Refusal::Failed("the page cannot be read".into()))?;
         clip.layers

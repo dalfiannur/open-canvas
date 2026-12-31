@@ -15,10 +15,7 @@ type Tool = (Item, Option<&'static Icon>);
 
 const MOVES: [Tool; 3] = [
     (("Move", "V", Command::Tool(None)), Some(&icons::MOVE)),
-    (
-        ("Hand tool", "H", Command::Soon("The hand tool")),
-        Some(&icons::HAND),
-    ),
+    (("Hand tool", "H", Command::Hand), Some(&icons::HAND)),
     (
         ("Scale", "K", Command::Soon("The scale tool")),
         Some(&icons::SCALE),
@@ -148,12 +145,12 @@ impl Editor {
             self.tool_button(key, name, glyph, false)
                 .on_press(move |editor: &mut Self| editor.soon(name))
         };
-        let moves = self
-            .tool_button("tool-Move", "Move", &icons::MOVE, tool.is_none())
-            .on_press(|editor: &mut Self| {
-                editor.tool = None;
-                editor.pick_tool(None);
-            });
+        let moves = if self.hand {
+            self.tool_button("tool-Move", "Hand tool", &icons::HAND, true)
+        } else {
+            self.tool_button("tool-Move", "Move", &icons::MOVE, tool.is_none())
+        }
+        .on_press(|editor: &mut Self| editor.pick_tool(None));
         let frame = self
             .tool_button(
                 "tool-Frame",

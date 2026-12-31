@@ -8,6 +8,7 @@ use open_pencil_fig::model::{
 
 use crate::{
     bitmap::{Bitmap, ImagePaint, ScaleMode},
+    compose::Blend,
     document::Affine,
 };
 
@@ -144,6 +145,60 @@ fn rgba(color: &Color, opacity: f64) -> Rgba {
     ])
 }
 
+/// Where each paint or effect of a list that is switched off stands among all of them, the
+/// bottom one first.
+pub type Off<T> = Vec<(usize, T)>;
+
+/// The paints and effects of a layer that are switched off, which it neither draws nor loses.
+#[derive(Debug, Clone, Default)]
+pub struct Hidden {
+    pub fills: Off<(Fill, Blend)>,
+    pub strokes: Off<(Fill, Blend)>,
+    pub effects: Off<Effect>,
+}
+
+/// Splits a list into what of it shows and what does not.
+pub(crate) fn split<T>(all: impl IntoIterator<Item = (T, bool)>) -> (Vec<T>, Off<T>) {
+    let (mut shown, mut off) = (Vec::new(), Vec::new());
+    for (at, (entry, on)) in all.into_iter().enumerate() {
+        if on {
+            shown.push(entry);
+        } else {
+            off.push((at, entry));
+        }
+    }
+    (shown, off)
+}
+
+/// The whole list [`split`] took apart, each entry with whether it shows.
+pub(crate) fn merged<T: Clone>(shown: &[T], off: &[(usize, T)]) -> Vec<(T, bool)> {
+    let mut shown = shown.iter();
+    let mut off = off.iter().peekable();
+    let mut all = Vec::with_capacity(shown.len() + off.len());
+    loop {
+        if let Some((_, entry)) = off.next_if(|(at, _)| *at <= all.len()) {
+            all.push((entry.clone(), false));
+        } else if let Some(entry) = shown.next() {
+            all.push((entry.clone(), true));
+        } else if let Some((_, entry)) = off.next() {
+            all.push((entry.clone(), false));
+        } else {
+            return all;
+        }
+    }
+}
+
+/// Every paint of a layer's fills or strokes with its blend, and whether it shows.
+pub(crate) fn every_paint<'p>(
+    paints: Option<&'p Vec<Paint>>,
+    load: &'p mut LoadImage<'_>,
+) -> impl Iterator<Item = ((Fill, Blend), bool)> + 'p {
+    paints.into_iter().flatten().map(|paint| {
+        let blend = Blend::of(paint.blend_mode.as_ref());
+        ((fill_of(paint, load), blend), paint.visible != Some(false))
+    })
+}
+
 /// The visible paints of a layer's fills or strokes.
 #[must_use]
 pub fn fills_of(paints: Option<&Vec<Paint>>, load: &mut LoadImage<'_>) -> Vec<Fill> {
@@ -215,16 +270,13 @@ fn fill_of(paint: &Paint, load: &mut LoadImage<'_>) -> Fill {
     }
 }
 
-/// The visible shadows and blurs of a layer. Other effects, such as noise and glass, are left
-/// out.
-#[must_use]
-pub fn effects_of(effects: Option<&Vec<FigEffect>>) -> Vec<Effect> {
+/// The shadows and blurs of a layer, each with whether it shows. Other effects, such as noise
+/// and glass, are left out.
+pub fn effects_of(effects: Option<&Vec<FigEffect>>) -> impl Iterator<Item = (Effect, bool)> + '_ {
     effects
         .into_iter()
         .flatten()
-        .filter(|effect| effect.visible != Some(false))
-        .filter_map(effect_of)
-        .collect()
+        .filter_map(|effect| Some((effect_of(effect)?, effect.visible != Some(false))))
 }
 
 #[expect(

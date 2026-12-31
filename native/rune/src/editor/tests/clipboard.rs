@@ -65,6 +65,7 @@ fn what_is_cut_leaves_and_comes_back_when_pasted() {
 #[test]
 fn a_selected_frame_takes_what_is_pasted_and_so_does_another_page() {
     let mut rt = opened();
+    with_two_pages(&mut rt);
     let word = layer_id(&rt.state, HEADLINE);
     rt.state.choose(vec![word]);
     shortcut(&mut rt, 'c', false);

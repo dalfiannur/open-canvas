@@ -20,7 +20,7 @@ const SHADOW: Effect = Effect::DropShadow {
 };
 
 fn cast(document: &mut Document, history: &mut History, id: u32, effects: &[Effect]) {
-    let property = Property::Effects(effects.to_vec());
+    let property = Property::Effects(effects.iter().map(|&effect| (effect, true)).collect());
     assert!(history.set(&mut document.pages, 0, id, &property, &mut Doubled));
 }
 

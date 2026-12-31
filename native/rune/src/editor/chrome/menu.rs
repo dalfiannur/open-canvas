@@ -5,6 +5,7 @@ use open_pencil_native_model::{
     align::{Arrangement, Edge},
     autolayout::{Mode, mode_of},
     create::NewLayer,
+    document::StrokeSide,
     history::History,
     restack::Restack,
     turn::Turn,
@@ -22,6 +23,9 @@ pub(in crate::editor) enum Command {
     Save,
     SaveAs,
     CreateComponent,
+    FrameSelection,
+    Hand,
+    StrokeSide(StrokeSide),
     Detach,
     GoToMain,
     Undo,
@@ -105,11 +109,7 @@ const VIEW: &[Item] = &[
 const OBJECT: &[Item] = &[
     ("Group selection", "Ctrl+G", Command::Group),
     ("Ungroup", "Ctrl+Shift+G", Command::Ungroup),
-    (
-        "Frame selection",
-        "Ctrl+Alt+G",
-        Command::Soon("Framing a selection"),
-    ),
+    ("Frame selection", "Ctrl+Alt+G", Command::FrameSelection),
     ("Add auto layout", "Shift+A", Command::AutoLayout),
     ("Create component", "Ctrl+Alt+K", Command::CreateComponent),
     ("Detach instance", "Ctrl+Alt+B", Command::Detach),
@@ -229,6 +229,9 @@ impl Editor {
             Command::Open => Self::pick_file(tx),
             Command::Save => self.save(),
             Command::CreateComponent => self.create_component(tx),
+            Command::FrameSelection => self.frame_selection(tx),
+            Command::Hand => self.pick_hand(),
+            Command::StrokeSide(side) => self.set_stroke_side(side),
             Command::Detach => self.detach_instances(tx),
             Command::GoToMain => self.go_to_main(tx),
             Command::SaveAs => self.save_as(tx),
@@ -280,6 +283,10 @@ impl Editor {
         }
         match command {
             Command::Theme(theme) => item = item.radio(self.theme == theme),
+            Command::StrokeSide(side) => {
+                let now = self.selected_layer().map(|layer| layer.stroke_side);
+                item = item.radio(now == Some(side));
+            }
             Command::SizeMode(axis, mode) => {
                 let now = self
                     .current_page()

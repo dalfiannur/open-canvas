@@ -28,15 +28,15 @@ selected layer its size.
 
 > [!NOTE]
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
-> `Tools`, `Variables`, `Prototype`, sharing and presenting, the hand, scale, pen, pencil, arrow,
+> `Tools`, `Variables`, `Prototype`, sharing and presenting, the scale, pen, pencil, arrow,
 > section, and slice tools, comments, actions, Dev Mode, variants and component properties,
-> searching assets, masks, boolean operations, styles, JPG, SVG, and PDF export, page colors, constraints, hiding a paint or an
-> effect, a stroke's position, and clipping.
+> searching assets, masks, boolean operations, styles, JPG, SVG, and PDF export, and
+> constraints.
 
 ## What it does
 
 - Lists the pages and reads one when it is first shown, so a large file opens at the speed of its
-  first page.
+  first page. The canvas a file keeps what it takes from libraries on is not listed.
 - Draws frames, rectangles with per-corner radii, ellipses, vector outlines, text, solid and
   gradient fills (linear, radial, angular, diamond), and strokes (centered, inside, outside on
   rectangles and ellipses; a vector's own stroke outline). A vector with no saved outline is read
@@ -128,7 +128,11 @@ selected layer its size.
 - Dragging a layer that auto layout places changes its turn among its siblings, and one in a grid
   its cell: an empty one, or that of a child spanning as much, which takes the cell left. Sizing a
   side by hand makes a side that hugged, filled, or followed its text fixed.
-- `PageUp` and `PageDown` change pages, as does the list of pages.
+- `PageUp` and `PageDown` change pages, as does the list of pages. `+` over it adds a page, a
+  double click or `Rename` on a right click renames one, and `Delete` there removes it with all it
+  holds, unless it is the only one or holds a component placed on another.
+- With nothing selected, `Page` in the right sidebar sets the color of the canvas, which the file
+  keeps.
 - Shows the page's layers as a tree with an icon for each one's kind, components in purple. The
   row under the pointer has an eye that hides its layer, a hidden one keeps it, and a double click
   on a row renames the layer. Selecting on the canvas opens the tree to the layer.
@@ -166,11 +170,15 @@ selected layer its size.
   reads `Mixed` while they differ.
 - Adds a solid fill or stroke with `+` in the right sidebar, over the ones the layer has, and
   removes one with `−`. A first stroke is 1 wide. Gradient and image paints are kept, and cannot be
-  removed or changed.
+  removed or changed. The eye beside a paint hides it, which keeps it in the file. A stroke is
+  put inside, on, or outside its outline, except on a vector whose stroke the file holds drawn.
+- `Clip content` sets whether a frame clips what it holds.
+- `Ctrl+Alt+G` puts the selection in a new frame that paints nothing.
+- `H` takes the hand, with which a drag moves the view; `V` or `Escape` puts it away.
 - Adds a drop shadow with `+` beside `Effects`, over the ones the layer has, and removes an effect
   with `−`. A press on its name opens its kind (drop shadow, inner shadow, layer blur, or
-  background blur), offset, blur, spread, and color. Switched-off effects, noise, and glass are
-  kept as the file has them.
+  background blur), offset, blur, spread, and color. The eye beside it hides it. Noise and glass
+  are kept as the file has them.
 - `Ctrl+Z` undoes an edit and `Ctrl+Shift+Z` or `Ctrl+Y` redoes it, showing the layer it changed,
   on its page. A drag, a scrub, or a typed value is one step.
 - Exports the selected layers, or with none the page, as PNG files from `Export` in the right

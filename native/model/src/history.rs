@@ -10,8 +10,8 @@ mod property;
 mod together;
 
 pub(crate) use differences::differences;
-pub use effects::EffectSource;
-pub use paints::{PaintList, PaintSlot, Source};
+pub use effects::{EffectSource, effect_entries};
+pub use paints::{Entry, PaintList, PaintSlot, Source};
 pub use property::{Property, Role};
 
 use crate::{
@@ -23,6 +23,18 @@ use crate::{
 fn apply(page: &mut Page, id: u32, value: &mut Property) -> bool {
     match value {
         Property::Removed(slot) => return slot.swap(page, id),
+        Property::PageName(name) => {
+            std::mem::swap(name, &mut page.name);
+            return true;
+        }
+        Property::PageColor(color) => {
+            std::mem::swap(color, &mut page.background);
+            return true;
+        }
+        Property::PageRemoved(removed) => {
+            std::mem::swap(removed, &mut page.removed);
+            return true;
+        }
         Property::Moved(to) => return to.swap(page, id),
         _ => {}
     }
@@ -38,6 +50,9 @@ fn apply(page: &mut Page, id: u32, value: &mut Property) -> bool {
     *order = at;
     true
 }
+
+/// The layer of a step that changes a page rather than a layer of it.
+const NO_LAYER: u32 = u32::MAX;
 
 /// A layer's property as it was on the other side of an edit.
 #[derive(Debug)]
@@ -77,6 +92,8 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
         Property::StrokeWeight(_)
+        | Property::StrokeSide(_)
+        | Property::Shown(PaintList::Strokes, ..)
         | Property::Paint(PaintSlot {
             list: PaintList::Strokes,
             ..
@@ -96,6 +113,11 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Effects(_)
         | Property::Recast(_)
         | Property::Component(_)
+        | Property::Shown(PaintList::Fills, ..)
+        | Property::Clips(_)
+        | Property::PageName(_)
+        | Property::PageColor(_)
+        | Property::PageRemoved(_)
         | Property::Relook(_) => false,
     }
 }
@@ -113,6 +135,53 @@ pub struct History {
 }
 
 impl History {
+    /// Gives a page another name or color, or deletes it, as [`History::set`] gives a layer a
+    /// property. False if the value changes nothing.
+    pub fn set_page(&mut self, pages: &mut [Page], page: usize, value: &Property) -> bool {
+        let Some(shown) = pages.get_mut(page) else {
+            return false;
+        };
+        let mut before = value.clone();
+        if !apply(shown, NO_LAYER, &mut before) || before == *value {
+            return false;
+        }
+        self.undone.clear();
+        match self.done.last() {
+            // The step holds the value from before its first edit.
+            Some(last)
+                if self.open
+                    && last.page == page
+                    && last.layer == NO_LAYER
+                    && last.value.is_like(value) => {}
+            _ => self.done.push(Step {
+                page,
+                layer: NO_LAYER,
+                value: before,
+                follows: Vec::new(),
+                also: Vec::new(),
+                joined: false,
+            }),
+        }
+        self.open = !matches!(value, Property::PageRemoved(_));
+        true
+    }
+
+    /// Takes in a page [`Document::add_page`] added, as a step that deletes it.
+    ///
+    /// [`Document::add_page`]: crate::document::Document::add_page
+    pub fn add_page(&mut self, page: usize) {
+        self.undone.clear();
+        self.done.push(Step {
+            page,
+            layer: NO_LAYER,
+            value: Property::PageRemoved(true),
+            follows: Vec::new(),
+            also: Vec::new(),
+            joined: false,
+        });
+        self.open = false;
+    }
+
     /// Gives a layer a property's value, and lays out what that changes, with `measure` sizing
     /// the texts. False if the value changes nothing.
     pub fn set(
@@ -183,7 +252,7 @@ impl History {
             // A paint added or removed is a step of its own.
             Some(last)
                 if self.open
-                    && !matches!(value, Property::Paint(_))
+                    && !matches!(value, Property::Paint(_) | Property::Shown(..))
                     && last.page == page
                     && last.layer == layer
                     && last.value.is_like(value) =>
@@ -279,7 +348,7 @@ impl History {
     fn travel_over(travelled: &mut Vec<u32>, step: Option<&Step>) {
         travelled.clear();
         if let Some(step) = step {
-            travelled.push(step.layer);
+            travelled.extend(Some(step.layer).filter(|&layer| layer != NO_LAYER));
             travelled.extend(&step.also);
         }
     }

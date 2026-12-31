@@ -21,8 +21,8 @@ fn kind(effect: &Effect) -> &'static str {
     }
 }
 
-/// Whether the file's effect is none of the layer's: switched off, or of a kind not drawn.
-fn unshown(effect: &Fields<'_>) -> bool {
+/// Whether the file's effect is none of the layer's, being of a kind not drawn.
+fn undrawn(effect: &Fields<'_>) -> bool {
     let drawn = KINDS.iter().any(|name| {
         effect.member("type", name).is_some_and(|member| {
             let mut bytes = Vec::new();
@@ -30,7 +30,7 @@ fn unshown(effect: &Fields<'_>) -> bool {
             effect.get("type") == Some(&bytes[..])
         })
     });
-    effect.get("visible") == Some(&[0][..]) || !drawn
+    !drawn
 }
 
 /// Writes what of `effect` differs from `was`, or all of it, each taken off its variable.
@@ -89,56 +89,56 @@ fn write(entry: &mut Fields<'_>, effect: Effect, was: Option<Effect>) -> Result<
 }
 
 impl<'d> Patch<'d> {
-    /// Writes a layer's effects as it has them, keeping those of the file it still has, and the
-    /// unshown ones in their places among them.
+    /// Writes a layer's effects as it has them, keeping those of the file it still has, each
+    /// switched on or off as it is now, and those not drawn in their places among them.
     pub(super) fn recast(
         &self,
         fields: &mut Fields<'d>,
         target: &Target<'_>,
-        effects: &[(Effect, From)],
+        effects: &[(Effect, bool, From)],
     ) -> Result<()> {
         let name = "effects";
         let mut holder = fields.clone();
         if let Some(value) = self.effective(target, name)? {
             holder.set(name, value)?;
         }
-        // The shown effects by their place among them, and each other with how many of those
+        // The drawn effects by their place among them, and each other with how many of those
         // come before it.
-        let (mut shown, mut others) = (Vec::new(), Vec::new());
+        let (mut drawn, mut others) = (Vec::new(), Vec::new());
         for effect in holder.list(name)? {
-            if unshown(&effect) {
-                others.push((shown.len(), effect));
+            if undrawn(&effect) {
+                others.push((drawn.len(), effect));
             } else {
-                shown.push(effect);
+                drawn.push(effect);
             }
         }
         let mut others = others.into_iter().peekable();
         let mut written = Vec::new();
-        for (index, &(effect, source)) in effects.iter().enumerate() {
-            let entry = match source {
+        for (index, &(effect, shown, source)) in effects.iter().enumerate() {
+            let mut entry = match source {
                 From::Kept(at) | From::Changed(at, _) => {
                     while let Some((_, before)) = others.next_if(|&(place, _)| place <= at) {
                         written.push(before);
                     }
-                    let mut entry = shown.get(at).ok_or(Malformed)?.clone();
+                    let mut entry = drawn.get(at).ok_or(Malformed)?.clone();
                     if let From::Changed(_, was) = source {
                         write(&mut entry, effect, Some(was))?;
                     }
                     entry
                 }
                 From::New => {
-                    // One after every effect the file had comes after the unshown ones too.
-                    if effects[index..].iter().all(|&(_, from)| from == From::New) {
+                    // One after every effect the file had comes after the undrawn ones too.
+                    if effects[index..].iter().all(|&(.., from)| from == From::New) {
                         written.extend(others.by_ref().map(|(_, other)| other));
                     }
                     let mut entry = holder.blank(name)?;
                     entry.set("type", choice(&entry, "type", kind(&effect))?)?;
-                    entry.set("visible", boolean(true))?;
                     entry.set("blendMode", choice(&entry, "blendMode", "NORMAL")?)?;
                     write(&mut entry, effect, None)?;
                     entry
                 }
             };
+            entry.set("visible", boolean(shown))?;
             written.push(entry);
         }
         written.extend(others.map(|(_, other)| other));

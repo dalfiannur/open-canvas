@@ -15,10 +15,12 @@ use open_pencil_fig::{
 };
 
 use crate::bitmap::Bitmap;
-use crate::compose::{Blend, Mask, blends_of};
+use crate::compose::{Blend, Mask};
+use crate::history::PaintList;
 use crate::layout::{Place, Stack, fits_children, place_of, stack_of};
 use crate::network::Network;
-use crate::paint::{Effect, Fill, effects_of, fills_of};
+use crate::pages::background_of;
+use crate::paint::{Effect, Fill, Hidden, Rgba, effects_of, every_paint, split};
 use crate::regular::{POINTS, Regular, STAR_INNER};
 use crate::text::Text;
 
@@ -178,6 +180,8 @@ pub struct Layer {
     /// The blend of each fill, and of each stroke.
     pub fill_blends: Vec<Blend>,
     pub stroke_blends: Vec<Blend>,
+    /// The paints and effects that are switched off.
+    pub hidden: Hidden,
     pub children: Vec<Self>,
 }
 
@@ -242,6 +246,7 @@ impl Layer {
             blend: Blend::Normal,
             fill_blends: Vec::new(),
             stroke_blends: Vec::new(),
+            hidden: Hidden::default(),
             children: Vec::new(),
         }
     }
@@ -285,7 +290,15 @@ pub(crate) fn siblings_mut(layers: &mut Vec<Layer>, id: u32) -> Option<(&mut Vec
 
 #[derive(Debug, Clone)]
 pub struct Page {
+    /// The GUID of its record.
+    pub(crate) guid: u64,
     pub name: String,
+    /// What its canvas is painted, where it says.
+    pub background: Option<Rgba>,
+    /// The canvas a file keeps what it takes from libraries on, which is no page to show.
+    pub internal: bool,
+    /// Deleted: it keeps its place among the pages, for the history to bring back.
+    pub removed: bool,
     pub layers: Vec<Layer>,
     /// The ids given to the page's layers, once it is read.
     ids: Option<LayerIds>,
@@ -295,6 +308,20 @@ pub struct Page {
 }
 
 impl Page {
+    /// An empty page that is read.
+    pub(crate) fn new(guid: u64, name: String, background: Option<Rgba>, ids: LayerIds) -> Self {
+        Self {
+            guid,
+            name,
+            background,
+            internal: false,
+            removed: false,
+            layers: Vec::new(),
+            ids: Some(ids),
+            components: Vec::new(),
+        }
+    }
+
     /// Takes these layers, just read with these ids, as the page's.
     pub(crate) fn take(&mut self, layers: Vec<Layer>, ids: LayerIds) {
         self.components = crate::components::main_components(&layers)
@@ -324,7 +351,11 @@ impl Page {
     #[cfg(test)]
     pub fn for_test(layers: Vec<Layer>) -> Self {
         Self {
+            guid: 0,
             name: String::new(),
+            background: None,
+            internal: false,
+            removed: false,
             layers,
             ids: Some(LayerIds::default()),
             components: Vec::new(),
@@ -387,6 +418,8 @@ pub struct Document {
     /// The records of the layers saving has left out of the file, by layer id, which an undo
     /// puts back.
     pub(crate) removed: HashMap<u32, Vec<Vec<u8>>>,
+    /// The records of the pages a save left out, by their GUIDs.
+    pub(crate) removed_pages: HashMap<u64, Vec<Vec<u8>>>,
     /// Whether records were added to `fig` that the file in `images` does not have.
     pub(crate) grown: bool,
     /// The session of the GUIDs given to copies, and how many it has given.
@@ -469,12 +502,16 @@ impl Document {
             .iter()
             .enumerate()
             .map(|(position, &record)| {
+                let canvas = fig.record(record)?;
                 Ok(Page {
-                    name: fig
-                        .record(record)?
+                    guid: fig.index.records[record].guid,
+                    name: canvas
                         .name()
                         .cloned()
                         .unwrap_or_else(|| format!("Page {}", position + 1)),
+                    background: background_of(&canvas),
+                    internal: canvas.internal_only() == Some(true),
+                    removed: false,
                     layers: Vec::new(),
                     ids: None,
                     components: Vec::new(),
@@ -490,6 +527,7 @@ impl Document {
                 decoded: HashMap::new(),
             },
             removed: HashMap::new(),
+            removed_pages: HashMap::new(),
             grown: false,
             minted: None,
         })
@@ -517,7 +555,7 @@ impl Document {
         let read = read_layers(
             &self.fig,
             &mut self.images,
-            position,
+            self.pages[position].guid,
             &mut ids,
             &mut self.next_id,
         );
@@ -559,16 +597,22 @@ fn roots(expansion: &open_pencil_fig::Expansion<'_>) -> Vec<OccurrenceId> {
 /// Where each layer read is in the expansion, by id.
 pub(crate) type Occurrences = HashMap<u32, OccurrenceId>;
 
-/// A page's layers as a file has them, with the ids `ids` gives them, those it does not know
-/// numbered from `next_id`, and where each is in the expansion.
+/// The layers of the page of the record `page` as a file has them, with the ids `ids` gives
+/// them, those it does not know numbered from `next_id`, and where each is in the expansion.
+/// None where the file has no such page.
 pub(crate) fn read_layers(
     fig: &FigDocument,
     images: &mut Images,
-    position: usize,
+    page: u64,
     ids: &mut LayerIds,
     next_id: &mut u32,
 ) -> open_pencil_fig::Result<Option<(Vec<Layer>, Occurrences)>> {
-    let Some(expansion) = fig.expand_page(position) else {
+    let position = fig
+        .index
+        .pages
+        .iter()
+        .position(|&record| fig.index.records[record].guid == page);
+    let Some(expansion) = position.and_then(|position| fig.expand_page(position)) else {
         return Ok(None);
     };
     let values = fig.properties(&expansion)?;
@@ -652,10 +696,13 @@ impl Reading<'_, '_> {
             .then_some(occurrence.expands);
         let (fig, images) = (self.fig, &mut *self.images);
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
-        layer.fills = fills_of(fields.fill_paints(), &mut load);
-        layer.strokes = fills_of(fields.stroke_paints(), &mut load);
-        layer.fill_blends = blends_of(fields.fill_paints());
-        layer.stroke_blends = blends_of(fields.stroke_paints());
+        for list in [PaintList::Fills, PaintList::Strokes] {
+            let paints = match list {
+                PaintList::Fills => fields.fill_paints(),
+                PaintList::Strokes => fields.stroke_paints(),
+            };
+            list.set_entries(&mut layer, every_paint(paints, &mut load));
+        }
         Ok(layer)
     }
 }
@@ -792,6 +839,7 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
     let text = (kind == Some(NodeType::Text))
         .then(|| Text::read(fields))
         .flatten();
+    let (effects, hidden_effects) = split(effects_of(fields.effects()));
     #[expect(clippy::cast_possible_truncation, reason = "opacity is 0..=1")]
     Layer {
         // Set by `Reading::layer`, which knows the occurrence.
@@ -821,7 +869,7 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
             Some(StrokeAlign::Outside) => StrokeSide::Outside,
             _ => StrokeSide::Center,
         },
-        effects: effects_of(fields.effects()),
+        effects,
         outlines,
         stroke_outlines,
         network_outlines,
@@ -842,6 +890,10 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         // Read with the paints, by `Reading::layer`.
         fill_blends: Vec::new(),
         stroke_blends: Vec::new(),
+        hidden: Hidden {
+            effects: hidden_effects,
+            ..Hidden::default()
+        },
         children,
     }
 }

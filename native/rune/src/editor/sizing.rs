@@ -232,7 +232,7 @@ impl Editor {
                 col().key("clip").child(
                     Checkbox::new(layer.clips)
                         .label("Clip content")
-                        .on_toggle(|editor: &mut Self| editor.soon("Changing clipping"))
+                        .on_toggle(|editor: &mut Self| editor.toggle_clipping())
                         .build(self.kit()),
                 ),
             );
@@ -240,5 +240,12 @@ impl Editor {
         let stacks = layer.stack.is_some();
         let named = if stacks { "Auto layout" } else { "Layout" };
         section(self, named, actions, body)
+    }
+
+    /// Has the selected frame clip what it holds, or not.
+    fn toggle_clipping(&mut self) {
+        self.history.seal();
+        self.edit(|layer| Property::Clips(!layer.clips));
+        self.history.seal();
     }
 }

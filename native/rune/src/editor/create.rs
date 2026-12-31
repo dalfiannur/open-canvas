@@ -73,12 +73,21 @@ impl Editor {
             self.stop_writing();
         }
         self.tool = tool;
+        self.hand = false;
         self.notice = None;
         self.cursor = if tool.is_some() {
             Cursor::Crosshair
         } else {
             Cursor::Default
         };
+    }
+
+    /// Takes the hand tool, which moves the view.
+    pub(super) fn pick_hand(&mut self) {
+        self.pick_tool(None);
+        self.hand = true;
+        self.hovered = None;
+        self.cursor = Cursor::Grab;
     }
 
     /// The box a press at a canvas point starts, with a tool that makes layers.

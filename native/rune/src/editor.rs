@@ -14,6 +14,7 @@ mod inspector;
 mod layers;
 mod leave;
 mod nudge;
+mod points;
 mod resize;
 mod save;
 mod sizing;

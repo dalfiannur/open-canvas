@@ -1,10 +1,13 @@
 //! What a press on the canvas takes hold of, and what it selects.
 
-use open_pencil_native_model::view::{click_target, drags_selection, hit_test, marquee, outermost};
+use open_pencil_native_model::view::{click_target, drags_selection, hit_near, marquee, outermost};
 use rune::{Mods, Tx};
 
 use super::{Click, Held};
 use crate::editor::{Editor, layers};
+
+/// How near a line, in window points, the pointer is on it.
+const LINE_REACH: f64 = 5.0;
 
 impl Editor {
     /// What a press at a canvas point takes hold of, and what it selects if it stays put.
@@ -76,7 +79,7 @@ impl Editor {
         let Some(page) = self.current_page() else {
             return (None, None);
         };
-        let hit = hit_test(page, point);
+        let hit = hit_near(page, point, self.reach());
         let target = hit.map(|hit| {
             if mods.cmd || mods.ctrl {
                 hit
@@ -87,9 +90,15 @@ impl Editor {
         (hit, target)
     }
 
+    /// How near a line a point is on it, in page units.
+    fn reach(&self) -> f64 {
+        LINE_REACH / f64::from(self.view.zoom)
+    }
+
     /// What is on top at a canvas point.
     pub(super) fn hit(&self, pointer: [f32; 2]) -> Option<u32> {
-        hit_test(self.current_page()?, self.view.to_page(pointer))
+        let point = self.view.to_page(pointer);
+        hit_near(self.current_page()?, point, self.reach())
     }
 
     /// Selects a layer from the canvas, and shows it in the tree.

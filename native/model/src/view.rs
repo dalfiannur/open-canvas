@@ -165,8 +165,18 @@ pub fn marquee(page: &Page, area: [f64; 4], within: Option<u32>) -> Vec<u32> {
 /// The topmost layer whose box holds the page point, searching deepest first; none off every
 /// layer.
 #[must_use]
-pub fn hit_test(page: &Page, [x, y]: [f64; 2]) -> Option<u32> {
-    fn walk(layers: &[Layer], parent: &Affine, x: f64, y: f64) -> Option<u32> {
+pub fn hit_test(page: &Page, point: [f64; 2]) -> Option<u32> {
+    hit_near(page, point, FLAT_REACH)
+}
+
+/// How near a box without a width or a height, such as a line's, a point is on it, where no one
+/// says.
+const FLAT_REACH: f64 = 4.0;
+
+/// [`hit_test`] taking a box without a width or height from `reach` beside it, in page units.
+#[must_use]
+pub fn hit_near(page: &Page, [x, y]: [f64; 2], reach: f64) -> Option<u32> {
+    fn walk(layers: &[Layer], parent: &Affine, x: f64, y: f64, reach: f64) -> Option<u32> {
         for layer in layers.iter().rev() {
             if !layer.visible {
                 continue;
@@ -174,13 +184,17 @@ pub fn hit_test(page: &Page, [x, y]: [f64; 2]) -> Option<u32> {
             let world = parent.then_after(&layer.transform);
             let inside = world.inverse().is_some_and(|inverse| {
                 let (lx, ly) = inverse.apply(x, y);
-                (0.0..=layer.size[0]).contains(&lx) && (0.0..=layer.size[1]).contains(&ly)
+                let within = |at: f64, side: f64| {
+                    let beside = if side < 0.5 { reach } else { 0.0 };
+                    (-beside..=side + beside).contains(&at)
+                };
+                within(lx, layer.size[0]) && within(ly, layer.size[1])
             });
             // A frame that clips shows nothing of its children past its own box.
             if layer.clips && !inside {
                 continue;
             }
-            if let Some(found) = walk(&layer.children, &world, x, y) {
+            if let Some(found) = walk(&layer.children, &world, x, y, reach) {
                 return Some(found);
             }
             if has_body(layer) && inside {
@@ -189,7 +203,7 @@ pub fn hit_test(page: &Page, [x, y]: [f64; 2]) -> Option<u32> {
         }
         None
     }
-    walk(&page.layers, &Affine::IDENTITY, x, y)
+    walk(&page.layers, &Affine::IDENTITY, x, y, reach)
 }
 
 /// The layer `id` and what holds it, the page's own layer first.

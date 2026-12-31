@@ -20,6 +20,7 @@ use crate::{
     document::{Layer, Shape},
     history::{PaintList, Property},
     paint::Rgba,
+    regular::Regular,
     text::splice,
 };
 
@@ -449,6 +450,21 @@ impl<'d> Patch<'d> {
             Property::Sizing(sizing) => self.sizing(fields, target, *sizing)?,
             Property::Stack(stack) => self.stack(fields, target, stack.as_deref())?,
             Property::Absolute(absolute) => self.positioning(fields, target, *absolute)?,
+            Property::Regular(shape) => {
+                let (count, inner) = match *shape {
+                    Regular::Polygon { sides } => (sides, None),
+                    Regular::Star { points, inner } => (points, Some(inner)),
+                    // A line has no numbers of its own.
+                    Regular::Line => return Ok(()),
+                };
+                let mut bytes = Vec::new();
+                varuint(&mut bytes, count);
+                fields.set("count", bytes)?;
+                if let Some(inner) = inner {
+                    fields.set("starInnerScale", floats(&[inner]))?;
+                }
+                drop_geometry(fields, target, &["fillGeometry", "strokeGeometry"]);
+            }
             Property::Limits { min, max } => self.limits(fields, target, *min, *max)?,
             Property::Size(size) => {
                 fields.set("size", floats(&size.map(narrow)))?;
@@ -569,8 +585,10 @@ impl<'d> Patch<'d> {
 /// kind and measures, or from its vector network.
 fn drop_geometry(fields: &mut Fields<'_>, target: &Target<'_>, names: &[&str]) {
     let layer = target.layer;
-    let remade =
-        layer.shape != Shape::Outlines || !layer.network_outlines.is_empty() || layer.full_ellipse;
+    let remade = layer.shape != Shape::Outlines
+        || !layer.network_outlines.is_empty()
+        || layer.full_ellipse
+        || layer.regular.is_some();
     if !target.is_override && remade {
         for name in names {
             fields.remove(name);

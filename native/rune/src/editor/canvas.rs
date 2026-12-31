@@ -469,6 +469,10 @@ impl Editor {
             }) => Some(drawing.corners),
             _ => None,
         };
+        let line = matches!(
+            &self.drag,
+            Some(Dragging { held: Held::Draw(drawing), .. }) if drawing.is_line()
+        );
         #[expect(clippy::cast_possible_truncation, reason = "window points")]
         for guide in self.drag.iter().flat_map(|drag| &drag.guides) {
             let end = |across: f64| {
@@ -496,12 +500,17 @@ impl Editor {
                 let (x, y) = on_canvas.apply(x, y);
                 [x as f32, y as f32]
             };
-            let points = [
-                at(from[0], from[1]),
-                at(to[0], from[1]),
-                at(to[0], to[1]),
-                at(from[0], to[1]),
-            ];
+            let points = if line {
+                let [start, end] = [at(from[0], from[1]), at(to[0], to[1])];
+                [start, end, end, start]
+            } else {
+                [
+                    at(from[0], from[1]),
+                    at(to[0], from[1]),
+                    at(to[0], to[1]),
+                    at(from[0], to[1]),
+                ]
+            };
             shape = outline(shape, points, 1.5);
         }
         marked.then_some(shape)

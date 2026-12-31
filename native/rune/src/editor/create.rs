@@ -11,6 +11,9 @@ use rune::{Cursor, Tx};
 use super::{Editor, layers};
 use crate::scene::TextMeasure;
 
+/// How long a line is that a press makes without a drag.
+const LINE: f64 = 100.0;
+
 /// A box being drawn for a new layer.
 #[derive(Debug)]
 pub(super) struct Drawing {
@@ -25,9 +28,15 @@ pub(super) struct Drawing {
 
 impl Drawing {
     /// Takes the box to the pointer, `square` with even sides and `centered` around the press.
+    /// A line goes to the pointer itself, and `square` to an eighth of a turn.
     pub(super) fn reach(&mut self, pointer: [f64; 2], square: bool, centered: bool) {
         let mut travel = [0, 1].map(|i| pointer[i] - self.press[i]);
-        if square {
+        if square && self.kind == NewLayer::Line {
+            let step = std::f64::consts::FRAC_PI_4;
+            let turn = (travel[1].atan2(travel[0]) / step).round() * step;
+            let length = travel[0].hypot(travel[1]);
+            travel = [length * turn.cos(), length * turn.sin()];
+        } else if square {
             let side = travel[0].abs().max(travel[1].abs());
             travel = travel.map(|along| side.copysign(along));
         }
@@ -38,6 +47,11 @@ impl Drawing {
         };
         self.corners = [from, [0, 1].map(|i| self.press[i] + travel[i])];
     }
+
+    /// Whether the two points are the ends of a line rather than a box's corners.
+    pub(super) fn is_line(&self) -> bool {
+        self.kind == NewLayer::Line
+    }
 }
 
 /// The tool a key picks: a kind of layer to make, or none to select with.
@@ -47,6 +61,7 @@ pub(super) fn tool_of(key: &str) -> Option<Option<NewLayer>> {
         "f" | "F" => Some(Some(NewLayer::Frame)),
         "r" | "R" => Some(Some(NewLayer::Rectangle)),
         "o" | "O" => Some(Some(NewLayer::Ellipse)),
+        "l" | "L" => Some(Some(NewLayer::Line)),
         "t" | "T" => Some(Some(NewLayer::Text)),
         _ => None,
     }
@@ -117,7 +132,20 @@ impl Editor {
         let mut measure = TextMeasure {
             fonts: &self.web_fonts,
         };
-        let layer = match document.create(self.page, parent, kind, origin, size, &mut measure) {
+        let made = if kind == NewLayer::Line {
+            // From where the press was, to where it was let go, or across from there.
+            let [from, to] = if dragged {
+                corners.map(local)
+            } else {
+                let [x, y] = local(press);
+                [[x, y], [x + LINE, y]]
+            }
+            .map(|end| end.map(f64::round));
+            document.create_line(self.page, parent, [from, to], &mut measure)
+        } else {
+            document.create(self.page, parent, kind, origin, size, &mut measure)
+        };
+        let layer = match made {
             Ok(layer) => layer,
             Err(refusal) => {
                 self.notice = Some(refusal.to_string());

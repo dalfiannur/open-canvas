@@ -9,6 +9,17 @@ use super::Editor;
 pub(super) const TOOLBAR_HEIGHT: f32 = 40.0;
 pub(super) const STATUS_HEIGHT: f32 = 24.0;
 
+/// The tools that make layers, by the names their buttons bear.
+const TOOLS: [(&str, NewLayer); 7] = [
+    ("Frame", NewLayer::Frame),
+    ("Rectangle", NewLayer::Rectangle),
+    ("Line", NewLayer::Line),
+    ("Ellipse", NewLayer::Ellipse),
+    ("Polygon", NewLayer::Polygon),
+    ("Star", NewLayer::Star),
+    ("Text", NewLayer::Text),
+];
+
 impl Editor {
     pub(super) fn toolbar(&self) -> El {
         let button = |label: &str| Button::new(label).variant(ButtonVariant::Ghost);
@@ -38,6 +49,20 @@ impl Editor {
                     .on_press(|editor: &mut Self| editor.zoom_to_actual_size())
                     .build(&self.kit),
             )
+            .child(el().w(16.0))
+            .children(TOOLS.map(|(name, kind)| {
+                // The tool in hand stands out.
+                let variant = if self.tool == Some(kind) {
+                    ButtonVariant::Neutral
+                } else {
+                    ButtonVariant::Ghost
+                };
+                Button::new(name)
+                    .variant(variant)
+                    .on_press(move |editor: &mut Self| editor.pick_tool(Some(kind)))
+                    .build(&self.kit)
+                    .key(format!("tool-{name}"))
+            }))
     }
 
     pub(super) fn status(&self) -> El {

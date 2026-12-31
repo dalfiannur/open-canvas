@@ -3,7 +3,7 @@
 use super::*;
 
 /// Far enough on for the next press to be a click of its own.
-fn later(rt: &mut Runtime<Editor>, at: f64) {
+pub(super) fn later(rt: &mut Runtime<Editor>, at: f64) {
     rt.frame(at);
 }
 

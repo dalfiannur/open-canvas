@@ -22,6 +22,9 @@ pub enum NewLayer {
     Text,
     /// A frame sized to what it holds, made by grouping layers.
     Group,
+    Line,
+    Polygon,
+    Star,
 }
 
 impl NewLayer {
@@ -33,6 +36,9 @@ impl NewLayer {
             Self::Ellipse => "Ellipse",
             Self::Text => "Text",
             Self::Group => "Group",
+            Self::Line => "Line",
+            Self::Polygon => "Polygon",
+            Self::Star => "Star",
         }
     }
 }
@@ -54,7 +60,34 @@ impl Document {
         size: Option<[f64; 2]>,
         measure: &mut dyn Measure,
     ) -> Result<Layer, Refusal> {
-        self.create_standing(page, parent, kind, origin, size, None, measure)
+        self.create_standing(page, parent, kind, origin, size, None, 0.0, measure)
+    }
+
+    /// [`Document::create`] for a line from one point to another of what `parent` holds, or of
+    /// the page.
+    ///
+    /// # Errors
+    /// Why no layer can be made there.
+    pub fn create_line(
+        &mut self,
+        page: usize,
+        parent: Option<u32>,
+        [from, to]: [[f64; 2]; 2],
+        measure: &mut dyn Measure,
+    ) -> Result<Layer, Refusal> {
+        let [dx, dy] = [to[0] - from[0], to[1] - from[1]];
+        let size = Some([dx.hypot(dy).round().max(1.0), 0.0]);
+        let turn = dy.atan2(dx);
+        self.create_standing(
+            page,
+            parent,
+            NewLayer::Line,
+            from,
+            size,
+            None,
+            turn,
+            measure,
+        )
     }
 
     /// [`Document::create`], standing in the parent's layout as `standing` does rather than in
@@ -68,6 +101,8 @@ impl Document {
         origin: [f64; 2],
         size: Option<[f64; 2]>,
         standing: Option<Place>,
+        // Clockwise from the page's across, in radians.
+        turn: f64,
         measure: &mut dyn Measure,
     ) -> Result<Layer, Refusal> {
         let failed = |error: &dyn std::fmt::Display| Refusal::Failed(error.to_string());
@@ -111,7 +146,12 @@ impl Document {
                     kind,
                     name: &name,
                     origin,
-                    size: size.unwrap_or(if auto_size { TEXT_SIZE } else { SIZE }),
+                    size: size.unwrap_or(match kind {
+                        NewLayer::Text => TEXT_SIZE,
+                        NewLayer::Line => [SIZE[0], 0.0],
+                        _ => SIZE,
+                    }),
+                    turn,
                     auto_size,
                     cell,
                     absolute,

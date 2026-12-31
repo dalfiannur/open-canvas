@@ -214,6 +214,7 @@ impl History {
             [left, upper],
             Some([right - left, lower - upper]),
             Some(place),
+            0.0,
             measure,
         )?;
         let (id, filled) = (frame.id, frame.fills.len());

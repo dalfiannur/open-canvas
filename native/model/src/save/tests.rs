@@ -2,6 +2,7 @@ use open_pencil_fig::Document as FigDocument;
 
 use super::{fields::Fields, *};
 use crate::{
+    create::NewLayer,
     document::Shape,
     history::{History, Property},
     layout::{Measure, Sizing},
@@ -349,4 +350,5 @@ mod moved;
 mod painted;
 mod pasted;
 mod removed;
+mod shaped;
 mod stacked;

@@ -8,7 +8,7 @@ use super::{
     order,
     values::{guid_bytes, narrow},
 };
-use crate::{create::NewLayer, document::Document};
+use crate::{create::NewLayer, document::Document, regular::STAR_INNER};
 
 const FONT: [&str; 2] = ["Inter", "Regular"];
 const FONT_SIZE: f32 = 12.0;
@@ -20,6 +20,8 @@ pub(crate) struct NewRecord<'a> {
     /// Where its parent has it, and its size.
     pub(crate) origin: [f64; 2],
     pub(crate) size: [f64; 2],
+    /// Its turn about its origin, clockwise in radians.
+    pub(crate) turn: f64,
     /// A text that takes the size of its characters.
     pub(crate) auto_size: bool,
     /// The row and column of a grid it stands in.
@@ -54,6 +56,9 @@ impl Document {
             NewLayer::Rectangle => "ROUNDED_RECTANGLE",
             NewLayer::Ellipse => "ELLIPSE",
             NewLayer::Text => "TEXT",
+            NewLayer::Line => "LINE",
+            NewLayer::Polygon => "REGULAR_POLYGON",
+            NewLayer::Star => "STAR",
         };
         fields.set("type", choice(&fields, "type", ty)?)?;
         fields.set("name", string(new.name))?;
@@ -61,16 +66,26 @@ impl Document {
         fields.set("opacity", floats(&[1.0]))?;
         fields.set("size", floats(&new.size.map(narrow)))?;
         let [x, y] = new.origin.map(narrow);
-        fields.set("transform", floats(&[1.0, 0.0, x, 0.0, 1.0, y]))?;
+        let (sin, cos) = new.turn.sin_cos();
+        let [cos, sin] = [narrow(cos), narrow(sin)];
+        fields.set("transform", floats(&[cos, -sin, x, sin, cos, y]))?;
         fields.set("strokeWeight", floats(&[1.0]))?;
-        fields.set("strokeAlign", choice(&fields, "strokeAlign", "INSIDE")?)?;
+        // The window draws the stroke of an outline it makes itself on the outline.
+        let align = match new.kind {
+            NewLayer::Line | NewLayer::Polygon | NewLayer::Star => "CENTER",
+            _ => "INSIDE",
+        };
+        fields.set("strokeAlign", choice(&fields, "strokeAlign", align)?)?;
         fields.set("strokeJoin", choice(&fields, "strokeJoin", "MITER")?)?;
         // A group paints nothing of its own.
         let shade = match new.kind {
             NewLayer::Frame => Some(1.0),
-            NewLayer::Rectangle | NewLayer::Ellipse => Some(217.0 / 255.0),
+            NewLayer::Rectangle | NewLayer::Ellipse | NewLayer::Polygon | NewLayer::Star => {
+                Some(217.0 / 255.0)
+            }
             NewLayer::Text => Some(0.0),
-            NewLayer::Group => None,
+            // A line is its stroke.
+            NewLayer::Group | NewLayer::Line => None,
         };
         if let Some(shade) = shade {
             let mut paint = fields.blank("fillPaints")?;
@@ -80,6 +95,15 @@ impl Document {
             paint.set("visible", boolean(true))?;
             paint.set("blendMode", choice(&paint, "blendMode", "NORMAL")?)?;
             fields.set_list("fillPaints", &[paint])?;
+        }
+        if new.kind == NewLayer::Line {
+            let mut paint = fields.blank("strokePaints")?;
+            paint.set("type", choice(&paint, "type", "SOLID")?)?;
+            paint.set("color", floats(&[0.0, 0.0, 0.0, 1.0]))?;
+            paint.set("opacity", floats(&[1.0]))?;
+            paint.set("visible", boolean(true))?;
+            paint.set("blendMode", choice(&paint, "blendMode", "NORMAL")?)?;
+            fields.set_list("strokePaints", &[paint])?;
         }
         if let Some([row, column]) = new.cell {
             fields.set("gridRowAnchor", guid_bytes(row))?;
@@ -98,12 +122,23 @@ impl Document {
                 fields.set("resizeToFit", boolean(true))?;
             }
             NewLayer::Text => text(&mut fields, new)?,
-            NewLayer::Rectangle | NewLayer::Ellipse => {}
+            NewLayer::Polygon => fields.set("count", count(3))?,
+            NewLayer::Star => {
+                fields.set("count", count(5))?;
+                fields.set("starInnerScale", floats(&[STAR_INNER]))?;
+            }
+            NewLayer::Rectangle | NewLayer::Ellipse | NewLayer::Line => {}
         }
         let record = fields.encode();
         self.add_records(&[record], (session, local))?;
         Ok(guid)
     }
+}
+
+fn count(of: u32) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    varuint(&mut bytes, of);
+    bytes
 }
 
 /// The fields of a new text: its name as its characters, in Figma's own defaults.

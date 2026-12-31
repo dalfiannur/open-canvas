@@ -94,6 +94,11 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
             max: layer.place.max,
         });
     }
+    if layer.regular != other.regular
+        && let Some(shape) = layer.regular
+    {
+        found.push(Property::Regular(shape));
+    }
     let sizing = Sizing::of(layer);
     if sizing != Sizing::of(other) {
         found.push(Property::Sizing(sizing));

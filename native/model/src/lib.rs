@@ -14,6 +14,7 @@ pub mod history;
 pub mod layout;
 mod network;
 pub mod paint;
+pub mod regular;
 pub mod relocate;
 pub mod remove;
 pub mod resize;

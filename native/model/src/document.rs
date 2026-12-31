@@ -19,6 +19,7 @@ use crate::compose::{Blend, Mask, blends_of};
 use crate::layout::{Place, Stack, fits_children, place_of, stack_of};
 use crate::network::Network;
 use crate::paint::{Effect, Fill, effects_of, fills_of};
+use crate::regular::{POINTS, Regular, STAR_INNER};
 use crate::text::Text;
 
 /// A transform from a layer's own space to its parent's: `x' = a·x + c·y + tx`.
@@ -133,6 +134,8 @@ pub struct Layer {
     pub name: String,
     pub kind: String,
     pub shape: Shape,
+    /// The numbers the shape is drawn from, for a polygon, a star, or a line that follow them.
+    pub regular: Option<Regular>,
     pub visible: bool,
     pub opacity: f32,
     pub transform: Affine,
@@ -210,6 +213,7 @@ impl Layer {
             name: String::new(),
             kind: "FRAME".into(),
             shape: Shape::Rectangle,
+            regular: None,
             visible: true,
             opacity: 1.0,
             transform: Affine::IDENTITY,
@@ -704,6 +708,36 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
     let outlines = outlines_of(fig, fields.fill_geometry());
     let stroke_outlines = outlines_of(fig, fields.stroke_geometry());
     let network_outlines = network_outlines_of(fig, fields);
+    // A rounded polygon or star is drawn only by the outlines the file saves.
+    let sharp = corner_radii.iter().all(|&radius| radius <= 0.0);
+    let points = |unset: u32| {
+        fields
+            .count()
+            .unwrap_or(unset)
+            .clamp(*POINTS.start(), *POINTS.end())
+    };
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "a .fig file holds a ratio as f32"
+    )]
+    let regular = match kind {
+        Some(NodeType::RegularPolygon) if sharp => Some(Regular::Polygon { sides: points(3) }),
+        Some(NodeType::Star) if sharp => Some(Regular::Star {
+            points: points(5),
+            inner: fields
+                .star_inner_scale()
+                .map_or(STAR_INNER, |inner| inner as f32),
+        }),
+        // A line the file has drawn keeps its caps and dashes.
+        Some(NodeType::Line) if outlines.is_empty() && stroke_outlines.is_empty() => {
+            Some(Regular::Line)
+        }
+        _ => None,
+    };
+    let outlines = match regular {
+        Some(shape) if outlines.is_empty() => vec![shape.outline(size)],
+        _ => outlines,
+    };
     let shape = match kind {
         Some(NodeType::Ellipse) if outlines.is_empty() => Shape::Ellipse,
         Some(
@@ -742,6 +776,7 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
             .as_ref()
             .map_or_else(|| "NONE".into(), |k| format!("{k:?}")),
         shape,
+        regular,
         visible: fields.visible().unwrap_or(true),
         opacity: fields.opacity().unwrap_or(1.0) as f32,
         transform: fields

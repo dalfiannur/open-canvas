@@ -18,6 +18,7 @@ use crate::{
     document::{Layer, Page, siblings_mut},
     layout::{self, Measure, Sizing, Stack},
     paint::{Effect, Fill, Rgba},
+    regular::Regular,
     relocate::Move,
     remove::Slot,
 };
@@ -47,6 +48,8 @@ pub enum Property {
     Stack(Option<Box<Stack>>),
     /// Whether auto layout leaves the layer where its constraints keep it.
     Absolute(bool),
+    /// The sides of a polygon, or the points of a star and how deep they are cut.
+    Regular(Regular),
     /// The least and most sizes auto layout gives the layer, across then down.
     Limits {
         min: [Option<f64>; 2],
@@ -101,6 +104,7 @@ impl Property {
             Self::Effects(_) | Self::Recast(_) => "effect",
             Self::Stack(_) => "auto layout",
             Self::Absolute(_) => "positioning",
+            Self::Regular(_) => "shape",
             Self::Limits { .. } => "size limits",
             Self::Characters(_) => "text",
             Self::FontSize(_) => "font size",
@@ -138,6 +142,13 @@ impl Property {
             Self::Effects(effects) => swap(effects, &mut layer.effects),
             Self::Stack(stack) => swap(stack, &mut layer.stack),
             Self::Absolute(absolute) => swap(absolute, &mut layer.place.absolute),
+            Self::Regular(shape) => {
+                let Some(held) = layer.regular else {
+                    return false;
+                };
+                layer.redraw(*shape);
+                *shape = held;
+            }
             Self::Limits { min, max } => {
                 swap(min, &mut layer.place.min);
                 swap(max, &mut layer.place.max);
@@ -249,6 +260,7 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Stack(_)
         | Property::Absolute(_)
         | Property::Limits { .. } => true,
+        Property::Regular(_) => false,
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
         Property::StrokeWeight(_)

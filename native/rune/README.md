@@ -48,9 +48,12 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Pans with the wheel, middle drag, or space and drag; zooms with `Ctrl`
   and the wheel, a pinch, or `Ctrl` with `+` and `-`.
 - `Ctrl+0` zooms to 100% and `Shift+1` fits the page.
-- Makes layers: `F` a frame, `R` a rectangle, `O` an ellipse, `T` a text, then a drag to draw it,
-  with `Shift` for even sides and `Alt` around the press, or a click for one 100 units square. It
-  goes on top of the deepest frame under the press, or of the page; in auto layout it takes the
+- Makes layers with the toolbar's tools or their keys: `F` a frame, `R` a rectangle, `L` a line,
+  `O` an ellipse, `T` a text, and a polygon and a star by their buttons. A drag draws it, with
+  `Shift` for even sides and `Alt` around the press, or a click makes one 100 units square. A line
+  goes from where the press was to where it is let go, with `Shift` to an eighth of a turn. A
+  polygon's sides, and a star's points and inner ratio, are set in the properties panel. It goes
+  on top of the deepest frame under the press, or of the page; in auto layout it takes the
   turn pointed at, in a grid an empty cell, and in a full grid it stays where drawn. A new text is
   typed where it stands, and a clicked one takes the size of its characters. `V` or `Escape` puts
   the tool away.
@@ -84,8 +87,8 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Resizes the selected layer by the corners and sides of its box, with `Shift` keeping its
   proportions and `Alt` its middle. A frame's children follow their constraints and auto layout, a
   group's scale with it, and vectors are drawn at the new size. What the file only holds drawn
-  (lines, boolean operations, polygons, stars, and arcs) and layers inside instances have no
-  handles.
+  (boolean operations, arcs, lines with their caps and dashes, and polygons and stars with rounded
+  corners) and layers inside instances have no handles.
 - `Delete` or `Backspace` deletes the selected layer with all it holds, and a group it leaves
   empty. Layers inside instances stay, and so does a component while instances outside what is
   deleted place it; the status line says why.
@@ -185,9 +188,10 @@ nothing is saved and the status line names the layer and the property.
   auto layout keeps its fill sizing, which shows again only in another.
 - While a text is typed it shows in its layer's one style: list markers, paragraph spacing and
   indent, ranges styled on their own, and upper, lower, or title case show again once it is left.
-- A new text is set in Inter Regular 12, and there is no tool for lines, polygons, stars, vectors,
-  sections, or components. A layer's name does not follow the text typed into it until Figma
-  renames it.
+- A new text is set in Inter Regular 12, and there is no tool for arrows, vectors, sections, or
+  components. A layer's name does not follow the text typed into it until Figma renames it.
+- A new polygon, star, or line is stroked centered on its shape, where Figma strokes a new polygon
+  inside it.
 - A vector resized by hand is stroked centered on its shape, without its dashes and caps, until
   Figma or Open Canvas draws its outlines again. A turned layer inside a group keeps its size as
   the group is resized.

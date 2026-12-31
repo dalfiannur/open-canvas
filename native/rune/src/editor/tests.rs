@@ -27,6 +27,7 @@ mod resize;
 mod restack;
 mod saving;
 mod select;
+mod shapes;
 mod snap;
 mod stack;
 mod tree;

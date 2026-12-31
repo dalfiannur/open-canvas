@@ -121,6 +121,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Effects(_)
         | Property::Stack(_)
         | Property::Absolute(_)
+        | Property::Regular(_)
         | Property::Limits { .. } => {
             return None;
         }

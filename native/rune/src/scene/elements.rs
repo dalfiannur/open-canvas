@@ -136,6 +136,25 @@ fn add(items: &[Item], size: (f32, f32), view: Viewport, out: &mut Vec<El>) {
                 }
                 layered
             }
+            Item::Turned {
+                at,
+                size,
+                matrix: [a, b, c, d],
+                items,
+            } => el()
+                .absolute(at[0], at[1])
+                .size(size[0], size[1])
+                .origin(0.0, 0.0)
+                .transform_matrix([*a, *b, *c, *d, 0.0, 0.0])
+                // Its layer is in view, and the view's box is not in its space.
+                .children(items_to_els(
+                    items,
+                    (size[0], size[1]),
+                    Viewport {
+                        visible: [f32::MIN, f32::MIN, f32::MAX, f32::MAX],
+                        zoom: view.zoom,
+                    },
+                )),
             Item::Clip { rect, radii, items } => el()
                 .absolute(rect[0], rect[1])
                 .size(rect[2], rect[3])

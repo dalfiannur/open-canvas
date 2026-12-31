@@ -61,6 +61,7 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         Property::Visible(_)
         | Property::Size(_)
         | Property::Bounds { .. }
+        | Property::Transform(_)
         | Property::Characters(_)
         | Property::FontSize(_)
         | Property::Look(_)

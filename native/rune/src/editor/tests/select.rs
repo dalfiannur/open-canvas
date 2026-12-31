@@ -106,6 +106,8 @@ fn a_box_from_off_the_page_takes_the_frame_whole_or_what_of_it_the_box_crosses()
     drag(&mut rt, from, [to[0] - from[0], to[1] - from[1]]);
     assert_eq!(rt.state.selection, [id]);
 
+    // Farther off: just outside a corner of the selected frame a drag turns it.
+    let from = over(&rt, [x - 60.0, y - 60.0]);
     let to = over(&rt, [x + width - 1.0, y + height - 1.0]);
     drag(&mut rt, from, [to[0] - from[0], to[1] - from[1]]);
     assert!(rt.state.selection.len() > 1);

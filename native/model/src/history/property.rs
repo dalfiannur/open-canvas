@@ -4,7 +4,7 @@ use std::mem::{discriminant, swap};
 
 use super::{EffectSource, PaintList, PaintSlot, Source};
 use crate::{
-    document::Layer,
+    document::{Affine, Layer},
     layout::{Sizing, Stack},
     paint::{Effect, Fill, Rgba},
     regular::Regular,
@@ -22,6 +22,9 @@ pub enum Property {
     Opacity(f32),
     /// Where the layer sits in its parent.
     Position([f64; 2]),
+    /// Where it sits and how it is turned or mirrored, whole. A save writes it as a position,
+    /// which holds the whole transform.
+    Transform(Affine),
     Size([f64; 2]),
     Radii([f32; 4]),
     Fill(usize, Rgba),
@@ -80,6 +83,7 @@ impl Property {
             Self::Visible(_) => "visibility",
             Self::Opacity(_) => "opacity",
             Self::Position(_) => "position",
+            Self::Transform(_) => "rotation",
             Self::Size(_) => "size",
             Self::Radii(_) => "radius",
             Self::Fill(..)
@@ -123,6 +127,7 @@ impl Property {
                 swap(x, &mut layer.transform.tx);
                 swap(y, &mut layer.transform.ty);
             }
+            Self::Transform(transform) => swap(transform, &mut layer.transform),
             Self::Size(size) => swap(size, &mut layer.size),
             Self::Bounds { position, size } => {
                 swap(&mut position[0], &mut layer.transform.tx);

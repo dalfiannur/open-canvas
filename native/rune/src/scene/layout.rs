@@ -209,10 +209,6 @@ impl Builder<'_> {
         if t.largest_size() * scale < 1.0 {
             return;
         }
-        if !frame.axis_aligned() {
-            self.notes
-                .note("text on a rotated or flipped layer: drawn upright");
-        }
         let [x, y] = frame.point(0.0, 0.0);
         let Prepared {
             setting,
@@ -263,7 +259,7 @@ impl Builder<'_> {
     ) -> Field {
         let scale = frame.scale();
         // From the scene's corner, not a clip's: the field stands over everything.
-        let (x, y) = frame.world.apply(0.0, 0.0);
+        let (x, y) = self.outer.then_after(&frame.world).apply(0.0, 0.0);
         let Prepared {
             setting,
             characters,

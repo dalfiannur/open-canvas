@@ -10,6 +10,7 @@ use open_pencil_native_model::{
     document::{Layer, Shape},
     history::{PaintList, PaintSlot, Property},
     paint::{Fill, Rgba},
+    turn::angle,
 };
 use rune::{El, Icon, ScrollSpec, TextEdit, col, el, icon, row};
 use rune_kit_core::{ColorPicker, Hsv, NumberFieldState, Placement, Popover};
@@ -62,8 +63,9 @@ pub(super) enum Picked {
 #[derive(Default)]
 pub(super) struct Inspector {
     name: TextEdit,
-    x: NumberFieldState,
-    y: NumberFieldState,
+    pub(super) x: NumberFieldState,
+    pub(super) y: NumberFieldState,
+    angle: NumberFieldState,
     pub(super) width: NumberFieldState,
     pub(super) height: NumberFieldState,
     pub(super) corners: Corners,
@@ -132,12 +134,13 @@ impl Editor {
 
     /// Fills the position and size fields again, leaving what is being typed in the others.
     pub(super) fn inspect_geometry(&mut self) {
-        let Some((position, size)) = self
-            .selected_layer()
-            .map(|layer| ([layer.transform.tx, layer.transform.ty], layer.size))
-        else {
+        let Some((position, size, turned)) = self.selected_layer().map(|layer| {
+            let transform = layer.transform;
+            ([transform.tx, transform.ty], layer.size, angle(&transform))
+        }) else {
             return;
         };
+        self.inspector.angle = NumberFieldState::new(Some(turned));
         [self.inspector.x, self.inspector.y] = position.map(|at| NumberFieldState::new(Some(at)));
         [self.inspector.width, self.inspector.height] =
             size.map(|side| NumberFieldState::new(Some(side)));

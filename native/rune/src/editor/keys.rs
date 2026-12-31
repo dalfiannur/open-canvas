@@ -1,6 +1,6 @@
 //! The window's keys, as Figma's.
 
-use open_pencil_native_model::history::History;
+use open_pencil_native_model::{history::History, turn::Turn};
 use rune::{Key, KeyEvent, Tx};
 
 use super::{Editor, ZOOM_STEP, create};
@@ -40,6 +40,12 @@ impl Editor {
             Key::Command('0') => self.zoom_to_actual_size(),
             Key::Text(key) if key == " " => self.space = true,
             Key::Text(key) if event.mods.shift && (key == "1" || key == "!") => self.fit(),
+            Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("h") => {
+                self.turn(Turn::FlipHorizontal);
+            }
+            Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("v") => {
+                self.turn(Turn::FlipVertical);
+            }
             Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("a") => {
                 self.auto_layout(tx);
             }

@@ -7,6 +7,7 @@ use open_pencil_native_model::{
     create::NewLayer,
     history::History,
     restack::Restack,
+    turn::Turn,
 };
 use rune::{El, Icon, Tx};
 use rune_kit_core::{Menu, MenuEntry, MenuItem, Placement};
@@ -37,6 +38,7 @@ pub(in crate::editor) enum Command {
     AutoLayout,
     Restack(Restack),
     Arrange(Arrangement),
+    Turn(Turn),
     Theme(Theme),
     Tool(Option<NewLayer>),
     /// How the selected layer comes by its width (0) or height (1).
@@ -125,8 +127,17 @@ const OBJECT: &[Item] = &[
     ),
     ("Send to back", "[", Command::Restack(Restack::Back)),
     SEPARATOR,
-    ("Flip horizontal", "Shift+H", Command::Soon("Flipping")),
-    ("Flip vertical", "Shift+V", Command::Soon("Flipping")),
+    (
+        "Flip horizontal",
+        "Shift+H",
+        Command::Turn(Turn::FlipHorizontal),
+    ),
+    (
+        "Flip vertical",
+        "Shift+V",
+        Command::Turn(Turn::FlipVertical),
+    ),
+    ("Rotate 90\u{b0}", "", Command::Turn(Turn::Rotate(-90.0))),
 ];
 const TEXT: &[Item] = &[
     ("Bold", "Ctrl+B", Command::Soon("Styling a range")),
@@ -232,6 +243,7 @@ impl Editor {
             Command::AutoLayout => self.auto_layout(tx),
             Command::Restack(to) => self.restack(to),
             Command::Arrange(arrangement) => self.arrange(arrangement),
+            Command::Turn(turn) => self.turn(turn),
             Command::Theme(theme) => self.theme = theme,
             Command::Tool(tool) => {
                 if let Some(shape) = tool.filter(|tool| {

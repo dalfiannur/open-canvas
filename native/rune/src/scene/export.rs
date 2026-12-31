@@ -113,6 +113,7 @@ impl Picture {
         let mut rasters = Rasters::new();
         let mut builder = Builder {
             written: None,
+            outer: Affine::IDENTITY,
             field: None,
             notes: &mut notes,
             fonts: Fonts::new(fonts),

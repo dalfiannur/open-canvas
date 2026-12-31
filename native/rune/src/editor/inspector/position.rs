@@ -1,17 +1,10 @@
 //! The `Position` section: aligning, where the layer is, and how it is turned.
 
-use open_pencil_native_model::{document::Layer, history::Property, layout::flow_of};
+use open_pencil_native_model::{document::Layer, history::Property, layout::flow_of, turn::Turn};
 use rune::{El, row};
 
-use super::{HALF, ICON_ROOM, iconed, label, number, pair, pair_with, section};
+use super::{HALF, ICON_ROOM, iconed, number, pair, pair_with, section};
 use crate::editor::{Editor, chrome::icon_button, icons};
-
-/// How far the layer is turned, in degrees, counterclockwise as Figma shows it.
-fn angle(layer: &Layer) -> f64 {
-    let turned = -layer.transform.b.atan2(layer.transform.a).to_degrees();
-    // Not `-0`.
-    turned + 0.0
-}
 
 impl Editor {
     fn place_fields(&self, layer: &Layer) -> El {
@@ -44,34 +37,42 @@ impl Editor {
         pair(x.build(kit).key("x"), y.build(kit).key("y"), Some(beside))
     }
 
-    fn turn_fields(&self, layer: &Layer) -> El {
+    /// The angle of one layer alone, and the buttons that turn and mirror what is selected.
+    fn turn_fields(&self, layer: Option<&Layer>) -> El {
         let t = self.tokens();
-        let shown = format!("{ICON_ROOM}{:.0}\u{b0}", angle(layer));
-        let turn = row()
-            .key("rotation")
-            .w(HALF)
-            .h(24.0)
-            .px(6.0)
-            .radius(5.0)
-            .center_y()
-            .fill(t.field)
-            .label("Rotation")
-            .on_press(|editor: &mut Self| editor.soon("Rotating"))
-            .child(label(shown, self));
+        let angle = layer.map_or_else(
+            || row().w(HALF),
+            |layer| {
+                let field = number(ICON_ROOM, &self.inspector.angle)
+                    .label("Rotation")
+                    .suffix("\u{b0}")
+                    .disabled(layer.in_instance)
+                    .on_edit(|editor: &mut Self| &mut editor.inspector.angle)
+                    .on_change(|editor: &mut Self, value| {
+                        if let Some(value) = value {
+                            editor.rotate_to(value);
+                        }
+                    })
+                    .build(self.kit())
+                    .key("rotation");
+                iconed(self, field, &icons::ANGLE)
+            },
+        );
         let turns = row().w(HALF).h(24.0).radius(5.0).fill(t.field).children(
             [
-                (&icons::FLIP_H, "Flip horizontal", "Flipping"),
-                (&icons::FLIP_V, "Flip vertical", "Flipping"),
-                (&icons::ROTATE, "Rotate 90\u{b0}", "Rotating"),
+                (&icons::FLIP_H, "Flip horizontal", Turn::FlipHorizontal),
+                (&icons::FLIP_V, "Flip vertical", Turn::FlipVertical),
+                // Clockwise.
+                (&icons::ROTATE, "Rotate 90\u{b0}", Turn::Rotate(-90.0)),
             ]
-            .map(|(glyph, name, what)| {
-                row()
-                    .grow(1.0)
-                    .center()
-                    .child(self.dummy(glyph, name, what))
+            .map(|(glyph, name, turn)| {
+                row().grow(1.0).center().child(
+                    icon_button(self, glyph, name, false)
+                        .on_press(move |editor: &mut Self| editor.turn(turn)),
+                )
             }),
         );
-        pair(iconed(self, turn, &icons::ANGLE), turns, None)
+        pair(angle, turns, None)
     }
 
     pub(super) fn position_section(&self, overlays: &mut Vec<El>) -> El {
@@ -81,8 +82,8 @@ impl Editor {
         )];
         if let Some(layer) = self.selected_layer() {
             body.push(self.place_fields(layer));
-            body.push(self.turn_fields(layer));
         }
+        body.push(self.turn_fields(self.selected_layer()));
         section(self, "Position", Vec::new(), body)
     }
 

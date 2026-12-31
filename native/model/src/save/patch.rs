@@ -439,6 +439,7 @@ impl<'d> Patch<'d> {
             // Edits of the history: a document differs by its position and size, and by which
             // layers it has, which `remove` writes.
             Property::Bounds { .. }
+            | Property::Transform(_)
             | Property::Removed(_)
             | Property::Moved(_)
             | Property::Paint(_)

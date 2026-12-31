@@ -30,7 +30,7 @@ selected layer its size.
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Assets`, `Tools`, `Variables`, `Prototype`, sharing and presenting, the hand, scale, pen,
 > pencil, arrow, section, and slice tools, comments, actions, Dev Mode, components, masks, boolean
-> operations, styles, JPG, SVG, and PDF export, page colors, constraints, rotating, flipping, hiding a paint or an
+> operations, styles, JPG, SVG, and PDF export, page colors, constraints, hiding a paint or an
 > effect, a stroke's position, and clipping.
 
 ## What it does
@@ -99,6 +99,10 @@ selected layer its size.
 - Snaps a dragged layer or handle to the sides and middles of the layers beside it and of the
   frame that holds them, showing the line it lined up on, and else moves by whole pixels. `Ctrl`
   held during the drag turns this off.
+- Rotates the selected layer by the angle under `Position`, or by a drag from just outside one of
+  its corners, with `Shift` to 15 degrees; a turn is about its middle. `Flip horizontal` (`Shift+H`),
+  `Flip vertical` (`Shift+V`), and `Rotate 90°` take everything selected about the middle of the box
+  around it. Layers inside instances keep their component's turn.
 - Resizes the selected layer by the corners and sides of its box, with `Shift` keeping its
   proportions and `Alt` its middle. A frame's children follow their constraints and auto layout, a
   group's scale with it, and vectors are drawn at the new size. What the file only holds drawn
@@ -204,6 +208,7 @@ nothing is saved and a message over the canvas names the layer and the property.
 
 ## Not yet
 
+- A text on a turned layer is typed upright, and shows turned again once it is left.
 - Export rows are not read from the file or saved into it, and last until another file is opened.
   Exporting needs a graphics device Vulkan or the platform's own API offers, a software one
   included. A page is exported without its background color.

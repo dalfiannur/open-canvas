@@ -129,6 +129,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Sizing(_)
         | Property::Cell(_)
         | Property::Bounds { .. }
+        | Property::Transform(_)
         | Property::Removed(_)
         | Property::Moved(_)
         | Property::Paint(_)

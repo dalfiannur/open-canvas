@@ -59,6 +59,7 @@ impl Measure for TextMeasure<'_> {
     fn text(&mut self, layer: &Layer, width: Option<f64>) -> Option<[f64; 2]> {
         let mut builder = Builder {
             written: None,
+            outer: Affine::IDENTITY,
             field: None,
             notes: &mut Notes::default(),
             fonts: Fonts::new(self.fonts),
@@ -118,6 +119,7 @@ impl Scene {
         };
         let mut builder = Builder {
             written,
+            outer: Affine::IDENTITY,
             field: None,
             notes: &mut notes,
             fonts: Fonts::new(fonts),
@@ -206,6 +208,14 @@ enum Item {
     },
     /// A layer's items and its children's, none of which paint past `bounds`.
     Layer { bounds: Bounds, items: Vec<Self> },
+    /// Items built upright in a turned or mirrored layer's own space, drawn through `matrix`
+    /// (`[a, b, c, d]`) about the layer's corner at `at`: texts and clips, which only stand so.
+    Turned {
+        at: [f32; 2],
+        size: [f32; 2],
+        matrix: [f32; 4],
+        items: Vec<Self>,
+    },
     /// An image filling the box it is put in.
     Raster { size: [f32; 2], pixels: Pixels },
     /// An upright rounded box that casts a shadow, or blurs what is behind it.
@@ -229,6 +239,9 @@ enum Item {
 struct Builder<'a> {
     /// The layer whose text a field shows, and where that field stands once it is reached.
     written: Option<u32>,
+    /// What takes a point of the turned layer being built upright to the page's, for what
+    /// stands over the scene.
+    outer: Affine,
     field: Option<Field>,
     notes: &'a mut Notes,
     fonts: Fonts<'a>,
@@ -267,8 +280,12 @@ impl Builder<'_> {
         if let Some(t) = &layer.text {
             if self.written == Some(layer.id) {
                 self.field = Some(self.field_of(layer, t, &frame, opacity));
-            } else {
+            } else if frame.axis_aligned() {
                 self.text(layer, t, &frame, opacity, &mut items);
+            } else {
+                self.turned(layer, &frame, &mut items, |builder, upright, out| {
+                    builder.text(layer, t, upright, opacity, out);
+                });
             }
         }
         let children = self.children(layer, &frame, opacity, &mut items);
@@ -307,29 +324,77 @@ impl Builder<'_> {
         if layer.children.is_empty() {
             return None;
         }
-        if layer.clips && frame.axis_aligned() {
-            let (cx, cy) = world.apply(0.0, 0.0);
-            let rect = [
-                f(cx - origin.0),
-                f(cy - origin.1),
-                f(layer.size[0] * world.a),
-                f(layer.size[1] * world.d),
-            ];
-            let mut items = Vec::new();
-            self.siblings(&layer.children, &world, (cx, cy), opacity, &mut items);
-            out.push(Item::Clip {
-                rect,
-                radii: layer.corner_radii.map(|r| r * frame.scale()),
+        if !layer.clips {
+            return self.siblings(&layer.children, &world, origin, opacity, out);
+        }
+        if frame.axis_aligned() {
+            self.clipped(layer, frame, opacity, out);
+        } else {
+            self.turned(layer, frame, out, |builder, upright, out| {
+                builder.clipped(layer, upright, opacity, out);
+            });
+        }
+        // Clipped to the layer's box.
+        None
+    }
+
+    /// Adds a layer's children, kept inside its box, which stands upright in `frame`.
+    fn clipped(&mut self, layer: &Layer, frame: &Frame, opacity: f32, out: &mut Vec<Item>) {
+        let (world, origin) = (frame.world, frame.origin);
+        let (cx, cy) = world.apply(0.0, 0.0);
+        let rect = [
+            f(cx - origin.0),
+            f(cy - origin.1),
+            f(layer.size[0] * world.a),
+            f(layer.size[1] * world.d),
+        ];
+        let mut items = Vec::new();
+        self.siblings(&layer.children, &world, (cx, cy), opacity, &mut items);
+        out.push(Item::Clip {
+            rect,
+            radii: layer.corner_radii.map(|r| r * frame.scale()),
+            items,
+        });
+    }
+
+    /// Builds with `build` in the layer's own space, at the size it shows, and draws what that
+    /// adds turned and mirrored as `frame` is.
+    fn turned(
+        &mut self,
+        layer: &Layer,
+        frame: &Frame,
+        out: &mut Vec<Item>,
+        build: impl FnOnce(&mut Self, &Frame, &mut Vec<Item>),
+    ) {
+        let world = frame.world;
+        let scale = world.a.hypot(world.b);
+        if scale <= 0.0 {
+            return;
+        }
+        let upright = Frame {
+            world: Affine {
+                a: scale,
+                d: scale,
+                ..Affine::IDENTITY
+            },
+            origin: (0.0, 0.0),
+        };
+        let outer = self.outer;
+        self.outer = outer.then_after(&world.then_after(&Affine {
+            a: scale.recip(),
+            d: scale.recip(),
+            ..Affine::IDENTITY
+        }));
+        let mut items = Vec::new();
+        build(self, &upright, &mut items);
+        self.outer = outer;
+        if !items.is_empty() {
+            out.push(Item::Turned {
+                at: frame.point(0.0, 0.0),
+                size: layer.size.map(|side| f(side * scale)),
+                matrix: [world.a, world.b, world.c, world.d].map(|value| f(value / scale)),
                 items,
             });
-            // Clipped to the layer's box.
-            None
-        } else {
-            if layer.clips {
-                self.notes
-                    .note("clip on a rotated or flipped frame: children not clipped");
-            }
-            self.siblings(&layer.children, &world, origin, opacity, out)
         }
     }
 }

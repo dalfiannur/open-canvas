@@ -6,6 +6,7 @@ use rune::{Cursor, Mods, Shape, Tx};
 use super::{
     Editor,
     canvas::{boxed, outline},
+    turning::turn_cursor,
 };
 
 /// Thicker than the selection's, to tell the two apart.
@@ -18,7 +19,9 @@ impl Editor {
             tx.live_only();
             return;
         }
-        let handle = self.handle_cursor(pointer);
+        let handle = self
+            .handle_cursor(pointer)
+            .or_else(|| self.spin_at(pointer).map(|_| turn_cursor()));
         let cursor = if self.tool.is_some() {
             Cursor::Crosshair
         } else {
@@ -59,7 +62,11 @@ impl Editor {
     /// The layer a click at a canvas point would select; none where a press does something
     /// else: on a handle, with a tool, or panning.
     pub(super) fn under(&self, pointer: [f32; 2], mods: Mods) -> Option<u32> {
-        if self.tool.is_some() || self.space || self.handle_cursor(pointer).is_some() {
+        if self.tool.is_some()
+            || self.space
+            || self.handle_cursor(pointer).is_some()
+            || self.spin_at(pointer).is_some()
+        {
             return None;
         }
         self.aim(self.view.to_page(pointer), mods).1

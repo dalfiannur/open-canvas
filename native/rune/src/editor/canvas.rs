@@ -16,7 +16,7 @@ use rune::{
 mod labels;
 mod press;
 
-use super::{Editor, create::Drawing, layers, resize::Grip};
+use super::{Editor, create::Drawing, layers, resize::Grip, turning::Spin};
 use crate::scene::{Scene, TextMeasure};
 
 /// The selection's blue, `#0d99ff`, in linear light.
@@ -65,6 +65,8 @@ enum Held {
     Layers,
     /// A resize handle of the layer.
     Handle(u32, Grip),
+    /// A corner of the selected layer, which turns it.
+    Turn(Spin),
     /// The box of a layer being drawn.
     Draw(Drawing),
     /// A box from one page point to another, which selects what it crosses of the frame
@@ -220,17 +222,19 @@ impl Editor {
                     return;
                 }
                 let grip = self.grip(pointer).zip(self.selected());
+                // A press on a handle that stays put selects what is under it.
+                let under = self
+                    .hit(pointer)
+                    .filter(|&hit| Some(hit) != self.selected())
+                    .map(|hit| Click::Select(Some(hit)));
                 let (held, click) = if panning {
                     (Held::View, None)
                 } else if let Some(drawing) = self.start_drawing(pointer) {
                     (Held::Draw(drawing), None)
                 } else if let Some((grip, id)) = grip {
-                    // A press on a handle that stays put selects what is under it.
-                    let under = self.hit(pointer).filter(|&hit| hit != id);
-                    (
-                        Held::Handle(id, grip),
-                        under.map(|hit| Click::Select(Some(hit))),
-                    )
+                    (Held::Handle(id, grip), under)
+                } else if let Some(spin) = self.spin_at(pointer) {
+                    (Held::Turn(spin), under)
                 } else {
                     self.press(pointer, tx)
                 };
@@ -260,6 +264,7 @@ impl Editor {
                         Held::Handle(id, grip) => {
                             drag.guides = self.resize_layer(*id, *grip, total, tx);
                         }
+                        Held::Turn(spin) => self.spin(*spin, pointer, tx.mods().shift),
                         Held::Box {
                             from,
                             to,

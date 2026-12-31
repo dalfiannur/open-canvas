@@ -28,6 +28,9 @@ pub(super) enum Popup {
     Distribute,
     /// How a side comes by its size in auto layout: across, or down.
     Size(usize),
+    /// The scale, and the format, of the export row at this index.
+    ExportScale(usize),
+    ExportFormat(usize),
 }
 
 /// The navigation bar's tab, which the left sidebar shows.

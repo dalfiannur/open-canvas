@@ -426,8 +426,10 @@ dependencies = [
 name = "open-pencil-native-rune"
 version = "0.0.0"
 dependencies = [
+ "image",
  "open-pencil-native-model",
  "rune",
+ "rune-host",
  "rune-kit-core",
  "skrifa",
  "ureq",

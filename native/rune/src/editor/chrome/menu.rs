@@ -42,6 +42,11 @@ pub(in crate::editor) enum Command {
     /// How the selected layer comes by its width (0) or height (1).
     SizeMode(usize, Mode),
     ShowLimits,
+    Export,
+    /// Sets the scale of the export row at this index.
+    ExportScale(usize, usize),
+    /// The choice already in force.
+    Nothing,
     /// Something Figma has that is not there yet, by its name.
     Soon(&'static str),
 }
@@ -58,7 +63,7 @@ const FILE: &[Item] = &[
     SEPARATOR,
     ("Save", "Ctrl+S", Command::Save),
     ("Save as\u{2026}", "Ctrl+Shift+S", Command::SaveAs),
-    ("Export\u{2026}", "Ctrl+Shift+E", Command::Soon("Export")),
+    ("Export\u{2026}", "Ctrl+Shift+E", Command::Export),
 ];
 const EDIT: &[Item] = &[
     ("Undo", "Ctrl+Z", Command::Undo),
@@ -239,6 +244,9 @@ impl Editor {
             }
             Command::SizeMode(axis, mode) => self.set_mode(axis, mode),
             Command::ShowLimits => self.inspector.limits_shown = true,
+            Command::Export => self.export(tx),
+            Command::ExportScale(row, scale) => self.set_export_scale(row, scale),
+            Command::Nothing => {}
             Command::Soon(what) => self.soon(what),
         }
     }

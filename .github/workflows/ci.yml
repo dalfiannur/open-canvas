@@ -490,6 +490,9 @@ jobs:
           shared-key: native-window
           save-if: ${{ github.ref == 'refs/heads/master' }}
 
+      - name: Install a software Vulkan device, which the window's export tests render on
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends libvulkan1 mesa-vulkan-drivers
+
       - name: Check the document model's formatting, lints, and tests
         run: cargo fmt -p open-pencil-native-model --check && cargo clippy -p open-pencil-native-model --all-targets -- -D warnings && cargo test -p open-pencil-native-model
 

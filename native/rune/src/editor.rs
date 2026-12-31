@@ -8,6 +8,7 @@ mod clipboard;
 mod corners;
 mod create;
 mod effects;
+mod export;
 mod grouping;
 mod hover;
 mod icons;
@@ -50,6 +51,7 @@ use crate::scene::{Rasters, Scene, TextMeasure};
 use crate::webfonts::WebFonts;
 use canvas::Dragging;
 use chrome::{Chrome, NAV_WIDTH, upright};
+use export::Exports;
 use inspector::Inspector;
 use leave::Leaving;
 use theme::{Theme, Tokens};
@@ -112,6 +114,7 @@ pub struct Editor {
     tree: TreeModel<layers::Node>,
     inspector: Inspector,
     chrome: Chrome,
+    exports: Exports,
     theme: Theme,
     /// Whether the window was last drawn dark, which the system decides unless a theme is chosen.
     dark: Cell<bool>,
@@ -160,6 +163,7 @@ impl Editor {
             tree: layers::empty(),
             inspector: Inspector::default(),
             chrome: Chrome::default(),
+            exports: Exports::default(),
             theme: Theme::default(),
             dark: Cell::new(false),
             kits: [theme::kit(false), theme::kit(true)],
@@ -204,6 +208,7 @@ impl Editor {
                 self.writing = None;
                 // Its layers are records of the file left behind.
                 self.clip = None;
+                self.exports.forget();
                 self.document = Some(document);
                 self.path = Some(path.to_owned());
                 self.error = None;
@@ -493,6 +498,7 @@ impl Editor {
     /// Starts fetching the fonts the document names that this machine does not have, cached
     /// under `cache`, calling `waker` as they arrive.
     pub fn connect(&mut self, cache: Option<PathBuf>, download: bool, waker: Waker) {
+        self.exports.waker = Some(waker.clone());
         self.web_fonts.connect(cache, download, waker);
         if let Some(scene) = &self.scene {
             self.web_fonts
@@ -500,13 +506,13 @@ impl Editor {
         }
     }
 
-    /// Takes in the fonts that have arrived.
+    /// Takes in the fonts that have arrived, and what a finished export says.
     pub fn poll(&mut self, _now: f64, _: &mut Tx) -> bool {
         let arrived = self.web_fonts.receive();
         if arrived {
             self.rebuild();
         }
-        arrived
+        self.collect_export() || arrived
     }
 }
 

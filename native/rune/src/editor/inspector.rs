@@ -382,13 +382,8 @@ impl Editor {
         section(self, "Appearance", vec![eye, blend], body)
     }
 
-    fn export_section(&self) -> El {
-        let add = self.dummy(&icons::PLUS, "Add export", "Export");
-        section(self, "Export", vec![add], Vec::new())
-    }
-
     /// What the tab shows with nothing selected: the page.
-    fn page_sections(&self) -> Vec<El> {
+    fn page_sections(&self, overlays: &mut Vec<El>) -> Vec<El> {
         let t = self.tokens();
         let canvas = if self.dark.get() { "1E1E1E" } else { "F5F5F5" };
         let color = row()
@@ -429,7 +424,7 @@ impl Editor {
                 vec![self.dummy(&icons::PLUS, "Add style", "Styles")],
                 Vec::new(),
             ),
-            self.export_section(),
+            self.export_section(overlays),
         ]
     }
 
@@ -447,7 +442,7 @@ impl Editor {
             sections.push(self.paint_section(layer, PaintList::Strokes, overlays));
         }
         sections.push(self.effect_section(layer, overlays));
-        sections.push(self.export_section());
+        sections.push(self.export_section(overlays));
         sections
     }
 
@@ -508,9 +503,9 @@ impl Editor {
                 None if self.selection.len() > 1 => vec![
                     self.selection_header(&format!("{} selected", self.selection.len())),
                     self.position_section(overlays),
-                    self.export_section(),
+                    self.export_section(overlays),
                 ],
-                None => self.page_sections(),
+                None => self.page_sections(overlays),
             }
         };
         col()

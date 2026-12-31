@@ -11,6 +11,7 @@ mod compose;
 mod cull;
 mod effects;
 mod elements;
+mod export;
 mod fonts;
 mod geometry;
 mod layout;
@@ -35,6 +36,8 @@ use self::{
     geometry::{Frame, f},
 };
 use crate::webfonts::{Face, WebFonts};
+
+pub use export::Picture;
 
 const WHITE: Color = Color {
     r: 1.0,

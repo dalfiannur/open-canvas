@@ -30,7 +30,7 @@ selected layer its size.
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Assets`, `Tools`, `Variables`, `Prototype`, sharing and presenting, the hand, scale, pen,
 > pencil, arrow, section, and slice tools, comments, actions, Dev Mode, components, masks, boolean
-> operations, styles, export, page colors, constraints, rotating, flipping, hiding a paint or an
+> operations, styles, JPG, SVG, and PDF export, page colors, constraints, rotating, flipping, hiding a paint or an
 > effect, a stroke's position, and clipping.
 
 ## What it does
@@ -163,6 +163,11 @@ selected layer its size.
   kept as the file has them.
 - `Ctrl+Z` undoes an edit and `Ctrl+Shift+Z` or `Ctrl+Y` redoes it, showing the layer it changed,
   on its page. A drag, a scrub, or a typed value is one step.
+- Exports the selected layers, or with none the page, as PNG files from `Export` in the right
+  sidebar, `Ctrl+Shift+E`, or the main menu, at 0.5x to 4x, several scales at once. A picture is
+  drawn as the window draws it, with a clear ground, as large as what the layer paints, its
+  outside strokes and shadows included. One file is saved where a dialog says; several go into a
+  folder, numbered rather than written over what is there.
 - `Ctrl+S` or Save writes the edits into the opened file, and `Ctrl+Shift+S` into another. The
   file as it was before the first save stays in `<name>.bak`.
 - Closing the window, quitting, or opening another file over unsaved edits asks first.
@@ -199,6 +204,9 @@ nothing is saved and a message over the canvas names the layer and the property.
 
 ## Not yet
 
+- Export rows are not read from the file or saved into it, and last until another file is opened.
+  Exporting needs a graphics device Vulkan or the platform's own API offers, a software one
+  included. A page is exported without its background color.
 - A layer's own alignment across auto layout is kept and followed, but cannot be set. Least and most
   sizes and `Fill` are not set inside instances or grids.
 - A grid's columns, rows, and gaps cannot be edited, and a child that names no cell stays where the

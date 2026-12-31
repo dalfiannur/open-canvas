@@ -344,6 +344,7 @@ fn the_saved_message_states_its_size() {
 
 mod cast;
 mod components;
+mod constrained;
 mod created;
 mod duplicated;
 mod grouped;

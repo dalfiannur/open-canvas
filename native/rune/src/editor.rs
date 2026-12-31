@@ -6,6 +6,7 @@ mod canvas;
 mod chrome;
 mod clipboard;
 mod components;
+mod constraints;
 mod corners;
 mod create;
 mod effects;
@@ -89,6 +90,8 @@ pub struct Editor {
     tool: Option<NewLayer>,
     /// A drag on the canvas moves the view, as with the hand tool.
     hand: bool,
+    /// The page's row a dragged page is over, and whether it would go below it.
+    page_drop: Option<(usize, bool)>,
     /// The page whose name is being typed, and what the field holds.
     renaming_page: Option<usize>,
     page_name: TextEdit,
@@ -155,6 +158,7 @@ impl Editor {
             drag: None,
             tool: None,
             hand: false,
+            page_drop: None,
             renaming_page: None,
             page_name: TextEdit::default(),
             writing: None,
@@ -214,7 +218,7 @@ impl Editor {
             .map_err(|error| error.to_string())
             .and_then(|bytes| Document::open(bytes).map_err(|error| error.to_string()))
             .and_then(|mut document| {
-                let first = document.pages.iter().position(pages::listed).unwrap_or(0);
+                let first = document.page_order().first().copied().unwrap_or(0);
                 document
                     .load_page(first)
                     .map_err(|error| error.to_string())?;

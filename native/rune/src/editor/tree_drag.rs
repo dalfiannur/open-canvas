@@ -37,6 +37,7 @@ pub(super) fn row(editor: &Editor, id: u32, name: &str, row: El) -> El {
     };
     let mut row = row
         .drag_preview_label(tag)
+        .accepts_payload(|_: &Editor, payload| payload.downcast_ref::<Dragged>().is_some())
         .on_payload_hover(move |editor: &mut Editor, hover, _| editor.hover_row(id, hover))
         .on_payload_drop(move |editor: &mut Editor, payload, point, tx| {
             editor.drop_on(id, payload, point, tx);

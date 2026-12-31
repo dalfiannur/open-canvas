@@ -7,6 +7,7 @@ use open_pencil_native_model::{
     create::NewLayer,
     document::StrokeSide,
     history::History,
+    layout::Constraint,
     restack::Restack,
     turn::Turn,
 };
@@ -26,6 +27,7 @@ pub(in crate::editor) enum Command {
     FrameSelection,
     Hand,
     StrokeSide(StrokeSide),
+    Constrain(usize, Constraint),
     Detach,
     GoToMain,
     Undo,
@@ -232,6 +234,7 @@ impl Editor {
             Command::FrameSelection => self.frame_selection(tx),
             Command::Hand => self.pick_hand(),
             Command::StrokeSide(side) => self.set_stroke_side(side),
+            Command::Constrain(axis, constraint) => self.set_constraint(axis, constraint),
             Command::Detach => self.detach_instances(tx),
             Command::GoToMain => self.go_to_main(tx),
             Command::SaveAs => self.save_as(tx),
@@ -286,6 +289,10 @@ impl Editor {
             Command::StrokeSide(side) => {
                 let now = self.selected_layer().map(|layer| layer.stroke_side);
                 item = item.radio(now == Some(side));
+            }
+            Command::Constrain(axis, constraint) => {
+                let now = self.constraints().map(|held| held[axis]);
+                item = item.radio(now == Some(constraint));
             }
             Command::SizeMode(axis, mode) => {
                 let now = self

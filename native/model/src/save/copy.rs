@@ -171,6 +171,10 @@ impl Document {
             fields.set("parentIndex", place)?;
             if held.component || componented.contains(&held.parent) {
                 componented.insert(held.guid);
+                // Which overrides address by its GUID, where the record says nothing else.
+                if fields.get("overrideKey").is_none() {
+                    fields.set("overrideKey", guid_bytes(held.guid))?;
+                }
             } else {
                 // A layer added to a component is another one to its instances.
                 fields.remove("overrideKey");

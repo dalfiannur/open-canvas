@@ -20,6 +20,7 @@ use super::{
 use crate::{
     document::{Layer, Shape, StrokeSide},
     history::{PaintList, Property},
+    layout::Constraint,
     paint::Rgba,
     regular::Regular,
     text::splice,
@@ -122,6 +123,41 @@ impl<'d> Patch<'d> {
             fields.set("backgroundEnabled", boolean(true))?;
             // Which a reader takes over the color, so it goes with it.
             fields.remove("backgroundPaints");
+        }
+        self.records.insert(record, fields);
+        Ok(())
+    }
+
+    /// Has an instance's record place, and its overrides swap in, the copies in `guids` of
+    /// what was copied with it.
+    pub(super) fn relink(&mut self, record: RecordId, guids: &HashMap<u64, u64>) -> Result<()> {
+        let mut fields = self.take(record)?;
+        let mut data = fields.child("symbolData")?;
+        let copy = |bytes: Option<&[u8]>| -> Result<Option<Vec<u8>>> {
+            let Some(bytes) = bytes else {
+                return Ok(None);
+            };
+            let held = Reader::new(bytes).guid()?;
+            Ok(guids.get(&held).map(|&copy| guid_bytes(copy)))
+        };
+        let mut changed = false;
+        if let Some(component) = copy(data.get("symbolID"))? {
+            data.set("symbolID", component)?;
+            changed = true;
+        }
+        let mut overrides = data.list("symbolOverrides")?;
+        let mut swapped = false;
+        for entry in &mut overrides {
+            if let Some(component) = copy(entry.get("overriddenSymbolID"))? {
+                entry.set("overriddenSymbolID", component)?;
+                swapped = true;
+            }
+        }
+        if swapped {
+            data.set_list("symbolOverrides", &overrides)?;
+        }
+        if changed || swapped {
+            fields.set("symbolData", data.encode())?;
         }
         self.records.insert(record, fields);
         Ok(())
@@ -489,8 +525,22 @@ impl<'d> Patch<'d> {
             // Written by `page`, on the page's record.
             | Property::PageName(_)
             | Property::PageColor(_)
-            | Property::PageRemoved(_) => {}
+            | Property::PageRemoved(_)
+            | Property::PagePosition(_) => {}
             Property::Clips(clips) => fields.set("frameMaskDisabled", boolean(!clips))?,
+            Property::Constraints(constraints) => {
+                let names = ["horizontalConstraint", "verticalConstraint"];
+                for (name, constraint) in names.into_iter().zip(constraints) {
+                    let member = match constraint {
+                        Constraint::Start => "MIN",
+                        Constraint::Center => "CENTER",
+                        Constraint::End => "MAX",
+                        Constraint::Stretch => "STRETCH",
+                        Constraint::Scale => "SCALE",
+                    };
+                    fields.set(name, choice(fields, name, member)?)?;
+                }
+            }
             Property::StrokeSide(side) => {
                 let align = match side {
                     StrokeSide::Center => "CENTER",

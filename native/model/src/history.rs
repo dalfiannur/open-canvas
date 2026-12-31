@@ -35,6 +35,10 @@ fn apply(page: &mut Page, id: u32, value: &mut Property) -> bool {
             std::mem::swap(removed, &mut page.removed);
             return true;
         }
+        Property::PagePosition(position) => {
+            std::mem::swap(position, &mut page.position);
+            return true;
+        }
         Property::Moved(to) => return to.swap(page, id),
         _ => {}
     }
@@ -115,9 +119,11 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Component(_)
         | Property::Shown(PaintList::Fills, ..)
         | Property::Clips(_)
+        | Property::Constraints(_)
         | Property::PageName(_)
         | Property::PageColor(_)
         | Property::PageRemoved(_)
+        | Property::PagePosition(_)
         | Property::Relook(_) => false,
     }
 }
@@ -162,7 +168,35 @@ impl History {
                 joined: false,
             }),
         }
-        self.open = !matches!(value, Property::PageRemoved(_));
+        self.open = !matches!(value, Property::PageRemoved(_) | Property::PagePosition(_));
+        true
+    }
+
+    /// Gives pages the positions [`Document::page_moves`] says, as one step. False where there
+    /// are none.
+    ///
+    /// [`Document::page_moves`]: crate::document::Document::page_moves
+    pub fn order_pages(&mut self, pages: &mut [Page], moves: Vec<(usize, Vec<u8>)>) -> bool {
+        let mut changes = moves.into_iter().filter_map(|(at, position)| {
+            let mut value = Property::PagePosition(position);
+            apply(pages.get_mut(at)?, NO_LAYER, &mut value).then_some((at, value))
+        });
+        let Some((page, value)) = changes.next() else {
+            return false;
+        };
+        // What follows in a page's step is of other pages, each named in place of a layer.
+        #[expect(clippy::cast_possible_truncation, reason = "a file has few pages")]
+        let follows = changes.map(|(at, value)| (at as u32, value)).collect();
+        self.undone.clear();
+        self.done.push(Step {
+            page,
+            layer: NO_LAYER,
+            value,
+            follows,
+            also: Vec::new(),
+            joined: false,
+        });
+        self.open = false;
         true
     }
 
@@ -197,14 +231,16 @@ impl History {
         };
         let mut follows = Vec::new();
         // A drag from cell to cell, or of a handle, goes from where it began: what it passed over
-        // goes back, and layout starts from the layers as they were.
+        // goes back, and layout starts from the layers as they were. So does a size typed digit
+        // by digit, or what follows the constraints of a frame's sides would keep what each
+        // digit on the way did.
         let mut returned = false;
         let starts_over = match *value {
             Property::Cell(cell) => shown
                 .layer(layer)
                 .and_then(|layer| layer.place.cell)
                 .is_some_and(|held| [held.row, held.column] != cell),
-            Property::Bounds { .. } => true,
+            Property::Size(_) | Property::Bounds { .. } => true,
             _ => false,
         };
         if starts_over
@@ -386,6 +422,15 @@ fn travel(
     again: bool,
 ) -> Option<(usize, u32)> {
     let mut step = from.pop()?;
+    if step.layer == NO_LAYER {
+        apply(pages.get_mut(step.page)?, NO_LAYER, &mut step.value);
+        for (at, value) in &mut step.follows {
+            apply(pages.get_mut(*at as usize)?, NO_LAYER, value);
+        }
+        let at = (step.page, NO_LAYER);
+        to.push(step);
+        return Some(at);
+    }
     let page = pages.get_mut(step.page)?;
     // What followed an edit may have changed the edited value too: it is taken back before the
     // edit is, and made again after it.

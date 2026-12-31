@@ -1,12 +1,16 @@
 //! The pages: their list in the sidebar, one added, renamed, or deleted, and the shown one's
 //! color.
 
-use open_pencil_native_model::{document::Page, history::Property, paint::Rgba};
-use rune::{El, Key, ScrollSpec, TextEdit, Tx, col, row, text_input};
+use open_pencil_native_model::{history::Property, paint::Rgba};
+use rune::{
+    DragPayload, El, Key, PayloadHover, PayloadHoverPhase, ScrollSpec, TextEdit, Tx, col, el, row,
+    text_input,
+};
 use rune_kit_core::{Menu, MenuItem};
 
 use super::{
     Editor,
+    canvas::SELECTION,
     chrome::{Popup, words},
     inspector::Picked,
 };
@@ -23,10 +27,9 @@ const CANVAS: [Rgba; 2] = [
     Rgba([30.0 / 255.0, 30.0 / 255.0, 30.0 / 255.0, 1.0]),
 ];
 
-/// Whether a page is one to show: neither deleted nor a library's canvas.
-pub(super) fn listed(page: &Page) -> bool {
-    !page.internal && !page.removed
-}
+/// The page a drag of its row carries.
+#[derive(Debug, Clone, Copy)]
+struct DraggedPage(usize);
 
 impl Editor {
     /// What the shown page's canvas is painted.
@@ -107,8 +110,12 @@ impl Editor {
         {
             return;
         }
-        let before = document.pages[..self.page].iter().rposition(listed);
-        if let Some(page) = before.or_else(|| document.pages.iter().position(listed)) {
+        let order = document.page_order();
+        let before = order
+            .iter()
+            .rev()
+            .find(|&&page| document.comes_before(page, self.page));
+        if let Some(&page) = before.or_else(|| order.first()) {
             self.show_page(page);
         }
     }
@@ -118,18 +125,74 @@ impl Editor {
         let Some(document) = &self.document else {
             return;
         };
-        let found = if forward {
-            let after = self.page + 1;
-            document
-                .pages
-                .get(after..)
-                .and_then(|pages| pages.iter().position(listed))
-                .map(|at| after + at)
-        } else {
-            document.pages[..self.page].iter().rposition(listed)
+        let order = document.page_order();
+        let Some(at) = order.iter().position(|&page| page == self.page) else {
+            return;
         };
-        if let Some(page) = found {
+        let to = if forward {
+            order.get(at + 1)
+        } else {
+            at.checked_sub(1).and_then(|before| order.get(before))
+        };
+        if let Some(&page) = to {
             self.show_page(page);
+        }
+    }
+
+    /// Adds a copy of a page after it and shows it, or says why it cannot.
+    fn duplicate_page(&mut self, page: usize) {
+        self.chrome.popup = None;
+        self.stop_writing();
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        self.history.seal();
+        match document.duplicate_page(page) {
+            Ok(copy) => {
+                self.history.add_page(copy);
+                self.edited();
+                self.show_page(copy);
+            }
+            Err(refusal) => self.notice = Some(refusal.to_string()),
+        }
+    }
+
+    /// Marks where a page dragged over the row of `page` would go: above or below it.
+    fn hover_page(&mut self, page: usize, hover: &PayloadHover) {
+        match hover.point() {
+            Some(point) if hover.phase() != PayloadHoverPhase::Leave => {
+                self.page_drop = Some((page, point.y > point.h / 2.0));
+            }
+            _ => {
+                if self.page_drop.is_some_and(|(over, _)| over == page) {
+                    self.page_drop = None;
+                }
+            }
+        }
+    }
+
+    /// Moves the page a drag carries above or below the row of `page`, as one step.
+    fn drop_page(&mut self, page: usize, payload: &DragPayload, below: bool) {
+        self.page_drop = None;
+        let Some(&DraggedPage(moved)) = payload.downcast_ref() else {
+            return;
+        };
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        let order = document.page_order();
+        let before = if below {
+            order
+                .iter()
+                .position(|&at| at == page)
+                .and_then(|at| order.get(at + 1).copied())
+        } else {
+            Some(page)
+        };
+        let moves = document.page_moves(moved, before);
+        self.history.seal();
+        if self.history.order_pages(&mut document.pages, moves) {
+            self.edited();
         }
     }
 
@@ -185,10 +248,8 @@ impl Editor {
         let Some(document) = &self.document else {
             return list;
         };
-        for (position, page) in document.pages.iter().enumerate() {
-            if !listed(page) {
-                continue;
-            }
+        for position in document.page_order() {
+            let page = &document.pages[position];
             let entry = row()
                 .key(format!("page-{position}"))
                 .w_full()
@@ -231,16 +292,32 @@ impl Editor {
                 .on_double_press(move |editor: &mut Self, tx: &mut Tx| {
                     editor.begin_page_rename(position, tx);
                 })
+                .drag_payload(DraggedPage(position))
+                .drag_preview_label(page.name.clone())
+                .accepts_payload(|_: &Self, payload| {
+                    payload.downcast_ref::<DraggedPage>().is_some()
+                })
+                .on_payload_hover(move |editor: &mut Self, hover, _| {
+                    editor.hover_page(position, hover);
+                })
+                .on_payload_drop(move |editor: &mut Self, payload, point, _| {
+                    editor.drop_page(position, payload, point.y > point.h / 2.0);
+                })
                 .on_secondary_press(move |editor: &mut Self, press, _| {
                     editor.chrome.menu_at = [press.x, press.y];
                     editor.chrome.popup = Some(Popup::Page(position));
                 })
                 .child(words(page.name.as_str(), t.text).truncate());
-            let entry = if position == self.page {
+            let mut entry = if position == self.page {
                 entry.fill(t.field)
             } else {
                 entry.hover(t.hover)
             };
+            if let Some((_, below)) = self.page_drop.filter(|&(over, _)| over == position) {
+                let line = el().fill(SELECTION).w_full().h(2.0);
+                let at = if below { ROW_HEIGHT - 2.0 } else { 0.0 };
+                entry = entry.child(line.absolute(0.0, at));
+            }
             list = list.child(entry);
         }
         if let Some(popup @ Popup::Page(position)) = self.chrome.popup {
@@ -267,6 +344,11 @@ impl Editor {
                     editor.begin_page_rename(position, tx);
                 },
             ))
+            .item(
+                MenuItem::new("Duplicate")
+                    .key("duplicate-page")
+                    .on_select(move |editor: &mut Self| editor.duplicate_page(position)),
+            )
             .item(
                 MenuItem::new("Delete")
                     .key("delete-page")

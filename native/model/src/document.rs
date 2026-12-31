@@ -299,6 +299,8 @@ pub struct Page {
     pub internal: bool,
     /// Deleted: it keeps its place among the pages, for the history to bring back.
     pub removed: bool,
+    /// Where it comes among the pages, compared as text.
+    pub(crate) position: Vec<u8>,
     pub layers: Vec<Layer>,
     /// The ids given to the page's layers, once it is read.
     ids: Option<LayerIds>,
@@ -308,16 +310,29 @@ pub struct Page {
 }
 
 impl Page {
-    /// An empty page that is read.
-    pub(crate) fn new(guid: u64, name: String, background: Option<Rgba>, ids: LayerIds) -> Self {
+    /// Whether it is one to show: neither deleted nor a library's canvas.
+    #[must_use]
+    pub fn listed(&self) -> bool {
+        !self.internal && !self.removed
+    }
+
+    /// A page without layers, read with `ids`, or else to be read when it is shown.
+    pub(crate) fn new(
+        guid: u64,
+        name: String,
+        background: Option<Rgba>,
+        position: Vec<u8>,
+        ids: Option<LayerIds>,
+    ) -> Self {
         Self {
             guid,
             name,
             background,
             internal: false,
             removed: false,
+            position,
             layers: Vec::new(),
-            ids: Some(ids),
+            ids,
             components: Vec::new(),
         }
     }
@@ -356,6 +371,7 @@ impl Page {
             background: None,
             internal: false,
             removed: false,
+            position: Vec::new(),
             layers,
             ids: Some(LayerIds::default()),
             components: Vec::new(),
@@ -512,6 +528,7 @@ impl Document {
                     background: background_of(&canvas),
                     internal: canvas.internal_only() == Some(true),
                     removed: false,
+                    position: fig.message[fig.index.records[record].position.range()].to_vec(),
                     layers: Vec::new(),
                     ids: None,
                     components: Vec::new(),
@@ -583,14 +600,7 @@ fn roots(expansion: &open_pencil_fig::Expansion<'_>) -> Vec<OccurrenceId> {
         .occurrences
         .keys()
         .filter(|&at| expansion.occurrences[at].parent == OccurrenceId::NONE)
-        .flat_map(|root| {
-            let children: Vec<OccurrenceId> = expansion.children_of(root).collect();
-            if children.is_empty() {
-                vec![root]
-            } else {
-                children
-            }
-        })
+        .flat_map(|page| expansion.children_of(page))
         .collect()
 }
 

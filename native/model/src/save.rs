@@ -35,6 +35,12 @@ pub(crate) fn order_between(low: &[u8]) -> Vec<u8> {
     order::between(low, None)
 }
 
+/// The new positions of siblings given in the order they are to have, by their index: as few as
+/// there can be.
+pub(crate) fn order_kept(positions: &[&[u8]]) -> Vec<(usize, Vec<u8>)> {
+    order::between_kept(positions)
+}
+
 /// A position after `low` and before `high`, or after `low` where there is none.
 pub(crate) fn order_between_two(low: &[u8], high: Option<&[u8]>) -> Vec<u8> {
     order::between(low, high.filter(|&high| high > low))

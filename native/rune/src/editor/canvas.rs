@@ -461,6 +461,9 @@ impl Editor {
                     );
             }
         }
+        if self.chrome.constraints_open {
+            shape = self.constraint_marks(shape);
+        }
         let drawn = match &self.drag {
             Some(Dragging {
                 held: Held::Box { from, to, .. },

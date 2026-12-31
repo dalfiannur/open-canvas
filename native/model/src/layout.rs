@@ -230,6 +230,41 @@ pub fn flow_of(page: &Page, id: u32) -> Option<&Stack> {
     held.then_some(stack)
 }
 
+/// The layers that take constraints where `id` is given them: the layer, or what a group holds,
+/// each for its place in the frame around it. None outside frames, in an instance, or where auto
+/// layout places it.
+#[must_use]
+pub fn constrained(page: &Page, id: u32) -> Vec<u32> {
+    fn leaves(layer: &Layer, found: &mut Vec<u32>) {
+        if layer.fits_children {
+            for child in &layer.children {
+                leaves(child, found);
+            }
+        } else {
+            found.push(layer.id);
+        }
+    }
+    let Some(layer) = page.layer(id).filter(|layer| !layer.in_instance) else {
+        return Vec::new();
+    };
+    // The layer, or the outermost group it is in, is what the frame holds.
+    let mut held = layer;
+    let frame = loop {
+        match page.parent_of(held.id) {
+            Some(parent) if parent.fits_children => held = parent,
+            Some(parent) => break parent,
+            None => return Vec::new(),
+        }
+    };
+    let flowed = frame.stack.is_some() && !held.place.absolute;
+    if flowed || !matches!(frame.kind.as_str(), "Frame" | "Symbol") {
+        return Vec::new();
+    }
+    let mut found = Vec::new();
+    leaves(layer, &mut found);
+    found
+}
+
 /// Where among its siblings a layer of a stack's flow comes when dragged to a page point: after
 /// those whose middle the point has passed, line by line where the stack wraps.
 #[must_use]

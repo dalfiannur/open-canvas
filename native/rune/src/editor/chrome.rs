@@ -35,6 +35,8 @@ pub(super) enum Popup {
     StrokeSide,
     /// What a right click on the page at this index offers.
     Page(usize),
+    /// The constraint of an axis: across, or down.
+    Constraint(usize),
 }
 
 /// The navigation bar's tab, which the left sidebar shows.
@@ -53,6 +55,8 @@ pub(super) struct Chrome {
     pub(super) popup: Option<Popup>,
     /// The window point of the right click that opened a menu.
     pub(super) menu_at: [f32; 2],
+    /// The selection's constraints show under its position.
+    pub(super) constraints_open: bool,
     /// The open submenu of the main menu.
     submenu: Option<&'static str>,
     tab: Tab,
@@ -71,6 +75,7 @@ impl Default for Chrome {
         Self {
             popup: None,
             menu_at: [0.0; 2],
+            constraints_open: false,
             submenu: None,
             tab: Tab::File,
             prototype: false,

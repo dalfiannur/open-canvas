@@ -31,9 +31,11 @@ impl Editor {
                     editor.edit(|layer| Property::Position([layer.transform.tx, value]));
                 }
             });
+        // Beside the position, or beside the angle where auto layout's button is there.
         let beside = self
             .absolute_toggle(layer)
-            .unwrap_or_else(|| self.dummy(&icons::CONSTRAINTS, "Constraints", "Constraints"));
+            .or_else(|| self.constraints_toggle())
+            .unwrap_or_else(|| self.no_constraints());
         pair(x.build(kit).key("x"), y.build(kit).key("y"), Some(beside))
     }
 
@@ -72,7 +74,10 @@ impl Editor {
                 )
             }),
         );
-        pair(angle, turns, None)
+        let beside = layer
+            .filter(|layer| self.stacked(layer))
+            .and_then(|_| self.constraints_toggle());
+        pair(angle, turns, beside)
     }
 
     pub(super) fn position_section(&self, overlays: &mut Vec<El>) -> El {
@@ -84,7 +89,17 @@ impl Editor {
             body.push(self.place_fields(layer));
         }
         body.push(self.turn_fields(self.selected_layer()));
+        body.extend(self.constraints_panel(overlays));
         section(self, "Position", Vec::new(), body)
+    }
+
+    /// The constraints button of a layer that takes none, which says why.
+    fn no_constraints(&self) -> El {
+        icon_button(self, &icons::CONSTRAINTS, "Constraints", false).on_press(
+            |editor: &mut Self| {
+                editor.notice = Some("Constraints apply to layers in a frame".to_owned());
+            },
+        )
     }
 
     /// The button that takes a layer out of its frame's auto layout, where it is in one.

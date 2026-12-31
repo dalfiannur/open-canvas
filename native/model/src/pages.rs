@@ -4,14 +4,17 @@
 
 use std::collections::HashSet;
 
-use open_pencil_fig::{index::RecordId, model::NodeChange};
+use open_pencil_fig::{
+    index::{RecordFlags, RecordId},
+    model::NodeChange,
+};
 
 use crate::{
     document::{Document, LayerIds, Page},
     history::History,
     paint::Rgba,
     remove::{Refusal, placed_by, records_of, records_under},
-    save::order_between_two,
+    save::{order_between_two, order_kept},
 };
 
 /// What the canvas of a page is painted, where it says.
@@ -44,6 +47,70 @@ impl Document {
         self.fig.index.find(self.pages.get(page)?.guid)
     }
 
+    /// The pages to show, in their order, by where each is in [`Document::pages`].
+    #[must_use]
+    pub fn page_order(&self) -> Vec<usize> {
+        let mut order: Vec<usize> = (0..self.pages.len())
+            .filter(|&at| self.pages[at].listed())
+            .collect();
+        order.sort_by(|&one, &other| self.pages[one].position.cmp(&self.pages[other].position));
+        order
+    }
+
+    /// Whether the page `one` comes before `other`, shown or not.
+    #[must_use]
+    pub fn comes_before(&self, one: usize, other: usize) -> bool {
+        let place = |at: usize| self.pages.get(at).map(|page| &page.position);
+        place(one) < place(other)
+    }
+
+    /// The position after the shown page `after`, or after them all.
+    fn position_after(&self, after: Option<usize>) -> Vec<u8> {
+        let order = self.page_order();
+        let low = after
+            .or_else(|| order.last().copied())
+            .map_or(&[][..], |at| &self.pages[at].position);
+        // Under whatever comes next, shown or not.
+        let high = self
+            .pages
+            .iter()
+            .map(|page| page.position.as_slice())
+            .filter(|&position| position > low)
+            .min();
+        order_between_two(low, high)
+    }
+
+    /// The positions that put the page `moved` before the page `before` among those shown, or
+    /// else after them all, by where each page that takes one is in [`Document::pages`]. None
+    /// where it stands there. [`History::order_pages`] gives them.
+    #[must_use]
+    pub fn page_moves(&self, moved: usize, before: Option<usize>) -> Vec<(usize, Vec<u8>)> {
+        let shown = self.page_order();
+        let mut order = shown.clone();
+        order.retain(|&at| at != moved);
+        let to = before
+            .and_then(|before| order.iter().position(|&at| at == before))
+            .unwrap_or(order.len());
+        order.insert(to, moved);
+        if order == shown || before == Some(moved) {
+            return Vec::new();
+        }
+        // Those not shown stay after the shown ones.
+        let mut rest: Vec<usize> = (0..self.pages.len())
+            .filter(|&at| !self.pages[at].removed && self.pages[at].internal)
+            .collect();
+        rest.sort_by(|&one, &other| self.pages[one].position.cmp(&self.pages[other].position));
+        order.extend(rest);
+        let positions: Vec<&[u8]> = order
+            .iter()
+            .map(|&at| self.pages[at].position.as_slice())
+            .collect();
+        order_kept(&positions)
+            .into_iter()
+            .map(|(at, position)| (order[at], position))
+            .collect()
+    }
+
     /// Adds an empty page after the others, painted as the first is, and returns where it is in
     /// [`Document::pages`]. [`History::add_page`] records it.
     ///
@@ -52,47 +119,69 @@ impl Document {
     pub fn add_page(&mut self) -> Result<usize, Refusal> {
         let failed = |error: &dyn std::fmt::Display| Refusal::Failed(error.to_string());
         self.restore_file().map_err(|error| failed(&error))?;
-        let index = &self.fig.index;
-        let message = &self.fig.message;
-        let shown = |at: usize| !self.pages[at].internal && !self.pages[at].removed;
-        let position = |record: RecordId| &message[index.records[record].position.range()];
-        let records = &index.pages;
-        let last = records
-            .iter()
-            .rposition(|&record| {
-                self.pages
-                    .iter()
-                    .position(|page| page.guid == index.records[record].guid)
-                    .is_some_and(shown)
-            })
+        let &first = self
+            .page_order()
+            .first()
             .ok_or_else(|| failed(&"the file has no page"))?;
-        let between = order_between_two(
-            position(records[last]),
-            records.get(last + 1).map(|&next| position(next)),
-        );
-        let first = records[last];
-        let holder = index.records[first].parent;
+        let like = self
+            .page_record(first)
+            .ok_or_else(|| failed(&"the file has no such page"))?;
+        let holder = self.fig.index.records[like].parent;
+        let position = self.position_after(None);
         let names: HashSet<&str> = self
             .pages
             .iter()
             .filter(|page| !page.removed)
             .map(|page| page.name.as_str())
             .collect();
-        let mut number = (0..self.pages.len()).filter(|&at| shown(at)).count() + 1;
+        let mut number = self.page_order().len() + 1;
         while names.contains(format!("Page {number}").as_str()) {
             number += 1;
         }
         let name = format!("Page {number}");
-        let background = self
-            .pages
-            .iter()
-            .find(|page| !page.internal && !page.removed)
-            .and_then(|page| page.background);
+        let background = self.pages[first].background;
         let guid = self
-            .add_page_record(holder, &between, first, &name)
+            .add_page_record(holder, &position, like, &name)
+            .map_err(|error| failed(&error))?;
+        let page = Page::new(guid, name, background, position, Some(LayerIds::default()));
+        self.pages.push(page);
+        Ok(self.pages.len() - 1)
+    }
+
+    /// Adds a copy of a page and all it holds after it, and returns where it is in
+    /// [`Document::pages`]. Its components are others, which the instances copied with them
+    /// place. [`History::add_page`] records it.
+    ///
+    /// # Errors
+    /// Why it cannot be copied.
+    pub fn duplicate_page(&mut self, page: usize) -> Result<usize, Refusal> {
+        let failed = |error: &dyn std::fmt::Display| Refusal::Failed(error.to_string());
+        // The copy is of the records, which take the edits first.
+        self.commit_edits().map_err(|error| failed(&error))?;
+        let record = self
+            .page_record(page)
+            .ok_or_else(|| failed(&"the file has no such page"))?;
+        let index = &self.fig.index;
+        let shown = &self.pages[page];
+        if records_under(index, record).iter().any(|&held| {
+            index.records[held]
+                .flags
+                .contains(RecordFlags::SLOT_CONTENT)
+        }) {
+            return Err(Refusal::SlotContent(shown.name.clone()));
+        }
+        let holder = index.records[record].parent;
+        let (name, background) = (format!("Copy of {}", shown.name), shown.background);
+        let position = self.position_after(Some(page));
+        let records = self.records(record);
+        let guids = self
+            .add_copies(&records, holder, &position)
+            .map_err(|error| failed(&error))?;
+        let guid = guids[&records.root()];
+        self.relink_page(guid, &name, &guids)
             .map_err(|error| failed(&error))?;
         self.pages
-            .push(Page::new(guid, name, background, LayerIds::default()));
+            .push(Page::new(guid, name, background, position, None));
         Ok(self.pages.len() - 1)
     }
 
@@ -104,13 +193,7 @@ impl Document {
         let Some(shown) = self.pages.get(page) else {
             return Ok(());
         };
-        if self
-            .pages
-            .iter()
-            .filter(|page| !page.internal && !page.removed)
-            .count()
-            < 2
-        {
+        if self.pages.iter().filter(|page| page.listed()).count() < 2 {
             return Err(Refusal::LastPage);
         }
         let Some(record) = self.page_record(page) else {

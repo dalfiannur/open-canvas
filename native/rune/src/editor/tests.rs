@@ -16,6 +16,7 @@ mod basics;
 mod clicking;
 mod clipboard;
 mod components;
+mod constraints;
 mod corners;
 mod create;
 mod delete;

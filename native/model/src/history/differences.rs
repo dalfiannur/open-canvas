@@ -80,6 +80,9 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     if layer.stroke_side != other.stroke_side {
         found.push(Property::StrokeSide(layer.stroke_side));
     }
+    if layer.place.constraints != other.place.constraints {
+        found.push(Property::Constraints(layer.place.constraints));
+    }
     if layer.clips != other.clips {
         found.push(Property::Clips(layer.clips));
     }

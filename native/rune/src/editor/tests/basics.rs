@@ -26,14 +26,11 @@ fn choose(rt: &mut Runtime<Editor>, key: &str) {
 
 /// The names of the pages listed, in order.
 fn listed(editor: &Editor) -> Vec<String> {
-    editor
-        .document
-        .as_ref()
-        .unwrap()
-        .pages
-        .iter()
-        .filter(|page| !page.internal && !page.removed)
-        .map(|page| page.name.clone())
+    let document = editor.document.as_ref().unwrap();
+    document
+        .page_order()
+        .into_iter()
+        .map(|page| document.pages[page].name.clone())
         .collect()
 }
 
@@ -182,4 +179,34 @@ fn the_hand_moves_the_view_and_leaves_the_layers() {
     let at = middle_of(&rt, id);
     drag_freely(&mut rt, at, [30.0, 10.0]);
     assert_ne!(position(&rt.state, id), held);
+}
+
+#[test]
+fn a_page_is_dragged_to_another_place_and_duplicated_from_its_menu() {
+    let mut rt = opened();
+    choose(&mut rt, "Add new page");
+    let added = rt.state.page;
+    rt.frame(1.0);
+    rt.frame(2.0);
+    assert_eq!(listed(&rt.state), ["Page 1", "Page 2"]);
+
+    // Onto the upper half of the first page's row.
+    let from = centre(&rt, &format!("page-{added}"));
+    let [x, y] = centre(&rt, "page-0");
+    drag(&mut rt, from, [x - from[0], y - 8.0 - from[1]]);
+    assert_eq!(listed(&rt.state), ["Page 2", "Page 1"]);
+    undo(&mut rt);
+    assert_eq!(listed(&rt.state), ["Page 1", "Page 2"]);
+
+    let [x, y] = centre(&rt, "page-0");
+    rt.secondary_down(x, y);
+    rt.secondary_up(x, y);
+    settle(&mut rt);
+    choose(&mut rt, "duplicate-page");
+    assert_eq!(listed(&rt.state), ["Page 1", "Copy of Page 1", "Page 2"]);
+    // The copy is shown, with what the page holds.
+    assert_eq!(rt.state.current_page().unwrap().name, "Copy of Page 1");
+    assert!(!rt.state.current_page().unwrap().layers.is_empty());
+    undo(&mut rt);
+    assert_eq!(listed(&rt.state), ["Page 1", "Page 2"]);
 }

@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use open_pencil_fig::{Document as FigDocument, index::RecordId};
+use open_pencil_fig::{Document as FigDocument, index::RecordId, kiwi::Malformed};
 
 use super::{
     Patch, SaveError,
@@ -64,6 +64,27 @@ impl Document {
         Ok(guid)
     }
 
+    /// Has the records of a page just copied stand for themselves: under the name `name`, its
+    /// instances placing the copies in `guids` of what they placed there.
+    pub(crate) fn relink_page(
+        &mut self,
+        page: u64,
+        name: &str,
+        guids: &HashMap<u64, u64>,
+    ) -> Result<(), SaveError> {
+        let index = &self.fig.index;
+        let record = index.find(page).ok_or(Malformed)?;
+        let mut patch = Patch::new(&self.fig);
+        patch.page(record, Some(name), None)?;
+        for held in records_under(index, record) {
+            if index.records[held].ty == index.ids.instance {
+                patch.relink(held, guids)?;
+            }
+        }
+        let message = patch.message()?;
+        self.restore_message(message)
+    }
+
     /// Checks that the file read has the pages as they are.
     pub(super) fn check_pages(&self, fig: &FigDocument) -> Result<(), SaveError> {
         let mut lost = Vec::new();
@@ -79,6 +100,8 @@ impl Document {
                 lost.push(format!("{}: its removal", page.name));
             } else if filed.name().is_some_and(|name| *name != page.name) {
                 lost.push(format!("{}: its name", page.name));
+            } else if fig.message[fig.index.records[record].position.range()] != page.position {
+                lost.push(format!("{}: its place among the pages", page.name));
             } else if page
                 .background
                 .is_some_and(|color| !same_color(background_of(&filed), color))
@@ -120,6 +143,13 @@ pub(super) fn write_pages(
             .filter(|&color| !same_color(background_of(&filed), color));
         if renamed || painted.is_some() {
             patch.page(record, renamed.then_some(page.name.as_str()), painted)?;
+            changed = true;
+        }
+        let held = &fig.index.records[record];
+        if fig.message[held.position.range()] != page.position
+            && let Some(holder) = fig.index.find(held.parent)
+        {
+            patch.reparent(record, holder, &page.position)?;
             changed = true;
         }
     }

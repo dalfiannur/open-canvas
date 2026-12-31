@@ -8,6 +8,7 @@ use super::{
 };
 use crate::{
     document::{Affine, Layer, StrokeSide},
+    layout::Constraint,
     layout::{Sizing, Stack},
     paint::{Effect, Rgba},
     regular::Regular,
@@ -72,12 +73,18 @@ pub enum Property {
     Shown(PaintList, usize, bool),
     /// Whether a frame clips what it holds.
     Clips(bool),
+    /// How the layer follows its frame's sides, across then down, as the frame is resized.
+    Constraints([Constraint; 2]),
     /// A page's name, which is of no layer.
     PageName(String),
     /// What a page's canvas is painted.
     PageColor(Option<Rgba>),
     /// Whether a page is deleted.
     PageRemoved(bool),
+    /// Where a page comes among the pages, as [`Document::page_moves`] says.
+    ///
+    /// [`Document::page_moves`]: crate::document::Document::page_moves
+    PagePosition(Vec<u8>),
     /// The shadows and blurs, whole, those switched off among them.
     Effects(Vec<(Effect, bool)>),
     /// A frame's auto layout, or none.
@@ -147,9 +154,11 @@ impl Property {
             Self::StrokeWeight(_) => "stroke weight",
             Self::StrokeSide(_) => "stroke position",
             Self::Clips(_) => "clipping",
+            Self::Constraints(_) => "constraints",
             Self::PageName(_) => "page name",
             Self::PageColor(_) => "page color",
             Self::PageRemoved(_) => "page",
+            Self::PagePosition(_) => "page order",
             Self::Effects(_) | Self::Recast(_) => "effect",
             Self::Stack(_) => "auto layout",
             Self::Absolute(_) => "positioning",
@@ -194,6 +203,7 @@ impl Property {
             Self::Shown(list, index, shown) => return list.show(layer, *index, shown),
             Self::StrokeSide(side) => swap(side, &mut layer.stroke_side),
             Self::Clips(clips) => swap(clips, &mut layer.clips),
+            Self::Constraints(constraints) => swap(constraints, &mut layer.place.constraints),
             Self::Paint(slot) => return slot.swap(layer),
             Self::StrokeWeight(weight) => swap(weight, &mut layer.stroke_weight),
             Self::Effects(effects) => {
@@ -238,6 +248,7 @@ impl Property {
             | Self::PageName(_)
             | Self::PageColor(_)
             | Self::PageRemoved(_)
+            | Self::PagePosition(_)
             | Self::Removed(_)
             | Self::Moved(_)
             | Self::Repaint(..)

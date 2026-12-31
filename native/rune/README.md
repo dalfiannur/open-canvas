@@ -30,8 +30,7 @@ selected layer its size.
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Tools`, `Variables`, `Prototype`, sharing and presenting, the scale, pen, pencil, arrow,
 > section, and slice tools, comments, actions, Dev Mode, variants and component properties,
-> searching assets, masks, boolean operations, styles, JPG, SVG, and PDF export, and
-> constraints.
+> searching assets, masks, boolean operations, styles, and JPG, SVG, and PDF export.
 
 ## What it does
 
@@ -108,6 +107,10 @@ selected layer its size.
   group's scale with it, and vectors are drawn at the new size. What the file only holds drawn
   (boolean operations, arcs, lines with their caps and dashes, and polygons and stars with rounded
   corners) and layers inside instances have no handles.
+- Sets how a layer in a frame follows its sides as the frame is resized, behind the button beside
+  its position: by a press on the diagram, with `Shift` for both sides of an axis, or from a menu
+  for each axis. Dashed lines show what they hold the layer to. A group's layers take them, and
+  what auto layout places does not.
 - `Delete` or `Backspace` deletes the selected layer with all it holds, and a group it leaves
   empty. Layers inside instances stay, and so does a component while instances outside what is
   deleted place it; a message over the canvas says why.
@@ -130,7 +133,9 @@ selected layer its size.
   side by hand makes a side that hugged, filled, or followed its text fixed.
 - `PageUp` and `PageDown` change pages, as does the list of pages. `+` over it adds a page, a
   double click or `Rename` on a right click renames one, and `Delete` there removes it with all it
-  holds, unless it is the only one or holds a component placed on another.
+  holds, unless it is the only one or holds a component placed on another. A drag of its row
+  moves a page among the others, and `Duplicate` adds a copy after it, whose components are
+  others, placed by the instances copied with them.
 - With nothing selected, `Page` in the right sidebar sets the color of the canvas, which the file
   keeps.
 - Shows the page's layers as a tree with an icon for each one's kind, components in purple. The
@@ -222,6 +227,7 @@ nothing is saved and a message over the canvas names the layer and the property.
 
 ## Not yet
 
+- A resize follows constraints also with `Ctrl` held, where Figma then ignores them.
 - A text on a turned layer is typed upright, and shows turned again once it is left.
 - Export rows are not read from the file or saved into it, and last until another file is opened.
   Exporting needs a graphics device Vulkan or the platform's own API offers, a software one

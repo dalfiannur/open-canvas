@@ -131,3 +131,145 @@ fn a_page_whose_component_is_placed_elsewhere_stays() {
         Err(Refusal::ComponentInUse(_))
     ));
 }
+
+/// The names of the pages as a file lists them.
+fn filed(document: &mut Document) -> Vec<String> {
+    let read = saved(document);
+    names(&read).into_iter().map(str::to_owned).collect()
+}
+
+#[test]
+fn pages_are_put_in_another_order_and_back() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let second = add(&mut document, &mut history);
+    let third = add(&mut document, &mut history);
+    assert_eq!(filed(&mut document), ["Page 1", "Page 2", "Page 3"]);
+
+    let first = document.page_order()[0];
+    let moves = document.page_moves(third, Some(first));
+    assert!(history.order_pages(&mut document.pages, moves));
+    assert_eq!(document.page_order(), [third, first, second]);
+    assert_eq!(filed(&mut document), ["Page 3", "Page 1", "Page 2"]);
+    // Where it stands, nothing moves.
+    assert!(document.page_moves(third, Some(first)).is_empty());
+
+    // To the end, and every move taken back, one step each.
+    let moves = document.page_moves(third, None);
+    assert!(history.order_pages(&mut document.pages, moves));
+    assert_eq!(filed(&mut document), ["Page 1", "Page 2", "Page 3"]);
+    history.undo(&mut document.pages).unwrap();
+    assert_eq!(filed(&mut document), ["Page 3", "Page 1", "Page 2"]);
+    history.undo(&mut document.pages).unwrap();
+    assert_eq!(filed(&mut document), ["Page 1", "Page 2", "Page 3"]);
+    history.redo(&mut document.pages).unwrap();
+    assert_eq!(filed(&mut document), ["Page 3", "Page 1", "Page 2"]);
+}
+
+#[test]
+fn a_copied_page_has_components_of_its_own_which_its_instances_place() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let page = add(&mut document, &mut history);
+    let frame = document
+        .create(
+            page,
+            None,
+            NewLayer::Frame,
+            [0.0, 0.0],
+            None,
+            &mut Unmeasured,
+        )
+        .unwrap();
+    let main = frame.id;
+    assert!(history.append(&mut document.pages, page, None, frame, &mut Unmeasured));
+    let shape = document
+        .create(
+            page,
+            Some(main),
+            NewLayer::Rectangle,
+            [10.0, 10.0],
+            None,
+            &mut Unmeasured,
+        )
+        .unwrap();
+    assert!(history.append(
+        &mut document.pages,
+        page,
+        Some(main),
+        shape,
+        &mut Unmeasured
+    ));
+    assert!(history.make_component(&mut document.pages, page, main));
+    document.propagate().unwrap();
+    let guid = document.pages[page].layer(main).unwrap().guid;
+    let placed = document
+        .instantiate(page, guid, None, [200.0, 0.0], &history)
+        .unwrap();
+    let instance = placed.id;
+    assert!(history.append(&mut document.pages, page, None, placed, &mut Unmeasured));
+    let inside = document.pages[page].layer(instance).unwrap().children[0].id;
+    history.seal();
+    assert!(history.set(
+        &mut document.pages,
+        page,
+        inside,
+        &Property::Opacity(0.5),
+        &mut Unmeasured
+    ));
+
+    let copy = document.duplicate_page(page).unwrap();
+    history.add_page(copy);
+    assert_eq!(
+        document.page_order().last(),
+        Some(&copy),
+        "after the page it copies"
+    );
+    document.load_page(copy).unwrap();
+    let [copied, placed] = [0, 1].map(|at| document.pages[copy].layers[at].clone());
+    assert_eq!(copied.kind, "Symbol");
+    assert_ne!(copied.guid, guid);
+    // The instance places the copy, and keeps what it said of the layer inside.
+    assert_eq!(placed.component, Some(copied.guid));
+    assert_eq!(placed.children[0].opacity, 0.5);
+
+    let mut read = saved(&mut document);
+    assert_eq!(names(&read), ["Page 1", "Page 2", "Copy of Page 2"]);
+    let at = read.page_order()[2];
+    read.load_page(at).unwrap();
+    assert_eq!(read.pages[at].layers[1].component, Some(copied.guid));
+    assert_eq!(read.pages[at].layers[1].children[0].opacity, 0.5);
+
+    // Taken back and made again, across saves.
+    history.undo(&mut document.pages).unwrap();
+    assert_eq!(filed(&mut document), ["Page 1", "Page 2"]);
+    history.redo(&mut document.pages).unwrap();
+    assert_eq!(filed(&mut document), ["Page 1", "Page 2", "Copy of Page 2"]);
+}
+
+#[test]
+fn a_whole_design_page_is_copied_looking_as_it_does() {
+    let mut document = open(DESIGN);
+    let copy = document.duplicate_page(0).unwrap();
+    document.load_page(copy).unwrap();
+    let [was, now] = [0, copy].map(|page| all(&document.pages[page].layers));
+    assert_eq!(was.len(), now.len());
+    for (was, now) in was.iter().zip(now) {
+        assert_eq!(differences(now, was), [], "{}", was.name);
+    }
+}
+
+#[test]
+fn an_empty_page_is_saved_and_read_back_empty() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let added = add(&mut document, &mut history);
+    let mut read = saved(&mut document);
+    assert_eq!(names(&read), ["Page 1", "Page 2"]);
+    assert!(document.pages[added].layers.is_empty());
+    let at = read.page_order()[1];
+    read.load_page(at).unwrap();
+    assert!(read.pages[at].layers.is_empty());
+    // And saved again, as the file it now is.
+    assert_eq!(names(&saved(&mut document)), ["Page 1", "Page 2"]);
+}

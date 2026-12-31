@@ -11,6 +11,7 @@ use crate::{
     layout::Constraint,
     layout::{Sizing, Stack},
     paint::{Effect, Rgba},
+    props::{Binding, Componentry},
     regular::Regular,
     relocate::Move,
     remove::Slot,
@@ -124,6 +125,12 @@ pub enum Property {
     Paints(PaintList, Vec<Entry>),
     /// What a text style sets of a text that its look and size do not tell.
     Typeset(Box<Finish>),
+    /// The component an instance places.
+    Swap(u64),
+    /// What a layer says of component properties, whole.
+    Componentry(Box<Componentry>),
+    /// What of a layer component properties decide.
+    Bindings(Vec<Binding>),
     /// A style of the file, whole, by its GUID.
     Style(Box<Style>),
     /// The layer taken out of its page, or put back.
@@ -189,6 +196,9 @@ impl Property {
             Self::Paints(PaintList::Strokes, _) => "stroke",
             Self::Typeset(_) => "text style",
             Self::Style(_) => "style",
+            Self::Swap(_) => "variant",
+            Self::Componentry(_) => "component property",
+            Self::Bindings(_) => "property binding",
             Self::Moved(_) => "move",
         }
     }
@@ -218,6 +228,18 @@ impl Property {
                 return PaintList::Strokes.recolor(layer, *index, color);
             }
             Self::Shown(list, index, shown) => return list.show(layer, *index, shown),
+            Self::Swap(component) => {
+                let Some(held) = &mut layer.component else {
+                    return false;
+                };
+                swap(component, held);
+            }
+            Self::Componentry(componentry) => {
+                let mut held = layer.props.take().unwrap_or_default();
+                std::mem::swap(&mut held, componentry);
+                layer.props = (!held.is_empty()).then_some(held);
+            }
+            Self::Bindings(bindings) => swap(bindings, &mut layer.bindings),
             Self::Linked(slot, style) => {
                 if *slot == StyleSlot::Text && layer.text.is_none() {
                     return false;

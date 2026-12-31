@@ -309,7 +309,12 @@ impl Editor {
         item
     }
 
-    fn opened(&self, popup: Popup, trigger: El, placement: Placement) -> Menu {
+    pub(in crate::editor) fn opened(
+        &self,
+        popup: Popup,
+        trigger: El,
+        placement: Placement,
+    ) -> Menu {
         let trigger = trigger.on_press(move |editor: &mut Self| {
             editor.chrome.submenu = None;
             editor.chrome.popup = (editor.chrome.popup != Some(popup)).then_some(popup);

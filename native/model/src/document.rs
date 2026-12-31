@@ -21,6 +21,7 @@ use crate::layout::{Place, Stack, fits_children, place_of, stack_of};
 use crate::network::Network;
 use crate::pages::background_of;
 use crate::paint::{Effect, Fill, Hidden, Rgba, effects_of, every_paint, split};
+use crate::props::{Binding, Componentry, bindings_of, componentry_of};
 use crate::regular::{POINTS, Regular, STAR_INNER};
 use crate::save::Dropped;
 use crate::styles::{Keys, Links, Style, follow, library_of, read_styles};
@@ -150,6 +151,10 @@ pub struct Layer {
     /// draws.
     pub full_ellipse: bool,
     pub corner_radii: [f32; 4],
+    /// What a component, a set of variants, or an instance says of component properties.
+    pub props: Option<Box<Componentry>>,
+    /// What of the layer the properties of a component around it decide.
+    pub bindings: Vec<Binding>,
     /// The styles the fills, strokes, and text follow.
     pub styles: Links,
     /// The scales of the instances the layer is inside, innermost first, which multiply the
@@ -235,6 +240,8 @@ impl Layer {
             full_ellipse: false,
             corner_radii: [0.0; 4],
             styles: Links::default(),
+            props: None,
+            bindings: Vec::new(),
             scales: None,
             fills: Vec::new(),
             strokes: Vec::new(),
@@ -947,6 +954,8 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         drawn: size,
         full_ellipse: kind == Some(NodeType::Ellipse) && whole(fields),
         corner_radii,
+        props: componentry_of(fields),
+        bindings: bindings_of(fields),
         // Read by `Reading::layer`, which knows the file's styles.
         styles: Links::default(),
         scales: None,

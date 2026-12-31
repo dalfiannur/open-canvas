@@ -29,8 +29,8 @@ selected layer its size.
 > [!NOTE]
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Tools`, `Variables`, `Prototype`, sharing and presenting, the scale, pen, pencil, arrow,
-> section, and slice tools, comments, actions, Dev Mode, variants and component properties,
-> searching assets, masks, boolean operations, grid styles, and JPG, SVG, and PDF export.
+> section, and slice tools, comments, actions, Dev Mode, searching assets, masks, boolean
+> operations, grid styles, and JPG, SVG, and PDF export.
 
 ## What it does
 
@@ -123,6 +123,12 @@ selected layer its size.
   the canvas places an instance. Instances show what is done to their component once the drag or
   the typing is over, keeping what they override. `Ctrl+Alt+Shift+K` goes from an instance to its
   component, and `Ctrl+Alt+B` detaches it into a frame that shows what it did.
+- An instance's `Properties` choose its variant and set its boolean, text, and instance swap
+  properties. A component or a set lists what it defines under `Properties`, where `+` adds a
+  property and a click names it, sets its default or a variant property's values, or deletes it.
+  The property button of `Appearance`, `Typography`, or a nested instance binds a layer of a
+  component to a property. `Add variant` puts a copy of a component below it in its set, and
+  `Combine as variants` makes a set of the selected components.
 - Lays out auto layout again after an edit: hugging frames and groups, filling children, gaps,
   padding, alignment, spread spacing, wrapping, minimum and maximum sizes, and the constraints of
   what stands outside the flow. Texts are measured in the window's fonts.

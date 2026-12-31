@@ -21,6 +21,7 @@ mod leave;
 mod nudge;
 mod pages;
 mod points;
+mod properties;
 mod resize;
 mod save;
 mod sizing;
@@ -128,6 +129,7 @@ pub struct Editor {
     tree: TreeModel<layers::Node>,
     inspector: Inspector,
     styles: styles::StylePanel,
+    properties: properties::PropertyPanel,
     chrome: Chrome,
     exports: Exports,
     theme: Theme,
@@ -183,6 +185,7 @@ impl Editor {
             tree: layers::empty(),
             inspector: Inspector::default(),
             styles: styles::StylePanel::default(),
+            properties: properties::PropertyPanel::default(),
             chrome: Chrome::default(),
             exports: Exports::default(),
             theme: Theme::default(),
@@ -305,10 +308,14 @@ impl Editor {
         if self.writing.is_some_and(|id| selection != [id]) {
             self.stop_writing();
         }
+        let selection_changed = self.selection != selection;
         self.selection = selection;
         self.notice = None;
         self.styles.picking = None;
         self.styles.editing = None;
+        if selection_changed {
+            self.properties.editing = None;
+        }
         self.inspect();
     }
 
@@ -484,6 +491,12 @@ impl Editor {
         };
         // A style is edited on the canvas a file keeps it on, which is no page to show.
         let shown = !document.pages[page].internal;
+        // What instances place and say of properties shows once the file is read again.
+        if self.history.reshaped()
+            && let Err(error) = document.propagate()
+        {
+            self.notice = Some(format!("Instances not updated: {error}"));
+        }
         self.drag = None;
         self.edited();
         if shown {
@@ -492,7 +505,7 @@ impl Editor {
         // A page deleted again, or one that was added and is taken back.
         self.leave_removed_page();
         self.rasters.clear();
-        if self.history.restructured() {
+        if self.history.restructured() || self.history.reshaped() {
             self.reorder_tree();
         }
         // A removal made again leaves nothing to show.

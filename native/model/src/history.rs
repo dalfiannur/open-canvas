@@ -137,7 +137,11 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Relook(_)
         | Property::Linked(..)
         | Property::Paints(..)
-        | Property::Style(_) => false,
+        | Property::Style(_)
+        // Read again from the file, which lays out what it places.
+        | Property::Swap(_)
+        | Property::Componentry(_)
+        | Property::Bindings(_) => false,
     }
 }
 
@@ -380,6 +384,24 @@ impl History {
                 matches!(
                     value,
                     Property::Order(_) | Property::Removed(_) | Property::Moved(_)
+                )
+            })
+    }
+
+    /// Whether the step last made or taken back changed what an instance places or says of
+    /// component properties, which the file's reading shows.
+    #[must_use]
+    pub fn reshaped(&self) -> bool {
+        [self.done.last(), self.undone.last()]
+            .into_iter()
+            .flatten()
+            .flat_map(|step| {
+                std::iter::once(&step.value).chain(step.follows.iter().map(|(.., value)| value))
+            })
+            .any(|value| {
+                matches!(
+                    value,
+                    Property::Swap(_) | Property::Componentry(_) | Property::Bindings(_)
                 )
             })
     }

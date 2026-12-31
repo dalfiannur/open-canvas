@@ -38,6 +38,7 @@ pub(super) fn assign(holder: &mut Fields<'_>, definition: u64, property: &Proper
             text.set("characters", string(characters))?;
             value.set("textValue", text.encode())?;
         }
+        Property::Swap(component) => value.set("guidValue", guid_bytes(*component))?,
         _ => return Err(Malformed),
     }
     assignment.set("value", value.encode())?;
@@ -121,6 +122,9 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         Property::Size(_) => "size",
         Property::Radii(_) => "cornerRadius",
         Property::Linked(slot, _) => reference_of(*slot),
+        Property::Swap(_) => "overriddenSymbolID",
+        Property::Componentry(_) => "componentPropAssignments",
+        Property::Bindings(_) => "parameterConsumptionMap",
         Property::Fill(..)
         | Property::Repaint(PaintList::Fills, _)
         | Property::Shown(PaintList::Fills, ..) => "fillPaints",

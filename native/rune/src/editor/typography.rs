@@ -3,6 +3,7 @@
 
 use std::collections::BTreeSet;
 
+use open_pencil_native_model::props::BindField;
 use open_pencil_native_model::{
     document::Layer,
     history::Property,
@@ -298,7 +299,11 @@ impl Editor {
                 pair(align, vertical, Some(settings)),
             ],
         };
-        let styles = self.style_button(StyleSlot::Text, overlays);
-        Some(section(self, "Typography", vec![styles], body))
+        let mut actions: Vec<El> = self
+            .bind_button(layer, BindField::Text, overlays)
+            .into_iter()
+            .collect();
+        actions.push(self.style_button(StyleSlot::Text, overlays));
+        Some(section(self, "Typography", actions, body))
     }
 }

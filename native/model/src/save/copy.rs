@@ -191,7 +191,7 @@ impl Document {
     }
 
     /// The session of the GUIDs given to new records, and how many it has given.
-    pub(super) fn minting(&self) -> (u32, u32) {
+    pub(crate) fn minting(&self) -> (u32, u32) {
         self.minted.unwrap_or_else(|| (self.unused_session(), 0))
     }
 

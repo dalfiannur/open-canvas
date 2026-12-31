@@ -27,6 +27,7 @@ mod hover;
 mod layout;
 mod nudge;
 mod paint;
+mod props;
 mod random;
 mod resize;
 mod restack;

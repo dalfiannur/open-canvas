@@ -228,6 +228,15 @@ impl History {
         let place = shown.layer(top).ok_or_else(missing)?.place;
         let [left, upper, right, lower] =
             crate::group::bounds(shown, parent, &layers).ok_or_else(missing)?;
+        // Where each stands in the frame: a parent's auto layout moves the frame before the
+        // layers are in it, so this cannot be read off the page then.
+        let offsets: Vec<(u32, [f64; 2])> = layers
+            .iter()
+            .filter_map(|&id| {
+                let at = shown.layer(id)?.transform;
+                Some((id, [at.tx - left, at.ty - upper]))
+            })
+            .collect();
         let frame = document.create_standing(
             page,
             parent,
@@ -246,8 +255,9 @@ impl History {
         if before.is_some() {
             self.relocate(pages, page, id, parent, before, measure);
         }
-        for layer in layers {
+        for (layer, offset) in offsets {
             self.relocate(pages, page, layer, Some(id), None, measure);
+            self.set(pages, page, layer, &Property::Position(offset), measure);
         }
         for index in (0..filled).rev() {
             let fill = PaintSlot {

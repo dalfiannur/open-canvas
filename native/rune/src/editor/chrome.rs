@@ -34,6 +34,12 @@ pub(super) enum Popup {
     /// The kinds of style the list's `+` adds, and what a right click on a style offers.
     AddStyle,
     Style(u64),
+    /// The values of a variant, or the components to swap in, of an instance's property row; a
+    /// component's `+`; and the property menu of a layer's part.
+    Variant(usize),
+    Swap(usize),
+    AddProperty,
+    Bind(u8),
     ExportFormat(usize),
     StrokeSide,
     /// What a right click on the page at this index offers.

@@ -39,6 +39,7 @@ pub(in crate::save) mod effects;
 mod layout;
 mod message;
 pub(in crate::save) mod paints;
+mod props;
 pub(in crate::save) mod styles;
 pub(in crate::save) mod text;
 
@@ -289,12 +290,13 @@ impl<'d> Patch<'d> {
         Ok(overrides.len() - 1)
     }
 
-    /// The component property that decides a layer's visibility or text, if one does.
+    /// The component property that decides a layer's visibility, text, or component, if one does.
     fn bound_to(&self, record: RecordId, property: &Property) -> Option<u64> {
         let index = &self.fig.index;
         let field = match property {
             Property::Visible(_) => index.ids.field_visible,
             Property::Characters(_) => index.ids.field_text,
+            Property::Swap(_) => index.ids.field_symbol,
             _ => return None,
         };
         index.references[index.records[record].references.range()]
@@ -635,6 +637,9 @@ impl<'d> Patch<'d> {
             Property::Look(_) => {}
             Property::Relook(looks) => self.look(fields, target, &looks[0], &looks[1])?,
             Property::Linked(slot, style) => self.link(fields, target, *slot, *style)?,
+            Property::Swap(component) => self.place(fields, target, *component)?,
+            Property::Componentry(held) => self.componentry(fields, target, held)?,
+            Property::Bindings(bindings) => self.bindings(fields, target, bindings)?,
             Property::Typeset(finish) => match layer.styles.text {
                 Some(style) => self.copy_style(fields, StyleSlot::Text, style)?,
                 None => {

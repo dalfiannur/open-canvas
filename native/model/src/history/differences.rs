@@ -5,6 +5,7 @@ use crate::{
     document::Layer,
     layout::{Sizing, Stack},
     paint::{Fill, Rgba},
+    props::Componentry,
     styles::StyleSlot,
 };
 
@@ -52,6 +53,21 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     };
     if (layer.kind == "Symbol") != (other.kind == "Symbol") {
         found.push(Property::Component(Role::of(layer)));
+    }
+    let instance = layer.kind == "Instance";
+    if let (true, Some(now), Some(was)) = (instance, layer.component, other.component)
+        && now != was
+    {
+        found.push(Property::Swap(now));
+    }
+    // A frame made of an instance says nothing of properties.
+    if instance == (other.kind == "Instance")
+        && said(layer) != said(other)
+        && (instance || !layer.in_instance)
+    {
+        found.push(Property::Componentry(
+            layer.props.clone().unwrap_or_default(),
+        ));
     }
     if layer.name != other.name {
         found.push(Property::Name(layer.name.clone()));
@@ -161,7 +177,19 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     {
         found.push(Property::Cell(cell));
     }
+    // Last: writing a layer's visibility or characters takes it off what binds them.
+    if layer.bindings != other.bindings && !layer.in_instance && !other.in_instance {
+        found.push(Property::Bindings(layer.bindings.clone()));
+    }
     found
+}
+
+/// What a layer says of component properties, its assignments in one order whichever way they
+/// were given.
+fn said(layer: &Layer) -> Componentry {
+    let mut held = layer.props.as_deref().cloned().unwrap_or_default();
+    held.assignments.sort_by_key(|assignment| assignment.def);
+    held
 }
 
 /// Whether two auto layouts differ only by what scaling a length and back does to it.

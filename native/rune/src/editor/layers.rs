@@ -65,9 +65,14 @@ fn node(layer: &Layer) -> Node {
         label: label.clone(),
         visible: layer.visible,
         icon: icon(layer),
-        component: matches!(layer.kind.as_str(), "Symbol" | "Instance"),
+        component: matches!(layer.kind.as_str(), "Symbol" | "Instance") || set(layer),
         holds: !layer.in_instance && matches!(layer.kind.as_str(), "Frame" | "Symbol" | "Section"),
     }
+}
+
+/// Whether a layer is a set of variants.
+fn set(layer: &Layer) -> bool {
+    layer.props.as_ref().is_some_and(|props| props.set)
 }
 
 /// The icon Figma marks a layer of its kind with.
@@ -77,6 +82,7 @@ fn icon(layer: &Layer) -> &'static Icon {
         _ if layer.mask.is_some() => &icons::MASK,
         "Instance" => &icons::INSTANCE,
         "Symbol" => &icons::COMPONENT,
+        _ if set(layer) => &icons::COMPONENT,
         _ if layer.fits_children => &icons::GROUP,
         "Frame" => match stacked {
             Some(Direction::Horizontal) => &icons::COLUMNS,

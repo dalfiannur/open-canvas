@@ -5,6 +5,7 @@ mod paint;
 mod position;
 mod widgets;
 
+use open_pencil_native_model::props::BindField;
 use open_pencil_native_model::{
     compose::Blend,
     document::{Layer, Shape},
@@ -24,6 +25,7 @@ use super::{
     effects::{EffectFields, shadow_of, with_shadow},
     icons,
     points::PointFields,
+    properties::defines,
     sizing::LimitFields,
     stack::StackFields,
     typography::TypeFields,
@@ -136,6 +138,7 @@ impl Editor {
         }
         self.inspector = inspector;
         self.inspect_geometry();
+        self.inspect_properties();
     }
 
     /// Fills the position and size fields again, leaving what is being typed in the others.
@@ -340,6 +343,7 @@ impl Editor {
     fn kind_title(layer: &Layer) -> &str {
         match layer.kind.as_str() {
             _ if layer.fits_children => "Group",
+            _ if layer.props.as_ref().is_some_and(|props| props.set) => "Component set",
             "Symbol" => "Component",
             "RoundedRectangle" => "Rectangle",
             "RegularPolygon" => "Polygon",
@@ -349,8 +353,15 @@ impl Editor {
     }
 
     /// The selection's title, with what can be done with `layer` as a component.
-    fn selection_header(&self, name: &str, layer: Option<&Layer>) -> El {
+    fn selection_header(&self, name: &str, layer: Option<&Layer>, actions: Vec<El>) -> El {
         let t = self.tokens();
+        let set = layer
+            .and_then(|layer| layer.props.as_ref())
+            .is_some_and(|props| props.set);
+        let add_variant = || {
+            icon_button(self, &icons::ADD_VARIANT, "Add variant", false)
+                .on_press(|editor: &mut Self| editor.add_variant())
+        };
         let componentry = match layer.map(|layer| layer.kind.as_str()) {
             Some("Instance") => vec![
                 icon_button(self, &icons::COMPONENT, "Go to main component", false)
@@ -358,7 +369,8 @@ impl Editor {
                 icon_button(self, &icons::DETACH, "Detach instance", false)
                     .on_press(|editor: &mut Self, tx: &mut Tx| editor.detach_instances(tx)),
             ],
-            Some("Symbol") => Vec::new(),
+            Some("Symbol") => vec![add_variant()],
+            _ if set => vec![add_variant()],
             _ => vec![
                 icon_button(self, &icons::COMPONENT, "Create component", false)
                     .on_press(|editor: &mut Self, tx: &mut Tx| editor.create_component(tx)),
@@ -378,14 +390,14 @@ impl Editor {
                     .child(title(name, t.text).truncate())
                     .child(icon(&icons::CHEVRON, 14.0).color(t.muted))
                     .child(el().grow(1.0))
-                    .children(componentry)
+                    .children(actions.into_iter().chain(componentry))
                     .child(self.dummy(&icons::MASK, "Use as mask", "Masking"))
                     .child(self.dummy(&icons::CODE, "Code", "Dev Mode")),
             )
             .child(rule(t.border))
     }
 
-    fn appearance_section(&self, layer: &Layer) -> El {
+    fn appearance_section(&self, layer: &Layer, overlays: &mut Vec<El>) -> El {
         let kit = self.kit();
         let (id, visible) = (layer.id, layer.visible);
         let eye = icon_button(
@@ -423,7 +435,10 @@ impl Editor {
             vec![opacity]
         };
         body.extend(self.point_rows(layer));
-        section(self, "Appearance", vec![eye, blend], body)
+        let mut actions = Vec::new();
+        actions.extend(self.bind_button(layer, BindField::Visible, overlays));
+        actions.extend([eye, blend]);
+        section(self, "Appearance", actions, body)
     }
 
     /// What the tab shows with nothing selected: the page.
@@ -480,11 +495,14 @@ impl Editor {
 
     /// The sections of the selected layer.
     fn layer_sections(&self, layer: &Layer, overlays: &mut Vec<El>) -> Vec<El> {
-        let mut sections = vec![
-            self.position_section(overlays),
-            self.layout_section(layer, overlays),
-        ];
-        sections.push(self.appearance_section(layer));
+        let mut sections = Vec::new();
+        if defines(layer) {
+            sections.push(self.definitions_section(layer, overlays));
+        }
+        sections.extend(self.instance_section(overlays));
+        sections.push(self.position_section(overlays));
+        sections.push(self.layout_section(layer, overlays));
+        sections.push(self.appearance_section(layer, overlays));
         sections.extend(self.type_section(layer, overlays));
         // A group paints nothing of its own.
         if !layer.fits_children {
@@ -547,11 +565,24 @@ impl Editor {
                     col()
                         .key(layer.id.to_string())
                         .w_full()
-                        .child(self.selection_header(Self::kind_title(layer), Some(layer)))
+                        .child(
+                            self.selection_header(
+                                Self::kind_title(layer),
+                                Some(layer),
+                                self.bind_button(layer, BindField::Swap, overlays)
+                                    .filter(|_| layer.kind == "Instance")
+                                    .into_iter()
+                                    .collect(),
+                            ),
+                        )
                         .children(self.layer_sections(layer, overlays)),
                 ],
                 None if self.selection.len() > 1 => vec![
-                    self.selection_header(&format!("{} selected", self.selection.len()), None),
+                    self.selection_header(
+                        &format!("{} selected", self.selection.len()),
+                        None,
+                        self.combine_button().into_iter().collect(),
+                    ),
                     self.position_section(overlays),
                     self.export_section(overlays),
                 ],

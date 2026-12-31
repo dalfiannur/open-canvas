@@ -379,6 +379,8 @@ fn adopt(layer: &mut Layer, read: &Layer, guids: &HashMap<u64, u64>) -> Option<(
     layer.in_instance = read.in_instance;
     layer.component = read.component;
     layer.kind.clone_from(&read.kind);
+    layer.props.clone_from(&read.props);
+    layer.bindings.clone_from(&read.bindings);
     // What an instance scaled is its own size once out of it.
     layer.scales.clone_from(&read.scales);
     if layer.children.len() != read.children.len() {

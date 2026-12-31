@@ -63,7 +63,7 @@ fn backspace_in_a_field_edits_the_field_and_not_the_layers() {
     let id = layer_id(&rt.state, HEADLINE);
     rt.state.select(Some(id));
     settle(&mut rt);
-    rt.click("name");
+    rt.click("x");
     press(&mut rt, Key::Backspace);
     assert!(rt.state.current_page().unwrap().layer(id).is_some());
 }

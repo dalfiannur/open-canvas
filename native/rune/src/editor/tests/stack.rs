@@ -53,12 +53,6 @@ fn scroll_down(rt: &mut Runtime<Editor>) {
     settle(rt);
 }
 
-/// Presses a segmented control `across` points from its middle.
-fn pick(rt: &mut Runtime<Editor>, key: &str, across: f32) {
-    let (x, y) = rt.find(key).unwrap();
-    click(rt, [x + across, y]);
-}
-
 /// How far the second of two layers in a frame stands past the first, across and down.
 fn apart(rt: &Runtime<Editor>, first: u32, second: u32) -> [f64; 2] {
     let [a, b] = [first, second].map(|id| position(&rt.state, id));
@@ -119,8 +113,7 @@ fn a_frame_takes_and_loses_auto_layout_from_the_panel() {
     assert_eq!(added.hug, [true; 2]);
 
     let width = chosen(&rt).size[0];
-    // `Fixed`, the first of the two a frame can take.
-    pick(&mut rt, "size-width", -60.0);
+    size(&mut rt, "size-width", "Fixed");
     assert_eq!(chosen(&rt).stack.as_ref().unwrap().hug, [false, true]);
     assert_near([chosen(&rt).size[0]], [width]);
 }
@@ -136,6 +129,14 @@ fn a_rectangle_takes_no_auto_layout_but_is_wrapped() {
     assert!(chosen(&rt).stack.is_some());
 }
 
+/// Chooses from the menu at the end of a side's field.
+fn size(rt: &mut Runtime<Editor>, key: &str, choice: &str) {
+    rt.click(key);
+    settle(rt);
+    rt.click(choice);
+    settle(rt);
+}
+
 fn mode(rt: &Runtime<Editor>, id: u32, axis: usize) -> Mode {
     mode_of(rt.state.current_page().unwrap(), id, axis)
 }
@@ -146,17 +147,17 @@ fn a_child_fills_its_row_within_a_most_and_leaves_its_flow() {
     shift_a(&mut rt);
     let row = rt.state.selected().unwrap();
     // A fixed row, wider than what it holds.
-    pick(&mut rt, "size-width", -60.0);
+    size(&mut rt, "size-width", "Fixed");
     enter(&mut rt, "width", "900");
     choose(&mut rt, first);
 
-    // `Fill`, the second of the two a rectangle can take.
-    pick(&mut rt, "size-width", 60.0);
+    size(&mut rt, "size-width", "Fill");
     assert_eq!(mode(&rt, first, 0), Mode::Fill);
     let filled = layer(&rt.state, first).size[0];
     assert!(filled > 300.0, "{filled}");
 
     // Typed, a most holds only once it is whole.
+    size(&mut rt, "size-width", "Add min and max");
     scroll_down(&mut rt);
     enter(&mut rt, "max-width", "150");
     assert_near([layer(&rt.state, first).size[0]], [150.0]);

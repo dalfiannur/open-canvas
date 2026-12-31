@@ -1,27 +1,23 @@
-//! The left panel: the document's pages, and the shown page's layers as a tree with a checkbox
-//! for each one's visibility.
+//! The shown page's layers as the tree of the left sidebar holds them.
 
 use open_pencil_native_model::{
-    document::{Layer, Page},
-    view::outermost,
+    document::{Layer, Page, Shape},
+    layout::Direction,
+    paint::Fill,
 };
-use rune::{DragPayload, El, ScrollSpec, TextStyle, Tx, col, el, row, text};
-use rune_kit_core::{Kit, Tree, TreeItem, TreeModel};
+use rune::{Icon, Tx};
+use rune_kit_core::TreeModel;
 
-use super::{
-    Editor, LAYERS_WIDTH,
-    tree_drag::{self, Dragged},
-};
-
-const ROW_HEIGHT: f32 = 24.0;
-/// The most the list of pages takes before it scrolls.
-const PAGES_HEIGHT: f32 = 160.0;
+use super::icons;
 
 /// What a row of the tree shows of its layer.
 pub(super) struct Node {
-    id: u32,
-    label: String,
-    visible: bool,
+    pub(super) id: u32,
+    pub(super) label: String,
+    pub(super) visible: bool,
+    pub(super) icon: &'static Icon,
+    /// A component or an instance, which Figma shows purple.
+    pub(super) component: bool,
     /// Whether layers can be dropped into it.
     holds: bool,
 }
@@ -68,7 +64,36 @@ fn node(layer: &Layer) -> Node {
         id: layer.id,
         label: label.clone(),
         visible: layer.visible,
+        icon: icon(layer),
+        component: matches!(layer.kind.as_str(), "Symbol" | "Instance"),
         holds: !layer.in_instance && matches!(layer.kind.as_str(), "Frame" | "Symbol" | "Section"),
+    }
+}
+
+/// The icon Figma marks a layer of its kind with.
+fn icon(layer: &Layer) -> &'static Icon {
+    let stacked = layer.stack.as_deref().map(|stack| stack.direction);
+    match layer.kind.as_str() {
+        _ if layer.mask.is_some() => &icons::MASK,
+        "Instance" => &icons::INSTANCE,
+        "Symbol" => &icons::COMPONENT,
+        _ if layer.fits_children => &icons::GROUP,
+        "Frame" => match stacked {
+            Some(Direction::Horizontal) => &icons::COLUMNS,
+            Some(Direction::Vertical) => &icons::ROWS,
+            Some(Direction::Grid) | None => &icons::FRAME,
+        },
+        "Section" => &icons::SECTION,
+        "Text" => &icons::TEXT,
+        "Ellipse" => &icons::ELLIPSE,
+        "Line" => &icons::LINE,
+        "Star" => &icons::STAR,
+        "RegularPolygon" => &icons::POLYGON,
+        "Vector" => &icons::VECTOR,
+        "BooleanOperation" => &icons::BOOLEAN,
+        _ if matches!(layer.fills.first(), Some(Fill::Image(_))) => &icons::IMAGE,
+        _ if layer.shape == Shape::Rectangle => &icons::RECTANGLE,
+        _ => &icons::VECTOR,
     }
 }
 
@@ -116,101 +141,4 @@ pub(super) fn follow(tree: &mut TreeModel<Node>, ids: &[u32], tx: &mut Tx) {
         tree.expand_to(&key);
         tree.set_selected(&key, true);
     }
-}
-
-fn heading(title: &str, kit: &Kit) -> El {
-    row().w_full().h(28.0).px(10.0).center_y().child(
-        text(title)
-            .font(TextStyle::new(12.0, 600.0))
-            .color(kit.c.text_strong),
-    )
-}
-
-fn pages(editor: &Editor) -> El {
-    let kit = &editor.kit;
-    let mut list = col()
-        .w_full()
-        .max_h(PAGES_HEIGHT)
-        .scroll(ScrollSpec::default());
-    let Some(document) = &editor.document else {
-        return list;
-    };
-    for (position, page) in document.pages.iter().enumerate() {
-        let mut entry = row()
-            .key(position.to_string())
-            .w_full()
-            .h(ROW_HEIGHT)
-            .px(10.0)
-            .center_y()
-            .hover(kit.c.hover)
-            .on_press(move |editor: &mut Editor| editor.show_page(position))
-            .child(
-                text(page.name.as_str())
-                    .font(TextStyle::new(12.0, 400.0))
-                    .color(kit.c.text_base),
-            );
-        if position == editor.page {
-            entry = entry.fill(kit.c.layer_03);
-        }
-        list = list.child(entry);
-    }
-    list
-}
-
-pub(super) fn panel(editor: &Editor) -> El {
-    let kit = &editor.kit;
-    let muted = kit.c.text_faint;
-    let tree = Tree::new(
-        |editor: &Editor| &editor.tree,
-        |editor: &mut Editor| &mut editor.tree,
-        |node: &Node| node.label.as_str(),
-    )
-    .name("Layers")
-    .row(move |node, _| {
-        let item = TreeItem::new(node.label.clone());
-        if node.visible {
-            item
-        } else {
-            item.label_color(muted)
-        }
-    })
-    .on_drag_payload(|editor: &Editor, key: &str| {
-        editor
-            .tree
-            .get(key)
-            .map(|node| DragPayload::new(Dragged(node.id)))
-    })
-    .row_el(|editor: &Editor, node: &Node, _, row| {
-        tree_drag::row(editor, node.id, &node.label, row)
-    })
-    .checkboxes(
-        |editor: &Editor, key: &str| editor.tree.get(key).map(|node| node.visible),
-        |editor: &mut Editor, key: &str, visible, _| {
-            if let Some(id) = editor.tree.get(key).map(|node| node.id) {
-                editor.set_visible(id, visible);
-            }
-        },
-    )
-    // The tree has taken the click in, with its modifiers, by now.
-    .on_select(|editor: &mut Editor, _, _| {
-        let ids: Vec<u32> = editor
-            .tree
-            .selected()
-            .filter_map(|key| editor.tree.get(key).map(|node| node.id))
-            .collect();
-        let ids = editor
-            .current_page()
-            .map_or_else(Vec::new, |page| outermost(page, &ids));
-        editor.choose(ids);
-    })
-    .scroll_bar(true)
-    .build(editor, kit);
-    col()
-        .w(LAYERS_WIDTH)
-        .h_full()
-        .child(heading("Pages", kit))
-        .child(pages(editor))
-        .child(el().w_full().h(1.0).fill(kit.c.border_weak))
-        .child(heading("Layers", kit))
-        .child(tree.w_full().grow(1.0).min_h(0.0))
 }

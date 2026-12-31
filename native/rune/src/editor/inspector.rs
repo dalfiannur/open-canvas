@@ -1,38 +1,48 @@
-//! The right panel: the selected layer's name, geometry, paints, and text, edited in place.
+//! The right sidebar's `Design` tab: what the selected layer is, edited in place, in Figma's
+//! sections.
+
+mod paint;
+mod position;
+mod widgets;
 
 use open_pencil_native_model::{
     compose::Blend,
     document::{Layer, Shape},
     history::{PaintList, PaintSlot, Property},
-    layout::flow_of,
-    paint::{Fill, GradientKind, Rgba},
+    paint::{Fill, Rgba},
 };
-use rune::{El, ScrollSpec, TextEdit, TextStyle, col, el, row, text};
-use rune_kit_core::{
-    Button, ButtonVariant, Checkbox, ColorPicker, Hsv, Kit, NumberField, NumberFieldState, Slider,
-    TextArea, TextInput,
-};
+use rune::{El, Icon, ScrollSpec, TextEdit, col, el, icon, row};
+use rune_kit_core::{ColorPicker, Hsv, NumberFieldState, Placement, Popover};
 
 use super::{
     Editor, INSPECTOR_WIDTH,
+    chrome::{icon_button, rule, title, words},
     corners::Corners,
     effects::{EffectFields, shadow_of, with_shadow},
+    icons,
     points::PointFields,
     sizing::LimitFields,
     stack::StackFields,
     typography::TypeFields,
 };
 
-const PADDING: f32 = 10.0;
-/// The width of the panel's content.
-pub(super) const CONTENT: f32 = INSPECTOR_WIDTH - 2.0 * PADDING;
-const HALF: f32 = (CONTENT - 8.0) / 2.0;
+pub(super) use widgets::{
+    ICON_ROOM, icon_segments, iconed, label, number, pair, pair_with, section,
+};
+
+/// The width of one of two fields side by side.
+pub(super) const HALF: f32 = 88.0;
+pub(super) const GAP: f32 = 8.0;
+/// The width of two fields side by side; the column of icons is beside it.
+pub(super) const CONTENT: f32 = 2.0 * HALF + GAP;
+/// The width of a section's content, the icons' column taken in.
+pub(super) const WIDE: f32 = INSPECTOR_WIDTH - 24.0;
 /// The fill a shape or frame is given, as Figma's `#d9d9d9`.
 const SHAPE_FILL: Rgba = Rgba([217.0 / 255.0, 217.0 / 255.0, 217.0 / 255.0, 1.0]);
 /// The fill a text is given, and any stroke.
 const BLACK: Rgba = Rgba([0.0, 0.0, 0.0, 1.0]);
 
-fn title(list: PaintList) -> &'static str {
+fn title_of(list: PaintList) -> &'static str {
     match list {
         PaintList::Fills => "Fill",
         PaintList::Strokes => "Stroke",
@@ -54,12 +64,12 @@ pub(super) struct Inspector {
     name: TextEdit,
     x: NumberFieldState,
     y: NumberFieldState,
-    width: NumberFieldState,
-    height: NumberFieldState,
+    pub(super) width: NumberFieldState,
+    pub(super) height: NumberFieldState,
     pub(super) corners: Corners,
+    opacity: NumberFieldState,
     weight: NumberFieldState,
-    size: NumberFieldState,
-    pub(super) characters: TextEdit,
+    pub(super) size: NumberFieldState,
     /// What the open color picker colors, and the color it shows: a hue stays while the color
     /// passes through gray.
     pub(super) picker: Option<(Picked, Hsv)>,
@@ -70,6 +80,8 @@ pub(super) struct Inspector {
     pub(super) points: PointFields,
     hex: TextEdit,
     alpha: NumberFieldState,
+    /// The least and most sizes show, though none is set.
+    pub(super) limits_shown: bool,
 }
 
 #[cfg(test)]
@@ -108,10 +120,10 @@ impl Editor {
         };
         if let Some(layer) = self.selected_layer() {
             inspector.name = TextEdit::new(layer.name.as_str());
+            inspector.opacity = NumberFieldState::new(Some(f64::from(layer.opacity) * 100.0));
             inspector.weight = NumberFieldState::new(Some(f64::from(layer.stroke_weight)));
             if let Some(content) = &layer.text {
                 inspector.size = NumberFieldState::new(Some(f64::from(content.size)));
-                inspector.characters = TextEdit::new(content.characters.as_str());
             }
         }
         self.inspector = inspector;
@@ -257,7 +269,7 @@ impl Editor {
     /// The open color picker and its alpha, added to `panel`.
     #[expect(clippy::cast_possible_truncation, reason = "an alpha is 0..=1")]
     pub(super) fn color_picker(&self, named: &str, panel: El) -> El {
-        let (kit, fields) = (&self.kit, &self.inspector);
+        let (kit, fields) = (self.kit(), &self.inspector);
         let Some((_, shown)) = fields.picker else {
             return panel;
         };
@@ -265,7 +277,7 @@ impl Editor {
             .child(
                 ColorPicker::new(shown)
                     .label(named)
-                    .size(CONTENT, 140.0)
+                    .size(WIDE, 160.0)
                     .hex_field(&fields.hex, |editor: &mut Self| &mut editor.inspector.hex)
                     .on_change(|editor: &mut Self, hsv, _| editor.set_color(hsv))
                     .build(kit)
@@ -288,292 +300,252 @@ impl Editor {
     }
 }
 
-pub(super) fn label(content: impl Into<String>, kit: &Kit) -> El {
-    text(content.into())
-        .font(TextStyle::new(12.0, 400.0))
-        .color(kit.c.text_muted)
-}
-
-pub(super) fn heading(content: &str, kit: &Kit) -> El {
-    text(content)
-        .font(TextStyle::new(12.0, 600.0))
-        .color(kit.c.text_strong)
-        .pt(8.0)
-}
-
-/// A small button of a glyph, keyed and named `name`.
-pub(super) fn button(glyph: &str, name: String, kit: &Kit) -> El {
-    Button::new(glyph)
-        .variant(ButtonVariant::Ghost)
-        .build(kit)
-        .label(name.clone())
-        .key(name)
-}
-
-/// A number field with its name inside it, which scrubs when dragged.
-pub(super) fn number(name: &str, state: &NumberFieldState) -> NumberField {
-    NumberField::new(state)
-        .prefix(name)
-        .label(name)
-        .decimals(2)
-        .scrub(true)
-        .scrub_whole_field(true)
-        .width(Some(HALF))
-}
-
-fn geometry(editor: &Editor) -> El {
-    let (kit, fields) = (&editor.kit, &editor.inspector);
-    // Inside an instance, the component says where a layer is and how large.
-    let fixed = editor
-        .selected_layer()
-        .is_some_and(|layer| layer.in_instance);
-    // And auto layout where the layers in its flow are.
-    let placed = fixed
-        || editor
-            .current_page()
-            .zip(editor.selected())
-            .is_some_and(|(page, id)| flow_of(page, id).is_some());
-    let x = number("X", &fields.x)
-        .disabled(placed)
-        .on_edit(|editor: &mut Editor| &mut editor.inspector.x)
-        .on_change(|editor: &mut Editor, value| {
-            if let Some(value) = value {
-                editor.edit(|layer| Property::Position([value, layer.transform.ty]));
-            }
-        });
-    let y = number("Y", &fields.y)
-        .disabled(placed)
-        .on_edit(|editor: &mut Editor| &mut editor.inspector.y)
-        .on_change(|editor: &mut Editor, value| {
-            if let Some(value) = value {
-                editor.edit(|layer| Property::Position([layer.transform.tx, value]));
-            }
-        });
-    // Nor a shape the file only holds drawn.
-    let unsizable = editor
-        .selected_layer()
-        .is_some_and(|layer| !layer.resizable());
-    let width = number("W", &fields.width)
-        .disabled(unsizable)
-        .min(0.0)
-        .on_edit(|editor: &mut Editor| &mut editor.inspector.width)
-        .on_change(|editor: &mut Editor, value| {
-            if let Some(value) = value {
-                editor.edit(|layer| Property::Size([value, layer.size[1]]));
-            }
-        });
-    let height = number("H", &fields.height)
-        .disabled(unsizable)
-        .min(0.0)
-        .on_edit(|editor: &mut Editor| &mut editor.inspector.height)
-        .on_change(|editor: &mut Editor, value| {
-            if let Some(value) = value {
-                editor.edit(|layer| Property::Size([layer.size[0], value]));
-            }
-        });
-    let fields = col()
-        .gap(6.0)
-        .child(
-            row()
-                .gap(8.0)
-                .child(x.build(kit).key("x"))
-                .child(y.build(kit).key("y")),
-        )
-        .child(
-            row()
-                .gap(8.0)
-                .child(width.build(kit).key("width"))
-                .child(height.build(kit).key("height")),
-        );
-    if fixed {
-        fields.child(label("Placed by its component.", kit))
-    } else {
-        fields
+impl Editor {
+    /// A button of the icon column, or of a section's header, that Figma has and this has not.
+    pub(super) fn dummy(&self, glyph: &'static Icon, name: &str, what: &'static str) -> El {
+        icon_button(self, glyph, name, false).on_press(move |editor: &mut Self| editor.soon(what))
     }
-}
 
-fn paint_rows(editor: &Editor, layer: &Layer, list: PaintList, mut panel: El) -> El {
-    let (kit, fields) = (&editor.kit, &editor.inspector);
-    let named = title(list);
-    panel = panel.child(
-        row()
-            .key(named)
+    /// The layer's kind as Figma titles the panel with it.
+    fn kind_title(layer: &Layer) -> &str {
+        match layer.kind.as_str() {
+            _ if layer.fits_children => "Group",
+            "Symbol" => "Component",
+            "RoundedRectangle" => "Rectangle",
+            "RegularPolygon" => "Polygon",
+            "BooleanOperation" => "Boolean group",
+            kind => kind,
+        }
+    }
+
+    fn selection_header(&self, name: &str) -> El {
+        let t = self.tokens();
+        col()
             .w_full()
-            .center_y()
-            .pt(8.0)
-            .child(heading(named, kit).pt(0.0))
-            .child(el().grow(1.0))
             .child(
-                button("+", format!("Add {named}"), kit)
-                    .on_press(move |editor: &mut Editor| editor.add_paint(list)),
-            ),
-    );
-    for (index, paint) in list.of(layer).iter().enumerate() {
-        let name = match paint {
-            Fill::Solid(Rgba([r, g, b, a])) => {
-                let hsv = Hsv::from_srgb([*r, *g, *b]);
-                let mut color = hsv.to_color();
-                color.a = *a;
-                let swatch = row()
-                    .key(format!("{named}-{index}"))
-                    .grow(1.0)
-                    .h(24.0)
-                    .gap(8.0)
-                    .center_y()
-                    .label(format!("{named} color"))
-                    .on_press(move |editor: &mut Editor| editor.open_picker(list, index))
-                    .child(
-                        el().size(18.0, 18.0)
-                            .radius(4.0)
-                            .border(1.0, kit.c.border_strong)
-                            .fill(color),
-                    )
-                    .child(label(format!("{}  {:.0}%", hsv.hex(), a * 100.0), kit));
-                let remove = button("\u{2212}", format!("Remove {named} {index}"), kit)
-                    .on_press(move |editor: &mut Editor| editor.remove_paint(list, index));
-                let entry = row()
-                    .key(format!("{named}-row-{index}"))
+                row()
+                    .key("selection-title")
                     .w_full()
-                    .center_y();
-                panel = panel.child(entry.child(swatch).child(remove));
-                if matches!(fields.picker, Some((open, _)) if open == Picked::Paint(list, index)) {
-                    panel = editor.color_picker(named, panel);
-                }
-                continue;
-            }
-            Fill::Gradient { kind, .. } => match kind {
-                GradientKind::Linear => "Linear gradient".to_owned(),
-                GradientKind::Radial => "Radial gradient".to_owned(),
-                GradientKind::Angular => "Angular gradient".to_owned(),
-                GradientKind::Diamond => "Diamond gradient".to_owned(),
-            },
-            Fill::Image(image) => {
-                let [width, height] = image.bitmap.size();
-                format!("Image, {width} \u{d7} {height}")
-            }
-            Fill::Approximate(_) => "Pattern or missing image".to_owned(),
-        };
-        panel = panel.child(label(name, kit).key(format!("{named}-row-{index}")));
-    }
-    panel
-}
-
-#[expect(
-    clippy::cast_possible_truncation,
-    reason = "a layer's measures are f32"
-)]
-fn properties(editor: &Editor, layer: &Layer, mut panel: El, overlays: &mut Vec<El>) -> El {
-    let (kit, fields) = (&editor.kit, &editor.inspector);
-    let opacity = Slider::new("opacity", layer.opacity)
-        .label(format!("Opacity {:.0}%", layer.opacity * 100.0))
-        .width(CONTENT)
-        .on_change(|editor: &mut Editor, value, _| editor.edit(|_| Property::Opacity(value)));
-    let visible = layer.visible;
-    let id = layer.id;
-    panel = panel
-        .child(
-            TextInput::new(&fields.name)
-                .label("Name")
-                .on_edit(|editor: &mut Editor| &mut editor.inspector.name)
-                .on_change(|editor: &mut Editor, _| {
-                    let name = editor.inspector.name.text.clone();
-                    editor.edit(|_| Property::Name(name));
-                })
-                .build(kit)
-                .w(CONTENT)
-                .key("name"),
-        )
-        .child(label(layer.kind.as_str(), kit))
-        .child(geometry(editor))
-        .child(opacity.build(kit))
-        .child(
-            Checkbox::new(visible)
-                .label("Visible")
-                .on_toggle(move |editor: &mut Editor| editor.set_visible(id, !visible))
-                .build(kit)
-                .key("visible"),
-        );
-    if layer.shape == Shape::Rectangle {
-        panel = panel.child(editor.radius_fields(layer));
-    }
-    panel = editor.point_rows(layer, panel);
-    panel = editor.sizing_rows(layer, panel);
-    panel = editor.stack_rows(layer, panel);
-    // A group paints nothing of its own.
-    if !layer.fits_children {
-        panel = paint_rows(editor, layer, PaintList::Fills, panel);
-        panel = paint_rows(editor, layer, PaintList::Strokes, panel);
-    }
-    if !layer.strokes.is_empty() {
-        panel = panel.child(
-            number("Weight", &fields.weight)
-                .min(0.0)
-                .on_edit(|editor: &mut Editor| &mut editor.inspector.weight)
-                .on_change(|editor: &mut Editor, value| {
-                    if let Some(value) = value {
-                        editor.edit(|_| Property::StrokeWeight(value as f32));
-                    }
-                })
-                .build(kit)
-                .key("weight"),
-        );
-    }
-    panel = editor.effect_rows(layer, panel);
-    if layer.text.is_some() {
-        panel = panel
-            .child(heading("Text", kit))
-            .child(
-                TextArea::new(&fields.characters)
-                    .label("Text")
-                    .auto_grow(2, 8)
-                    .on_edit(|editor: &mut Editor| &mut editor.inspector.characters)
-                    .on_change(|editor: &mut Editor, _| {
-                        let characters = editor.inspector.characters.text.clone();
-                        editor.edit(|_| Property::Characters(characters));
-                    })
-                    .build(kit)
-                    .w(CONTENT),
+                    .h(44.0)
+                    .pl(16.0)
+                    .pr(8.0)
+                    .gap(4.0)
+                    .center_y()
+                    .child(title(name, t.text).truncate())
+                    .child(icon(&icons::CHEVRON, 14.0).color(t.muted))
+                    .child(el().grow(1.0))
+                    .child(self.dummy(&icons::COMPONENT, "Create component", "Components"))
+                    .child(self.dummy(&icons::MASK, "Use as mask", "Masking"))
+                    .child(self.dummy(&icons::CODE, "Code", "Dev Mode")),
             )
-            .child(
-                number("Size", &fields.size)
-                    .min(1.0)
-                    .on_edit(|editor: &mut Editor| &mut editor.inspector.size)
-                    .on_change(|editor: &mut Editor, value| {
-                        if let Some(value) = value {
-                            editor.edit(|_| Property::FontSize(value as f32));
-                        }
-                    })
-                    .build(kit),
-            );
+            .child(rule(t.border))
     }
-    panel = editor.type_rows(layer, panel, overlays);
-    panel
-}
 
-pub(super) fn panel(editor: &Editor, overlays: &mut Vec<El>) -> El {
-    let kit = &editor.kit;
-    let panel = col()
-        .key("properties")
-        .w(INSPECTOR_WIDTH)
-        .h_full()
-        .px(PADDING)
-        .py(8.0)
-        .gap(6.0)
-        .scroll(ScrollSpec::default())
-        .child(heading("Properties", kit))
-        .children((!editor.selection.is_empty()).then(|| editor.arrange_bar()));
-    match editor.selected_layer() {
-        // Keyed by layer, so a field keeps nothing of the layer selected before.
-        Some(layer) => panel.child(properties(
-            editor,
-            layer,
-            col().key(layer.id.to_string()).w_full().gap(6.0),
-            overlays,
-        )),
-        None if editor.selection.len() > 1 => panel.child(label(
-            format!("{} layers selected.", editor.selection.len()),
-            kit,
-        )),
-        None => panel.child(label("Select a layer.", kit)),
+    fn appearance_section(&self, layer: &Layer) -> El {
+        let kit = self.kit();
+        let (id, visible) = (layer.id, layer.visible);
+        let eye = icon_button(
+            self,
+            if visible {
+                &icons::EYE
+            } else {
+                &icons::EYE_OFF
+            },
+            "Toggle visibility",
+            false,
+        )
+        .key("visible")
+        .on_press(move |editor: &mut Self| editor.set_visible(id, !visible));
+        let blend = self.dummy(&icons::DROPLET, "Blend mode", "Blend modes");
+        let opacity = number(ICON_ROOM, &self.inspector.opacity)
+            .label("Opacity")
+            .suffix("%")
+            .decimals(0)
+            .min(0.0)
+            .max(100.0)
+            .on_edit(|editor: &mut Self| &mut editor.inspector.opacity)
+            .on_change(|editor: &mut Self, value| {
+                if let Some(value) = value {
+                    #[expect(clippy::cast_possible_truncation, reason = "an opacity is 0..=1")]
+                    editor.edit(|_| Property::Opacity(value as f32 / 100.0));
+                }
+            })
+            .build(kit)
+            .key("opacity");
+        let opacity = iconed(self, opacity, &icons::OPACITY);
+        let mut body = if layer.shape == Shape::Rectangle {
+            vec![self.radius_fields(layer, opacity)]
+        } else {
+            vec![opacity]
+        };
+        body.extend(self.point_rows(layer));
+        section(self, "Appearance", vec![eye, blend], body)
+    }
+
+    fn export_section(&self) -> El {
+        let add = self.dummy(&icons::PLUS, "Add export", "Export");
+        section(self, "Export", vec![add], Vec::new())
+    }
+
+    /// What the tab shows with nothing selected: the page.
+    fn page_sections(&self) -> Vec<El> {
+        let t = self.tokens();
+        let canvas = if self.dark.get() { "1E1E1E" } else { "F5F5F5" };
+        let color = row()
+            .key("page-color")
+            .w(CONTENT)
+            .h(24.0)
+            .px(4.0)
+            .gap(8.0)
+            .radius(5.0)
+            .center_y()
+            .fill(t.field)
+            .label("Page color")
+            .on_press(|editor: &mut Self| editor.soon("Page colors"))
+            .child(
+                el().size(16.0, 16.0)
+                    .radius(3.0)
+                    .fill(t.canvas)
+                    .border(1.0, t.border),
+            )
+            .child(words(canvas, t.text))
+            .child(el().grow(1.0))
+            .child(words("100%", t.text));
+        let page = pair_with(
+            color,
+            self.dummy(&icons::EYE, "Hide page color", "Page colors"),
+        );
+        vec![
+            section(self, "Page", Vec::new(), vec![page]),
+            section(
+                self,
+                "Variables",
+                vec![self.dummy(&icons::VARIABLES, "Open variables", "Variables")],
+                Vec::new(),
+            ),
+            section(
+                self,
+                "Styles",
+                vec![self.dummy(&icons::PLUS, "Add style", "Styles")],
+                Vec::new(),
+            ),
+            self.export_section(),
+        ]
+    }
+
+    /// The sections of the selected layer.
+    fn layer_sections(&self, layer: &Layer, overlays: &mut Vec<El>) -> Vec<El> {
+        let mut sections = vec![
+            self.position_section(overlays),
+            self.layout_section(layer, overlays),
+        ];
+        sections.push(self.appearance_section(layer));
+        sections.extend(self.type_section(layer, overlays));
+        // A group paints nothing of its own.
+        if !layer.fits_children {
+            sections.push(self.paint_section(layer, PaintList::Fills, overlays));
+            sections.push(self.paint_section(layer, PaintList::Strokes, overlays));
+        }
+        sections.push(self.effect_section(layer, overlays));
+        sections.push(self.export_section());
+        sections
+    }
+
+    fn prototype_tab(&self) -> Vec<El> {
+        let t = self.tokens();
+        let setting = |name: &str, value: &str| {
+            row()
+                .key(format!("prototype-{name}"))
+                .w_full()
+                .h(24.0)
+                .center_y()
+                .child(label(name, self))
+                .child(el().grow(1.0))
+                .child(
+                    row()
+                        .w(112.0)
+                        .h(24.0)
+                        .px(8.0)
+                        .radius(5.0)
+                        .center_y()
+                        .border(1.0, t.border)
+                        .on_press(|editor: &mut Self| editor.soon("Prototyping"))
+                        .child(words(value, t.text))
+                        .child(el().grow(1.0))
+                        .child(icon(&icons::CHEVRON, 14.0).color(t.muted)),
+                )
+        };
+        vec![
+            section(
+                self,
+                "Prototype settings",
+                Vec::new(),
+                vec![setting("Device", "None"), setting("Background", "000000")],
+            ),
+            section(
+                self,
+                "Flows",
+                vec![self.dummy(&icons::PLUS, "Add flow", "Prototyping")],
+                Vec::new(),
+            ),
+        ]
+    }
+
+    /// The right sidebar: its header, then the open tab's sections.
+    pub(super) fn right_sidebar(&self, overlays: &mut Vec<El>) -> El {
+        let sections = if self.chrome.prototype {
+            self.prototype_tab()
+        } else {
+            match self.selected_layer() {
+                // Keyed by layer, so a field keeps nothing of the layer selected before.
+                Some(layer) => vec![
+                    col()
+                        .key(layer.id.to_string())
+                        .w_full()
+                        .child(self.selection_header(Self::kind_title(layer)))
+                        .children(self.layer_sections(layer, overlays)),
+                ],
+                None if self.selection.len() > 1 => vec![
+                    self.selection_header(&format!("{} selected", self.selection.len())),
+                    self.position_section(overlays),
+                    self.export_section(),
+                ],
+                None => self.page_sections(),
+            }
+        };
+        col()
+            .w(INSPECTOR_WIDTH)
+            .h_full()
+            .child(self.topbar(overlays))
+            .child(
+                col()
+                    .key("properties")
+                    .w_full()
+                    .grow(1.0)
+                    .min_h(0.0)
+                    .scroll(ScrollSpec::default())
+                    .children(sections),
+            )
+    }
+
+    /// The color picker in a popover left of the panel, beside the row keyed `anchor`.
+    pub(super) fn floating(
+        &self,
+        key: &str,
+        anchor: String,
+        body: El,
+        close: fn(&mut Self),
+        overlays: &mut Vec<El>,
+    ) {
+        Popover::new(key)
+            .anchor_key(anchor)
+            .placement(Placement::Left)
+            .gutter(16.0)
+            .width(WIDE + 24.0)
+            .non_blocking_dismiss(true)
+            .open(true)
+            .on_close(close)
+            .child(body)
+            .build_overlay(self.kit(), overlays);
     }
 }

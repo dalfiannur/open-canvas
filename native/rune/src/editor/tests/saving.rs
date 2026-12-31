@@ -44,7 +44,7 @@ fn saving_writes_the_edits_to_the_file_and_keeps_what_it_held() {
     let id = layer_id(&rt.state, HEADLINE);
     let at = middle_of(&rt, id);
     reach(&mut rt, at);
-    enter(&mut rt, "name", "Judul");
+    rename(&mut rt, id, "Judul");
     assert!(rt.state.unsaved);
     save(&mut rt);
     assert!(!rt.state.unsaved);
@@ -111,7 +111,7 @@ fn rename_headline(rt: &mut Runtime<Editor>) -> u32 {
     let id = layer_id(&rt.state, HEADLINE);
     let at = middle_of(rt, id);
     reach(rt, at);
-    enter(rt, "name", "Judul");
+    rename(rt, id, "Judul");
     id
 }
 

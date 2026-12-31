@@ -18,6 +18,21 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 > Saved files are checked with this repository's Rust and TypeScript readers, not yet in Figma.
 > Keep the `.bak` beside a file until you have opened the saved one there.
 
+## The window
+
+It is laid out as Figma's: the navigation bar with the main menu behind the logo, the file's name,
+`Pages`, and `Layers` on the left, the toolbar floating over the canvas, and `Design` and
+`Prototype` on the right. It follows the system's light or dark theme, which the main menu's
+`Preferences` overrides until the window closes. Frames carry their names on the canvas, and the
+selected layer its size.
+
+> [!NOTE]
+> Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
+> `Assets`, `Tools`, `Variables`, `Prototype`, sharing and presenting, the hand, scale, pen,
+> pencil, arrow, section, and slice tools, comments, actions, Dev Mode, components, masks, boolean
+> operations, styles, export, page colors, constraints, rotating, flipping, hiding a paint or an
+> effect, a stroke's position, and clipping.
+
 ## What it does
 
 - Lists the pages and reads one when it is first shown, so a large file opens at the speed of its
@@ -49,10 +64,10 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   and the wheel, a pinch, or `Ctrl` with `+` and `-`.
 - `Ctrl+0` zooms to 100% and `Shift+1` fits the page.
 - Makes layers with the toolbar's tools or their keys: `F` a frame, `R` a rectangle, `L` a line,
-  `O` an ellipse, `T` a text, and a polygon and a star by their buttons. A drag draws it, with
+  `O` an ellipse, `T` a text, and a polygon and a star from the shape button's menu. A drag draws it, with
   `Shift` for even sides and `Alt` around the press, or a click makes one 100 units square. A line
   goes from where the press was to where it is let go, with `Shift` to an eighth of a turn. A
-  polygon's sides, and a star's points and inner ratio, are set in the properties panel. It goes
+  polygon's sides, and a star's points and inner ratio, are set in the right sidebar. It goes
   on top of the deepest frame under the press, or of the page; in auto layout it takes the
   turn pointed at, in a grid an empty cell, and in a full grid it stays where drawn. A new text is
   typed where it stands, and a clicked one takes the size of its characters. `V` or `Escape` puts
@@ -73,7 +88,7 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
 - Brings the selected layers to the front of their siblings with `]` and sends them to the back
   with `[`, or with `Ctrl` moves them one sibling that way. In auto layout that is also their turn.
 - Aligns the selected layers to the box around them, or one alone to what holds it, and spaces
-  three or more evenly, with the buttons atop the properties panel or Figma's keys: `Alt` with `A`,
+  three or more evenly, with the buttons under `Position`, the menu beside them, or Figma's keys: `Alt` with `A`,
   `H`, `D`, `W`, `V`, or `S`, and `Alt+Shift` with `H` or `V` to space. What auto layout places
   stays.
 - Moves the selected layers with the arrow keys by 1, or by 10 with `Shift`, and gives one that
@@ -91,7 +106,7 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   corners) and layers inside instances have no handles.
 - `Delete` or `Backspace` deletes the selected layer with all it holds, and a group it leaves
   empty. Layers inside instances stay, and so does a component while instances outside what is
-  deleted place it; the status line says why.
+  deleted place it; a message over the canvas says why.
 - `Ctrl+D` duplicates the selected layer as it is now and selects the copy, which stands after it:
   in the same place in its parent, in a grid in the first empty cell, and on the page itself to
   its right. A copied component is one of its own, not published as the one it copies. Layers
@@ -105,12 +120,13 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   its cell: an empty one, or that of a child spanning as much, which takes the cell left. Sizing a
   side by hand makes a side that hugged, filled, or followed its text fixed.
 - `PageUp` and `PageDown` change pages, as does the list of pages.
-- Shows the page's layers as a tree with a checkbox for each one's visibility. Selecting on the
-  canvas opens the tree to the layer.
+- Shows the page's layers as a tree with an icon for each one's kind, components in purple. The
+  row under the pointer has an eye that hides its layer, a hidden one keeps it, and a double click
+  on a row renames the layer. Selecting on the canvas opens the tree to the layer.
 - Moves layers by dragging their rows: between rows to take a turn among their siblings, or onto a
   frame, group, component, or section to go on top of what it holds, staying where they are on the
   page unless auto layout or a grid places them. A selected row carries the selection, as one undo
-  step, and a group left empty is deleted. The status line says why a move cannot be: layers do not
+  step, and a group left empty is deleted. A message over the canvas says why a move cannot be: layers do not
   leave or enter instances, boolean operations, or component sets, a component goes into no other
   component nor a layer into a component it has an instance of, a section stays on the page or in a
   section, and a grid needs an empty cell.
@@ -121,22 +137,24 @@ system's OpenSSL headers on Linux (`libssl-dev`), which the font downloads use.
   typed in keeps these keys for its text.
 - `Shift+A` gives the selected frame or component the auto layout its layers already stand in (a row
   or column, with their gap, the room around them, and their alignment), and wraps any other
-  selection in a new frame that has it. Direction, gap, padding, alignment, and wrapping are set in
-  the properties panel, where auto layout is added and removed too.
+  selection in a new frame that has it. Direction, gap, padding, alignment, and wrapping are set
+  under `Auto layout` in the right sidebar, where it is added and removed too.
 - Sets each side of a frame with auto layout, a layer in its flow, or a text to `Fixed`, `Hug`, or
-  `Fill`, takes a layer out of the flow as `Absolute position`, and holds one between a least and a
-  most width and height. Filling a side the frame hugs keeps the frame's size there.
+  `Fill` from the menu in its `W` or `H` field, takes a layer out of the flow as
+  `Absolute position`, and holds one between a least and a most width and height. Filling a side
+  the frame hugs keeps the frame's size there.
 - `Ctrl+G` groups the selected layers where the topmost of them is, without moving any, and
   `Ctrl+Shift+G` puts what a selected group, frame, or section holds in its place. In auto layout
   the group takes the turn of what it holds.
-- Edits name, position, size, opacity, visibility, radius, solid colors and their alpha, stroke
-  weight, and text in the properties panel. A number is typed, or dragged sideways.
+- Edits position, size, opacity, visibility, radius, solid colors and their alpha, and stroke
+  weight in the right sidebar. A number is typed, or dragged sideways; a color opens in a picker
+  beside the sidebar.
 - Sets a text's font, found by typing in the list of Inter, the machine's families, and those the
   file names, its weight and slant, line height, letter spacing, and alignment across and down.
   Ranges styled on their own keep their styles.
-- Rounds a rectangle's corners together, or one by one behind the button beside `Radius`, which
+- Rounds a rectangle's corners together, or one by one behind the button beside the radius, which
   reads `Mixed` while they differ.
-- Adds a solid fill or stroke with `+` in the properties panel, over the ones the layer has, and
+- Adds a solid fill or stroke with `+` in the right sidebar, over the ones the layer has, and
   removes one with `−`. A first stroke is 1 wide. Gradient and image paints are kept, and cannot be
   removed or changed.
 - Adds a drop shadow with `+` beside `Effects`, over the ones the layer has, and removes an effect
@@ -177,7 +195,7 @@ A deleted layer's records leave the file. Their bytes are kept while the window 
 puts them back after a save too.
 
 Before anything is written, the new file is read back. If an edit would not return as it is shown,
-nothing is saved and the status line names the layer and the property.
+nothing is saved and a message over the canvas names the layer and the property.
 
 ## Not yet
 

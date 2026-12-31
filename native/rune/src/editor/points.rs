@@ -42,15 +42,13 @@ impl Editor {
         self.rebuild();
     }
 
-    /// The fields of a polygon's sides or a star's points added to the panel.
-    pub(super) fn point_rows(&self, layer: &Layer, panel: El) -> El {
-        let Some(shape) = layer.regular.filter(|_| !layer.in_instance) else {
-            return panel;
-        };
+    /// The fields of a polygon's sides or a star's points.
+    pub(super) fn point_rows(&self, layer: &Layer) -> Option<El> {
+        let shape = layer.regular.filter(|_| !layer.in_instance)?;
         let name = match shape {
             Regular::Polygon { .. } => "Sides",
             Regular::Star { .. } => "Points",
-            Regular::Line => return panel,
+            Regular::Line => return None,
         };
         let count = number(name, &self.inspector.points.count)
             .range(f64::from(*POINTS.start())..=f64::from(*POINTS.end()))
@@ -79,7 +77,7 @@ impl Editor {
         let mut fields = row()
             .key("points")
             .gap(8.0)
-            .child(count.build(&self.kit).key("count"));
+            .child(count.build(self.kit()).key("count"));
         if let Regular::Star { .. } = shape {
             let ratio = number("Ratio", &self.inspector.points.ratio)
                 .suffix("%")
@@ -96,8 +94,8 @@ impl Editor {
                         other => other,
                     });
                 });
-            fields = fields.child(ratio.build(&self.kit).key("ratio"));
+            fields = fields.child(ratio.build(self.kit()).key("ratio"));
         }
-        panel.child(fields)
+        Some(fields)
     }
 }

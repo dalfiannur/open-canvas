@@ -101,7 +101,7 @@ fn a_field_keeps_the_clipboard_for_its_text() {
     let word = layer_id(&rt.state, HEADLINE);
     rt.state.choose(vec![word]);
     settle(&mut rt);
-    rt.click("name");
+    rt.click("x");
     shortcut(&mut rt, 'c', false);
     assert!(rt.state.clip.is_none());
 }

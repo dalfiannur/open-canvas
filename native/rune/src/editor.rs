@@ -1,16 +1,18 @@
-//! The editor window: a toolbar, the pages and layer tree, the canvas, and the properties of the
-//! selected layer, over one opened document.
+//! The editor window, laid out as Figma's: the navigation bar, the pages and layer tree, the
+//! canvas with its toolbar, and the properties of the selected layer, over one opened document.
 
 mod arrange;
-mod bars;
 mod canvas;
+mod chrome;
 mod clipboard;
 mod corners;
 mod create;
 mod effects;
 mod grouping;
 mod hover;
+mod icons;
 mod inspector;
+mod keys;
 mod layers;
 mod leave;
 mod nudge;
@@ -21,11 +23,13 @@ mod sizing;
 mod stack;
 #[cfg(test)]
 mod tests;
+mod theme;
 mod tree_drag;
 mod typography;
 mod write;
 
 use std::{
+    cell::Cell,
     collections::HashSet,
     path::{Path, PathBuf},
 };
@@ -38,20 +42,22 @@ use open_pencil_native_model::{
     view::{View, outermost},
 };
 use rune::{
-    Cursor, Cx, El, FileDialogOptions, Key, KeyEvent, Live, LiveShape, TextEdit, Tx, Waker, col,
-    el, row,
+    Cursor, Cx, El, FileDialogOptions, Key, Live, LiveShape, TextEdit, Tx, Waker, col, row,
 };
 use rune_kit_core::{Kit, TreeModel, root};
 
 use crate::scene::{Rasters, Scene, TextMeasure};
 use crate::webfonts::WebFonts;
-use bars::{STATUS_HEIGHT, TOOLBAR_HEIGHT};
 use canvas::Dragging;
+use chrome::{Chrome, NAV_WIDTH, upright};
 use inspector::Inspector;
 use leave::Leaving;
+use theme::{Theme, Tokens};
 
 const LAYERS_WIDTH: f32 = 240.0;
-const INSPECTOR_WIDTH: f32 = 260.0;
+const INSPECTOR_WIDTH: f32 = 240.0;
+/// The lines between the navigation bar, the sidebars, and the canvas.
+const BORDERS: f32 = 3.0;
 const ZOOM_STEP: f32 = 1.25;
 
 /// [`History::undo`] or [`History::redo`].
@@ -105,7 +111,14 @@ pub struct Editor {
     /// The page's layers as the tree shows them.
     tree: TreeModel<layers::Node>,
     inspector: Inspector,
-    kit: Kit,
+    chrome: Chrome,
+    theme: Theme,
+    /// Whether the window was last drawn dark, which the system decides unless a theme is chosen.
+    dark: Cell<bool>,
+    /// The kit light and dark.
+    kits: [Kit; 2],
+    /// Figma's menus are dark in both themes.
+    menu_kit: Kit,
 }
 
 impl Editor {
@@ -118,8 +131,8 @@ impl Editor {
             selection: Vec::new(),
             view: View::default(),
             size: [
-                width - LAYERS_WIDTH - INSPECTOR_WIDTH,
-                height - TOOLBAR_HEIGHT - STATUS_HEIGHT,
+                width - NAV_WIDTH - LAYERS_WIDTH - INSPECTOR_WIDTH - BORDERS,
+                height,
             ],
             fitted: false,
             scene: None,
@@ -146,12 +159,36 @@ impl Editor {
             camera_zoom: Live::new(1.0),
             tree: layers::empty(),
             inspector: Inspector::default(),
-            kit: Kit::neutral(true),
+            chrome: Chrome::default(),
+            theme: Theme::default(),
+            dark: Cell::new(false),
+            kits: [theme::kit(false), theme::kit(true)],
+            menu_kit: theme::kit(true),
         };
         if let Some(path) = path {
             editor.open(path);
         }
         editor
+    }
+
+    /// The kit in the colors the window was last drawn in.
+    fn kit(&self) -> &Kit {
+        &self.kits[usize::from(self.dark.get())]
+    }
+
+    fn tokens(&self) -> Tokens {
+        Tokens::new(self.dark.get())
+    }
+
+    fn rename(&mut self, id: u32, name: &str) {
+        if name.is_empty() {
+            return;
+        }
+        self.history.seal();
+        if self.record(id, &Property::Name(name.to_owned())) {
+            self.refresh(id);
+        }
+        self.history.seal();
     }
 
     fn open(&mut self, path: &Path) {
@@ -453,63 +490,6 @@ impl Editor {
         });
     }
 
-    /// The window's keys that nothing focused has taken.
-    pub fn key_down(&mut self, event: &KeyEvent, tx: &mut Tx) -> bool {
-        // A field being typed in keeps everything but shortcuts, and a question its answer.
-        if self.leaving.is_some() || tx.text_focused() && !matches!(event.key, Key::Command(_)) {
-            return false;
-        }
-        // A field keeps the clipboard for its text, and the brackets.
-        if tx.text_focused() && matches!(event.key, Key::Command('c' | 'x' | 'v' | '[' | ']')) {
-            return false;
-        }
-        if self.arrange_key(event, tx) || self.restack_key(event) {
-            return true;
-        }
-        match &event.key {
-            Key::Command('c') => {
-                self.copy();
-            }
-            Key::Command('x') => self.cut(tx),
-            Key::Command('v') => self.paste(tx),
-            Key::Command('o') => Self::pick_file(tx),
-            Key::Command('s' | 'S') if event.mods.shift => self.save_as(tx),
-            Key::Command('s') => self.save(),
-            Key::Command('z' | 'Z') if event.mods.shift => self.travel(History::redo, tx),
-            Key::Command('d') => self.duplicate(tx),
-            Key::Command('g' | 'G') if event.mods.shift => self.ungroup(tx),
-            Key::Command('g') => self.group(tx),
-            Key::Command('y') => self.travel(History::redo, tx),
-            Key::Command('z') => self.travel(History::undo, tx),
-            Key::Command('=' | '+') => self.zoom_about_center(ZOOM_STEP),
-            Key::Command('-') => self.zoom_about_center(1.0 / ZOOM_STEP),
-            Key::Command('0') => self.zoom_to_actual_size(),
-            Key::Text(key) if key == " " => self.space = true,
-            Key::Text(key) if event.mods.shift && (key == "1" || key == "!") => self.fit(),
-            Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("a") => {
-                self.auto_layout(tx);
-            }
-            Key::PageDown => self.show_page(self.page + 1),
-            Key::PageUp => self.show_page(self.page.saturating_sub(1)),
-            Key::Delete | Key::Backspace => self.delete(tx),
-            Key::Enter => match self.selected() {
-                Some(id) => self.write(id, tx),
-                None => return false,
-            },
-            Key::Escape if self.tool.is_some() => self.pick_tool(None),
-            Key::Escape => {
-                self.tree.clear_selection();
-                self.select(None);
-            }
-            Key::Text(key) => match create::tool_of(key) {
-                Some(tool) => self.pick_tool(tool),
-                None => return false,
-            },
-            _ => return self.arrow_key(event, tx),
-        }
-        true
-    }
-
     /// Starts fetching the fonts the document names that this machine does not have, cached
     /// under `cache`, calling `waker` as they arrive.
     pub fn connect(&mut self, cache: Option<PathBuf>, download: bool, waker: Waker) {
@@ -528,14 +508,6 @@ impl Editor {
         }
         arrived
     }
-
-    pub fn key_up(&mut self, event: &KeyEvent, _: &mut Tx) -> bool {
-        let released = matches!(&event.key, Key::Text(key) if key == " ");
-        if released {
-            self.space = false;
-        }
-        released
-    }
 }
 
 fn fig_files() -> Vec<(String, Vec<String>)> {
@@ -551,12 +523,12 @@ fn ids(layer: &Layer, out: &mut HashSet<u32>) {
 
 pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
     let (width, height) = cx.window_size();
-    let border = editor.kit.c.border_weak;
-    let rule = || el().w_full().h(1.0).fill(border);
+    editor.dark.set(editor.theme.dark(cx.system_dark()));
+    let t = editor.tokens();
     let mut overlays = Vec::new();
     let window = col()
         .size(width, height)
-        .fill(editor.kit.c.bg_base)
+        .fill(t.panel)
         // Each press begins another step of the history, and so does committing a field.
         .on_any_press(|editor: &mut Editor, _, _, _| editor.history.seal())
         .on_key_preview(|editor: &mut Editor, event, tx| {
@@ -591,21 +563,19 @@ pub fn view(editor: &Editor, cx: &mut Cx<Editor>) -> El {
                 editor.request_open(path.clone());
             }
         })
-        .child(editor.toolbar())
-        .child(rule())
         .child(
             row()
                 .w_full()
                 .grow(1.0)
                 .min_h(0.0)
-                .child(layers::panel(editor))
-                .child(el().w(1.0).h_full().fill(border))
-                .child(editor.canvas())
-                .child(el().w(1.0).h_full().fill(border))
-                .child(inspector::panel(editor, &mut overlays)),
+                .child(editor.nav(&mut overlays))
+                .child(upright(t.border))
+                .child(editor.sidebar(&mut overlays))
+                .child(upright(t.border))
+                .child(editor.stage(&mut overlays))
+                .child(upright(t.border))
+                .child(editor.right_sidebar(&mut overlays)),
         )
-        .child(rule())
-        .child(editor.status())
         .children(leave::dialog(editor));
     root(window, overlays)
 }

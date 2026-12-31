@@ -1,26 +1,25 @@
-//! A frame's auto layout: added by `Shift+A` or the properties panel, and set there.
+//! A frame's auto layout: added by `Shift+A` or the `Layout` section, and set there.
 
 use open_pencil_native_model::{
     document::Layer,
     history::Property,
     layout::{Across, Direction, Justify, Stack},
 };
-use rune::{El, Tx, canvas, col, el, row};
-use rune_kit_core::{
-    Checkbox, IconButton, IconButtonVariant, NumberField, NumberFieldState, SegmentedControl,
-};
+use rune::{El, Icon, Tx, col, el, row};
+use rune_kit_core::{NumberField, NumberFieldState};
 
 use super::{
     Editor,
-    corners::picture,
-    inspector::{CONTENT, button, heading, label, number},
+    chrome::icon_button,
+    icons,
+    inspector::{CONTENT, HALF, ICON_ROOM, icon_segments, iconed, label, number, pair, pair_with},
     layers,
 };
 use crate::scene::TextMeasure;
 
-const BUTTON: f32 = 26.0;
-/// The side of its picture, the one the corners' button has.
-const PICTURE: f32 = 14.0;
+/// The names of the alignment grid's lines: down, then across.
+const DOWN: [&str; 3] = ["top", "middle", "bottom"];
+const ALONG: [&str; 3] = ["left", "center", "right"];
 
 const DIRECTIONS: [Direction; 2] = [Direction::Horizontal, Direction::Vertical];
 const JUSTIFIES: [Justify; 4] = [
@@ -195,9 +194,9 @@ impl Editor {
     fn room_field(&self, room: Room) -> NumberField {
         let at = room.at();
         let (prefix, name) = match room {
-            Room::Gap => ("Gap", "Gap"),
-            Room::Across => ("Pad X", "Horizontal padding"),
-            Room::Down => ("Pad Y", "Vertical padding"),
+            Room::Gap => (ICON_ROOM, "Gap"),
+            Room::Across => (ICON_ROOM, "Horizontal padding"),
+            Room::Down => (ICON_ROOM, "Vertical padding"),
             Room::Side(side) => SIDES[side],
         };
         let field = number(prefix, &self.inspector.stack.rooms[at])
@@ -229,132 +228,163 @@ impl Editor {
     }
 
     fn room(&self, room: Room, key: &str) -> El {
-        self.room_field(room).build(&self.kit).key(key)
+        self.room_field(room).build(self.kit()).key(key)
     }
 
-    fn stack_settings(&self, stack: &Stack) -> El {
-        let kit = &self.kit;
-        let segments = |key: &str, name: &str, labels: &[&str], at: Option<usize>| {
-            SegmentedControl::new(labels, at)
-                .label(name)
-                .width(Some(CONTENT))
-                .key(key)
-        };
-        let direction = segments(
+    fn room_icon(&self, room: Room, key: &str, glyph: &'static Icon) -> El {
+        iconed(self, self.room(room, key), glyph)
+    }
+
+    /// Where the children gather: a press on one of nine places.
+    fn alignment_grid(&self, stack: &Stack) -> El {
+        let t = self.tokens();
+        let across = stack.direction == Direction::Horizontal;
+        let main = JUSTIFIES.iter().position(|&of| of == stack.justify);
+        let cross = ALIGNS.iter().position(|&of| of == stack.align);
+        let spaced = stack.justify == Justify::Between;
+        let mut grid = col()
+            .key("stack-grid")
+            .w(HALF)
+            .h(56.0)
+            .px(4.0)
+            .py(4.0)
+            .radius(5.0)
+            .fill(t.field)
+            .label("Alignment");
+        for (down, row_name) in DOWN.iter().enumerate() {
+            let mut line = row().w_full().grow(1.0);
+            for (along, column_name) in ALONG.iter().enumerate() {
+                let (justify, align) = if across { (along, down) } else { (down, along) };
+                let on = cross == Some(align) && (spaced || main == Some(justify));
+                let dot = if on {
+                    el().size(8.0, 8.0).radius(2.0).fill(t.brand)
+                } else {
+                    el().size(2.0, 2.0).radius(1.0).fill(t.faint)
+                };
+                let name = format!("Align {row_name} {column_name} inside");
+                line = line.child(
+                    row()
+                        .key(name.clone())
+                        .grow(1.0)
+                        .h_full()
+                        .center()
+                        .label(name)
+                        .hover(t.hover)
+                        .on_press(move |editor: &mut Self| {
+                            editor.choose_stack(|stack| {
+                                stack.align = ALIGNS[align];
+                                // A gap that is whatever room there is stays so.
+                                if stack.justify != Justify::Between {
+                                    stack.justify = JUSTIFIES[justify];
+                                }
+                            });
+                        })
+                        .child(dot),
+                );
+            }
+            grid = grid.child(line);
+        }
+        grid
+    }
+
+    fn stack_settings(&self, stack: &Stack) -> Vec<El> {
+        let direction = icon_segments(
+            self,
             "stack-direction",
             "Direction",
-            &["Horizontal", "Vertical"],
+            &[
+                (&icons::FLOW_RIGHT, "Horizontal"),
+                (&icons::FLOW_DOWN, "Vertical"),
+            ],
             DIRECTIONS.iter().position(|&of| of == stack.direction),
-        )
-        .on_pick(|editor: &mut Self, at, _| {
-            editor.choose_stack(|stack| {
-                stack.direction = DIRECTIONS[at];
-                // Only a row wraps.
-                stack.wrap &= at == 0;
+            CONTENT,
+            |editor, at| {
+                editor.choose_stack(|stack| {
+                    stack.direction = DIRECTIONS[at];
+                    // Only a row wraps.
+                    stack.wrap &= at == 0;
+                });
+            },
+        );
+        let flow = if stack.direction == Direction::Horizontal {
+            let wrap = stack.wrap;
+            let toggle = icon_button(self, &icons::WRAP, "Wrap", wrap)
+                .key("wrap")
+                .on_press(move |editor: &mut Self| {
+                    editor.choose_stack(|stack| stack.wrap = !wrap);
+                });
+            pair_with(direction, toggle)
+        } else {
+            direction
+        };
+        let spaced = stack.justify == Justify::Between;
+        let between = icon_button(self, &icons::GAP, "Space between", spaced)
+            .key("stack-between")
+            .on_press(move |editor: &mut Self| {
+                editor.choose_stack(|stack| {
+                    stack.justify = if spaced {
+                        Justify::Start
+                    } else {
+                        Justify::Between
+                    };
+                });
             });
-        });
-        let justify = segments(
-            "stack-justify",
-            "Alignment along",
-            // `Auto`, as Figma calls a gap that is whatever room there is.
-            &["Start", "Mid", "End", "Auto"],
-            JUSTIFIES.iter().position(|&of| of == stack.justify),
-        )
-        .on_pick(|editor: &mut Self, at, _| {
-            editor.choose_stack(|stack| stack.justify = JUSTIFIES[at]);
-        });
-        let align = segments(
-            "stack-align",
-            "Alignment across",
-            &["Start", "Center", "End"],
-            ALIGNS.iter().position(|&of| of == stack.align),
-        )
-        .on_pick(|editor: &mut Self, at, _| {
-            editor.choose_stack(|stack| stack.align = ALIGNS[at]);
-        });
+        let gap = col()
+            .gap(8.0)
+            .child(self.room_icon(Room::Gap, "stack-gap", &icons::GAP))
+            .child(label(if spaced { "Gap: Auto" } else { "Gap" }, self));
+        let placed = row()
+            .gap(8.0)
+            .child(self.alignment_grid(stack))
+            .child(gap)
+            .child(between);
         let independent = self.inspector.stack.independent;
-        let sides = IconButton::from_el_with(|color| canvas(picture(color)).size(PICTURE, PICTURE))
-            .variant(IconButtonVariant::Ghost)
-            .label("Each side of the padding")
-            .help("Each side of the padding")
-            .side(BUTTON)
-            .pressed(independent)
+        let sides = icon_button(self, &icons::SIDES, "Each side of the padding", independent)
+            .key("stack-sides")
             .on_press(|editor: &mut Self| {
                 let independent = &mut editor.inspector.stack.independent;
                 *independent = !*independent;
             });
-        let mut settings = col()
-            .key("stack-settings")
-            .gap(6.0)
-            .child(direction.build(kit))
-            .child(
-                row()
-                    .gap(8.0)
-                    .center_y()
-                    .child(self.room(Room::Gap, "stack-gap"))
-                    .child(sides.build(kit).key("stack-sides")),
-            );
+        let mut settings = vec![flow, placed];
         if independent {
-            for [first, second] in [[0, 1], [3, 2]] {
-                settings = settings.child(
-                    row()
-                        .gap(8.0)
-                        .child(self.room(Room::Side(first), SIDES[first].0))
-                        .child(self.room(Room::Side(second), SIDES[second].0)),
-                );
-            }
+            let [top, right, bottom, left] =
+                [0, 1, 2, 3].map(|side| self.room(Room::Side(side), SIDES[side].0));
+            settings.push(pair(top, right, Some(sides)));
+            settings.push(pair(left, bottom, None));
         } else {
-            settings = settings.child(
-                row()
-                    .gap(8.0)
-                    .child(self.room(Room::Across, "stack-pad-x"))
-                    .child(self.room(Room::Down, "stack-pad-y")),
-            );
-        }
-        settings = settings
-            .child(label("Along", kit))
-            .child(justify.build(kit))
-            .child(label("Across", kit))
-            .child(align.build(kit));
-        if stack.direction == Direction::Horizontal {
-            let wrap = stack.wrap;
-            settings = settings.child(
-                Checkbox::new(wrap)
-                    .label("Wrap")
-                    .on_toggle(move |editor: &mut Self| {
-                        editor.choose_stack(|stack| stack.wrap = !wrap);
-                    })
-                    .build(kit)
-                    .key("wrap"),
-            );
+            settings.push(pair(
+                self.room_icon(Room::Across, "stack-pad-x", &icons::PADDING_H),
+                self.room_icon(Room::Down, "stack-pad-y", &icons::PADDING_V),
+                Some(sides),
+            ));
         }
         settings
     }
 
-    /// The auto layout section of a frame added to the panel.
-    pub(super) fn stack_rows(&self, layer: &Layer, panel: El) -> El {
-        let kit = &self.kit;
-        if self.stackable().is_none_or(|frame| frame.id != layer.id) {
-            return panel;
+    /// The button of the `Layout` header that adds auto layout to the frame, or removes it.
+    pub(super) fn stack_toggle(&self, layer: &Layer) -> Option<El> {
+        self.stackable().filter(|frame| frame.id == layer.id)?;
+        Some(if layer.stack.is_none() {
+            icon_button(self, &icons::AUTO_LAYOUT, "Add auto layout", false)
+                .on_press(|editor: &mut Self, tx: &mut Tx| editor.auto_layout(tx))
+        } else {
+            icon_button(self, &icons::AUTO_LAYOUT, "Remove auto layout", true)
+                .on_press(|editor: &mut Self| editor.remove_stack())
+        })
+    }
+
+    /// The settings of the selected frame's auto layout, where it has one.
+    pub(super) fn stack_body(&self, layer: &Layer) -> Vec<El> {
+        let stack = self
+            .stackable()
+            .filter(|frame| frame.id == layer.id)
+            .and_then(|frame| frame.stack.as_deref());
+        match stack {
+            None => Vec::new(),
+            Some(stack) if stack.direction == Direction::Grid => {
+                vec![label("A grid's columns and rows stay as they are.", self)]
+            }
+            Some(stack) => self.stack_settings(stack),
         }
-        let header = row()
-            .key("auto-layout")
-            .w_full()
-            .center_y()
-            .pt(8.0)
-            .child(heading("Auto layout", kit).pt(0.0))
-            .child(el().grow(1.0));
-        let Some(stack) = &layer.stack else {
-            let add = button("+", "Add auto layout".to_owned(), kit)
-                .on_press(|editor: &mut Self, tx: &mut Tx| editor.auto_layout(tx));
-            return panel.child(header.child(add));
-        };
-        let remove = button("\u{2212}", "Remove auto layout".to_owned(), kit)
-            .on_press(|editor: &mut Self| editor.remove_stack());
-        let panel = panel.child(header.child(remove));
-        if stack.direction == Direction::Grid {
-            return panel.child(label("A grid's columns and rows stay as they are.", kit));
-        }
-        panel.child(self.stack_settings(stack))
     }
 }

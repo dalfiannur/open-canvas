@@ -75,7 +75,7 @@ impl Editor {
 
 /// The question, over the window while something waits for its answer.
 pub(super) fn dialog(editor: &Editor) -> Vec<El> {
-    let kit = &editor.kit;
+    let kit = editor.kit();
     let button = |label: &str, variant| Button::new(label).variant(variant);
     let answers = row()
         .w_full()

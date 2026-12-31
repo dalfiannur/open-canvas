@@ -19,6 +19,14 @@ fn turn(layer: &Layer) -> f64 {
     layer.transform.b.atan2(layer.transform.a).to_degrees()
 }
 
+/// Picks a shape tool from the toolbar's menu of them.
+fn pick_shape(rt: &mut Runtime<Editor>, name: &str) {
+    rt.click("Shape tools");
+    settle(rt);
+    rt.click(name);
+    settle(rt);
+}
+
 #[test]
 fn a_line_is_drawn_from_end_to_end_and_taken_hold_of_on_its_stroke() {
     let mut rt = opened();
@@ -71,8 +79,7 @@ fn shift_holds_a_line_to_an_eighth_of_a_turn_and_a_handle_lengthens_it() {
 #[test]
 fn a_polygon_and_a_star_are_made_from_the_toolbar_and_recounted() {
     let mut rt = opened();
-    rt.click("tool-Polygon");
-    settle(&mut rt);
+    pick_shape(&mut rt, "Polygon");
     let at = clear(&rt, 40.0, 30.0);
     click(&mut rt, at);
     assert_eq!(chosen(&rt).regular, Some(Regular::Polygon { sides: 3 }));
@@ -81,8 +88,7 @@ fn a_polygon_and_a_star_are_made_from_the_toolbar_and_recounted() {
     // Six corners, and back.
     assert_eq!(chosen(&rt).outlines[0].commands.len(), 7);
 
-    rt.click("tool-Star");
-    settle(&mut rt);
+    pick_shape(&mut rt, "Star");
     let at = clear(&rt, 300.0, 30.0);
     click(&mut rt, at);
     let star = rt.state.selected().unwrap();

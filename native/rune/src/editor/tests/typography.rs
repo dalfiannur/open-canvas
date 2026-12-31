@@ -86,8 +86,8 @@ fn a_family_is_found_by_typing_its_name() {
 fn alignment_line_height_and_spacing_are_set() {
     let (mut rt, id) = with_a_text();
     // The last of the three, along and then down.
-    pick(&mut rt, "text-align", 80.0);
-    pick(&mut rt, "text-vertical", 80.0);
+    pick(&mut rt, "text-align", 30.0);
+    pick(&mut rt, "text-vertical", 30.0);
     let set = text(&rt, id);
     assert_eq!(set.align, Align::Right);
     assert_eq!(set.vertical_align, VerticalAlign::Bottom);

@@ -50,8 +50,8 @@ fn leaving_the_canvas_takes_the_outline_away() {
     point_at(&mut rt, at);
     assert_ne!(rt.state.hover_outline.get(), Shape::new());
 
-    // Onto the toolbar above the canvas.
-    point_at(&mut rt, [at[0], 10.0]);
+    // Onto the sidebar beside the canvas.
+    point_at(&mut rt, [100.0, at[1]]);
     assert_eq!(rt.state.hovered, None);
     assert_eq!(rt.state.hover_outline.get(), Shape::new());
 }

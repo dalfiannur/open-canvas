@@ -1,16 +1,19 @@
-//! The shadows and blurs of the selected layer: added, removed, and set in the properties panel.
+//! The `Effects` section: the selected layer's shadows and blurs, added, removed, and set in a
+//! popover beside the panel.
 
 use open_pencil_native_model::{
     document::Layer,
     history::Property,
     paint::{Effect, Rgba, Shadow},
 };
-use rune::{El, col, el, row};
+use rune::{El, col, icon, row};
 use rune_kit_core::{NumberField, NumberFieldState, SegmentedControl};
 
 use super::{
     Editor,
-    inspector::{CONTENT, Picked, button, heading, label, number},
+    chrome::{icon_button, words},
+    icons,
+    inspector::{CONTENT, Picked, WIDE, number, pair, section},
 };
 
 /// The effect a `+` adds, as Figma's: a soft shadow just below the layer.
@@ -225,68 +228,88 @@ impl Editor {
         let labels = KINDS.map(|(short, _)| short);
         let kinds = SegmentedControl::new(&labels, Some(kind(effect)))
             .label("Effect kind")
-            .width(Some(CONTENT))
+            .width(Some(WIDE))
             .on_pick(move |editor: &mut Self, picked, _| editor.set_effect_kind(index, picked));
         let field = |measure: Measure, key: &str| {
-            self.effect_field(index, measure).build(&self.kit).key(key)
+            self.effect_field(index, measure).build(self.kit()).key(key)
         };
         let mut settings = col()
             .key(format!("effect-settings-{index}"))
             .gap(6.0)
-            .child(kinds.build(&self.kit).key("effect-kind"));
+            .child(kinds.build(self.kit()).key("effect-kind"));
         if shadow_of(effect).is_none() {
             return settings.child(field(Measure::Blur, "effect-blur"));
         }
         settings = settings
-            .child(
-                row()
-                    .gap(8.0)
-                    .child(field(Measure::X, "effect-x"))
-                    .child(field(Measure::Y, "effect-y")),
-            )
-            .child(
-                row()
-                    .gap(8.0)
-                    .child(field(Measure::Blur, "effect-blur"))
-                    .child(field(Measure::Spread, "effect-spread")),
-            );
+            .child(pair(
+                field(Measure::X, "effect-x"),
+                field(Measure::Y, "effect-y"),
+                None,
+            ))
+            .child(pair(
+                field(Measure::Blur, "effect-blur"),
+                field(Measure::Spread, "effect-spread"),
+                None,
+            ));
         self.color_picker("Shadow", settings)
     }
 
-    /// The effects of `layer` added to the panel, the bottom one first.
-    pub(super) fn effect_rows(&self, layer: &Layer, mut panel: El) -> El {
-        let kit = &self.kit;
-        panel = panel.child(
-            row()
-                .key("effects")
-                .w_full()
-                .center_y()
-                .pt(8.0)
-                .child(heading("Effects", kit).pt(0.0))
-                .child(el().grow(1.0))
-                .child(
-                    button("+", "Add Effect".to_owned(), kit)
-                        .on_press(|editor: &mut Self| editor.add_effect()),
-                ),
-        );
+    /// The `Effects` section of `layer`, the bottom effect first.
+    pub(super) fn effect_section(&self, layer: &Layer, overlays: &mut Vec<El>) -> El {
+        let t = self.tokens();
+        let styles = self.dummy(&icons::STYLES, "Effect styles", "Styles");
+        let add = icon_button(self, &icons::PLUS, "Add Effect", false)
+            .on_press(|editor: &mut Self| editor.add_effect());
+        let mut body = Vec::new();
         for (index, &effect) in layer.effects.iter().enumerate() {
             let named = KINDS[kind(effect)].1;
+            let opened = self.inspector.effects.open == Some(index);
             let open = row()
                 .key(format!("effect-{index}"))
-                .grow(1.0)
+                .w(CONTENT - 24.0)
                 .h(24.0)
+                .px(4.0)
+                .gap(8.0)
+                .radius(5.0)
                 .center_y()
+                .fill(if opened { t.toggled } else { t.field })
                 .label(format!("{named} settings"))
                 .on_press(move |editor: &mut Self| editor.toggle_effect(index))
-                .child(label(named, kit));
-            let remove = button("\u{2212}", format!("Remove Effect {index}"), kit)
-                .on_press(move |editor: &mut Self| editor.remove_effect(index));
-            let entry = row().key(format!("effect-row-{index}")).w_full().center_y();
-            panel = panel.child(entry.child(open).child(remove));
-            if self.inspector.effects.open == Some(index) {
-                panel = panel.child(self.effect_settings(index, effect));
+                .child(icon(&icons::STYLES, 16.0).color(t.muted))
+                .child(words(named, t.text))
+                .child(rune::el().grow(1.0))
+                .child(icon(&icons::CHEVRON, 14.0).color(t.muted));
+            let eye = icon_button(self, &icons::EYE, &format!("Hide Effect {index}"), false)
+                .on_press(|editor: &mut Self| editor.soon("Hiding an effect"));
+            let remove = icon_button(
+                self,
+                &icons::MINUS,
+                &format!("Remove Effect {index}"),
+                false,
+            )
+            .on_press(move |editor: &mut Self| editor.remove_effect(index));
+            body.push(
+                row()
+                    .key(format!("effect-row-{index}"))
+                    .center_y()
+                    .child(open)
+                    .child(eye)
+                    .child(remove),
+            );
+            if opened {
+                let settings = col().w_full().child(self.effect_settings(index, effect));
+                self.floating(
+                    "effect-popover",
+                    format!("effect-{index}"),
+                    settings,
+                    |editor| {
+                        editor.inspector.effects.open = None;
+                        editor.inspector.picker = None;
+                    },
+                    overlays,
+                );
             }
         }
-        panel
+        section(self, "Effects", vec![styles, add], body)
     }
 }

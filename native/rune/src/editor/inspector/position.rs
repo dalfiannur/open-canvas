@@ -1,0 +1,103 @@
+//! The `Position` section: aligning, where the layer is, and how it is turned.
+
+use open_pencil_native_model::{document::Layer, history::Property, layout::flow_of};
+use rune::{El, row};
+
+use super::{HALF, ICON_ROOM, iconed, label, number, pair, pair_with, section};
+use crate::editor::{Editor, chrome::icon_button, icons};
+
+/// How far the layer is turned, in degrees, counterclockwise as Figma shows it.
+fn angle(layer: &Layer) -> f64 {
+    let turned = -layer.transform.b.atan2(layer.transform.a).to_degrees();
+    // Not `-0`.
+    turned + 0.0
+}
+
+impl Editor {
+    fn place_fields(&self, layer: &Layer) -> El {
+        let (kit, fields) = (self.kit(), &self.inspector);
+        // Inside an instance, the component says where a layer is.
+        let flowed = self
+            .current_page()
+            .zip(self.selected())
+            .is_some_and(|(page, id)| flow_of(page, id).is_some());
+        let placed = layer.in_instance || flowed;
+        let x = number("X", &fields.x)
+            .disabled(placed)
+            .on_edit(|editor: &mut Self| &mut editor.inspector.x)
+            .on_change(|editor: &mut Self, value| {
+                if let Some(value) = value {
+                    editor.edit(|layer| Property::Position([value, layer.transform.ty]));
+                }
+            });
+        let y = number("Y", &fields.y)
+            .disabled(placed)
+            .on_edit(|editor: &mut Self| &mut editor.inspector.y)
+            .on_change(|editor: &mut Self, value| {
+                if let Some(value) = value {
+                    editor.edit(|layer| Property::Position([layer.transform.tx, value]));
+                }
+            });
+        let beside = self
+            .absolute_toggle(layer)
+            .unwrap_or_else(|| self.dummy(&icons::CONSTRAINTS, "Constraints", "Constraints"));
+        pair(x.build(kit).key("x"), y.build(kit).key("y"), Some(beside))
+    }
+
+    fn turn_fields(&self, layer: &Layer) -> El {
+        let t = self.tokens();
+        let shown = format!("{ICON_ROOM}{:.0}\u{b0}", angle(layer));
+        let turn = row()
+            .key("rotation")
+            .w(HALF)
+            .h(24.0)
+            .px(6.0)
+            .radius(5.0)
+            .center_y()
+            .fill(t.field)
+            .label("Rotation")
+            .on_press(|editor: &mut Self| editor.soon("Rotating"))
+            .child(label(shown, self));
+        let turns = row().w(HALF).h(24.0).radius(5.0).fill(t.field).children(
+            [
+                (&icons::FLIP_H, "Flip horizontal", "Flipping"),
+                (&icons::FLIP_V, "Flip vertical", "Flipping"),
+                (&icons::ROTATE, "Rotate 90\u{b0}", "Rotating"),
+            ]
+            .map(|(glyph, name, what)| {
+                row()
+                    .grow(1.0)
+                    .center()
+                    .child(self.dummy(glyph, name, what))
+            }),
+        );
+        pair(iconed(self, turn, &icons::ANGLE), turns, None)
+    }
+
+    pub(super) fn position_section(&self, overlays: &mut Vec<El>) -> El {
+        let mut body = vec![pair_with(
+            self.arrange_bar(),
+            self.distribute_menu(overlays),
+        )];
+        if let Some(layer) = self.selected_layer() {
+            body.push(self.place_fields(layer));
+            body.push(self.turn_fields(layer));
+        }
+        section(self, "Position", Vec::new(), body)
+    }
+
+    /// The button that takes a layer out of its frame's auto layout, where it is in one.
+    fn absolute_toggle(&self, layer: &Layer) -> Option<El> {
+        if !self.stacked(layer) {
+            return None;
+        }
+        let absolute = layer.place.absolute;
+        Some(
+            icon_button(self, &icons::ABSOLUTE, "Absolute position", absolute)
+                .key("absolute")
+                .on_press(move |editor: &mut Self| {
+                    editor.place(|_| Property::Absolute(!absolute));
+                }),
+        )
+    }
+}

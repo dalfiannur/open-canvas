@@ -13,17 +13,12 @@ use rune::{
     canvas, canvas_live, el,
 };
 
+mod labels;
 mod press;
 
 use super::{Editor, create::Drawing, layers, resize::Grip};
 use crate::scene::{Scene, TextMeasure};
 
-const BACKGROUND: Color = Color {
-    r: 0.0123,
-    g: 0.0123,
-    b: 0.0123,
-    a: 1.0,
-};
 /// The selection's blue, `#0d99ff`, in linear light.
 pub(super) const SELECTION: Color = Color {
     r: 0.004,
@@ -533,7 +528,7 @@ impl Editor {
             .grow(1.0)
             .min_w(0.0)
             .h_full()
-            .fill(BACKGROUND)
+            .fill(self.tokens().canvas)
             .clip_rounded(0.0)
             .on_layout(Self::laid_out)
             .on_wheel(|editor: &mut Self, event, _| editor.wheel(event))
@@ -580,5 +575,7 @@ impl Editor {
             surface = surface.child(canvas(shape).size(width, height).absolute(0.0, 0.0));
         }
         surface
+            .children(self.frame_names())
+            .children(self.size_badge())
     }
 }

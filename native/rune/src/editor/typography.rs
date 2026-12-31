@@ -1,5 +1,5 @@
-//! A text's own style in the properties panel: its family and weight, its alignment, its line
-//! height, and its letter spacing.
+//! The `Typography` section: a text's own family, weight, size, line height, letter spacing, and
+//! alignment.
 
 use std::collections::BTreeSet;
 
@@ -8,12 +8,12 @@ use open_pencil_native_model::{
     history::Property,
     text::{AUTO, Align, Font, LineHeight, Look, Spacing, VerticalAlign, style_name, weights},
 };
-use rune::{El, col, row};
-use rune_kit_core::{Combobox, ComboboxOption, ComboboxState, NumberFieldState, SegmentedControl};
+use rune::{El, Icon, row};
+use rune_kit_core::{Combobox, ComboboxOption, ComboboxState, NumberFieldState};
 
 use super::{
-    Editor,
-    inspector::{CONTENT, number},
+    Editor, icons,
+    inspector::{HALF, ICON_ROOM, WIDE, icon_segments, iconed, label, number, pair, section},
 };
 
 const ALIGNS: [(&str, Align); 3] = [
@@ -21,10 +21,20 @@ const ALIGNS: [(&str, Align); 3] = [
     ("Center", Align::Center),
     ("Right", Align::Right),
 ];
+const ALIGN_ICONS: [(&Icon, &str); 3] = [
+    (&icons::TEXT_LEFT, "Left"),
+    (&icons::TEXT_CENTER, "Center"),
+    (&icons::TEXT_RIGHT, "Right"),
+];
 const VERTICALS: [(&str, VerticalAlign); 3] = [
     ("Top", VerticalAlign::Top),
     ("Middle", VerticalAlign::Center),
     ("Bottom", VerticalAlign::Bottom),
+];
+const VERTICAL_ICONS: [(&Icon, &str); 3] = [
+    (&icons::TEXT_TOP, "Top"),
+    (&icons::TEXT_MIDDLE, "Middle"),
+    (&icons::TEXT_BOTTOM, "Bottom"),
 ];
 
 #[derive(Default)]
@@ -115,7 +125,7 @@ impl Editor {
             }
             _ => "Auto".to_owned(),
         };
-        number("Line", &self.inspector.typography.line)
+        let field = number(ICON_ROOM, &self.inspector.typography.line)
             .label("Line height")
             .placeholder(unset)
             .min(0.0)
@@ -133,16 +143,15 @@ impl Editor {
                     editor.restyle(true, |look| look.line_height = Some(line));
                 }
             })
-            .build(&self.kit)
-            .key("line-height")
+            .build(self.kit())
+            .key("line-height");
+        iconed(self, field, &icons::LINE_HEIGHT)
     }
 
-    /// The text's font, alignment, and spacing added to the panel.
-    pub(super) fn type_rows(&self, layer: &Layer, panel: El, overlays: &mut Vec<El>) -> El {
-        let Some(text) = &layer.text else {
-            return panel;
-        };
-        let (kit, fields) = (&self.kit, &self.inspector.typography);
+    /// The `Typography` section, for a text.
+    pub(super) fn type_section(&self, layer: &Layer, overlays: &mut Vec<El>) -> Option<El> {
+        let text = layer.text.as_ref()?;
+        let (kit, fields) = (self.kit(), &self.inspector.typography);
         let family = if text.font.family.is_empty() {
             "Inter"
         } else {
@@ -163,7 +172,7 @@ impl Editor {
         .label("Font")
         .current(Some(family))
         .current_label(Some(family))
-        .width(CONTENT)
+        .width(WIDE)
         .on_choose(|editor: &mut Self, chosen, _| {
             let family = chosen.to_owned();
             editor.restyle(true, |look| {
@@ -196,7 +205,7 @@ impl Editor {
             })
             .label("Style")
             .current(Some(&now))
-            .width(CONTENT)
+            .width(HALF)
             .on_choose(|editor: &mut Self, chosen, _| {
                 let italic = chosen.ends_with('i');
                 let Ok(weight) = chosen.trim_end_matches('i').parse::<f32>() else {
@@ -213,33 +222,21 @@ impl Editor {
             })
             .build(kit, overlays);
 
-        let labels = ALIGNS.map(|(name, _)| name);
-        let align = SegmentedControl::new(
-            &labels,
-            ALIGNS.iter().position(|&(_, align)| align == text.align),
-        )
-        .label("Text alignment")
-        .width(Some(CONTENT))
-        .key("text-align")
-        .on_pick(|editor: &mut Self, at, _| {
-            editor.restyle(true, |look| look.align = ALIGNS[at].1);
-        });
-        let labels = VERTICALS.map(|(name, _)| name);
-        let vertical = SegmentedControl::new(
-            &labels,
-            VERTICALS
-                .iter()
-                .position(|&(_, align)| align == text.vertical_align),
-        )
-        .label("Vertical alignment")
-        .width(Some(CONTENT))
-        .key("text-vertical")
-        .on_pick(|editor: &mut Self, at, _| {
-            editor.restyle(true, |look| look.vertical_align = VERTICALS[at].1);
-        });
+        let size = number("Size", &self.inspector.size)
+            .label("Font size")
+            .min(1.0)
+            .on_edit(|editor: &mut Self| &mut editor.inspector.size)
+            .on_change(|editor: &mut Self, value| {
+                if let Some(value) = value {
+                    #[expect(clippy::cast_possible_truncation, reason = "a size is small")]
+                    editor.edit(|_| Property::FontSize(value as f32));
+                }
+            })
+            .build(kit)
+            .key("size");
         // In the unit the layer states it in, which a typed value keeps.
         let percent = matches!(text.letter_spacing, Spacing::Percent(_));
-        let spacing = number("Spacing", &fields.spacing)
+        let spacing = number(ICON_ROOM, &fields.spacing)
             .label("Letter spacing")
             .suffix(if percent { "%" } else { "" })
             .on_edit(|editor: &mut Self| &mut editor.inspector.typography.spacing)
@@ -254,22 +251,46 @@ impl Editor {
                         };
                     });
                 }
-            });
-
-        panel.child(
-            col()
-                .key("typography")
-                .gap(6.0)
-                .child(family_picker)
-                .child(style_picker)
-                .child(
-                    row()
-                        .gap(8.0)
-                        .child(self.line_field(text.line_height))
-                        .child(spacing.build(kit).key("letter-spacing")),
-                )
-                .child(align.build(kit))
-                .child(vertical.build(kit)),
-        )
+            })
+            .build(kit)
+            .key("letter-spacing");
+        let align = icon_segments(
+            self,
+            "text-align",
+            "Text alignment",
+            &ALIGN_ICONS,
+            ALIGNS.iter().position(|&(_, align)| align == text.align),
+            HALF,
+            |editor, at| editor.restyle(true, |look| look.align = ALIGNS[at].1),
+        );
+        let vertical = icon_segments(
+            self,
+            "text-vertical",
+            "Vertical alignment",
+            &VERTICAL_ICONS,
+            VERTICALS
+                .iter()
+                .position(|&(_, align)| align == text.vertical_align),
+            HALF,
+            |editor, at| editor.restyle(true, |look| look.vertical_align = VERTICALS[at].1),
+        );
+        let settings = self.dummy(&icons::SIDES, "Type settings", "Type settings");
+        let named = row()
+            .gap(8.0)
+            .child(label("Line height", self).w(HALF))
+            .child(label("Letter spacing", self).w(HALF));
+        let body = vec![
+            family_picker,
+            pair(style_picker, size, None),
+            named,
+            pair(
+                self.line_field(text.line_height),
+                iconed(self, spacing, &icons::LETTER_SPACING),
+                None,
+            ),
+            pair(align, vertical, Some(settings)),
+        ];
+        let styles = self.dummy(&icons::STYLES, "Text styles", "Styles");
+        Some(section(self, "Typography", vec![styles], body))
     }
 }

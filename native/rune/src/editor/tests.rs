@@ -193,6 +193,33 @@ fn enter(rt: &mut Runtime<Editor>, key: &str, value: &str) {
     press(rt, Key::Enter);
 }
 
+/// Renames a selected layer by a double press on its row of the tree.
+fn rename(rt: &mut Runtime<Editor>, id: u32, name: &str) {
+    let key = id.to_string();
+    // The row it is scrolled to springs into place.
+    rt.settle_all();
+    let elements = rt.elements();
+    let top = elements
+        .iter()
+        .find(|element| element.key.as_deref() == Some("layers"))
+        .unwrap()
+        .rect[1];
+    // The pages' rows are keyed by position, above the tree.
+    let [x, y, width, height] = elements
+        .iter()
+        .find(|element| element.key.as_deref() == Some(&key) && element.rect[1] >= top)
+        .unwrap()
+        .rect;
+    let at = [x + width / 2.0, y + height / 2.0];
+    click(rt, at);
+    click(rt, at);
+    shortcut(rt, 'a', false);
+    for character in name.chars() {
+        press(rt, Key::Text(character.to_string()));
+    }
+    press(rt, Key::Enter);
+}
+
 fn assert_near<const N: usize>(actual: [f64; N], expected: [f64; N]) {
     for (actual, expected) in actual.into_iter().zip(expected) {
         assert!((actual - expected).abs() < 1e-3, "{actual} != {expected}");
@@ -293,7 +320,7 @@ fn typed_fields_change_the_selected_layer() {
     assert_near(position(&rt.state, id), [120.0, position(&rt.state, id)[1]]);
 
     // A space typed into a field is its text, not the key that pans.
-    enter(&mut rt, "name", "Main title");
+    rename(&mut rt, id, "Main title");
     assert_eq!(layer(&rt.state, id).name, "Main title");
     assert!(!rt.state.space);
 }

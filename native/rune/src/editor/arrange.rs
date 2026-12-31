@@ -6,10 +6,16 @@ use open_pencil_native_model::{
     history::Property,
     restack::{Restack, restacked},
 };
-use rune::{Color, El, Key, KeyEvent, Shape, Tx, canvas, row};
-use rune_kit_core::{IconButton, IconButtonVariant};
+use rune::{El, Icon, Key, KeyEvent, Tx, icon, row};
+use rune_kit_core::Placement;
 
-use super::{Editor, canvas::free_to_move};
+use super::{
+    Editor,
+    canvas::free_to_move,
+    chrome::{Popup, icon_button, menu::Command},
+    icons,
+    inspector::{GAP, HALF},
+};
 
 /// Every arrangement, with what it is called and the key it takes with `Alt`, and `Shift` where
 /// it spaces.
@@ -24,56 +30,15 @@ const ARRANGEMENTS: [(Arrangement, &str, char); 8] = [
     (Arrangement::Distribute(1), "Distribute vertically", 'v'),
 ];
 
-/// The side of an arrangement's picture, in points.
-const PICTURE: f32 = 14.0;
-const BUTTON: f32 = 26.0;
-
-/// A layer guide and bars as the arrangement leaves them.
-fn picture(arrangement: Arrangement, color: Color) -> Shape {
-    let (axis, bars): (usize, &[[f32; 4]]) = match arrangement {
-        // Along the axis, then across it: a start and a length each.
-        Arrangement::Align(axis, Edge::Start) => (
-            axis,
-            &[
-                [1.0, 1.5, 0.0, PICTURE],
-                [3.0, 10.0, 2.0, 4.0],
-                [3.0, 6.0, 8.0, 4.0],
-            ],
-        ),
-        Arrangement::Align(axis, Edge::Middle) => (
-            axis,
-            &[
-                [6.25, 1.5, 0.0, PICTURE],
-                [2.0, 10.0, 2.0, 4.0],
-                [4.0, 6.0, 8.0, 4.0],
-            ],
-        ),
-        Arrangement::Align(axis, Edge::End) => (
-            axis,
-            &[
-                [11.5, 1.5, 0.0, PICTURE],
-                [1.0, 10.0, 2.0, 4.0],
-                [5.0, 6.0, 8.0, 4.0],
-            ],
-        ),
-        Arrangement::Distribute(axis) => (
-            axis,
-            &[
-                [1.0, 1.5, 0.0, PICTURE],
-                [11.5, 1.5, 0.0, PICTURE],
-                [5.0, 4.0, 3.0, 8.0],
-            ],
-        ),
-    };
-    bars.iter()
-        .fold(Shape::new(), |shape, &[from, length, across, thick]| {
-            let rect = if axis == 0 {
-                [from, across, length, thick]
-            } else {
-                [across, from, thick, length]
-            };
-            shape.rect(rect, color)
-        })
+fn picture(arrangement: Arrangement) -> &'static Icon {
+    match arrangement {
+        Arrangement::Align(0, Edge::Start) => &icons::ALIGN_LEFT,
+        Arrangement::Align(0, Edge::Middle) => &icons::ALIGN_CENTER,
+        Arrangement::Align(0, Edge::End) => &icons::ALIGN_RIGHT,
+        Arrangement::Align(_, Edge::Start) => &icons::ALIGN_TOP,
+        Arrangement::Align(_, Edge::Middle) => &icons::ALIGN_MIDDLE,
+        Arrangement::Align(..) | Arrangement::Distribute(_) => &icons::ALIGN_BOTTOM,
+    }
 }
 
 impl Editor {
@@ -104,7 +69,7 @@ impl Editor {
     }
 
     /// Moves the selected layers among their siblings, as one step of the history.
-    fn restack(&mut self, to: Restack) {
+    pub(super) fn restack(&mut self, to: Restack) {
         let Some(page) = self.current_page() else {
             return;
         };
@@ -170,7 +135,9 @@ impl Editor {
     }
 
     /// The row of arrangement buttons, greyed where the selection has too few layers for one.
+    /// Figma's two boxes of alignment buttons, and the menu that spaces the layers.
     pub(super) fn arrange_bar(&self) -> El {
+        let t = self.tokens();
         let selected = self.selection.len();
         // One alone aligns to what holds it, which a layer of the page does not have.
         let held = selected > 1
@@ -178,23 +145,67 @@ impl Editor {
                 .current_page()
                 .zip(self.selected())
                 .is_some_and(|(page, id)| page.parent_of(id).is_some());
-        ARRANGEMENTS
-            .iter()
-            .fold(row().w_full(), |bar, &(arrangement, name, key)| {
-                let (enabled, keys) = match arrangement {
-                    Arrangement::Align(..) => (held, "Alt"),
-                    Arrangement::Distribute(_) => (selected > 2, "Alt+Shift"),
-                };
-                let button = IconButton::from_el_with(move |color| {
-                    canvas(picture(arrangement, color)).size(PICTURE, PICTURE)
-                })
-                .variant(IconButtonVariant::Ghost)
+        let button = |(arrangement, name, key): (Arrangement, &'static str, char)| {
+            let glyph = picture(arrangement);
+            let mut button = row()
+                .key(name)
+                .grow(1.0)
+                .h_full()
+                .radius(5.0)
+                .center()
                 .label(name)
-                .help(format!("{name}  {keys}+{}", key.to_ascii_uppercase()))
-                .side(BUTTON)
-                .disabled(!enabled)
-                .on_press(move |editor: &mut Self| editor.arrange(arrangement));
-                bar.child(button.build(&self.kit).key(name))
-            })
+                .help(format!("{name}  Alt+{}", key.to_ascii_uppercase()))
+                .child(icon(glyph, 16.0).color(if held { t.text } else { t.faint }));
+            if held {
+                button = button
+                    .hover(t.hover)
+                    .on_press(move |editor: &mut Self| editor.arrange(arrangement));
+            }
+            button
+        };
+        let boxed = |of: &[(Arrangement, &'static str, char)]| {
+            row()
+                .w(HALF)
+                .h(24.0)
+                .radius(5.0)
+                .fill(t.field)
+                .children(of.iter().copied().map(button))
+        };
+        row()
+            .key("arrange")
+            .gap(GAP)
+            .child(boxed(&ARRANGEMENTS[..3]))
+            .child(boxed(&ARRANGEMENTS[3..6]))
+    }
+
+    /// The menu that spaces three or more selected layers evenly.
+    pub(super) fn distribute_menu(&self, overlays: &mut Vec<El>) -> El {
+        let more = icon_button(self, &icons::MORE, "Distribute", self.selection.len() > 2);
+        let items = [
+            (
+                (
+                    "Distribute horizontally",
+                    "Alt+Shift+H",
+                    Command::Arrange(Arrangement::Distribute(0)),
+                ),
+                None,
+            ),
+            (
+                (
+                    "Distribute vertically",
+                    "Alt+Shift+V",
+                    Command::Arrange(Arrangement::Distribute(1)),
+                ),
+                None,
+            ),
+            (("Tidy up", "", Command::Soon("Tidying up")), None),
+        ];
+        self.dropdown(
+            Popup::Distribute,
+            more,
+            &items,
+            Placement::BottomEnd,
+            overlays,
+        )
     }
 }

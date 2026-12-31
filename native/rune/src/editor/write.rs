@@ -94,9 +94,8 @@ impl Editor {
             return;
         };
         let characters = self.written.text.clone();
-        if self.record(id, &Property::Characters(characters.clone())) {
+        if self.record(id, &Property::Characters(characters)) {
             self.refresh(id);
-            self.inspector.characters = TextEdit::new(characters);
             self.inspect_geometry();
         }
     }

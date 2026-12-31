@@ -13,6 +13,32 @@ use crate::{
     text::Look,
 };
 
+/// What a layer that holds others is: a frame, a group, or a main component.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Role {
+    pub component: bool,
+    /// Sized to what it holds.
+    pub group: bool,
+}
+
+impl Role {
+    #[must_use]
+    pub fn of(layer: &Layer) -> Self {
+        Self {
+            component: layer.kind == "Symbol",
+            group: layer.fits_children,
+        }
+    }
+
+    /// Exchanges this role with the layer's.
+    fn swap(&mut self, layer: &mut Layer) {
+        let held = Self::of(layer);
+        layer.kind = if self.component { "Symbol" } else { "Frame" }.to_owned();
+        layer.fits_children = self.group;
+        *self = held;
+    }
+}
+
 /// One property of a layer, with a value for it. A paint is named by its position, and is a solid
 /// color.
 #[derive(Debug, Clone, PartialEq)]
@@ -25,6 +51,8 @@ pub enum Property {
     /// Where it sits and how it is turned or mirrored, whole. A save writes it as a position,
     /// which holds the whole transform.
     Transform(Affine),
+    /// Whether a frame or a group is a main component.
+    Component(Role),
     Size([f64; 2]),
     Radii([f32; 4]),
     Fill(usize, Rgba),
@@ -84,6 +112,7 @@ impl Property {
             Self::Opacity(_) => "opacity",
             Self::Position(_) => "position",
             Self::Transform(_) => "rotation",
+            Self::Component(_) => "component",
             Self::Size(_) => "size",
             Self::Radii(_) => "radius",
             Self::Fill(..)
@@ -128,6 +157,7 @@ impl Property {
                 swap(y, &mut layer.transform.ty);
             }
             Self::Transform(transform) => swap(transform, &mut layer.transform),
+            Self::Component(role) => role.swap(layer),
             Self::Size(size) => swap(size, &mut layer.size),
             Self::Bounds { position, size } => {
                 swap(&mut position[0], &mut layer.transform.tx);

@@ -1,13 +1,13 @@
 //! Copying layers and pasting them: what they are when copied, edits and all, to be added later
 //! wherever it is asked, whatever becomes of the layers they came from.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
-use open_pencil_fig::index::RecordFlags;
+use open_pencil_fig::index::{Index, RecordFlags, RecordId};
 
 use crate::{
     document::{Affine, Document, Layer, Page, read_layers},
-    duplicate::{free_cells, placed, take_ids},
+    duplicate::{free_cells, instance_at, placed, take_ids},
     history::History,
     layout::{Cell, Direction},
     remove::{Refusal, placed_by, records_of, records_under},
@@ -31,6 +31,8 @@ struct Clipped {
     /// The components it places, directly or through another.
     places: HashSet<u64>,
     component: bool,
+    /// Whether it is a variant of a component set, whose copy is another variant.
+    variant: bool,
 }
 
 impl Clip {
@@ -101,23 +103,16 @@ impl Document {
                 .iter()
                 .any(|&record| index.records[record].ty == index.ids.symbol);
             // Only those the file has: what names none, or one it never had, places nothing.
-            let mut places = HashSet::new();
-            let mut leaving = own;
-            while let Some(record) = leaving.pop() {
-                for placed in placed_by(index, record) {
-                    if let Some(found) = index.find(placed)
-                        && places.insert(placed)
-                    {
-                        leaving.extend(records_under(index, found));
-                    }
-                }
-            }
+            let places = places_of(index, own);
             layers.push(Clipped {
                 layer: layer.clone(),
                 world,
                 records: self.records(record),
                 places,
                 component,
+                variant: index
+                    .find(index.records[record].parent)
+                    .is_some_and(|set| index.records[set].flags.contains(RecordFlags::STATE_GROUP)),
             });
         }
         Ok(Clip { layers })
@@ -138,7 +133,7 @@ impl Document {
         history: &History,
     ) -> Result<Vec<Layer>, Refusal> {
         let failed = |error: &dyn std::fmt::Display| Refusal::Failed(error.to_string());
-        self.restore_file().map_err(|error| failed(&error))?;
+        self.ready_components().map_err(|error| failed(&error))?;
         let shown = self.pages.get(page).ok_or_else(missing_layer)?;
         self.takes(shown, clip, parent, history)?;
         let (record, turned, cells) = match parent {
@@ -169,10 +164,17 @@ impl Document {
         let mut guids = Vec::with_capacity(clip.len());
         for clipped in &clip.layers {
             top = order_between(&top);
-            guids.push(
-                self.add_copies(&clipped.records, holder, &top)
-                    .map_err(|error| failed(&error))?,
-            );
+            guids.push(if let Some(component) = self.instanced(clipped, history) {
+                let guid = self
+                    .add_instance_record(record, &top, component, [0.0, 0.0])
+                    .map_err(|error| failed(&error))?;
+                (HashMap::from([(clipped.layer.guid, guid)]), true)
+            } else {
+                let guids = self
+                    .add_copies(&clipped.records, holder, &top)
+                    .map_err(|error| failed(&error))?;
+                (guids, false)
+            });
         }
         let ids = self.pages[page]
             .ids_mut()
@@ -184,7 +186,7 @@ impl Document {
             .iter()
             .zip(guids)
             .enumerate()
-            .map(|(at, (clipped, guids))| {
+            .map(|(at, (clipped, (guids, instanced)))| {
                 let mut layer = clipped.layer.clone();
                 let mut world = clipped.world;
                 world.tx += shift[0];
@@ -201,11 +203,25 @@ impl Document {
                 let root = guids[&layer.guid];
                 read.iter()
                     .find_map(|read| placed(read, root))
-                    .and_then(|read| take_ids(&mut layer, read, &guids))
+                    .and_then(|read| {
+                        if instanced {
+                            layer = instance_at(read, &layer);
+                            return Some(());
+                        }
+                        take_ids(&mut layer, read, &guids)
+                    })
                     .ok_or(Refusal::Failed("the copy cannot be read back".into()))?;
                 Ok(layer)
             })
             .collect()
+    }
+
+    /// The component a paste of `clipped` is an instance of: the one copied, while the
+    /// document still has it. A component that was cut is pasted as itself.
+    fn instanced(&self, clipped: &Clipped, history: &History) -> Option<RecordId> {
+        (clipped.layer.kind == "Symbol" && !clipped.variant)
+            .then(|| self.placeable(clipped.layer.guid, history).ok())
+            .flatten()
     }
 
     /// Whether `parent` can take the layers of a clip.
@@ -243,7 +259,11 @@ impl Document {
             if clipped.layer.kind == "Section" && !in_section {
                 return Err(Refusal::SectionInFrame);
             }
-            if clipped.component && !holders.is_empty() {
+            let instanced = self.instanced(clipped, history).is_some();
+            if instanced && holders.contains(&clipped.layer.guid) {
+                return Err(Refusal::PlacesItself(name.clone()));
+            }
+            if clipped.component && !instanced && !holders.is_empty() {
                 return Err(Refusal::ComponentInComponent(name.clone()));
             }
             if clipped.places.iter().any(|placed| holders.contains(placed)) {
@@ -260,6 +280,23 @@ impl Document {
         }
         Ok(())
     }
+}
+
+/// The components these records place, those of the components they place among them: only
+/// those the file has, since what names none, or one it never had, places nothing.
+pub(crate) fn places_of(index: &Index, records: Vec<RecordId>) -> HashSet<u64> {
+    let mut places = HashSet::new();
+    let mut leaving = records;
+    while let Some(record) = leaving.pop() {
+        for placed in placed_by(index, record) {
+            if let Some(found) = index.find(placed)
+                && places.insert(placed)
+            {
+                leaving.extend(records_under(index, found));
+            }
+        }
+    }
+    places
 }
 
 fn missing_layer() -> Refusal {

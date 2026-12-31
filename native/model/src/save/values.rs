@@ -130,6 +130,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Cell(_)
         | Property::Bounds { .. }
         | Property::Transform(_)
+        | Property::Component(_)
         | Property::Removed(_)
         | Property::Moved(_)
         | Property::Paint(_)

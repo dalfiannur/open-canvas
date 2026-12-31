@@ -87,6 +87,20 @@ impl<'s> Fields<'s> {
         }
     }
 
+    /// Gives this message every field `other` sets but those of `except`.
+    pub(super) fn overlay(&mut self, other: &Self, except: &[&str]) {
+        let fields = &self.schema.definitions[self.definition].fields;
+        for (index, value) in &other.entries {
+            if except.contains(&fields[*index].name.as_str()) {
+                continue;
+            }
+            match self.entries.iter_mut().find(|(at, _)| at == index) {
+                Some(entry) => entry.1.clone_from(value),
+                None => self.entries.push((*index, value.clone())),
+            }
+        }
+    }
+
     /// The message a field holds, empty where the field is not set.
     pub(super) fn child(&self, name: &str) -> Result<Self> {
         let definition = self.type_of(name)?;

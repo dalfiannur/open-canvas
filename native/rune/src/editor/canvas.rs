@@ -16,7 +16,9 @@ use rune::{
 mod labels;
 mod press;
 
-use super::{Editor, create::Drawing, layers, resize::Grip, turning::Spin};
+use super::{
+    Editor, components::CarriedComponent, create::Drawing, layers, resize::Grip, turning::Spin,
+};
 use crate::scene::{Scene, TextMeasure};
 
 /// The selection's blue, `#0d99ff`, in linear light.
@@ -142,7 +144,7 @@ impl Editor {
     }
 
     /// Rasterizes paints again when the zoom crosses a power of two.
-    fn follow_zoom(&mut self) {
+    pub(super) fn follow_zoom(&mut self) {
         let wanted = f64::from(self.view.zoom)
             .log2()
             .ceil()
@@ -365,7 +367,10 @@ impl Editor {
             }
         }
         self.history.join(mark, true);
-        self.unsaved |= self.history.mark() > mark;
+        if self.history.mark() > mark {
+            self.unsaved = true;
+            self.follow = true;
+        }
         if self.history.followed() {
             self.rasters.clear();
         }
@@ -553,6 +558,12 @@ impl Editor {
             .on_drag(|editor: &mut Self, gesture, tx| {
                 let button = tx.button();
                 editor.drag(gesture, button, tx);
+            })
+            // A component dragged from the Assets panel.
+            .on_payload_drop(|editor: &mut Self, payload, point, tx| {
+                if let Some(&CarriedComponent(guid)) = payload.downcast_ref() {
+                    editor.place_component(guid, [point.x, point.y], false, tx);
+                }
             });
         if let Some(scene) = &self.scene {
             let zoom = self.view.zoom;

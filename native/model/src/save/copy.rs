@@ -7,15 +7,16 @@ use open_pencil_fig::index::{Index, RecordId};
 
 use super::{
     SaveError,
-    fields::{Fields, string},
+    fields::{Fields, floats, string},
+    new::choice,
     order,
     removed::with_records,
-    values::guid_bytes,
+    values::{guid_bytes, narrow},
 };
 use crate::{document::Document, remove::records_under};
 
 /// What a component is published to a library as, which a copy of it is not.
-const PUBLISHED: [&str; 9] = [
+pub(super) const PUBLISHED: [&str; 9] = [
     "key",
     "version",
     "componentKey",
@@ -29,18 +30,75 @@ const PUBLISHED: [&str; 9] = [
 
 /// A record and everything it holds, as they were when taken, each after what holds it.
 #[derive(Debug, Clone)]
-pub(crate) struct Records(Vec<Held>);
+pub(crate) struct Records(pub(super) Vec<Held>);
 
 #[derive(Debug, Clone)]
-struct Held {
-    guid: u64,
+pub(super) struct Held {
+    pub(super) guid: u64,
     parent: u64,
-    component: bool,
+    pub(super) component: bool,
     position: Vec<u8>,
-    bytes: Vec<u8>,
+    pub(super) bytes: Vec<u8>,
+}
+
+impl Records {
+    /// The GUID of the record that holds the others.
+    pub(crate) fn root(&self) -> u64 {
+        self.0
+            .first()
+            .map_or(open_pencil_fig::index::NO_GUID, |held| held.guid)
+    }
 }
 
 impl Document {
+    /// Takes the file back to what it held before records were added to it.
+    pub(crate) fn restore_message(&mut self, message: Vec<u8>) -> Result<(), SaveError> {
+        self.fig.index = Index::build(&self.fig.schema, &message)?;
+        self.fig.message = message;
+        Ok(())
+    }
+
+    /// Adds the record of a new instance of the component `component` to what `parent` holds,
+    /// at `position` among its children and `origin` in it, and returns its GUID.
+    pub(crate) fn add_instance_record(
+        &mut self,
+        parent: RecordId,
+        position: &[u8],
+        component: RecordId,
+        origin: [f64; 2],
+    ) -> Result<u64, SaveError> {
+        let (session, local) = self.minting();
+        let local = local + 1;
+        let guid = u64::from(session) << 32 | u64::from(local);
+        let index = &self.fig.index;
+        let source = Fields::parse(
+            &self.fig.schema,
+            index.ids.node_change,
+            &self.fig.message[index.records[component].span.range()],
+            0,
+        )?;
+        let mut place = guid_bytes(index.records[parent].guid);
+        place.extend(string(&String::from_utf8_lossy(position)));
+        let mut fields = Fields::empty(&self.fig.schema, index.ids.node_change);
+        fields.set("guid", guid_bytes(guid))?;
+        fields.set("phase", choice(&fields, "phase", "CREATED")?)?;
+        fields.set("parentIndex", place)?;
+        fields.set("type", choice(&fields, "type", "INSTANCE")?)?;
+        for name in ["name", "size"] {
+            if let Some(value) = source.get(name) {
+                fields.set(name, value.to_vec())?;
+            }
+        }
+        let [x, y] = origin.map(narrow);
+        fields.set("transform", floats(&[1.0, 0.0, x, 0.0, 1.0, y]))?;
+        let mut data = fields.blank("symbolData")?;
+        data.set("symbolID", guid_bytes(index.records[component].guid))?;
+        fields.set("symbolData", data.encode())?;
+        let record = fields.encode();
+        self.add_records(&[record], (session, local))?;
+        Ok(guid)
+    }
+
     /// A record and everything it holds, as the file has them now.
     pub(crate) fn records(&self, record: RecordId) -> Records {
         let index = &self.fig.index;
@@ -172,7 +230,7 @@ impl Document {
     }
 
     /// A position between a record and the sibling after it.
-    fn after(&self, record: RecordId) -> Vec<u8> {
+    pub(crate) fn after(&self, record: RecordId) -> Vec<u8> {
         let index = &self.fig.index;
         let message = &self.fig.message;
         let position = |record: RecordId| &message[index.records[record].position.range()];

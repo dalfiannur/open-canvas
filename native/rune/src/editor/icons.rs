@@ -50,6 +50,7 @@ icons! {
     GROUP: r#"<path d="M2.500 4.500v-2h2 M7 2.500h2 M11.500 2.500h2v2 M13.500 7v2 M13.500 11.500v2h-2 M9 13.500H7 M4.500 13.500h-2v-2 M2.500 9V7" stroke="currentColor" fill="none"/>"#;
     COMPONENT: r#"<path d="M8 1.500L10 3.500 8 5.500 6 3.500z M12.500 6l2 2-2 2-2-2z M8 10.500l2 2-2 2-2-2z M3.500 6l2 2-2 2-2-2z" stroke="currentColor" fill="none" stroke-linejoin="round"/>"#;
     INSTANCE: r#"<path d="M8 2.500L13.500 8 8 13.500 2.500 8z" stroke="currentColor" fill="none" stroke-linejoin="round"/>"#;
+    DETACH: r#"<path d="M8 2.500L13.500 8 8 13.500 2.500 8z M2.500 2.500l11 11" stroke="currentColor" fill="none" stroke-linejoin="round"/>"#;
     VECTOR: r#"<path d="M3.500 12.500C4 7 7 4 12.500 3.500" stroke="currentColor" fill="none"/><rect x="2" y="11" width="3" height="3" stroke="currentColor" fill="none"/><rect x="11" y="2" width="3" height="3" stroke="currentColor" fill="none"/>"#;
     ROWS: r#"<rect x="3" y="3.500" width="10" height="3.500" rx=".5" stroke="currentColor" fill="none"/><rect x="3" y="9" width="10" height="3.500" rx=".5" stroke="currentColor" fill="none"/>"#;
     COLUMNS: r#"<rect x="3.500" y="3" width="3.500" height="10" rx=".5" stroke="currentColor" fill="none"/><rect x="9" y="3" width="3.500" height="10" rx=".5" stroke="currentColor" fill="none"/>"#;

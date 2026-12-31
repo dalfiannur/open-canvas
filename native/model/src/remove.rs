@@ -37,6 +37,8 @@ pub enum Refusal {
     NotFramed(String),
     /// Only a group, a frame, or a section that holds layers is ungrouped.
     NotGrouped(String),
+    /// The layer is a main component as it is.
+    AlreadyComponent(String),
     /// What is pasted places a component that has been deleted.
     ComponentGone(String),
     /// The file could not be read or written.
@@ -79,6 +81,9 @@ impl fmt::Display for Refusal {
                 f,
                 "\u{201c}{name}\u{201d} has an instance of the component it would go into"
             ),
+            Self::AlreadyComponent(name) => {
+                write!(f, "\u{201c}{name}\u{201d} is a component already")
+            }
             Self::ComponentGone(name) => write!(
                 f,
                 "\u{201c}{name}\u{201d} has an instance of a component that was deleted"

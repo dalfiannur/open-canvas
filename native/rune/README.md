@@ -28,9 +28,9 @@ selected layer its size.
 
 > [!NOTE]
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
-> `Assets`, `Tools`, `Variables`, `Prototype`, sharing and presenting, the hand, scale, pen,
-> pencil, arrow, section, and slice tools, comments, actions, Dev Mode, components, masks, boolean
-> operations, styles, JPG, SVG, and PDF export, page colors, constraints, hiding a paint or an
+> `Tools`, `Variables`, `Prototype`, sharing and presenting, the hand, scale, pen, pencil, arrow,
+> section, and slice tools, comments, actions, Dev Mode, variants and component properties,
+> searching assets, masks, boolean operations, styles, JPG, SVG, and PDF export, page colors, constraints, hiding a paint or an
 > effect, a stroke's position, and clipping.
 
 ## What it does
@@ -113,8 +113,13 @@ selected layer its size.
   deleted place it; a message over the canvas says why.
 - `Ctrl+D` duplicates the selected layer as it is now and selects the copy, which stands after it:
   in the same place in its parent, in a grid in the first empty cell, and on the page itself to
-  its right. A copied component is one of its own, not published as the one it copies. Layers
-  inside instances, and frames holding slot content, are not duplicated.
+  its right. The copy of a component is an instance of it, and that of a variant another variant.
+  Layers inside instances, and frames holding slot content, are not duplicated.
+- `Ctrl+Alt+K` makes the selection a main component: a frame or a group as it is, anything else
+  in one named after it. The `Assets` tab lists the file's components, and a press or a drag to
+  the canvas places an instance. Instances show what is done to their component once the drag or
+  the typing is over, keeping what they override. `Ctrl+Alt+Shift+K` goes from an instance to its
+  component, and `Ctrl+Alt+B` detaches it into a frame that shows what it did.
 - Lays out auto layout again after an edit: hugging frames and groups, filling children, gaps,
   padding, alignment, spread spacing, wrapping, minimum and maximum sizes, and the constraints of
   what stands outside the flow. Texts are measured in the window's fonts.
@@ -137,8 +142,9 @@ selected layer its size.
 - `Ctrl+C`, `Ctrl+X`, and `Ctrl+V` copy, cut, and paste layers within the opened file, also across
   its pages, with their edits as they were when copied. They go into the selected frame, component,
   or section, else over the topmost selected layer, else on top of the page; they keep their place
-  on the page where that shows, and else come to the middle of the frame or the view. A field being
-  typed in keeps these keys for its text.
+  on the page where that shows, and else come to the middle of the frame or the view. A component
+  is pasted as an instance of it, and one that was cut as itself. A field being typed in keeps
+  these keys for its text.
 - `Shift+A` gives the selected frame or component the auto layout its layers already stand in (a row
   or column, with their gap, the room around them, and their alignment), and wraps any other
   selection in a new frame that has it. Direction, gap, padding, alignment, and wrapping are set
@@ -223,7 +229,7 @@ nothing is saved and a message over the canvas names the layer and the property.
 - While a text is typed it shows in its layer's one style: list markers, paragraph spacing and
   indent, ranges styled on their own, and upper, lower, or title case show again once it is left.
 - A new text is set in Inter Regular 12, and there is no tool for arrows, vectors, sections, or
-  components. A layer's name does not follow the text typed into it until Figma renames it.
+  boolean operations. A layer's name does not follow the text typed into it until Figma renames it.
 - A new polygon, star, or line is stroked centered on its shape, where Figma strokes a new polygon
   inside it.
 - A vector resized by hand is stroked centered on its shape, without its dashes and caps, until
@@ -237,7 +243,9 @@ nothing is saved and a message over the canvas names the layer and the property.
   frame the file has at a size its content does not give keeps it until something in it is edited.
 - A changed text is saved without its laid-out glyphs, so until Figma or Open Canvas lays it out,
   this window spaces its lines as Inter does.
-- An edit of a component shows in its instances only once saved.
+- Showing an edit of a component in its instances writes the file in memory and reads its pages
+  again, which in a release build takes under 0.1 s on a small file and about 2.5 s on the
+  Material 3 fixture, during which the window waits.
 - A view that shows all of a very large page still paints all of it: in a release build the first
   page of the Material 3 fixture takes about a third of a second a frame and that of the Nuxt UI
   fixture about half a second, against a few milliseconds and about ten once zoomed to 100%.

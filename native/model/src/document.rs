@@ -170,6 +170,8 @@ pub struct Layer {
     /// Inside an instance: its component says where it is and how large, and an edit of it is
     /// the instance's override.
     pub in_instance: bool,
+    /// The GUID of the component an instance places.
+    pub component: Option<u64>,
     /// Set for a layer that masks the siblings above it instead of painting.
     pub mask: Option<Mask>,
     pub blend: Blend,
@@ -235,6 +237,7 @@ impl Layer {
             fits_children: false,
             clips: false,
             in_instance: false,
+            component: None,
             mask: None,
             blend: Blend::Normal,
             fill_blends: Vec::new(),
@@ -286,9 +289,22 @@ pub struct Page {
     pub layers: Vec<Layer>,
     /// The ids given to the page's layers, once it is read.
     ids: Option<LayerIds>,
+    /// The page's outermost main components as they were last read, which tells whether their
+    /// instances show them as they are now.
+    pub(crate) components: Vec<Layer>,
 }
 
 impl Page {
+    /// Takes these layers, just read with these ids, as the page's.
+    pub(crate) fn take(&mut self, layers: Vec<Layer>, ids: LayerIds) {
+        self.components = crate::components::main_components(&layers)
+            .into_iter()
+            .cloned()
+            .collect();
+        self.layers = layers;
+        self.ids = Some(ids);
+    }
+
     pub(crate) fn ids(&self) -> Option<&LayerIds> {
         self.ids.as_ref()
     }
@@ -311,6 +327,7 @@ impl Page {
             name: String::new(),
             layers,
             ids: Some(LayerIds::default()),
+            components: Vec::new(),
         }
     }
 
@@ -460,6 +477,7 @@ impl Document {
                         .unwrap_or_else(|| format!("Page {}", position + 1)),
                     layers: Vec::new(),
                     ids: None,
+                    components: Vec::new(),
                 })
             })
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
@@ -504,9 +522,13 @@ impl Document {
             &mut self.next_id,
         );
         let page = &mut self.pages[position];
-        page.ids = Some(ids);
-        if let Some((layers, _)) = read? {
-            page.layers = layers;
+        match read {
+            Ok(Some((layers, _))) => page.take(layers, ids),
+            Ok(None) => page.ids = Some(ids),
+            Err(error) => {
+                page.ids = Some(ids);
+                return Err(error.into());
+            }
         }
         Ok(())
     }
@@ -624,6 +646,10 @@ impl Reading<'_, '_> {
         let mut layer = read_layer(self.fig, &fields, id, children);
         layer.guid = self.fig.index.records[record].guid;
         layer.in_instance = in_instance;
+        let occurrence = &self.expansion.occurrences[at];
+        layer.component = (occurrence.flags.contains(OccurrenceFlags::INSTANCE)
+            && occurrence.expands != open_pencil_fig::index::NO_GUID)
+            .then_some(occurrence.expands);
         let (fig, images) = (self.fig, &mut *self.images);
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
         layer.fills = fills_of(fields.fill_paints(), &mut load);
@@ -810,6 +836,7 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
             && fields.resize_to_fit() != Some(true),
         // Set by `Reading::layer`, which knows what is around the layer.
         in_instance: false,
+        component: None,
         mask: (fields.mask() == Some(true)).then(|| Mask::of(fields.mask_type())),
         blend: Blend::of(fields.blend_mode()),
         // Read with the paints, by `Reading::layer`.

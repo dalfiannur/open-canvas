@@ -28,7 +28,9 @@ impl Document {
 
     /// Copies of layers of a page, none held by another, each with the layer it is ready to
     /// stand after: in the same place in its parent, or beside those copied from the page
-    /// itself, and in a grid in the first cell left empty. None is made where one cannot be.
+    /// itself, and in a grid in the first cell left empty. The copy of a main component is an
+    /// instance of it, but for a variant, whose copy is another. None is made where one cannot
+    /// be.
     ///
     /// # Errors
     /// Why a layer cannot be copied.
@@ -44,8 +46,9 @@ impl Document {
                 return Err(Refusal::InsideInstance);
             }
         }
-        // Layers an undo brought back since a save are copied from the file too.
-        self.restore_file().map_err(|error| failed(&error))?;
+        // Layers an undo brought back since a save are copied from the file too, and instances
+        // of components read them as they are now.
+        self.ready_components().map_err(|error| failed(&error))?;
         let shown = &self.pages[page];
         let index = &self.fig.index;
         // Copies of layers of the page itself stand together, right of all they copy.
@@ -80,11 +83,28 @@ impl Document {
             } else {
                 copy.transform.tx += apart;
             }
-            copies.push((id, record, copy));
+            let variant = index
+                .find(index.records[record].parent)
+                .is_some_and(|set| index.records[set].flags.contains(RecordFlags::STATE_GROUP));
+            copies.push((id, record, source.kind == "Symbol" && !variant, copy));
         }
         let mut guids = Vec::with_capacity(copies.len());
-        for &(_, record, _) in &copies {
-            guids.push(self.copy_records(record).map_err(|error| failed(&error))?);
+        for &(_, record, instanced, ref copy) in &copies {
+            guids.push(if instanced {
+                let parent = self.fig.index.records[record].parent;
+                let parent = self
+                    .fig
+                    .index
+                    .find(parent)
+                    .ok_or(Refusal::Failed("the file has no such layer".into()))?;
+                let position = self.after(record);
+                let guid = self
+                    .add_instance_record(parent, &position, record, [0.0, 0.0])
+                    .map_err(|error| failed(&error))?;
+                HashMap::from([(copy.guid, guid)])
+            } else {
+                self.copy_records(record).map_err(|error| failed(&error))?
+            });
         }
         let ids = self.pages[page]
             .ids_mut()
@@ -95,11 +115,17 @@ impl Document {
         copies
             .into_iter()
             .zip(guids)
-            .map(|((id, _, mut copy), guids)| {
+            .map(|((id, _, instanced, mut copy), guids)| {
                 let root = guids[&copy.guid];
                 read.iter()
                     .find_map(|layer| placed(layer, root))
-                    .and_then(|read| take_ids(&mut copy, read, &guids))
+                    .and_then(|read| {
+                        if instanced {
+                            copy = instance_at(read, &copy);
+                            return Some(());
+                        }
+                        take_ids(&mut copy, read, &guids)
+                    })
                     .ok_or(Refusal::Failed("the copy cannot be read back".into()))?;
                 Ok((id, copy))
             })
@@ -121,6 +147,14 @@ fn apart(page: &Page, ids: &[u32]) -> f64 {
             (left.min(at), right.max(at + layer.size[0]))
         });
     (right - left).max(0.0) + APART
+}
+
+/// An instance as it is read, standing where the copy of its component would.
+pub(crate) fn instance_at(read: &Layer, copy: &Layer) -> Layer {
+    let mut instance = read.clone();
+    instance.transform = copy.transform;
+    instance.place = copy.place;
+    instance
 }
 
 /// The layer of this GUID, outside instances.

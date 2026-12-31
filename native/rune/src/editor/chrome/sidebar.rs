@@ -256,7 +256,7 @@ impl Editor {
     }
 
     /// A tab whose content Figma has and this window has not yet.
-    fn empty_tab(&self, name: &str, about: &str) -> El {
+    pub(super) fn empty_tab(&self, name: &str, about: &str) -> El {
         let t = self.tokens();
         col()
             .w_full()
@@ -287,7 +287,7 @@ impl Editor {
         let body = match self.chrome.tab {
             Tab::File => self.file_tab(),
             Tab::Agents => self.empty_tab("Agents", "Agents aren\u{2019}t available yet."),
-            Tab::Assets => self.empty_tab("Assets", "Components and libraries will show here."),
+            Tab::Assets => self.assets_tab(),
             Tab::Tools => self.empty_tab("Tools", "Plugins and widgets will show here."),
             Tab::Variables => self.empty_tab("Variables", "Local variables will show here."),
         };

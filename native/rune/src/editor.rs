@@ -5,6 +5,7 @@ mod arrange;
 mod canvas;
 mod chrome;
 mod clipboard;
+mod components;
 mod corners;
 mod create;
 mod effects;
@@ -102,6 +103,8 @@ pub struct Editor {
     nudged: usize,
     /// Edited since it was opened or saved.
     unsaved: bool,
+    /// Edited since instances were last brought up to date with their components.
+    follow: bool,
     /// What asked to leave the unsaved edits behind.
     leaving: Option<Leaving>,
     space: bool,
@@ -155,6 +158,7 @@ impl Editor {
             history: History::default(),
             nudged: 0,
             unsaved: false,
+            follow: false,
             leaving: None,
             space: false,
             error: None,
@@ -379,7 +383,7 @@ impl Editor {
 
     /// Shows the page again after a layer was added to it or taken out of it.
     fn restructure(&mut self) {
-        self.unsaved = true;
+        self.edited();
         self.drag = None;
         self.rasters.clear();
         self.reorder_tree();
@@ -397,7 +401,9 @@ impl Editor {
             self.history
                 .set(&mut document.pages, page, id, property, &mut measure)
         });
-        self.unsaved |= changed;
+        if changed {
+            self.edited();
+        }
         // Layout may have resized layers elsewhere, whose rasterized paints are of their size.
         if changed && self.history.followed() {
             self.rasters.clear();
@@ -455,7 +461,7 @@ impl Editor {
             return;
         };
         self.drag = None;
-        self.unsaved = true;
+        self.edited();
         self.show_page(page);
         self.rasters.clear();
         if self.history.restructured() {
@@ -507,13 +513,15 @@ impl Editor {
         }
     }
 
-    /// Takes in the fonts that have arrived, and what a finished export says.
-    pub fn poll(&mut self, _now: f64, _: &mut Tx) -> bool {
+    /// Takes in the fonts that have arrived, what a finished export says, and what components
+    /// edited since show in their instances.
+    pub fn poll(&mut self, _now: f64, tx: &mut Tx) -> bool {
+        let followed = self.follow_components(tx);
         let arrived = self.web_fonts.receive();
         if arrived {
             self.rebuild();
         }
-        self.collect_export() || arrived
+        self.collect_export() || arrived || followed
     }
 }
 

@@ -2,6 +2,7 @@
 //! toolbar floating over the canvas, and the right sidebar's header. What has nothing behind it
 //! yet says so when asked for.
 
+mod assets;
 pub(super) mod menu;
 mod nav;
 mod sidebar;

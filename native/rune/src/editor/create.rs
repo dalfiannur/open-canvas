@@ -157,25 +157,36 @@ impl Editor {
         let mark = self.history.mark();
         self.history
             .append(&mut document.pages, self.page, parent, layer, &mut measure);
-        // In auto layout and grids it takes the place the pointer was at.
-        let page = &document.pages[self.page];
-        let turn = flow_of(page, id).and_then(|stack| {
-            if stack.direction == Direction::Grid {
-                drop_cell(page, id, press).map(Property::Cell)
-            } else {
-                drop_index(page, id, press).map(Property::Order)
-            }
-        });
-        if let Some(turn) = turn {
-            self.history
-                .set(&mut document.pages, self.page, id, &turn, &mut measure);
-        }
+        self.enter_flow(id, press);
         self.history.join(mark, false);
         self.restructure();
         self.select(Some(id));
         layers::follow(&mut self.tree, &self.selection, tx);
         if kind == NewLayer::Text {
             self.write(id, tx);
+        }
+    }
+
+    /// In auto layout and grids, puts a layer just made where the page point is, as part of
+    /// the step the caller joins.
+    pub(super) fn enter_flow(&mut self, id: u32, point: [f64; 2]) {
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        let page = &document.pages[self.page];
+        let turn = flow_of(page, id).and_then(|stack| {
+            if stack.direction == Direction::Grid {
+                drop_cell(page, id, point).map(Property::Cell)
+            } else {
+                drop_index(page, id, point).map(Property::Order)
+            }
+        });
+        if let Some(turn) = turn {
+            let mut measure = TextMeasure {
+                fonts: &self.web_fonts,
+            };
+            self.history
+                .set(&mut document.pages, self.page, id, &turn, &mut measure);
         }
     }
 }

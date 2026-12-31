@@ -1,6 +1,6 @@
 //! The steps that change which layers a page has.
 
-use super::{History, Property, Step};
+use super::{History, Property, Role, Step};
 use crate::{
     document::{Affine, Layer, Page, children_mut, siblings_mut},
     duplicate::free_cell,
@@ -43,6 +43,56 @@ impl History {
         });
         // Nothing joins a removal.
         self.open = false;
+        true
+    }
+
+    /// Makes a frame or a group of a page a main component. [`Document::componentable`] says
+    /// which may be.
+    ///
+    /// [`Document::componentable`]: crate::document::Document::componentable
+    pub fn make_component(&mut self, pages: &mut [Page], page: usize, id: u32) -> bool {
+        let Some(shown) = pages.get_mut(page) else {
+            return false;
+        };
+        let mut value = Property::Component(Role {
+            component: true,
+            group: false,
+        });
+        if !super::apply(shown, id, &mut value) {
+            return false;
+        }
+        self.undone.clear();
+        self.done.push(Step {
+            page,
+            layer: id,
+            value,
+            follows: Vec::new(),
+            also: Vec::new(),
+            joined: false,
+        });
+        self.open = false;
+        true
+    }
+
+    /// Puts `frame` in the place of the instance `id` of a page, as one step.
+    /// [`Document::detach`] makes the frame.
+    ///
+    /// [`Document::detach`]: crate::document::Document::detach
+    pub fn detach(
+        &mut self,
+        pages: &mut [Page],
+        page: usize,
+        id: u32,
+        frame: Layer,
+        measure: &mut dyn Measure,
+    ) -> bool {
+        self.seal();
+        let mark = self.done.len();
+        if !self.insert(pages, page, id, frame, measure) {
+            return false;
+        }
+        self.remove(pages, page, id, measure);
+        self.join(mark, false);
         true
     }
 

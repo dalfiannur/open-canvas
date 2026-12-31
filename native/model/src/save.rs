@@ -4,6 +4,7 @@
 
 mod archive;
 mod copy;
+mod detach;
 mod fields;
 mod new;
 mod order;
@@ -16,10 +17,10 @@ mod values;
 
 use std::{collections::HashMap, fmt};
 
-use open_pencil_fig::Document as FigDocument;
+use open_pencil_fig::{Document as FigDocument, index::Index};
 
 use crate::{
-    document::{Document, Layer, LoadError, read_layers},
+    document::{Document, Layer, LayerIds, LoadError, read_layers},
     history::{Property, differences},
     remove::records_under,
 };
@@ -151,6 +152,13 @@ fn label(layer: &Layer, property: &Property) -> String {
     format!("{name}: {}", property.label())
 }
 
+/// A file's message with the edits of a document written into it.
+struct Rewritten {
+    message: Vec<u8>,
+    /// What was edited, to be found in the message again.
+    changed: Vec<Changed>,
+}
+
 impl Document {
     /// The document as a `.fig` file. The document still counts its edits as unsaved until
     /// [`Document::rebase`] is given the bytes, once they are written.
@@ -159,6 +167,78 @@ impl Document {
     /// When an edit cannot be written so that the file gives it back, or the file cannot be
     /// rewritten.
     pub fn encode(&mut self) -> Result<Vec<u8>, SaveError> {
+        let Some(Rewritten { message, changed }) = self.rewrite()? else {
+            return Ok(self.images.file().to_vec());
+        };
+        let file = archive::with_message(self.images.file(), &message)?;
+        self.verify(&file, &changed)?;
+        Ok(file)
+    }
+
+    /// Writes the edits into the file the document reads from, in memory, and reads its pages
+    /// again, so that what they change elsewhere shows: [`Document::encode`] without the
+    /// archive, which a large file takes far longer to make than to read. Layers keep their
+    /// ids.
+    ///
+    /// # Errors
+    /// When an edit cannot be written so that the file gives it back, which leaves the
+    /// document as it was.
+    pub(crate) fn commit_edits(&mut self) -> Result<(), SaveError> {
+        let Some(Rewritten { message, changed }) = self.rewrite()? else {
+            return Ok(());
+        };
+        let held = std::mem::replace(&mut self.fig.message, message);
+        let read = self.reread(&changed);
+        let read = match read {
+            Ok(read) => read,
+            Err(error) => {
+                self.restore_message(held)?;
+                return Err(error);
+            }
+        };
+        // Saving has to write an archive with what the file now holds.
+        self.grown = true;
+        for (position, layers, ids) in read {
+            self.pages[position].take(layers, ids);
+        }
+        Ok(())
+    }
+
+    /// The pages that are read, as the file's message has them now, once every edit of
+    /// `changed` is found there.
+    fn reread(
+        &mut self,
+        changed: &[Changed],
+    ) -> Result<Vec<(usize, Vec<Layer>, LayerIds)>, SaveError> {
+        self.fig.index = Index::build(&self.fig.schema, &self.fig.message)?;
+        let mut read = Vec::new();
+        for (position, page) in self.pages.iter().enumerate() {
+            let Some(ids) = page.ids() else {
+                continue;
+            };
+            let mut ids = ids.clone();
+            let (layers, _) = read_layers(
+                &self.fig,
+                &mut self.images,
+                position,
+                &mut ids,
+                &mut self.next_id,
+            )?
+            .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+            read.push((position, layers, ids));
+        }
+        let saved = |position: usize| {
+            read.iter()
+                .find(|(at, ..)| *at == position)
+                .map(|(_, layers, _)| layers.as_slice())
+        };
+        self.check(changed, saved)?;
+        Ok(read)
+    }
+
+    /// The file's message with every edit written into it, and what was edited; none where the
+    /// document is as the file it came from.
+    fn rewrite(&mut self) -> Result<Option<Rewritten>, SaveError> {
         self.restore_file()?;
         let (fig, images) = (&self.fig, &mut self.images);
         let mut patch = Patch::new(fig);
@@ -227,11 +307,12 @@ impl Document {
             return Err(SaveError::Unwritable(unwritable));
         }
         if changed.is_empty() && !self.grown {
-            return Ok(images.file().to_vec());
+            return Ok(None);
         }
-        let file = archive::with_message(images.file(), &patch.message()?)?;
-        self.verify(&file, &changed)?;
-        Ok(file)
+        Ok(Some(Rewritten {
+            message: patch.message()?,
+            changed,
+        }))
     }
 
     /// Reads the written file back and checks that every edit is there, which catches what a
@@ -240,6 +321,31 @@ impl Document {
     fn verify(&self, file: &[u8], changed: &[Changed]) -> Result<(), SaveError> {
         let fig = FigDocument::open(file)?;
         let mut images = self.images.over(file.to_vec());
+        let mut read = Vec::new();
+        for edits in changed {
+            let shown = &self.pages[edits.page];
+            let mut ids = shown
+                .ids()
+                .ok_or(open_pencil_fig::Error::NoOccurrence)?
+                .clone();
+            let mut next_id = self.next_id;
+            let (saved, _) = read_layers(&fig, &mut images, edits.page, &mut ids, &mut next_id)?
+                .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+            read.push((edits.page, saved));
+        }
+        self.check(changed, |position| {
+            read.iter()
+                .find(|(at, _)| *at == position)
+                .map(|(_, layers)| layers.as_slice())
+        })
+    }
+
+    /// Checks that every edit of `changed` is in the pages `saved` gives back.
+    fn check<'a>(
+        &self,
+        changed: &[Changed],
+        saved: impl Fn(usize) -> Option<&'a [Layer]>,
+    ) -> Result<(), SaveError> {
         let mut lost = Vec::new();
         for Changed {
             page,
@@ -249,21 +355,15 @@ impl Document {
         } in changed
         {
             let shown = &self.pages[*page];
-            let mut ids = shown
-                .ids()
-                .ok_or(open_pencil_fig::Error::NoOccurrence)?
-                .clone();
-            let mut next_id = self.next_id;
-            let (saved, _) = read_layers(&fig, &mut images, *page, &mut ids, &mut next_id)?
-                .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+            let saved = saved(*page).ok_or(open_pencil_fig::Error::NoOccurrence)?;
             for &id in removed {
-                if let Some(saved) = find(&saved, id) {
+                if let Some(saved) = find(saved, id) {
                     lost.push(format!("{}: its removal", saved.name));
                 }
             }
             for &id in reordered {
                 let Some(id) = id else {
-                    if !order_of(&shown.layers).eq(order_of(&saved)) {
+                    if !order_of(&shown.layers).eq(order_of(saved)) {
                         lost.push(format!("{}: the order of its layers", shown.name));
                     }
                     continue;
@@ -271,7 +371,7 @@ impl Document {
                 let current = shown
                     .layer(id)
                     .ok_or(open_pencil_fig::Error::NoOccurrence)?;
-                if find(&saved, id).is_none_or(|saved| !same_order(current, saved)) {
+                if find(saved, id).is_none_or(|saved| !same_order(current, saved)) {
                     lost.push(format!("{}: the order of its layers", current.name));
                 }
             }
@@ -279,7 +379,7 @@ impl Document {
                 let current = shown
                     .layer(*id)
                     .ok_or(open_pencil_fig::Error::NoOccurrence)?;
-                match find(&saved, *id) {
+                match find(saved, *id) {
                     Some(saved) => lost.extend(
                         differences(current, saved)
                             .iter()

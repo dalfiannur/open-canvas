@@ -12,7 +12,7 @@ use open_pencil_native_model::{
     paint::{Fill, Rgba},
     turn::angle,
 };
-use rune::{El, Icon, ScrollSpec, TextEdit, col, el, icon, row};
+use rune::{El, Icon, ScrollSpec, TextEdit, Tx, col, el, icon, row};
 use rune_kit_core::{ColorPicker, Hsv, NumberFieldState, Placement, Popover};
 
 use super::{
@@ -321,8 +321,22 @@ impl Editor {
         }
     }
 
-    fn selection_header(&self, name: &str) -> El {
+    /// The selection's title, with what can be done with `layer` as a component.
+    fn selection_header(&self, name: &str, layer: Option<&Layer>) -> El {
         let t = self.tokens();
+        let componentry = match layer.map(|layer| layer.kind.as_str()) {
+            Some("Instance") => vec![
+                icon_button(self, &icons::COMPONENT, "Go to main component", false)
+                    .on_press(|editor: &mut Self, tx: &mut Tx| editor.go_to_main(tx)),
+                icon_button(self, &icons::DETACH, "Detach instance", false)
+                    .on_press(|editor: &mut Self, tx: &mut Tx| editor.detach_instances(tx)),
+            ],
+            Some("Symbol") => Vec::new(),
+            _ => vec![
+                icon_button(self, &icons::COMPONENT, "Create component", false)
+                    .on_press(|editor: &mut Self, tx: &mut Tx| editor.create_component(tx)),
+            ],
+        };
         col()
             .w_full()
             .child(
@@ -337,7 +351,7 @@ impl Editor {
                     .child(title(name, t.text).truncate())
                     .child(icon(&icons::CHEVRON, 14.0).color(t.muted))
                     .child(el().grow(1.0))
-                    .child(self.dummy(&icons::COMPONENT, "Create component", "Components"))
+                    .children(componentry)
                     .child(self.dummy(&icons::MASK, "Use as mask", "Masking"))
                     .child(self.dummy(&icons::CODE, "Code", "Dev Mode")),
             )
@@ -500,11 +514,11 @@ impl Editor {
                     col()
                         .key(layer.id.to_string())
                         .w_full()
-                        .child(self.selection_header(Self::kind_title(layer)))
+                        .child(self.selection_header(Self::kind_title(layer), Some(layer)))
                         .children(self.layer_sections(layer, overlays)),
                 ],
                 None if self.selection.len() > 1 => vec![
-                    self.selection_header(&format!("{} selected", self.selection.len())),
+                    self.selection_header(&format!("{} selected", self.selection.len()), None),
                     self.position_section(overlays),
                     self.export_section(overlays),
                 ],

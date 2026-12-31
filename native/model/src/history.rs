@@ -12,7 +12,7 @@ mod together;
 pub(crate) use differences::differences;
 pub use effects::EffectSource;
 pub use paints::{PaintList, PaintSlot, Source};
-pub use property::Property;
+pub use property::{Property, Role};
 
 use crate::{
     document::{Page, siblings_mut},
@@ -95,6 +95,7 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Repaint(..)
         | Property::Effects(_)
         | Property::Recast(_)
+        | Property::Component(_)
         | Property::Relook(_) => false,
     }
 }
@@ -246,6 +247,12 @@ impl History {
                     Property::Order(_) | Property::Removed(_) | Property::Moved(_)
                 )
             })
+    }
+
+    /// Whether the next edit may still join the last step, as while a value is typed.
+    #[must_use]
+    pub fn is_open(&self) -> bool {
+        self.open
     }
 
     /// Ends the last step: the next edit starts another.

@@ -64,13 +64,15 @@ impl Editor {
 
     /// Shows the page as the saved file has it, which differs where an edit reaches further,
     /// such as into a component's instances.
-    fn reread(&mut self) {
+    pub(super) fn reread(&mut self) {
+        self.reorder_tree();
         if let Some(page) = self
             .document
             .as_ref()
             .and_then(|document| document.pages.get(self.page))
         {
             layers::refresh_all(&mut self.tree, &page.layers);
+            self.selection.retain(|&id| page.layer(id).is_some());
         }
         self.rasters.clear();
         self.rebuild();

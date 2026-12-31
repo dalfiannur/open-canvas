@@ -1,9 +1,9 @@
 //! What a layer has that another reading of it does not: what a save has to write.
 
-use super::{PaintList, Property, effects};
+use super::{PaintList, Property, Role, effects};
 use crate::{
     document::Layer,
-    layout::Sizing,
+    layout::{Sizing, Stack},
     paint::{Fill, Rgba},
 };
 
@@ -29,6 +29,9 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     // back every bit.
     let same_length = |a: f32, b: f32| (a - b).abs() <= a.abs().max(b.abs()) * 1e-5;
     let mut found = Vec::new();
+    if (layer.kind == "Symbol") != (other.kind == "Symbol") {
+        found.push(Property::Component(Role::of(layer)));
+    }
     if layer.name != other.name {
         found.push(Property::Name(layer.name.clone()));
     }
@@ -86,7 +89,7 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
             found.push(Property::Relook(Box::new([look, was])));
         }
     }
-    if layer.stack != other.stack {
+    if layer.stack != other.stack && !same_stack(layer, other, same_length) {
         found.push(Property::Stack(layer.stack.clone()));
     }
     if layer.place.absolute != other.place.absolute {
@@ -114,4 +117,31 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
         found.push(Property::Cell(cell));
     }
     found
+}
+
+/// Whether two auto layouts differ only by what scaling a length and back does to it.
+fn same_stack(layer: &Layer, other: &Layer, same_length: impl Fn(f32, f32) -> bool) -> bool {
+    let (Some(stack), Some(other)) = (layer.stack.as_deref(), other.stack.as_deref()) else {
+        return false;
+    };
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "compared as the file holds it"
+    )]
+    let same = |a: f64, b: f64| same_length(a as f32, b as f32);
+    let lengths = |stack: &Stack| {
+        let [top, right, bottom, left] = stack.padding;
+        [stack.gap, stack.line_gap, top, right, bottom, left]
+    };
+    lengths(stack)
+        .into_iter()
+        .zip(lengths(other))
+        .all(|(a, b)| same(a, b))
+        && *stack
+            == Stack {
+                gap: stack.gap,
+                line_gap: stack.line_gap,
+                padding: stack.padding,
+                ..other.clone()
+            }
 }

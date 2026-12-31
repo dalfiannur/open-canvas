@@ -343,6 +343,7 @@ fn the_saved_message_states_its_size() {
 }
 
 mod cast;
+mod components;
 mod created;
 mod duplicated;
 mod grouped;

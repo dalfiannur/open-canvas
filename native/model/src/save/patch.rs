@@ -14,6 +14,7 @@ use open_pencil_fig::{
 
 use super::{
     fields::{Fields, boolean, count, floats, string, varuint},
+    new::choice,
     values::{assign, field_of, guid_bytes, guids_of, narrow, unbind, unscaled},
 };
 use crate::{
@@ -102,6 +103,17 @@ impl<'d> Patch<'d> {
             Some(fields) => Ok(fields),
             None => self.parse(self.fig.index.records[record].span.start),
         }
+    }
+
+    /// Has an instance's record place the component of this GUID.
+    pub(super) fn swap(&mut self, record: RecordId, component: u64) -> Result<()> {
+        let mut fields = self.take(record)?;
+        let mut data = fields.child("symbolData")?;
+        data.set("symbolID", guid_bytes(component))?;
+        fields.set("symbolData", data.encode())?;
+        fields.remove("derivedSymbolData");
+        self.records.insert(record, fields);
+        Ok(())
     }
 
     /// Writes a layer's changed properties. False if the file has no place for one of them: a
@@ -434,6 +446,11 @@ impl<'d> Patch<'d> {
                 unbind(fields, &["OPACITY"])?;
             }
             Property::Position(_) => fields.set("transform", transform_of(layer))?,
+            Property::Component(role) => {
+                let ty = if role.component { "SYMBOL" } else { "FRAME" };
+                fields.set("type", choice(fields, "type", ty)?)?;
+                fields.set("resizeToFit", boolean(role.group))?;
+            }
             // Written by `reorder`, which knows the layer's siblings.
             Property::Order(_) => {}
             // Edits of the history: a document differs by its position and size, and by which

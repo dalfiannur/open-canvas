@@ -25,7 +25,10 @@ impl Editor {
             .filter(|layer| {
                 layer.visible
                     && !layer.fits_children
-                    && matches!(layer.kind.as_str(), "Frame" | "Symbol" | "Section")
+                    && matches!(
+                        layer.kind.as_str(),
+                        "Frame" | "Symbol" | "Instance" | "Section"
+                    )
             })
             .filter_map(|layer| {
                 let points = corners(layer, &on_canvas.then_after(&layer.transform));
@@ -38,7 +41,7 @@ impl Editor {
                     .map(|at| at as f32);
                 let ink = if self.selection.contains(&layer.id) {
                     t.brand
-                } else if layer.kind == "Symbol" {
+                } else if matches!(layer.kind.as_str(), "Symbol" | "Instance") {
                     t.component
                 } else {
                     t.muted

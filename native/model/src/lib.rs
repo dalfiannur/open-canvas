@@ -5,6 +5,7 @@ pub mod align;
 pub mod autolayout;
 pub mod bitmap;
 pub mod clipboard;
+pub mod components;
 pub mod compose;
 pub mod create;
 pub mod document;

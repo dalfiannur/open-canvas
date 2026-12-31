@@ -1,6 +1,6 @@
 //! The steps that change which layers a page has.
 
-use super::{History, Property, Role, Step};
+use super::{History, Property, Role, Step, of_page, styles::follow_all};
 use crate::{
     document::{Affine, Layer, Page, children_mut, siblings_mut},
     duplicate::free_cell,
@@ -37,7 +37,7 @@ impl History {
             page,
             layer,
             value: Property::Removed(slot),
-            follows,
+            follows: of_page(page, follows),
             also: Vec::new(),
             joined: false,
         });
@@ -103,7 +103,7 @@ impl History {
             .iter()
             .chain(&self.undone)
             .flat_map(|step| {
-                std::iter::once(&step.value).chain(step.follows.iter().map(|(_, value)| value))
+                std::iter::once(&step.value).chain(step.follows.iter().map(|(.., value)| value))
             })
             .filter_map(|value| match value {
                 Property::Removed(slot) => slot.held(),
@@ -133,6 +133,8 @@ impl History {
         };
         siblings.insert(at + 1, copy);
         self.added(shown, page, parent, id, measure);
+        // A copy may have been taken before an edit of a style it follows.
+        follow_all(pages);
         true
     }
 
@@ -158,6 +160,8 @@ impl History {
         };
         siblings.push(layer);
         self.added(shown, page, parent, id, measure);
+        // A copy may have been taken before an edit of a style it follows.
+        follow_all(pages);
         true
     }
 
@@ -207,7 +211,7 @@ impl History {
             page,
             layer: id,
             value,
-            follows,
+            follows: of_page(page, follows),
             also: Vec::new(),
             joined: false,
         });
@@ -236,7 +240,7 @@ impl History {
             page,
             layer: id,
             value: Property::Removed(Slot::default()),
-            follows,
+            follows: of_page(page, follows),
             also: Vec::new(),
             joined: false,
         });

@@ -47,12 +47,6 @@ fn chosen(rt: &Runtime<Editor>) -> &Layer {
 }
 
 /// Scrolls the panel to its end, where the last of a stack's settings are.
-fn scroll_down(rt: &mut Runtime<Editor>) {
-    let (x, y) = rt.find("properties").unwrap();
-    rt.wheel(x, y, -2000.0);
-    settle(rt);
-}
-
 /// How far the second of two layers in a frame stands past the first, across and down.
 fn apart(rt: &Runtime<Editor>, first: u32, second: u32) -> [f64; 2] {
     let [a, b] = [first, second].map(|id| position(&rt.state, id));

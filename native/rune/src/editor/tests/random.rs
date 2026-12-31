@@ -4,7 +4,11 @@
 
 use std::{fmt::Write as _, path::Path};
 
-use open_pencil_native_model::document::Document;
+use open_pencil_native_model::{
+    document::Document,
+    paint::{Fill, Rgba},
+    styles::{StyleKind, StyleSlot},
+};
 
 use self::compare::compare;
 use super::*;
@@ -177,7 +181,7 @@ impl Session {
         if self.dice.roll(10) < 7 {
             self.select();
         }
-        match self.dice.roll(34) {
+        match self.dice.roll(40) {
             0 | 1 => {
                 let tool = self.dice.pick(&["r", "f", "o", "l", "t"]).unwrap();
                 let (from, by) = (self.point(), self.travel());
@@ -389,12 +393,101 @@ impl Session {
                     self.click("tab-File");
                 }
             }
+            33 => self.pick_style(),
+            34 => {
+                let detach = self
+                    .dice
+                    .pick(&[
+                        "Detach Fill style",
+                        "Detach Stroke style",
+                        "Detach Typography style",
+                    ])
+                    .unwrap();
+                self.click(detach);
+            }
+            35 => self.make_style(),
+            36 | 37 => self.edit_a_style(),
+            38 => {
+                let slot = self.dice.pick(&[StyleSlot::Fill, StyleSlot::Text]).unwrap();
+                self.note(format!("add style {slot:?}"));
+                self.rt.state.add_style(slot);
+                self.rt.invalidate();
+                settle(&mut self.rt);
+            }
             _ => {
                 self.note("select all and go to main");
                 chord(&mut self.rt, 'a', false, false);
                 chord(&mut self.rt, 'k', true, true);
             }
         }
+    }
+
+    /// The styles of the file, of a kind where one is given.
+    fn styles(&self, kind: Option<StyleKind>) -> Vec<u64> {
+        let document = self.rt.state.document.as_ref().unwrap();
+        document
+            .styles()
+            .filter(|style| kind.is_none_or(|kind| style.kind == kind))
+            .map(|style| style.guid)
+            .collect()
+    }
+
+    /// Gives the selection a style from a section's picker.
+    fn pick_style(&mut self) {
+        let (button, kind) = self
+            .dice
+            .pick(&[
+                ("Fill styles", StyleKind::Paint),
+                ("Stroke styles", StyleKind::Paint),
+                ("Text styles", StyleKind::Text),
+            ])
+            .unwrap();
+        if self.click(button) {
+            let styles = self.styles(Some(kind));
+            if let Some(style) = self.dice.pick(&styles) {
+                self.click(&format!("pick-{style}"));
+            }
+        }
+    }
+
+    /// Makes a style of the selection's fill, stroke, or text.
+    fn make_style(&mut self) {
+        let button = self
+            .dice
+            .pick(&["Fill styles", "Stroke styles", "Text styles"])
+            .unwrap();
+        if self.click(button) && self.click("New style") {
+            let name = format!("Made {}", self.done.len());
+            self.note(format!("name {name}"));
+            enter(&mut self.rt, "style-new-name", &name);
+        }
+    }
+
+    /// Recolors, resizes, renames, or deletes a style of the file.
+    fn edit_a_style(&mut self) {
+        let styles = self.styles(None);
+        let Some(guid) = self.dice.pick(&styles) else {
+            return;
+        };
+        let change = self.dice.roll(4);
+        let value = self.dice.roll(40);
+        self.note(format!("edit style {guid} {change} {value}"));
+        #[expect(clippy::cast_precision_loss, reason = "a small number")]
+        let part = value as f32 / 40.0;
+        self.rt.state.edit_style(true, guid, |style| match change {
+            0 => style.name = format!("Renamed/{value}"),
+            1 => style.removed = true,
+            _ => {
+                if let Some(entry) = style.paints.first_mut() {
+                    entry.fill = Fill::Solid(Rgba([part, 1.0 - part, 0.5, 1.0]));
+                }
+                if let Some(text) = &mut style.text {
+                    text.size = 8.0 + part * 40.0;
+                }
+            }
+        });
+        self.rt.invalidate();
+        settle(&mut self.rt);
     }
 
     /// Fails on anything the window says that tells of a broken document rather than of

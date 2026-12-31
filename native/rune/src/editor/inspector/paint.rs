@@ -4,6 +4,7 @@ use open_pencil_native_model::{
     document::{Layer, Shape, StrokeSide},
     history::{Entry, PaintList, Property},
     paint::{Fill, GradientKind, Rgba},
+    styles::StyleSlot,
 };
 use rune::{El, col, el, icon, row};
 use rune_kit_core::Hsv;
@@ -164,13 +165,18 @@ impl Editor {
         let named = title_of(list);
         let add = icon_button(self, &icons::PLUS, &format!("Add {named}"), false)
             .on_press(move |editor: &mut Self| editor.add_paint(list));
-        let styles = self.dummy(&icons::STYLES, &format!("{named} styles"), "Styles");
+        let slot = StyleSlot::of(list);
+        let styles = self.style_button(slot, overlays);
         let entries = list.entries(layer);
-        let mut body: Vec<El> = entries
-            .iter()
-            .enumerate()
-            .map(|(index, paint)| self.paint_row(list, index, paint))
-            .collect();
+        // A followed style stands for the paints it gives.
+        let mut body: Vec<El> = match self.followed_style(layer, slot) {
+            Some(style) => vec![self.style_row(slot, style)],
+            None => entries
+                .iter()
+                .enumerate()
+                .map(|(index, paint)| self.paint_row(list, index, paint))
+                .collect(),
+        };
         if let Some((Picked::Paint(open, index), _)) = self.inspector.picker
             && open == list
         {

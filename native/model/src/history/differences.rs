@@ -5,6 +5,7 @@ use crate::{
     document::Layer,
     layout::{Sizing, Stack},
     paint::{Fill, Rgba},
+    styles::StyleSlot,
 };
 
 /// A number as the file holds it: a `.fig` file writes a zero with no sign, which a mirrored
@@ -35,6 +36,13 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     // back every bit.
     let same_length = |a: f32, b: f32| (a - b).abs() <= a.abs().max(b.abs()) * 1e-5;
     let mut found = Vec::new();
+    // First, so that the values written after it are those of a layer on or off its style.
+    for slot in StyleSlot::ALL {
+        let style = layer.styles.get(slot);
+        if style != other.styles.get(slot) {
+            found.push(Property::Linked(slot, style));
+        }
+    }
     if (layer.kind == "Symbol") != (other.kind == "Symbol") {
         found.push(Property::Component(Role::of(layer)));
     }
@@ -105,6 +113,10 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
         let [look, was] = [text.look(), other.look()];
         if !look.says(&was) {
             found.push(Property::Relook(Box::new([look, was])));
+        }
+        let finish = text.finish();
+        if !finish.says(&other.finish()) {
+            found.push(Property::Typeset(Box::new(finish)));
         }
     }
     if layer.stack != other.stack && !same_stack(layer, other, same_length) {

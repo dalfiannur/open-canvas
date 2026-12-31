@@ -7,6 +7,7 @@ mod grouping;
 mod layers;
 mod paints;
 mod property;
+mod styles;
 mod together;
 
 pub(crate) use differences::differences;
@@ -40,6 +41,13 @@ fn apply(page: &mut Page, id: u32, value: &mut Property) -> bool {
             return true;
         }
         Property::Moved(to) => return to.swap(page, id),
+        Property::Style(style) => {
+            let held = page.styles.iter_mut().find(|held| held.guid == style.guid);
+            return held.is_some_and(|held| {
+                std::mem::swap(&mut **style, held);
+                true
+            });
+        }
         _ => {}
     }
     let Property::Order(order) = value else {
@@ -64,9 +72,9 @@ struct Step {
     page: usize,
     layer: u32,
     value: Property,
-    /// What layout changed because of it, as it was before; in a step of several edits, the
-    /// later ones too.
-    follows: Vec<(u32, Property)>,
+    /// What layout changed because of it, as it was before, by page and layer; in a step of
+    /// several edits, the later ones too.
+    follows: Vec<(usize, u32, Property)>,
     /// The other layers a step of several edits was asked to change.
     also: Vec<u32>,
     /// Whether the step is one of [`History::join`].
@@ -91,6 +99,7 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Moved(_)
         | Property::Stack(_)
         | Property::Absolute(_)
+        | Property::Typeset(_)
         | Property::Limits { .. } => true,
         Property::Regular(_) => false,
         // Only a group takes its size from where its children are.
@@ -124,7 +133,10 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::PageColor(_)
         | Property::PageRemoved(_)
         | Property::PagePosition(_)
-        | Property::Relook(_) => false,
+        | Property::Relook(_)
+        | Property::Linked(..)
+        | Property::Paints(..)
+        | Property::Style(_) => false,
     }
 }
 
@@ -184,9 +196,7 @@ impl History {
         let Some((page, value)) = changes.next() else {
             return false;
         };
-        // What follows in a page's step is of other pages, each named in place of a layer.
-        #[expect(clippy::cast_possible_truncation, reason = "a file has few pages")]
-        let follows = changes.map(|(at, value)| (at as u32, value)).collect();
+        let follows = changes.map(|(at, value)| (at, NO_LAYER, value)).collect();
         self.undone.clear();
         self.done.push(Step {
             page,
@@ -204,11 +214,16 @@ impl History {
     ///
     /// [`Document::add_page`]: crate::document::Document::add_page
     pub fn add_page(&mut self, page: usize) {
+        self.record_added(page, Property::PageRemoved(true));
+    }
+
+    /// Takes in what was added to a page's own values, as a step that gives it `value`.
+    fn record_added(&mut self, page: usize, value: Property) {
         self.undone.clear();
         self.done.push(Step {
             page,
             layer: NO_LAYER,
-            value: Property::PageRemoved(true),
+            value,
             follows: Vec::new(),
             also: Vec::new(),
             joined: false,
@@ -226,18 +241,15 @@ impl History {
         value: &Property,
         measure: &mut dyn Measure,
     ) -> bool {
-        let Some(shown) = pages.get_mut(page) else {
-            return false;
-        };
-        let mut follows = Vec::new();
         // A drag from cell to cell, or of a handle, goes from where it began: what it passed over
         // goes back, and layout starts from the layers as they were. So does a size typed digit
         // by digit, or what follows the constraints of a frame's sides would keep what each
         // digit on the way did.
         let mut returned = false;
         let starts_over = match *value {
-            Property::Cell(cell) => shown
-                .layer(layer)
+            Property::Cell(cell) => pages
+                .get(page)
+                .and_then(|shown| shown.layer(layer))
                 .and_then(|layer| layer.place.cell)
                 .is_some_and(|held| [held.row, held.column] != cell),
             Property::Size(_) | Property::Bounds { .. } => true,
@@ -248,18 +260,32 @@ impl History {
                 self.open && last.page == page && last.layer == layer && last.value.is_like(value)
             })
         {
-            revert(shown, &mut step);
+            revert(pages, &mut step);
             returned = true;
             // The step before it is another: the new value does not join it.
             self.open = false;
         }
+        let Some(shown) = pages.get_mut(page) else {
+            return false;
+        };
+        let mut follows = Vec::new();
         let size = shown.layer(layer).map(|layer| layer.size);
+        let loosened = shown
+            .layer(layer)
+            .and_then(|layer| styles::loosened(layer, value));
         let mut before = value.clone();
         if !apply(shown, layer, &mut before) || before == *value {
             if returned {
                 self.undone.clear();
             }
             return returned;
+        }
+        // A value the layer's style does not give takes the layer off it.
+        if let Some(slot) = loosened {
+            let mut held = Property::Linked(slot, None);
+            if apply(shown, layer, &mut held) {
+                follows.push((layer, held));
+            }
         }
         // A cell another child holds is traded for the one left.
         if let (Property::Cell(cell), Property::Cell(left)) = (value, &before)
@@ -297,15 +323,15 @@ impl History {
                     if !last
                         .follows
                         .iter()
-                        .any(|(of, known)| *of == id && known.is_like(&follow))
+                        .any(|(at, of, known)| (*at, *of) == (page, id) && known.is_like(&follow))
                     {
-                        last.follows.push((id, follow));
+                        last.follows.push((page, id, follow));
                     }
                 }
                 // Back where the step began, there is nothing left of it to undo.
                 if last.value == *value {
                     if let Some(mut step) = self.done.pop() {
-                        for (id, follow) in step.follows.iter_mut().rev() {
+                        for (_, id, follow) in step.follows.iter_mut().rev() {
                             apply(shown, *id, follow);
                         }
                     }
@@ -317,7 +343,10 @@ impl History {
                     page,
                     layer,
                     value: before,
-                    follows,
+                    follows: follows
+                        .into_iter()
+                        .map(|(id, follow)| (page, id, follow))
+                        .collect(),
                     also: Vec::new(),
                     joined: false,
                 });
@@ -333,7 +362,7 @@ impl History {
         self.done.last().is_some_and(|step| {
             step.follows
                 .iter()
-                .any(|(_, follow)| matches!(follow, Property::Size(_) | Property::Bounds { .. }))
+                .any(|(.., follow)| matches!(follow, Property::Size(_) | Property::Bounds { .. }))
         })
     }
 
@@ -344,7 +373,7 @@ impl History {
             .into_iter()
             .flatten()
             .flat_map(|step| {
-                std::iter::once(&step.value).chain(step.follows.iter().map(|(_, value)| value))
+                std::iter::once(&step.value).chain(step.follows.iter().map(|(.., value)| value))
             })
             .any(|value| {
                 matches!(
@@ -369,6 +398,7 @@ impl History {
     pub fn undo(&mut self, pages: &mut [Page]) -> Option<(usize, u32)> {
         self.seal();
         let at = travel(&mut self.done, &mut self.undone, pages, false)?;
+        styles::follow_all(pages);
         Self::travel_over(&mut self.travelled, self.undone.last());
         Some(at)
     }
@@ -377,6 +407,7 @@ impl History {
     pub fn redo(&mut self, pages: &mut [Page]) -> Option<(usize, u32)> {
         self.seal();
         let at = travel(&mut self.undone, &mut self.done, pages, true)?;
+        styles::follow_all(pages);
         Self::travel_over(&mut self.travelled, self.done.last());
         Some(at)
     }
@@ -391,11 +422,28 @@ impl History {
 }
 
 /// Takes a step's edit back, and what followed from it.
-fn revert(page: &mut Page, step: &mut Step) {
-    for (id, follow) in step.follows.iter_mut().rev() {
-        apply(page, *id, follow);
+fn revert(pages: &mut [Page], step: &mut Step) {
+    for (page, id, follow) in step.follows.iter_mut().rev() {
+        apply_at(pages, *page, *id, follow);
     }
-    apply(page, step.layer, &mut step.value);
+    apply_at(pages, step.page, step.layer, &mut step.value);
+}
+
+/// What a step's edits of one page changed besides.
+fn of_page(
+    page: usize,
+    changes: impl IntoIterator<Item = (u32, Property)>,
+) -> Vec<(usize, u32, Property)> {
+    changes
+        .into_iter()
+        .map(|(id, value)| (page, id, value))
+        .collect()
+}
+
+fn apply_at(pages: &mut [Page], page: usize, id: u32, value: &mut Property) {
+    if let Some(page) = pages.get_mut(page) {
+        apply(page, id, value);
+    }
 }
 
 /// The sibling of the layer `id` that starts in the cell of these row and column.
@@ -422,25 +470,15 @@ fn travel(
     again: bool,
 ) -> Option<(usize, u32)> {
     let mut step = from.pop()?;
-    if step.layer == NO_LAYER {
-        apply(pages.get_mut(step.page)?, NO_LAYER, &mut step.value);
-        for (at, value) in &mut step.follows {
-            apply(pages.get_mut(*at as usize)?, NO_LAYER, value);
-        }
-        let at = (step.page, NO_LAYER);
-        to.push(step);
-        return Some(at);
-    }
-    let page = pages.get_mut(step.page)?;
     // What followed an edit may have changed the edited value too: it is taken back before the
     // edit is, and made again after it.
     if again {
-        apply(page, step.layer, &mut step.value);
-        for (id, follow) in &mut step.follows {
-            apply(page, *id, follow);
+        apply_at(pages, step.page, step.layer, &mut step.value);
+        for (page, id, follow) in &mut step.follows {
+            apply_at(pages, *page, *id, follow);
         }
     } else {
-        revert(page, &mut step);
+        revert(pages, &mut step);
     }
     let at = (step.page, step.layer);
     to.push(step);

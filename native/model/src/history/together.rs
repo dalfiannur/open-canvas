@@ -24,7 +24,7 @@ impl History {
         // What each step did stays in the order it was done, which taking the whole back
         // runs through the other way.
         for step in later {
-            first.follows.push((step.layer, step.value));
+            first.follows.push((step.page, step.layer, step.value));
             first.follows.extend(step.follows);
             first.also.push(step.layer);
             first.also.extend(step.also);
@@ -40,10 +40,8 @@ impl History {
             return;
         }
         self.open = false;
-        if let Some(mut step) = self.done.pop_if(|step| step.joined)
-            && let Some(page) = pages.get_mut(step.page)
-        {
-            revert(page, &mut step);
+        if let Some(mut step) = self.done.pop_if(|step| step.joined) {
+            revert(pages, &mut step);
         }
     }
 

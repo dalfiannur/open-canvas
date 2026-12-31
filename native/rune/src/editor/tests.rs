@@ -35,6 +35,7 @@ mod select;
 mod shapes;
 mod snap;
 mod stack;
+mod styles;
 mod tree;
 mod turning;
 mod typography;
@@ -183,6 +184,13 @@ fn commanding(rt: &mut Runtime<Editor>, act: impl FnOnce(&mut Runtime<Editor>)) 
     }));
     act(rt);
     rt.physical_input(PhysicalInput::Modifiers(Mods::NONE));
+}
+
+/// Scrolls the properties to their end.
+fn scroll_down(rt: &mut Runtime<Editor>) {
+    let (x, y) = rt.find("properties").unwrap();
+    rt.wheel(x, y, -3000.0);
+    settle(rt);
 }
 
 /// Selects the layer on top at a window point.

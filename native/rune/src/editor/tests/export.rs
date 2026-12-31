@@ -127,7 +127,10 @@ fn a_shadow_widens_the_picture_to_where_it_falls() {
 fn with_nothing_selected_the_page_is_exported_whole() {
     let folder = Folder::new("page");
     let mut rt = opened();
+    // Under the file's styles.
+    scroll_down(&mut rt);
     add_row(&mut rt);
+    scroll_down(&mut rt);
     scale(&mut rt, 0, "0.5x");
     export(&mut rt, &folder);
 

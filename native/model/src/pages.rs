@@ -141,7 +141,7 @@ impl Document {
         let name = format!("Page {number}");
         let background = self.pages[first].background;
         let guid = self
-            .add_page_record(holder, &position, like, &name)
+            .add_page_record(holder, &position, like, &name, false)
             .map_err(|error| failed(&error))?;
         let page = Page::new(guid, name, background, position, Some(LayerIds::default()));
         self.pages.push(page);

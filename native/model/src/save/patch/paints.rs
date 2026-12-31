@@ -4,6 +4,7 @@ use super::{super::new::choice, *};
 use crate::{
     history::{PaintList, Source as From},
     paint::Fill,
+    styles::StyleSlot,
 };
 
 /// The field a list of paints is in, and the one that names a style that decides it.
@@ -15,7 +16,7 @@ pub(in crate::save) fn fields_of(list: PaintList) -> (&'static str, &'static str
 }
 
 /// Makes a paint a solid color, its alpha as the paint's opacity.
-fn color(paint: &mut Fields<'_>, Rgba([r, g, b, a]): Rgba) -> Result<()> {
+pub(in crate::save) fn color(paint: &mut Fields<'_>, Rgba([r, g, b, a]): Rgba) -> Result<()> {
     paint.set("color", floats(&[r, g, b, 1.0]))?;
     paint.set("opacity", floats(&[a]))?;
     paint.remove("colorVar");
@@ -32,6 +33,10 @@ impl<'d> Patch<'d> {
         index: usize,
         rgba: Rgba,
     ) -> Result<()> {
+        let slot = StyleSlot::of(list);
+        if let Some(style) = target.layer.styles.get(slot) {
+            return self.copy_style(fields, slot, style);
+        }
         let (name, style) = fields_of(list);
         let mut holder = fields.clone();
         holder.set(name, self.effective(target, name)?.ok_or(Malformed)?)?;
@@ -50,6 +55,10 @@ impl<'d> Patch<'d> {
         list: PaintList,
         sources: &[From],
     ) -> Result<()> {
+        let slot = StyleSlot::of(list);
+        if let Some(style) = target.layer.styles.get(slot) {
+            return self.copy_style(fields, slot, style);
+        }
         let (name, style) = fields_of(list);
         let mut holder = fields.clone();
         if let Some(value) = self.effective(target, name)? {

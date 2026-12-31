@@ -25,6 +25,7 @@ mod resize;
 mod save;
 mod sizing;
 mod stack;
+mod styles;
 #[cfg(test)]
 mod tests;
 mod theme;
@@ -126,6 +127,7 @@ pub struct Editor {
     /// The page's layers as the tree shows them.
     tree: TreeModel<layers::Node>,
     inspector: Inspector,
+    styles: styles::StylePanel,
     chrome: Chrome,
     exports: Exports,
     theme: Theme,
@@ -180,6 +182,7 @@ impl Editor {
             camera_zoom: Live::new(1.0),
             tree: layers::empty(),
             inspector: Inspector::default(),
+            styles: styles::StylePanel::default(),
             chrome: Chrome::default(),
             exports: Exports::default(),
             theme: Theme::default(),
@@ -304,6 +307,8 @@ impl Editor {
         }
         self.selection = selection;
         self.notice = None;
+        self.styles.picking = None;
+        self.styles.editing = None;
         self.inspect();
     }
 
@@ -477,9 +482,13 @@ impl Editor {
         let Some((page, _)) = step(&mut self.history, &mut document.pages) else {
             return;
         };
+        // A style is edited on the canvas a file keeps it on, which is no page to show.
+        let shown = !document.pages[page].internal;
         self.drag = None;
         self.edited();
-        self.show_page(page);
+        if shown {
+            self.show_page(page);
+        }
         // A page deleted again, or one that was added and is taken back.
         self.leave_removed_page();
         self.rasters.clear();

@@ -23,6 +23,7 @@ pub mod resize;
 pub mod restack;
 pub mod save;
 pub mod snap;
+pub mod styles;
 pub mod text;
 pub mod turn;
 pub mod view;

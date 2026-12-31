@@ -73,6 +73,13 @@ pub struct Bitmap {
     pub levels: Vec<Level>,
 }
 
+/// Images of one hash are one image.
+impl PartialEq for Bitmap {
+    fn eq(&self, other: &Self) -> bool {
+        self.hash == other.hash
+    }
+}
+
 impl std::fmt::Debug for Bitmap {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let Level { width, height, .. } = self.levels[0];
@@ -126,7 +133,7 @@ pub enum ScaleMode {
     Tile,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct ImagePaint {
     pub bitmap: Arc<Bitmap>,
     pub mode: ScaleMode,

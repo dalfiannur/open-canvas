@@ -17,12 +17,6 @@ fn with_a_text() -> (Runtime<Editor>, u32) {
     (rt, id)
 }
 
-fn scroll_down(rt: &mut Runtime<Editor>) {
-    let (x, y) = rt.find("properties").unwrap();
-    rt.wheel(x, y, -3000.0);
-    settle(rt);
-}
-
 fn text(rt: &Runtime<Editor>, id: u32) -> Text {
     layer(&rt.state, id).text.clone().unwrap()
 }

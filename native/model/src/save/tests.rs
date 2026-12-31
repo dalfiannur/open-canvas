@@ -90,6 +90,8 @@ fn edits_come_back_and_nothing_else_changes() {
         layer.in_instance && layer.text.is_some() && solid(layer)
     });
     let edited = layer(&mut document, headline);
+    // A value of its own takes a layer off the style that gave it, as `History` does.
+    edited.styles.text = None;
     edited.name = "Judul".into();
     edited.transform.tx += 40.5;
     edited.size[0] += 8.0;
@@ -97,6 +99,7 @@ fn edits_come_back_and_nothing_else_changes() {
     text.characters = "Halo\ndunia".into();
     text.size = 42.0;
     let edited = layer(&mut document, inside);
+    edited.styles.fill = None;
     edited.opacity = 0.25;
     edited.fills[0] = Fill::Solid(Rgba([1.0, 0.0, 0.0, 0.5]));
     edited.text.as_mut().unwrap().characters = "Di dalam instance".into();
@@ -125,16 +128,19 @@ fn every_kind_of_edit_comes_back_across_a_page() {
             2 => layer.opacity = 0.5,
             3 => {
                 if solid(layer) {
+                    layer.styles.fill = None;
                     layer.fills[0] = Fill::Solid(Rgba([1.0, 0.0, 0.0, 0.5]));
                 }
             }
             4 => {
+                layer.styles.stroke = None;
                 if let Some(Fill::Solid(color)) = layer.strokes.first_mut() {
                     *color = Rgba([0.0, 1.0, 0.0, 1.0]);
                 }
             }
             5 => {
                 if let Some(text) = &mut layer.text {
+                    layer.styles.text = None;
                     text.characters = "Baru\nsekali".into();
                     text.size += 3.0;
                 }
@@ -356,6 +362,7 @@ mod pasted;
 mod removed;
 mod resized;
 mod shaped;
+mod shared;
 mod stacked;
 mod styled;
 mod turned;

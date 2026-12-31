@@ -23,6 +23,7 @@ use crate::pages::background_of;
 use crate::paint::{Effect, Fill, Hidden, Rgba, effects_of, every_paint, split};
 use crate::regular::{POINTS, Regular, STAR_INNER};
 use crate::save::Dropped;
+use crate::styles::{Keys, Links, Style, follow, library_of, read_styles};
 use crate::text::Text;
 
 /// A transform from a layer's own space to its parent's: `x' = a·x + c·y + tx`.
@@ -149,6 +150,11 @@ pub struct Layer {
     /// draws.
     pub full_ellipse: bool,
     pub corner_radii: [f32; 4],
+    /// The styles the fills, strokes, and text follow.
+    pub styles: Links,
+    /// The scales of the instances the layer is inside, innermost first, which multiply the
+    /// lengths a style gives it; none where no instance it is in is scaled.
+    pub(crate) scales: Option<Arc<[f32]>>,
     pub fills: Vec<Fill>,
     pub strokes: Vec<Fill>,
     pub stroke_weight: f32,
@@ -228,6 +234,8 @@ impl Layer {
             drawn: [0.0; 2],
             full_ellipse: false,
             corner_radii: [0.0; 4],
+            styles: Links::default(),
+            scales: None,
             fills: Vec::new(),
             strokes: Vec::new(),
             stroke_weight: 0.0,
@@ -303,6 +311,8 @@ pub struct Page {
     /// Where it comes among the pages, compared as text.
     pub(crate) position: Vec<u8>,
     pub layers: Vec<Layer>,
+    /// The styles of the file, on the page that keeps them: [`Document::library_page`].
+    pub(crate) styles: Vec<Style>,
     /// The ids given to the page's layers, once it is read.
     ids: Option<LayerIds>,
     /// The page's outermost main components as they were last read, which tells whether their
@@ -333,6 +343,7 @@ impl Page {
             removed: false,
             position,
             layers: Vec::new(),
+            styles: Vec::new(),
             ids,
             components: Vec::new(),
         }
@@ -374,6 +385,7 @@ impl Page {
             removed: false,
             position: Vec::new(),
             layers,
+            styles: Vec::new(),
             ids: Some(LayerIds::default()),
             components: Vec::new(),
         }
@@ -460,7 +472,7 @@ impl Images {
             decoded: self.decoded.clone(),
         }
     }
-    fn load(
+    pub(crate) fn load(
         &mut self,
         fig: &FigDocument,
         image: &open_pencil_fig::model::Image,
@@ -529,19 +541,27 @@ impl Document {
                     removed: false,
                     position: fig.message[fig.index.records[record].position.range()].to_vec(),
                     layers: Vec::new(),
+                    styles: Vec::new(),
                     ids: None,
                     components: Vec::new(),
                 })
             })
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
+        let mut pages = pages;
+        let mut images = Images {
+            file,
+            decoded: HashMap::new(),
+        };
+        let styles = read_styles(&fig, &mut images)?;
+        let library = library_of(&pages);
+        if let Some(page) = pages.get_mut(library) {
+            page.styles = styles;
+        }
         Ok(Self {
             fig,
             pages,
             next_id: 0,
-            images: Images {
-                file,
-                decoded: HashMap::new(),
-            },
+            images,
             dropped: Dropped::new(),
             grown: false,
             minted: None,
@@ -576,7 +596,10 @@ impl Document {
         );
         let page = &mut self.pages[position];
         match read {
-            Ok(Some((layers, _))) => page.take(layers, ids),
+            Ok(Some((layers, _))) => {
+                page.take(layers, ids);
+                self.follow_styles(position);
+            }
             Ok(None) => page.ids = Some(ids),
             Err(error) => {
                 page.ids = Some(ids);
@@ -584,6 +607,32 @@ impl Document {
             }
         }
         Ok(())
+    }
+}
+
+impl Document {
+    /// Gives the layers of a page just read the values of the styles the window has edited
+    /// since the file was written, which the reading does not have.
+    pub(crate) fn follow_styles(&mut self, position: usize) {
+        let library = self.library_page();
+        let mut edited = Vec::new();
+        for style in &self.pages[library].styles {
+            let fig = &self.fig;
+            let filed = fig.index.find(style.guid).and_then(|at| {
+                let fields = fig.record(at).ok()?;
+                Style::read(fig, &mut self.images, at, &fields)
+            });
+            if !filed.is_some_and(|filed| style.says(&filed)) {
+                edited.push(style.clone());
+            }
+        }
+        if edited.is_empty() {
+            return;
+        }
+        let page = &mut self.pages[position];
+        for layer in page.layers.iter_mut().chain(&mut page.components) {
+            follow(layer, &edited);
+        }
     }
 }
 
@@ -624,7 +673,9 @@ pub(crate) fn read_layers(
         return Ok(None);
     };
     let values = fig.properties(&expansion)?;
+    let keys = Keys::read(fig)?;
     let mut reading = Reading {
+        keys: &keys,
         fig,
         expansion: &expansion,
         values: &values,
@@ -636,7 +687,7 @@ pub(crate) fn read_layers(
     };
     let layers = roots(&expansion)
         .into_iter()
-        .map(|at| reading.layer(at, false, 0))
+        .map(|at| reading.layer(at, false, 0, None))
         .collect::<open_pencil_fig::Result<Vec<_>>>()?;
     Ok(Some((layers, reading.occurrences)))
 }
@@ -646,6 +697,7 @@ struct Reading<'a, 'f> {
     fig: &'f FigDocument,
     expansion: &'a open_pencil_fig::Expansion<'f>,
     values: &'a open_pencil_fig::Properties<'f>,
+    keys: &'a Keys,
     images: &'a mut Images,
     ids: &'a mut LayerIds,
     next_id: &'a mut u32,
@@ -674,6 +726,7 @@ impl Reading<'_, '_> {
         at: OccurrenceId,
         in_instance: bool,
         parent_key: u64,
+        scales: Option<&Arc<[f32]>>,
     ) -> open_pencil_fig::Result<Layer> {
         let fields = self.values.of(at)?;
         let record = self.expansion.occurrences[at].record;
@@ -688,21 +741,46 @@ impl Reading<'_, '_> {
             || self.expansion.occurrences[at]
                 .flags
                 .contains(OccurrenceFlags::INSTANCE);
+        // What an instance holds is scaled by it, and by those around it.
+        let scale = self.fig.index.records[record].scale;
+        let held = if self.expansion.occurrences[at]
+            .flags
+            .contains(OccurrenceFlags::INSTANCE)
+            && scale.to_bits() != 1.0_f32.to_bits()
+        {
+            Some(
+                std::iter::once(scale)
+                    .chain(scales.into_iter().flat_map(|scales| scales.iter().copied()))
+                    .collect(),
+            )
+        } else {
+            scales.cloned()
+        };
         let children = self
             .expansion
             .children_of(at)
             .collect::<Vec<_>>()
             .into_iter()
-            .map(|child| self.layer(child, below_instance, key))
+            .map(|child| self.layer(child, below_instance, key, held.as_ref()))
             .collect::<open_pencil_fig::Result<Vec<_>>>()?;
         let mut layer = read_layer(self.fig, &fields, id, children);
         layer.guid = self.fig.index.records[record].guid;
         layer.in_instance = in_instance;
+        layer.scales = scales.cloned();
         let occurrence = &self.expansion.occurrences[at];
         layer.component = (occurrence.flags.contains(OccurrenceFlags::INSTANCE)
             && occurrence.expands != open_pencil_fig::index::NO_GUID)
             .then_some(occurrence.expands);
         let (fig, images) = (self.fig, &mut *self.images);
+        let named = |reference| self.keys.resolve(fig, reference);
+        layer.styles = Links {
+            fill: named(fields.style_id_for_fill()),
+            stroke: named(fields.style_id_for_stroke_fill()),
+            text: layer
+                .text
+                .as_ref()
+                .and_then(|_| named(fields.style_id_for_text())),
+        };
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
         for list in [PaintList::Fills, PaintList::Strokes] {
             let paints = match list {
@@ -868,6 +946,9 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         drawn: size,
         full_ellipse: kind == Some(NodeType::Ellipse) && whole(fields),
         corner_radii,
+        // Read by `Reading::layer`, which knows the file's styles.
+        styles: Links::default(),
+        scales: None,
         // Read with the images, by `Reading::layer`.
         fills: Vec::new(),
         strokes: Vec::new(),

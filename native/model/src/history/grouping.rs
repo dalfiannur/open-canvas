@@ -1,6 +1,6 @@
 //! Grouping layers, and ungrouping a group, a frame, or a section, each as one step.
 
-use super::{History, Property, Step, apply, layers::destination};
+use super::{History, Property, Step, apply, layers::destination, of_page};
 use crate::{
     document::{Page, children_mut},
     group::Grouping,
@@ -108,7 +108,7 @@ impl History {
             page,
             layer: id,
             value: Property::Removed(Slot::default()),
-            follows: changes,
+            follows: of_page(page, changes),
             also: layers,
             joined: true,
         });
@@ -155,7 +155,7 @@ impl History {
             page,
             layer,
             value,
-            follows: changes.collect(),
+            follows: of_page(page, changes),
             also,
             joined: true,
         });

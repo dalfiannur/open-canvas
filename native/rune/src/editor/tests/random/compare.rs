@@ -19,6 +19,24 @@ pub(super) fn compare(shown: &Document, read: &Document) -> BTreeSet<String> {
             .map(|at| document.pages[at].clone())
             .collect()
     };
+    let styles = |document: &Document| -> Vec<_> {
+        let listed = document.styles().map(|style| {
+            let color = style
+                .paints
+                .first()
+                .map(|entry| entry.fill.representative().0);
+            let size = style.text.as_ref().map(|text| text.size);
+            (style.guid, style.name.clone(), color, size)
+        });
+        listed.collect()
+    };
+    if styles(shown) != styles(read) {
+        found.insert(format!(
+            "styles {:?} read {:?}",
+            styles(shown),
+            styles(read)
+        ));
+    }
     let (shown, read) = (pages(shown), pages(read));
     let names =
         |pages: &[Page]| -> Vec<String> { pages.iter().map(|page| page.name.clone()).collect() };
@@ -134,6 +152,7 @@ fn layers_differ(at: &str, shown: &[Layer], read: &[Layer], found: &mut BTreeSet
         differ("group", shown.fits_children == read.fits_children);
         differ("clips", shown.clips == read.clips);
         differ("instance", shown.component == read.component);
+        differ("styles", shown.styles == read.styles);
         layers_differ(&at, &shown.children, &read.children, found);
     }
 }

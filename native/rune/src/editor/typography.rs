@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 use open_pencil_native_model::{
     document::Layer,
     history::Property,
+    styles::StyleSlot,
     text::{AUTO, Align, Font, LineHeight, Look, Spacing, VerticalAlign, style_name, weights},
 };
 use rune::{El, Icon, row};
@@ -92,7 +93,7 @@ impl Editor {
     }
 
     /// The families to choose from: Inter, those of this machine, and those the document names.
-    fn families(&self) -> Vec<ComboboxOption> {
+    pub(super) fn families(&self) -> Vec<ComboboxOption> {
         fn named(layers: &[Layer], found: &mut BTreeSet<String>) {
             for layer in layers {
                 if let Some(text) = &layer.text
@@ -279,18 +280,25 @@ impl Editor {
             .gap(8.0)
             .child(label("Line height", self).w(HALF))
             .child(label("Letter spacing", self).w(HALF));
-        let body = vec![
-            family_picker,
-            pair(style_picker, size, None),
-            named,
-            pair(
-                self.line_field(text.line_height),
-                iconed(self, spacing, &icons::LETTER_SPACING),
-                None,
-            ),
-            pair(align, vertical, Some(settings)),
-        ];
-        let styles = self.dummy(&icons::STYLES, "Text styles", "Styles");
+        // A followed style stands for all but the alignment, which is the text's own.
+        let body = match self.followed_style(layer, StyleSlot::Text) {
+            Some(style) => vec![
+                self.style_row(StyleSlot::Text, style),
+                pair(align, vertical, Some(settings)),
+            ],
+            None => vec![
+                family_picker,
+                pair(style_picker, size, None),
+                named,
+                pair(
+                    self.line_field(text.line_height),
+                    iconed(self, spacing, &icons::LETTER_SPACING),
+                    None,
+                ),
+                pair(align, vertical, Some(settings)),
+            ],
+        };
+        let styles = self.style_button(StyleSlot::Text, overlays);
         Some(section(self, "Typography", vec![styles], body))
     }
 }

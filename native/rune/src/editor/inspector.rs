@@ -61,6 +61,8 @@ pub(super) enum Picked {
     Shadow(usize),
     /// The canvas of the shown page.
     Page,
+    /// The first paint of the paint style of this GUID.
+    Style(u64),
 }
 
 /// What the panel's fields hold while they are edited.
@@ -244,6 +246,12 @@ impl Editor {
             }
             Picked::Shadow(index) => Some(shadow_of(self.effect(index)?)?.color),
             Picked::Page => Some(self.page_color()),
+            Picked::Style(guid) => {
+                match self.document.as_ref()?.style(guid)?.paints.first()?.fill {
+                    Fill::Solid(color) => Some(color),
+                    _ => None,
+                }
+            }
         }
     }
 
@@ -272,6 +280,11 @@ impl Editor {
                 with_shadow(effect, |cast| cast.color = color)
             }),
             Picked::Page => self.paint_page(color),
+            Picked::Style(guid) => self.edit_style(false, guid, |style| {
+                if let Some(entry) = style.paints.first_mut() {
+                    entry.fill = Fill::Solid(color);
+                }
+            }),
         }
     }
 
@@ -460,12 +473,7 @@ impl Editor {
                 vec![self.dummy(&icons::VARIABLES, "Open variables", "Variables")],
                 Vec::new(),
             ),
-            section(
-                self,
-                "Styles",
-                vec![self.dummy(&icons::PLUS, "Add style", "Styles")],
-                Vec::new(),
-            ),
+            self.styles_section(overlays),
             self.export_section(overlays),
         ]
     }

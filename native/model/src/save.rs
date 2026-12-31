@@ -12,6 +12,7 @@ mod pages;
 mod patch;
 mod removed;
 mod settle;
+mod styles;
 #[cfg(test)]
 mod tests;
 mod values;
@@ -213,6 +214,7 @@ impl Document {
         self.grown = true;
         for (position, layers, ids) in read {
             self.pages[position].take(layers, ids);
+            self.follow_styles(position);
         }
         Ok(())
     }
@@ -258,6 +260,8 @@ impl Document {
         let mut patch = Patch::new(fig);
         let mut changed = Vec::new();
         let mut unwritable = Vec::new();
+        // Before the layers, which copy what the styles they follow have now.
+        let styled = styles::write_styles(fig, images, &self.pages, &mut patch)?;
         for (position, page) in self.pages.iter().enumerate() {
             let Some(ids) = page.ids().filter(|_| !page.removed) else {
                 continue;
@@ -327,7 +331,7 @@ impl Document {
             return Err(SaveError::Unwritable(unwritable));
         }
         let paged = pages::write_pages(fig, &self.pages, &mut self.dropped, &mut patch)?;
-        if changed.is_empty() && !paged && !self.grown {
+        if changed.is_empty() && !paged && !styled && !self.grown {
             return Ok(None);
         }
         Ok(Some(Rewritten {
@@ -343,6 +347,10 @@ impl Document {
         let fig = FigDocument::open(file)?;
         self.check_pages(&fig)?;
         let mut images = self.images.over(file.to_vec());
+        let lost = styles::lost_styles(&fig, &mut images, &self.pages)?;
+        if !lost.is_empty() {
+            return Err(SaveError::Unwritable(lost));
+        }
         let mut read = Vec::new();
         for edits in changed {
             let shown = &self.pages[edits.page];

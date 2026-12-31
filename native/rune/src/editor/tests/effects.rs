@@ -38,12 +38,6 @@ fn add(rt: &mut Runtime<Editor>) {
 }
 
 /// Scrolls the panel to its end, where the fields of an open effect are.
-fn scroll_down(rt: &mut Runtime<Editor>) {
-    let (x, y) = rt.find("properties").unwrap();
-    rt.wheel(x, y, -2000.0);
-    settle(rt);
-}
-
 #[test]
 fn a_shadow_is_added_set_and_taken_back_one_step_at_a_time() {
     let (mut rt, id) = with_a_rectangle();

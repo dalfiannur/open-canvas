@@ -31,6 +31,9 @@ pub(super) enum Popup {
     Size(usize),
     /// The scale, and the format, of the export row at this index.
     ExportScale(usize),
+    /// The kinds of style the list's `+` adds, and what a right click on a style offers.
+    AddStyle,
+    Style(u64),
     ExportFormat(usize),
     StrokeSide,
     /// What a right click on the page at this index offers.

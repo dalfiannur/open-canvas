@@ -1,6 +1,8 @@
 //! A text layer's own style as the window sets it: its font, its alignment, and its spacing.
 
-use super::{Align, Font, LineHeight, Text, VerticalAlign};
+use open_pencil_fig::properties::scaled_length;
+
+use super::{Align, CapTrim, Case, Decoration, Font, LineHeight, Text, VerticalAlign};
 
 /// The weights a style can have, with the words Figma names them by in Inter and in the families
 /// of Google Fonts.
@@ -70,6 +72,101 @@ impl Look {
     }
 }
 
+/// The settings of a text that neither its [`Look`] nor its size tells, which a text style
+/// gives it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Finish {
+    pub case: Case,
+    pub decoration: Decoration,
+    pub trim: Option<CapTrim>,
+    /// Space below each paragraph, the first line's indent, and space below each list item.
+    pub spacing: [f32; 3],
+}
+
+impl Finish {
+    /// Whether a file says the same of both: what was measured in the font is not written.
+    #[must_use]
+    pub fn says(&self, other: &Self) -> bool {
+        self.case == other.case
+            && self.decoration == other.decoration
+            && self.trim.is_some() == other.trim.is_some()
+            && self.spacing == other.spacing
+    }
+}
+
+/// All a text style gives a text.
+#[derive(Debug, Clone, PartialEq)]
+pub struct TextStyle {
+    pub font: Font,
+    pub size: f32,
+    /// None where the font's own applies, as [`AUTO`] does.
+    pub line_height: Option<LineHeight>,
+    pub letter_spacing: Spacing,
+    pub finish: Finish,
+    natural_line_height: Option<f32>,
+}
+
+impl TextStyle {
+    /// The settings of `text`, as a style made of it has them.
+    #[must_use]
+    pub fn of(text: &Text) -> Self {
+        Self {
+            font: text.font.clone(),
+            size: text.size,
+            line_height: text.line_height,
+            letter_spacing: text.letter_spacing,
+            finish: text.finish(),
+            natural_line_height: text.natural_line_height,
+        }
+    }
+
+    /// Whether a file says the same of both: what was measured in the font is not written.
+    #[must_use]
+    pub fn says(&self, other: &Self) -> bool {
+        self.font == other.font
+            && self.size.to_bits() == other.size.to_bits()
+            && self.line_height.unwrap_or(AUTO) == other.line_height.unwrap_or(AUTO)
+            && self.letter_spacing == other.letter_spacing
+            && self.finish.says(&other.finish)
+    }
+
+    /// The settings as a text inside instances of these scales takes them, its lengths
+    /// multiplied one instance at a time.
+    #[must_use]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "a file holds lengths as f32"
+    )]
+    pub fn scaled(&self, scales: &[f32]) -> Self {
+        let mut scaled = self.clone();
+        let through = |length: &mut f32| {
+            *length = scales.iter().fold(*length, |length, &scale| {
+                scaled_length(f64::from(length), f64::from(scale)) as f32
+            });
+        };
+        through(&mut scaled.size);
+        if let Some(LineHeight::Pixels(height)) = &mut scaled.line_height {
+            through(height);
+        }
+        if let Spacing::Pixels(spacing) = &mut scaled.letter_spacing {
+            through(spacing);
+        }
+        scaled
+    }
+
+    /// The look of a text of the look `own` once it follows this style: its alignment stays.
+    #[must_use]
+    pub fn look_over(&self, own: &Look) -> Look {
+        Look {
+            font: self.font.clone(),
+            line_height: self.line_height,
+            letter_spacing: self.letter_spacing,
+            natural_line_height: self.natural_line_height,
+            ..own.clone()
+        }
+    }
+}
+
 /// The CSS weights a style can be asked for.
 pub fn weights() -> impl Iterator<Item = f32> {
     WEIGHTS.into_iter().map(|(weight, ..)| weight)
@@ -105,6 +202,38 @@ impl Text {
             line_height: self.line_height,
             letter_spacing: self.letter_spacing,
             natural_line_height: self.natural_line_height,
+        }
+    }
+
+    #[must_use]
+    pub fn finish(&self) -> Finish {
+        Finish {
+            case: self.case,
+            decoration: self.decoration,
+            trim: self.trim,
+            spacing: [
+                self.paragraphs.spacing,
+                self.paragraphs.indent,
+                self.paragraphs.list_spacing,
+            ],
+        }
+    }
+
+    /// Exchanges those settings with `finish`.
+    pub(crate) fn refinish(&mut self, finish: &mut Finish) {
+        std::mem::swap(&mut self.case, &mut finish.case);
+        std::mem::swap(&mut self.decoration, &mut finish.decoration);
+        std::mem::swap(&mut self.trim, &mut finish.trim);
+        let paragraphs = &mut self.paragraphs;
+        for (own, other) in [
+            &mut paragraphs.spacing,
+            &mut paragraphs.indent,
+            &mut paragraphs.list_spacing,
+        ]
+        .into_iter()
+        .zip(&mut finish.spacing)
+        {
+            std::mem::swap(own, other);
         }
     }
 

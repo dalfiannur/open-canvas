@@ -1,6 +1,7 @@
 //! The menus and what their items do: the main menu behind the logo, and the drop-downs of the
 //! toolbar, the file's name, and the zoom.
 
+use open_pencil_native_model::styles::StyleSlot;
 use open_pencil_native_model::{
     align::{Arrangement, Edge},
     autolayout::{Mode, mode_of},
@@ -27,6 +28,7 @@ pub(in crate::editor) enum Command {
     FrameSelection,
     Hand,
     StrokeSide(StrokeSide),
+    AddStyle(StyleSlot),
     Constrain(usize, Constraint),
     Detach,
     GoToMain,
@@ -234,6 +236,7 @@ impl Editor {
             Command::FrameSelection => self.frame_selection(tx),
             Command::Hand => self.pick_hand(),
             Command::StrokeSide(side) => self.set_stroke_side(side),
+            Command::AddStyle(slot) => self.add_style(slot),
             Command::Constrain(axis, constraint) => self.set_constraint(axis, constraint),
             Command::Detach => self.detach_instances(tx),
             Command::GoToMain => self.go_to_main(tx),

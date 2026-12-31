@@ -10,7 +10,7 @@ use std::{borrow::Cow, ops::Range, sync::Arc};
 
 pub use fit::{CapTrim, Truncation, VerticalAlign};
 use fit::{cap_height_of, truncation_of};
-pub use look::{AUTO, Look, Spacing, style_name, weights};
+pub use look::{AUTO, Finish, Look, Spacing, TextStyle, style_name, weights};
 pub use paragraphs::{Item, Items, ListType, Paragraph, Paragraphs};
 
 use open_pencil_fig::model::{

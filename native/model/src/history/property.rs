@@ -3,7 +3,7 @@
 use std::mem::{discriminant, swap};
 
 use super::{
-    EffectSource, PaintList, PaintSlot, Source,
+    EffectSource, Entry, PaintList, PaintSlot, Source,
     effects::{effect_entries, set_effect_entries},
 };
 use crate::{
@@ -14,7 +14,8 @@ use crate::{
     regular::Regular,
     relocate::Move,
     remove::Slot,
-    text::Look,
+    styles::{Style, StyleSlot},
+    text::{Finish, Look},
 };
 
 /// What a layer that holds others is: a frame, a group, or a main component.
@@ -117,6 +118,14 @@ pub enum Property {
         position: [f64; 2],
         size: [f64; 2],
     },
+    /// The style a part of the layer follows, or none.
+    Linked(StyleSlot, Option<u64>),
+    /// All the paints of a list, as a style gives them.
+    Paints(PaintList, Vec<Entry>),
+    /// What a text style sets of a text that its look and size do not tell.
+    Typeset(Box<Finish>),
+    /// A style of the file, whole, by its GUID.
+    Style(Box<Style>),
     /// The layer taken out of its page, or put back.
     Removed(Slot),
     /// The layer in another parent, or at another turn among its siblings, at the same place on
@@ -172,6 +181,13 @@ impl Property {
             Self::Cell(_) => "cell",
             Self::Bounds { .. } => "size",
             Self::Removed(_) => "removal",
+            Self::Linked(StyleSlot::Fill, _) => "fill style",
+            Self::Linked(StyleSlot::Stroke, _) => "stroke style",
+            Self::Linked(StyleSlot::Text, _) => "text style link",
+            Self::Paints(PaintList::Fills, _) => "fill",
+            Self::Paints(PaintList::Strokes, _) => "stroke",
+            Self::Typeset(_) => "text style",
+            Self::Style(_) => "style",
             Self::Moved(_) => "move",
         }
     }
@@ -201,6 +217,28 @@ impl Property {
                 return PaintList::Strokes.recolor(layer, *index, color);
             }
             Self::Shown(list, index, shown) => return list.show(layer, *index, shown),
+            Self::Linked(slot, style) => {
+                if *slot == StyleSlot::Text && layer.text.is_none() {
+                    return false;
+                }
+                swap(style, layer.styles.slot_mut(*slot));
+            }
+            Self::Paints(list, entries) => {
+                let held = list.entries(layer);
+                list.set_entries(
+                    layer,
+                    entries
+                        .drain(..)
+                        .map(|entry| ((entry.fill, entry.blend), entry.shown)),
+                );
+                *entries = held;
+            }
+            Self::Typeset(finish) => {
+                let Some(text) = &mut layer.text else {
+                    return false;
+                };
+                text.refinish(finish);
+            }
             Self::StrokeSide(side) => swap(side, &mut layer.stroke_side),
             // A group is as large as what it holds, which the file says it clips none of.
             Self::Clips(clips) => {
@@ -251,6 +289,7 @@ impl Property {
             // A place among siblings is not the layer's own: `apply` moves it, and changes
             // what is a page's.
             Self::Order(_)
+            | Self::Style(_)
             | Self::PageName(_)
             | Self::PageColor(_)
             | Self::PageRemoved(_)
@@ -279,11 +318,23 @@ impl Property {
                 a == b
             }
             (Self::Paint(a), Self::Paint(b)) => a.list == b.list,
-            (Self::Repaint(a, _), Self::Repaint(b, _)) => a == b,
+            (Self::Repaint(a, _), Self::Repaint(b, _))
+            | (Self::Paints(a, _), Self::Paints(b, _)) => a == b,
+            (Self::Linked(a, _), Self::Linked(b, _)) => a == b,
+            (Self::Style(a), Self::Style(b)) => a.guid == b.guid,
             (Self::Shown(a, one, _), Self::Shown(b, other, _)) => a == b && one == other,
-            // A color of a list written whole is checked with the list.
+            // A color of a list written whole is checked with the list, as are all the paints a
+            // style gives.
             (Self::Recast(_), Self::Effects(_))
             | (Self::Relook(_), Self::Look(_))
+            | (
+                Self::Repaint(PaintList::Fills, _) | Self::Fill(..),
+                Self::Paints(PaintList::Fills, _),
+            )
+            | (
+                Self::Repaint(PaintList::Strokes, _) | Self::Stroke(..),
+                Self::Paints(PaintList::Strokes, _),
+            )
             | (
                 Self::Repaint(PaintList::Fills, _),
                 Self::Fill(..) | Self::Shown(PaintList::Fills, ..),

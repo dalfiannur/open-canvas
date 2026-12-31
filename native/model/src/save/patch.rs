@@ -1,7 +1,10 @@
 //! Writes a layer's changed properties into the record that holds it, or, for a layer inside an
 //! instance, into that instance's override of it.
 
-use std::collections::{HashMap, HashSet};
+use std::{
+    cell::OnceCell,
+    collections::{HashMap, HashSet},
+};
 
 use open_pencil_fig::{
     Document as FigDocument, Expansion, Properties,
@@ -23,6 +26,7 @@ use crate::{
     layout::Constraint,
     paint::Rgba,
     regular::Regular,
+    styles::StyleSlot,
     text::splice,
 };
 
@@ -34,8 +38,9 @@ fn transform_of(layer: &Layer) -> Vec<u8> {
 mod effects;
 mod layout;
 mod message;
-mod paints;
-mod text;
+pub(in crate::save) mod paints;
+pub(in crate::save) mod styles;
+pub(in crate::save) mod text;
 
 /// The fields a text style sets, which a layer keeps as its own once detached from it.
 const TEXT_STYLE_FIELDS: [&str; 10] = [
@@ -77,6 +82,8 @@ struct Target<'a> {
 pub(super) struct Patch<'d> {
     fig: &'d FigDocument,
     records: HashMap<RecordId, Fields<'d>>,
+    /// The styles by their keys, once a reference names one by it.
+    keys: OnceCell<HashMap<Vec<u8>, u64>>,
     /// The records left out of the file.
     removed: HashSet<RecordId>,
 }
@@ -86,6 +93,7 @@ impl<'d> Patch<'d> {
         Self {
             fig,
             records: HashMap::new(),
+            keys: OnceCell::new(),
             removed: HashSet::new(),
         }
     }
@@ -389,8 +397,12 @@ impl<'d> Patch<'d> {
         let mut stale: Vec<&str> = Vec::new();
         for property in properties {
             match property {
-                Property::Characters(_) | Property::Relook(_) => stale.push("derivedTextData"),
-                Property::FontSize(_) => stale.extend(["derivedTextData", "fontSize"]),
+                Property::Characters(_) | Property::Relook(_) | Property::Typeset(_) => {
+                    stale.push("derivedTextData");
+                }
+                Property::FontSize(_) | Property::Linked(StyleSlot::Text, _) => {
+                    stale.extend(["derivedTextData", "fontSize"]);
+                }
                 Property::Radii(_) | Property::StrokeWeight(_) => {
                     stale.extend(["fillGeometry", "strokeGeometry"]);
                 }
@@ -456,23 +468,6 @@ impl<'d> Patch<'d> {
         Ok(found)
     }
 
-    /// The style record a reference names by GUID.
-    fn style(&self, entry: &Fields<'d>, field: &str) -> Result<Option<Fields<'d>>> {
-        if entry.get(field).is_none() {
-            return Ok(None);
-        }
-        let reference = entry.child(field)?;
-        let Some(guid) = reference.get("guid") else {
-            return Ok(None);
-        };
-        match self.fig.index.find(Reader::new(guid).guid()?) {
-            Some(record) => self
-                .parse(self.fig.index.records[record].span.start)
-                .map(Some),
-            None => Ok(None),
-        }
-    }
-
     /// Takes a record or override off the style a field names, so its own values show.
     fn detach(&self, fields: &mut Fields<'d>, target: &Target<'_>, style: &str) -> Result<()> {
         if !target.is_override {
@@ -526,6 +521,10 @@ impl<'d> Patch<'d> {
             | Property::Paint(_)
             | Property::Shown(..)
             | Property::Effects(_)
+            // What the window does to a layer, which a save gets as what differs.
+            | Property::Paints(..)
+            // A style's own record, written by `write_styles`.
+            | Property::Style(_)
             // Written by `page`, on the page's record.
             | Property::PageName(_)
             | Property::PageColor(_)
@@ -635,26 +634,25 @@ impl<'d> Patch<'d> {
             // The window's own form of the edit, which a save gets with what was.
             Property::Look(_) => {}
             Property::Relook(looks) => self.look(fields, target, &looks[0], &looks[1])?,
-            Property::FontSize(size) => {
-                self.unstyle(fields, target)?;
-                fields.set("fontSize", floats(&[*size]))?;
-                fields.remove("derivedTextData");
-                unbind(fields, &["FONT_SIZE"])?;
-            }
+            Property::Linked(slot, style) => self.link(fields, target, *slot, *style)?,
+            Property::Typeset(finish) => match layer.styles.text {
+                Some(style) => self.copy_style(fields, StyleSlot::Text, style)?,
+                None => {
+                    self.unstyle(fields, target, StyleSlot::Text)?;
+                    text::set_finish(fields, finish)?;
+                    fields.remove("derivedTextData");
+                }
+            },
+            Property::FontSize(size) => match layer.styles.text {
+                Some(style) => self.copy_style(fields, StyleSlot::Text, style)?,
+                None => {
+                    self.unstyle(fields, target, StyleSlot::Text)?;
+                    text::set_size(fields, *size)?;
+                    fields.remove("derivedTextData");
+                }
+            },
         }
         Ok(())
-    }
-
-    /// Takes a layer off its text style, keeping what the style gave it as its own.
-    fn unstyle(&self, fields: &mut Fields<'d>, target: &Target<'_>) -> Result<()> {
-        if self.effective(target, "styleIdForText")?.is_some() {
-            for name in TEXT_STYLE_FIELDS {
-                if let Some(value) = self.effective(target, name)? {
-                    fields.set(name, value)?;
-                }
-            }
-        }
-        self.detach(fields, target, "styleIdForText")
     }
 
     /// Gives a text other characters, and the per-character and per-line data to match.

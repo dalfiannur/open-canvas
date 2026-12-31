@@ -30,7 +30,8 @@ selected layer its size.
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Tools`, `Variables`, `Prototype`, sharing and presenting, the scale, pen, pencil, arrow,
 > section, and slice tools, comments, actions, Dev Mode, variants and component properties,
-> searching assets, masks, boolean operations, styles, and JPG, SVG, and PDF export.
+> searching assets, masks, boolean operations, effect and grid styles, and JPG, SVG, and PDF
+> export.
 
 ## What it does
 
@@ -138,6 +139,12 @@ selected layer its size.
   others, placed by the instances copied with them.
 - With nothing selected, `Page` in the right sidebar sets the color of the canvas, which the file
   keeps.
+- With nothing selected, `Styles` lists the file's own text, color, and effect styles by folder.
+  `+` adds a text or color style, a click edits one, and a right click deletes it: layers that
+  follow it take what changes, and keep how they look once it is gone.
+- A fill, stroke, or text that follows a style shows its name with a button that detaches it.
+  The styles button of `Fill`, `Stroke`, and `Typography` picks a style or makes one of the
+  selected layer. A color or font of the layer's own takes it off its style.
 - Shows the page's layers as a tree with an icon for each one's kind, components in purple. The
   row under the pointer has an eye that hides its layer, a hidden one keeps it, and a double click
   on a row renames the layer. Selecting on the canvas opens the tree to the layer.

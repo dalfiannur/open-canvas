@@ -156,7 +156,7 @@ impl PaintList {
 }
 
 /// A paint of a list.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Entry {
     pub fill: Fill,
     pub blend: Blend,

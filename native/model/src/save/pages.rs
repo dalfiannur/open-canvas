@@ -20,13 +20,14 @@ use crate::{
 
 impl Document {
     /// Adds the record of an empty page to what `holder` holds, at `position` among the pages
-    /// and painted as the page `like` is.
+    /// and painted as the page `like` is; an `internal` one is never shown.
     pub(crate) fn add_page_record(
         &mut self,
         holder: u64,
         position: &[u8],
         like: RecordId,
         name: &str,
+        internal: bool,
     ) -> Result<u64, SaveError> {
         let (session, local) = self.minting();
         let local = local + 1;
@@ -47,6 +48,9 @@ impl Document {
         fields.set("type", choice(&fields, "type", "CANVAS")?)?;
         fields.set("name", string(name))?;
         fields.set("visible", boolean(true))?;
+        if internal {
+            fields.set("internalOnly", boolean(true))?;
+        }
         fields.set("opacity", floats(&[1.0]))?;
         fields.set("transform", floats(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0]))?;
         for name in [

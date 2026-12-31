@@ -60,6 +60,7 @@ icons! {
     SIDEBAR: r#"<rect x="2.500" y="3" width="11" height="10" rx="1.500" stroke="currentColor" fill="none"/><path d="M6.500 3v10" stroke="currentColor"/>"#;
     SEARCH: r#"<circle cx="7" cy="7" r="4" stroke="currentColor" fill="none"/><path d="M10 10l3.500 3.500" stroke="currentColor"/>"#;
     PLUS: r#"<path d="M8 3.500v9M3.500 8h9" stroke="currentColor"/>"#;
+    UNLINK: r#"<path d="M7 4.500l1-1a2.500 2.500 0 013.500 3.500l-1 1M9 11.500l-1 1a2.500 2.500 0 01-3.500-3.500l1-1M3 5l2 .500M5 3l.500 2M13 11l-2-.500M11 13l-.500-2" stroke="currentColor" fill="none"/>"#;
     MINUS: r#"<path d="M3.500 8h9" stroke="currentColor"/>"#;
     EYE: r#"<path d="M2 8s2-3.500 6-3.500S14 8 14 8s-2 3.500-6 3.500S2 8 2 8z" stroke="currentColor" fill="none"/><circle cx="8" cy="8" r="1.500" stroke="currentColor" fill="none"/>"#;
     EYE_OFF: r#"<path d="M2 7c1 1.800 3 3 6 3s5-1.200 6-3 M4.500 9.200L3.500 11 M8 10v2 M11.500 9.200l1 1.800" stroke="currentColor" fill="none"/>"#;

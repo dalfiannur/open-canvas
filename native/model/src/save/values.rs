@@ -1,6 +1,7 @@
 //! The values written into records: component property assignments, lengths, variable
 //! bindings, and GUIDs.
 
+use super::patch::styles::reference_of;
 use open_pencil_fig::kiwi::{Malformed, Reader, Result};
 
 use super::fields::{Fields, boolean, string, varuint};
@@ -119,6 +120,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         Property::Position(_) => "transform",
         Property::Size(_) => "size",
         Property::Radii(_) => "cornerRadius",
+        Property::Linked(slot, _) => reference_of(*slot),
         Property::Fill(..)
         | Property::Repaint(PaintList::Fills, _)
         | Property::Shown(PaintList::Fills, ..) => "fillPaints",
@@ -151,7 +153,10 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Regular(_)
         | Property::Limits { .. }
         | Property::Look(_)
-        | Property::Relook(_) => {
+        | Property::Relook(_)
+        | Property::Paints(..)
+        | Property::Typeset(_)
+        | Property::Style(_) => {
             return None;
         }
     })

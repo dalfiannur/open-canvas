@@ -3,7 +3,7 @@
 use open_pencil_native_model::{
     compose::{Blend, Mask, mask_runs},
     document::{Affine, Layer},
-    paint::{Effect, Fill},
+    paint::{Effect, Fill, blur_sigma},
     view::corners,
 };
 
@@ -137,7 +137,7 @@ fn extend(bounds: &mut Option<[f64; 4]>, layer: &Layer, parent: &Affine) {
         .effects
         .iter()
         .fold(0.0, |reach, effect| match *effect {
-            Effect::LayerBlur(sigma) => f64::from(sigma * 3.0),
+            Effect::LayerBlur(radius) => f64::from(blur_sigma(radius) * 3.0),
             _ => reach,
         });
     if layer.size[0] > 0.0 && layer.size[1] > 0.0 {

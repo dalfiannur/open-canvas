@@ -2,12 +2,14 @@
 //! auto layout changes to follow it.
 
 mod differences;
+mod effects;
 mod grouping;
 mod layers;
 mod paints;
 mod together;
 
 pub(crate) use differences::differences;
+pub use effects::EffectSource;
 pub use paints::{PaintList, PaintSlot, Source};
 
 use std::mem::{discriminant, swap};
@@ -15,7 +17,7 @@ use std::mem::{discriminant, swap};
 use crate::{
     document::{Layer, Page, siblings_mut},
     layout::{self, Measure, Sizing},
-    paint::{Fill, Rgba},
+    paint::{Effect, Fill, Rgba},
     relocate::Move,
     remove::Slot,
 };
@@ -39,6 +41,10 @@ pub enum Property {
     /// the file's one for one: what a save writes of added and removed paints.
     Repaint(PaintList, Vec<Source>),
     StrokeWeight(f32),
+    /// The shadows and blurs, whole.
+    Effects(Vec<Effect>),
+    /// The effects, each by the one of the file it is written over: what a save writes of them.
+    Recast(Vec<(Effect, EffectSource)>),
     Characters(String),
     FontSize(f32),
     /// Where the layer comes among its siblings.
@@ -83,6 +89,7 @@ impl Property {
             })
             | Self::Repaint(PaintList::Strokes, _) => "stroke",
             Self::StrokeWeight(_) => "stroke weight",
+            Self::Effects(_) | Self::Recast(_) => "effect",
             Self::Characters(_) => "text",
             Self::FontSize(_) => "font size",
             Self::Order(_) => "order",
@@ -116,6 +123,7 @@ impl Property {
             Self::Stroke(index, color) => return swap_solid(&mut layer.strokes, *index, color),
             Self::Paint(slot) => return slot.swap(layer),
             Self::StrokeWeight(weight) => swap(weight, &mut layer.stroke_weight),
+            Self::Effects(effects) => swap(effects, &mut layer.effects),
             Self::Characters(characters) => {
                 let Some(text) = &mut layer.text else {
                     return false;
@@ -129,7 +137,11 @@ impl Property {
                 swap(size, &mut text.size);
             }
             // A place among siblings is not the layer's own: `apply` moves it.
-            Self::Order(_) | Self::Removed(_) | Self::Moved(_) | Self::Repaint(..) => return false,
+            Self::Order(_)
+            | Self::Removed(_)
+            | Self::Moved(_)
+            | Self::Repaint(..)
+            | Self::Recast(_) => return false,
             Self::Sizing(sizing) => sizing.swap(layer),
             Self::Cell([row, column]) => {
                 let Some(cell) = &mut layer.place.cell else {
@@ -151,7 +163,8 @@ impl Property {
             (Self::Paint(a), Self::Paint(b)) => a.list == b.list,
             (Self::Repaint(a, _), Self::Repaint(b, _)) => a == b,
             // A color of a list written whole is checked with the list.
-            (Self::Repaint(PaintList::Fills, _), Self::Fill(..))
+            (Self::Recast(_), Self::Effects(_))
+            | (Self::Repaint(PaintList::Fills, _), Self::Fill(..))
             | (Self::Repaint(PaintList::Strokes, _), Self::Stroke(..)) => true,
             _ => discriminant(self) == discriminant(other),
         }
@@ -233,7 +246,9 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Fill(..)
         | Property::Stroke(..)
         | Property::Paint(_)
-        | Property::Repaint(..) => false,
+        | Property::Repaint(..)
+        | Property::Effects(_)
+        | Property::Recast(_) => false,
     }
 }
 

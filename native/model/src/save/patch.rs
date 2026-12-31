@@ -28,6 +28,7 @@ fn transform_of(layer: &Layer) -> Vec<u8> {
     floats(&[t.a, t.c, t.tx, t.b, t.d, t.ty].map(narrow))
 }
 
+mod effects;
 mod layout;
 mod message;
 mod paints;
@@ -344,6 +345,7 @@ impl<'d> Patch<'d> {
         let style = match name {
             "fillPaints" => Some("styleIdForFill"),
             "strokePaints" => Some("styleIdForStrokeFill"),
+            "effects" => Some("styleIdForEffect"),
             _ if TEXT_STYLE_FIELDS.contains(&name) => Some("styleIdForText"),
             _ => None,
         };
@@ -405,6 +407,7 @@ impl<'d> Patch<'d> {
         let named = match style {
             "styleIdForFill" => inherited.style_id_for_fill(),
             "styleIdForStrokeFill" => inherited.style_id_for_stroke_fill(),
+            "styleIdForEffect" => inherited.style_id_for_effect(),
             _ => inherited.style_id_for_text(),
         };
         if named.is_some() {
@@ -436,7 +439,9 @@ impl<'d> Patch<'d> {
             Property::Bounds { .. }
             | Property::Removed(_)
             | Property::Moved(_)
-            | Property::Paint(_) => {}
+            | Property::Paint(_)
+            | Property::Effects(_) => {}
+            Property::Recast(effects) => self.recast(fields, target, effects)?,
             Property::Cell([row, column]) => {
                 fields.set("gridRowAnchor", guid_bytes(*row))?;
                 fields.set("gridColumnAnchor", guid_bytes(*column))?;

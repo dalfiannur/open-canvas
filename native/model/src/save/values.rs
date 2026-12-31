@@ -4,7 +4,10 @@
 use open_pencil_fig::kiwi::{Malformed, Reader, Result};
 
 use super::fields::{Fields, boolean, string, varuint};
-use crate::history::{PaintList, Property};
+use crate::{
+    history::{EffectSource, PaintList, Property},
+    paint::{Effect, Shadow},
+};
 
 /// Gives an instance's component property a layer's visibility or text.
 pub(super) fn assign(holder: &mut Fields<'_>, definition: u64, property: &Property) -> Result<()> {
@@ -46,7 +49,40 @@ pub(super) fn unscaled(property: &Property, scale: f32) -> Property {
         Property::Radii(radii) => Property::Radii(radii.map(|radius| radius / scale)),
         Property::StrokeWeight(weight) => Property::StrokeWeight(weight / scale),
         Property::FontSize(size) => Property::FontSize(size / scale),
+        Property::Recast(effects) => Property::Recast(
+            effects
+                .iter()
+                .map(|&(effect, source)| {
+                    let source = match source {
+                        EffectSource::Changed(at, was) => {
+                            EffectSource::Changed(at, shrunk(was, scale))
+                        }
+                        other => other,
+                    };
+                    (shrunk(effect, scale), source)
+                })
+                .collect(),
+        ),
         other => other.clone(),
+    }
+}
+
+/// The lengths of an effect in the units of a component an instance shows `scale` times as large.
+fn shrunk(effect: Effect, scale: f32) -> Effect {
+    let cast = |shadow: Shadow| Shadow {
+        offset: shadow.offset.map(|length| length / scale),
+        radius: shadow.radius / scale,
+        spread: shadow.spread / scale,
+        color: shadow.color,
+    };
+    match effect {
+        Effect::DropShadow { shadow, behind } => Effect::DropShadow {
+            shadow: cast(shadow),
+            behind,
+        },
+        Effect::InnerShadow(shadow) => Effect::InnerShadow(cast(shadow)),
+        Effect::LayerBlur(radius) => Effect::LayerBlur(radius / scale),
+        Effect::BackgroundBlur(radius) => Effect::BackgroundBlur(radius / scale),
     }
 }
 
@@ -62,6 +98,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         Property::Fill(..) | Property::Repaint(PaintList::Fills, _) => "fillPaints",
         Property::Stroke(..) | Property::Repaint(PaintList::Strokes, _) => "strokePaints",
         Property::StrokeWeight(_) => "strokeWeight",
+        Property::Recast(_) => "effects",
         Property::Characters(_) => "textData",
         Property::FontSize(_) => "fontSize",
         Property::Order(_)
@@ -70,7 +107,8 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Bounds { .. }
         | Property::Removed(_)
         | Property::Moved(_)
-        | Property::Paint(_) => {
+        | Property::Paint(_)
+        | Property::Effects(_) => {
             return None;
         }
     })

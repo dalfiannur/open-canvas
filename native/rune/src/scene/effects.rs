@@ -2,7 +2,7 @@
 
 use open_pencil_native_model::{
     document::{Layer, Shape as Body},
-    paint::Effect,
+    paint::{Effect, blur_sigma},
 };
 use rune::Shadow;
 
@@ -46,19 +46,20 @@ impl Builder<'_> {
         let mut backdrops = Vec::new();
         for effect in &layer.effects {
             match *effect {
-                Effect::LayerBlur(sigma) => {
+                Effect::LayerBlur(radius) => {
+                    let sigma = blur_sigma(radius);
                     if sigma * scale > MAX_BLUR_SIGMA {
                         self.notes.note("layer blur wider than Rune draws: capped");
                     }
                     effects.blur = sigma * scale;
                 }
-                Effect::BackgroundBlur(sigma) => match radii {
+                Effect::BackgroundBlur(radius) => match radii {
                     Some(radii) => backdrops.push(Item::Box {
                         rect: [x, y, w, h],
                         radii,
                         shadow: None,
                         knockout: false,
-                        backdrop: sigma * scale,
+                        backdrop: blur_sigma(radius) * scale,
                     }),
                     None => self
                         .notes
@@ -68,7 +69,7 @@ impl Builder<'_> {
                     let cast = Shadow {
                         x: shadow.offset[0] * scale,
                         y: shadow.offset[1] * scale,
-                        blur: shadow.sigma * scale * 2.0,
+                        blur: blur_sigma(shadow.radius) * scale * 2.0,
                         spread: shadow.spread * scale,
                         color: color(shadow.color, opacity),
                         inset: false,
@@ -98,7 +99,7 @@ impl Builder<'_> {
                         shadow: Some(Shadow {
                             x: shadow.offset[0] * scale,
                             y: shadow.offset[1] * scale,
-                            blur: shadow.sigma * scale * 2.0,
+                            blur: blur_sigma(shadow.radius) * scale * 2.0,
                             spread: shadow.spread * scale,
                             color: color(shadow.color, opacity),
                             inset: true,

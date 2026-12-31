@@ -13,11 +13,15 @@ use rune_kit_core::{
     TextArea, TextInput,
 };
 
-use super::{Editor, INSPECTOR_WIDTH, corners::Corners};
+use super::{
+    Editor, INSPECTOR_WIDTH,
+    corners::Corners,
+    effects::{EffectFields, shadow_of, with_shadow},
+};
 
 const PADDING: f32 = 10.0;
 /// The width of the panel's content.
-const CONTENT: f32 = INSPECTOR_WIDTH - 2.0 * PADDING;
+pub(super) const CONTENT: f32 = INSPECTOR_WIDTH - 2.0 * PADDING;
 const HALF: f32 = (CONTENT - 8.0) / 2.0;
 /// The fill a shape or frame is given, as Figma's `#d9d9d9`.
 const SHAPE_FILL: Rgba = Rgba([217.0 / 255.0, 217.0 / 255.0, 217.0 / 255.0, 1.0]);
@@ -29,6 +33,15 @@ fn title(list: PaintList) -> &'static str {
         PaintList::Fills => "Fill",
         PaintList::Strokes => "Stroke",
     }
+}
+
+/// What the open color picker colors.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Picked {
+    /// A solid paint of a list, by its index.
+    Paint(PaintList, usize),
+    /// The shadow of the effect at this index.
+    Shadow(usize),
 }
 
 /// What the panel's fields hold while they are edited.
@@ -43,9 +56,10 @@ pub(super) struct Inspector {
     weight: NumberFieldState,
     size: NumberFieldState,
     pub(super) characters: TextEdit,
-    /// The solid paint whose color picker is open, and the color it shows: a hue stays while
-    /// the color passes through gray.
-    picker: Option<(PaintList, usize, Hsv)>,
+    /// What the open color picker colors, and the color it shows: a hue stays while the color
+    /// passes through gray.
+    pub(super) picker: Option<(Picked, Hsv)>,
+    pub(super) effects: EffectFields,
     hex: TextEdit,
     alpha: NumberFieldState,
 }
@@ -166,59 +180,118 @@ impl Editor {
     }
 
     fn open_picker(&mut self, list: PaintList, index: usize) {
-        if matches!(self.inspector.picker, Some((open, at, _)) if open == list && at == index) {
+        let picked = Picked::Paint(list, index);
+        if matches!(self.inspector.picker, Some((open, _)) if open == picked) {
             self.inspector.picker = None;
             return;
         }
-        let Some(Fill::Solid(Rgba([r, g, b, a]))) = self
-            .selected_layer()
-            .and_then(|layer| list.of(layer).get(index))
-        else {
+        let Some(color) = self.picked_color(picked) else {
             return;
         };
-        let hsv = Hsv::from_srgb([*r, *g, *b]);
-        self.inspector.alpha = NumberFieldState::new(Some(f64::from(*a) * 100.0));
-        self.inspector.hex = TextEdit::new(hsv.hex());
-        self.inspector.picker = Some((list, index, hsv));
+        self.inspector.effects.open = None;
+        self.show_color(picked, color);
     }
 
-    fn set_paint(&mut self, change: impl FnOnce(&mut Rgba)) {
-        let Some((list, index, _)) = self.inspector.picker else {
+    fn picked_color(&self, picked: Picked) -> Option<Rgba> {
+        let layer = self.selected_layer()?;
+        match picked {
+            Picked::Paint(list, index) => match list.of(layer).get(index) {
+                Some(&Fill::Solid(color)) => Some(color),
+                _ => None,
+            },
+            Picked::Shadow(index) => Some(shadow_of(*layer.effects.get(index)?)?.color),
+        }
+    }
+
+    /// Opens the color picker on `color`.
+    pub(super) fn show_color(&mut self, picked: Picked, Rgba([r, g, b, a]): Rgba) {
+        let hsv = Hsv::from_srgb([r, g, b]);
+        self.inspector.alpha = NumberFieldState::new(Some(f64::from(a) * 100.0));
+        self.inspector.hex = TextEdit::new(hsv.hex());
+        self.inspector.picker = Some((picked, hsv));
+    }
+
+    fn recolor(&mut self, change: impl FnOnce(&mut Rgba)) {
+        let Some((picked, _)) = self.inspector.picker else {
             return;
         };
-        let Some(&Fill::Solid(mut color)) = self
-            .selected_layer()
-            .and_then(|layer| list.of(layer).get(index))
-        else {
+        let Some(mut color) = self.picked_color(picked) else {
             return;
         };
         change(&mut color);
-        self.edit(|_| match list {
-            PaintList::Fills => Property::Fill(index, color),
-            PaintList::Strokes => Property::Stroke(index, color),
-        });
+        match picked {
+            Picked::Paint(PaintList::Fills, index) => self.edit(|_| Property::Fill(index, color)),
+            Picked::Paint(PaintList::Strokes, index) => {
+                self.edit(|_| Property::Stroke(index, color));
+            }
+            Picked::Shadow(index) => self.set_effect(index, |effect| {
+                with_shadow(effect, |cast| cast.color = color)
+            }),
+        }
     }
 
     fn set_color(&mut self, hsv: Hsv) {
-        if let Some((list, index, _)) = self.inspector.picker {
-            self.inspector.picker = Some((list, index, hsv));
+        if let Some((picked, _)) = self.inspector.picker {
+            self.inspector.picker = Some((picked, hsv));
         }
         let [r, g, b] = hsv.to_srgb();
-        self.set_paint(|Rgba(color)| *color = [r, g, b, color[3]]);
+        self.recolor(|Rgba(color)| *color = [r, g, b, color[3]]);
+    }
+
+    /// The open color picker and its alpha, added to `panel`.
+    #[expect(clippy::cast_possible_truncation, reason = "an alpha is 0..=1")]
+    pub(super) fn color_picker(&self, named: &str, panel: El) -> El {
+        let (kit, fields) = (&self.kit, &self.inspector);
+        let Some((_, shown)) = fields.picker else {
+            return panel;
+        };
+        panel
+            .child(
+                ColorPicker::new(shown)
+                    .label(named)
+                    .size(CONTENT, 140.0)
+                    .hex_field(&fields.hex, |editor: &mut Self| &mut editor.inspector.hex)
+                    .on_change(|editor: &mut Self, hsv, _| editor.set_color(hsv))
+                    .build(kit)
+                    .key("picker"),
+            )
+            .child(
+                number("Alpha", &fields.alpha)
+                    .suffix("%")
+                    .min(0.0)
+                    .max(100.0)
+                    .on_edit(|editor: &mut Self| &mut editor.inspector.alpha)
+                    .on_change(|editor: &mut Self, value| {
+                        if let Some(value) = value {
+                            editor.recolor(|Rgba(color)| color[3] = value as f32 / 100.0);
+                        }
+                    })
+                    .build(kit)
+                    .key("alpha"),
+            )
     }
 }
 
-fn label(content: impl Into<String>, kit: &Kit) -> El {
+pub(super) fn label(content: impl Into<String>, kit: &Kit) -> El {
     text(content.into())
         .font(TextStyle::new(12.0, 400.0))
         .color(kit.c.text_muted)
 }
 
-fn heading(content: &str, kit: &Kit) -> El {
+pub(super) fn heading(content: &str, kit: &Kit) -> El {
     text(content)
         .font(TextStyle::new(12.0, 600.0))
         .color(kit.c.text_strong)
         .pt(8.0)
+}
+
+/// A small button of a glyph, keyed and named `name`.
+pub(super) fn button(glyph: &str, name: String, kit: &Kit) -> El {
+    Button::new(glyph)
+        .variant(ButtonVariant::Ghost)
+        .build(kit)
+        .label(name.clone())
+        .key(name)
 }
 
 /// A number field with its name inside it, which scrubs when dragged.
@@ -303,29 +376,19 @@ fn geometry(editor: &Editor) -> El {
     }
 }
 
-#[expect(
-    clippy::cast_possible_truncation,
-    reason = "a layer's measures are f32"
-)]
 fn paint_rows(editor: &Editor, layer: &Layer, list: PaintList, mut panel: El) -> El {
     let (kit, fields) = (&editor.kit, &editor.inspector);
-    let button = |glyph: &str, name: String| {
-        Button::new(glyph)
-            .variant(ButtonVariant::Ghost)
-            .build(kit)
-            .label(name.clone())
-            .key(name)
-    };
     let named = title(list);
     panel = panel.child(
         row()
+            .key(named)
             .w_full()
             .center_y()
             .pt(8.0)
             .child(heading(named, kit).pt(0.0))
             .child(el().grow(1.0))
             .child(
-                button("+", format!("Add {named}"))
+                button("+", format!("Add {named}"), kit)
                     .on_press(move |editor: &mut Editor| editor.add_paint(list)),
             ),
     );
@@ -350,40 +413,15 @@ fn paint_rows(editor: &Editor, layer: &Layer, list: PaintList, mut panel: El) ->
                             .fill(color),
                     )
                     .child(label(format!("{}  {:.0}%", hsv.hex(), a * 100.0), kit));
-                let remove = button("\u{2212}", format!("Remove {named} {index}"))
+                let remove = button("\u{2212}", format!("Remove {named} {index}"), kit)
                     .on_press(move |editor: &mut Editor| editor.remove_paint(list, index));
-                panel = panel.child(row().w_full().center_y().child(swatch).child(remove));
-                if let Some((open, at, shown)) = fields.picker
-                    && open == list
-                    && at == index
-                {
-                    panel = panel
-                        .child(
-                            ColorPicker::new(shown)
-                                .label(named)
-                                .size(CONTENT, 140.0)
-                                .hex_field(&fields.hex, |editor: &mut Editor| {
-                                    &mut editor.inspector.hex
-                                })
-                                .on_change(|editor: &mut Editor, hsv, _| editor.set_color(hsv))
-                                .build(kit),
-                        )
-                        .child(
-                            number("Alpha", &fields.alpha)
-                                .suffix("%")
-                                .min(0.0)
-                                .max(100.0)
-                                .on_edit(|editor: &mut Editor| &mut editor.inspector.alpha)
-                                .on_change(|editor: &mut Editor, value| {
-                                    if let Some(value) = value {
-                                        editor.set_paint(|Rgba(color)| {
-                                            color[3] = value as f32 / 100.0;
-                                        });
-                                    }
-                                })
-                                .build(kit)
-                                .key("alpha"),
-                        );
+                let entry = row()
+                    .key(format!("{named}-row-{index}"))
+                    .w_full()
+                    .center_y();
+                panel = panel.child(entry.child(swatch).child(remove));
+                if matches!(fields.picker, Some((open, _)) if open == Picked::Paint(list, index)) {
+                    panel = editor.color_picker(named, panel);
                 }
                 continue;
             }
@@ -399,7 +437,7 @@ fn paint_rows(editor: &Editor, layer: &Layer, list: PaintList, mut panel: El) ->
             }
             Fill::Approximate(_) => "Pattern or missing image".to_owned(),
         };
-        panel = panel.child(label(name, kit));
+        panel = panel.child(label(name, kit).key(format!("{named}-row-{index}")));
     }
     panel
 }
@@ -457,9 +495,11 @@ fn properties(editor: &Editor, layer: &Layer, mut panel: El) -> El {
                         editor.edit(|_| Property::StrokeWeight(value as f32));
                     }
                 })
-                .build(kit),
+                .build(kit)
+                .key("weight"),
         );
     }
+    panel = editor.effect_rows(layer, panel);
     if layer.text.is_some() {
         panel = panel
             .child(heading("Text", kit))

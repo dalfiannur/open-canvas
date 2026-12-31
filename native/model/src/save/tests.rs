@@ -341,6 +341,7 @@ fn the_saved_message_states_its_size() {
     assert!(states_size, "frame descriptor {descriptor:#04x}");
 }
 
+mod cast;
 mod created;
 mod duplicated;
 mod grouped;

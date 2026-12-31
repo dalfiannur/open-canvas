@@ -1045,11 +1045,11 @@ mod tests {
             .collect();
         assert_eq!(avatars.len(), 3);
         assert!(avatars.values().all(|&[w, h]| w > 1.0 && h > 1.0));
-        // A group blurs its children by a radius of 200, a sigma of 86.
+        // A group blurs its children by a radius of 200.
         assert!(layers.iter().any(|l| {
             l.effects
                 .iter()
-                .any(|e| matches!(e, Effect::LayerBlur(sigma) if (sigma - 86.0).abs() < 1e-3))
+                .any(|e| matches!(e, Effect::LayerBlur(radius) if (radius - 200.0).abs() < 1e-3))
         }));
         // A thumb casts one drop shadow and two inner ones.
         assert!(layers.iter().any(|l| {

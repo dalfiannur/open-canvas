@@ -1,0 +1,292 @@
+//! The shadows and blurs of the selected layer: added, removed, and set in the properties panel.
+
+use open_pencil_native_model::{
+    document::Layer,
+    history::Property,
+    paint::{Effect, Rgba, Shadow},
+};
+use rune::{El, col, el, row};
+use rune_kit_core::{NumberField, NumberFieldState, SegmentedControl};
+
+use super::{
+    Editor,
+    inspector::{CONTENT, Picked, button, heading, label, number},
+};
+
+/// The effect a `+` adds, as Figma's: a soft shadow just below the layer.
+const ADDED: Effect = Effect::DropShadow {
+    shadow: Shadow {
+        offset: [0.0, 4.0],
+        radius: 4.0,
+        spread: 0.0,
+        color: Rgba([0.0, 0.0, 0.0, 0.25]),
+    },
+    behind: false,
+};
+
+/// The kinds of effect, as their buttons name them and as the list does.
+const KINDS: [(&str, &str); 4] = [
+    ("Drop", "Drop shadow"),
+    ("Inner", "Inner shadow"),
+    ("Blur", "Layer blur"),
+    ("Back", "Background blur"),
+];
+
+fn kind(effect: Effect) -> usize {
+    match effect {
+        Effect::DropShadow { .. } => 0,
+        Effect::InnerShadow(_) => 1,
+        Effect::LayerBlur(_) => 2,
+        Effect::BackgroundBlur(_) => 3,
+    }
+}
+
+pub(super) fn shadow_of(effect: Effect) -> Option<Shadow> {
+    match effect {
+        Effect::DropShadow { shadow, .. } | Effect::InnerShadow(shadow) => Some(shadow),
+        Effect::LayerBlur(_) | Effect::BackgroundBlur(_) => None,
+    }
+}
+
+fn radius_of(effect: Effect) -> f32 {
+    match effect {
+        Effect::DropShadow { shadow, .. } | Effect::InnerShadow(shadow) => shadow.radius,
+        Effect::LayerBlur(radius) | Effect::BackgroundBlur(radius) => radius,
+    }
+}
+
+/// `effect` of another kind, keeping what both kinds have.
+fn of_kind(effect: Effect, kind: usize) -> Effect {
+    let shadow = shadow_of(effect)
+        .or_else(|| shadow_of(ADDED))
+        .map(|cast| Shadow {
+            radius: radius_of(effect),
+            ..cast
+        });
+    match (kind, shadow) {
+        (0, Some(shadow)) => Effect::DropShadow {
+            shadow,
+            behind: false,
+        },
+        (1, Some(shadow)) => Effect::InnerShadow(shadow),
+        (2, _) => Effect::LayerBlur(radius_of(effect)),
+        (3, _) => Effect::BackgroundBlur(radius_of(effect)),
+        _ => effect,
+    }
+}
+
+pub(super) fn with_shadow(effect: Effect, change: impl FnOnce(&mut Shadow)) -> Effect {
+    let mut effect = effect;
+    match &mut effect {
+        Effect::DropShadow { shadow, .. } | Effect::InnerShadow(shadow) => change(shadow),
+        Effect::LayerBlur(_) | Effect::BackgroundBlur(_) => {}
+    }
+    effect
+}
+
+/// A number of the open effect.
+#[derive(Debug, Clone, Copy)]
+enum Measure {
+    X,
+    Y,
+    Blur,
+    Spread,
+}
+
+/// Which effect is open, and what its fields hold.
+#[derive(Default)]
+pub(super) struct EffectFields {
+    pub(super) open: Option<usize>,
+    fields: [NumberFieldState; 4],
+}
+
+impl Editor {
+    fn effect(&self, index: usize) -> Option<Effect> {
+        self.selected_layer()?.effects.get(index).copied()
+    }
+
+    /// Gives the selected layer these effects.
+    fn set_effects(&mut self, change: impl FnOnce(&mut Vec<Effect>)) {
+        let Some(mut effects) = self.selected_layer().map(|layer| layer.effects.clone()) else {
+            return;
+        };
+        change(&mut effects);
+        self.edit(|_| Property::Effects(effects));
+    }
+
+    /// Changes the effect at `index`.
+    pub(super) fn set_effect(&mut self, index: usize, change: impl FnOnce(Effect) -> Effect) {
+        self.set_effects(|effects| {
+            if let Some(effect) = effects.get_mut(index) {
+                *effect = change(*effect);
+            }
+        });
+    }
+
+    /// Opens the settings of the effect at `index`, or closes them where they are open.
+    fn toggle_effect(&mut self, index: usize) {
+        if self.inspector.effects.open == Some(index) {
+            self.inspector.effects.open = None;
+            self.inspector.picker = None;
+        } else {
+            self.open_effect(index);
+        }
+    }
+
+    fn open_effect(&mut self, index: usize) {
+        let Some(effect) = self.effect(index) else {
+            return;
+        };
+        let cast = shadow_of(effect);
+        let [x, y] = cast.map_or([0.0; 2], |cast| cast.offset);
+        let spread = cast.map_or(0.0, |cast| cast.spread);
+        self.inspector.effects = EffectFields {
+            open: Some(index),
+            fields: [x, y, radius_of(effect), spread]
+                .map(|value| NumberFieldState::new(Some(f64::from(value)))),
+        };
+        self.inspector.picker = None;
+        if let Some(cast) = cast {
+            self.show_color(Picked::Shadow(index), cast.color);
+        }
+    }
+
+    /// Adds a drop shadow over the selected layer's effects, and opens it.
+    fn add_effect(&mut self) {
+        let Some(index) = self.selected_layer().map(|layer| layer.effects.len()) else {
+            return;
+        };
+        self.history.seal();
+        self.set_effects(|effects| effects.push(ADDED));
+        self.history.seal();
+        self.inspect();
+        self.open_effect(index);
+    }
+
+    fn remove_effect(&mut self, index: usize) {
+        self.history.seal();
+        self.set_effects(|effects| {
+            if index < effects.len() {
+                effects.remove(index);
+            }
+        });
+        self.history.seal();
+        self.inspect();
+    }
+
+    fn set_effect_kind(&mut self, index: usize, kind: usize) {
+        self.history.seal();
+        self.set_effect(index, |effect| of_kind(effect, kind));
+        self.history.seal();
+        self.open_effect(index);
+    }
+
+    fn effect_field(&self, index: usize, measure: Measure) -> NumberField {
+        let at = measure as usize;
+        let (prefix, name) = match measure {
+            Measure::X => ("X", "Shadow x"),
+            Measure::Y => ("Y", "Shadow y"),
+            Measure::Blur => ("Blur", "Blur radius"),
+            Measure::Spread => ("Spread", "Shadow spread"),
+        };
+        let field = number(prefix, &self.inspector.effects.fields[at])
+            .label(name)
+            .on_edit(move |editor: &mut Self| &mut editor.inspector.effects.fields[at])
+            .on_change(move |editor: &mut Self, value| {
+                if let Some(value) = value {
+                    editor.measure_effect(index, measure, value);
+                }
+            });
+        match measure {
+            Measure::Blur => field.min(0.0),
+            Measure::X | Measure::Y | Measure::Spread => field,
+        }
+    }
+
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "a layer's measures are f32"
+    )]
+    fn measure_effect(&mut self, index: usize, measure: Measure, value: f64) {
+        let value = value as f32;
+        self.set_effect(index, |effect| match measure {
+            Measure::X => with_shadow(effect, |cast| cast.offset[0] = value),
+            Measure::Y => with_shadow(effect, |cast| cast.offset[1] = value),
+            Measure::Spread => with_shadow(effect, |cast| cast.spread = value),
+            Measure::Blur => match effect {
+                Effect::LayerBlur(_) => Effect::LayerBlur(value.max(0.0)),
+                Effect::BackgroundBlur(_) => Effect::BackgroundBlur(value.max(0.0)),
+                shadow => with_shadow(shadow, |cast| cast.radius = value.max(0.0)),
+            },
+        });
+    }
+
+    fn effect_settings(&self, index: usize, effect: Effect) -> El {
+        let labels = KINDS.map(|(short, _)| short);
+        let kinds = SegmentedControl::new(&labels, Some(kind(effect)))
+            .label("Effect kind")
+            .width(Some(CONTENT))
+            .on_pick(move |editor: &mut Self, picked, _| editor.set_effect_kind(index, picked));
+        let field = |measure: Measure, key: &str| {
+            self.effect_field(index, measure).build(&self.kit).key(key)
+        };
+        let mut settings = col()
+            .key(format!("effect-settings-{index}"))
+            .gap(6.0)
+            .child(kinds.build(&self.kit).key("effect-kind"));
+        if shadow_of(effect).is_none() {
+            return settings.child(field(Measure::Blur, "effect-blur"));
+        }
+        settings = settings
+            .child(
+                row()
+                    .gap(8.0)
+                    .child(field(Measure::X, "effect-x"))
+                    .child(field(Measure::Y, "effect-y")),
+            )
+            .child(
+                row()
+                    .gap(8.0)
+                    .child(field(Measure::Blur, "effect-blur"))
+                    .child(field(Measure::Spread, "effect-spread")),
+            );
+        self.color_picker("Shadow", settings)
+    }
+
+    /// The effects of `layer` added to the panel, the bottom one first.
+    pub(super) fn effect_rows(&self, layer: &Layer, mut panel: El) -> El {
+        let kit = &self.kit;
+        panel = panel.child(
+            row()
+                .key("effects")
+                .w_full()
+                .center_y()
+                .pt(8.0)
+                .child(heading("Effects", kit).pt(0.0))
+                .child(el().grow(1.0))
+                .child(
+                    button("+", "Add Effect".to_owned(), kit)
+                        .on_press(|editor: &mut Self| editor.add_effect()),
+                ),
+        );
+        for (index, &effect) in layer.effects.iter().enumerate() {
+            let named = KINDS[kind(effect)].1;
+            let open = row()
+                .key(format!("effect-{index}"))
+                .grow(1.0)
+                .h(24.0)
+                .center_y()
+                .label(format!("{named} settings"))
+                .on_press(move |editor: &mut Self| editor.toggle_effect(index))
+                .child(label(named, kit));
+            let remove = button("\u{2212}", format!("Remove Effect {index}"), kit)
+                .on_press(move |editor: &mut Self| editor.remove_effect(index));
+            let entry = row().key(format!("effect-row-{index}")).w_full().center_y();
+            panel = panel.child(entry.child(open).child(remove));
+            if self.inspector.effects.open == Some(index) {
+                panel = panel.child(self.effect_settings(index, effect));
+            }
+        }
+        panel
+    }
+}

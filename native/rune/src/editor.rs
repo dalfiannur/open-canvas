@@ -7,6 +7,7 @@ mod canvas;
 mod clipboard;
 mod corners;
 mod create;
+mod effects;
 mod grouping;
 mod hover;
 mod inspector;

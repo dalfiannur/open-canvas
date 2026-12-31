@@ -1,6 +1,6 @@
 //! What a layer has that another reading of it does not: what a save has to write.
 
-use super::{PaintList, Property};
+use super::{PaintList, Property, effects};
 use crate::{
     document::Layer,
     layout::Sizing,
@@ -67,6 +67,10 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     };
     paints(PaintList::Fills, Property::Fill);
     paints(PaintList::Strokes, Property::Stroke);
+    if layer.effects != other.effects {
+        let sources = effects::sources(&layer.effects, &other.effects);
+        found.push(Property::Recast(sources));
+    }
     if !same_length(layer.stroke_weight, other.stroke_weight) {
         found.push(Property::StrokeWeight(layer.stroke_weight));
     }

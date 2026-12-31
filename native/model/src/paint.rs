@@ -107,8 +107,8 @@ pub type LoadImage<'a> = dyn FnMut(&Image) -> Option<Arc<Bitmap>> + 'a;
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Shadow {
     pub offset: [f32; 2],
-    /// The standard deviation of its Gaussian.
-    pub sigma: f32,
+    /// The blur radius, as Figma states it.
+    pub radius: f32,
     pub spread: f32,
     pub color: Rgba,
 }
@@ -121,17 +121,17 @@ pub enum Effect {
         behind: bool,
     },
     InnerShadow(Shadow),
-    /// A Gaussian blur of the layer and its children, by its standard deviation.
+    /// A Gaussian blur of the layer and its children, by its radius.
     LayerBlur(f32),
-    /// A Gaussian blur of what lies behind the layer, inside its shape.
+    /// A Gaussian blur of what lies behind the layer, inside its shape, by its radius.
     BackgroundBlur(f32),
 }
 
 /// The Gaussian standard deviation that draws a Figma blur radius as Figma does, as
 /// `blurSigma` in `@open-pencil/scene-graph/blur` measured it.
-#[expect(clippy::cast_possible_truncation, reason = "blur radii are small")]
-fn blur_sigma(radius: f64) -> f32 {
-    (radius.max(0.0) * 0.43) as f32
+#[must_use]
+pub fn blur_sigma(radius: f32) -> f32 {
+    radius.max(0.0) * 0.43
 }
 
 #[expect(clippy::cast_possible_truncation, reason = "colors are 0..=1")]
@@ -229,15 +229,15 @@ pub fn effects_of(effects: Option<&Vec<FigEffect>>) -> Vec<Effect> {
 
 #[expect(
     clippy::cast_possible_truncation,
-    reason = "offsets and spreads are small"
+    reason = "offsets, radii, and spreads are small"
 )]
 fn effect_of(effect: &FigEffect) -> Option<Effect> {
-    let radius = effect.radius.unwrap_or(0.0);
+    let radius = effect.radius.unwrap_or(0.0) as f32;
     let shadow = || {
         let offset = effect.offset.as_ref();
         Shadow {
             offset: offset.map_or([0.0; 2], |v| [v.x as f32, v.y as f32]),
-            sigma: blur_sigma(radius),
+            radius,
             spread: effect.spread.unwrap_or(0.0) as f32,
             color: effect
                 .color
@@ -251,8 +251,8 @@ fn effect_of(effect: &FigEffect) -> Option<Effect> {
             behind: effect.show_shadow_behind_node == Some(true),
         }),
         Some(EffectType::InnerShadow) => Some(Effect::InnerShadow(shadow())),
-        Some(EffectType::ForegroundBlur) => Some(Effect::LayerBlur(blur_sigma(radius))),
-        Some(EffectType::BackgroundBlur) => Some(Effect::BackgroundBlur(blur_sigma(radius))),
+        Some(EffectType::ForegroundBlur) => Some(Effect::LayerBlur(radius)),
+        Some(EffectType::BackgroundBlur) => Some(Effect::BackgroundBlur(radius)),
         _ => None,
     }
 }

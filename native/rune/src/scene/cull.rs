@@ -2,7 +2,7 @@
 
 use open_pencil_native_model::{
     document::{Layer, Shape as Body},
-    paint::Effect,
+    paint::{Effect, blur_sigma},
 };
 
 use super::geometry::{Frame, bounds_of, f};
@@ -82,11 +82,11 @@ pub(super) fn reach(layer: &Layer, frame: &Frame, bounds: Option<Bounds>) -> Bou
     let scale = frame.scale();
     let far = layer.effects.iter().fold(0.0_f32, |far, effect| {
         far.max(match *effect {
-            Effect::LayerBlur(sigma) => sigma * 3.0,
+            Effect::LayerBlur(radius) => blur_sigma(radius) * 3.0,
             Effect::DropShadow { shadow, .. } => {
                 shadow.offset[0].abs().max(shadow.offset[1].abs())
                     + shadow.spread.max(0.0)
-                    + shadow.sigma * 3.0
+                    + blur_sigma(shadow.radius) * 3.0
             }
             Effect::InnerShadow(_) | Effect::BackgroundBlur(_) => 0.0,
         })

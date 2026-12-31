@@ -780,6 +780,7 @@ impl Reading<'_, '_> {
                 .text
                 .as_ref()
                 .and_then(|_| named(fields.style_id_for_text())),
+            effect: named(fields.style_id_for_effect()),
         };
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
         for list in [PaintList::Fills, PaintList::Strokes] {

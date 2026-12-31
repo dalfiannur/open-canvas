@@ -171,6 +171,7 @@ pub(crate) fn placed(layer: &Layer, guid: u64) -> Option<&Layer> {
 pub(crate) fn take_ids(layer: &mut Layer, read: &Layer, guids: &HashMap<u64, u64>) -> Option<()> {
     layer.id = read.id;
     layer.guid = read.guid;
+    layer.scales.clone_from(&read.scales);
     for child in &mut layer.children {
         // What an instance holds is read from its component, which the copy places too.
         let guid = if child.in_instance {

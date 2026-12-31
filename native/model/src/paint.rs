@@ -104,6 +104,17 @@ impl Fill {
 /// Finds and decodes the image a paint names.
 pub type LoadImage<'a> = dyn FnMut(&Image) -> Option<Arc<Bitmap>> + 'a;
 
+/// The effect a `+` adds, as Figma's: a soft shadow just below the layer.
+pub const ADDED: Effect = Effect::DropShadow {
+    shadow: Shadow {
+        offset: [0.0, 4.0],
+        radius: 4.0,
+        spread: 0.0,
+        color: Rgba([0.0, 0.0, 0.0, 0.25]),
+    },
+    behind: false,
+};
+
 /// A shadow a layer casts, in the layer's units.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Shadow {

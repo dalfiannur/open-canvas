@@ -4,7 +4,8 @@ use std::fs;
 
 use open_pencil_native_model::{
     document::Document,
-    paint::{Fill, Rgba},
+    history::effect_entries,
+    paint::{Effect, Fill, Rgba},
     styles::{Style, StyleKind},
 };
 
@@ -124,4 +125,41 @@ fn a_style_made_of_a_fill_is_edited_and_deleted_and_saved() {
     shortcut(&mut rt, 's', false);
     assert_eq!(rt.state.error, None);
     fs::remove_dir_all(&folder).unwrap();
+}
+
+#[test]
+fn an_effect_style_is_added_edited_and_followed() {
+    let mut rt = opened();
+    click_settled(&mut rt, "Add style");
+    click_settled(&mut rt, "Effect style");
+    let made = style(&rt.state, "Effect style 1").guid;
+    assert_eq!(style(&rt.state, "Effect style 1").effects.len(), 1);
+    click_settled(&mut rt, "Add style effect");
+    click_settled(&mut rt, "Remove style effect 0");
+    click_settled(&mut rt, "style-effect-0");
+    enter(&mut rt, "effect-y", "9");
+    let effects = style(&rt.state, "Effect style 1").effects.clone();
+    assert_eq!(effects.len(), 1);
+    assert!(matches!(
+        effects[0].0,
+        Effect::DropShadow { shadow, .. } if shadow.offset[1].to_bits() == 9.0_f32.to_bits()
+    ));
+
+    let id = layer_id(&rt.state, HEADLINE);
+    let at = middle_of(&rt, id);
+    reach(&mut rt, at);
+    scroll_down(&mut rt);
+    click_settled(&mut rt, "Effect styles");
+    // The file's own effect styles fill the list above it.
+    enter(&mut rt, "style-search", "Effect style 1");
+    click_settled(&mut rt, &format!("pick-{made}"));
+    assert_eq!(layer(&rt.state, id).styles.effect, Some(made));
+    assert_eq!(effect_entries(layer(&rt.state, id)), effects);
+    // An effect added over the style's takes the layer off it.
+    scroll_down(&mut rt);
+    click_settled(&mut rt, "Add Effect");
+    assert_eq!(layer(&rt.state, id).styles.effect, None);
+    assert_eq!(effect_entries(layer(&rt.state, id)).len(), 2);
+    undo(&mut rt);
+    assert_eq!(layer(&rt.state, id).styles.effect, Some(made));
 }

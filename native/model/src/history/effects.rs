@@ -15,7 +15,7 @@ pub fn effect_entries(layer: &Layer) -> Vec<(Effect, bool)> {
 }
 
 /// Gives a layer these effects, each shown or not.
-pub(super) fn set_effect_entries(layer: &mut Layer, entries: &[(Effect, bool)]) {
+pub(crate) fn set_effect_entries(layer: &mut Layer, entries: &[(Effect, bool)]) {
     (layer.effects, layer.hidden.effects) = split(entries.iter().copied());
 }
 
@@ -30,7 +30,7 @@ pub enum EffectSource {
 
 /// Each effect of `now` with where it comes from among those of `was`: the next one like it, or
 /// else the next of its kind, which it changed.
-pub(super) fn sources(
+pub(crate) fn sources(
     now: &[(Effect, bool)],
     was: &[(Effect, bool)],
 ) -> Vec<(Effect, bool, EffectSource)> {

@@ -34,6 +34,10 @@ impl Editor {
                     ("Color style", "", Command::AddStyle(StyleSlot::Fill)),
                     None,
                 ),
+                (
+                    ("Effect style", "", Command::AddStyle(StyleSlot::Effect)),
+                    None,
+                ),
             ],
             Placement::BottomEnd,
             overlays,
@@ -128,6 +132,7 @@ impl Editor {
             .child(
                 text_input(&self.styles.name, self.kit().ty.ui_compact)
                     .key("style-name")
+                    .label("Style name")
                     .color(t.text)
                     .w_full()
                     .on_edit(|editor: &mut Self| &mut editor.styles.name)
@@ -147,6 +152,21 @@ impl Editor {
         }
         if let Some(text) = &style.text {
             body = body.children(self.style_type_fields(guid, text, overlays));
+        }
+        if style.kind == StyleKind::Effect {
+            let add = icon_button(self, &icons::PLUS, "Add style effect", false)
+                .on_press(move |editor: &mut Self| editor.add_effect(Some(guid)));
+            body = body
+                .child(
+                    row()
+                        .w_full()
+                        .h(24.0)
+                        .center_y()
+                        .child(label("Effects", self))
+                        .child(el().grow(1.0))
+                        .child(add),
+                )
+                .children(self.effect_rows(Some(guid), &style.effects, overlays));
         }
         self.floating(
             "style-editor",

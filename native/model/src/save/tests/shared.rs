@@ -5,7 +5,9 @@ use super::{
     *,
 };
 use crate::{
+    history::effect_entries,
     layout::Unmeasured,
+    paint::{ADDED, Effect},
     styles::{Style, StyleSlot},
 };
 
@@ -29,6 +31,17 @@ fn color(layer: &Layer) -> Option<Rgba> {
         Some(&Fill::Solid(color)) => Some(color),
         _ => None,
     }
+}
+
+/// `effect` blurring by `radius`.
+fn blurred(mut effect: Effect, radius: f32) -> Effect {
+    match &mut effect {
+        Effect::DropShadow { shadow, .. } | Effect::InnerShadow(shadow) => {
+            shadow.radius = radius;
+        }
+        Effect::LayerBlur(blur) | Effect::BackgroundBlur(blur) => *blur = radius,
+    }
+    effect
 }
 
 /// A filled rectangle of no style, put on the first page.
@@ -61,6 +74,7 @@ fn the_styles_of_a_file_and_the_layers_that_follow_them_are_read() {
     let kinds = |kind| document.styles().filter(|style| style.kind == kind).count();
     assert_eq!(kinds(crate::styles::StyleKind::Paint), 8);
     assert_eq!(kinds(crate::styles::StyleKind::Text), 14);
+    assert_eq!(kinds(crate::styles::StyleKind::Effect), 11);
     // Named by the library key, as Figma names a file's own styles.
     let text = held(&document, styled_text(&document));
     let style = document.style(text.styles.text.unwrap()).unwrap();
@@ -296,6 +310,60 @@ fn a_style_is_made_of_a_layer_and_of_nothing() {
 }
 
 #[test]
+fn a_layer_follows_an_effect_style_until_its_effects_change() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let id = rectangle(&mut document, &mut history);
+    let made = document
+        .create_style("Lift", StyleSlot::Effect, None)
+        .unwrap();
+    history.add_style(&mut document.pages, made);
+    assert!(history.link(
+        &mut document.pages,
+        0,
+        &[id],
+        StyleSlot::Effect,
+        Some(made),
+        &mut Unmeasured,
+    ));
+    assert_eq!(effect_entries(held(&document, id)), [(ADDED, true)]);
+    let read = saved(&mut document);
+    same(&document, &read);
+    assert_eq!(held(&read, id).styles.effect, Some(made));
+
+    let mut style = document.style(made).unwrap().clone();
+    style.effects[0].0 = blurred(ADDED, 20.0);
+    style.effects.push((Effect::LayerBlur(3.0), false));
+    assert!(history.edit_style(&mut document.pages, &style, &mut Unmeasured));
+    assert_eq!(effect_entries(held(&document, id)), style.effects);
+    let read = saved(&mut document);
+    same(&document, &read);
+    assert!(named(&read, "Lift").says(&style));
+    assert_eq!(effect_entries(held(&read, id)), style.effects);
+
+    // An effect of its own takes the layer off the style, keeping the others.
+    let mut own = style.effects.clone();
+    own.truncate(1);
+    assert!(history.set(
+        &mut document.pages,
+        0,
+        id,
+        &Property::Effects(own.clone()),
+        &mut Unmeasured,
+    ));
+    assert_eq!(held(&document, id).styles.effect, None);
+    let read = saved(&mut document);
+    same(&document, &read);
+    assert_eq!(held(&read, id).styles.effect, None);
+    assert_eq!(effect_entries(held(&read, id)), own);
+
+    history.undo(&mut document.pages).unwrap();
+    assert_eq!(held(&document, id).styles.effect, Some(made));
+    let read = saved(&mut document);
+    same(&document, &read);
+}
+
+#[test]
 fn every_style_edited_at_once_is_saved() {
     let mut document = open(DESIGN);
     let mut history = History::default();
@@ -307,9 +375,42 @@ fn every_style_edited_at_once_is_saved() {
         for entry in &mut style.paints {
             entry.fill = Fill::Solid(Rgba([0.25, 0.5, 0.75, 1.0]));
         }
+        // Instances scaled among those that follow them.
+        for (effect, _) in &mut style.effects {
+            *effect = blurred(*effect, 7.0);
+        }
         history.edit_style(&mut document.pages, &style, &mut Unmeasured);
         history.seal();
     }
     let read = saved(&mut document);
     same(&document, &read);
+}
+
+#[test]
+fn a_style_put_on_text_in_a_scaled_instance_is_saved_and_edited() {
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let text = pick(&document, |layer| {
+        layer.scales.is_some() && layer.text.is_some()
+    });
+    let mut style = document
+        .styles()
+        .find(|style| style.kind == crate::styles::StyleKind::Text)
+        .unwrap()
+        .clone();
+    assert!(history.link(
+        &mut document.pages,
+        0,
+        &[text],
+        StyleSlot::Text,
+        Some(style.guid),
+        &mut Unmeasured,
+    ));
+    let read = saved(&mut document);
+    same(&document, &read);
+    assert_eq!(held(&read, text).styles.text, Some(style.guid));
+    style.text.as_mut().unwrap().size += 5.0;
+    assert!(history.edit_style(&mut document.pages, &style, &mut Unmeasured));
+    let read = saved(&mut document);
+    assert_eq!(held(&read, text).styles.text, Some(style.guid));
 }

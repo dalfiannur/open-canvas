@@ -35,7 +35,7 @@ fn transform_of(layer: &Layer) -> Vec<u8> {
     floats(&[t.a, t.c, t.tx, t.b, t.d, t.ty].map(narrow))
 }
 
-mod effects;
+pub(in crate::save) mod effects;
 mod layout;
 mod message;
 pub(in crate::save) mod paints;

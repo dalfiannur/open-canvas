@@ -12,8 +12,8 @@ use open_pencil_fig::{
 
 use crate::{
     document::{Document, Images, Layer, Page},
-    history::{Entry, PaintList},
-    paint::every_paint,
+    history::{Entry, PaintList, effect_entries, set_effect_entries},
+    paint::{Effect, Shadow, effects_of, every_paint},
     text::{Text, TextStyle},
 };
 
@@ -31,10 +31,11 @@ pub enum StyleSlot {
     Fill,
     Stroke,
     Text,
+    Effect,
 }
 
 impl StyleSlot {
-    pub const ALL: [Self; 3] = [Self::Fill, Self::Stroke, Self::Text];
+    pub const ALL: [Self; 4] = [Self::Fill, Self::Stroke, Self::Text, Self::Effect];
 
     #[must_use]
     pub fn of(list: PaintList) -> Self {
@@ -50,6 +51,7 @@ impl StyleSlot {
         match self {
             Self::Fill | Self::Stroke => StyleKind::Paint,
             Self::Text => StyleKind::Text,
+            Self::Effect => StyleKind::Effect,
         }
     }
 }
@@ -60,6 +62,7 @@ pub struct Links {
     pub fill: Option<u64>,
     pub stroke: Option<u64>,
     pub text: Option<u64>,
+    pub effect: Option<u64>,
 }
 
 impl Links {
@@ -69,6 +72,7 @@ impl Links {
             StyleSlot::Fill => self.fill,
             StyleSlot::Stroke => self.stroke,
             StyleSlot::Text => self.text,
+            StyleSlot::Effect => self.effect,
         }
     }
 
@@ -77,6 +81,7 @@ impl Links {
             StyleSlot::Fill => &mut self.fill,
             StyleSlot::Stroke => &mut self.stroke,
             StyleSlot::Text => &mut self.text,
+            StyleSlot::Effect => &mut self.effect,
         }
     }
 }
@@ -91,6 +96,8 @@ pub struct Style {
     pub paints: Vec<Entry>,
     /// Those of a text style.
     pub text: Option<TextStyle>,
+    /// Those of an effect style, the bottom one first, each with whether it shows.
+    pub effects: Vec<(Effect, bool)>,
     /// Of this file, not taken from a library, so listed and edited here.
     pub local: bool,
     pub removed: bool,
@@ -105,10 +112,49 @@ impl Style {
         self.name == other.name
             && self.removed == other.removed
             && self.paints == other.paints
+            && self.effects == other.effects
             && match (&self.text, &other.text) {
                 (Some(one), Some(other)) => one.says(other),
                 (one, other) => one.is_none() == other.is_none(),
             }
+    }
+
+    /// The effects as a layer inside instances of these scales takes them.
+    #[must_use]
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "a file holds lengths as f32"
+    )]
+    pub(crate) fn scaled_effects(&self, scales: Option<&[f32]>) -> Vec<(Effect, bool)> {
+        let factor = scales
+            .into_iter()
+            .flatten()
+            .fold(1.0, |factor, &scale| factor * f64::from(scale));
+        let times = |length: f32| (f64::from(length) * factor) as f32;
+        let shadow = |shadow: Shadow| Shadow {
+            offset: shadow.offset.map(times),
+            radius: times(shadow.radius),
+            spread: times(shadow.spread),
+            ..shadow
+        };
+        self.effects
+            .iter()
+            .map(|&(effect, shown)| {
+                let effect = match effect {
+                    Effect::DropShadow {
+                        shadow: cast,
+                        behind,
+                    } => Effect::DropShadow {
+                        shadow: shadow(cast),
+                        behind,
+                    },
+                    Effect::InnerShadow(cast) => Effect::InnerShadow(shadow(cast)),
+                    Effect::LayerBlur(radius) => Effect::LayerBlur(times(radius)),
+                    Effect::BackgroundBlur(radius) => Effect::BackgroundBlur(times(radius)),
+                };
+                (effect, shown)
+            })
+            .collect()
     }
 
     /// Its folders and its name in them.
@@ -147,7 +193,13 @@ impl Style {
             .then(|| Text::read(fields))
             .flatten()
             .map(|text| TextStyle::of(&text));
+        let effects = if kind == StyleKind::Effect {
+            effects_of(fields.effects()).collect()
+        } else {
+            Vec::new()
+        };
         Some(Self {
+            effects,
             guid: held.guid,
             name: fields.name().cloned().unwrap_or_default(),
             kind,
@@ -238,10 +290,20 @@ pub(crate) fn follow(layer: &mut Layer, styles: &[Style]) {
                     );
                 }
             }
+            StyleSlot::Effect => {
+                let effects = style.scaled_effects(layer.scales.as_deref());
+                let held = effect_entries(layer);
+                // Either is what the file may give: see `differences`.
+                if held != effects && held != style.effects {
+                    set_effect_entries(layer, &effects);
+                }
+            }
             StyleSlot::Text => {
                 if let (Some(style), Some(text)) = (&style.text, &mut layer.text) {
+                    let held = TextStyle::of(text);
+                    let plain = style.says(&held);
                     let style = &style.scaled(layer.scales.as_deref().unwrap_or_default());
-                    if !style.says(&TextStyle::of(text)) {
+                    if !plain && !style.says(&held) {
                         let mut look = style.look_over(&text.look());
                         let mut finish = style.finish.clone();
                         text.restyle(&mut look);

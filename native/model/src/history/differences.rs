@@ -43,6 +43,13 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
             found.push(Property::Linked(slot, style));
         }
     }
+    // A style kept inside a scaled instance: the file decides whether the scale multiplies the
+    // lengths it gives, by where the reference to it is held.
+    let scaled = |slot| {
+        layer.scales.is_some()
+            && layer.styles.get(slot).is_some()
+            && layer.styles.get(slot) == other.styles.get(slot)
+    };
     if (layer.kind == "Symbol") != (other.kind == "Symbol") {
         found.push(Property::Component(Role::of(layer)));
     }
@@ -88,7 +95,7 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     paints(PaintList::Fills, Property::Fill);
     paints(PaintList::Strokes, Property::Stroke);
     let [now, was] = [layer, other].map(effect_entries);
-    if now != was {
+    if now != was && !scaled(StyleSlot::Effect) {
         found.push(Property::Recast(effects::sources(&now, &was)));
     }
     if layer.stroke_side != other.stroke_side {
@@ -107,10 +114,18 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
         if text.characters != other.characters {
             found.push(Property::Characters(text.characters.clone()));
         }
-        if !same_length(text.size, other.size) {
+        let styled = scaled(StyleSlot::Text);
+        if !styled && !same_length(text.size, other.size) {
             found.push(Property::FontSize(text.size));
         }
-        let [look, was] = [text.look(), other.look()];
+        let [look, mut was] = [text.look(), other.look()];
+        if styled {
+            // Only the alignment is the layer's own.
+            let mut aligned = look.clone();
+            aligned.align = was.align;
+            aligned.vertical_align = was.vertical_align;
+            was = aligned;
+        }
         if !look.says(&was) {
             found.push(Property::Relook(Box::new([look, was])));
         }

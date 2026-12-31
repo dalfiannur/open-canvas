@@ -26,7 +26,8 @@ pub(super) fn compare(shown: &Document, read: &Document) -> BTreeSet<String> {
                 .first()
                 .map(|entry| entry.fill.representative().0);
             let size = style.text.as_ref().map(|text| text.size);
-            (style.guid, style.name.clone(), color, size)
+            let effects = style.effects.clone();
+            (style.guid, style.name.clone(), color, size, effects)
         });
         listed.collect()
     };

@@ -1,10 +1,11 @@
 //! The `Effects` section: the selected layer's shadows and blurs, added, removed, and set in a
-//! popover beside the panel.
+//! popover beside the panel. The popover of an effect style edits its effects the same way.
 
 use open_pencil_native_model::{
     document::Layer,
     history::{Property, effect_entries},
-    paint::{Effect, Rgba, Shadow},
+    paint::{ADDED, Effect, Shadow},
+    styles::StyleSlot,
 };
 use rune::{El, col, icon, row};
 use rune_kit_core::{NumberField, NumberFieldState, SegmentedControl};
@@ -14,17 +15,6 @@ use super::{
     chrome::{icon_button, words},
     icons,
     inspector::{CONTENT, Picked, WIDE, number, pair, section},
-};
-
-/// The effect a `+` adds, as Figma's: a soft shadow just below the layer.
-const ADDED: Effect = Effect::DropShadow {
-    shadow: Shadow {
-        offset: [0.0, 4.0],
-        radius: 4.0,
-        spread: 0.0,
-        color: Rgba([0.0, 0.0, 0.0, 0.25]),
-    },
-    behind: false,
 };
 
 /// The kinds of effect, as their buttons name them and as the list does.
@@ -100,23 +90,36 @@ enum Measure {
 #[derive(Default)]
 pub(super) struct EffectFields {
     pub(super) open: Option<usize>,
+    /// The effect style whose effects are set, in its popover; else the selected layer's.
+    pub(super) style: Option<u64>,
     fields: [NumberFieldState; 4],
 }
 
 impl Editor {
-    /// The selected layer's effect at `index` among all of them, those switched off too.
+    /// Every effect of what is edited, those switched off too.
+    fn edited_effects(&self) -> Option<Vec<(Effect, bool)>> {
+        match self.inspector.effects.style {
+            Some(guid) => Some(self.document.as_ref()?.style(guid)?.effects.clone()),
+            None => self.selected_layer().map(effect_entries),
+        }
+    }
+
+    /// The effect at `index` among all of those edited.
     pub(super) fn effect(&self, index: usize) -> Option<Effect> {
-        let entries = effect_entries(self.selected_layer()?);
+        let entries = self.edited_effects()?;
         entries.get(index).map(|&(effect, _)| effect)
     }
 
-    /// Gives the selected layer these effects, each shown or not.
+    /// Gives what is edited these effects, each shown or not.
     fn set_effects(&mut self, change: impl FnOnce(&mut Vec<(Effect, bool)>)) {
-        let Some(mut effects) = self.selected_layer().map(effect_entries) else {
+        let Some(mut effects) = self.edited_effects() else {
             return;
         };
         change(&mut effects);
-        self.edit(|_| Property::Effects(effects));
+        match self.inspector.effects.style {
+            Some(guid) => self.edit_style(false, guid, |style| style.effects = effects),
+            None => self.edit(|_| Property::Effects(effects)),
+        }
     }
 
     /// Changes the effect at `index`.
@@ -128,17 +131,39 @@ impl Editor {
         });
     }
 
-    /// Opens the settings of the effect at `index`, or closes them where they are open.
-    fn toggle_effect(&mut self, index: usize) {
-        if self.inspector.effects.open == Some(index) {
-            self.inspector.effects.open = None;
-            self.inspector.picker = None;
-        } else {
-            self.open_effect(index);
+    /// Adds, removes, or switches an effect of `style`, or of the selected layer, as a step of
+    /// its own.
+    fn step_effects(&mut self, style: Option<u64>, change: impl FnOnce(&mut Vec<(Effect, bool)>)) {
+        if self.inspector.effects.style != style {
+            self.close_effect();
+            self.inspector.effects.style = style;
+        }
+        self.history.seal();
+        self.set_effects(change);
+        self.history.seal();
+        // The layer's fields hold what was; a style's popover keeps none.
+        if style.is_none() {
+            self.inspect();
         }
     }
 
-    fn open_effect(&mut self, index: usize) {
+    pub(super) fn close_effect(&mut self) {
+        self.inspector.effects = EffectFields::default();
+        self.inspector.picker = None;
+    }
+
+    /// Opens the settings of the effect at `index`, or closes them where they are open.
+    fn toggle_effect(&mut self, style: Option<u64>, index: usize) {
+        let open =
+            self.inspector.effects.style == style && self.inspector.effects.open == Some(index);
+        self.close_effect();
+        if !open {
+            self.open_effect(style, index);
+        }
+    }
+
+    fn open_effect(&mut self, style: Option<u64>, index: usize) {
+        self.inspector.effects.style = style;
         let Some(effect) = self.effect(index) else {
             return;
         };
@@ -147,6 +172,7 @@ impl Editor {
         let spread = cast.map_or(0.0, |cast| cast.spread);
         self.inspector.effects = EffectFields {
             open: Some(index),
+            style,
             fields: [x, y, radius_of(effect), spread]
                 .map(|value| NumberFieldState::new(Some(f64::from(value)))),
         };
@@ -156,48 +182,47 @@ impl Editor {
         }
     }
 
-    /// Adds a drop shadow over the selected layer's effects, and opens it.
-    fn add_effect(&mut self) {
-        let Some(index) = self
-            .selected_layer()
-            .map(|layer| effect_entries(layer).len())
-        else {
+    /// Adds a drop shadow over the effects, and opens it.
+    pub(super) fn add_effect(&mut self, style: Option<u64>) {
+        let index = match style {
+            Some(guid) => self
+                .document
+                .as_ref()
+                .and_then(|document| Some(document.style(guid)?.effects.len())),
+            None => self
+                .selected_layer()
+                .map(|layer| effect_entries(layer).len()),
+        };
+        let Some(index) = index else {
             return;
         };
-        self.history.seal();
-        self.set_effects(|effects| effects.push((ADDED, true)));
-        self.history.seal();
-        self.inspect();
-        self.open_effect(index);
+        self.step_effects(style, |effects| effects.push((ADDED, true)));
+        self.open_effect(style, index);
     }
 
-    fn show_effect(&mut self, index: usize, shown: bool) {
-        self.history.seal();
-        self.set_effects(|effects| {
+    fn show_effect(&mut self, style: Option<u64>, index: usize, shown: bool) {
+        self.step_effects(style, |effects| {
             if let Some(effect) = effects.get_mut(index) {
                 effect.1 = shown;
             }
         });
-        self.history.seal();
-        self.inspect();
     }
 
-    fn remove_effect(&mut self, index: usize) {
-        self.history.seal();
-        self.set_effects(|effects| {
+    fn remove_effect(&mut self, style: Option<u64>, index: usize) {
+        self.close_effect();
+        self.step_effects(style, |effects| {
             if index < effects.len() {
                 effects.remove(index);
             }
         });
-        self.history.seal();
-        self.inspect();
     }
 
     fn set_effect_kind(&mut self, index: usize, kind: usize) {
+        let style = self.inspector.effects.style;
         self.history.seal();
         self.set_effect(index, |effect| of_kind(effect, kind));
         self.history.seal();
-        self.open_effect(index);
+        self.open_effect(style, index);
     }
 
     fn effect_field(&self, index: usize, measure: Measure) -> NumberField {
@@ -270,18 +295,28 @@ impl Editor {
         self.color_picker("Shadow", settings)
     }
 
-    /// The `Effects` section of `layer`, the bottom effect first.
-    pub(super) fn effect_section(&self, layer: &Layer, overlays: &mut Vec<El>) -> El {
+    /// A row for each effect of `style`, or of the selected layer: its kind, whether it
+    /// shows, and its removal. The layer's open one is set in a popover, a style's under its
+    /// row.
+    pub(super) fn effect_rows(
+        &self,
+        style: Option<u64>,
+        entries: &[(Effect, bool)],
+        overlays: &mut Vec<El>,
+    ) -> Vec<El> {
         let t = self.tokens();
-        let styles = self.dummy(&icons::STYLES, "Effect styles", "Styles");
-        let add = icon_button(self, &icons::PLUS, "Add Effect", false)
-            .on_press(|editor: &mut Self| editor.add_effect());
+        let fields = &self.inspector.effects;
+        let (key, named_as) = if style.is_some() {
+            ("style-effect", "style effect")
+        } else {
+            ("effect", "Effect")
+        };
         let mut body = Vec::new();
-        for (index, (effect, shown)) in effect_entries(layer).into_iter().enumerate() {
+        for (index, &(effect, shown)) in entries.iter().enumerate() {
             let named = KINDS[kind(effect)].1;
-            let opened = self.inspector.effects.open == Some(index);
+            let opened = fields.style == style && fields.open == Some(index);
             let open = row()
-                .key(format!("effect-{index}"))
+                .key(format!("{key}-{index}"))
                 .w(CONTENT - 24.0)
                 .h(24.0)
                 .px(4.0)
@@ -290,7 +325,7 @@ impl Editor {
                 .center_y()
                 .fill(if opened { t.toggled } else { t.field })
                 .label(format!("{named} settings"))
-                .on_press(move |editor: &mut Self| editor.toggle_effect(index))
+                .on_press(move |editor: &mut Self| editor.toggle_effect(style, index))
                 .child(icon(&icons::STYLES, 16.0).color(t.muted))
                 .child(words(named, if shown { t.text } else { t.faint }))
                 .child(rune::el().grow(1.0))
@@ -300,37 +335,52 @@ impl Editor {
             } else {
                 (&icons::EYE_OFF, "Show")
             };
-            let eye = icon_button(self, glyph, &format!("{does} Effect {index}"), false)
-                .on_press(move |editor: &mut Self| editor.show_effect(index, !shown));
+            let eye = icon_button(self, glyph, &format!("{does} {named_as} {index}"), false)
+                .on_press(move |editor: &mut Self| editor.show_effect(style, index, !shown));
             let remove = icon_button(
                 self,
                 &icons::MINUS,
-                &format!("Remove Effect {index}"),
+                &format!("Remove {named_as} {index}"),
                 false,
             )
-            .on_press(move |editor: &mut Self| editor.remove_effect(index));
+            .on_press(move |editor: &mut Self| editor.remove_effect(style, index));
             body.push(
                 row()
-                    .key(format!("effect-row-{index}"))
+                    .key(format!("{key}-row-{index}"))
                     .center_y()
                     .child(open)
                     .child(eye)
                     .child(remove),
             );
-            if opened {
-                let settings = col().w_full().child(self.effect_settings(index, effect));
+            if !opened {
+                continue;
+            }
+            let settings = col().w_full().child(self.effect_settings(index, effect));
+            if style.is_some() {
+                body.push(settings);
+            } else {
                 self.floating(
                     "effect-popover",
                     format!("effect-{index}"),
                     settings,
-                    |editor| {
-                        editor.inspector.effects.open = None;
-                        editor.inspector.picker = None;
-                    },
+                    Self::close_effect,
                     overlays,
                 );
             }
         }
+        body
+    }
+
+    /// The `Effects` section of `layer`, the bottom effect first.
+    pub(super) fn effect_section(&self, layer: &Layer, overlays: &mut Vec<El>) -> El {
+        let styles = self.style_button(StyleSlot::Effect, overlays);
+        let add = icon_button(self, &icons::PLUS, "Add Effect", false)
+            .on_press(|editor: &mut Self| editor.add_effect(None));
+        // A followed style stands for the effects it gives.
+        let body = match self.followed_style(layer, StyleSlot::Effect) {
+            Some(style) => vec![self.style_row(StyleSlot::Effect, style)],
+            None => self.effect_rows(None, &effect_entries(layer), overlays),
+        };
         section(self, "Effects", vec![styles, add], body)
     }
 }

@@ -8,15 +8,18 @@ use crate::{
     styles::{Style, StyleSlot, follow, library_of},
 };
 
-/// What following `style` gives a layer's `slot`.
-fn values(style: &Style, slot: StyleSlot, layer: &Layer) -> Vec<Property> {
+/// What following `style` gives a layer's `slot`, its lengths multiplied by `scales`.
+fn values(style: &Style, slot: StyleSlot, layer: &Layer, scales: Option<&[f32]>) -> Vec<Property> {
     let paints = |list| vec![Property::Paints(list, style.paints.clone())];
     match slot {
+        StyleSlot::Effect => {
+            vec![Property::Effects(style.scaled_effects(scales))]
+        }
         StyleSlot::Fill => paints(super::PaintList::Fills),
         StyleSlot::Stroke => paints(super::PaintList::Strokes),
         StyleSlot::Text => match (&style.text, &layer.text) {
             (Some(style), Some(text)) => {
-                let style = style.scaled(layer.scales.as_deref().unwrap_or_default());
+                let style = style.scaled(scales.unwrap_or_default());
                 vec![
                     Property::Look(Box::new(style.look_over(&text.look()))),
                     Property::FontSize(style.size),
@@ -46,6 +49,7 @@ pub(super) fn loosened(layer: &Layer, value: &Property) -> Option<StyleSlot> {
         | Property::Shown(super::PaintList::Strokes, ..)
         | Property::Paints(super::PaintList::Strokes, _) => StyleSlot::Stroke,
         Property::FontSize(_) | Property::Typeset(_) => StyleSlot::Text,
+        Property::Effects(_) => StyleSlot::Effect,
         // Alignment is the layer's own.
         Property::Look(look) => {
             let own = layer.text.as_ref()?.look();
@@ -98,6 +102,7 @@ impl History {
         page: usize,
         (id, slot): (u32, StyleSlot),
         style: &Style,
+        anew: bool,
         measure: &mut dyn Measure,
     ) {
         let Some(layer) = pages.get(page).and_then(|page| page.layer(id)) else {
@@ -106,7 +111,10 @@ impl History {
         if slot == StyleSlot::Text && layer.text.is_none() {
             return;
         }
-        for value in values(style, slot, layer) {
+        // A reference written anew stands on the outermost instance, which scales no length
+        // of the instances within.
+        let scales = layer.scales.clone().filter(|_| !anew);
+        for value in values(style, slot, layer, scales.as_deref()) {
             self.set(pages, page, id, &value, measure);
         }
         let link = Property::Linked(slot, Some(style.guid));
@@ -141,7 +149,7 @@ impl History {
         let mark = self.mark();
         for &id in layers {
             match &found {
-                Some(style) => self.take_on(pages, page, (id, slot), style, measure),
+                Some(style) => self.take_on(pages, page, (id, slot), style, true, measure),
                 None => {
                     self.set(pages, page, id, &Property::Linked(slot, None), measure);
                 }
@@ -190,7 +198,7 @@ impl History {
                     let link = Property::Linked(follower.1, None);
                     self.set(pages, page, follower.0, &link, measure);
                 } else {
-                    self.take_on(pages, page, follower, style, measure);
+                    self.take_on(pages, page, follower, style, false, measure);
                 }
             }
         }

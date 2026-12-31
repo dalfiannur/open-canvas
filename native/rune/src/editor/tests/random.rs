@@ -6,7 +6,7 @@ use std::{fmt::Write as _, path::Path};
 
 use open_pencil_native_model::{
     document::Document,
-    paint::{Fill, Rgba},
+    paint::{Effect, Fill, Rgba},
     styles::{StyleKind, StyleSlot},
 };
 
@@ -401,6 +401,7 @@ impl Session {
                         "Detach Fill style",
                         "Detach Stroke style",
                         "Detach Typography style",
+                        "Detach Effects style",
                     ])
                     .unwrap();
                 self.click(detach);
@@ -408,7 +409,7 @@ impl Session {
             35 => self.make_style(),
             36 | 37 => self.edit_a_style(),
             38 => {
-                let slot = self.dice.pick(&[StyleSlot::Fill, StyleSlot::Text]).unwrap();
+                let slot = self.dice.pick(&StyleSlot::ALL).unwrap();
                 self.note(format!("add style {slot:?}"));
                 self.rt.state.add_style(slot);
                 self.rt.invalidate();
@@ -440,11 +441,16 @@ impl Session {
                 ("Fill styles", StyleKind::Paint),
                 ("Stroke styles", StyleKind::Paint),
                 ("Text styles", StyleKind::Text),
+                ("Effect styles", StyleKind::Effect),
             ])
             .unwrap();
         if self.click(button) {
             let styles = self.styles(Some(kind));
             if let Some(style) = self.dice.pick(&styles) {
+                // Searched for, as the list runs past the popover.
+                let document = self.rt.state.document.as_ref().unwrap();
+                let name = document.style(style).unwrap().name.clone();
+                enter(&mut self.rt, "style-search", &name);
                 self.click(&format!("pick-{style}"));
             }
         }
@@ -454,7 +460,12 @@ impl Session {
     fn make_style(&mut self) {
         let button = self
             .dice
-            .pick(&["Fill styles", "Stroke styles", "Text styles"])
+            .pick(&[
+                "Fill styles",
+                "Stroke styles",
+                "Text styles",
+                "Effect styles",
+            ])
             .unwrap();
         if self.click(button) && self.click("New style") {
             let name = format!("Made {}", self.done.len());
@@ -483,6 +494,17 @@ impl Session {
                 }
                 if let Some(text) = &mut style.text {
                     text.size = 8.0 + part * 40.0;
+                }
+                for (effect, shown) in &mut style.effects {
+                    match effect {
+                        Effect::DropShadow { shadow, .. } | Effect::InnerShadow(shadow) => {
+                            shadow.radius = part * 30.0;
+                        }
+                        Effect::LayerBlur(radius) | Effect::BackgroundBlur(radius) => {
+                            *radius = part * 30.0;
+                        }
+                    }
+                    *shown = change == 2;
                 }
             }
         });

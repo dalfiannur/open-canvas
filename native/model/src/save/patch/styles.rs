@@ -9,9 +9,30 @@ use super::{
     *,
 };
 use crate::{
+    history::sources,
     paint::Fill,
     styles::{Style, StyleSlot},
 };
+
+/// The fields a style gives a `slot`, as the layer names them.
+fn fields_given(slot: StyleSlot) -> &'static [&'static str] {
+    match slot {
+        StyleSlot::Fill => &["fillPaints"],
+        StyleSlot::Stroke => &["strokePaints"],
+        StyleSlot::Text => &TEXT_STYLE_FIELDS,
+        StyleSlot::Effect => &["effects"],
+    }
+}
+
+/// The field of a style's record that holds what `name` of a layer takes: a paint style keeps
+/// its paints as fills, whichever follows it.
+fn held_in(name: &'static str) -> &'static str {
+    if name == "strokePaints" {
+        "fillPaints"
+    } else {
+        name
+    }
+}
 
 /// The field that names the style a part of a layer follows.
 pub(in crate::save) fn reference_of(slot: StyleSlot) -> &'static str {
@@ -19,6 +40,7 @@ pub(in crate::save) fn reference_of(slot: StyleSlot) -> &'static str {
         StyleSlot::Fill => "styleIdForFill",
         StyleSlot::Stroke => "styleIdForStrokeFill",
         StyleSlot::Text => "styleIdForText",
+        StyleSlot::Effect => "styleIdForEffect",
     }
 }
 
@@ -78,19 +100,8 @@ impl<'d> Patch<'d> {
         guid: u64,
     ) -> Result<()> {
         let style = self.style_record(guid)?;
-        let names: &[&str] = match slot {
-            StyleSlot::Fill => &["fillPaints"],
-            StyleSlot::Stroke => &["strokePaints"],
-            StyleSlot::Text => &TEXT_STYLE_FIELDS,
-        };
-        for &name in names {
-            // A paint style keeps its paints as fills, whichever follows it.
-            let from = if slot == StyleSlot::Text {
-                name
-            } else {
-                "fillPaints"
-            };
-            match style.get(from) {
+        for &name in fields_given(slot) {
+            match style.get(held_in(name)) {
                 Some(value) => fields.set(name, value.to_vec())?,
                 None => fields.remove(name),
             }
@@ -140,12 +151,7 @@ impl<'d> Patch<'d> {
     ) -> Result<()> {
         let name = reference_of(slot);
         if self.effective(target, name)?.is_some() {
-            let names: &[&str] = match slot {
-                StyleSlot::Fill => &["fillPaints"],
-                StyleSlot::Stroke => &["strokePaints"],
-                StyleSlot::Text => &TEXT_STYLE_FIELDS,
-            };
-            for &field in names {
+            for &field in fields_given(slot) {
                 if let Some(value) = self.effective(target, field)? {
                     fields.set(field, value)?;
                 }
@@ -170,21 +176,10 @@ impl Patch<'_> {
             layer,
             is_override: false,
         };
-        let names: &[&'static str] = match slot {
-            StyleSlot::Fill => &["fillPaints"],
-            StyleSlot::Stroke => &["strokePaints"],
-            StyleSlot::Text => &TEXT_STYLE_FIELDS,
-        };
         let mut held = Vec::new();
-        for &name in names {
+        for &name in fields_given(slot) {
             if let Some(value) = self.effective(&target, name)? {
-                // A paint style keeps its paints as fills, whichever they were taken from.
-                let name = if slot == StyleSlot::Text {
-                    name
-                } else {
-                    "fillPaints"
-                };
-                held.push((name, value));
+                held.push((held_in(name), value));
             }
         }
         Ok(held)
@@ -226,6 +221,12 @@ impl Patch<'_> {
                 written.push(paint);
             }
             fields.set_list("fillPaints", &written)?;
+        }
+        if style.effects != filed.effects {
+            let holder = fields.clone();
+            let sources = sources(&style.effects, &filed.effects);
+            let written = effects::written(&holder, holder.list("effects")?, &sources)?;
+            fields.set_list("effects", &written)?;
         }
         if let Some(text) = &style.text
             && !filed.text.as_ref().is_some_and(|was| text.says(was))

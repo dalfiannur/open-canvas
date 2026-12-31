@@ -184,6 +184,7 @@ impl Property {
             Self::Linked(StyleSlot::Fill, _) => "fill style",
             Self::Linked(StyleSlot::Stroke, _) => "stroke style",
             Self::Linked(StyleSlot::Text, _) => "text style link",
+            Self::Linked(StyleSlot::Effect, _) => "effect style",
             Self::Paints(PaintList::Fills, _) => "fill",
             Self::Paints(PaintList::Strokes, _) => "stroke",
             Self::Typeset(_) => "text style",

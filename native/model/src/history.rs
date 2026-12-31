@@ -12,6 +12,7 @@ mod together;
 
 pub(crate) use differences::differences;
 pub use effects::{EffectSource, effect_entries};
+pub(crate) use effects::{set_effect_entries, sources};
 pub use paints::{Entry, PaintList, PaintSlot, Source};
 pub use property::{Property, Role};
 

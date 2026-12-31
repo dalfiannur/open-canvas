@@ -17,7 +17,7 @@ use super::{
     fields::{Fields, boolean, floats, string},
     order_between_two,
     patch::{
-        PageReading,
+        PageReading, effects,
         paints::color,
         styles::{chosen, words},
     },
@@ -25,7 +25,8 @@ use super::{
 };
 use crate::{
     document::{Document, Images, Page, read_layers},
-    paint::Rgba,
+    history::EffectSource,
+    paint::{ADDED, Rgba},
     styles::{Style, StyleKind, StyleSlot, library_of},
 };
 
@@ -80,14 +81,18 @@ pub(super) fn lost_styles(
     Ok(lost)
 }
 
-/// The values of a style made of nothing: a grey paint, or Inter.
+/// The values of a style made of nothing: a grey paint, a soft shadow, or Inter.
 fn plain_values(
     schema: &Schema,
     node: usize,
     slot: StyleSlot,
 ) -> Result<Vec<(&'static str, Vec<u8>)>, Malformed> {
     let mut fields = Fields::empty(schema, node);
-    if slot == StyleSlot::Text {
+    if slot == StyleSlot::Effect {
+        let shadow = (ADDED, true, EffectSource::New);
+        let written = effects::written(&fields, Vec::new(), &[shadow])?;
+        fields.set_list("effects", &written)?;
+    } else if slot == StyleSlot::Text {
         let mut name = Vec::new();
         for part in ["Inter", "Regular", ""] {
             name.extend(string(part));
@@ -101,7 +106,7 @@ fn plain_values(
         paint.set("visible", boolean(true))?;
         fields.set_list("fillPaints", &[paint])?;
     }
-    Ok(["fontName", "fontSize", "fillPaints"]
+    Ok(["fontName", "fontSize", "fillPaints", "effects"]
         .into_iter()
         .filter_map(|name| Some((name, fields.get(name)?.to_vec())))
         .collect())
@@ -195,7 +200,8 @@ impl Document {
         )?;
         let (node, style) = match kind {
             StyleKind::Text => ("TEXT", "TEXT"),
-            _ => ("ROUNDED_RECTANGLE", "FILL"),
+            StyleKind::Paint => ("ROUNDED_RECTANGLE", "FILL"),
+            StyleKind::Effect => ("ROUNDED_RECTANGLE", "EFFECT"),
         };
         chosen(
             &mut fields,

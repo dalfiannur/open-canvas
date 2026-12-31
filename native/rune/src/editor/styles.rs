@@ -48,6 +48,7 @@ fn section_of(slot: StyleSlot) -> &'static str {
         StyleSlot::Fill => "Fill",
         StyleSlot::Stroke => "Stroke",
         StyleSlot::Text => "Typography",
+        StyleSlot::Effect => "Effects",
     }
 }
 
@@ -56,6 +57,7 @@ fn button_of(slot: StyleSlot) -> &'static str {
         StyleSlot::Fill => "Fill styles",
         StyleSlot::Stroke => "Stroke styles",
         StyleSlot::Text => "Text styles",
+        StyleSlot::Effect => "Effect styles",
     }
 }
 
@@ -235,10 +237,10 @@ impl Editor {
         let Some(document) = &mut self.document else {
             return;
         };
-        let kind = if slot == StyleSlot::Text {
-            "Text style"
-        } else {
-            "Color style"
+        let kind = match slot.kind() {
+            StyleKind::Text => "Text style",
+            StyleKind::Paint => "Color style",
+            StyleKind::Effect => "Effect style",
         };
         let named = |name: &str| document.styles().any(|style| style.name == name);
         let mut number = 1;
@@ -261,7 +263,7 @@ impl Editor {
     /// Opens the popover of a style, or closes it.
     pub(super) fn open_style(&mut self, guid: u64) {
         self.chrome.popup = None;
-        self.inspector.picker = None;
+        self.close_effect();
         if self.styles.editing == Some(guid) {
             self.styles.editing = None;
             return;
@@ -292,6 +294,9 @@ impl Editor {
 
     fn close_style(&mut self) {
         self.styles.editing = None;
+        if self.inspector.effects.style.is_some() {
+            self.close_effect();
+        }
         if matches!(self.inspector.picker, Some((Picked::Style(_), _))) {
             self.inspector.picker = None;
         }
@@ -418,10 +423,10 @@ impl Editor {
     fn style_picker(&self, slot: StyleSlot, overlays: &mut Vec<El>) {
         let t = self.tokens();
         let panel = &self.styles;
-        let heading = if slot == StyleSlot::Text {
-            "Text styles"
-        } else {
-            "Color styles"
+        // A stroke picks from the same color styles as a fill.
+        let heading = match slot {
+            StyleSlot::Fill | StyleSlot::Stroke => "Color styles",
+            StyleSlot::Text | StyleSlot::Effect => button_of(slot),
         };
         let header = row()
             .w_full()
@@ -450,6 +455,7 @@ impl Editor {
                     .child(
                         text_input(naming, self.kit().ty.ui_compact)
                             .key("style-new-name")
+                            .label("Style name")
                             .placeholder("Style name", t.faint)
                             .color(t.text)
                             .w_full()
@@ -476,6 +482,7 @@ impl Editor {
                 .child(
                     text_input(&panel.search, self.kit().ty.ui_compact)
                         .key("style-search")
+                        .label("Search styles")
                         .placeholder("Search", t.faint)
                         .color(t.text)
                         .w_full()

@@ -55,6 +55,9 @@ impl Document {
         op: BooleanOp,
     ) -> Result<Grouping, Refusal> {
         let missing = || Refusal::Failed("there is no such layer".into());
+        // The operation's paint is copied from a record, which has to hold the edits of it.
+        self.commit_edits()
+            .map_err(|error| Refusal::Failed(error.to_string()))?;
         let shown = self.pages.get(page).ok_or_else(missing)?;
         let layers = in_order(shown, ids);
         if layers.len() < 2 {
@@ -125,6 +128,7 @@ impl Document {
             Some([right - left, lower - upper]),
             Some(place),
             0.0,
+            None,
             &mut crate::layout::Unmeasured,
         )?;
         Ok(Grouping {

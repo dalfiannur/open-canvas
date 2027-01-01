@@ -3,6 +3,7 @@
 use super::{History, Property, Step, apply, layers::destination, of_page};
 use crate::{
     document::{Page, children_mut},
+    flatten::Flattening,
     group::Grouping,
     layout::{self, Measure},
     remove::Slot,
@@ -112,6 +113,33 @@ impl History {
             also: layers,
             joined: true,
         });
+        true
+    }
+
+    /// Puts the vector of a flattening where the topmost of its layers is and takes them out,
+    /// as one step. Groups left empty go. [`Document::flatten`] makes the flattening.
+    ///
+    /// [`Document::flatten`]: crate::document::Document::flatten
+    pub fn flatten(
+        &mut self,
+        pages: &mut [Page],
+        page: usize,
+        flattening: Flattening,
+        measure: &mut dyn Measure,
+    ) -> bool {
+        let Flattening {
+            vector,
+            above,
+            layers,
+        } = flattening;
+        let mark = self.mark();
+        if !self.insert(pages, page, above, vector, measure) {
+            return false;
+        }
+        for layer in layers {
+            self.remove(pages, page, layer, measure);
+        }
+        self.join(mark, false);
         true
     }
 

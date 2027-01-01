@@ -103,7 +103,7 @@ impl Editor {
             MenuItem::new("Flatten")
                 .key("boolean-Flatten")
                 .on_select_tx(|editor: &mut Self, tx| {
-                    editor.run_command(Command::Soon("Flattening"), tx);
+                    editor.run_command(Command::Flatten, tx);
                 }),
         );
         Some(menu.build(&self.menu_kit, overlays))

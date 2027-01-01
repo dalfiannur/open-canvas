@@ -10,6 +10,8 @@
 
 use std::collections::HashMap;
 
+use kurbo::{Affine, BezPath, PathEl, Point};
+
 use crate::document::{Outline, PathCommand};
 
 /// A curve between two vertices; both handles zero makes it straight.
@@ -33,11 +35,28 @@ struct Region {
     loops: Vec<Vec<usize>>,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Network {
     vertices: Vec<[f32; 2]>,
     segments: Vec<Segment>,
     regions: Vec<Region>,
+}
+
+/// How close two points of a path are one vertex.
+const SAME: f64 = 1e-4;
+
+/// A contour being added to a network.
+struct Contour {
+    start: Point,
+    first: usize,
+    at: Point,
+    last: usize,
+    segments: Vec<usize>,
+}
+
+#[expect(clippy::cast_possible_truncation, reason = "networks are held in f32")]
+fn narrowed(at: Point) -> [f32; 2] {
+    [at.x as f32, at.y as f32]
 }
 
 struct Reader<'a> {
@@ -177,6 +196,167 @@ impl Network {
             });
         }
         outlines
+    }
+
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.segments.is_empty()
+    }
+
+    /// Adds a path's contours: as one region filled by the even-odd rule or not, whose contours
+    /// the fill closes, or with no region, as runs left as open as they are.
+    pub(crate) fn add(&mut self, path: &BezPath, region: Option<bool>) {
+        let mut loops = Vec::new();
+        let mut contour: Option<Contour> = None;
+        for &element in path.elements() {
+            match element {
+                PathEl::MoveTo(to) => {
+                    loops.extend(self.finish(contour.take(), region.is_some()));
+                    self.vertices.push(narrowed(to));
+                    let first = self.vertices.len() - 1;
+                    contour = Some(Contour {
+                        start: to,
+                        first,
+                        at: to,
+                        last: first,
+                        segments: Vec::new(),
+                    });
+                }
+                PathEl::LineTo(to) => self.extend(contour.as_mut(), None, to),
+                PathEl::QuadTo(control, to) => {
+                    if let Some(held) = contour.as_ref() {
+                        let cubic = kurbo::QuadBez::new(held.at, control, to).raise();
+                        self.extend(contour.as_mut(), Some([cubic.p1, cubic.p2]), to);
+                    }
+                }
+                PathEl::CurveTo(first, second, to) => {
+                    self.extend(contour.as_mut(), Some([first, second]), to);
+                }
+                PathEl::ClosePath => loops.extend(self.finish(contour.take(), true)),
+            }
+        }
+        loops.extend(self.finish(contour.take(), region.is_some()));
+        if let Some(even_odd) = region
+            && !loops.is_empty()
+        {
+            self.regions.push(Region { even_odd, loops });
+        }
+    }
+
+    /// One segment from where `contour` is to `to`, through the controls of a curve.
+    fn extend(&mut self, contour: Option<&mut Contour>, controls: Option<[Point; 2]>, to: Point) {
+        let Some(contour) = contour else { return };
+        // Back where it began is the vertex it began at, which is what closes it.
+        let home = to.distance(contour.start) < SAME;
+        let to = if home { contour.start } else { to };
+        let straight = controls.is_none_or(|[first, second]| {
+            first.distance(contour.at) < SAME && second.distance(to) < SAME
+        });
+        if straight && to.distance(contour.at) < SAME {
+            return;
+        }
+        let end = if home {
+            contour.first
+        } else {
+            self.vertices.push(narrowed(to));
+            self.vertices.len() - 1
+        };
+        let handles = match controls {
+            Some([first, second]) if !straight => [
+                narrowed((first - contour.at).to_point()),
+                narrowed((second - to).to_point()),
+            ],
+            _ => [[0.0; 2]; 2],
+        };
+        contour.segments.push(self.segments.len());
+        self.segments.push(Segment {
+            start: contour.last,
+            end,
+            handles,
+        });
+        (contour.at, contour.last) = (to, end);
+    }
+
+    /// The segments of a contour that is done, closed on its start where `close`.
+    fn finish(&mut self, contour: Option<Contour>, close: bool) -> Option<Vec<usize>> {
+        let mut contour = contour?;
+        if close && contour.last != contour.first && !contour.segments.is_empty() {
+            let start = contour.start;
+            self.extend(Some(&mut contour), None, start);
+        }
+        (!contour.segments.is_empty()).then_some(contour.segments)
+    }
+
+    /// Adds another network, moved by `by`.
+    pub(crate) fn append(&mut self, other: &Self, by: Affine) {
+        let (vertices, segments) = (self.vertices.len(), self.segments.len());
+        let [a, b, c, d, ..] = by.as_coeffs();
+        let turn = Affine::new([a, b, c, d, 0.0, 0.0]);
+        let moved =
+            |by: Affine, [x, y]: [f32; 2]| narrowed(by * Point::new(f64::from(x), f64::from(y)));
+        self.vertices
+            .extend(other.vertices.iter().map(|&at| moved(by, at)));
+        self.segments
+            .extend(other.segments.iter().map(|segment| Segment {
+                start: segment.start + vertices,
+                end: segment.end + vertices,
+                handles: segment.handles.map(|handle| moved(turn, handle)),
+            }));
+        self.regions.extend(other.regions.iter().map(|region| {
+            Region {
+                even_odd: region.even_odd,
+                loops: region
+                    .loops
+                    .iter()
+                    .map(|held| held.iter().map(|&index| index + segments).collect())
+                    .collect(),
+            }
+        }));
+    }
+
+    /// The filled regions alone, as outlines.
+    pub(crate) fn filled(&self) -> Vec<Outline> {
+        let mut outlines = self.outlines();
+        outlines.truncate(self.regions.len());
+        outlines
+    }
+
+    /// The blob [`Network::decode`] reads, naming no styles.
+    pub(crate) fn encode(&self) -> Option<Vec<u8>> {
+        let mut bytes = Vec::new();
+        let count = |bytes: &mut Vec<u8>, count: usize| -> Option<()> {
+            bytes.extend(u32::try_from(count).ok()?.to_le_bytes());
+            Some(())
+        };
+        for held in [self.vertices.len(), self.segments.len(), self.regions.len()] {
+            count(&mut bytes, held)?;
+        }
+        for vertex in &self.vertices {
+            count(&mut bytes, 0)?;
+            bytes.extend(vertex.map(f32::to_le_bytes).as_flattened());
+        }
+        for segment in &self.segments {
+            count(&mut bytes, 0)?;
+            for (vertex, handle) in [segment.start, segment.end]
+                .into_iter()
+                .zip(segment.handles)
+            {
+                count(&mut bytes, vertex)?;
+                bytes.extend(handle.map(f32::to_le_bytes).as_flattened());
+            }
+        }
+        for region in &self.regions {
+            // The low bit is the winding rule, set for non-zero.
+            count(&mut bytes, usize::from(!region.even_odd))?;
+            count(&mut bytes, region.loops.len())?;
+            for held in &region.loops {
+                count(&mut bytes, held.len())?;
+                for &index in held {
+                    count(&mut bytes, index)?;
+                }
+            }
+        }
+        Some(bytes)
     }
 
     fn vertex(&self, index: usize) -> [f32; 2] {
@@ -325,105 +505,4 @@ impl Network {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn blob(
-        vertices: &[[f32; 2]],
-        segments: &[(u32, u32)],
-        regions: &[(u32, &[&[u32]])],
-    ) -> Vec<u8> {
-        let mut bytes = Vec::new();
-        let bytes_of = |count: usize| u32::try_from(count).unwrap().to_le_bytes();
-        for count in [vertices.len(), segments.len(), regions.len()] {
-            bytes.extend(bytes_of(count));
-        }
-        for v in vertices {
-            bytes.extend(0_u32.to_le_bytes());
-            bytes.extend(v[0].to_le_bytes());
-            bytes.extend(v[1].to_le_bytes());
-        }
-        for &(start, end) in segments {
-            bytes.extend(0_u32.to_le_bytes());
-            bytes.extend(start.to_le_bytes());
-            bytes.extend([0.0_f32; 2].map(f32::to_le_bytes).concat());
-            bytes.extend(end.to_le_bytes());
-            bytes.extend([0.0_f32; 2].map(f32::to_le_bytes).concat());
-        }
-        for &(word, loops) in regions {
-            bytes.extend(word.to_le_bytes());
-            bytes.extend(bytes_of(loops.len()));
-            for loop_ in loops {
-                bytes.extend(bytes_of(loop_.len()));
-                for index in *loop_ {
-                    bytes.extend(index.to_le_bytes());
-                }
-            }
-        }
-        bytes
-    }
-
-    const TRIANGLE: [[f32; 2]; 3] = [[0.0, 0.0], [10.0, 0.0], [0.0, 10.0]];
-
-    #[test]
-    fn a_region_is_a_closed_loop_in_its_winding_rule() {
-        let bytes = blob(&TRIANGLE, &[(0, 1), (1, 2), (2, 0)], &[(1, &[&[0, 1, 2]])]);
-        let network = Network::decode(&bytes, [1.0, 1.0]).unwrap();
-        assert_eq!(
-            network.outlines(),
-            [Outline {
-                commands: vec![
-                    PathCommand::Move([0.0, 0.0]),
-                    PathCommand::Line([10.0, 0.0]),
-                    PathCommand::Line([0.0, 10.0]),
-                    PathCommand::Line([0.0, 0.0]),
-                    PathCommand::Close,
-                ],
-                even_odd: false,
-            }]
-        );
-        let even_odd = blob(&TRIANGLE, &[(0, 1), (1, 2), (2, 0)], &[(0, &[&[0, 1, 2]])]);
-        assert!(Network::decode(&even_odd, [1.0, 1.0]).unwrap().outlines()[0].even_odd);
-    }
-
-    #[test]
-    fn segments_no_region_takes_make_an_open_run() {
-        // An open run walks from one end, here the first vertex met with a single segment; the
-        // segments are stored out of order and one backwards.
-        let bytes = blob(&TRIANGLE, &[(2, 1), (0, 1)], &[]);
-        let outlines = Network::decode(&bytes, [1.0, 1.0]).unwrap().outlines();
-        assert_eq!(outlines.len(), 1);
-        assert_eq!(
-            outlines[0].commands,
-            [
-                PathCommand::Move([0.0, 10.0]),
-                PathCommand::Line([10.0, 0.0]),
-                PathCommand::Line([0.0, 0.0]),
-            ]
-        );
-    }
-
-    #[test]
-    fn handles_and_the_drawn_size_scale_with_the_layer() {
-        let bytes = blob(&TRIANGLE, &[(0, 1)], &[]);
-        let network = Network::decode(&bytes, [2.0, 0.5]).unwrap();
-        assert_eq!(
-            network.outlines()[0].commands,
-            [
-                PathCommand::Move([0.0, 0.0]),
-                PathCommand::Line([20.0, 0.0])
-            ]
-        );
-    }
-
-    #[test]
-    fn a_blob_that_is_cut_short_or_names_a_missing_vertex_is_refused() {
-        let bytes = blob(&TRIANGLE, &[(0, 1), (1, 2)], &[(1, &[&[0, 1]])]);
-        assert!(Network::decode(&bytes[..bytes.len() - 1], [1.0, 1.0]).is_none());
-        assert!(Network::decode(&blob(&TRIANGLE, &[(0, 3)], &[]), [1.0, 1.0]).is_none());
-        assert!(
-            Network::decode(&blob(&TRIANGLE, &[(0, 1)], &[(1, &[&[5]])]), [1.0, 1.0]).is_none()
-        );
-        assert!(Network::decode(&[255; 12], [1.0, 1.0]).is_none());
-    }
-}
+mod tests;

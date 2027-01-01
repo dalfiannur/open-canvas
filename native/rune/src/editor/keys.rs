@@ -32,6 +32,7 @@ impl Editor {
             Key::Command('s' | 'S') if event.mods.shift => self.save_as(tx),
             Key::Command('s') => self.save(),
             Key::Command('e' | 'E') if event.mods.shift => self.export(tx),
+            Key::Command('e') => self.flatten(tx),
             Key::Command('z' | 'Z') if event.mods.shift => self.travel(History::redo, tx),
             Key::Command('d') => self.duplicate(tx),
             Key::Command('g' | 'G') if event.mods.shift => self.ungroup(tx),

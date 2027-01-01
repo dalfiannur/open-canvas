@@ -6,9 +6,15 @@ use super::{
     SaveError,
     fields::{Fields, boolean, floats, string, varuint},
     order,
+    removed::with_blobs,
     values::{guid_bytes, narrow},
 };
-use crate::{create::NewLayer, document::Document, regular::STAR_INNER};
+use crate::{
+    create::NewLayer,
+    document::{Affine, Document, Outline, encode_commands},
+    flatten::Geometry,
+    regular::STAR_INNER,
+};
 
 const FONT: [&str; 2] = ["Inter", "Regular"];
 const FONT_SIZE: f32 = 12.0;
@@ -28,6 +34,8 @@ pub(crate) struct NewRecord<'a> {
     pub(crate) cell: Option<[u64; 2]>,
     /// Where it is put by hand in a parent that lays its children out.
     pub(crate) absolute: bool,
+    /// The outline of a vector, which says where it is in place of the origin and turn.
+    pub(crate) geometry: Option<&'a Geometry>,
 }
 
 impl Document {
@@ -37,6 +45,17 @@ impl Document {
         parent: RecordId,
         new: &NewRecord<'_>,
     ) -> Result<u64, SaveError> {
+        // A vector's record names its outlines by where the message keeps them.
+        let mut blob = u32::try_from(self.fig.index.blobs.len()).map_err(|_| Malformed)?;
+        if let Some(geometry) = new.geometry {
+            let outlines = geometry.fill.iter().chain(&geometry.stroke);
+            let blobs: Vec<Vec<u8>> = std::iter::once(geometry.network.clone())
+                .chain(outlines.map(|outline| encode_commands(&outline.commands)))
+                .collect();
+            let message = with_blobs(&self.fig, &blobs)?;
+            self.restore_message(message)?;
+            self.grown = true;
+        }
         let (session, local) = self.minting();
         let local = local + 1;
         let guid = u64::from(session) << 32 | u64::from(local);
@@ -60,6 +79,7 @@ impl Document {
             NewLayer::Polygon => "REGULAR_POLYGON",
             NewLayer::Star => "STAR",
             NewLayer::Boolean { .. } => "BOOLEAN_OPERATION",
+            NewLayer::Vector { .. } => "VECTOR",
         };
         fields.set("type", choice(&fields, "type", ty)?)?;
         fields.set("name", string(new.name))?;
@@ -69,7 +89,14 @@ impl Document {
         let [x, y] = new.origin.map(narrow);
         let (sin, cos) = new.turn.sin_cos();
         let [cos, sin] = [narrow(cos), narrow(sin)];
-        fields.set("transform", floats(&[cos, -sin, x, sin, cos, y]))?;
+        let transform = match new.geometry {
+            Some(Geometry { transform, .. }) => {
+                let Affine { a, b, c, d, tx, ty } = *transform;
+                [a, c, tx, b, d, ty].map(narrow)
+            }
+            None => [cos, -sin, x, sin, cos, y],
+        };
+        fields.set("transform", floats(&transform))?;
         fields.set("strokeWeight", floats(&[1.0]))?;
         // The window draws the stroke of an outline it makes itself on the outline.
         let align = match new.kind {
@@ -86,7 +113,10 @@ impl Document {
             }
             NewLayer::Text => Some(0.0),
             // A line is its stroke.
-            NewLayer::Group | NewLayer::Line | NewLayer::Boolean { .. } => None,
+            NewLayer::Group
+            | NewLayer::Line
+            | NewLayer::Boolean { .. }
+            | NewLayer::Vector { .. } => None,
         };
         if let Some(shade) = shade {
             let mut paint = fields.blank("fillPaints")?;
@@ -114,6 +144,9 @@ impl Document {
             let positioning = choice(&fields, "stackPositioning", "ABSOLUTE")?;
             fields.set("stackPositioning", positioning)?;
         }
+        if let Some(geometry) = new.geometry {
+            outline(&mut fields, geometry, &mut blob)?;
+        }
         match new.kind {
             // A frame clips what it holds.
             NewLayer::Frame => fields.set("frameMaskDisabled", boolean(false))?,
@@ -129,29 +162,104 @@ impl Document {
                 fields.set("starInnerScale", floats(&[STAR_INNER]))?;
             }
             NewLayer::Rectangle | NewLayer::Ellipse | NewLayer::Line => {}
+            NewLayer::Vector { paints, look } => {
+                // How the one looks and the other is painted, over what a new layer is given.
+                self.copy_fields(
+                    &mut fields,
+                    look,
+                    &[
+                        "opacity",
+                        "blendMode",
+                        "effects",
+                        "styleIdForEffect",
+                        "mask",
+                        "maskType",
+                        "horizontalConstraint",
+                        "verticalConstraint",
+                        "stackChildAlignSelf",
+                        "stackChildPrimaryGrow",
+                    ],
+                )?;
+                self.copy_fields(
+                    &mut fields,
+                    paints,
+                    &[
+                        "fillPaints",
+                        "styleIdForFill",
+                        "strokePaints",
+                        "styleIdForStrokeFill",
+                        "strokeWeight",
+                        "strokeAlign",
+                        "strokeJoin",
+                        "strokeCap",
+                        "dashPattern",
+                    ],
+                )?;
+            }
             NewLayer::Boolean { op, paints } => {
                 let filed = choice(&fields, "booleanOperation", op.filed())?;
                 fields.set("booleanOperation", filed)?;
-                // As written, whether a color, a gradient, an image, or a style.
-                if let Some(source) = self.fig.index.find(paints) {
-                    let source = Fields::parse(
-                        &self.fig.schema,
-                        self.fig.index.ids.node_change,
-                        &self.fig.message[self.fig.index.records[source].span.range()],
-                        0,
-                    )?;
-                    for name in ["fillPaints", "styleIdForFill"] {
-                        if let Some(value) = source.get(name) {
-                            fields.set(name, value.to_vec())?;
-                        }
-                    }
-                }
+                self.copy_fields(&mut fields, paints, &["fillPaints", "styleIdForFill"])?;
             }
         }
         let record = fields.encode();
         self.add_records(&[record], (session, local))?;
         Ok(guid)
     }
+
+    /// Gives `fields` what the record of `source` has of `names`, as written: a color, a
+    /// gradient, an image, or a style alike.
+    fn copy_fields<'s>(
+        &'s self,
+        fields: &mut Fields<'s>,
+        source: u64,
+        names: &[&str],
+    ) -> Result<(), SaveError> {
+        let Some(source) = self.fig.index.find(source) else {
+            return Ok(());
+        };
+        let source = Fields::parse(
+            &self.fig.schema,
+            self.fig.index.ids.node_change,
+            &self.fig.message[self.fig.index.records[source].span.range()],
+            0,
+        )?;
+        for name in names {
+            if let Some(value) = source.get(name) {
+                fields.set(name, value.to_vec())?;
+            }
+        }
+        Ok(())
+    }
+}
+
+/// The fields of a vector's outline, whose blobs are the message's from `blob` on.
+fn outline(fields: &mut Fields<'_>, geometry: &Geometry, blob: &mut u32) -> Result<(), SaveError> {
+    let mut next = || {
+        let index = count(*blob);
+        *blob += 1;
+        index
+    };
+    let mut data = fields.blank("vectorData")?;
+    data.set("vectorNetworkBlob", next())?;
+    data.set("normalizedSize", floats(&geometry.size.map(narrow)))?;
+    fields.set("vectorData", data.encode())?;
+    let mut paths = |name: &str, outlines: &[Outline]| -> Result<(), SaveError> {
+        let mut held = Vec::with_capacity(outlines.len());
+        for outline in outlines {
+            let mut path = fields.blank(name)?;
+            let rule = if outline.even_odd { "ODD" } else { "NONZERO" };
+            path.set("windingRule", choice(&path, "windingRule", rule)?)?;
+            path.set("commandsBlob", next())?;
+            held.push(path);
+        }
+        if !held.is_empty() {
+            fields.set_list(name, &held)?;
+        }
+        Ok(())
+    };
+    paths("fillGeometry", &geometry.fill)?;
+    paths("strokeGeometry", &geometry.stroke)
 }
 
 fn count(of: u32) -> Vec<u8> {

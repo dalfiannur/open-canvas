@@ -193,3 +193,35 @@ fn a_text_cannot_be_combined() {
             .is_err()
     );
 }
+
+#[test]
+fn a_combination_takes_paint_not_yet_saved() {
+    const RED: crate::paint::Rgba = crate::paint::Rgba([1.0, 0.0, 0.0, 1.0]);
+    let mut document = open(DESIGN);
+    let mut history = History::default();
+    let squares = [7000.0, 7050.0].map(|x| {
+        let layer = document
+            .create(
+                0,
+                None,
+                NewLayer::Rectangle,
+                [x, 0.0],
+                Some([100.0, 100.0]),
+                &mut Unmeasured,
+            )
+            .unwrap();
+        let id = layer.id;
+        assert!(history.append(&mut document.pages, 0, None, layer, &mut Unmeasured));
+        id
+    });
+    let red = Property::Paint(crate::history::PaintSlot {
+        list: crate::history::PaintList::Fills,
+        index: 0,
+        held: Some((RED, crate::compose::Blend::Normal, true)),
+    });
+    assert!(history.set(&mut document.pages, 0, squares[1], &red, &mut Unmeasured));
+    let grouping = document.combine(0, &squares, BooleanOp::Union).unwrap();
+    let id = grouping.id();
+    assert!(history.group(&mut document.pages, 0, grouping, &mut Unmeasured));
+    assert_eq!(held(&document, id).fills[0].representative(), RED);
+}

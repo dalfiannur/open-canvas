@@ -47,6 +47,7 @@ pub(in crate::editor) enum Command {
     ZoomActual,
     Group,
     Ungroup,
+    Flatten,
     Boolean(BooleanOp),
     AutoLayout,
     Restack(Restack),
@@ -227,7 +228,7 @@ const VECTOR: &[Item] = &[
         "Alt+Shift+E",
         Command::Boolean(BooleanOp::Exclude),
     ),
-    ("Flatten selection", "Ctrl+E", Command::Soon("Flattening")),
+    ("Flatten selection", "Ctrl+E", Command::Flatten),
 ];
 const PREFERENCES: &[Item] = &[
     ("Light theme", "", Command::Theme(Theme::Light)),
@@ -281,6 +282,7 @@ impl Editor {
             Command::Group => self.group(tx),
             Command::Ungroup => self.ungroup(tx),
             Command::Boolean(op) => self.boolean(op, tx),
+            Command::Flatten => self.flatten(tx),
             Command::AutoLayout => self.auto_layout(tx),
             Command::Restack(to) => self.restack(to),
             Command::Arrange(arrangement) => self.arrange(arrangement),

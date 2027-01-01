@@ -85,6 +85,7 @@ fn shape_icon(shape: NewLayer) -> &'static Icon {
         NewLayer::Polygon => &icons::POLYGON,
         NewLayer::Star => &icons::STAR,
         NewLayer::Boolean { op, .. } => booleans::picture(op),
+        NewLayer::Vector { .. } => &icons::VECTOR,
         NewLayer::Rectangle | NewLayer::Frame | NewLayer::Text | NewLayer::Group => {
             &icons::RECTANGLE
         }

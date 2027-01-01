@@ -354,6 +354,7 @@ mod components;
 mod constrained;
 mod created;
 mod duplicated;
+mod flattened;
 mod grouped;
 mod hidden;
 mod moved;

@@ -113,7 +113,7 @@ pub(crate) fn bounds(layer: &Layer) -> Option<([f64; 2], [f64; 2])> {
 
 /// The layers put through `op`, the bottom one first, in their parent's space. None where an
 /// operation cannot be computed.
-fn combined(op: BooleanOp, layers: &[Layer]) -> Option<BezPath> {
+pub(crate) fn combined(op: BooleanOp, layers: &[Layer]) -> Option<BezPath> {
     let mut operands = layers
         .iter()
         .filter(|layer| layer.visible)
@@ -125,6 +125,20 @@ fn combined(op: BooleanOp, layers: &[Layer]) -> Option<BezPath> {
         result = pair(&result, &operand, FillRule::EvenOdd, op.pair())?;
     }
     Some(result)
+}
+
+/// The band a stroke of `width` along `line` covers, as contours an even-odd fill covers.
+pub(crate) fn band(line: &BezPath, width: f64) -> Option<BezPath> {
+    let style = Stroke::new(width)
+        .with_caps(Cap::Butt)
+        .with_join(Join::Miter);
+    let found = kurbo::stroke(line.iter(), &style, &StrokeOpts::default(), TOLERANCE);
+    pair(&found, &BezPath::new(), FillRule::NonZero, BinaryOp::Union)
+}
+
+/// `band` with what lies inside `area` cut from it, as an outside stroke.
+pub(crate) fn outside(band: &BezPath, area: &BezPath) -> Option<BezPath> {
+    pair(band, area, FillRule::EvenOdd, BinaryOp::Difference)
 }
 
 /// Two paths put through an operation, as contours an even-odd fill covers.
@@ -182,6 +196,25 @@ fn placed(layer: &Layer) -> Option<BezPath> {
     Some(path)
 }
 
+/// An outline's commands as a path, its points scaled.
+pub(crate) fn path_of(outline: &Outline, [x, y]: [f64; 2]) -> BezPath {
+    let point = |[at_x, at_y]: [f32; 2]| Point::new(f64::from(at_x) * x, f64::from(at_y) * y);
+    let mut path = BezPath::new();
+    for command in &outline.commands {
+        match *command {
+            PathCommand::Move(to) => path.move_to(point(to)),
+            PathCommand::Line(to) => path.line_to(point(to)),
+            PathCommand::Cubic(first, second, to) => {
+                path.curve_to(point(first), point(second), point(to));
+            }
+            // A glyph's commands open with a close, which a path cannot.
+            PathCommand::Close if path.elements().is_empty() => {}
+            PathCommand::Close => path.close_path(),
+        }
+    }
+    path
+}
+
 /// What a layer covers in its own space, as Figma takes an operand: the area of its shape
 /// where it is filled, and that of its stroke where it has one.
 fn own(layer: &Layer) -> Option<BezPath> {
@@ -203,7 +236,7 @@ fn own(layer: &Layer) -> Option<BezPath> {
 }
 
 /// The area inside a layer's shape; none for a layer with no shape, as a text.
-fn area(layer: &Layer) -> Option<BezPath> {
+pub(crate) fn area(layer: &Layer) -> Option<BezPath> {
     let [width, height] = layer.size;
     let path = match layer.body() {
         Shape::None => return None,
@@ -247,9 +280,6 @@ fn stroke_area(layer: &Layer, area: &BezPath) -> Option<BezPath> {
         } else {
             weight * 2.0
         };
-        let style = Stroke::new(width)
-            .with_caps(Cap::Butt)
-            .with_join(Join::Miter);
         let line = if layer.kind == "Line" {
             let mut line = BezPath::new();
             line.move_to((0.0, 0.0));
@@ -258,8 +288,7 @@ fn stroke_area(layer: &Layer, area: &BezPath) -> Option<BezPath> {
         } else {
             area.clone()
         };
-        let band = kurbo::stroke(line, &style, &StrokeOpts::default(), TOLERANCE);
-        pair(&band, &BezPath::new(), FillRule::NonZero, BinaryOp::Union)?
+        band(&line, width)?
     };
     if area.elements().is_empty() {
         return Some(stroke);
@@ -274,24 +303,17 @@ fn stroke_area(layer: &Layer, area: &BezPath) -> Option<BezPath> {
     }
 }
 
-/// A layer's saved outlines at the size it has, each filled by its own rule, made one path an
-/// even-odd fill covers.
+/// A layer's saved outlines at the size it has, as [`covered`] joins them.
 fn shaped(layer: &Layer, outlines: &[Outline]) -> Option<BezPath> {
-    let [x, y] = layer.outline_scale();
-    let point = |[at_x, at_y]: [f32; 2]| Point::new(f64::from(at_x) * x, f64::from(at_y) * y);
+    covered(outlines, layer.outline_scale())
+}
+
+/// Outlines, each filled by its own rule, made one path an even-odd fill covers; none for no
+/// outlines.
+pub(crate) fn covered(outlines: &[Outline], scale: [f64; 2]) -> Option<BezPath> {
     let mut result: Option<BezPath> = None;
     for outline in outlines {
-        let mut path = BezPath::new();
-        for command in &outline.commands {
-            match *command {
-                PathCommand::Move(to) => path.move_to(point(to)),
-                PathCommand::Line(to) => path.line_to(point(to)),
-                PathCommand::Cubic(first, second, to) => {
-                    path.curve_to(point(first), point(second), point(to));
-                }
-                PathCommand::Close => path.close_path(),
-            }
-        }
+        let path = path_of(outline, scale);
         if path.elements().is_empty() {
             continue;
         }
@@ -310,7 +332,7 @@ fn shaped(layer: &Layer, outlines: &[Outline]) -> Option<BezPath> {
 }
 
 #[expect(clippy::cast_possible_truncation, reason = "outlines are held in f32")]
-fn outline(path: &BezPath) -> Outline {
+pub(crate) fn outline(path: &BezPath) -> Outline {
     let point = |at: Point| [at.x as f32, at.y as f32];
     let mut from = Point::ZERO;
     let commands = path

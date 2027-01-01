@@ -1,4 +1,4 @@
-//! Grouping the selected layers, and ungrouping them.
+//! Grouping the selected layers, ungrouping them, and flattening them.
 
 use open_pencil_native_model::{document::Document, group::Grouping, remove::Refusal};
 use rune::Tx;
@@ -40,6 +40,38 @@ impl Editor {
         if !self
             .history
             .group(&mut document.pages, self.page, grouping, &mut measure)
+        {
+            return;
+        }
+        self.restructure();
+        self.choose(vec![id]);
+        layers::follow(&mut self.tree, &self.selection, tx);
+    }
+
+    /// Makes the selected layers one vector and selects it, or says why it cannot.
+    pub(super) fn flatten(&mut self, tx: &mut Tx) {
+        self.stop_writing();
+        if self.selection.is_empty() {
+            return;
+        }
+        let Some(document) = &mut self.document else {
+            return;
+        };
+        let flattening = match document.flatten(self.page, &self.selection) {
+            Ok(flattening) => flattening,
+            Err(refusal) => {
+                self.notice = Some(refusal.to_string());
+                return;
+            }
+        };
+        let id = flattening.id();
+        self.history.seal();
+        let mut measure = TextMeasure {
+            fonts: &self.web_fonts,
+        };
+        if !self
+            .history
+            .flatten(&mut document.pages, self.page, flattening, &mut measure)
         {
             return;
         }

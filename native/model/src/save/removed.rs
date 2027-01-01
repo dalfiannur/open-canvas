@@ -5,7 +5,11 @@ use std::collections::{HashMap, HashSet};
 
 use open_pencil_fig::{Document as FigDocument, kiwi::Reader};
 
-use super::{SaveError, archive, fields::count, label};
+use super::{
+    SaveError, archive,
+    fields::{count, varuint},
+    label,
+};
 use crate::{
     document::{Document, Images, Layer, read_layers},
     history::Property,
@@ -37,6 +41,40 @@ pub(super) fn missing<'a>(layers: &'a [Layer], other: &[Layer]) -> Vec<&'a Layer
     let mut found = Vec::new();
     walk(layers, &ids, &mut found);
     found
+}
+
+/// The file's message with more blobs, which records name by position from where its blobs
+/// ended.
+pub(super) fn with_blobs(fig: &FigDocument, blobs: &[Vec<u8>]) -> Result<Vec<u8>, SaveError> {
+    let message = &fig.message;
+    let array = fig.index.blob_array.range();
+    let added: usize = blobs.iter().map(|blob| blob.len() + 5).sum();
+    let mut written = Vec::with_capacity(message.len() + added + 10);
+    let append = |written: &mut Vec<u8>| -> Result<(), SaveError> {
+        for blob in blobs {
+            count(written, blob.len())?;
+            written.extend_from_slice(blob);
+        }
+        Ok(())
+    };
+    if array.is_empty() {
+        // A message ends with a zero, which is no field's id.
+        let end = message.len().saturating_sub(1);
+        written.extend_from_slice(&message[..end]);
+        varuint(&mut written, fig.index.blob_field);
+        count(&mut written, blobs.len())?;
+        append(&mut written)?;
+        written.extend_from_slice(&message[end..]);
+    } else {
+        let mut reader = Reader::at(message, array.start);
+        let held = reader.varuint()? as usize;
+        written.extend_from_slice(&message[..array.start]);
+        count(&mut written, held + blobs.len())?;
+        written.extend_from_slice(&message[reader.position..array.end]);
+        append(&mut written)?;
+        written.extend_from_slice(&message[array.end..]);
+    }
+    Ok(written)
 }
 
 /// The file's message with more records.

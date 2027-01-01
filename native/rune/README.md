@@ -29,8 +29,8 @@ selected layer its size.
 > [!NOTE]
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Tools`, `Variables`, `Prototype`, sharing and presenting, the scale, pen, pencil, arrow,
-> section, and slice tools, comments, actions, Dev Mode, searching assets, masks, flattening,
-> grid styles, and JPG, SVG, and PDF export.
+> section, and slice tools, comments, actions, Dev Mode, searching assets, masks, grid styles,
+> and JPG, SVG, and PDF export.
 
 ## What it does
 
@@ -195,6 +195,10 @@ selected layer its size.
   panel, the `Vector` menu, or `Alt+Shift+U`, `S`, `I`, and `E`. The outline is computed from the
   layers with their curves kept, and follows them as they are edited. The header changes the
   operation of one, and `Ctrl+Shift+G` takes it apart. A text cannot be combined yet.
+- `Ctrl+E`, or `Flatten` in the `Vector` menu, makes the selected shapes, vectors, boolean
+  operations, groups, and texts one vector, painted as the topmost of them is; one layer keeps its
+  name and turn. A text is flattened from the glyphs Figma saved for it, so one typed or edited
+  here cannot be. Frames, sections, components, and instances are not flattened.
 - `H` takes the hand, with which a drag moves the view; `V` or `Escape` puts it away.
 - Adds a drop shadow with `+` beside `Effects`, over the ones the layer has, and removes an effect
   with `−`. A press on its name opens its kind (drop shadow, inner shadow, layer blur, or

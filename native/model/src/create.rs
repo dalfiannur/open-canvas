@@ -4,6 +4,7 @@ use crate::{
     boolean::BooleanOp,
     document::{Document, Layer, Page, read_layers},
     duplicate::{free_cell, placed},
+    flatten::Geometry,
     layout::{Direction, Measure, Place},
     remove::Refusal,
     save::NewRecord,
@@ -31,6 +32,12 @@ pub enum NewLayer {
         op: BooleanOp,
         paints: u64,
     },
+    /// A vector, made by flattening layers: painted as one layer is, and otherwise looking as
+    /// another does, which may be the same.
+    Vector {
+        paints: u64,
+        look: u64,
+    },
 }
 
 impl NewLayer {
@@ -46,6 +53,7 @@ impl NewLayer {
             Self::Polygon => "Polygon",
             Self::Star => "Star",
             Self::Boolean { op, .. } => op.label(),
+            Self::Vector { .. } => "Vector",
         }
     }
 }
@@ -67,7 +75,7 @@ impl Document {
         size: Option<[f64; 2]>,
         measure: &mut dyn Measure,
     ) -> Result<Layer, Refusal> {
-        self.create_standing(page, parent, kind, origin, size, None, 0.0, measure)
+        self.create_standing(page, parent, kind, origin, size, None, 0.0, None, measure)
     }
 
     /// [`Document::create`] for a line from one point to another of what `parent` holds, or of
@@ -93,6 +101,7 @@ impl Document {
             size,
             None,
             turn,
+            None,
             measure,
         )
     }
@@ -110,6 +119,8 @@ impl Document {
         standing: Option<Place>,
         // Clockwise from the page's across, in radians.
         turn: f64,
+        // The outline of a vector, which also says where it is.
+        geometry: Option<&Geometry>,
         measure: &mut dyn Measure,
     ) -> Result<Layer, Refusal> {
         let failed = |error: &dyn std::fmt::Display| Refusal::Failed(error.to_string());
@@ -142,11 +153,12 @@ impl Document {
         };
         let record = record.ok_or(Refusal::Failed("the file has no such layer".into()))?;
         let auto_size = kind == NewLayer::Text && size.is_none();
-        let name = match kind {
+        let kept = geometry.and_then(|geometry| geometry.name.clone());
+        let name = kept.unwrap_or_else(|| match kind {
             // As Figma names a text and a boolean operation.
             NewLayer::Text | NewLayer::Boolean { .. } => kind.label().to_owned(),
             _ => format!("{} {}", kind.label(), next_number(shown, kind.label())),
-        };
+        });
         let guid = self
             .add_layer_record(
                 record,
@@ -163,6 +175,7 @@ impl Document {
                     auto_size,
                     cell,
                     absolute,
+                    geometry,
                 },
             )
             .map_err(|error| failed(&error))?;

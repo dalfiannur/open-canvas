@@ -1010,6 +1010,26 @@ const COMMAND_LINE: u8 = 2;
 const COMMAND_QUAD: u8 = 3;
 const COMMAND_CUBIC: u8 = 4;
 
+/// The blob [`decode_commands`] reads.
+pub(crate) fn encode_commands(commands: &[PathCommand]) -> Vec<u8> {
+    let mut blob = Vec::new();
+    let mut put = |command: u8, points: &[[f32; 2]]| {
+        blob.push(command);
+        for point in points {
+            blob.extend(point.map(f32::to_le_bytes).as_flattened());
+        }
+    };
+    for command in commands {
+        match *command {
+            PathCommand::Move(to) => put(COMMAND_MOVE, &[to]),
+            PathCommand::Line(to) => put(COMMAND_LINE, &[to]),
+            PathCommand::Cubic(first, second, to) => put(COMMAND_CUBIC, &[first, second, to]),
+            PathCommand::Close => put(COMMAND_CLOSE, &[]),
+        }
+    }
+    blob
+}
+
 /// Figma's path commands: a byte, then little-endian `f32` coordinates, ending where the bytes
 /// end or at a command this reader does not know.
 #[must_use]

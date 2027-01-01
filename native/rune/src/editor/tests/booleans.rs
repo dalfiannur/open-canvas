@@ -78,3 +78,29 @@ fn a_selection_is_combined_changed_and_taken_apart() {
     undo(&mut rt);
     assert!(rt.state.current_page().unwrap().layer(id).is_none());
 }
+
+#[test]
+fn ctrl_e_flattens_and_the_boolean_menu_offers_it() {
+    let mut rt = opened();
+    let ids = squares(&mut rt);
+
+    shortcut(&mut rt, 'e', false);
+    assert_eq!(rt.state.notice, None);
+    let vector = rt.state.selected().unwrap();
+    assert_eq!(layer(&rt.state, vector).kind, "Vector");
+    assert_eq!(layer(&rt.state, vector).size, [150.0, 150.0]);
+    assert!(rt.state.current_page().unwrap().layer(ids[0]).is_none());
+    undo(&mut rt);
+    assert!(rt.state.current_page().unwrap().layer(vector).is_none());
+    assert!(rt.state.current_page().unwrap().layer(ids[0]).is_some());
+
+    rt.state.choose(ids.clone());
+    rt.invalidate();
+    settle(&mut rt);
+    rt.click("Boolean groups");
+    settle(&mut rt);
+    rt.click("boolean-Flatten");
+    settle(&mut rt);
+    let vector = rt.state.selected().unwrap();
+    assert_eq!(layer(&rt.state, vector).kind, "Vector");
+}

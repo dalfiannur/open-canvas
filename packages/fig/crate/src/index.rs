@@ -454,6 +454,11 @@ pub struct Index {
     /// The message's blobs, which records name by position: where each one's bytes are in the
     /// message.
     pub blobs: Vec<Span>,
+    /// Where the message's `blobs` array is, its count and then its blobs; empty where the
+    /// message has none.
+    pub blob_array: Span,
+    /// The id the message's schema gives its `blobs` field.
+    pub blob_field: u32,
     /// Where the message's `nodeChanges` array is: its count, then its records.
     pub node_changes: Span,
 }
@@ -921,15 +926,21 @@ impl Index {
         let mut duplicates = 0;
         let mut blobs: Vec<Span> = Vec::new();
         let mut node_changes = Span::default();
+        let mut blob_array = Span::default();
         let mut reader = Reader::new(message);
         reader
             .message(schema, ids.message, |reader, field| {
                 if field == ids.blobs {
                     // A blob is a struct of its bytes.
+                    let from = reader.position;
                     reader.array(|reader| {
                         blobs.push(reader.bytes()?);
                         Ok(())
                     })?;
+                    blob_array = Span {
+                        start: from as u32,
+                        length: (reader.position - from) as u32,
+                    };
                     return Ok(true);
                 }
                 if field != ids.node_changes {
@@ -1027,6 +1038,7 @@ impl Index {
                 .then(a.cmp(&b))
         });
 
+        let blob_field = schema.definitions[ids.message].fields[ids.blobs].id;
         let mut index = Self {
             ids,
             records,
@@ -1041,6 +1053,8 @@ impl Index {
             pages,
             duplicates,
             blobs,
+            blob_array,
+            blob_field,
             node_changes,
         };
         index.inherit_definition_values();

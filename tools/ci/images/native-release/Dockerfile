@@ -4,7 +4,7 @@
 # and the pinned Rust toolchain, so a release downloads none of them. Not an older Ubuntu: the
 # AppImage must bundle WebKitGTK 2.52 or later, the first to read the IndexedDB format newer
 # builds write, and 22.04 stays on 2.50.
-FROM ubuntu:24.04@sha256:561618e2c15bf2397621dd04f96926663a3b5616c189cf7e38db7e82f5c538ea
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 
 ARG DEBIAN_FRONTEND=noninteractive
 # The channel rust-toolchain.toml pins; bun run check:dockerfiles fails when they differ.

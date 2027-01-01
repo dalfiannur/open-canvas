@@ -76,7 +76,7 @@ fn reach(layer: &Layer, world: &Affine, bounds: &mut Option<[f64; 4]>) {
     ];
     let [l, t, r, b] = bounds.unwrap_or(own);
     *bounds = Some([l.min(own[0]), t.min(own[1]), r.max(own[2]), b.max(own[3])]);
-    if !layer.clips {
+    if !layer.clips && layer.boolean.is_none() {
         for child in &layer.children {
             reach(child, &world.then_after(&child.transform), bounds);
         }

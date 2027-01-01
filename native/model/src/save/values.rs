@@ -133,6 +133,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Shown(PaintList::Strokes, ..) => "strokePaints",
         Property::StrokeSide(_) => "strokeAlign",
         Property::Clips(_) => "frameMaskDisabled",
+        Property::Operation(_) => "booleanOperation",
         Property::StrokeWeight(_) => "strokeWeight",
         Property::Recast(_) => "effects",
         Property::Characters(_) => "textData",

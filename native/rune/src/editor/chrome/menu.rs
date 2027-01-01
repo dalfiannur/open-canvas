@@ -5,6 +5,7 @@ use open_pencil_native_model::styles::StyleSlot;
 use open_pencil_native_model::{
     align::{Arrangement, Edge},
     autolayout::{Mode, mode_of},
+    boolean::BooleanOp,
     create::NewLayer,
     document::StrokeSide,
     history::History,
@@ -46,6 +47,7 @@ pub(in crate::editor) enum Command {
     ZoomActual,
     Group,
     Ungroup,
+    Boolean(BooleanOp),
     AutoLayout,
     Restack(Restack),
     Arrange(Arrangement),
@@ -204,7 +206,28 @@ const VECTOR: &[Item] = &[
         "Ctrl+Shift+O",
         Command::Soon("Outlining a stroke"),
     ),
-    ("Union selection", "", Command::Soon("Boolean operations")),
+    SEPARATOR,
+    (
+        "Union selection",
+        "Alt+Shift+U",
+        Command::Boolean(BooleanOp::Union),
+    ),
+    (
+        "Subtract selection",
+        "Alt+Shift+S",
+        Command::Boolean(BooleanOp::Subtract),
+    ),
+    (
+        "Intersect selection",
+        "Alt+Shift+I",
+        Command::Boolean(BooleanOp::Intersect),
+    ),
+    (
+        "Exclude selection",
+        "Alt+Shift+E",
+        Command::Boolean(BooleanOp::Exclude),
+    ),
+    ("Flatten selection", "Ctrl+E", Command::Soon("Flattening")),
 ];
 const PREFERENCES: &[Item] = &[
     ("Light theme", "", Command::Theme(Theme::Light)),
@@ -257,6 +280,7 @@ impl Editor {
             Command::ZoomActual => self.zoom_to_actual_size(),
             Command::Group => self.group(tx),
             Command::Ungroup => self.ungroup(tx),
+            Command::Boolean(op) => self.boolean(op, tx),
             Command::AutoLayout => self.auto_layout(tx),
             Command::Restack(to) => self.restack(to),
             Command::Arrange(arrangement) => self.arrange(arrangement),

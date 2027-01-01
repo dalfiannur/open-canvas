@@ -13,6 +13,7 @@ use crate::{WINDOW, app};
 
 mod arrange;
 mod basics;
+mod booleans;
 mod clicking;
 mod clipboard;
 mod components;

@@ -115,8 +115,6 @@ impl Document {
     pub(crate) fn keeps_layers(&self, layer: &Layer) -> Result<(), Refusal> {
         if layer.in_instance || layer.kind == "Instance" {
             Err(Refusal::InsideInstance)
-        } else if layer.kind == "BooleanOperation" {
-            Err(Refusal::BooleanOperation(layer.name.clone()))
         } else if self.variants(layer) {
             Err(Refusal::ComponentSet(layer.name.clone()))
         } else {

@@ -29,8 +29,8 @@ selected layer its size.
 > [!NOTE]
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Tools`, `Variables`, `Prototype`, sharing and presenting, the scale, pen, pencil, arrow,
-> section, and slice tools, comments, actions, Dev Mode, searching assets, masks, boolean
-> operations, grid styles, and JPG, SVG, and PDF export.
+> section, and slice tools, comments, actions, Dev Mode, searching assets, masks, flattening,
+> grid styles, and JPG, SVG, and PDF export.
 
 ## What it does
 
@@ -104,9 +104,9 @@ selected layer its size.
   around it. Layers inside instances keep their component's turn.
 - Resizes the selected layer by the corners and sides of its box, with `Shift` keeping its
   proportions and `Alt` its middle. A frame's children follow their constraints and auto layout, a
-  group's scale with it, and vectors are drawn at the new size. What the file only holds drawn
-  (boolean operations, arcs, lines with their caps and dashes, and polygons and stars with rounded
-  corners) and layers inside instances have no handles.
+  group's or a boolean operation's scale with it, and vectors are drawn at the new size. What the
+  file only holds drawn (arcs, lines with their caps and dashes, and polygons and stars with
+  rounded corners) and layers inside instances have no handles.
 - Sets how a layer in a frame follows its sides as the frame is resized, behind the button beside
   its position: by a press on the diagram, with `Shift` for both sides of an axis, or from a menu
   for each axis. Dashed lines show what they hold the layer to. A group's layers take them, and
@@ -157,7 +157,7 @@ selected layer its size.
   frame, group, component, or section to go on top of what it holds, staying where they are on the
   page unless auto layout or a grid places them. A selected row carries the selection, as one undo
   step, and a group left empty is deleted. A message over the canvas says why a move cannot be: layers do not
-  leave or enter instances, boolean operations, or component sets, a component goes into no other
+  leave or enter instances or component sets, a component goes into no other
   component nor a layer into a component it has an instance of, a section stays on the page or in a
   section, and a grid needs an empty cell.
 - `Ctrl+C`, `Ctrl+X`, and `Ctrl+V` copy, cut, and paste layers within the opened file, also across
@@ -191,6 +191,10 @@ selected layer its size.
   put inside, on, or outside its outline, except on a vector whose stroke the file holds drawn.
 - `Clip content` sets whether a frame clips what it holds.
 - `Ctrl+Alt+G` puts the selection in a new frame that paints nothing.
+- Combines the selected layers as Union, Subtract, Intersect, or Exclude, from the header of the
+  panel, the `Vector` menu, or `Alt+Shift+U`, `S`, `I`, and `E`. The outline is computed from the
+  layers with their curves kept, and follows them as they are edited. The header changes the
+  operation of one, and `Ctrl+Shift+G` takes it apart. A text cannot be combined yet.
 - `H` takes the hand, with which a drag moves the view; `V` or `Escape` puts it away.
 - Adds a drop shadow with `+` beside `Effects`, over the ones the layer has, and removes an effect
   with `−`. A press on its name opens its kind (drop shadow, inner shadow, layer blur, or
@@ -254,8 +258,8 @@ nothing is saved and a message over the canvas names the layer and the property.
   auto layout keeps its fill sizing, which shows again only in another.
 - While a text is typed it shows in its layer's one style: list markers, paragraph spacing and
   indent, ranges styled on their own, and upper, lower, or title case show again once it is left.
-- A new text is set in Inter Regular 12, and there is no tool for arrows, vectors, sections, or
-  boolean operations. A layer's name does not follow the text typed into it until Figma renames it.
+- A new text is set in Inter Regular 12, and there is no tool for arrows, vectors, or sections.
+  A layer's name does not follow the text typed into it until Figma renames it.
 - A new polygon, star, or line is stroked centered on its shape, where Figma strokes a new polygon
   inside it.
 - A vector resized by hand is stroked centered on its shape, without its dashes and caps, until

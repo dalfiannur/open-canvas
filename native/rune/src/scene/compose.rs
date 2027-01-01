@@ -151,7 +151,7 @@ fn extend(bounds: &mut Option<[f64; 4]>, layer: &Layer, parent: &Affine) {
             ]);
         }
     }
-    if !layer.clips {
+    if !layer.clips && layer.boolean.is_none() {
         for child in &layer.children {
             extend(bounds, child, &world);
         }

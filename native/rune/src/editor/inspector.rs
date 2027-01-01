@@ -341,13 +341,15 @@ impl Editor {
 
     /// The layer's kind as Figma titles the panel with it.
     fn kind_title(layer: &Layer) -> &str {
+        if let Some(op) = layer.boolean {
+            return op.label();
+        }
         match layer.kind.as_str() {
             _ if layer.fits_children => "Group",
             _ if layer.props.as_ref().is_some_and(|props| props.set) => "Component set",
             "Symbol" => "Component",
             "RoundedRectangle" => "Rectangle",
             "RegularPolygon" => "Polygon",
-            "BooleanOperation" => "Boolean group",
             kind => kind,
         }
     }
@@ -505,7 +507,7 @@ impl Editor {
         sections.push(self.appearance_section(layer, overlays));
         sections.extend(self.type_section(layer, overlays));
         // A group paints nothing of its own.
-        if !layer.fits_children {
+        if !layer.fits_children || layer.boolean.is_some() {
             sections.push(self.paint_section(layer, PaintList::Fills, overlays));
             sections.push(self.paint_section(layer, PaintList::Strokes, overlays));
         }
@@ -572,6 +574,7 @@ impl Editor {
                                 self.bind_button(layer, BindField::Swap, overlays)
                                     .filter(|_| layer.kind == "Instance")
                                     .into_iter()
+                                    .chain(self.boolean_button(overlays))
                                     .collect(),
                             ),
                         )
@@ -581,7 +584,10 @@ impl Editor {
                     self.selection_header(
                         &format!("{} selected", self.selection.len()),
                         None,
-                        self.combine_button().into_iter().collect(),
+                        self.boolean_button(overlays)
+                            .into_iter()
+                            .chain(self.combine_button())
+                            .collect(),
                     ),
                     self.position_section(overlays),
                     self.export_section(overlays),

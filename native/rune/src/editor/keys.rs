@@ -16,7 +16,7 @@ impl Editor {
         if tx.text_focused() && matches!(event.key, Key::Command('c' | 'x' | 'v' | '[' | ']')) {
             return false;
         }
-        if self.arrange_key(event, tx) || self.restack_key(event) {
+        if self.arrange_key(event, tx) || self.boolean_key(event, tx) || self.restack_key(event) {
             return true;
         }
         match &event.key {

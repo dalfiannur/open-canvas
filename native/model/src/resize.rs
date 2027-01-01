@@ -97,11 +97,12 @@ impl Layer {
 
     fn follows_size(&self) -> bool {
         match self.shape {
+            // A group's size is that of what it holds, which is scaled with it; a boolean
+            // operation's outline is computed from what it holds.
+            _ if self.fits_children => self.children.iter().all(Self::follows_size),
             Shape::Outlines => {
                 !self.network_outlines.is_empty() || self.full_ellipse || self.regular.is_some()
             }
-            // A group's size is that of what it holds, which is scaled with it.
-            _ if self.fits_children => self.children.iter().all(Self::follows_size),
             _ => true,
         }
     }

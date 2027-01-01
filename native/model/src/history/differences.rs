@@ -123,6 +123,11 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     if layer.clips != other.clips {
         found.push(Property::Clips(layer.clips));
     }
+    if let (Some(op), Some(was)) = (layer.boolean, other.boolean)
+        && op != was
+    {
+        found.push(Property::Operation(op));
+    }
     if !same_length(layer.stroke_weight, other.stroke_weight) {
         found.push(Property::StrokeWeight(layer.stroke_weight));
     }

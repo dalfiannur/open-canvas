@@ -8,6 +8,7 @@ use open_pencil_native_model::{
 use rune::{Icon, Tx};
 use rune_kit_core::TreeModel;
 
+use super::booleans;
 use super::icons;
 
 /// What a row of the tree shows of its layer.
@@ -78,6 +79,9 @@ fn set(layer: &Layer) -> bool {
 /// The icon Figma marks a layer of its kind with.
 fn icon(layer: &Layer) -> &'static Icon {
     let stacked = layer.stack.as_deref().map(|stack| stack.direction);
+    if let Some(op) = layer.boolean.filter(|_| layer.mask.is_none()) {
+        return booleans::picture(op);
+    }
     match layer.kind.as_str() {
         _ if layer.mask.is_some() => &icons::MASK,
         "Instance" => &icons::INSTANCE,
@@ -96,7 +100,6 @@ fn icon(layer: &Layer) -> &'static Icon {
         "Star" => &icons::STAR,
         "RegularPolygon" => &icons::POLYGON,
         "Vector" => &icons::VECTOR,
-        "BooleanOperation" => &icons::BOOLEAN,
         _ if matches!(layer.fills.first(), Some(Fill::Image(_))) => &icons::IMAGE,
         _ if layer.shape == Shape::Rectangle => &icons::RECTANGLE,
         _ => &icons::VECTOR,

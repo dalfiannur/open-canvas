@@ -2,6 +2,7 @@
 //! canvas with its toolbar, and the properties of the selected layer, over one opened document.
 
 mod arrange;
+mod booleans;
 mod canvas;
 mod chrome;
 mod clipboard;

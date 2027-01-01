@@ -1,6 +1,6 @@
 //! How large a layer is to be, and where a stack puts its children.
 
-use super::{Across, Direction, Justify, Pass, Stack, close, extent, union, upright};
+use super::{Across, Direction, Justify, Pass, Stack, close, extent, held_box, upright};
 use crate::document::Layer;
 
 /// A child's box in its frame: where it starts, and the layer's own size in it.
@@ -92,7 +92,7 @@ impl Pass<'_> {
             }
         } else if layer.fits_children
             && dirty
-            && let Some((_, fitted)) = union(&layer.children)
+            && let Some((_, fitted)) = held_box(layer)
         {
             size = [
                 imposed[0].unwrap_or(fitted[0]),

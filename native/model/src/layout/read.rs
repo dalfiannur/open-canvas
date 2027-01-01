@@ -215,6 +215,9 @@ pub(crate) fn place_of(fields: &NodeChange) -> Place {
 
 /// Whether a layer is a group, sized to its children.
 pub(crate) fn fits_children(fields: &NodeChange) -> bool {
+    if fields.r#type() == Some(&NodeType::BooleanOperation) {
+        return true;
+    }
     matches!(fields.r#type(), Some(NodeType::Frame | NodeType::Group))
         && fields.resize_to_fit() == Some(true)
         && !matches!(

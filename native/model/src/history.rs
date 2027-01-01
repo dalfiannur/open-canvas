@@ -84,6 +84,12 @@ struct Step {
 
 /// Whether a new value of a layer's property can change how layers are laid out.
 fn reflows(page: &Page, id: u32, value: &Property) -> bool {
+    // An operand's shape, place, or paints change what a boolean operation around it covers.
+    if !matches!(value, Property::Name(_) | Property::Opacity(_))
+        && crate::boolean::holds(&page.layers, id)
+    {
+        return true;
+    }
     let parent = page.parent_of(id);
     match value {
         Property::Visible(_)
@@ -101,7 +107,8 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Stack(_)
         | Property::Absolute(_)
         | Property::Typeset(_)
-        | Property::Limits { .. } => true,
+        | Property::Limits { .. }
+        | Property::Operation(_) => true,
         Property::Regular(_) => false,
         // Only a group takes its size from where its children are.
         Property::Position(_) => parent.is_some_and(|parent| parent.fits_children),
@@ -422,6 +429,7 @@ impl History {
         self.seal();
         let at = travel(&mut self.done, &mut self.undone, pages, false)?;
         styles::follow_all(pages);
+        recombine(pages, self.undone.last());
         Self::travel_over(&mut self.travelled, self.undone.last());
         Some(at)
     }
@@ -431,6 +439,7 @@ impl History {
         self.seal();
         let at = travel(&mut self.undone, &mut self.done, pages, true)?;
         styles::follow_all(pages);
+        recombine(pages, self.done.last());
         Self::travel_over(&mut self.travelled, self.done.last());
         Some(at)
     }
@@ -440,6 +449,23 @@ impl History {
         if let Some(step) = step {
             travelled.extend(Some(step.layer).filter(|&layer| layer != NO_LAYER));
             travelled.extend(&step.also);
+        }
+    }
+}
+
+/// Computes again the boolean operations of the pages a step travelled changed, whose outlines
+/// no step holds.
+fn recombine(pages: &mut [Page], step: Option<&Step>) {
+    let Some(step) = step else {
+        return;
+    };
+    let mut changed: Vec<usize> = step.follows.iter().map(|(page, ..)| *page).collect();
+    changed.push(step.page);
+    changed.sort_unstable();
+    changed.dedup();
+    for page in changed {
+        if let Some(page) = pages.get_mut(page) {
+            crate::boolean::refresh_all(&mut page.layers);
         }
     }
 }

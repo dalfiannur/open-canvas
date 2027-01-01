@@ -54,7 +54,10 @@ icons! {
     VECTOR: r#"<path d="M3.500 12.500C4 7 7 4 12.500 3.500" stroke="currentColor" fill="none"/><rect x="2" y="11" width="3" height="3" stroke="currentColor" fill="none"/><rect x="11" y="2" width="3" height="3" stroke="currentColor" fill="none"/>"#;
     ROWS: r#"<rect x="3" y="3.500" width="10" height="3.500" rx=".5" stroke="currentColor" fill="none"/><rect x="3" y="9" width="10" height="3.500" rx=".5" stroke="currentColor" fill="none"/>"#;
     COLUMNS: r#"<rect x="3.500" y="3" width="3.500" height="10" rx=".5" stroke="currentColor" fill="none"/><rect x="9" y="3" width="3.500" height="10" rx=".5" stroke="currentColor" fill="none"/>"#;
-    BOOLEAN: r#"<circle cx="6.500" cy="6.500" r="4" stroke="currentColor" fill="none"/><circle cx="9.500" cy="9.500" r="4" stroke="currentColor" fill="none"/>"#;
+    UNION: r#"<path d="M2 2h8v4h4v8H6v-4H2z" fill="currentColor"/>"#;
+    SUBTRACT: r#"<path d="M2 2h8v4H6v4H2z" fill="currentColor"/><path d="M6.500 6.500h7v7h-7z" stroke="currentColor" fill="none"/>"#;
+    INTERSECT: r#"<path d="M6 6h4v4H6z" fill="currentColor"/><path d="M2.500 2.500h7v7h-7z M6.500 6.500h7v7h-7z" stroke="currentColor" fill="none"/>"#;
+    EXCLUDE: r#"<path d="M2 2h8v4H6v4H2z" fill="currentColor"/><path d="M10 6h4v8H6v-4h4z" fill="currentColor"/>"#;
 
     // Panels.
     SIDEBAR: r#"<rect x="2.500" y="3" width="11" height="10" rx="1.500" stroke="currentColor" fill="none"/><path d="M6.500 3v10" stroke="currentColor"/>"#;

@@ -15,6 +15,7 @@ use open_pencil_fig::{
 };
 
 use crate::bitmap::Bitmap;
+use crate::boolean::{self, BooleanOp};
 use crate::compose::{Blend, Mask};
 use crate::history::PaintList;
 use crate::layout::{Place, Stack, fits_children, place_of, stack_of};
@@ -178,8 +179,10 @@ pub struct Layer {
     pub stack: Option<Box<Stack>>,
     /// How the layer sits in its parent's layout.
     pub place: Place,
-    /// A group, sized to its children.
+    /// A group, sized to its children; a boolean operation is one, sized to its result.
     pub fits_children: bool,
+    /// For a boolean operation, which: its outline is that of its children put through it.
+    pub boolean: Option<BooleanOp>,
     pub clips: bool,
     /// Inside an instance: its component says where it is and how large, and an edit of it is
     /// the instance's override.
@@ -255,6 +258,7 @@ impl Layer {
             stack: None,
             place: Place::default(),
             fits_children: false,
+            boolean: None,
             clips: false,
             in_instance: false,
             component: None,
@@ -797,6 +801,8 @@ impl Reading<'_, '_> {
             };
             list.set_entries(&mut layer, every_paint(paints, &mut load));
         }
+        // Its operands are read already, the innermost first.
+        boolean::refresh(&mut layer);
         Ok(layer)
     }
 }
@@ -976,6 +982,7 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         stack: stack_of(fields),
         place: place_of(fields),
         fits_children: fits_children(fields),
+        boolean: (kind == Some(NodeType::BooleanOperation)).then(|| BooleanOp::read(fields)),
         clips: matches!(
             kind,
             Some(NodeType::Frame | NodeType::Symbol | NodeType::Instance | NodeType::Section)

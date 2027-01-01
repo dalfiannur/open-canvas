@@ -1,5 +1,6 @@
 //! Grouping the selected layers, and ungrouping them.
 
+use open_pencil_native_model::{document::Document, group::Grouping, remove::Refusal};
 use rune::Tx;
 
 use super::{Editor, layers};
@@ -8,6 +9,15 @@ use crate::scene::TextMeasure;
 impl Editor {
     /// Groups the selected layers and selects the group, or says why it cannot.
     pub(super) fn group(&mut self, tx: &mut Tx) {
+        self.gather(tx, Document::group);
+    }
+
+    /// Puts the selected layers into the layer `make` readies for them, and selects it.
+    pub(super) fn gather(
+        &mut self,
+        tx: &mut Tx,
+        make: impl FnOnce(&mut Document, usize, &[u32]) -> Result<Grouping, Refusal>,
+    ) {
         self.stop_writing();
         let Some(document) = &mut self.document else {
             return;
@@ -15,7 +25,7 @@ impl Editor {
         if self.selection.is_empty() {
             return;
         }
-        let grouping = match document.group(self.page, &self.selection) {
+        let grouping = match make(document, self.page, &self.selection) {
             Ok(grouping) => grouping,
             Err(refusal) => {
                 self.notice = Some(refusal.to_string());

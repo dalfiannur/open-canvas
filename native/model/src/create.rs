@@ -1,6 +1,7 @@
 //! Making a new layer: a record for it in the file, and the layer as read from it.
 
 use crate::{
+    boolean::BooleanOp,
     document::{Document, Layer, Page, read_layers},
     duplicate::{free_cell, placed},
     layout::{Direction, Measure, Place},
@@ -25,6 +26,11 @@ pub enum NewLayer {
     Line,
     Polygon,
     Star,
+    /// A boolean operation, made by combining layers, painted as the layer of this GUID is.
+    Boolean {
+        op: BooleanOp,
+        paints: u64,
+    },
 }
 
 impl NewLayer {
@@ -39,6 +45,7 @@ impl NewLayer {
             Self::Line => "Line",
             Self::Polygon => "Polygon",
             Self::Star => "Star",
+            Self::Boolean { op, .. } => op.label(),
         }
     }
 }
@@ -136,7 +143,8 @@ impl Document {
         let record = record.ok_or(Refusal::Failed("the file has no such layer".into()))?;
         let auto_size = kind == NewLayer::Text && size.is_none();
         let name = match kind {
-            NewLayer::Text => kind.label().to_owned(),
+            // As Figma names a text and a boolean operation.
+            NewLayer::Text | NewLayer::Boolean { .. } => kind.label().to_owned(),
             _ => format!("{} {}", kind.label(), next_number(shown, kind.label())),
         };
         let guid = self

@@ -107,19 +107,35 @@ impl Changed {
                 index(&layer.children, by_id);
             }
         }
-        fn walk(current: &[Layer], filed: &HashMap<u32, &Layer>, changed: &mut Changed) {
+        // Whether anything of the layers differs from the file.
+        fn walk(current: &[Layer], filed: &HashMap<u32, &Layer>, changed: &mut Changed) -> bool {
+            let mut any = false;
             for layer in current {
+                let mut properties = Vec::new();
+                let mut moved = false;
                 if let Some(other) = filed.get(&layer.id) {
-                    let properties = differences(layer, other);
-                    if !properties.is_empty() {
-                        changed.layers.push((layer.id, properties));
-                    }
+                    properties = differences(layer, other);
                     if !same_order(layer, other) {
                         changed.reordered.push(Some(layer.id));
+                        moved = true;
                     }
                 }
-                walk(&layer.children, filed, changed);
+                let operands = walk(&layer.children, filed, changed) || moved;
+                any |= operands || !properties.is_empty();
+                // The geometry a boolean operation was saved with is stale once what it holds
+                // changes, which writing its operation again drops.
+                if let Some(op) = layer.boolean.filter(|_| operands && !layer.in_instance)
+                    && !properties
+                        .iter()
+                        .any(|property| matches!(property, Property::Operation(_)))
+                {
+                    properties.push(Property::Operation(op));
+                }
+                if !properties.is_empty() {
+                    changed.layers.push((layer.id, properties));
+                }
             }
+            any
         }
         let mut by_id = HashMap::new();
         index(filed, &mut by_id);

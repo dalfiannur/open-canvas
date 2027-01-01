@@ -322,7 +322,8 @@ impl Builder<'_> {
         out: &mut Vec<Item>,
     ) -> Option<Bounds> {
         let (world, origin) = (frame.world, frame.origin);
-        if layer.children.is_empty() {
+        // A boolean operation's layers make its outline and are not drawn themselves.
+        if layer.children.is_empty() || layer.boolean.is_some() {
             return None;
         }
         if !layer.clips {

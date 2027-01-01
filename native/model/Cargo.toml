@@ -9,6 +9,9 @@ homepage.workspace = true
 publish = false
 
 [dependencies]
+# The curves of boolean operations, and the sweep that combines them.
+kurbo = "0.13"
+linesweeper = "0.5"
 image = { version = "0.25.10", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
 miniz_oxide = "0.9"
 open-pencil-fig.workspace = true

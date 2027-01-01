@@ -6,6 +6,7 @@ use super::{
     EffectSource, Entry, PaintList, PaintSlot, Source,
     effects::{effect_entries, set_effect_entries},
 };
+use crate::boolean::BooleanOp;
 use crate::{
     document::{Affine, Layer, StrokeSide},
     layout::Constraint,
@@ -75,6 +76,8 @@ pub enum Property {
     Shown(PaintList, usize, bool),
     /// Whether a frame clips what it holds.
     Clips(bool),
+    /// Which boolean operation a layer is.
+    Operation(BooleanOp),
     /// How the layer follows its frame's sides, across then down, as the frame is resized.
     Constraints([Constraint; 2]),
     /// A page's name, which is of no layer.
@@ -170,6 +173,7 @@ impl Property {
             Self::StrokeWeight(_) => "stroke weight",
             Self::StrokeSide(_) => "stroke position",
             Self::Clips(_) => "clipping",
+            Self::Operation(_) => "boolean operation",
             Self::Constraints(_) => "constraints",
             Self::PageName(_) => "page name",
             Self::PageColor(_) => "page color",
@@ -269,6 +273,12 @@ impl Property {
                     return false;
                 }
                 swap(clips, &mut layer.clips);
+            }
+            Self::Operation(op) => {
+                let Some(held) = &mut layer.boolean else {
+                    return false;
+                };
+                swap(op, held);
             }
             Self::Constraints(constraints) => swap(constraints, &mut layer.place.constraints),
             Self::Paint(slot) => return slot.swap(layer),

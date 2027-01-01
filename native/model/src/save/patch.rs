@@ -533,6 +533,13 @@ impl<'d> Patch<'d> {
             | Property::PageRemoved(_)
             | Property::PagePosition(_) => {}
             Property::Clips(clips) => fields.set("frameMaskDisabled", boolean(!clips))?,
+            // The geometry saved for it is that of the operation and operands it had.
+            Property::Operation(op) => {
+                let filed = choice(fields, "booleanOperation", op.filed())?;
+                fields.set("booleanOperation", filed)?;
+                fields.remove("fillGeometry");
+                fields.remove("strokeGeometry");
+            }
             Property::Constraints(constraints) => {
                 let names = ["horizontalConstraint", "verticalConstraint"];
                 for (name, constraint) in names.into_iter().zip(constraints) {

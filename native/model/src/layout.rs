@@ -8,6 +8,7 @@ mod solve;
 use std::collections::HashSet;
 
 use crate::{
+    boolean,
     document::{Affine, Layer, Page},
     history::Property,
 };
@@ -558,7 +559,8 @@ impl Pass<'_> {
             self.resize(child, size);
             self.arrange(child, old);
         }
-        let Some((low, size)) = union(&group.children) else {
+        let Some((low, size)) = held_box(group) else {
+            boolean::refresh(group);
             return;
         };
         if !close(low[0], 0.0) || !close(low[1], 0.0) {
@@ -570,7 +572,14 @@ impl Pass<'_> {
             }
         }
         self.resize(group, size);
+        boolean::refresh(group);
     }
+}
+
+/// The box a group is fitted to, in its own space: that around what it holds, or that of the
+/// result where it is a boolean operation which leaves anything.
+pub(super) fn held_box(group: &Layer) -> Option<([f64; 2], [f64; 2])> {
+    boolean::bounds(group).or_else(|| union(&group.children))
 }
 
 /// The box around the visible children, in their parent's coordinates: its corner and size.

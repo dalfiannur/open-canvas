@@ -23,8 +23,6 @@ pub enum Refusal {
     HoldsNothing(String),
     /// A layer cannot hold itself.
     IntoItself,
-    /// A boolean operation's outline is saved from the layers it has.
-    BooleanOperation(String),
     /// A component set's layers are its variants.
     ComponentSet(String),
     SectionInFrame,
@@ -66,10 +64,6 @@ impl fmt::Display for Refusal {
                 write!(f, "\u{201c}{name}\u{201d} holds no layers")
             }
             Self::IntoItself => write!(f, "A layer cannot be put into itself"),
-            Self::BooleanOperation(name) => write!(
-                f,
-                "The layers of the boolean operation \u{201c}{name}\u{201d} cannot change yet"
-            ),
             Self::ComponentSet(name) => write!(
                 f,
                 "The variants of \u{201c}{name}\u{201d} cannot change yet"

@@ -40,6 +40,8 @@ pub(super) enum Popup {
     Swap(usize),
     AddProperty,
     Bind(u8),
+    /// The boolean operations of the panel's header.
+    Boolean,
     ExportFormat(usize),
     StrokeSide,
     /// What a right click on the page at this index offers.

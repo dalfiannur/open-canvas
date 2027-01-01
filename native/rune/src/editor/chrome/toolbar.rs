@@ -8,6 +8,7 @@ use super::{
     Popup,
     menu::{Command, Item},
 };
+use crate::editor::booleans;
 use crate::editor::{Editor, icons, theme};
 
 /// An item of a tool's menu with its icon.
@@ -83,6 +84,7 @@ fn shape_icon(shape: NewLayer) -> &'static Icon {
         NewLayer::Ellipse => &icons::ELLIPSE,
         NewLayer::Polygon => &icons::POLYGON,
         NewLayer::Star => &icons::STAR,
+        NewLayer::Boolean { op, .. } => booleans::picture(op),
         NewLayer::Rectangle | NewLayer::Frame | NewLayer::Text | NewLayer::Group => {
             &icons::RECTANGLE
         }

@@ -59,6 +59,7 @@ impl Document {
             NewLayer::Line => "LINE",
             NewLayer::Polygon => "REGULAR_POLYGON",
             NewLayer::Star => "STAR",
+            NewLayer::Boolean { .. } => "BOOLEAN_OPERATION",
         };
         fields.set("type", choice(&fields, "type", ty)?)?;
         fields.set("name", string(new.name))?;
@@ -85,7 +86,7 @@ impl Document {
             }
             NewLayer::Text => Some(0.0),
             // A line is its stroke.
-            NewLayer::Group | NewLayer::Line => None,
+            NewLayer::Group | NewLayer::Line | NewLayer::Boolean { .. } => None,
         };
         if let Some(shade) = shade {
             let mut paint = fields.blank("fillPaints")?;
@@ -128,6 +129,24 @@ impl Document {
                 fields.set("starInnerScale", floats(&[STAR_INNER]))?;
             }
             NewLayer::Rectangle | NewLayer::Ellipse | NewLayer::Line => {}
+            NewLayer::Boolean { op, paints } => {
+                let filed = choice(&fields, "booleanOperation", op.filed())?;
+                fields.set("booleanOperation", filed)?;
+                // As written, whether a color, a gradient, an image, or a style.
+                if let Some(source) = self.fig.index.find(paints) {
+                    let source = Fields::parse(
+                        &self.fig.schema,
+                        self.fig.index.ids.node_change,
+                        &self.fig.message[self.fig.index.records[source].span.range()],
+                        0,
+                    )?;
+                    for name in ["fillPaints", "styleIdForFill"] {
+                        if let Some(value) = source.get(name) {
+                            fields.set(name, value.to_vec())?;
+                        }
+                    }
+                }
+            }
         }
         let record = fields.encode();
         self.add_records(&[record], (session, local))?;

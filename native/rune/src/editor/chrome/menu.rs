@@ -49,6 +49,8 @@ pub(in crate::editor) enum Command {
     Group,
     Ungroup,
     Mask,
+    /// Shows or hides the layout guides.
+    Guides,
     MaskKind(Mask),
     Flatten,
     Boolean(BooleanOp),
@@ -108,7 +110,7 @@ const VIEW: &[Item] = &[
     ("Zoom to 100%", "Ctrl+0", Command::ZoomActual),
     SEPARATOR,
     ("Pixel grid", "Shift+'", Command::Soon("The pixel grid")),
-    ("Layout guides", "Shift+G", Command::Soon("Layout guides")),
+    ("Layout guides", "Shift+G", Command::Guides),
     ("Rulers", "Shift+R", Command::Soon("Rulers")),
     (
         "Minimize UI",
@@ -288,6 +290,7 @@ impl Editor {
             Command::Boolean(op) => self.boolean(op, tx),
             Command::Flatten => self.flatten(tx),
             Command::Mask => self.toggle_mask(tx),
+            Command::Guides => self.chrome.grids_hidden ^= true,
             Command::MaskKind(kind) => self.set_mask_kind(kind),
             Command::AutoLayout => self.auto_layout(tx),
             Command::Restack(to) => self.restack(to),

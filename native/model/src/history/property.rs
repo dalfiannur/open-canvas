@@ -3,13 +3,14 @@
 use std::mem::{discriminant, swap};
 
 use super::{
-    EffectSource, Entry, PaintList, PaintSlot, Source,
+    EffectSource, Entry, EntrySource, PaintList, PaintSlot, Source,
     effects::{effect_entries, set_effect_entries},
 };
 use crate::boolean::BooleanOp;
 use crate::{
     compose::Mask,
     document::{Affine, Layer, StrokeSide},
+    grids::LayoutGrid,
     layout::Constraint,
     layout::{Sizing, Stack},
     paint::{Effect, Rgba},
@@ -108,6 +109,10 @@ pub enum Property {
     },
     /// The effects, each by the one of the file it is written over: what a save writes of them.
     Recast(Vec<(Effect, bool, EffectSource)>),
+    /// A frame's layout guides, each with whether it shows.
+    Grids(Vec<(LayoutGrid, bool)>),
+    /// The guides, each by the one of the file it is written over: what a save writes of them.
+    Regrid(Vec<(LayoutGrid, bool, EntrySource<LayoutGrid>)>),
     Characters(String),
     FontSize(f32),
     /// A text's own style: font, alignment, and spacing.
@@ -184,6 +189,7 @@ impl Property {
             Self::PageRemoved(_) => "page",
             Self::PagePosition(_) => "page order",
             Self::Effects(_) | Self::Recast(_) => "effect",
+            Self::Grids(_) | Self::Regrid(_) => "layout guide",
             Self::Stack(_) => "auto layout",
             Self::Absolute(_) => "positioning",
             Self::Regular(_) => "shape",
@@ -200,6 +206,7 @@ impl Property {
             Self::Linked(StyleSlot::Stroke, _) => "stroke style",
             Self::Linked(StyleSlot::Text, _) => "text style link",
             Self::Linked(StyleSlot::Effect, _) => "effect style",
+            Self::Linked(StyleSlot::Grid, _) => "layout guide style",
             Self::Paints(PaintList::Fills, _) => "fill",
             Self::Paints(PaintList::Strokes, _) => "stroke",
             Self::Typeset(_) => "text style",
@@ -293,6 +300,7 @@ impl Property {
                 set_effect_entries(layer, effects);
                 *effects = held;
             }
+            Self::Grids(grids) => swap(grids, &mut layer.grids),
             Self::Stack(stack) => swap(stack, &mut layer.stack),
             Self::Absolute(absolute) => swap(absolute, &mut layer.place.absolute),
             Self::Regular(shape) => {
@@ -336,6 +344,7 @@ impl Property {
             | Self::Moved(_)
             | Self::Repaint(..)
             | Self::Recast(_)
+            | Self::Regrid(_)
             | Self::Relook(_) => return false,
             Self::Sizing(sizing) => sizing.swap(layer),
             Self::Cell([row, column]) => {
@@ -364,6 +373,7 @@ impl Property {
             // A color of a list written whole is checked with the list, as are all the paints a
             // style gives.
             (Self::Recast(_), Self::Effects(_))
+            | (Self::Regrid(_), Self::Grids(_))
             | (Self::Relook(_), Self::Look(_))
             | (
                 Self::Repaint(PaintList::Fills, _) | Self::Fill(..),

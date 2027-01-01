@@ -17,6 +17,7 @@ use open_pencil_fig::{
 use crate::bitmap::Bitmap;
 use crate::boolean::{self, BooleanOp};
 use crate::compose::{Blend, Mask};
+use crate::grids::{LayoutGrid, grids_of};
 use crate::history::PaintList;
 use crate::layout::{Place, Stack, fits_children, place_of, stack_of};
 use crate::network::Network;
@@ -156,7 +157,9 @@ pub struct Layer {
     pub props: Option<Box<Componentry>>,
     /// What of the layer the properties of a component around it decide.
     pub bindings: Vec<Binding>,
-    /// The styles the fills, strokes, and text follow.
+    /// The layout guides of a frame, each with whether it shows.
+    pub grids: Vec<(LayoutGrid, bool)>,
+    /// The styles the fills, strokes, text, effects, and guides follow.
     pub styles: Links,
     /// The scales of the instances the layer is inside, innermost first, which multiply the
     /// lengths a style gives it; none where no instance it is in is scaled.
@@ -243,6 +246,7 @@ impl Layer {
             full_ellipse: false,
             corner_radii: [0.0; 4],
             styles: Links::default(),
+            grids: Vec::new(),
             props: None,
             bindings: Vec::new(),
             scales: None,
@@ -792,6 +796,7 @@ impl Reading<'_, '_> {
                 .as_ref()
                 .and_then(|_| named(fields.style_id_for_text())),
             effect: named(fields.style_id_for_effect()),
+            grid: named(fields.style_id_for_grid()),
         };
         let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
         for list in [PaintList::Fills, PaintList::Strokes] {
@@ -962,6 +967,7 @@ fn read_layer(fig: &FigDocument, fields: &NodeChange, id: u32, children: Vec<Lay
         corner_radii,
         props: componentry_of(fields),
         bindings: bindings_of(fields),
+        grids: grids_of(fields.layout_grids()),
         // Read by `Reading::layer`, which knows the file's styles.
         styles: Links::default(),
         scales: None,

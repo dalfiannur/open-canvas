@@ -17,7 +17,7 @@ use super::{
     fields::{Fields, boolean, floats, string},
     order_between_two,
     patch::{
-        PageReading, effects,
+        PageReading, effects, grids,
         paints::color,
         styles::{chosen, words},
     },
@@ -25,7 +25,8 @@ use super::{
 };
 use crate::{
     document::{Document, Images, Page, read_layers},
-    history::EffectSource,
+    grids::ADDED_GRID,
+    history::{EffectSource, EntrySource},
     paint::{ADDED, Rgba},
     styles::{Style, StyleKind, StyleSlot, library_of},
 };
@@ -88,7 +89,11 @@ fn plain_values(
     slot: StyleSlot,
 ) -> Result<Vec<(&'static str, Vec<u8>)>, Malformed> {
     let mut fields = Fields::empty(schema, node);
-    if slot == StyleSlot::Effect {
+    if slot == StyleSlot::Grid {
+        let added = (ADDED_GRID, true, EntrySource::New);
+        let written = grids::written(&fields, &[], &[added])?;
+        fields.set_list("layoutGrids", &written)?;
+    } else if slot == StyleSlot::Effect {
         let shadow = (ADDED, true, EffectSource::New);
         let written = effects::written(&fields, Vec::new(), &[shadow])?;
         fields.set_list("effects", &written)?;
@@ -106,7 +111,14 @@ fn plain_values(
         paint.set("visible", boolean(true))?;
         fields.set_list("fillPaints", &[paint])?;
     }
-    Ok(["fontName", "fontSize", "fillPaints", "effects"]
+    let names = [
+        "fontName",
+        "fontSize",
+        "fillPaints",
+        "effects",
+        "layoutGrids",
+    ];
+    Ok(names
         .into_iter()
         .filter_map(|name| Some((name, fields.get(name)?.to_vec())))
         .collect())
@@ -202,6 +214,7 @@ impl Document {
             StyleKind::Text => ("TEXT", "TEXT"),
             StyleKind::Paint => ("ROUNDED_RECTANGLE", "FILL"),
             StyleKind::Effect => ("ROUNDED_RECTANGLE", "EFFECT"),
+            StyleKind::Grid => ("FRAME", "GRID"),
         };
         chosen(
             &mut fields,

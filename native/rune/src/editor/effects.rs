@@ -157,6 +157,7 @@ impl Editor {
         let open =
             self.inspector.effects.style == style && self.inspector.effects.open == Some(index);
         self.close_effect();
+        self.close_grid();
         if !open {
             self.open_effect(style, index);
         }
@@ -196,6 +197,7 @@ impl Editor {
         let Some(index) = index else {
             return;
         };
+        self.close_grid();
         self.step_effects(style, |effects| effects.push((ADDED, true)));
         self.open_effect(style, index);
     }

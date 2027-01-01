@@ -214,6 +214,13 @@ pub(super) fn floats(values: &[f32]) -> Vec<u8> {
     bytes
 }
 
+/// A signed number, as kiwi writes one: its sign in the lowest bit.
+pub(super) fn signed(value: i32) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    varuint(&mut bytes, ((value << 1) ^ (value >> 31)).cast_unsigned());
+    bytes
+}
+
 pub(super) fn boolean(value: bool) -> Vec<u8> {
     vec![u8::from(value)]
 }

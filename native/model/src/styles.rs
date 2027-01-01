@@ -1,6 +1,6 @@
-//! The styles of a document, as Figma's: named paints and text settings, which layers follow by
-//! naming them. A style is a record the file keeps on its canvas besides the pages, and a layer
-//! that follows one holds a copy of its values.
+//! The styles of a document, as Figma's: named paints, text settings, effects, and layout
+//! guides, which layers follow by naming them. A style is a record the file keeps on its canvas
+//! besides the pages, and a layer that follows one holds a copy of its values.
 
 use std::collections::HashMap;
 
@@ -12,6 +12,7 @@ use open_pencil_fig::{
 
 use crate::{
     document::{Document, Images, Layer, Page},
+    grids::{LayoutGrid, grids_of},
     history::{Entry, PaintList, effect_entries, set_effect_entries},
     paint::{Effect, Shadow, effects_of, every_paint},
     text::{Text, TextStyle},
@@ -23,6 +24,8 @@ pub enum StyleKind {
     Paint,
     Text,
     Effect,
+    /// Layout guides.
+    Grid,
 }
 
 /// What of a layer follows a style.
@@ -32,10 +35,17 @@ pub enum StyleSlot {
     Stroke,
     Text,
     Effect,
+    Grid,
 }
 
 impl StyleSlot {
-    pub const ALL: [Self; 4] = [Self::Fill, Self::Stroke, Self::Text, Self::Effect];
+    pub const ALL: [Self; 5] = [
+        Self::Fill,
+        Self::Stroke,
+        Self::Text,
+        Self::Effect,
+        Self::Grid,
+    ];
 
     #[must_use]
     pub fn of(list: PaintList) -> Self {
@@ -52,6 +62,7 @@ impl StyleSlot {
             Self::Fill | Self::Stroke => StyleKind::Paint,
             Self::Text => StyleKind::Text,
             Self::Effect => StyleKind::Effect,
+            Self::Grid => StyleKind::Grid,
         }
     }
 }
@@ -63,6 +74,7 @@ pub struct Links {
     pub stroke: Option<u64>,
     pub text: Option<u64>,
     pub effect: Option<u64>,
+    pub grid: Option<u64>,
 }
 
 impl Links {
@@ -73,6 +85,7 @@ impl Links {
             StyleSlot::Stroke => self.stroke,
             StyleSlot::Text => self.text,
             StyleSlot::Effect => self.effect,
+            StyleSlot::Grid => self.grid,
         }
     }
 
@@ -82,6 +95,7 @@ impl Links {
             StyleSlot::Stroke => &mut self.stroke,
             StyleSlot::Text => &mut self.text,
             StyleSlot::Effect => &mut self.effect,
+            StyleSlot::Grid => &mut self.grid,
         }
     }
 }
@@ -98,6 +112,8 @@ pub struct Style {
     pub text: Option<TextStyle>,
     /// Those of an effect style, the bottom one first, each with whether it shows.
     pub effects: Vec<(Effect, bool)>,
+    /// Those of a grid style.
+    pub grids: Vec<(LayoutGrid, bool)>,
     /// Of this file, not taken from a library, so listed and edited here.
     pub local: bool,
     pub removed: bool,
@@ -113,6 +129,7 @@ impl Style {
             && self.removed == other.removed
             && self.paints == other.paints
             && self.effects == other.effects
+            && self.grids == other.grids
             && match (&self.text, &other.text) {
                 (Some(one), Some(other)) => one.says(other),
                 (one, other) => one.is_none() == other.is_none(),
@@ -178,6 +195,7 @@ impl Style {
             StyleType::Fill => StyleKind::Paint,
             StyleType::Text => StyleKind::Text,
             StyleType::Effect => StyleKind::Effect,
+            StyleType::Grid => StyleKind::Grid,
             _ => return None,
         };
         let held = &fig.index.records[record];
@@ -198,8 +216,14 @@ impl Style {
         } else {
             Vec::new()
         };
+        let grids = if kind == StyleKind::Grid {
+            grids_of(fields.layout_grids())
+        } else {
+            Vec::new()
+        };
         Some(Self {
             effects,
+            grids,
             guid: held.guid,
             name: fields.name().cloned().unwrap_or_default(),
             kind,
@@ -298,6 +322,7 @@ pub(crate) fn follow(layer: &mut Layer, styles: &[Style]) {
                     set_effect_entries(layer, &effects);
                 }
             }
+            StyleSlot::Grid => layer.grids.clone_from(&style.grids),
             StyleSlot::Text => {
                 if let (Some(style), Some(text)) = (&style.text, &mut layer.text) {
                     let held = TextStyle::of(text);

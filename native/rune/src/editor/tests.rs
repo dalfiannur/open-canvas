@@ -23,6 +23,7 @@ mod create;
 mod delete;
 mod effects;
 mod export;
+mod grids;
 mod grouping;
 mod hover;
 mod layout;

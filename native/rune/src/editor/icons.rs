@@ -52,6 +52,7 @@ icons! {
     INSTANCE: r#"<path d="M8 2.500L13.500 8 8 13.500 2.500 8z" stroke="currentColor" fill="none" stroke-linejoin="round"/>"#;
     DETACH: r#"<path d="M8 2.500L13.500 8 8 13.500 2.500 8z M2.500 2.500l11 11" stroke="currentColor" fill="none" stroke-linejoin="round"/>"#;
     VECTOR: r#"<path d="M3.500 12.500C4 7 7 4 12.500 3.500" stroke="currentColor" fill="none"/><rect x="2" y="11" width="3" height="3" stroke="currentColor" fill="none"/><rect x="11" y="2" width="3" height="3" stroke="currentColor" fill="none"/>"#;
+    SQUARES: r#"<path d="M2.500 2.500h11v11h-11z M6.200 2.500v11 M9.800 2.500v11 M2.500 6.200h11 M2.500 9.800h11" stroke="currentColor" fill="none" stroke-linejoin="round"/>"#;
     ROWS: r#"<rect x="3" y="3.500" width="10" height="3.500" rx=".5" stroke="currentColor" fill="none"/><rect x="3" y="9" width="10" height="3.500" rx=".5" stroke="currentColor" fill="none"/>"#;
     COLUMNS: r#"<rect x="3.500" y="3" width="3.500" height="10" rx=".5" stroke="currentColor" fill="none"/><rect x="9" y="3" width="3.500" height="10" rx=".5" stroke="currentColor" fill="none"/>"#;
     UNION: r#"<path d="M2 2h8v4h4v8H6v-4H2z" fill="currentColor"/>"#;

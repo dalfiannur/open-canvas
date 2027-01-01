@@ -9,7 +9,8 @@ use super::{
     *,
 };
 use crate::{
-    history::sources,
+    grids::LayoutGrid,
+    history::{same_effect, sources},
     paint::Fill,
     styles::{Style, StyleSlot},
 };
@@ -21,6 +22,7 @@ fn fields_given(slot: StyleSlot) -> &'static [&'static str] {
         StyleSlot::Stroke => &["strokePaints"],
         StyleSlot::Text => &TEXT_STYLE_FIELDS,
         StyleSlot::Effect => &["effects"],
+        StyleSlot::Grid => &["layoutGrids"],
     }
 }
 
@@ -41,6 +43,7 @@ pub(in crate::save) fn reference_of(slot: StyleSlot) -> &'static str {
         StyleSlot::Stroke => "styleIdForStrokeFill",
         StyleSlot::Text => "styleIdForText",
         StyleSlot::Effect => "styleIdForEffect",
+        StyleSlot::Grid => "styleIdForGrid",
     }
 }
 
@@ -224,9 +227,16 @@ impl Patch<'_> {
         }
         if style.effects != filed.effects {
             let holder = fields.clone();
-            let sources = sources(&style.effects, &filed.effects);
+            let sources = sources(&style.effects, &filed.effects, same_effect);
             let written = effects::written(&holder, holder.list("effects")?, &sources)?;
             fields.set_list("effects", &written)?;
+        }
+        if style.grids != filed.grids {
+            let holder = fields.clone();
+            let alike = |one: &LayoutGrid, other: &LayoutGrid| one.pattern == other.pattern;
+            let sources = sources(&style.grids, &filed.grids, alike);
+            let written = grids::written(&holder, &holder.list("layoutGrids")?, &sources)?;
+            fields.set_list("layoutGrids", &written)?;
         }
         if let Some(text) = &style.text
             && !filed.text.as_ref().is_some_and(|was| text.says(was))

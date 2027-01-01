@@ -12,6 +12,7 @@ mod corners;
 mod create;
 mod effects;
 mod export;
+mod grids;
 mod grouping;
 mod hover;
 mod icons;

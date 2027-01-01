@@ -19,37 +19,44 @@ pub(crate) fn set_effect_entries(layer: &mut Layer, entries: &[(Effect, bool)]) 
     (layer.effects, layer.hidden.effects) = split(entries.iter().copied());
 }
 
-/// The effect of the file a layer's effect is written over, by its place among all of them.
+/// What of the file a value of a list is written over, by its place in the file's list.
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub enum EffectSource {
+pub enum Source<T> {
     Kept(usize),
     /// Kept, but for what differs from how it was.
-    Changed(usize, Effect),
+    Changed(usize, T),
     New,
 }
 
-/// Each effect of `now` with where it comes from among those of `was`: the next one like it, or
-/// else the next of its kind, which it changed.
-pub(crate) fn sources(
-    now: &[(Effect, bool)],
-    was: &[(Effect, bool)],
-) -> Vec<(Effect, bool, EffectSource)> {
+pub type EffectSource = Source<Effect>;
+
+/// Each entry of `now` with where it comes from among those of `was`: the next one equal to it,
+/// or else the next `alike`, which it changed.
+pub(crate) fn sources<T: Copy + PartialEq>(
+    now: &[(T, bool)],
+    was: &[(T, bool)],
+    alike: fn(&T, &T) -> bool,
+) -> Vec<(T, bool, Source<T>)> {
     let mut next = 0;
     now.iter()
-        .map(|&(effect, shown)| {
-            let found =
-                |same: &dyn Fn(&Effect) -> bool| (next..was.len()).find(|&at| same(&was[at].0));
-            let source = found(&|old| *old == effect)
-                .map(EffectSource::Kept)
+        .map(|&(value, shown)| {
+            let found = |same: &dyn Fn(&T) -> bool| (next..was.len()).find(|&at| same(&was[at].0));
+            let source = found(&|old| *old == value)
+                .map(Source::Kept)
                 .or_else(|| {
-                    let at = found(&|old| discriminant(old) == discriminant(&effect))?;
-                    Some(EffectSource::Changed(at, was[at].0))
+                    let at = found(&|old| alike(old, &value))?;
+                    Some(Source::Changed(at, was[at].0))
                 })
-                .unwrap_or(EffectSource::New);
-            if let EffectSource::Kept(at) | EffectSource::Changed(at, _) = source {
+                .unwrap_or(Source::New);
+            if let Source::Kept(at) | Source::Changed(at, _) = source {
                 next = at + 1;
             }
-            (effect, shown, source)
+            (value, shown, source)
         })
         .collect()
+}
+
+/// Whether two effects are of one kind, so that one can be written over the other.
+pub(crate) fn same_effect(one: &Effect, other: &Effect) -> bool {
+    discriminant(one) == discriminant(other)
 }

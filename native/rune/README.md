@@ -29,8 +29,8 @@ selected layer its size.
 > [!NOTE]
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Tools`, `Variables`, `Prototype`, sharing and presenting, the scale, pen, pencil, arrow,
-> section, and slice tools, comments, actions, Dev Mode, searching assets, grid styles,
-> and JPG, SVG, and PDF export.
+> section, and slice tools, comments, actions, Dev Mode, searching assets, the pixel grid,
+> rulers, and JPG, SVG, and PDF export.
 
 ## What it does
 
@@ -144,12 +144,17 @@ selected layer its size.
   others, placed by the instances copied with them.
 - With nothing selected, `Page` in the right sidebar sets the color of the canvas, which the file
   keeps.
-- With nothing selected, `Styles` lists the file's own text, color, and effect styles by folder.
-  `+` adds a text, color, or effect style, a click edits one, and a right click deletes it:
+- With nothing selected, `Styles` lists the file's own text, color, effect, and layout guide
+  styles by folder. `+` adds one, a click edits it, and a right click deletes it:
   layers that follow it take what changes, and keep how they look once it is gone.
-- A fill, stroke, text, or effects that follow a style show its name with a button that detaches
-  it. The styles button of `Fill`, `Stroke`, `Typography`, and `Effects` picks a style or makes
-  one of the selected layer. A color, font, or effect of the layer's own takes it off its style.
+- A fill, stroke, text, effects, or layout guides that follow a style show its name with a button
+  that detaches it. The styles button of `Fill`, `Stroke`, `Typography`, `Effects`, and
+  `Layout guide` picks a style or makes one of the selected layer. A color, font, effect, or guide
+  of the layer's own takes it off its style.
+- `Layout guide` gives a frame, component, or instance squares, columns, or rows, each set,
+  hidden, or removed in its popover: size, count or `Auto`, whether they stretch or start from a
+  side or the middle, margin or offset, gutter, and color. They are drawn over the canvas, clipped
+  by the frames that clip their frame, and never exported; `Shift+G` hides them all.
 - Shows the page's layers as a tree with an icon for each one's kind, components in purple. The
   row under the pointer has an eye that hides its layer, a hidden one keeps it, and a double click
   on a row renames the layer. Selecting on the canvas opens the tree to the layer.

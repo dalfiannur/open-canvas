@@ -52,6 +52,9 @@ impl Editor {
             Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("v") => {
                 self.turn(Turn::FlipVertical);
             }
+            Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("g") => {
+                self.chrome.grids_hidden ^= true;
+            }
             Key::Text(key) if event.mods.shift && key.eq_ignore_ascii_case("a") => {
                 self.auto_layout(tx);
             }

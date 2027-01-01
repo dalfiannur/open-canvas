@@ -36,6 +36,7 @@ fn transform_of(layer: &Layer) -> Vec<u8> {
 }
 
 pub(in crate::save) mod effects;
+pub(in crate::save) mod grids;
 mod layout;
 mod message;
 pub(in crate::save) mod paints;
@@ -436,6 +437,7 @@ impl<'d> Patch<'d> {
             "fillPaints" => Some("styleIdForFill"),
             "strokePaints" => Some("styleIdForStrokeFill"),
             "effects" => Some("styleIdForEffect"),
+            "layoutGrids" => Some("styleIdForGrid"),
             _ if TEXT_STYLE_FIELDS.contains(&name) => Some("styleIdForText"),
             _ => None,
         };
@@ -481,6 +483,7 @@ impl<'d> Patch<'d> {
             "styleIdForFill" => inherited.style_id_for_fill(),
             "styleIdForStrokeFill" => inherited.style_id_for_stroke_fill(),
             "styleIdForEffect" => inherited.style_id_for_effect(),
+            "styleIdForGrid" => inherited.style_id_for_grid(),
             _ => inherited.style_id_for_text(),
         };
         if named.is_some() {
@@ -523,6 +526,7 @@ impl<'d> Patch<'d> {
             | Property::Paint(_)
             | Property::Shown(..)
             | Property::Effects(_)
+            | Property::Grids(_)
             // What the window does to a layer, which a save gets as what differs.
             | Property::Paints(..)
             // A style's own record, written by `write_styles`.
@@ -572,6 +576,7 @@ impl<'d> Patch<'d> {
                 drop_geometry(fields, target, &["strokeGeometry"]);
             }
             Property::Recast(effects) => self.recast(fields, target, effects)?,
+            Property::Regrid(grids) => self.regrid(fields, target, grids)?,
             Property::Cell([row, column]) => {
                 fields.set("gridRowAnchor", guid_bytes(*row))?;
                 fields.set("gridColumnAnchor", guid_bytes(*column))?;

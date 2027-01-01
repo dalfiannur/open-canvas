@@ -13,6 +13,7 @@ use rune::{
     canvas, canvas_live, el,
 };
 
+mod grids;
 mod labels;
 mod press;
 
@@ -582,6 +583,9 @@ impl Editor {
                     .children(scene.elements(self.visible(scene), zoom))
                     .children(scene.field.as_ref().map(|field| self.field(field))),
             );
+        }
+        if let Some(shape) = self.guide_marks() {
+            surface = surface.child(canvas(shape).size(width, height).absolute(0.0, 0.0));
         }
         // Painted live, so that pointing at another layer builds nothing again.
         self.outline_hovered();

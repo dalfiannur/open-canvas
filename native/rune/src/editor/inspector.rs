@@ -23,6 +23,7 @@ use super::{
     chrome::{icon_button, rule, title, words},
     corners::Corners,
     effects::{EffectFields, shadow_of, with_shadow},
+    grids::GridFields,
     icons,
     points::PointFields,
     properties::defines,
@@ -61,6 +62,8 @@ pub(super) enum Picked {
     Paint(PaintList, usize),
     /// The shadow of the effect at this index.
     Shadow(usize),
+    /// The layout guide at this index.
+    Grid(usize),
     /// The canvas of the shown page.
     Page,
     /// The first paint of the paint style of this GUID.
@@ -84,6 +87,7 @@ pub(super) struct Inspector {
     /// passes through gray.
     pub(super) picker: Option<(Picked, Hsv)>,
     pub(super) effects: EffectFields,
+    pub(super) grids: GridFields,
     pub(super) stack: StackFields,
     pub(super) typography: TypeFields,
     pub(super) limits: LimitFields,
@@ -236,6 +240,7 @@ impl Editor {
             return;
         };
         self.inspector.effects.open = None;
+        self.inspector.grids.open = None;
         self.show_color(picked, color);
     }
 
@@ -248,6 +253,7 @@ impl Editor {
                 }
             }
             Picked::Shadow(index) => Some(shadow_of(self.effect(index)?)?.color),
+            Picked::Grid(index) => Some(self.grid(index)?.color),
             Picked::Page => Some(self.page_color()),
             Picked::Style(guid) => {
                 match self.document.as_ref()?.style(guid)?.paints.first()?.fill {
@@ -282,6 +288,7 @@ impl Editor {
             Picked::Shadow(index) => self.set_effect(index, |effect| {
                 with_shadow(effect, |cast| cast.color = color)
             }),
+            Picked::Grid(index) => self.set_grid(index, |grid| grid.color = color),
             Picked::Page => self.paint_page(color),
             Picked::Style(guid) => self.edit_style(false, guid, |style| {
                 if let Some(entry) = style.paints.first_mut() {
@@ -513,6 +520,7 @@ impl Editor {
             sections.push(self.paint_section(layer, PaintList::Strokes, overlays));
         }
         sections.push(self.effect_section(layer, overlays));
+        sections.extend(self.grid_section(layer, overlays));
         sections.push(self.export_section(overlays));
         sections
     }

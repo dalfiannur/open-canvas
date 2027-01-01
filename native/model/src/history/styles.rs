@@ -15,6 +15,7 @@ fn values(style: &Style, slot: StyleSlot, layer: &Layer, scales: Option<&[f32]>)
         StyleSlot::Effect => {
             vec![Property::Effects(style.scaled_effects(scales))]
         }
+        StyleSlot::Grid => vec![Property::Grids(style.grids.clone())],
         StyleSlot::Fill => paints(super::PaintList::Fills),
         StyleSlot::Stroke => paints(super::PaintList::Strokes),
         StyleSlot::Text => match (&style.text, &layer.text) {
@@ -50,6 +51,7 @@ pub(super) fn loosened(layer: &Layer, value: &Property) -> Option<StyleSlot> {
         | Property::Paints(super::PaintList::Strokes, _) => StyleSlot::Stroke,
         Property::FontSize(_) | Property::Typeset(_) => StyleSlot::Text,
         Property::Effects(_) => StyleSlot::Effect,
+        Property::Grids(_) => StyleSlot::Grid,
         // Alignment is the layer's own.
         Property::Look(look) => {
             let own = layer.text.as_ref()?.look();

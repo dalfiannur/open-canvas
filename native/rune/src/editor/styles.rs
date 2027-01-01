@@ -49,6 +49,7 @@ fn section_of(slot: StyleSlot) -> &'static str {
         StyleSlot::Stroke => "Stroke",
         StyleSlot::Text => "Typography",
         StyleSlot::Effect => "Effects",
+        StyleSlot::Grid => "Layout guide",
     }
 }
 
@@ -58,6 +59,7 @@ fn button_of(slot: StyleSlot) -> &'static str {
         StyleSlot::Stroke => "Stroke styles",
         StyleSlot::Text => "Text styles",
         StyleSlot::Effect => "Effect styles",
+        StyleSlot::Grid => "Layout guide styles",
     }
 }
 
@@ -95,6 +97,10 @@ fn preview(editor: &Editor, style: &Style) -> El {
             .size(16.0, 16.0)
             .center()
             .child(icon(&icons::DROPLET, 14.0).color(t.muted)),
+        StyleKind::Grid => row()
+            .size(16.0, 16.0)
+            .center()
+            .child(icon(&icons::SQUARES, 16.0).color(t.muted)),
     }
 }
 
@@ -241,6 +247,7 @@ impl Editor {
             StyleKind::Text => "Text style",
             StyleKind::Paint => "Color style",
             StyleKind::Effect => "Effect style",
+            StyleKind::Grid => "Layout guide style",
         };
         let named = |name: &str| document.styles().any(|style| style.name == name);
         let mut number = 1;
@@ -264,6 +271,7 @@ impl Editor {
     pub(super) fn open_style(&mut self, guid: u64) {
         self.chrome.popup = None;
         self.close_effect();
+        self.close_grid();
         if self.styles.editing == Some(guid) {
             self.styles.editing = None;
             return;
@@ -296,6 +304,9 @@ impl Editor {
         self.styles.editing = None;
         if self.inspector.effects.style.is_some() {
             self.close_effect();
+        }
+        if self.inspector.grids.style.is_some() {
+            self.close_grid();
         }
         if matches!(self.inspector.picker, Some((Picked::Style(_), _))) {
             self.inspector.picker = None;
@@ -426,7 +437,7 @@ impl Editor {
         // A stroke picks from the same color styles as a fill.
         let heading = match slot {
             StyleSlot::Fill | StyleSlot::Stroke => "Color styles",
-            StyleSlot::Text | StyleSlot::Effect => button_of(slot),
+            StyleSlot::Text | StyleSlot::Effect | StyleSlot::Grid => button_of(slot),
         };
         let header = row()
             .w_full()

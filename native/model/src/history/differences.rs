@@ -3,6 +3,7 @@
 use super::{PaintList, Property, Role, effect_entries, effects};
 use crate::{
     document::Layer,
+    grids::LayoutGrid,
     layout::{Sizing, Stack},
     paint::{Fill, Rgba},
     props::Componentry,
@@ -112,7 +113,13 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     paints(PaintList::Strokes, Property::Stroke);
     let [now, was] = [layer, other].map(effect_entries);
     if now != was && !scaled(StyleSlot::Effect) {
-        found.push(Property::Recast(effects::sources(&now, &was)));
+        let sources = effects::sources(&now, &was, effects::same_effect);
+        found.push(Property::Recast(sources));
+    }
+    if layer.grids != other.grids {
+        let alike = |one: &LayoutGrid, other: &LayoutGrid| one.pattern == other.pattern;
+        let sources = effects::sources(&layer.grids, &other.grids, alike);
+        found.push(Property::Regrid(sources));
     }
     if layer.stroke_side != other.stroke_side {
         found.push(Property::StrokeSide(layer.stroke_side));

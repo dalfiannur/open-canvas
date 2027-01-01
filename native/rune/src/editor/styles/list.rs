@@ -16,10 +16,11 @@ use crate::editor::{
 };
 
 /// The kinds of style the list groups them by, in Figma's order.
-const KINDS: [(StyleKind, &str); 3] = [
+const KINDS: [(StyleKind, &str); 4] = [
     (StyleKind::Text, "Text styles"),
     (StyleKind::Paint, "Color styles"),
     (StyleKind::Effect, "Effect styles"),
+    (StyleKind::Grid, "Layout guide styles"),
 ];
 
 impl Editor {
@@ -36,6 +37,10 @@ impl Editor {
                 ),
                 (
                     ("Effect style", "", Command::AddStyle(StyleSlot::Effect)),
+                    None,
+                ),
+                (
+                    ("Layout guide style", "", Command::AddStyle(StyleSlot::Grid)),
                     None,
                 ),
             ],
@@ -167,6 +172,21 @@ impl Editor {
                         .child(add),
                 )
                 .children(self.effect_rows(Some(guid), &style.effects, overlays));
+        }
+        if style.kind == StyleKind::Grid {
+            let add = icon_button(self, &icons::PLUS, "Add style guide", false)
+                .on_press(move |editor: &mut Self| editor.add_grid(Some(guid)));
+            body = body
+                .child(
+                    row()
+                        .w_full()
+                        .h(24.0)
+                        .center_y()
+                        .child(label("Layout guides", self))
+                        .child(el().grow(1.0))
+                        .child(add),
+                )
+                .children(self.grid_rows(Some(guid), &style.grids, overlays));
         }
         self.floating(
             "style-editor",

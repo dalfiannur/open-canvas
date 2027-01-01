@@ -69,6 +69,8 @@ pub(super) struct Chrome {
     pub(super) menu_at: [f32; 2],
     /// The selection's constraints show under its position.
     pub(super) constraints_open: bool,
+    /// Layout guides are not drawn over the canvas, as `Shift+G` says.
+    pub(super) grids_hidden: bool,
     /// The open submenu of the main menu.
     submenu: Option<&'static str>,
     tab: Tab,
@@ -88,6 +90,7 @@ impl Default for Chrome {
             popup: None,
             menu_at: [0.0; 2],
             constraints_open: false,
+            grids_hidden: false,
             submenu: None,
             tab: Tab::File,
             prototype: false,

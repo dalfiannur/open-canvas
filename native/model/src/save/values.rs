@@ -137,6 +137,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         Property::Operation(_) => "booleanOperation",
         Property::StrokeWeight(_) => "strokeWeight",
         Property::Recast(_) => "effects",
+        Property::Regrid(_) => "layoutGrids",
         Property::Characters(_) => "textData",
         Property::FontSize(_) => "fontSize",
         Property::Order(_)
@@ -149,6 +150,7 @@ pub(super) fn field_of(property: &Property) -> Option<&'static str> {
         | Property::Moved(_)
         | Property::Paint(_)
         | Property::Effects(_)
+        | Property::Grids(_)
         | Property::Constraints(_)
         | Property::PageName(_)
         | Property::PageColor(_)

@@ -11,8 +11,8 @@ mod styles;
 mod together;
 
 pub(crate) use differences::differences;
-pub use effects::{EffectSource, effect_entries};
-pub(crate) use effects::{set_effect_entries, sources};
+pub use effects::{EffectSource, Source as EntrySource, effect_entries};
+pub(crate) use effects::{same_effect, set_effect_entries, sources};
 pub use paints::{Entry, PaintList, PaintSlot, Source};
 pub use property::{Property, Role};
 
@@ -133,6 +133,8 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Repaint(..)
         | Property::Effects(_)
         | Property::Recast(_)
+        | Property::Grids(_)
+        | Property::Regrid(_)
         | Property::Component(_)
         | Property::Shown(PaintList::Fills, ..)
         | Property::Clips(_)

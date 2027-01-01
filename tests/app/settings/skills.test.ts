@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { strToU8, zipSync } from 'fflate'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { removeUploadedSkill, uploadSkill } from '@/app/ai/skills/library'
 import { skillPreferences } from '@/app/ai/skills/preferences'

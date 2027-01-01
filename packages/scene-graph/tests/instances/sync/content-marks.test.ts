@@ -1,20 +1,20 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { readListingPart, withListingPart } from '@open-pencil/scene-graph/behaviours'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { readListingPart, withListingPart } from '@opencanvas/scene-graph/behaviours'
 import {
   colorToFill,
   getNodeOkHCLPayloads,
   rememberPaintOkHCL
-} from '@open-pencil/scene-graph/color'
-import { readIcon, readIconTint, withIcon, withIconTint } from '@open-pencil/scene-graph/icons'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/color'
+import { readIcon, readIconTint, withIcon, withIconTint } from '@opencanvas/scene-graph/icons'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 import {
   createShaderPaint,
   readShaderPaints,
   withShaderPaints,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 const RED = { r: 1, g: 0, b: 0, a: 1 }
 const BLUE = { r: 0, g: 0, b: 1, a: 1 }

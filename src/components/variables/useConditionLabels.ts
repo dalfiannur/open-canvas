@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import type { VariableCollection } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { VariableCollection } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   CONDITION_KINDS,

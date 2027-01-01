@@ -1,18 +1,18 @@
 import { describe, expect, spyOn, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { captureTouchedCheckpoint } from '@open-pencil/scene-graph/checkpoint'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { sharedStylePatch } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { captureTouchedCheckpoint } from '@opencanvas/scene-graph/checkpoint'
+import { createDefaultSourceMetadata } from '@opencanvas/scene-graph/node-defaults'
+import { rescaleNodeTree } from '@opencanvas/scene-graph/scaling'
+import { sharedStylePatch } from '@opencanvas/scene-graph/shared-styles'
 import {
   collectionsBoundIn,
   createStyleBindingLookup,
   effectiveBoundVariables,
   layersUsingVariables,
   reconcileVariableBindings
-} from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const px = (value: number) => ({ value, unit: 'PIXELS' }) as const
 

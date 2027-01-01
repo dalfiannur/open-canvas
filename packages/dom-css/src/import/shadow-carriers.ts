@@ -1,13 +1,13 @@
 import { omit } from 'es-toolkit'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { blurRadiusForSigma } from '@open-pencil/scene-graph/blur'
+import type { Effect } from '@opencanvas/scene-graph'
+import { blurRadiusForSigma } from '@opencanvas/scene-graph/blur'
 import {
   blendModeFromCSS,
   dimension,
   parseCSSNumber,
   parseCSSShadows
-} from '@open-pencil/scene-graph/css'
+} from '@opencanvas/scene-graph/css'
 
 import { isShadowCarrier, shadowCarriersOf } from '../shadow-carrier'
 import type { DesignDocument, DesignElement, DesignNode, DesignStyleDeclaration } from '../types'

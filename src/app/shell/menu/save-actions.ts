@@ -1,4 +1,4 @@
-import { isCanvasTextInput } from '@open-pencil/vue/canvas/text-edit'
+import { isCanvasTextInput } from '@opencanvas/vue/canvas/text-edit'
 
 import { saveWithFeedback } from '@/app/document/io/save/feedback'
 import { getActiveEditorStore, type EditorStore } from '@/app/editor/active-store'

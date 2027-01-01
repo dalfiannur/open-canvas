@@ -1,25 +1,25 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode, Stroke, StyleRun } from '@open-pencil/scene-graph'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { Fill, SceneGraph, SceneNode, Stroke, StyleRun } from '@opencanvas/scene-graph'
 import {
   cornerRadii,
   fittedCornerRadii,
   type CornerRadii,
   nodeHasRadius,
   nodeHasSmoothCorners
-} from '@open-pencil/scene-graph/corners'
+} from '@opencanvas/scene-graph/corners'
 import {
   strokeOverflow as strokeReach,
   strokeAlignShare,
   strokeWeightOf
-} from '@open-pencil/scene-graph/geometry'
-import { paintOrder } from '@open-pencil/scene-graph/layout'
-import { isVisibleMask } from '@open-pencil/scene-graph/masks'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { clipsChildren, isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
-import { paintShows } from '@open-pencil/scene-graph/paints'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { textLinesReach } from '@open-pencil/scene-graph/text'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/geometry'
+import { paintOrder } from '@opencanvas/scene-graph/layout'
+import { isVisibleMask } from '@opencanvas/scene-graph/masks'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { clipsChildren, isLayerContainer } from '@opencanvas/scene-graph/node-defaults'
+import { paintShows } from '@opencanvas/scene-graph/paints'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { textLinesReach } from '@opencanvas/scene-graph/text'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import { paintBooleanOperation } from '#core/canvas/boolean'
 import { renderMaskedChildIds } from '#core/canvas/masks'

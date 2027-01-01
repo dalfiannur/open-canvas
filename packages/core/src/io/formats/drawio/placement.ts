@@ -1,9 +1,9 @@
 import { round as roundTo } from 'es-toolkit'
 
-import type { DrawIOGeometry } from '@open-pencil/drawio'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { DrawIOGeometry } from '@opencanvas/drawio'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 /** A cell with no box or points, for the fields a cell leaves unset. */
 export const EMPTY_GEOMETRY: DrawIOGeometry = {

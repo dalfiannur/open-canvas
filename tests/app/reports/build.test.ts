@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { REPORT_BODY_MAX_BYTES, type Build } from '@open-pencil/feedback/contract'
+import { REPORT_BODY_MAX_BYTES, type Build } from '@opencanvas/feedback/contract'
 
 import type { DiagnosticEvent } from '@/app/diagnostics'
 import { buildReport, type ReportDraft } from '@/app/reports/build'

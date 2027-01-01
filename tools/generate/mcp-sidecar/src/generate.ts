@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Builds what the desktop app runs OpenPencil's MCP server from: the Bun runtime as a sidecar
+ * Builds what the desktop app runs Open Canvas's MCP server from: the Bun runtime as a sidecar
  * (`bundle.externalBin` in `desktop/tauri.conf.json`) and the server's JavaScript as a resource,
  * for a Rust target: `--target`, the one a `tauri build` runs for, or this machine's. Tauri needs
  * both for every Cargo command on the desktop crate, so CI and local checks run this first, as
@@ -17,7 +17,7 @@ import { parseArgs } from 'node:util'
 import { bundledNotices } from '#vite-config/third-party-notices'
 import * as v from 'valibot'
 
-import { resolveWorkspaceRoot, runCommand } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot, runCommand } from '@opencanvas/package-artifacts-tools'
 
 const root = await resolveWorkspaceRoot(import.meta.dir)
 const binaries = join(root, 'desktop/binaries')
@@ -40,7 +40,7 @@ const RUNTIMES: Record<string, string> = {
 
 /** Imports the workspace's sources make that only a Vite or tsdown build resolves. */
 const workspaceImports: Bun.BunPlugin = {
-  name: 'open-pencil-workspace-imports',
+  name: 'opencanvas-workspace-imports',
   setup(build) {
     // Its Node entry reads its data through `createRequire`, which a bundle does not follow.
     build.onResolve({ filter: /^css-tree$/ }, ({ importer }) => ({
@@ -110,7 +110,7 @@ async function fetchRuntime(name: string, outfile: string, windows: boolean): Pr
   const digest = new Bun.CryptoHasher('sha512').update(tarball).digest('base64')
   if (`sha512-${digest}` !== dist.integrity) throw new Error(`${spec} does not match its digest`)
 
-  const scratch = await mkdtemp(join(tmpdir(), 'open-pencil-bun-'))
+  const scratch = await mkdtemp(join(tmpdir(), 'opencanvas-bun-'))
   try {
     await writeFile(join(scratch, 'runtime.tgz'), new Uint8Array(tarball))
     await runCommand({

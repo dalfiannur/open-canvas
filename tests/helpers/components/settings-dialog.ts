@@ -1,5 +1,5 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { setLocale } from '@open-pencil/vue/i18n'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { setLocale } from '@opencanvas/vue/i18n'
 
 import { setActiveEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'
@@ -223,7 +223,7 @@ export function activateStore(store: EditorStore = createEditorStore()): EditorS
 export function installStorage(): void {
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
-    // oxlint-disable-next-line @open-pencil/runtime/no-direct-storage-access -- Hands the page's storage to the app's globals.
+    // oxlint-disable-next-line @opencanvas/runtime/no-direct-storage-access -- Hands the page's storage to the app's globals.
     value: window.localStorage
   })
 }
@@ -234,13 +234,13 @@ export function uninstallStorage(): void {
 
 /** What the page's storage keeps under `key`, for what must be kept, or kept out of, storage. */
 export function storedItem(key: string): string | null {
-  // oxlint-disable-next-line @open-pencil/runtime/no-direct-storage-access -- Reads the persisted bytes the app wrote.
+  // oxlint-disable-next-line @opencanvas/runtime/no-direct-storage-access -- Reads the persisted bytes the app wrote.
   return window.localStorage.getItem(key)
 }
 
 /** Every value in the page's storage. */
 export function storedValues(): string[] {
-  // oxlint-disable-next-line @open-pencil/runtime/no-direct-storage-access -- Reads the persisted bytes the app wrote.
+  // oxlint-disable-next-line @opencanvas/runtime/no-direct-storage-access -- Reads the persisted bytes the app wrote.
   return Object.values(window.localStorage)
 }
 
@@ -277,6 +277,6 @@ export function resetSettingsState(): void {
   settingsDialogOpen.value = false
   settingsDialogSection.value = 'general'
   setLocale('en')
-  // oxlint-disable-next-line @open-pencil/runtime/no-direct-storage-access -- Starts the next test from an empty device.
+  // oxlint-disable-next-line @opencanvas/runtime/no-direct-storage-access -- Starts the next test from an empty device.
   window.localStorage.clear()
 }

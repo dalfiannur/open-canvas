@@ -19,7 +19,7 @@ mod values;
 
 use std::{collections::HashMap, fmt};
 
-use open_pencil_fig::{Document as FigDocument, index::Index};
+use opencanvas_fig::{Document as FigDocument, index::Index};
 
 use crate::{
     document::{Document, Layer, LayerIds, LoadError, read_layers},
@@ -54,7 +54,7 @@ pub enum SaveError {
     /// written.
     Unwritable(Vec<String>),
     Archive(String),
-    Fig(open_pencil_fig::Error),
+    Fig(opencanvas_fig::Error),
 }
 
 impl SaveError {
@@ -75,15 +75,15 @@ impl fmt::Display for SaveError {
 
 impl std::error::Error for SaveError {}
 
-impl From<open_pencil_fig::Error> for SaveError {
-    fn from(error: open_pencil_fig::Error) -> Self {
+impl From<opencanvas_fig::Error> for SaveError {
+    fn from(error: opencanvas_fig::Error) -> Self {
         Self::Fig(error)
     }
 }
 
-impl From<open_pencil_fig::kiwi::Malformed> for SaveError {
-    fn from(_: open_pencil_fig::kiwi::Malformed) -> Self {
-        Self::Fig(open_pencil_fig::Error::Message)
+impl From<opencanvas_fig::kiwi::Malformed> for SaveError {
+    fn from(_: opencanvas_fig::kiwi::Malformed) -> Self {
+        Self::Fig(opencanvas_fig::Error::Message)
     }
 }
 
@@ -256,7 +256,7 @@ impl Document {
                 &mut ids,
                 &mut self.next_id,
             )?
-            .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+            .ok_or(opencanvas_fig::Error::NoOccurrence)?;
             read.push((position, layers, ids));
         }
         let saved = |position: usize| {
@@ -309,12 +309,12 @@ impl Document {
             let shown = |id: u32| {
                 page.layer(id)
                     .zip(occurrences.get(&id).copied())
-                    .ok_or(open_pencil_fig::Error::NoOccurrence)
+                    .ok_or(opencanvas_fig::Error::NoOccurrence)
             };
             for &id in &edits.removed {
                 let at = *occurrences
                     .get(&id)
-                    .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+                    .ok_or(opencanvas_fig::Error::NoOccurrence)?;
                 let record = expansion.occurrences[at].record;
                 let records = records_under(&fig.index, record);
                 patch.remove(&records, &mut self.dropped);
@@ -372,11 +372,11 @@ impl Document {
             let shown = &self.pages[edits.page];
             let mut ids = shown
                 .ids()
-                .ok_or(open_pencil_fig::Error::NoOccurrence)?
+                .ok_or(opencanvas_fig::Error::NoOccurrence)?
                 .clone();
             let mut next_id = self.next_id;
             let (saved, _) = read_layers(&fig, &mut images, shown.guid, &mut ids, &mut next_id)?
-                .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+                .ok_or(opencanvas_fig::Error::NoOccurrence)?;
             read.push((edits.page, saved));
         }
         self.check(changed, |position| {
@@ -401,7 +401,7 @@ impl Document {
         } in changed
         {
             let shown = &self.pages[*page];
-            let saved = saved(*page).ok_or(open_pencil_fig::Error::NoOccurrence)?;
+            let saved = saved(*page).ok_or(opencanvas_fig::Error::NoOccurrence)?;
             for &id in removed {
                 if let Some(saved) = find(saved, id) {
                     lost.push(format!("{}: its removal", saved.name));
@@ -414,9 +414,7 @@ impl Document {
                     }
                     continue;
                 };
-                let current = shown
-                    .layer(id)
-                    .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+                let current = shown.layer(id).ok_or(opencanvas_fig::Error::NoOccurrence)?;
                 if find(saved, id).is_none_or(|saved| !same_order(current, saved)) {
                     lost.push(format!("{}: the order of its layers", current.name));
                 }
@@ -424,7 +422,7 @@ impl Document {
             for (id, edited) in layers {
                 let current = shown
                     .layer(*id)
-                    .ok_or(open_pencil_fig::Error::NoOccurrence)?;
+                    .ok_or(opencanvas_fig::Error::NoOccurrence)?;
                 match find(saved, *id) {
                     Some(saved) => lost.extend(
                         differences(current, saved)

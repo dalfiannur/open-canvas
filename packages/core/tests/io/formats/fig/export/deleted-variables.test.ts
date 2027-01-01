@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 const RED = { r: 1, g: 0, b: 0, a: 1 }
 const GREEN = { r: 0, g: 1, b: 0, a: 1 }

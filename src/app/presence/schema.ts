@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { ZOOM_MAX, ZOOM_MIN } from '@open-pencil/core/constants'
+import { ZOOM_MAX, ZOOM_MIN } from '@opencanvas/core/constants'
 
 import type { RemotePeer } from '@/app/collab/types'
 import { PEER_COLORS } from '@/constants'

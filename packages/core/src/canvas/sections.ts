@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { drawIndividualSideStrokes } from '#core/canvas/strokes/sides'
 

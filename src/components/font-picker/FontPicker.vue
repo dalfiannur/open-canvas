@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { WEB_FONT_PROVIDER_IDS } from '@open-pencil/core/text'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { FontPickerRoot, type FontPickerUI } from '@open-pencil/vue/primitives/FontPicker'
+import { WEB_FONT_PROVIDER_IDS } from '@opencanvas/core/text'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { FontPickerRoot, type FontPickerUI } from '@opencanvas/vue/primitives/FontPicker'
 
 import {
   listFamilies,

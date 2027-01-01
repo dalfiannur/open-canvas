@@ -4,7 +4,7 @@ import { tv } from 'tailwind-variants'
 import { BarList } from 'vccs'
 import { computed } from 'vue'
 
-import type { DonationSource, MetricsSnapshot } from '@open-pencil/feedback/contract'
+import type { DonationSource, MetricsSnapshot } from '@opencanvas/feedback/contract'
 
 import {
   formatCount,
@@ -571,7 +571,7 @@ const sharingNote = computed(() => {
           <h2 id="metrics-packages" :class="ui.sectionHeading()">Packages</h2>
           <MetricsCard
             heading="npm downloads"
-            note="Downloads of every @open-pencil package per finished day, as npm counts them: CI runs and mirrors included, so they show interest in the SDK rather than people."
+            note="Downloads of every @opencanvas package per finished day, as npm counts them: CI runs and mirrors included, so they show interest in the SDK rather than people."
           >
             <template v-if="npmTotal !== undefined" #aside>
               {{ formatCount(npmTotal) }} {{ phrase }}

@@ -8,7 +8,7 @@ import {
   normalizeFontFamily,
   standardStyleName,
   styleToWeight
-} from '@open-pencil/scene-graph/font-style'
+} from '@opencanvas/scene-graph/font-style'
 
 describe('styleToWeight', () => {
   test('maps common style names', () => {

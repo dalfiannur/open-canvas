@@ -297,9 +297,9 @@ pub async fn host_start<R: Runtime>(
     let origin = editor_origin(&webview.url().map_err(|e| e.to_string())?);
     // Read for the MCP server alone, so a wrong value never keeps an agent from starting.
     let mcp_port = if is_mcp {
-        std::env::var("OPENPENCIL_MCP_PORT")
+        std::env::var("OPENCANVAS_MCP_PORT")
             .ok()
-            .map(|text| program::mcp_port(&text).map_err(|e| format!("OPENPENCIL_MCP_PORT: {e}")))
+            .map(|text| program::mcp_port(&text).map_err(|e| format!("OPENCANVAS_MCP_PORT: {e}")))
             .transpose()?
     } else {
         None
@@ -353,7 +353,7 @@ pub async fn host_start<R: Runtime>(
         .into_iter()
         .filter(|(key, _)| {
             let key = key.to_string_lossy();
-            !(is_mcp && (key.starts_with("OPENPENCIL_MCP_") || key.starts_with("BUN_")))
+            !(is_mcp && (key.starts_with("OPENCANVAS_MCP_") || key.starts_with("BUN_")))
         });
     let mut command = app
         .shell()
@@ -366,8 +366,8 @@ pub async fn host_start<R: Runtime>(
         .set_raw_out(true);
     if let Some(tokens) = &tokens {
         command = command
-            .env("OPENPENCIL_MCP_AUTH_TOKEN", &tokens.server)
-            .env("OPENPENCIL_MCP_APP_TOKEN", &tokens.app);
+            .env("OPENCANVAS_MCP_AUTH_TOKEN", &tokens.server)
+            .env("OPENCANVAS_MCP_APP_TOKEN", &tokens.app);
     }
     if let Some(dir) = &launch.cwd {
         command = command.current_dir(dir);

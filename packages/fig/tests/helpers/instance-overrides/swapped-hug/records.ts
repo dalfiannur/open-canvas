@@ -1,7 +1,7 @@
 import { propertyBinding } from '#fig-tests/helpers/component-props'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 export const HUGGED_LENGTH = 188
 export const SAVED_LENGTH = 254

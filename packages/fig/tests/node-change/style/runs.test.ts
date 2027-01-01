@@ -3,10 +3,10 @@ import { describe, expect, test } from 'bun:test'
 import { sceneNodeToKiwi, FigBlobTable } from '#fig/node-change/index'
 import { importStyleRuns } from '#fig/node-change/style/runs'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { UNSET_GUID } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph, type StyleRun } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { UNSET_GUID } from '@opencanvas/kiwi/fig/guid'
+import { SceneGraph, type StyleRun } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 // Field names and shapes from the Kiwi schema (`packages/kiwi/src/fig/schema/fig.kiwi`): a style
 // override is a NodeChange, which holds `textCase`, `hyperlink`, `styleIdForText`,
@@ -37,7 +37,7 @@ describe('character ranges in .fig style overrides', () => {
           {
             styleID: 1,
             textCase: 'UPPER',
-            hyperlink: { url: 'https://openpencil.dev' },
+            hyperlink: { url: 'https://example.com' },
             styleIdForText: { guid: { sessionID: 1, localID: 20 } },
             parameterConsumptionMap: { entries: [SIZE_ALIAS] }
           },
@@ -58,7 +58,7 @@ describe('character ranges in .fig style overrides', () => {
         length: 5,
         style: {
           textCase: 'UPPER',
-          hyperlink: { type: 'URL', value: 'https://openpencil.dev' },
+          hyperlink: { type: 'URL', value: 'https://example.com' },
           textStyleId: '1:20',
           boundVariables: { fontSize: '7:1' }
         }
@@ -96,7 +96,7 @@ describe('character ranges in .fig style overrides', () => {
         length: 5,
         style: {
           textCase: 'TITLE',
-          hyperlink: { type: 'URL', value: 'https://openpencil.dev' },
+          hyperlink: { type: 'URL', value: 'https://example.com' },
           textStyleId: '1:20',
           fillStyleId: null,
           boundVariables: { fontSize: size.id }
@@ -124,7 +124,7 @@ describe('character ranges in .fig style overrides', () => {
     expect(override).toMatchObject({
       styleID: 1,
       textCase: 'TITLE',
-      hyperlink: { url: 'https://openpencil.dev' },
+      hyperlink: { url: 'https://example.com' },
       styleIdForText: { guid: { sessionID: 1, localID: 20 } },
       styleIdForFill: { guid: UNSET_GUID },
       parameterConsumptionMap: {

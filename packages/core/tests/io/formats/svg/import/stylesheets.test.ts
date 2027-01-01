@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { createSVGNodes, loadSVGStyles } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { createSVGNodes, loadSVGStyles } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
 
 import { svgStyleEngine } from '#core/io/formats/svg/styles/engine'
 import { withStylesheetStyles } from '#core/io/formats/svg/styles/sheets'

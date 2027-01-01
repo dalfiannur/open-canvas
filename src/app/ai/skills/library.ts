@@ -1,7 +1,7 @@
 import { dirname, homeDir } from '@tauri-apps/api/path'
 import { computed, shallowRef } from 'vue'
 
-import { IS_TAURI } from '@open-pencil/core/constants'
+import { IS_TAURI } from '@opencanvas/core/constants'
 
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'
 

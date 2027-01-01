@@ -1,4 +1,4 @@
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { MAX_SKILL_DESCRIPTION_LENGTH, MAX_SKILL_NAME_LENGTH } from '@/app/ai/skills/parse'
 import type { SkillUploadFailure } from '@/app/ai/skills/sources/uploaded'

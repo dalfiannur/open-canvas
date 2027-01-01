@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 describe('component rendering', () => {
   test('rejects a variant value the set does not have', async () => {

@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 export function coreSourcePath(...segments: string[]): string {
   return repoPath('packages/core/src', ...segments)
@@ -22,7 +22,7 @@ export function requireBuiltWorkspacePackages(): void {
   const coreDist = repoPath('packages/core/dist/index.js')
   if (!existsSync(coreDist)) {
     throw new Error(
-      'CLI integration tests require built workspace packages. Run `bun run check` or `bun run --filter @open-pencil/core build` first.'
+      'CLI integration tests require built workspace packages. Run `bun run check` or `bun run --filter @opencanvas/core build` first.'
     )
   }
 }

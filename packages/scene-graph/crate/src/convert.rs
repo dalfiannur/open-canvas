@@ -9,8 +9,8 @@
 
 use std::collections::BTreeMap;
 
-use open_pencil_fig::Document;
-use open_pencil_fig::model::{NodeChange, NodeType, OptionalVector, Paint};
+use opencanvas_fig::Document;
+use opencanvas_fig::model::{NodeChange, NodeType, OptionalVector, Paint};
 use serde::Serialize;
 
 use crate::bindings::{binding_scales, bound_variables};
@@ -224,7 +224,7 @@ fn boolean_operation(record: &NodeChange) -> Option<&'static str> {
 /// (`minimumSizeDimension`, `maximumSizeDimension`).
 fn limit(
     size: Option<&OptionalVector>,
-    side: fn(&open_pencil_fig::model::Vector) -> f64,
+    side: fn(&opencanvas_fig::model::Vector) -> f64,
 ) -> Option<f64> {
     let value = side(size?.value.as_ref()?);
     value.is_finite().then_some(value)
@@ -232,14 +232,14 @@ fn limit(
 
 fn minimum(
     size: Option<&OptionalVector>,
-    side: fn(&open_pencil_fig::model::Vector) -> f64,
+    side: fn(&opencanvas_fig::model::Vector) -> f64,
 ) -> Option<f64> {
     limit(size, side).filter(|value| *value > 0.0)
 }
 
 fn maximum(
     size: Option<&OptionalVector>,
-    side: fn(&open_pencil_fig::model::Vector) -> f64,
+    side: fn(&opencanvas_fig::model::Vector) -> f64,
 ) -> Option<f64> {
     limit(size, side).filter(|value| *value >= 0.0)
 }

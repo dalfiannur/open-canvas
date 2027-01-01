@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, test, vi } from 'bun:test'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import * as saveTargets from '@/app/document/io/save/targets'
 import { createTab, getTabById } from '@/app/tabs'

@@ -8,8 +8,8 @@ import {
 } from '#design-jsx/elements/index'
 import { elementPropWarnings } from '#design-jsx/schema'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { GENERATED_FRAME_TYPES } from '@open-pencil/scene-graph/generated'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { GENERATED_FRAME_TYPES } from '@opencanvas/scene-graph/generated'
 
 import { createPlainRenderer } from '../renderer'
 

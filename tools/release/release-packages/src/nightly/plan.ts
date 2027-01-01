@@ -1,7 +1,7 @@
 import { NIGHTLY_TAG, nightlyVersion } from '#release/version'
 import * as v from 'valibot'
 
-import { CommandError, readPublicPackages } from '@open-pencil/package-artifacts-tools'
+import { CommandError, readPublicPackages } from '@opencanvas/package-artifacts-tools'
 
 import { commitSchema } from '../native/context.ts'
 import { isVersionPublished } from '../workflow.ts'

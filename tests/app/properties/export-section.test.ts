@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 
-import type { ExportSetting } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { ExportSetting } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import ExportSection from '@/components/properties/ExportSection.vue'
 

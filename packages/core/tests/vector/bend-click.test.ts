@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { VectorNetwork } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { bendClickHandles } from '#core/vector/bend-click'
 

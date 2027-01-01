@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type TextCase } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type TextCase } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { fontFeaturesSync } from '#core/text/font/features'

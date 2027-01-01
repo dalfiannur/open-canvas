@@ -19,7 +19,7 @@ import {
 } from '#design-jsx/enums'
 import { sceneNodeToJSX } from '#design-jsx/index'
 
-import { SceneGraph, type StrokeCap } from '@open-pencil/scene-graph'
+import { SceneGraph, type StrokeCap } from '@opencanvas/scene-graph'
 
 import { createPlainRenderer } from './renderer'
 

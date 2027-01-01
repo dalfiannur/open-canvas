@@ -1,7 +1,7 @@
 import { isUndefined, mapValues, omitBy } from 'es-toolkit'
 
-import { es, jsx, type SyntaxNode } from '@open-pencil/emit'
-import { isRecord } from '@open-pencil/std/records'
+import { es, jsx, type SyntaxNode } from '@opencanvas/emit'
+import { isRecord } from '@opencanvas/std/records'
 
 /** A paint, effect, or variable helper call inside a prop value, such as `solid("#FF0000")`. */
 export class HelperCall {

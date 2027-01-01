@@ -1,13 +1,13 @@
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import { nodeHasRadius, nodeHasSmoothCorners } from '@open-pencil/scene-graph/corners'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { paintOrder } from '@open-pencil/scene-graph/layout'
-import { readLottie } from '@open-pencil/scene-graph/lottie'
-import { isVisibleMask } from '@open-pencil/scene-graph/masks'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
+import type { Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getNodeLocalMatrix } from '@opencanvas/scene-graph/coordinate'
+import { nodeHasRadius, nodeHasSmoothCorners } from '@opencanvas/scene-graph/corners'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { paintOrder } from '@opencanvas/scene-graph/layout'
+import { readLottie } from '@opencanvas/scene-graph/lottie'
+import { isVisibleMask } from '@opencanvas/scene-graph/masks'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Mat3 } from '@opencanvas/scene-graph/matrix'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
 
 import {
   backdropReach,

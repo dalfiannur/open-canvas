@@ -1,12 +1,12 @@
 import { afterEach, expect, test, vi } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { FONT_FIXTURES } from '@open-pencil/test-support/fonts/files'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { fontManager } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { FONT_FIXTURES } from '@opencanvas/test-support/fonts/files'
 
 const cjkFallbackFamilies = fontManager.getCJKFallbackFamilies()
 const originalFamilies = [...cjkFallbackFamilies]

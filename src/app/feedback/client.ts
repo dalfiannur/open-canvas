@@ -1,4 +1,4 @@
-import { createFeedbackClient } from '@open-pencil/feedback/client'
+import { createFeedbackClient } from '@opencanvas/feedback/client'
 
 /**
  * The app's one client for the feedback service: pings, usage stats, and reports.

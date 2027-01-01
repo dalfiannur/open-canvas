@@ -8,7 +8,7 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 
 test('vector edit overlay follows nested transforms and live path fills', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
     const rectBlob = (x: number, y: number, width: number, height: number) => {
@@ -109,7 +109,7 @@ test('vector edit overlay follows nested transforms and live path fills', async 
 // a press there takes the handle.
 test('vector edit mode draws handles above the points', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const stroke = {
       type: 'SOLID' as const,

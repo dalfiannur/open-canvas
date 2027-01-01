@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { applyCSSTransforms } from '#dom-css/import/scene-graph'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 describe('applying CSS transforms', () => {
   test('a layer a transform moves takes its grid parent out of grid layout', () => {

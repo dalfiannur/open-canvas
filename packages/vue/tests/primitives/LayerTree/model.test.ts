@@ -2,19 +2,19 @@ import { describe, expect, test } from 'bun:test'
 
 import { reactive } from 'vue'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { colorToFill } from '@open-pencil/scene-graph/color'
-import { createShapeWithText } from '@open-pencil/scene-graph/generated'
-import { withIcon } from '@open-pencil/scene-graph/icons'
-import { OPEN_PENCIL_PLUGIN_ID } from '@open-pencil/scene-graph/plugin-data'
-import { withWebPage } from '@open-pencil/scene-graph/web-page'
-import { createRect, firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { colorToFill } from '@opencanvas/scene-graph/color'
+import { createShapeWithText } from '@opencanvas/scene-graph/generated'
+import { withIcon } from '@opencanvas/scene-graph/icons'
+import { OPEN_CANVAS_PLUGIN_ID } from '@opencanvas/scene-graph/plugin-data'
+import { withWebPage } from '@opencanvas/scene-graph/web-page'
+import { createRect, firstPageId, makeSceneGraph } from '@opencanvas/test-support/scene'
 import {
   buildLayerTreeModel,
   patchLayerNode,
   layerSelectionForTarget,
   visibleLayerRows
-} from '@open-pencil/vue/primitives/LayerTree'
+} from '@opencanvas/vue/primitives/LayerTree'
 
 import { createLayerTreeModel, dropIndex } from '#vue/primitives/LayerTree/model'
 
@@ -98,7 +98,7 @@ describe('layer tree model', () => {
         name: kind,
         pluginData: [
           {
-            pluginId: OPEN_PENCIL_PLUGIN_ID,
+            pluginId: OPEN_CANVAS_PLUGIN_ID,
             key: 'specBlock',
             value: JSON.stringify({ kind, source: kind })
           }

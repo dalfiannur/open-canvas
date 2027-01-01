@@ -7,9 +7,9 @@ import {
 } from 'reka-ui'
 import { toRef } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import type { EditorStore } from '@/app/editor/session'
 import type { LibraryService } from '@/app/libraries'

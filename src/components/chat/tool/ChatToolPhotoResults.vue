@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { PhotoResultRow } from '@/app/ai/chat/tool-calls/display'
 import PhotoCredit from '@/components/photo-picker/PhotoCredit.vue'

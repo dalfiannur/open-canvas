@@ -7,8 +7,8 @@ import type {
   FontCollection,
   Paragraph,
   TypefaceFontProvider
-} from '@open-pencil/canvaskit'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/canvaskit'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { getCanvasKit } from '#core/canvaskit'
 import { makeParagraphBuilder } from '#core/text/font/collection'

@@ -3,7 +3,7 @@ import { tv } from 'tailwind-variants'
 import { Sparkline } from 'vccs'
 import { computed, ref } from 'vue'
 
-import { minOf } from '@open-pencil/std/arrays'
+import { minOf } from '@opencanvas/std/arrays'
 
 import { formatChange, formatCount, formatDay } from '@/app/metrics/format'
 import { metricsTileTheme } from '@/theme/metrics/dashboard'

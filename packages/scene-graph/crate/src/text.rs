@@ -5,7 +5,7 @@
 //! shape's own settings. The TypeScript stays the reference, and
 //! `packages/fig/tests/crate/layers/` compares the two.
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     FontName, FontStyle, NodeChange, NodeType, Number, NumberUnits, TextDecoration,
 };
 use serde::Serialize;

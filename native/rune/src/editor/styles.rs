@@ -3,7 +3,7 @@
 
 mod list;
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Document, Layer},
     history::History,
     layout::Measure,
@@ -176,7 +176,7 @@ impl Editor {
         &mut self,
         change: impl FnOnce(
             &mut History,
-            &mut Vec<open_pencil_native_model::document::Page>,
+            &mut Vec<opencanvas_native_model::document::Page>,
             &mut dyn Measure,
         ) -> bool,
     ) -> bool {

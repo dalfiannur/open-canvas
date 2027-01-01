@@ -1,4 +1,4 @@
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import { storageProviderAvailable } from '@/app/integrations/storage/runtime'
 import { getLocalCanvasStore } from '@/app/storage/local-store'

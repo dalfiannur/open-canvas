@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { tool } from 'ai'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, isToolExposed, toolsToAI } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, expectFills } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS, isToolExposed, toolsToAI } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined, expectFills } from '@opencanvas/test-support/assert'
 type AdapterTool = { execute(args: Record<string, unknown>): Promise<unknown>; description: string }
 type SDKTool = {
   execute(

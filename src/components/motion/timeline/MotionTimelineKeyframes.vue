@@ -5,7 +5,7 @@ import {
   retimeKeyframe,
   type MotionOutlineLayer,
   type MotionOutlineTrack
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 
 import { useMotionTimeline } from './context'
 import { motionTimelineStyles } from './ui'

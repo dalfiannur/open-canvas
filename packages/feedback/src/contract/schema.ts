@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-/** Where official OpenPencil builds send pings, usage stats, and reports. */
+/** Where official Open Canvas builds send pings, usage stats, and reports. */
 export const FEEDBACK_ORIGIN = 'https://feedback.openpencil.dev'
 
 export const PLATFORMS = ['macos', 'windows', 'linux', 'ios', 'android', 'unknown'] as const

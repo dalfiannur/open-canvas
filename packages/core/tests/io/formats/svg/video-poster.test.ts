@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+import { renderNodesToSVG } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
 
 const POSTER = 'video-poster-frame'
 const PNG_SIGNATURE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])

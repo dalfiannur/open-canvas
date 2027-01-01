@@ -1,5 +1,5 @@
-import type { CanvasKit, Path, PathBuilder } from '@open-pencil/canvaskit'
-import type { PathSink } from '@open-pencil/scene-graph/paths'
+import type { CanvasKit, Path, PathBuilder } from '@opencanvas/canvaskit'
+import type { PathSink } from '@opencanvas/scene-graph/paths'
 
 /** Calls `visit` with each verb of `path` and its coordinates, a conic's weight last. */
 export function forEachVerb(

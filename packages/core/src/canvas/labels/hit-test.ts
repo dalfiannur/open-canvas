@@ -1,5 +1,5 @@
-import type { Font } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { Font } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import type { RotationPreview } from '#core/geometry'
 

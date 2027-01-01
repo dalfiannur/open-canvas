@@ -3,10 +3,10 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import { APP_UI_KIT } from '#kits/app-ui/kit'
 import { buildKitGraph } from '#kits/build'
 
-import { getPageColor } from '@open-pencil/core/figma-api'
-import { duplicateLibraryAssetKeys, publishableLibraryRoots } from '@open-pencil/core/library'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { missingBindings, readBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { getPageColor } from '@opencanvas/core/figma-api'
+import { duplicateLibraryAssetKeys, publishableLibraryRoots } from '@opencanvas/core/library'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { missingBindings, readBehaviour } from '@opencanvas/scene-graph/behaviours'
 
 let graph: SceneGraph
 
@@ -25,7 +25,7 @@ function set(name: string): SceneNode {
   return found
 }
 
-describe('the OpenPencil UI kit', () => {
+describe('the Open Canvas UI kit', () => {
   test('draws each component on a page of its own, on the app’s canvas color', () => {
     const pages = graph.getPages()
     expect(pages.map((page) => page.name)).toEqual([

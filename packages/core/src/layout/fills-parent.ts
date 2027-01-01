@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { flowChildren } from '@open-pencil/scene-graph/layout'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { flowChildren } from '@opencanvas/scene-graph/layout'
 
 import { keepsSavedLayout } from './derived'
 

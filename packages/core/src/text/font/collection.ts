@@ -4,7 +4,7 @@ import type {
   ParagraphBuilder,
   ParagraphStyle,
   TypefaceFontProvider
-} from '@open-pencil/canvaskit'
+} from '@opencanvas/canvaskit'
 
 /**
  * The font collection each provider's paragraphs are built with, made once and again only when

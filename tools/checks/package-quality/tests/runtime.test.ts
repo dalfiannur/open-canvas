@@ -13,7 +13,7 @@ import {
 } from '#package-quality/smoke/runtime'
 import { measurePhase } from '#package-quality/timing'
 
-import type { CommandRequest, PackageManifest } from '@open-pencil/package-artifacts-tools'
+import type { CommandRequest, PackageManifest } from '@opencanvas/package-artifacts-tools'
 
 test('public imports retain separate bounded Node and Bun invocations and their exclusions', async () => {
   const requests: CommandRequest[] = []
@@ -26,12 +26,12 @@ test('public imports retain separate bounded Node and Bun invocations and their 
         exports: { '.': './index.js', './extra': './extra.js', './theme.css': './theme.css' }
       },
       {
-        name: '@open-pencil/mcp',
+        name: '@opencanvas/mcp',
         version: '1.0.0',
         exports: { '.': './index.js', './stdio': './stdio.js' }
       },
       {
-        name: '@open-pencil/core',
+        name: '@opencanvas/core',
         version: '1.0.0',
         exports: { './runtime-assets/install': './dist/runtime-assets/install.js' }
       }
@@ -59,7 +59,7 @@ test('public imports retain separate bounded Node and Bun invocations and their 
       'await import("@fixture/library/extra")',
       // A stylesheet is looked for where its export points, rather than imported.
       publicImportCheck('@fixture/library/theme.css'),
-      'await import("@open-pencil/mcp")'
+      'await import("@opencanvas/mcp")'
     ])
     for (const request of calls) {
       expect(request.cwd).toBe('/fixture')
@@ -75,9 +75,9 @@ test('every installed command is run, read from the manifests rather than a list
     { name: '@fixture/library', version: '1.0.0' },
     { name: '@fixture/tool', version: '1.0.0', bin: './cli.js' },
     {
-      name: '@open-pencil/harness',
+      name: '@opencanvas/harness',
       version: '1.0.0',
-      bin: { 'openpencil-harness': './dist/stdio.mjs' }
+      bin: { 'opencanvas-harness': './dist/stdio.mjs' }
     },
     {
       name: '@fixture/server',
@@ -88,7 +88,7 @@ test('every installed command is run, read from the manifests rather than a list
   expect(packageBinaries(manifests)).toEqual([
     'fixture-server',
     'fixture-worker',
-    'openpencil-harness',
+    'opencanvas-harness',
     'tool'
   ])
   const requests: CommandRequest[] = []
@@ -101,7 +101,7 @@ test('every installed command is run, read from the manifests rather than a list
     [join('/fixture', 'node_modules', '.bin', 'fixture-server'), '--help'],
     [join('/fixture', 'node_modules', '.bin', 'fixture-worker'), '--help'],
     // The companion answers the app's version check instead of help.
-    [join('/fixture', 'node_modules', '.bin', 'openpencil-harness'), '--version'],
+    [join('/fixture', 'node_modules', '.bin', 'opencanvas-harness'), '--version'],
     [join('/fixture', 'node_modules', '.bin', 'tool'), '--help']
   ])
 })
@@ -109,7 +109,7 @@ test('every installed command is run, read from the manifests rather than a list
 test.each(['node', 'bun'] as const)(
   'a stylesheet export fails in %s while its file is missing or a directory, and passes once shipped',
   async (runtime) => {
-    const consumer = await mkdtemp(join(tmpdir(), 'open-pencil-stylesheet-'))
+    const consumer = await mkdtemp(join(tmpdir(), 'opencanvas-stylesheet-'))
     try {
       const library = join(consumer, 'node_modules', '@fixture', 'library')
       await mkdir(library, { recursive: true })

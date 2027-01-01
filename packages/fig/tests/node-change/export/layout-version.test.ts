@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { FigBlobTable, nodeChangeToProps, sceneNodeToKiwi } from '#fig/node-change/index'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 const read = (fields: Partial<NodeChange>) =>
   nodeChangeToProps({ type: 'FRAME', ...fields } as NodeChange, []).shrinksPastPadding

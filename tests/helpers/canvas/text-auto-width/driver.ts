@@ -11,7 +11,7 @@ export function textAutoWidthDriver(page: () => Page) {
         '/tests/helpers/canvas/text-auto-width/scene.ts'
       )
       return sceneModule.evaluate(async (scenes) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) {
           throw new Error('Open Canvas store not initialized')
         }

@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds } from '@opencanvas/scene-graph/coordinate'
 
 import type { EditorContext } from '#core/editor/types'
 import { fitViewport, SELECTION_INSETS, withChrome } from '#core/editor/viewport/actions'

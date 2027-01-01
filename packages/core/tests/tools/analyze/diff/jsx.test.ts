@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor, graphFromPageSnapshot } from '@open-pencil/core'
-import { diffPageLayersJSX } from '@open-pencil/core/tools'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, graphFromPageSnapshot } from '@opencanvas/core'
+import { diffPageLayersJSX } from '@opencanvas/core/tools'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 test('reports top-level layers changed deep in their subtree, added, or removed', () => {
   const editor = createEditor()

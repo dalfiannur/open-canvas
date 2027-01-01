@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/data/no-hand-rolled-data-url'
+const rule = '@opencanvas/data/no-hand-rolled-data-url'
 const rules = { [rule]: 'error' }
 
 const rejected = [
@@ -26,7 +26,7 @@ const accepted = [
   "const link = 'https://example.com/' + encodeURIComponent(name)"
 ]
 
-describe('@open-pencil/data/no-hand-rolled-data-url', () => {
+describe('@opencanvas/data/no-hand-rolled-data-url', () => {
   test('reports hand-built and hand-matched data URLs once each, in one Oxlint run', async () => {
     const cases = [...rejected, ...accepted]
     const sources = Object.fromEntries(

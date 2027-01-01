@@ -17,7 +17,7 @@ export function gradientDriver(page: () => Page) {
     /** Shows the handles without the picker, as when its fill picker is open. */
     edit(nodeId: string) {
       return page().evaluate((nodeId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.state.gradientEdit = { nodeId, paint: 'fills', index: 0, stop: 1 }
         store.requestRender()

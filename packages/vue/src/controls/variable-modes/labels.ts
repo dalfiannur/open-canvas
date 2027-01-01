@@ -1,6 +1,6 @@
 import { groupBy } from 'es-toolkit'
 
-import type { SceneGraph, VariableCollection } from '@open-pencil/scene-graph'
+import type { SceneGraph, VariableCollection } from '@opencanvas/scene-graph'
 
 /** Names a collection by its number among same-named ones, as `numberedCollection` does. */
 export type NumberedCollectionFormat = (params: { name: string; number: string }) => string

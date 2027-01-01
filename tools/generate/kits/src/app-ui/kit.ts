@@ -1,13 +1,13 @@
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools/workspace'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools/workspace'
 
 import type { KitDefinition, KitSources } from '../kit'
 
 /**
  * The app's stories the kit draws its sets from, a page each in this order, by name, as files
- * under `src/components/ui`; each set is a story that declares `parameters.openpencil`.
+ * under `src/components/ui`; each set is a story that declares `parameters.opencanvas`.
  */
 const STORIES: Record<string, string> = {
   button: 'button/AppButton.stories.ts',
@@ -40,7 +40,7 @@ async function appSources(): Promise<KitSources> {
     // The worker takes the app's own aliases from its Vite source config.
     aliases: {},
     standIns: {},
-    installer: `OpenPencil ${version}`,
+    installer: `Open Canvas ${version}`,
     // Each story's meta describes its component, which its page shows.
     docs: {}
   }
@@ -49,9 +49,9 @@ async function appSources(): Promise<KitSources> {
 /** The bundled Inter, which the interface is set in, relative to `src/app.css`. */
 const INTER = '../packages/core/assets/InterVariable.ttf'
 
-/** OpenPencil's own interface, its components drawn from the app's sources, in dark and light. */
+/** Open Canvas's own interface, its components drawn from the app's sources, in dark and light. */
 export const APP_UI_KIT: KitDefinition = {
-  name: 'OpenPencil UI',
+  name: 'Open Canvas UI',
   license: 'MIT',
   credits: [
     { name: 'Reka UI', author: 'Reka UI Contributors', url: 'https://reka-ui.com', license: 'MIT' },

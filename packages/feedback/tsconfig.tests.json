@@ -5,7 +5,7 @@
     "paths": {
       "#feedback/*": ["./src/*"],
       "#feedback-tests/*": ["./tests/*"],
-      "@open-pencil/std/*": ["../std/src/*"]
+      "@opencanvas/std/*": ["../std/src/*"]
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "worker-configuration.d.ts"]

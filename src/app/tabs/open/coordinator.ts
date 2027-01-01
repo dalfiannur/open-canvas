@@ -1,5 +1,5 @@
-import { createDeferred } from '@open-pencil/std/async'
-import { untilAborted, withDeadline } from '@open-pencil/std/timing'
+import { createDeferred } from '@opencanvas/std/async'
+import { untilAborted, withDeadline } from '@opencanvas/std/timing'
 
 import type { DocumentSourceIdentity } from '@/app/document/io/types'
 import type { EditorPreparationHandle } from '@/app/editor/preparation/types'

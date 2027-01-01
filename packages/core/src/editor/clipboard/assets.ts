@@ -1,14 +1,14 @@
 import { sumBy } from 'es-toolkit'
 import { filename } from 'pathe/utils'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
 import {
   computeImageHash,
   IMPORTABLE_RASTER_TYPES,
   isLottieFileName,
   isSVGFile
-} from '@open-pencil/scene-graph/images'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/images'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import { TRANSPARENT } from '#core/constants'
 import { parentLocalPoint, resolvePasteTarget } from '#core/editor/clipboard/paste/target'
@@ -232,7 +232,7 @@ export function createClipboardAssetActions(
    * the point; false when the text is not one.
    */
   async function pasteMermaid(text: string, cx: number, cy: number): Promise<boolean> {
-    const { detectMermaidDiagram, parseFlowchart } = await import('@open-pencil/mermaid')
+    const { detectMermaidDiagram, parseFlowchart } = await import('@opencanvas/mermaid')
     if (!detectMermaidDiagram(text)) return false
     const chart = parseFlowchart(text)
     const { addFlowchart } = await import('#core/io/formats/mermaid')

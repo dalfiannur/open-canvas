@@ -6,9 +6,9 @@ import {
   coordinateBounds,
   pointBounds,
   transformedRectBounds
-} from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/geometry'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 describe('computeBounds', () => {
   test('empty iterable returns zero rect', () => {

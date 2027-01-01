@@ -1,14 +1,10 @@
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid, UNSET_GUID } from '@open-pencil/kiwi/fig/guid'
-import type {
-  CharacterStyleOverride,
-  SceneNode,
-  TextBoundVariables
-} from '@open-pencil/scene-graph'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString, stringToGuid, UNSET_GUID } from '@opencanvas/kiwi/fig/guid'
+import type { CharacterStyleOverride, SceneNode, TextBoundVariables } from '@opencanvas/scene-graph'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
 
 import {
   exportedStyleReference,
@@ -39,7 +35,7 @@ function runBindingRef(ref: string, ids?: ReadonlyMap<string, GUID>): string {
  * shows, by the GUID of the variable each names: Open Canvas keeps them in its plugin data on the
  * range's style override, as it keeps a layer's.
  */
-function openPencilRunBindings(
+function openCanvasRunBindings(
   bound: TextBoundVariables,
   ids?: ReadonlyMap<string, GUID>
 ): Record<string, string> {
@@ -105,13 +101,13 @@ export function applyTextRunReferences(
     const style = styles.get(override.styleID as number)
     if (!style) continue
     applyRunReferences(context, node, override, style)
-    const bound = openPencilRunBindings(style.boundVariables ?? {}, context.varIdToGuid)
+    const bound = openCanvasRunBindings(style.boundVariables ?? {}, context.varIdToGuid)
     if (!isEmptyObject(bound)) own[String(override.styleID)] = bound
   }
   // On the text's own record, where Open Canvas keeps what Figma has no field for.
   node.pluginData = withPluginData(
     node.pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.textRunBindings,
+    OPEN_CANVAS_PLUGIN_DATA.textRunBindings,
     isEmptyObject(own) ? undefined : own
   )
 }

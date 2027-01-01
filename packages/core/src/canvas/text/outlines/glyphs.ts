@@ -1,5 +1,5 @@
-import type { Path } from '@open-pencil/canvaskit'
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
+import type { Path } from '@opencanvas/canvaskit'
+import type { Fill, SceneNode } from '@opencanvas/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { shapeText } from '#core/canvas/text/shape'

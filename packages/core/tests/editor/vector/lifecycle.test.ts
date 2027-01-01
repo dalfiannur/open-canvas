@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { handleVisibleVertices } from '@open-pencil/core/vector'
-import { SceneGraph, type VectorNetwork } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { handleVisibleVertices } from '@opencanvas/core/vector'
+import { SceneGraph, type VectorNetwork } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 const TRIANGLE: VectorNetwork = {
   vertices: [
     { x: 0, y: 0 },

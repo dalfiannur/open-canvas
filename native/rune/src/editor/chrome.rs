@@ -9,7 +9,7 @@ mod sidebar;
 mod toolbar;
 mod topbar;
 
-use open_pencil_native_model::create::NewLayer;
+use opencanvas_native_model::create::NewLayer;
 use rune::{Color, El, Icon, col, el, icon, row, text};
 
 pub(super) use nav::NAV_WIDTH;

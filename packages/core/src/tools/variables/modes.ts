@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import type { SceneGraph, VariableCollection } from '@open-pencil/scene-graph'
-import { lookupCollection, lookupMode } from '@open-pencil/scene-graph/variables'
+import type { SceneGraph, VariableCollection } from '@opencanvas/scene-graph'
+import { lookupCollection, lookupMode } from '@opencanvas/scene-graph/variables'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'

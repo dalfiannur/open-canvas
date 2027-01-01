@@ -1,6 +1,6 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { Fill } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 export const LEFT_COLOUR = [250, 245, 230] as const
 export const RIGHT_COLOUR = [40, 90, 200] as const

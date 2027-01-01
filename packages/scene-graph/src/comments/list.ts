@@ -1,4 +1,4 @@
-import { searchFold } from '@open-pencil/std/strings'
+import { searchFold } from '@opencanvas/std/strings'
 
 import type { CommentThread } from '../types'
 import { byCreatedAt, liveReplies, takesPartInThread } from './threads'

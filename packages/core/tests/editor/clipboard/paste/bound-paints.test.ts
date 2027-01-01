@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor, type ClipboardSnapshot } from '@open-pencil/core'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type ClipboardSnapshot } from '@opencanvas/core'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 /** A frame with a rectangle whose bound fill had its opacity edited, and a frame set to Dark. */
 function setup() {

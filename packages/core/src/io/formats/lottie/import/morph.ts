@@ -1,14 +1,14 @@
 import { uniq } from 'es-toolkit/array'
 
-import type { VectorNetwork, WindingRule } from '@open-pencil/scene-graph'
+import type { VectorNetwork, WindingRule } from '@opencanvas/scene-graph'
 import {
   sameShapeTopology,
   type Keyframe,
   type KeyframeTrack
-} from '@open-pencil/scene-graph/motion'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/motion'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import type { Container, ImportContext } from './context'
 import type { Contour } from './geometry'

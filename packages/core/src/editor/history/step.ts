@@ -1,6 +1,6 @@
 import { isEqual } from 'es-toolkit'
 
-import type { UndoEntry, UndoManager, UndoSide, UndoStep } from '@open-pencil/scene-graph/undo'
+import type { UndoEntry, UndoManager, UndoSide, UndoStep } from '@opencanvas/scene-graph/undo'
 
 import type { EditorContext, EditorState, Tool } from '#core/editor/types'
 import type { ShownHandles } from '#core/vector/handle-selection'

@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { HyperlinkTarget, NodeType, SceneGraph } from '@open-pencil/scene-graph'
+import type { HyperlinkTarget, NodeType, SceneGraph } from '@opencanvas/scene-graph'
 
 import { parseFigma } from '#core/figma-api/validation'
 import { LINK_URL } from '#core/text/links'

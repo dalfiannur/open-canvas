@@ -27,7 +27,7 @@ export const StateMatrix = meta.story({
     const background = (name: string) =>
       canvas
         .getByRole('img', { name })
-        .style.getPropertyValue('--open-pencil-fill-swatch-background')
+        .style.getPropertyValue('--opencanvas-fill-swatch-background')
     await expect(canvas.getByRole('img', { name: 'Bound token fill' })).toHaveAttribute(
       'data-bound'
     )

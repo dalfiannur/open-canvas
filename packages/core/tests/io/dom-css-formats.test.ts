@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { toUint8Array } from 'js-base64'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { TRANSPARENT } from '@opencanvas/scene-graph/constants'
 
 const io = new IORegistry(BUILTIN_IO_FORMATS)
 

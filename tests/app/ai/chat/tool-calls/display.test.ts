@@ -194,12 +194,12 @@ describe('tool call display', () => {
       height: 800,
       thumbnailURL: 'https://images.unsplash.com/photo-abc?w=400',
       photographer: 'Ann Lee',
-      photographerURL: 'https://unsplash.com/@ann?utm_source=openpencil&utm_medium=referral',
-      pageURL: 'https://unsplash.com/photos/abc?utm_source=openpencil&utm_medium=referral',
+      photographerURL: 'https://unsplash.com/@ann?utm_source=opencanvas&utm_medium=referral',
+      pageURL: 'https://unsplash.com/photos/abc?utm_source=opencanvas&utm_medium=referral',
       service: {
         name: 'unsplash',
         label: 'Unsplash',
-        siteURL: 'https://unsplash.com/?utm_source=openpencil&utm_medium=referral'
+        siteURL: 'https://unsplash.com/?utm_source=opencanvas&utm_medium=referral'
       }
     }
     const searched = {
@@ -310,8 +310,8 @@ describe('toolHasInput', () => {
 describe('toolDisplayName', () => {
   test('drops the MCP server, however the agent writes its name', () => {
     expect(toolDisplayName(call({ type: 'tool-mcp__open-canvas__get_nodes' }))).toBe('Get Nodes')
-    // Pi writes Open Canvas's server as `open_pencil`.
-    expect(toolDisplayName(call({ type: 'tool-mcp__open_pencil__get_nodes' }))).toBe('Get Nodes')
+    // Pi writes Open Canvas's server as `opencanvas`.
+    expect(toolDisplayName(call({ type: 'tool-mcp__opencanvas__get_nodes' }))).toBe('Get Nodes')
   })
 
   test('shows a title an agent wrote, such as its command, as it came', () => {

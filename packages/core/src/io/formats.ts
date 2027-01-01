@@ -1,9 +1,9 @@
 import { findKey } from 'es-toolkit'
 import { filename } from 'pathe/utils'
 
-import { sceneNodeToJSX, selectionToJSX } from '@open-pencil/design-jsx'
-import { isDrawIOExportFileName } from '@open-pencil/drawio'
-import type { DocumentKind, SceneGraph } from '@open-pencil/scene-graph'
+import { sceneNodeToJSX, selectionToJSX } from '@opencanvas/design-jsx'
+import { isDrawIOExportFileName } from '@opencanvas/drawio'
+import type { DocumentKind, SceneGraph } from '@opencanvas/scene-graph'
 
 import { layoutAuthoredNodes } from '#core/layout'
 import { prepareGraphFonts } from '#core/text/prepare'
@@ -212,7 +212,7 @@ export const drawioFormat: IOFormatAdapter<'drawio'> = {
     )
   },
   async readDocument(input) {
-    const { loadDrawIO } = await import('@open-pencil/drawio')
+    const { loadDrawIO } = await import('@opencanvas/drawio')
     const { drawioToSceneGraph } = await import('./formats/drawio')
     const file = (await loadDrawIO()).readBytes(input.data)
     if (!file) throw new Error('This file holds no draw.io diagram')
@@ -266,7 +266,7 @@ export const mermaidFormat: IOFormatAdapter<'mermaid'> = {
     return ext === 'mmd' || ext === 'mermaid' || mimeType === 'text/vnd.mermaid'
   },
   async readDocument(input) {
-    const { detectMermaidDiagram } = await import('@open-pencil/mermaid')
+    const { detectMermaidDiagram } = await import('@opencanvas/mermaid')
     const text = new TextDecoder().decode(input.data)
     if (!detectMermaidDiagram(text)) throw new Error('This file holds no Mermaid flowchart')
     // Mermaid stores a diagram's structure, which reading lays out with its text measured.
@@ -277,7 +277,7 @@ export const mermaidFormat: IOFormatAdapter<'mermaid'> = {
 
 /** Pages or layers as a draw.io file, loading the writer only when one is saved. */
 async function writeDrawIO(graph: SceneGraph, target: DrawIOExportTarget): Promise<ExportResult> {
-  const { loadDrawIO } = await import('@open-pencil/drawio')
+  const { loadDrawIO } = await import('@opencanvas/drawio')
   const drawio = await loadDrawIO()
   const { sceneGraphToDrawIO } = await import('./formats/drawio')
   const warnings: NonNullable<ExportResult['warnings']> = []
@@ -478,7 +478,7 @@ export const tailwindJSXFormat: IOFormatAdapter<'tailwind-jsx'> = {
   async exportContent(request) {
     const target = resolveExportNodes(request)
     if (!target) throw new Error('Nothing to export')
-    const { sceneNodesToTailwindJSX } = await import('@open-pencil/dom-css/export')
+    const { sceneNodesToTailwindJSX } = await import('@opencanvas/dom-css/export')
     const { vectorElementWith } = await import('#core/io/formats/html/vectors')
     const data = await withBooleanOutlines(request.graph, target.nodeIds, async (outlines) =>
       sceneNodesToTailwindJSX(request.graph, target.nodeIds, {

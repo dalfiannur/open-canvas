@@ -1,8 +1,8 @@
 import { idOf, type SourceIndex } from '#fig/instance-overrides/source-index'
 import { extractVariantPropSpecs } from '#fig/node-change/convert'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { VariantPropSpec } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { VariantPropSpec } from '@opencanvas/scene-graph'
 
 /**
  * A variant record of a component set, by GUID, read from its header: its specs name the set's

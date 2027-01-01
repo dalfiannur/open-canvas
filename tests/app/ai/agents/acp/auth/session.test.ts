@@ -10,9 +10,9 @@ import {
   type NewSessionRequest
 } from '@agentclientprotocol/sdk/unstable'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@opencanvas/core/constants'
+import { createDeferred } from '@opencanvas/std/async'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { checkAgentAuth, signInWithAgent, type ToolsProbe } from '@/app/ai/agents/acp/auth/session'
 import { AUTH_STATUS_UPDATE_METHOD, type AgentAuthStatus } from '@/app/ai/agents/acp/auth/status'

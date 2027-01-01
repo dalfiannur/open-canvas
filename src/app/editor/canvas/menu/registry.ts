@@ -1,6 +1,6 @@
 import type { HotkeyChord } from '@tanstack/hotkeys'
 
-import type { TestId } from '@open-pencil/vue/testing'
+import type { TestId } from '@opencanvas/vue/testing'
 
 import { appMenuShortcut } from '@/app/shell/menu/shortcut'
 

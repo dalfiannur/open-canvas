@@ -1,6 +1,6 @@
 import { groupBy, partition } from 'es-toolkit'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 export interface PromptSuggestion {
   id: string

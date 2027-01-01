@@ -1,8 +1,8 @@
 import type { LanguageModelMiddleware } from 'ai'
 import { partition } from 'es-toolkit'
 
-import type { AIProviderID } from '@open-pencil/core/constants'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { AIProviderID } from '@opencanvas/core/constants'
+import { appendAll } from '@opencanvas/std/arrays'
 
 /**
  * Providers whose own documentation lists WebP image input, so tool images reach their models as

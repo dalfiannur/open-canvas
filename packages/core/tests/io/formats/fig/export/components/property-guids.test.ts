@@ -2,11 +2,11 @@ import { beforeAll, expect, test } from 'bun:test'
 
 import { cardPropertyGuids, wideCard } from '#core-tests/helpers/fig/component-sets'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { uint8ArrayToArrayBuffer } from '@opencanvas/test-support/paths'
 
 beforeAll(async () => {
   await initCodec()

@@ -3,16 +3,16 @@ import { groupBy, maxBy } from 'es-toolkit/array'
 import { mapValues } from 'es-toolkit/object'
 import { isEqual } from 'es-toolkit/predicate'
 
-import { es } from '@open-pencil/emit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { es } from '@opencanvas/emit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourProperties,
   booleanBinding,
   partBinding,
   type Behaviour
-} from '@open-pencil/scene-graph/behaviours'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/behaviours'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { slotPropertyId } from '@opencanvas/scene-graph/slots'
 
 import type { ComponentModel } from '../model'
 

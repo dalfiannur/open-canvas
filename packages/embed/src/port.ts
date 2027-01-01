@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { randomHex } from '@open-pencil/std/random'
+import { errorMessage } from '@opencanvas/std/errors'
+import { randomHex } from '@opencanvas/std/random'
 
 import { EMBED_PROTOCOL_VERSION, type EventSpecs, type MethodSpecs } from './protocol'
 
@@ -9,11 +9,11 @@ const versionSchema = v.literal(EMBED_PROTOCOL_VERSION)
 
 /** Any message of the protocol: a request, its reply, or an event. */
 const embedMessageSchema = v.union([
-  v.object({ openpencil: versionSchema, id: v.string(), method: v.string(), params: v.unknown() }),
+  v.object({ opencanvas: versionSchema, id: v.string(), method: v.string(), params: v.unknown() }),
   // Failures come before answers: an answer's `result` may be missing, so a failure would match it.
-  v.object({ openpencil: versionSchema, reply: v.string(), error: v.string() }),
-  v.object({ openpencil: versionSchema, reply: v.string(), result: v.unknown() }),
-  v.object({ openpencil: versionSchema, event: v.string(), data: v.unknown() })
+  v.object({ opencanvas: versionSchema, reply: v.string(), error: v.string() }),
+  v.object({ opencanvas: versionSchema, reply: v.string(), result: v.unknown() }),
+  v.object({ opencanvas: versionSchema, event: v.string(), data: v.unknown() })
 ])
 
 type EmbedMessage = v.InferOutput<typeof embedMessageSchema>
@@ -96,19 +96,19 @@ export function createEmbedPort<
     const spec = Object.hasOwn(local, method) ? local[method] : undefined
     const handler = spec ? handlers[method] : undefined
     if (!spec || !handler) {
-      post({ openpencil: EMBED_PROTOCOL_VERSION, reply: id, error: `${method} is not available` })
+      post({ opencanvas: EMBED_PROTOCOL_VERSION, reply: id, error: `${method} is not available` })
       return
     }
     const input = v.safeParse(spec.params, params)
     if (!input.success) {
-      post({ openpencil: EMBED_PROTOCOL_VERSION, reply: id, error: `${method} got bad arguments` })
+      post({ opencanvas: EMBED_PROTOCOL_VERSION, reply: id, error: `${method} got bad arguments` })
       return
     }
     try {
       const result: unknown = await handler(input.output)
-      post({ openpencil: EMBED_PROTOCOL_VERSION, reply: id, result })
+      post({ opencanvas: EMBED_PROTOCOL_VERSION, reply: id, result })
     } catch (error) {
-      post({ openpencil: EMBED_PROTOCOL_VERSION, reply: id, error: errorMessage(error) })
+      post({ opencanvas: EMBED_PROTOCOL_VERSION, reply: id, error: errorMessage(error) })
     }
   }
 
@@ -157,7 +157,7 @@ export function createEmbedPort<
       pending.set(id, { method, resolve: resolve as (value: unknown) => void, reject })
     })
     try {
-      post({ openpencil: EMBED_PROTOCOL_VERSION, id, method, params: params ?? {} })
+      post({ opencanvas: EMBED_PROTOCOL_VERSION, id, method, params: params ?? {} })
     } catch (error) {
       // The browser could not copy the arguments; nothing was sent, so nothing will answer.
       pending.delete(id)
@@ -168,7 +168,7 @@ export function createEmbedPort<
 
   /** Tells the other side an event. */
   const tell = <K extends keyof Told & string>(event: K, data: v.InferInput<Told[K]>) => {
-    post({ openpencil: EMBED_PROTOCOL_VERSION, event, data })
+    post({ opencanvas: EMBED_PROTOCOL_VERSION, event, data })
   }
 
   /** Hears an event from the other side; returns a function that stops. */

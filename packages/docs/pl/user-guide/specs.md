@@ -92,7 +92,7 @@ Wpisz `/` i nazwę zmiennej albo kolekcji, aby wstawić jedno z nich. Sekcja **S
 ## Udostępnianie specyfikacji
 
 - **Kopiuj Markdown** w sekcji **Specyfikacja** albo **Kopiuj/Wklej jako → Kopiuj jako Markdown** w menu płótna kopiuje Markdown specyfikacji.
-- W sekcji **Eksport** dodaj eksport i wybierz **MD**, aby zapisać ją jako plik `.md`, albo **Spec bundle**, aby zapisać plik `.spec.json`, który zawiera też wartości jej tokenów i obrazy jej instancji, a [`@open-pencil/comark`](https://www.npmjs.com/package/@open-pencil/comark) wyświetla go na stronie zbudowanej z VitePress, Nuxt Content albo Vue.
+- W sekcji **Eksport** dodaj eksport i wybierz **MD**, aby zapisać ją jako plik `.md`, albo **Spec bundle**, aby zapisać plik `.spec.json`, który zawiera też wartości jej tokenów i obrazy jej instancji, a [`@opencanvas/comark`](https://www.npmjs.com/package/@opencanvas/comark) wyświetla go na stronie zbudowanej z VitePress, Nuxt Content albo Vue.
 
 Bloki skopiowane ze Spec w Figmie wklejają się na płótno jako specyfikacja z ich Markdown, a specyfikacja skopiowana przez **Kopiuj jako Markdown** wkleja się do Spec w Figmie jako jej bloki.
 

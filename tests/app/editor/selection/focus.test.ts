@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { firstPageId, makeSceneGraph } from '@opencanvas/test-support/scene'
 
 import {
   findNodesByName,

@@ -1,11 +1,11 @@
-//! OpenPencil's editor window drawn with Rune.
+//! Open Canvas's editor window drawn with Rune.
 //!
 //! ```sh
-//! open-pencil-native-rune [design.fig]
+//! opencanvas-native-rune [design.fig]
 //! ```
 //!
 //! Fonts a document names that are not installed come from Google Fonts, unless
-//! `OPENPENCIL_ONLINE_FONTS` is `off`.
+//! `OPENCANVAS_ONLINE_FONTS` is `off`.
 
 mod editor;
 mod raster;
@@ -22,7 +22,7 @@ const APP_ID: &str = "io.github.dalfiannur.open-canvas-native";
 
 /// Lets the editor fetch missing fonts, from the cache alone where downloads are turned off.
 fn fetch_fonts(editor: &mut Editor, waker: Waker) {
-    let download = !std::env::var("OPENPENCIL_ONLINE_FONTS")
+    let download = !std::env::var("OPENCANVAS_ONLINE_FONTS")
         .is_ok_and(|value| matches!(value.as_str(), "off" | "0" | "false"));
     let cache = AppDirs::new(APP_ID).map(|folders| folders.cache().join("fonts"));
     editor.connect(cache, download, waker);
@@ -37,7 +37,7 @@ fn app(path: Option<PathBuf>) -> App<Editor> {
         setup: (!cfg!(test)).then_some(fetch_fonts as fn(&mut Editor, Waker)),
         poll: Some(Editor::poll),
         ..AppSpec::new(
-            "OpenPencil",
+            "Open Canvas",
             WINDOW,
             || Editor::new(None, WINDOW),
             editor::view,

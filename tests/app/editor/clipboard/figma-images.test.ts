@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { resolveFigmaClipboardImages } from '@/app/editor/clipboard/figma-images'
 async function sha1Hex(bytes: Uint8Array) {

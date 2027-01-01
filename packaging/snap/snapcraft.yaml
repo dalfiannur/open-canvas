@@ -20,8 +20,8 @@ apps:
     environment:
       # The Snap Store delivers updates, and the sandbox cannot start host programs
       # (desktop/src/capabilities.rs).
-      OPENPENCIL_SELF_UPDATE: '0'
-      OPENPENCIL_HOST_PROCESSES: '0'
+      OPENCANVAS_SELF_UPDATE: '0'
+      OPENCANVAS_HOST_PROCESSES: '0'
     plugs:
       - home
       - network

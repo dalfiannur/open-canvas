@@ -4,7 +4,7 @@
 
 use std::{borrow::Cow, cell::Cell, ops::Range, sync::LazyLock};
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::Layer,
     paint::{Fill, Rgba},
     text::{Align, LineHeight, Segment, Style, Text, Truncation, VerticalAlign},

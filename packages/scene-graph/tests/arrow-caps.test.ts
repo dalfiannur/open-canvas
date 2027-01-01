@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Stroke, type VectorNetwork } from '@open-pencil/scene-graph'
+import { SceneGraph, type Stroke, type VectorNetwork } from '@opencanvas/scene-graph'
 import {
   arrowCapOverflow,
   arrowLinesSegments,
@@ -12,10 +12,10 @@ import {
   lineStrokeEnds,
   triangleCapPoints,
   trimArrowShafts
-} from '@open-pencil/scene-graph/arrow-caps'
-import type { ArrowEndpoint } from '@open-pencil/scene-graph/arrow-caps'
-import { strokeOverflow } from '@open-pencil/scene-graph/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/arrow-caps'
+import type { ArrowEndpoint } from '@opencanvas/scene-graph/arrow-caps'
+import { strokeOverflow } from '@opencanvas/scene-graph/geometry'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 // From Figma 126 stroke geometry: a 300 px line with a 6 px stroke runs its stroke along y = -3,
 // over the whole line without a cap or with an equilateral arrow, and from 3 to 297 under the

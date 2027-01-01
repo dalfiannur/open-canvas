@@ -1,8 +1,8 @@
 import { describe, expect, mock, test } from 'bun:test'
 
-import { ACP_AGENTS, type ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS, type ACPAgentDef } from '@opencanvas/core/constants'
+import { createDeferred } from '@opencanvas/std/async'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { AgentAuthCheck } from '@/app/ai/agents/acp/auth/session'
 import type { AgentAuthStatus } from '@/app/ai/agents/acp/auth/status'

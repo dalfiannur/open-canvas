@@ -1,15 +1,15 @@
 ---
-title: OpenPencil a Lunacy
-description: Czym różnią się OpenPencil i Lunacy, dwa darmowe edytory projektów na komputer otwierające pliki Figma, pod względem licencji, zapisu z powrotem do Figmy, AI i automatyzacji oraz własnego hostingu.
+title: Open Canvas a Lunacy
+description: Czym różnią się Open Canvas i Lunacy, dwa darmowe edytory projektów na komputer otwierające pliki Figma, pod względem licencji, zapisu z powrotem do Figmy, AI i automatyzacji oraz własnego hostingu.
 ---
 
-# OpenPencil a Lunacy
+# Open Canvas a Lunacy
 
-[Lunacy](https://icons8.com/lunacy) od Icons8 i OpenPencil to darmowe edytory projektów z natywnymi aplikacjami na macOS, Windows i Linux; oba otwierają pliki Figma `.fig`. Różnią się tym, kto kontroluje oprogramowanie i dokąd trafia Twoja praca później. Porównanie dotyczy wersji Lunacy 14 i OpenPencil 0.17.
+[Lunacy](https://icons8.com/lunacy) od Icons8 i Open Canvas to darmowe edytory projektów z natywnymi aplikacjami na macOS, Windows i Linux; oba otwierają pliki Figma `.fig`. Różnią się tym, kto kontroluje oprogramowanie i dokąd trafia Twoja praca później. Porównanie dotyczy wersji Lunacy 14 i Open Canvas 0.17.
 
 ## W skrócie
 
-|                        | OpenPencil                                                                                            | Lunacy                                                                          |
+|                        | Open Canvas                                                                                            | Lunacy                                                                          |
 | ---------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Licencja               | Otwarty kod, MIT                                                                                      | Zamknięte oprogramowanie darmowe                                                |
 | Cena                   | Za darmo                                                                                              | Za darmo; płatne plany za funkcje chmurowe i zespołowe oraz grafiki bez atrybucji |
@@ -28,22 +28,22 @@ description: Czym różnią się OpenPencil i Lunacy, dwa darmowe edytory projek
 
 ## Praca z plikami Figma
 
-Lunacy otwiera pliki `.fig` i zapisuje we własnym formacie `.free` albo jako pliki Sketch, więc projekt, który trafił z Figmy do Lunacy, nie może wrócić jako `.fig`; drogą powrotną jest plik Sketch, który Figma importuje, stosując własną konwersję. OpenPencil sam zapisuje `.fig`: możesz otworzyć plik od kolegi pracującego w Figmie, zmienić go i odesłać, a także kopiować i wklejać warstwy między obiema aplikacjami w dowolnym kierunku. Złożone pliki mogą po ponownym otwarciu w Figmie wyglądać inaczej, więc zachowaj oryginał, dopóki nie sprawdzisz wyniku; zobacz [Zgodność z Figmą](/pl/reference/figma-compatibility).
+Lunacy otwiera pliki `.fig` i zapisuje we własnym formacie `.free` albo jako pliki Sketch, więc projekt, który trafił z Figmy do Lunacy, nie może wrócić jako `.fig`; drogą powrotną jest plik Sketch, który Figma importuje, stosując własną konwersję. Open Canvas sam zapisuje `.fig`: możesz otworzyć plik od kolegi pracującego w Figmie, zmienić go i odesłać, a także kopiować i wklejać warstwy między obiema aplikacjami w dowolnym kierunku. Złożone pliki mogą po ponownym otwarciu w Figmie wyglądać inaczej, więc zachowaj oryginał, dopóki nie sprawdzisz wyniku; zobacz [Zgodność z Figmą](/pl/reference/figma-compatibility).
 
 ## Otwarty kod i hosting
 
-Lunacy jest darmowy, ale ma zamknięty kod, a uruchomienie jego prywatnej chmury na własnych serwerach wymaga płatnej licencji. Kod OpenPencil jest otwarty, a dokumenty pozostają na Twoim urządzeniu albo we własnym [zasobniku danych](/user-guide/cloud-storage).
+Lunacy jest darmowy, ale ma zamknięty kod, a uruchomienie jego prywatnej chmury na własnych serwerach wymaga płatnej licencji. Kod Open Canvas jest otwarty, a dokumenty pozostają na Twoim urządzeniu albo we własnym [zasobniku danych](/user-guide/cloud-storage).
 
 ## AI i automatyzacja
 
-Czat AI w Lunacy działa w usłudze Icons8 i nie wymaga klucza API. [Asystent AI](/pl/user-guide/ai-chat) OpenPencil korzysta z Twojego klucza dostawcy, a ponad 100 narzędzi jest dostępnych dla agentów programistycznych przez [serwer MCP](/developers/mcp-server). [CLI](/pl/developers/cli/inspecting) analizuje, sprawdza i eksportuje dokumenty bez otwierania edytora, a [`eval`](/pl/developers/cli/scripting) uruchamia skrypty napisane pod Figma Plugin API.
+Czat AI w Lunacy działa w usłudze Icons8 i nie wymaga klucza API. [Asystent AI](/pl/user-guide/ai-chat) Open Canvas korzysta z Twojego klucza dostawcy, a ponad 100 narzędzi jest dostępnych dla agentów programistycznych przez [serwer MCP](/developers/mcp-server). [CLI](/pl/developers/cli/inspecting) analizuje, sprawdza i eksportuje dokumenty bez otwierania edytora, a [`eval`](/pl/developers/cli/scripting) uruchamia skrypty napisane pod Figma Plugin API.
 
 ## Gdzie Lunacy ma przewagę
 
-- **Prototypowanie.** Lunacy ma przepływy, smart animate i animacje sprężynowe; OpenPencil nie ma jeszcze przepływów prototypu.
+- **Prototypowanie.** Lunacy ma przepływy, smart animate i animacje sprężynowe; Open Canvas nie ma jeszcze przepływów prototypu.
 - **Wbudowane grafiki.** Lunacy zawiera ikony, zdjęcia, ilustracje i zestawy UI od Icons8.
 - **Dojrzałość.** Lunacy jest rozwijany od lat i doszedł do wersji 14.
 
 ## Co wybrać
 
-Wybierz OpenPencil, jeśli musisz dalej wymieniać pliki `.fig` z użytkownikami Figmy, chcesz oprogramowania i hostingu pod własną kontrolą albo chcesz, aby agenci programistyczni i skrypty pracowali nad Twoimi projektami. Wybierz Lunacy, jeśli chcesz prototypowania i dużej wbudowanej biblioteki grafik w darmowej aplikacji.
+Wybierz Open Canvas, jeśli musisz dalej wymieniać pliki `.fig` z użytkownikami Figmy, chcesz oprogramowania i hostingu pod własną kontrolą albo chcesz, aby agenci programistyczni i skrypty pracowali nad Twoimi projektami. Wybierz Lunacy, jeśli chcesz prototypowania i dużej wbudowanej biblioteki grafik w darmowej aplikacji.

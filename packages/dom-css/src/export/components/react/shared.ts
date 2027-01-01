@@ -1,4 +1,4 @@
-import { es, jsx } from '@open-pencil/emit'
+import { es, jsx } from '@opencanvas/emit'
 
 import type { LottiePlayer } from '../lottie'
 import type { ComponentModel, GeneratedKind } from '../model'

@@ -4,7 +4,7 @@ interface LibraryPreferences {
   priorities: Record<string, number>
 }
 
-const preferences = useLocalStorage<LibraryPreferences>('open-pencil:library-preferences', {
+const preferences = useLocalStorage<LibraryPreferences>('opencanvas:library-preferences', {
   priorities: {}
 })
 

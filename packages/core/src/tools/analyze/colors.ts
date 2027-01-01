@@ -2,9 +2,9 @@ import { orderBy } from 'es-toolkit/array'
 import { sumBy } from 'es-toolkit/math'
 import * as v from 'valibot'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { colorDistance, colorToHex } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Effect } from '@opencanvas/scene-graph'
+import { colorDistance, colorToHex } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { graphOf } from '#core/figma-api/graph'
 import { toolNumber, defineTool } from '#core/tools/schema'

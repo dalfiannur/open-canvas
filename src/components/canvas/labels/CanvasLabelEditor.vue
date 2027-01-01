@@ -12,9 +12,9 @@ import {
   SECTION_TITLE_HEIGHT,
   SECTION_TITLE_PADDING_X,
   SECTION_TITLE_RADIUS
-} from '@open-pencil/core/constants'
-import type { CanvasLabelEdit } from '@open-pencil/vue/canvas/labels'
-import { useColorCSS } from '@open-pencil/vue/controls/color-model'
+} from '@opencanvas/core/constants'
+import type { CanvasLabelEdit } from '@opencanvas/vue/canvas/labels'
+import { useColorCSS } from '@opencanvas/vue/controls/color-model'
 
 import type { CanvasLabelPresentation } from '@/components/canvas/labels/presentation'
 import InlineLabelEditor, {

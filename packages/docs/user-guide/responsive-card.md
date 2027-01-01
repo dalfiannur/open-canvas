@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Build a Responsive Card
-description: "A first project in OpenPencil, step by step: a product card whose text wraps and whose height follows its content at any width."
+description: "A first project in Open Canvas, step by step: a product card whose text wraps and whose height follows its content at any width."
 ---
 
 # Build a Responsive Card

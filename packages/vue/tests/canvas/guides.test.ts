@@ -2,10 +2,10 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { effectScope, ref, shallowReactive } from 'vue'
 
-import { createDefaultEditorState, createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { createDefaultEditorState, createEditor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { createGuideInput, selectedTopLevelGuideFrameId } from '#vue/canvas/guides/input'
 import type { DragState } from '#vue/shared/input/types'

@@ -7,13 +7,13 @@ import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 import IconChevronLeft from '~icons/lucide/chevron-left'
 import IconChevronRight from '~icons/lucide/chevron-right'
 
-import type { EditorToolDef, Tool } from '@open-pencil/core'
+import type { EditorToolDef, Tool } from '@opencanvas/core'
 import {
   getToolbarToolSelection,
   ToolbarItem,
   useToolbarState
-} from '@open-pencil/vue/primitives/Toolbar'
-import { toolbarToolTestId } from '@open-pencil/vue/testing'
+} from '@opencanvas/vue/primitives/Toolbar'
+import { toolbarToolTestId } from '@opencanvas/vue/testing'
 
 import { phoneToolOrder, toolbarPages } from '@/app/editor/toolbar/pages'
 import { animationsEnabled } from '@/app/shell/motion'

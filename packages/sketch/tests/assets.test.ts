@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 import {
   color,
   fill,
@@ -14,7 +14,7 @@ import {
   swatch,
   text,
   textStyle
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

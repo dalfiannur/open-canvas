@@ -9,7 +9,7 @@ export default { title: 'shadcn/Slider', args: { disabled: false } }
 /** A slider at half its range, in every state, which behaves as Radix's. */
 export const Variants = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       states: STATES,
       behaviour: { numbers: { value: { default: 50 } }, states: 'State' },
       reka: 'Slider',

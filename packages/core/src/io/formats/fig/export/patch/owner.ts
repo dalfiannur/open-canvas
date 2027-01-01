@@ -1,7 +1,7 @@
-import { generatedFrameCodec } from '@open-pencil/fig/node-change'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
+import { generatedFrameCodec } from '@opencanvas/fig/node-change'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { isGeneratedFrame } from '@opencanvas/scene-graph/generated'
+import { ownsSlotContent } from '@opencanvas/scene-graph/slots'
 
 /**
  * The layer whose record holds a layer: itself, or the outermost instance or generated frame with

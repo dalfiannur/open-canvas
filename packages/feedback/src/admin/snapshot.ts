@@ -12,7 +12,7 @@ import { type CalendarDate, minDate, parseDate, toZoned } from '@internationaliz
 import { countBy, groupBy, maxBy, omit, partition, sumBy } from 'es-toolkit'
 import type { Kysely } from 'kysely'
 
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import { installs } from './installs'
 import { npmDownloads } from './npm'

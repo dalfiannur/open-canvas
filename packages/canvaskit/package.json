@@ -1,11 +1,11 @@
 {
-  "name": "@open-pencil/canvaskit",
+  "name": "@opencanvas/canvaskit",
   "version": "0.19.0-beta.1",
-  "description": "CanvasKit (Skia in WebAssembly) as OpenPencil builds it: CanvasKit 0.41.1's full build with Skia's PDF backend",
+  "description": "CanvasKit (Skia in WebAssembly) as Open Canvas builds it: CanvasKit 0.41.1's full build with Skia's PDF backend",
   "license": "BSD-3-Clause",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/open-pencil/open-pencil.git",
+    "url": "git+https://github.com/dalfiannur/open-canvas.git",
     "directory": "packages/canvaskit"
   },
   "files": [
@@ -35,6 +35,6 @@
     "@webgpu/types": "0.1.21"
   },
   "devDependencies": {
-    "@open-pencil/fork-releases-tools": "workspace:*"
+    "@opencanvas/fork-releases-tools": "workspace:*"
   }
 }

@@ -1,8 +1,8 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { instanceOverrideFields, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { styleDetachmentChanges } from '@open-pencil/scene-graph/shared-styles'
-import { strokeLineChanges } from '@open-pencil/scene-graph/strokes'
-import { regionFillChanges } from '@open-pencil/scene-graph/vector-network'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { instanceOverrideFields, recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { styleDetachmentChanges } from '@opencanvas/scene-graph/shared-styles'
+import { strokeLineChanges } from '@opencanvas/scene-graph/strokes'
+import { regionFillChanges } from '@opencanvas/scene-graph/vector-network'
 
 import {
   applyBoundVisibilityEdit,

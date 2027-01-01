@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { byTestId } from '#tests/helpers/components/chat/panel'
 import { settleFully } from '#tests/helpers/components/interact'

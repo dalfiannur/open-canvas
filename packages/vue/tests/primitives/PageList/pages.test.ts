@@ -2,8 +2,8 @@ import { afterEach, expect, test } from 'bun:test'
 
 import { effectScope, shallowReactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { usePageListPages } from '#vue/primitives/PageList/pages'
 

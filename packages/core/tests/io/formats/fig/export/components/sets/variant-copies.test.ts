@@ -20,16 +20,16 @@ import {
   type FigmaComponentNode,
   type FigmaComponentSetNode,
   type FigmaInstanceNode
-} from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
-import { createSlotProperty } from '@open-pencil/scene-graph/slots'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/figma-api'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { symbolOverridesOf } from '@opencanvas/fig/instance-overrides'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createComponentPropertyId } from '@opencanvas/scene-graph/components'
+import { createSlotProperty } from '@opencanvas/scene-graph/slots'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { releaseFigPopulationWorker } from '#core/kiwi/fig/population/client'
 import { releaseFigArchive } from '#core/kiwi/fig/session/archive/access'

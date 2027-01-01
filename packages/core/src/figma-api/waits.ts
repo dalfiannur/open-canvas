@@ -1,4 +1,4 @@
-import { untilAborted } from '@open-pencil/std/timing'
+import { untilAborted } from '@opencanvas/std/timing'
 
 import { graphOf } from './graph'
 

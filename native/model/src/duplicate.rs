@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use open_pencil_fig::index::RecordFlags;
+use opencanvas_fig::index::RecordFlags;
 
 use crate::{
     document::{Document, Layer, Page, read_layers},

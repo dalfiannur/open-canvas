@@ -1,6 +1,6 @@
 import { isEmptyObject } from 'es-toolkit'
 
-import type { DesignElement } from '@open-pencil/dom-css'
+import type { DesignElement } from '@opencanvas/dom-css'
 
 /** The SVG paint properties, with the computed values they start from (SVG 2 §13). */
 export const INITIAL_PAINT: Readonly<Record<string, string>> = {

@@ -8,11 +8,11 @@ import {
   variantRecords
 } from '#core-tests/helpers/fig/component-sets'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { heavy } from '@open-pencil/test-support/heavy'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { heavy } from '@opencanvas/test-support/heavy'
+import { readFixtureArrayBuffer } from '@opencanvas/test-support/paths'
 
 import { releaseFigPopulationWorker } from '#core/kiwi/fig/population/client'
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 
-import { htmlToSceneGraph } from '@open-pencil/dom-css'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
+import { htmlToSceneGraph } from '@opencanvas/dom-css'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { layoutSizing } from '@opencanvas/scene-graph/layout'
 
 import { engineRuntime } from '../helpers/engine'
 

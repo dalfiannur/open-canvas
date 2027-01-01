@@ -44,7 +44,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     clipboard::Clip,
     create::NewLayer,
     document::{Document, Layer, Page},

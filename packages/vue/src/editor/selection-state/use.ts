@@ -1,13 +1,13 @@
 import { computed } from 'vue'
 
-import { takesSkew } from '@open-pencil/core/geometry'
-import { readIcon } from '@open-pencil/scene-graph/icons'
+import { takesSkew } from '@opencanvas/core/geometry'
+import { readIcon } from '@opencanvas/scene-graph/icons'
 import {
   canCreateSlot as canBecomeSlot,
   slotOwner,
   slotPropertyId
-} from '@open-pencil/scene-graph/slots'
-import { canBeDocumentThumbnail } from '@open-pencil/scene-graph/thumbnail'
+} from '@opencanvas/scene-graph/slots'
+import { canBeDocumentThumbnail } from '@opencanvas/scene-graph/thumbnail'
 
 import { useEditor } from '#vue/editor/context'
 import { useSelectedNodeState } from '#vue/editor/selection-state/nodes'

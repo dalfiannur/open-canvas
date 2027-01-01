@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
+import type { ShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
 
 type RGB = readonly [number, number, number]
 
@@ -26,7 +26,7 @@ export function shapeWithTextDriver(page: () => Page) {
   return {
     place(shapes: readonly ShapeWithTextSetup[]) {
       return page().evaluate((setups) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const solid = ([r, g, b]: readonly [number, number, number]) => ({
           type: 'SOLID' as const,

@@ -5,7 +5,7 @@ import {
   sceneNodesToTailwindJSXWithLayers
 } from '#dom-css/export/tailwind-jsx'
 
-import { makeSceneGraph, firstPageId } from '@open-pencil/test-support/scene'
+import { makeSceneGraph, firstPageId } from '@opencanvas/test-support/scene'
 
 /** `data-name` of each opening tag, in the order the tags open. */
 function openingTagNames(code: string): Array<string | null> {

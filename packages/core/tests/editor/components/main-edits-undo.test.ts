@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const TEAL = { r: 0.05, g: 0.55, b: 0.5, a: 1 }
 

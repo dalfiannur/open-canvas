@@ -8,9 +8,9 @@ import type {
   SceneGraph,
   SceneNode,
   TextLength
-} from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
+} from '@opencanvas/scene-graph'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import { isDrawnPaint } from '@opencanvas/scene-graph/paints'
 import {
   hasTextList,
   LIST_CHECKBOX_SIZE,
@@ -24,8 +24,8 @@ import {
   textParagraphRanges,
   type TextListItem,
   type TextParagraphRange
-} from '@open-pencil/scene-graph/text'
-import { resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+} from '@opencanvas/scene-graph/text'
+import { resolveNodeTextDirection } from '@opencanvas/scene-graph/text/direction'
 
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import {

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { percentLength, pixelLength } from '@open-pencil/scene-graph/text'
-import { getNodeOrThrow, childIdAt } from '@open-pencil/test-support/assert'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { percentLength, pixelLength } from '@opencanvas/scene-graph/text'
+import { getNodeOrThrow, childIdAt } from '@opencanvas/test-support/assert'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 describe('text props round-trip', () => {
   it('a text without a name is named by its text, and export leaves the name to it', async () => {
     const g = makeSceneGraph()

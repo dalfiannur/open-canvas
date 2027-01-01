@@ -1,9 +1,9 @@
 import { computed, inject, provide, proxyRefs } from 'vue'
 import type { InjectionKey, ShallowUnwrapRef } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useColorModel, type OkHCLControls } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { useColorModel, type OkHCLControls } from '@opencanvas/vue/controls/color-model'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 interface ColorPanelProps {
   color: Color

@@ -1,8 +1,8 @@
 import { once, pick, uniq } from 'es-toolkit'
 
-import { generatedFrameOwner } from '@open-pencil/scene-graph/generated'
-import { resolveNodeLayoutDirection } from '@open-pencil/scene-graph/text/direction'
-import { computeLayout as computeBoxes, type LayoutNode } from '@open-pencil/taffy'
+import { generatedFrameOwner } from '@opencanvas/scene-graph/generated'
+import { resolveNodeLayoutDirection } from '@opencanvas/scene-graph/text/direction'
+import { computeLayout as computeBoxes, type LayoutNode } from '@opencanvas/taffy'
 
 import {
   applyComputedLayout,
@@ -48,14 +48,14 @@ export {
   type TextBaselineMeasurer,
   type TextMeasurer
 } from './layout/text/measurement'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { connectorsAffectedBy, layoutConnector } from '@open-pencil/scene-graph/connectors'
-import { heldHugAxes, inLayoutFlow, layoutSizing } from '@open-pencil/scene-graph/layout'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { connectorsAffectedBy, layoutConnector } from '@opencanvas/scene-graph/connectors'
+import { heldHugAxes, inLayoutFlow, layoutSizing } from '@opencanvas/scene-graph/layout'
 import {
   createSceneMutationImpact,
   recordSceneMutations
-} from '@open-pencil/scene-graph/mutation-impact'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/mutation-impact'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 import {
   alignCappedFill,

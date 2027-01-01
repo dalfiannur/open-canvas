@@ -26,7 +26,7 @@ test.beforeEach(async () => {
 // A click above a variant selects nothing: tests/app/canvas/labels.test.ts.
 test('variants in a component set go unnamed', async () => {
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const graph = store.graph
     const pageId = graph.getPages()[0].id

@@ -1,6 +1,6 @@
 import type { McpServer, SessionUpdate } from '@agentclientprotocol/sdk/unstable'
 
-import { OPEN_PENCIL_MCP_SERVER, type ACPAgentDef } from '@open-pencil/core/constants'
+import { OPEN_CANVAS_MCP_SERVER, type ACPAgentDef } from '@opencanvas/core/constants'
 
 import { buildACPMCPServers } from '@/app/integrations/mcp'
 import { linkChatAgent } from '@/app/integrations/mcp/link'
@@ -43,7 +43,7 @@ export async function linkOwnTools(
     noteUpdate(update) {
       if (update.sessionUpdate !== 'tool_call' || update.status !== 'failed') return
       const text = textFromContent(update.content ?? undefined)
-      if (text?.includes(OPEN_PENCIL_MCP_SERVER)) failures.push(text)
+      if (text?.includes(OPEN_CANVAS_MCP_SERVER)) failures.push(text)
     },
     async outcome() {
       const connected = await link.connected()

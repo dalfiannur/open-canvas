@@ -1,14 +1,14 @@
-import { getNodeEditCapability, resolveEditorProfile, type Editor } from '@open-pencil/core'
-import { LAYER_HIT_PAD } from '@open-pencil/core/constants'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { getNodeEditCapability, resolveEditorProfile, type Editor } from '@opencanvas/core'
+import { LAYER_HIT_PAD } from '@opencanvas/core/constants'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   embedsLayer,
   generatedFrameKind,
   generatedFrameOwner,
   generatedFrameText,
   isGeneratedFrame
-} from '@open-pencil/scene-graph/generated'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/generated'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import type { CanvasLabelKind } from '#vue/canvas/labels/edit'
 import { canvasToLocalPoint } from '#vue/shared/input/geometry'

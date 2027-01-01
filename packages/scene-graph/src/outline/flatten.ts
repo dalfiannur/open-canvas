@@ -1,4 +1,4 @@
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { cubicPoint } from '../cubic'
 import { GeometryCommand, readGeometryBlob } from '../geometry'

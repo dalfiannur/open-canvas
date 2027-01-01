@@ -1,10 +1,6 @@
-import {
-  FigmaAPI,
-  MAX_IMAGE_FETCH_BYTES,
-  type FigmaViewportHost
-} from '@open-pencil/core/figma-api'
-import { screenCenterInWorld, screenToWorld } from '@open-pencil/core/geometry'
-import { createCanvasKitRasterCodec } from '@open-pencil/core/io/formats/raster'
+import { FigmaAPI, MAX_IMAGE_FETCH_BYTES, type FigmaViewportHost } from '@opencanvas/core/figma-api'
+import { screenCenterInWorld, screenToWorld } from '@opencanvas/core/geometry'
+import { createCanvasKitRasterCodec } from '@opencanvas/core/io/formats/raster'
 
 import { renderAutomationImage } from '@/app/automation/bridge/export-handlers'
 import type { EditorStore } from '@/app/editor/active-store'

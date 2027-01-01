@@ -9,10 +9,10 @@ import {
   parsePenDocument,
   type PenDocument,
   type PenNode
-} from '@open-pencil/pen'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/pen'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { parseDocument } from './helpers/document'
 

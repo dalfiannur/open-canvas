@@ -1,4 +1,4 @@
-import type { Image } from '@open-pencil/canvaskit'
+import type { Image } from '@opencanvas/canvaskit'
 
 import { skColorSpace } from '#core/canvas/renderer/colors'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

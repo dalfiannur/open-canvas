@@ -1,12 +1,12 @@
 import { uniq } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { connectorsAffectedBy, layoutConnector } from '@open-pencil/scene-graph/connectors'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { connectorsAffectedBy, layoutConnector } from '@opencanvas/scene-graph/connectors'
 import {
   collectSceneMutation,
   mutationLayoutScopeIds,
   type SceneMutationImpact
-} from '@open-pencil/scene-graph/mutation-impact'
+} from '@opencanvas/scene-graph/mutation-impact'
 
 import { computeAllLayouts, computeLayoutsAround } from '#core/layout'
 

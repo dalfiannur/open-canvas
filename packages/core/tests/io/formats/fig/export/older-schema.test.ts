@@ -4,12 +4,12 @@ import { open } from '#core-tests/helpers/fig/archive'
 import { layerNamed } from '#core-tests/helpers/fig/patch'
 import { deflateSync, inflateSync, unzipSync, zipSync } from 'fflate'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { getSchemaBytes, initCodec } from '@open-pencil/kiwi/fig/codec'
-import { buildFigKiwi, parseFigKiwiChunks } from '@open-pencil/kiwi/fig/container'
-import { decodeBinarySchema, encodeBinarySchema } from '@open-pencil/kiwi/schema-runtime'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { getSchemaBytes, initCodec } from '@opencanvas/kiwi/fig/codec'
+import { buildFigKiwi, parseFigKiwiChunks } from '@opencanvas/kiwi/fig/container'
+import { decodeBinarySchema, encodeBinarySchema } from '@opencanvas/kiwi/schema-runtime'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { releaseFigArchive } from '#core/kiwi/fig/session/archive/access'
 

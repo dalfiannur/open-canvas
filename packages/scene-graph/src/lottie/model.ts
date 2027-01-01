@@ -4,7 +4,7 @@ import { mapValues } from 'es-toolkit'
 
 import { canonical } from '../icons/glyph'
 import { readPluginData, withPluginData } from '../plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import type { SceneNode, VectorNetwork } from '../types'
 import type { Lottie } from './schema'
 
@@ -15,13 +15,13 @@ interface LottieGraph {
 
 /** The Lottie animation a frame was imported from, or null when it is not one. */
 export function readLottie(node: SceneNode): Lottie | null {
-  const lottie = readPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.lottie)
+  const lottie = readPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.lottie)
   return lottie && !lottie.detached ? lottie : null
 }
 
 /** The node's plugin data with the Lottie mark set, or removed when null. */
 export function withLottie(node: SceneNode, lottie: Lottie | null): SceneNode['pluginData'] {
-  return withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.lottie, lottie ?? undefined)
+  return withPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.lottie, lottie ?? undefined)
 }
 
 /** The stored files a Lottie frame keeps: the file it was imported from. */

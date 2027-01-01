@@ -20,7 +20,7 @@ const GLYPHS_TOLERANCE = { maxDiffPixels: 100 }
 /** The text node's content and font state, as the edit and its undo leave them. */
 async function textState(page: Page, id: string) {
   return page.evaluate((nodeId) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const node = store?.graph.getNode(nodeId)
     return node?.type === 'TEXT'
       ? {
@@ -54,7 +54,7 @@ test('first edit replaces baked missing-font glyphs with visible live substituti
     '/packages/core/src/text/resolver/index.ts'
   )
   const textId = await resolverModule.evaluate(async ({ fontFaceDemand, fontResolver }) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store?.renderer) throw new Error('Open Canvas renderer not initialized')
     const pageId = store.state.currentPageId
     const node = store.graph.createNode('TEXT', pageId, {
@@ -88,7 +88,7 @@ test('first edit replaces baked missing-font glyphs with visible live substituti
   })
 
   await editor.page.waitForFunction((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const node = store?.graph.getNode(id)
     return node ? store?.renderer?.nodeFontReadiness(node) === 'substituted' : false
   }, textId)

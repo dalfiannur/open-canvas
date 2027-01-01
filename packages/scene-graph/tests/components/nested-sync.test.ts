@@ -1,12 +1,12 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
 import {
   assignmentOverrideField,
   deleteInstanceOverride,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances/overrides'
 
 test('outer sync preserves a nested edit without blocking sibling or other-field inheritance', () => {
   const graph = new SceneGraph()

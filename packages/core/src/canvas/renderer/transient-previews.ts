@@ -1,5 +1,5 @@
-import type { Canvas, SkPicture } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Canvas, SkPicture } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'
 

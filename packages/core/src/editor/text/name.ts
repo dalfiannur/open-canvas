@@ -1,10 +1,10 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   generatedFrameKind,
   generatedFrameOwner,
   generatedFrameText
-} from '@open-pencil/scene-graph/generated'
-import { defaultNodeName } from '@open-pencil/scene-graph/node-defaults'
+} from '@opencanvas/scene-graph/generated'
+import { defaultNodeName } from '@opencanvas/scene-graph/node-defaults'
 
 /**
  * Typing in the text a generated frame is named by, such as a sticky note's body or a shape's

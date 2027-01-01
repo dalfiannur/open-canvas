@@ -1,6 +1,6 @@
 import { computed, shallowRef, watch } from 'vue'
 
-import type { JoinCollabRoom } from '@open-pencil/collab'
+import type { JoinCollabRoom } from '@opencanvas/collab'
 
 import { generateRoomId } from '@/app/collab/awareness'
 import { isRoomId } from '@/app/collab/room/id'

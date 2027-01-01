@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 
-import type { DocumentFontFaceStatus } from '@open-pencil/core/text'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentFontFaceStatus } from '@opencanvas/core/text'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useDocumentFontStatus } from '@/app/editor/fonts/status'
 import type { AlertUI } from '@/components/ui/feedback/alert'

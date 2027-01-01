@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { listBindingsAfterEdit } from '@open-pencil/scene-graph/variables'
+import { listBindingsAfterEdit } from '@opencanvas/scene-graph/variables'
 
 const BOUND = {
   'fills/0/color': 'red',

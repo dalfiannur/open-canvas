@@ -2,7 +2,7 @@
 import { AlertDialogContent, AlertDialogOverlay, AlertDialogPortal, AlertDialogRoot } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
+import { useOverlayOpen } from '@opencanvas/vue/lifecycle/overlays'
 
 import { useDialogUI, type DialogUI, type DialogVariants } from '@/components/ui/dialog/ui'
 

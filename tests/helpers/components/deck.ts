@@ -1,7 +1,7 @@
 import { defineComponent, h } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

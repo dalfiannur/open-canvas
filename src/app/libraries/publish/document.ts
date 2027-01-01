@@ -13,13 +13,13 @@ import {
   type LibraryCatalog,
   type LibraryThumbnailRenderer,
   type PublishLibraryInput
-} from '@open-pencil/core/library'
-import type { PluginDataEntry, SourceLibraryPublication } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import type { PluginDataEntry, SourceLibraryPublication } from '@opencanvas/scene-graph'
 import {
   isPluginDataEntry,
-  OPEN_PENCIL_PLUGIN_DATA,
+  OPEN_CANVAS_PLUGIN_DATA,
   type PluginDataKey
-} from '@open-pencil/scene-graph/plugin-data'
+} from '@opencanvas/scene-graph/plugin-data'
 
 import { ownEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'
@@ -151,8 +151,8 @@ async function publicationInput(
 }
 
 const PUBLICATION_FIELDS: readonly PluginDataKey[] = [
-  OPEN_PENCIL_PLUGIN_DATA.publishedLibraryRevision,
-  OPEN_PENCIL_PLUGIN_DATA.sourceLibraryPublication
+  OPEN_CANVAS_PLUGIN_DATA.publishedLibraryRevision,
+  OPEN_CANVAS_PLUGIN_DATA.sourceLibraryPublication
 ]
 
 function isPublicationEntry(entry: PluginDataEntry): boolean {

@@ -3,7 +3,7 @@ import * as v from 'valibot'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
 import { fontManager } from '#core/text/font/manager'
 import { documentFontStatus, type DocumentFontStatus } from '#core/text/font/status'
 import { prepareGraphFonts } from '#core/text/prepare'
@@ -43,7 +43,7 @@ export const getFontStatus = defineTool({
     const status =
       scope === 'document'
         ? await allPagesFontStatus(figma)
-        : new OpenPencilAPI(figma).getFontStatus()
+        : new OpenCanvasAPI(figma).getFontStatus()
     if (!family) return status
     const query = family.toLowerCase()
     const matches = (face: { family: string }) => face.family.toLowerCase().includes(query)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useStickyNote } from '@open-pencil/vue/controls/sticky'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useStickyNote } from '@opencanvas/vue/controls/sticky'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import PanelSection from '@/components/ui/panel/PanelSection.vue'
 

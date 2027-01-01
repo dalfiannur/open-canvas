@@ -9,9 +9,9 @@ import {
 } from '#fig-tests/helpers/bindings/locked-ratio'
 import { materializeDocument } from '#fig/document/materialize'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { reconcileVariableBindingUpdates } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { reconcileVariableBindingUpdates } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function layer(sourceId: string, changes: NodeChange[]) {
   const { graph, sources } = materializeDocument(changes)

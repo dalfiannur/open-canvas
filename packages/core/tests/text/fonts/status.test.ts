@@ -7,8 +7,8 @@ import {
   FontManager,
   documentFontStatus,
   UnsupportedFontFormatError
-} from '@open-pencil/core/text'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/text'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
 
 function pageId(graph: SceneGraph): string {
   return graph.getPages()[0].id

@@ -9,8 +9,8 @@ import {
   type TextBindableField,
   type Variable,
   type VariableType
-} from '@open-pencil/scene-graph'
-import { STROKE_WEIGHT_SIDES } from '@open-pencil/scene-graph/strokes'
+} from '@opencanvas/scene-graph'
+import { STROKE_WEIGHT_SIDES } from '@opencanvas/scene-graph/strokes'
 import {
   effectBindableProperties,
   effectBindingField,
@@ -23,7 +23,7 @@ import {
   sidesApartChanges,
   type EffectBindingProperty,
   type SidedField
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import type { FigmaEffect, FigmaEffectBindings } from '#core/figma-api/effects'
 import type { FigmaPaint } from '#core/figma-api/paints'

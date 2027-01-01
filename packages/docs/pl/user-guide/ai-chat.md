@@ -104,14 +104,14 @@ Karta **Local MCP** ustawia narzędzia dla [agentów programistycznych i innych 
 
 ::: v-pre
 
-**Ustawienia → Prompty** zawierają to, co OpenPencil mówi AI:
+**Ustawienia → Prompty** zawierają to, co Open Canvas mówi AI:
 
-- **Agent projektowy**: twoje instrukcje dla czatu, dodawane po instrukcjach OpenPencil. **Zastąp instrukcje OpenPencil** używa zamiast nich twoich; bez instrukcji OpenPencil AI może słabo korzystać ze swoich narzędzi.
+- **Agent projektowy**: twoje instrukcje dla czatu, dodawane po instrukcjach Open Canvas. **Zastąp instrukcje Open Canvas** używa zamiast nich twoich; bez instrukcji Open Canvas AI może słabo korzystać ze swoich narzędzi.
 - **Recenzja**, **Tytuły czatów** i **Podsumowania kompaktowania**: prompty do tych zadań. To szablony [Knap](https://knap.md), w których `{{ focus }}` wstawia wartość. Edytor zaznacza błędy i pokazuje podgląd wyniku.
 
 :::
 
-**Przywróć domyślne** przywraca instrukcje OpenPencil.
+**Przywróć domyślne** przywraca instrukcje Open Canvas.
 
 ## Łączenie innych narzędzi {#external-mcp-connections}
 
@@ -121,4 +121,4 @@ Z modelem przez API czat pyta przed każdym wywołaniem narzędzi innego serwera
 
 ## Powiadomienia
 
-Gdy AI prosi o pozwolenie, a ty nie odpowiesz w ciągu kilku sekund, OpenPencil wysyła powiadomienie, więc w międzyczasie możesz pracować w innej aplikacji. **Ustawienia → Powiadomienia** mogą też powiadamiać cię o zakończeniu odpowiedzi. W przeglądarce najpierw kliknij tam **Zezwól na powiadomienia**.
+Gdy AI prosi o pozwolenie, a ty nie odpowiesz w ciągu kilku sekund, Open Canvas wysyła powiadomienie, więc w międzyczasie możesz pracować w innej aplikacji. **Ustawienia → Powiadomienia** mogą też powiadamiać cię o zakończeniu odpowiedzi. W przeglądarce najpierw kliknij tam **Zezwól na powiadomienia**.

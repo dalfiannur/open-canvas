@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { computeAllLayouts, setTextMeasurer } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createSticky, stickySublayers } from '@open-pencil/scene-graph/generated'
-import { lineHeightPixels } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { computeAllLayouts, setTextMeasurer } from '@opencanvas/core/layout'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createSticky, stickySublayers } from '@opencanvas/scene-graph/generated'
+import { lineHeightPixels } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 /** One line per line break, each as tall as the text's line height. */
 function measureLines(): void {

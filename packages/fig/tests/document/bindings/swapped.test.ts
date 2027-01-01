@@ -4,11 +4,11 @@ import { propertyBinding } from '#fig-tests/helpers/component-props'
 import { variableBinding } from '#fig-tests/helpers/swapped-layer'
 import type { SymbolData } from '#fig/instance-overrides/types'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { materializeDocument } from '@opencanvas/fig'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const MODE = guid(9)
 const COLLECTION = guid(3)

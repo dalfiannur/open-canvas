@@ -1,4 +1,4 @@
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 /** An open document as the app's `list_documents` reports it to MCP and the CLI. */
 export type AutomationDocumentSummary = {

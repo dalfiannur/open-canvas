@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const BLUR: Effect = {
   type: 'LAYER_BLUR',

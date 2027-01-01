@@ -1,7 +1,7 @@
 //! The handles of the selected layer's box: its corners and sides, dragged to resize it, with
 //! `Shift` to keep its proportions and `Alt` to keep its middle.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Affine, Layer},
     history::Property,
     layout::flow_of,

@@ -1,4 +1,4 @@
-import { createWasmModuleSource } from '@open-pencil/std/wasm'
+import { createWasmModuleSource } from '@opencanvas/std/wasm'
 
 import { DrawIO } from './module'
 
@@ -11,7 +11,7 @@ export type DrawIOLocator = () => string
 
 const source = createWasmModuleSource({
   file: 'drawio.wasm',
-  locate: () => import.meta.resolve('@open-pencil/drawio/wasm/drawio.wasm'),
+  locate: () => import.meta.resolve('@opencanvas/drawio/wasm/drawio.wasm'),
   build: 'bun run build in packages/drawio'
 })
 

@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { createAPI, solidFill } from '#core-tests/helpers/figma-api'
 
-import { FigmaAPI, type FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI, type FigmaNodeProxy } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 const red = { r: 1, g: 0, b: 0, a: 1 }
 const green = { r: 0, g: 1, b: 0, a: 1 }

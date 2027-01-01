@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 
-import { fontManager } from '@open-pencil/core/text'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { fontManager } from '@opencanvas/core/text'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 /**
  * Test preload: no web font provider is on, so no test waits on Google or Fontsource, whose
@@ -15,9 +15,9 @@ fontManager.setOnlineFontProviders({})
  * preload gets Core's source through the root tsconfig, so their tests hold a second
  * `fontManager`. It goes offline too, when Core has been built.
  */
-const builtText = Bun.resolveSync('@open-pencil/core/text', repoPath('packages/mcp'))
+const builtText = Bun.resolveSync('@opencanvas/core/text', repoPath('packages/mcp'))
 if (
-  builtText !== Bun.resolveSync('@open-pencil/core/text', import.meta.dir) &&
+  builtText !== Bun.resolveSync('@opencanvas/core/text', import.meta.dir) &&
   existsSync(builtText)
 ) {
   const built: { fontManager: typeof fontManager } = await import(builtText)
@@ -27,6 +27,6 @@ if (
 /**
  * Nor does the CLI read the machine's installed fonts, in the tests or the CLI they run, so a
  * document draws in the same fonts on every machine. A test that needs installed fonts names
- * its own folders in `OPENPENCIL_FONT_DIRS`.
+ * its own folders in `OPENCANVAS_FONT_DIRS`.
  */
-process.env.OPENPENCIL_FONT_DIRS = ''
+process.env.OPENCANVAS_FONT_DIRS = ''

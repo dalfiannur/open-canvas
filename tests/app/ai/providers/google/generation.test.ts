@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { toUint8Array } from 'js-base64'
 
-import { GenerationRefusedError } from '@open-pencil/core/tools'
+import { GenerationRefusedError } from '@opencanvas/core/tools'
 
 import { googleImageGenerator } from '@/app/ai/providers/google/generation'
 import type { ModelCredentialStore } from '@/app/ai/providers/types'

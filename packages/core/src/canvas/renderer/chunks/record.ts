@@ -1,7 +1,7 @@
-import type { Canvas, SkPicture } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+import type { Canvas, SkPicture } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
 
 import { recordWorldPicture, withWorldViewport } from '#core/canvas/renderer/picture'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

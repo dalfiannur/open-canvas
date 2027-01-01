@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances'
+import { createEditor } from '@opencanvas/core'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { hasInstanceOverride } from '@opencanvas/scene-graph/instances'
 
 function layerNamed(graph: SceneGraph, name: string) {
   const found = [...graph.getAllNodes()].find((node) => node.name === name)

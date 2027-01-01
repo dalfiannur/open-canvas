@@ -2,9 +2,9 @@
 
 ## Файлы Figma
 
-OpenPencil открывает и сохраняет `.fig` без предварительного преобразования. Импорт и экспорт используют бинарный кодек Kiwi из формата Figma: 194 определения схемы и около 390 полей для каждого объекта. Для сохранения нажмите <kbd>⌘</kbd><kbd>S</kbd>, для сохранения под новым именем — <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>.
+Open Canvas открывает и сохраняет `.fig` без предварительного преобразования. Импорт и экспорт используют бинарный кодек Kiwi из формата Figma: 194 определения схемы и около 390 полей для каждого объекта. Для сохранения нажмите <kbd>⌘</kbd><kbd>S</kbd>, для сохранения под новым именем — <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>.
 
-**Копирование между Figma и OpenPencil:** скопируйте объекты в одном редакторе и вставьте в другом. Сохраняются заливки, обводки, автоматическая компоновка, текст, эффекты, радиусы углов и векторные сети. Обмен работает в обе стороны.
+**Копирование между Figma и Open Canvas:** скопируйте объекты в одном редакторе и вставьте в другом. Сохраняются заливки, обводки, автоматическая компоновка, текст, эффекты, радиусы углов и векторные сети. Обмен работает в обе стороны.
 
 ## Рисование и редактирование
 
@@ -33,7 +33,7 @@ OpenPencil открывает и сохраняет `.fig` без предвар
 
 ## Отрисовка
 
-OpenPencil использует Skia через CanvasKit WASM — тот же графический движок, что и Figma:
+Open Canvas использует Skia через CanvasKit WASM — тот же графический движок, что и Figma:
 
 - линейные, радиальные, угловые и ромбические градиенты;
 - заливки изображениями с разными режимами масштабирования и коррекцией (экспозиция, контраст, насыщенность, температура, оттенок, света, тени);
@@ -65,7 +65,7 @@ OpenPencil использует Skia через CanvasKit WASM — тот же �
 - **Копировать как:** текст, SVG, PNG или JSX через контекстное меню.
 
 ```sh
-openpencil export design.fig -f jsx --style tailwind
+opencanvas export design.fig -f jsx --style tailwind
 ```
 
 ## Чат с ИИ
@@ -81,7 +81,7 @@ openpencil export design.fig -f jsx --style tailwind
 Claude Code, Cursor, Windsurf и другие клиенты MCP подключаются к запущенному приложению, чтобы читать и изменять открытый документ. Доступно более 100 инструментов и два транспорта: stdio и HTTP. Для работы с файлами `.fig` без приложения есть [CLI](/ru/developers/cli/inspecting).
 
 ```sh
-npm install -g @open-pencil/mcp
+npm install -g @opencanvas/mcp
 ```
 
 Полный список находится в [справочнике инструментов MCP](/developers/mcp-server).
@@ -89,17 +89,17 @@ npm install -g @open-pencil/mcp
 ## CLI
 
 ```sh
-openpencil tree design.fig              # Дерево объектов
-openpencil find design.fig --type TEXT  # Поиск
-openpencil export design.fig -f png     # Экспорт
-openpencil analyze colors design.fig    # Анализ цветов
-openpencil analyze clusters design.fig  # Повторяющиеся структуры
-openpencil eval design.fig -c "..."     # Figma Plugin API
+opencanvas tree design.fig              # Дерево объектов
+opencanvas find design.fig --type TEXT  # Поиск
+opencanvas export design.fig -f png     # Экспорт
+opencanvas analyze colors design.fig    # Анализ цветов
+opencanvas analyze clusters design.fig  # Повторяющиеся структуры
+opencanvas eval design.fig -c "..."     # Figma Plugin API
 ```
 
 Если настольное приложение запущено, файл можно не указывать: CLI подключится по RPC к открытому документу.
 
-Все команды поддерживают `--json`. Установка: `npm install -g @open-pencil/cli` или `bun add -g @open-pencil/cli`.
+Все команды поддерживают `--json`. Установка: `npm install -g @opencanvas/cli` или `bun add -g @opencanvas/cli`.
 
 ## Совместная работа
 
@@ -116,10 +116,6 @@ openpencil eval design.fig -c "..."     # Figma Plugin API
 
 **Настольное приложение:** Tauri v2, установщики около 20 МБ (AppImage для Linux включает больше и весит больше), версии для macOS, Windows и Linux, системные меню, работа без сети и автосохранение.
 
-```sh
-brew install --cask openpencil
-```
-
 ## Резервная загрузка Google Fonts
 
-Если нужного шрифта нет на компьютере, OpenPencil автоматически загружает его из Google Fonts. При открытии `.fig` с незнакомыми шрифтами вручную устанавливать их не нужно.
+Если нужного шрифта нет на компьютере, Open Canvas автоматически загружает его из Google Fonts. При открытии `.fig` с незнакомыми шрифтами вручную устанавливать их не нужно.

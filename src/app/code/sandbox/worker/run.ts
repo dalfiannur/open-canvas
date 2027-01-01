@@ -1,4 +1,4 @@
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import type { SandboxRunRequest, SandboxRunResult } from '@/app/code/sandbox/schema'
 import type { DesignJSXHelperDescriptor } from '@/app/code/sandbox/types'
@@ -40,7 +40,7 @@ function createElement(
 
 function helper(name: string) {
   return (...args: unknown[]): DesignJSXHelperDescriptor => ({
-    __openPencilHelper: name,
+    __openCanvasHelper: name,
     args
   })
 }

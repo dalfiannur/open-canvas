@@ -1,9 +1,9 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 
-import { ROTATION_HANDLE_DISTANCE } from '@open-pencil/core/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { applyFixtureTransform, nestedGeometryData } from '@open-pencil/test-support/geometry'
+import { ROTATION_HANDLE_DISTANCE } from '@opencanvas/core/constants'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { applyFixtureTransform, nestedGeometryData } from '@opencanvas/test-support/geometry'
 
 import { closeCanvases, installCanvasDom, openCanvas } from '#tests/helpers/components/canvas-input'
 import { uninstallDom } from '#tests/helpers/components/mount'

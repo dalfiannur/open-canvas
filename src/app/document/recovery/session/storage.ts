@@ -3,7 +3,7 @@
  * overwrite each other's entry. A running session also holds its lock, so a started session
  * without its lock ended without closing its window: the app crashed or was killed.
  */
-const STARTED_SESSION_PREFIX = 'open-pencil:recovery-started:'
+const STARTED_SESSION_PREFIX = 'opencanvas:recovery-started:'
 
 type SessionRegistry = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>
 

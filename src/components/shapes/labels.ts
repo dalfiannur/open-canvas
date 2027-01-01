@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import { useMessages, type MessagesOf } from '@open-pencil/vue/i18n'
+import type { ShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
+import { useMessages, type MessagesOf } from '@opencanvas/vue/i18n'
 
 type ShapeMessages = MessagesOf<'shapes'>
 

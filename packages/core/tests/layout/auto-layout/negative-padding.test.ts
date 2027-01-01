@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 import { FigmaAPI } from '#core/figma-api'
 import { computeAllLayouts } from '#core/layout'

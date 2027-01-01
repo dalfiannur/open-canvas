@@ -1,6 +1,6 @@
 import { expect, jest, test, vi } from 'bun:test'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { watchBrowserFile } from '@/app/document/io/watch/targets'
 

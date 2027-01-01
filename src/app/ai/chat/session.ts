@@ -3,9 +3,9 @@ import type { ChatTransport, FinishReason, UIMessage } from 'ai'
 import { ref } from 'vue'
 import type { ComputedRef, Ref } from 'vue'
 
-import { acpAgentFor, AI_PROVIDERS } from '@open-pencil/core/constants'
-import type { AIProviderID } from '@open-pencil/core/constants'
-import { randomHex } from '@open-pencil/std/random'
+import { acpAgentFor, AI_PROVIDERS } from '@opencanvas/core/constants'
+import type { AIProviderID } from '@opencanvas/core/constants'
+import { randomHex } from '@opencanvas/std/random'
 
 import { agentOwnChoices, type AgentChoices } from '@/app/ai/agents/acp/options'
 import type { AgentTurnUsage } from '@/app/ai/agents/acp/usage'

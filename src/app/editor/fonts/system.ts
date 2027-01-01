@@ -11,8 +11,8 @@ import {
   loadInstalledFace,
   readInstalledFaces,
   type SfntFace
-} from '@open-pencil/core/text'
-import { type FontFaceStyle, normalizeFontFamily } from '@open-pencil/scene-graph/font-style'
+} from '@opencanvas/core/text'
+import { type FontFaceStyle, normalizeFontFamily } from '@opencanvas/scene-graph/font-style'
 
 /** A font file the platform lists, as `desktop/src/fonts/catalog.rs` lists it. */
 interface FontFile {

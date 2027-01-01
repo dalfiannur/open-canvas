@@ -1,7 +1,7 @@
 //! How a text sits in its box: where its lines stand, how its leading is trimmed, and where it
 //! is cut short.
 
-use open_pencil_fig::model::{NodeChange, TextAutoResize, TextTruncation};
+use opencanvas_fig::model::{NodeChange, TextAutoResize, TextTruncation};
 
 /// Where the lines stand in a box taller or shorter than them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

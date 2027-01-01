@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'bun:te
 
 import { toRaw } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { recentDocuments, type RecentDocument } from '@/app/recent-files'
 import { recentFilesLimit } from '@/app/recent-files/preferences'

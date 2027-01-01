@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { panelNumber } from '@open-pencil/core/geometry'
-import { counterAxisSpacingOf } from '@open-pencil/scene-graph/layout'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { panelNumber } from '@opencanvas/core/geometry'
+import { counterAxisSpacingOf } from '@opencanvas/scene-graph/layout'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
+import { useLayoutControlsContext } from '@opencanvas/vue/primitives/LayoutControls'
 
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'
 import PanelField from '@/components/ui/panel/PanelField.vue'

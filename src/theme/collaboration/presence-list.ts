@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 const NAME = ['min-w-0 cursor-default truncate text-start text-2xs text-surface', focusStyles.ring]
 

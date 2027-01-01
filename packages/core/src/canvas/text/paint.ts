@@ -1,5 +1,5 @@
-import type { Paint, ParagraphBuilder, TextStyle } from '@open-pencil/canvaskit'
-import type { CharacterStyleOverride } from '@open-pencil/scene-graph'
+import type { Paint, ParagraphBuilder, TextStyle } from '@opencanvas/canvaskit'
+import type { CharacterStyleOverride } from '@opencanvas/scene-graph'
 
 export interface ParagraphBuildOptions {
   halfLeading?: boolean

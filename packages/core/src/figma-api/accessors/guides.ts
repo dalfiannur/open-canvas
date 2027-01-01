@@ -1,8 +1,8 @@
 import type { Guide } from '@figma/plugin-typings/plugin-api-standalone'
 import * as v from 'valibot'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { newGuideId, type CanvasGuide } from '@open-pencil/scene-graph/guides'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { newGuideId, type CanvasGuide } from '@opencanvas/scene-graph/guides'
 
 import {
   raw,

@@ -1,14 +1,14 @@
 import type { Page } from '@playwright/test'
 import { deflateSync } from 'fflate'
 
-import { writeFigArchive } from '@open-pencil/fig'
+import { writeFigArchive } from '@opencanvas/fig'
 import {
   createNodeChangesMessage,
   encodeMessage,
   getSchemaBytes,
   initCodec,
   type NodeChange
-} from '@open-pencil/kiwi/fig/codec'
+} from '@opencanvas/kiwi/fig/codec'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
@@ -50,7 +50,7 @@ async function drawSamples(
   await canvas.waitForInit()
   const boxes = await page.evaluate(
     async ({ card, samples, figBytes }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Editor unavailable')
       if (figBytes.length > 0) {
         await store.openFigFile(new File([new Uint8Array(figBytes)], 'Leading-trim.fig'))

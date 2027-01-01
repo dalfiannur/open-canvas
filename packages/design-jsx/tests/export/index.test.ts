@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { sceneNodeAttributes, sceneNodeToJSX, selectionToJSX } from '#design-jsx/index'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { createSticky } from '@open-pencil/scene-graph/generated'
+import type { Fill } from '@opencanvas/scene-graph'
+import { createSticky } from '@opencanvas/scene-graph/generated'
 
 import { createPlainRenderer } from '../renderer'
 import { makeGraph, pageId } from './helpers'

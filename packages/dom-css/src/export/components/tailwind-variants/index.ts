@@ -8,8 +8,8 @@ import { claimName } from '#dom-css/export/storybook/names'
 import { compact, sortBy, uniq } from 'es-toolkit/array'
 import { camelCase, lowerFirst } from 'es-toolkit/string'
 
-import { es } from '@open-pencil/emit'
-import { appendAll } from '@open-pencil/std/arrays'
+import { es } from '@opencanvas/emit'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import type { ComponentModel, VariantProp } from '../model'
 import { shaderElements } from '../shaders'

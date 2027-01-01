@@ -1,7 +1,7 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { deduplicateNodeChangePluginData } from '@open-pencil/kiwi/fig/parse'
-import { decodeWhole } from '@open-pencil/kiwi/schema-runtime'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { deduplicateNodeChangePluginData } from '@opencanvas/kiwi/fig/parse'
+import { decodeWhole } from '@opencanvas/kiwi/schema-runtime'
 
 import { parseFigBuffer } from '../archive'
 import {

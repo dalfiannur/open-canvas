@@ -1,7 +1,7 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { withOffscreenRenderer } from '#core/canvas/renderer/offscreen'
 

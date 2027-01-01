@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import type { ExportEffectWarning } from '#core/io/formats/svg'
 import { unsupportedEffectWarning } from '#core/io/formats/svg/effects'

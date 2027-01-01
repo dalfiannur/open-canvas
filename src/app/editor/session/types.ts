@@ -2,8 +2,8 @@ import {
   createDefaultEditorState,
   type EditorState,
   type SwitchPageOptions
-} from '@open-pencil/core'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+} from '@opencanvas/core'
+import type { ColorProfile } from '@opencanvas/scene-graph'
 
 import type { EditorPreparation, EditorPreparationHandle } from '@/app/editor/preparation/types'
 import { appPreferences } from '@/app/settings/preferences/store'

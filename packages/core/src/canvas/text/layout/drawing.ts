@@ -1,4 +1,4 @@
-import type { Canvas, CanvasKit } from '@open-pencil/canvaskit'
+import type { Canvas, CanvasKit } from '@opencanvas/canvaskit'
 
 import {
   type BlockPlacement,

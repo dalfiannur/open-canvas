@@ -1,6 +1,6 @@
-import type { Shader } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+import type { Shader } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
 
 import { compiledProgram } from '#core/canvas/renderer/shaders'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

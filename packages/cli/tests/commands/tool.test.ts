@@ -7,7 +7,7 @@ import { writeFourPageFig } from '#cli-tests/helpers/fig'
 import { runCLI } from '#cli-tests/helpers/run'
 import * as v from 'valibot'
 
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 setDefaultTimeout(60_000)
 
 const FIXTURE = join(FIXTURES, 'gold-preview.fig')
@@ -36,7 +36,7 @@ describe('tool CLI', () => {
   })
 
   test('calls a write tool headlessly and saves the result with --output', async () => {
-    const outPath = join(await mkdtemp(join(tmpdir(), 'open-pencil-tool-')), 'out.fig')
+    const outPath = join(await mkdtemp(join(tmpdir(), 'opencanvas-tool-')), 'out.fig')
     const created = await runCLI([
       'tool',
       'call',
@@ -64,7 +64,7 @@ describe('tool CLI', () => {
     ['before the document', (path: string) => ['--args-file', '-', path]]
   ])('reads tool arguments from stdin with --args-file - %s', async (_, args) => {
     const { path } = await writeFourPageFig()
-    const outPath = join(await mkdtemp(join(tmpdir(), 'open-pencil-tool-')), 'out.fig')
+    const outPath = join(await mkdtemp(join(tmpdir(), 'opencanvas-tool-')), 'out.fig')
     const created = await runCLI(
       ['tool', 'call', 'create_page', ...args(path), '--output', outPath, '--json'],
       { stdin: '{"name":"From Stdin"}' }

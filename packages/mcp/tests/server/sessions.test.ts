@@ -242,7 +242,7 @@ describe('MCP session lifecycle', () => {
   test('says which session a new one replaces, and only a session id', async () => {
     const instance = manager()
     const header = (value: string | undefined) => (name: string) =>
-      name === 'x-openpencil-resumes' ? value : undefined
+      name === 'x-opencanvas-resumes' ? value : undefined
     const id = '123e4567-e89b-12d3-a456-426614174000'
     expect(sessionOpener(header(id)).resumes).toBe(id)
     expect(sessionOpener(header('../etc/passwd')).resumes).toBeUndefined()

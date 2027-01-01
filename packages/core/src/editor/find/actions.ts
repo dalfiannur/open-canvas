@@ -1,6 +1,6 @@
 import { groupBy, partition } from 'es-toolkit/array'
 
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
 
 import type { TextMatchOverlay } from '#core/canvas/text-matches/types'
 import { getNodeEditCapability } from '#core/editor/capabilities'

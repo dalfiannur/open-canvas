@@ -5,8 +5,8 @@ import {
   constraintLayers,
   isConstraintEligible,
   sharedConstraint
-} from '@open-pencil/scene-graph/constraints'
-import { createRect, firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+} from '@opencanvas/scene-graph/constraints'
+import { createRect, firstPageId, makeSceneGraph } from '@opencanvas/test-support/scene'
 
 describe('which layers follow constraints', () => {
   test('frame children outside auto layout flow, but not top-level layers or section children', () => {

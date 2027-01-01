@@ -4,14 +4,14 @@ import type {
 } from '@figma/plugin-typings/plugin-api-standalone'
 import * as v from 'valibot'
 
-import type { ExportSetting } from '@open-pencil/scene-graph'
-import { exportColorProfileSchema } from '@open-pencil/scene-graph/color'
+import type { ExportSetting } from '@opencanvas/scene-graph'
+import { exportColorProfileSchema } from '@opencanvas/scene-graph/color'
 import {
   compactExportSetting,
   EXPORT_OPTION_DEFAULTS,
   type ExportFormatId
-} from '@open-pencil/scene-graph/export-format'
-import { clampExportScale } from '@open-pencil/scene-graph/export-scale'
+} from '@opencanvas/scene-graph/export-format'
+import { clampExportScale } from '@opencanvas/scene-graph/export-scale'
 
 import { finiteNumberSchema } from '#core/figma-api/schema'
 import { parseFigma } from '#core/figma-api/validation'

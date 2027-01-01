@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { gzipSync, strToU8 } from 'fflate'
 
-import { IORegistry, sketchFormat } from '@open-pencil/core/io'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { IORegistry, sketchFormat } from '@opencanvas/core/io'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { repoPath } from '@opencanvas/test-support/paths'
 import {
   font,
   fontReference,
@@ -15,7 +15,7 @@ import {
   symbolInstance,
   symbolMaster,
   text
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 import { readSketchClipboardLayers } from '#core/io/formats/sketch/read'
 

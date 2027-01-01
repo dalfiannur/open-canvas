@@ -9,10 +9,10 @@ import {
 } from 'vue'
 import type { ComputedRef, InjectionKey, MaybeRefOrGetter, ShallowRef } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { ColorProfile } from '@open-pencil/scene-graph'
-import { colorToProfileCSS } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@opencanvas/core'
+import type { ColorProfile } from '@opencanvas/scene-graph'
+import { colorToProfileCSS } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 /** The profile colors are stored in, and the one the canvas beside them presents them in. */
 export interface ColorSpaces {
@@ -23,7 +23,7 @@ export interface ColorSpaces {
 /** Colors stored and shown in sRGB, as an interface color or a preference is. */
 export const SRGB_SPACES: ColorSpaces = { stored: 'srgb', shown: 'srgb' }
 
-const COLOR_SPACES_KEY: InjectionKey<() => ColorSpaces> = Symbol('open-pencil-color-spaces')
+const COLOR_SPACES_KEY: InjectionKey<() => ColorSpaces> = Symbol('opencanvas-color-spaces')
 
 /**
  * Declares the profile the colors in this subtree are stored in, and the one to show them in:
@@ -155,9 +155,7 @@ export function isSRGB(spaces: ColorSpaces): boolean {
 /** The profile each canvas under an editor reports presenting, by canvas, latest last. */
 type PresentationReports = ShallowRef<ReadonlyMap<symbol, ColorProfile>>
 
-const PRESENTATION_KEY: InjectionKey<PresentationReports> = Symbol(
-  'open-pencil-canvas-presentation'
-)
+const PRESENTATION_KEY: InjectionKey<PresentationReports> = Symbol('opencanvas-canvas-presentation')
 
 /**
  * Provides `editor`'s document profile as the profile colors are stored in, and the profile its

@@ -2,9 +2,9 @@
 import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuTrigger } from 'reka-ui'
 import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { liveReplies } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@opencanvas/scene-graph'
+import { liveReplies } from '@opencanvas/scene-graph/comments'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'

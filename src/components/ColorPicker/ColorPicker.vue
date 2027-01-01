@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { VNode } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { OkHCLControls } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { ColorPickerRoot, type PickerCancelCause } from '@open-pencil/vue/primitives/ColorPicker'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import type { OkHCLControls } from '@opencanvas/vue/controls/color-model'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { ColorPickerRoot, type PickerCancelCause } from '@opencanvas/vue/primitives/ColorPicker'
 
 import ColorPickerPanel from '@/components/color-picker-panel/ColorPickerPanel.vue'
 import { useEyedropperKeepOpen } from '@/components/color-picker-panel/eyedropper'

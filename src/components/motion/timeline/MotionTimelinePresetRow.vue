@@ -8,7 +8,7 @@ import {
   type MotionOutlineLayer,
   type MotionPreset,
   type MotionOutlinePreset
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 
 import { useMotionTimeline } from './context'
 import { motionTimelineStyles } from './ui'

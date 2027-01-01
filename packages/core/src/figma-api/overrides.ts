@@ -6,10 +6,10 @@ import type {
   SceneGraph,
   SceneNode,
   Stroke
-} from '@open-pencil/scene-graph'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import type { InstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
+import type { InstanceOverrideState } from '@opencanvas/scene-graph/instances/overrides'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { graphOf } from '#core/figma-api/graph'
 

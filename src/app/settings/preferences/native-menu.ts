@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
 import { watch, type Ref } from 'vue'
 
-import type { SnappingPreferences } from '@open-pencil/core'
+import type { SnappingPreferences } from '@opencanvas/core'
 
 import { isTauri } from '@/app/tauri/env'
 

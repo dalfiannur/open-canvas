@@ -10,7 +10,7 @@ import { useActiveElement, useEventListener } from '@vueuse/core'
 import { groupBy, sortBy } from 'es-toolkit'
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 
-import { RefusedEditError } from '@open-pencil/core'
+import { RefusedEditError } from '@opencanvas/core'
 
 import { useEditorCommands } from '#vue/editor/commands'
 import { useEditor } from '#vue/editor/context'

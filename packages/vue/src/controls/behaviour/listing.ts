@@ -1,4 +1,4 @@
-import { listingPlace, type ListingPart } from '@open-pencil/scene-graph/behaviours'
+import { listingPlace, type ListingPart } from '@opencanvas/scene-graph/behaviours'
 
 import { useEditor } from '#vue/editor/context'
 import { useSceneComputed } from '#vue/internal/scene-computed/use'

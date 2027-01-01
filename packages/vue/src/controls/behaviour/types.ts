@@ -2,7 +2,7 @@ import type {
   BehaviourKind,
   InteractionState,
   ListingPart
-} from '@open-pencil/scene-graph/behaviours'
+} from '@opencanvas/scene-graph/behaviours'
 
 import type { MotionControl } from '#vue/controls/motion'
 import type { VariantDefinitionControl } from '#vue/controls/variants'

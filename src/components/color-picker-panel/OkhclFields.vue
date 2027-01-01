@@ -4,8 +4,8 @@ import {
   toPercent,
   useColorCSS,
   useColorSpaces
-} from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/controls/color-model'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useColorPickerPanelContext } from '@/components/color-picker-panel/context'
 import EyedropperButton from '@/components/color-picker-panel/EyedropperButton.vue'

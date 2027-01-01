@@ -1,20 +1,20 @@
 import { toRaw } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import type { Editor } from '@open-pencil/core'
-import type { HandlePosition } from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { canvasDeltaInLayer, getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { resolveEditorProfile } from '@opencanvas/core'
+import type { Editor } from '@opencanvas/core'
+import type { HandlePosition } from '@opencanvas/core/geometry'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { canvasDeltaInLayer, getAxisAlignedWorldBounds } from '@opencanvas/scene-graph/coordinate'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 import {
   MIN_RESCALE,
   scaledSnapshotChanges,
   scaleRoots,
   snapshotScale,
   type ScaleSnapshot
-} from '@open-pencil/scene-graph/scaling'
+} from '@opencanvas/scene-graph/scaling'
 
 import { getHitHandleByMatrix } from '#vue/shared/input/geometry'
 import { lineEndAt } from '#vue/shared/input/line/end'

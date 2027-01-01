@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'bun:te
 
 import { defineComponent, h } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditorStore } from '@/app/editor/session/create'
 import { createHomeTab, createTab, getTabsSnapshot } from '@/app/tabs'

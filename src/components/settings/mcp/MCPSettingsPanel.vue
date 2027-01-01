@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { AUTOMATION_HTTP_PORT } from '@opencanvas/core/constants'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { restartFixesMCPFailure } from '@/app/automation/mcp/failure'
 import {

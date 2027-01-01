@@ -1,18 +1,18 @@
 import { omit, omitBy, pick } from 'es-toolkit/object'
 
-import { materializeFigFragment } from '@open-pencil/fig'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import type { SceneGraph, SceneNode, StyleRun } from '@open-pencil/scene-graph'
+import { materializeFigFragment } from '@opencanvas/fig'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import type { SceneGraph, SceneNode, StyleRun } from '@opencanvas/scene-graph'
 import {
   AUTO_LAYOUT_FIELDS,
   CORNER_FIELDS,
   PAINT_FIELDS,
   STROKE_FIELDS,
   TEXT_STYLE_FIELDS
-} from '@open-pencil/scene-graph/fields'
-import { copyImages, imagePaintHashes } from '@open-pencil/scene-graph/images'
-import { STYLE_LINK_FIELDS, sharedStyleRefKey } from '@open-pencil/scene-graph/shared-styles'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/fields'
+import { copyImages, imagePaintHashes } from '@opencanvas/scene-graph/images'
+import { STYLE_LINK_FIELDS, sharedStyleRefKey } from '@opencanvas/scene-graph/shared-styles'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { importClipboardDependenciesWithUndo } from '#core/editor/clipboard/dependencies'
 import type { ClipboardSnapshot } from '#core/editor/clipboard/snapshot'

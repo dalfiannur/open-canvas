@@ -1,7 +1,7 @@
 import type { FontVariationSettings } from '@figma/plugin-typings/plugin-api-standalone'
 
-import type { FontVariation } from '@open-pencil/scene-graph'
-import { parseFontStyle } from '@open-pencil/scene-graph/font-style'
+import type { FontVariation } from '@opencanvas/scene-graph'
+import { parseFontStyle } from '@opencanvas/scene-graph/font-style'
 
 import { fontManager } from '#core/text/font/manager'
 import {

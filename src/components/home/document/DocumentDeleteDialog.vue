@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { StorageDocument, StorageLocation } from '@/app/integrations/storage'
 import { toast } from '@/app/shell/ui'

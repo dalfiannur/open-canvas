@@ -1,5 +1,5 @@
-import type { Editor } from '@open-pencil/core'
-import { slideDropAt, type SlideDrop } from '@open-pencil/scene-graph/slides'
+import type { Editor } from '@opencanvas/core'
+import { slideDropAt, type SlideDrop } from '@opencanvas/scene-graph/slides'
 
 import { isPastPointerDragThreshold } from '#vue/shared/input/drag-threshold'
 import type { DragSlides } from '#vue/shared/input/types'

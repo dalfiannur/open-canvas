@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useSelectionState } from '@opencanvas/vue/editor/selection-state'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {

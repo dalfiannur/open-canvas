@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile, isFigPagePending } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { createEditor } from '@opencanvas/core'
+import { exportFigFile, isFigPagePending } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { readFigDocument } from '@/app/document/io/fig'
 

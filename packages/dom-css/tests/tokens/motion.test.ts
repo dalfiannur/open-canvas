@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { easingToCSS, timingToCSS, tokenStylesheet } from '@open-pencil/dom-css/export'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { maxOf } from '@open-pencil/std/arrays'
+import { easingToCSS, timingToCSS, tokenStylesheet } from '@opencanvas/dom-css/export'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { maxOf } from '@opencanvas/std/arrays'
 
 test('a timing is written in milliseconds, without a file’s float noise, and with its unit at 0', () => {
   expect(timingToCSS(0.25)).toBe('250ms')

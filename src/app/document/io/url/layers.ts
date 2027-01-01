@@ -1,5 +1,5 @@
-import { htmlImportPageName } from '@open-pencil/core/io/formats/html/naming'
-import type { WebPageImporter } from '@open-pencil/core/tools'
+import { htmlImportPageName } from '@opencanvas/core/io/formats/html/naming'
+import type { WebPageImporter } from '@opencanvas/core/tools'
 
 import { buildHTMLLayers } from '@/app/document/io/importer'
 import { fetchWebAddress } from '@/app/document/io/url/open'

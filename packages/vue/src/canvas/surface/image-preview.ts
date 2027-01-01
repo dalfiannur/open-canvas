@@ -1,6 +1,6 @@
-import type { ImagePreviewDecoder } from '@open-pencil/core/canvas'
-import { imageHeader } from '@open-pencil/scene-graph/images'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { ImagePreviewDecoder } from '@opencanvas/core/canvas'
+import { imageHeader } from '@opencanvas/scene-graph/images'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 /**
  * WebP keeps transparency at a fraction of PNG's size and encoding time for photos; browsers

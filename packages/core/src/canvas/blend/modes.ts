@@ -1,6 +1,6 @@
-import type { BlendMode as SkBlendMode, Canvas, CanvasKit, Paint } from '@open-pencil/canvaskit'
-import type { BlendMode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { BlendMode as SkBlendMode, Canvas, CanvasKit, Paint } from '@opencanvas/canvaskit'
+import type { BlendMode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { compiledBlender, keptBlender } from '#core/canvas/renderer/shaders'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

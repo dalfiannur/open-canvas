@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { cursorToEnd, editorViewNamed, typeText } from '#tests/helpers/components/code/editor'
 import { pressMouse, settleFully, wait } from '#tests/helpers/components/interact'

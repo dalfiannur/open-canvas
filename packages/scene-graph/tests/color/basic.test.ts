@@ -13,7 +13,7 @@ import {
   rgba255ToColor,
   colorToFill,
   colorDistance
-} from '@open-pencil/scene-graph/color'
+} from '@opencanvas/scene-graph/color'
 
 describe('parseColor', () => {
   test('hex 6-digit', () => {

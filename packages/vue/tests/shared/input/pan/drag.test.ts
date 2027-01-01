@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test'
 
 import { effectScope, shallowReactive } from 'vue'
 
-import { createDefaultEditorState, createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createDefaultEditorState, createEditor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { usePanDragNavigation } from '#vue/shared/input/pan/drag'
 

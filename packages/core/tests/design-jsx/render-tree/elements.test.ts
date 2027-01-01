@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderTree, renderJSX } from '@open-pencil/core/design-jsx'
+import { renderTree, renderJSX } from '@opencanvas/core/design-jsx'
 import {
   Frame,
   Text,
@@ -13,9 +13,9 @@ import {
   Component,
   ComponentSet,
   Instance
-} from '@open-pencil/design-jsx'
-import { expectDefined, getNodeOrThrow, childIdAt } from '@open-pencil/test-support/assert'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+} from '@opencanvas/design-jsx'
+import { expectDefined, getNodeOrThrow, childIdAt } from '@opencanvas/test-support/assert'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 
 describe('renderTree', () => {
   it('renders a simple frame', async () => {

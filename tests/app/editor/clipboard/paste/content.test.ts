@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
-import { MAX_SPEC_SOURCE_LENGTH } from '@open-pencil/scene-graph/specs'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { MAX_SPEC_SOURCE_LENGTH } from '@opencanvas/scene-graph/specs'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { isFigmaSpecPaste } from '@/app/editor/clipboard/paste/content'
 

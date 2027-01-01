@@ -2,9 +2,9 @@ import { elementPath } from '#dom-css/behaviours/states/layers'
 import type { StateElement } from '#dom-css/behaviours/states/types'
 import { isShadowCarrier } from '#dom-css/shadow-carrier'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { behaviourOwner, findLayerByPath } from '@open-pencil/scene-graph/behaviours'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { behaviourOwner, findLayerByPath } from '@opencanvas/scene-graph/behaviours'
+import { instanceMainComponent } from '@opencanvas/scene-graph/instances'
 
 import type { ComponentElement, ComponentModel, ComponentNode, GeneratedKind } from './model'
 import { placementOnly, referenceValues, shownText, type UsedLayer } from './references'

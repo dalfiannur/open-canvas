@@ -7,11 +7,11 @@ import {
   MoveOnlyLayersError,
   ReadOnlyDocumentError,
   resolveEditorProfile
-} from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { MOVE_ACTIONS, PATH_EDIT_ACTIONS, POSITION_ACTIONS } from '#core/editor/read-only/actions'
 

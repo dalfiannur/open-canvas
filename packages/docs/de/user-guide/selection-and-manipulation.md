@@ -79,7 +79,7 @@ Text, den du von einer Webseite kopierst, wird als eine Textebene eingefügt. Ko
 
 2. Klick auf die Arbeitsfläche außerhalb eines Textes, den du gerade bearbeitest, und drück <Keys mac="⌘ V" other="Ctrl V" />.
 
-OpenPencil macht aus den Kästen und Pfeilen bearbeitbare Ebenen, kein flaches Bild. Das funktioniert mit Mermaid-Flussdiagrammen, nicht mit anderen Mermaid-Diagrammtypen wie Sequenzdiagrammen.
+Open Canvas macht aus den Kästen und Pfeilen bearbeitbare Ebenen, kein flaches Bild. Das funktioniert mit Mermaid-Flussdiagrammen, nicht mit anderen Mermaid-Diagrammtypen wie Sequenzdiagrammen.
 
 ## Das Aussehen einer Ebene kopieren
 

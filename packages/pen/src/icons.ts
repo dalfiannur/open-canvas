@@ -1,9 +1,9 @@
 import { pick } from 'es-toolkit/object'
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { readIconTint, retintIconPath } from '@open-pencil/scene-graph/icons'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import { readIconTint, retintIconPath } from '@opencanvas/scene-graph/icons'
 import {
   getInstances,
   INSTANCE_SYNC_PROPS,
@@ -11,9 +11,9 @@ import {
   populateInstanceChildren,
   recordInstanceOverride,
   swapInstanceComponent
-} from '@open-pencil/scene-graph/instances'
-import { paintColor } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/instances'
+import { paintColor } from '@opencanvas/scene-graph/paints'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { iconName, iconOptions } from './assets'
 import type { Build } from './nodes'

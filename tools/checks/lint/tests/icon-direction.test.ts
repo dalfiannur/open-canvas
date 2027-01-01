@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/vue/icon-direction'
+const rule = '@opencanvas/vue/icon-direction'
 const SCRIPT = '<script setup lang="ts">\nconst open = true\n</script>\n'
 const component = (template: string) => `${SCRIPT}<template>${template}</template>\n`
 

@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import { computed, type Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 import { useNavigationSettle } from '#vue/shared/input/navigation-settle'
 import { createRafScheduler } from '#vue/shared/input/raf-scheduler'

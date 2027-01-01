@@ -9,9 +9,9 @@ import {
   IS_TAURI,
   type AIProviderID,
   providerKind
-} from '@open-pencil/core/constants'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/constants'
+import { DEADLINE_MS } from '@opencanvas/std/timing'
+import { useLocale, useMessages } from '@opencanvas/vue/i18n'
 
 import { automationHTTPURL } from '@/app/automation/mcp/health'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'

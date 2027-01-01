@@ -1,11 +1,11 @@
 import { sumBy } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAbsolutePositionFull, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { computeAbsoluteBounds } from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAbsolutePositionFull, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { computeAbsoluteBounds } from '@opencanvas/scene-graph/geometry'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import { createArrangeActions } from '#core/editor/alignment/arrange'
 import { createFlipRotateActions } from '#core/editor/alignment/flip-rotate'

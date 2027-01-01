@@ -2,12 +2,12 @@
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 
-import { tokenNumberToCSS, variableUnit } from '@open-pencil/dom-css/export'
-import type { Variable, VariableLiteral, VariableValue } from '@open-pencil/scene-graph'
-import { colorToHex8 } from '@open-pencil/scene-graph/color'
-import { easingText, formulaSymbol, isEasing } from '@open-pencil/scene-graph/variables'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { tokenNumberToCSS, variableUnit } from '@opencanvas/dom-css/export'
+import type { Variable, VariableLiteral, VariableValue } from '@opencanvas/scene-graph'
+import { colorToHex8 } from '@opencanvas/scene-graph/color'
+import { easingText, formulaSymbol, isEasing } from '@opencanvas/scene-graph/variables'
+import { errorMessage } from '@opencanvas/std/errors'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   referencePillName,

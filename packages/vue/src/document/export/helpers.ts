@@ -3,20 +3,20 @@ import { isEqual } from 'es-toolkit/predicate'
 import { computed } from 'vue'
 import type { ComputedRef } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { BUILTIN_IO_FORMATS, IORegistry, type BuiltinIOFormatId } from '@open-pencil/core/io'
-import type { ExportSetting, PluginDataEntry } from '@open-pencil/scene-graph'
+import type { Editor } from '@opencanvas/core'
+import { BUILTIN_IO_FORMATS, IORegistry, type BuiltinIOFormatId } from '@opencanvas/core/io'
+import type { ExportSetting, PluginDataEntry } from '@opencanvas/scene-graph'
 import {
   compactExportSetting,
   EXPORT_FORMAT_IDS,
   type ExportFormatId
-} from '@open-pencil/scene-graph/export-format'
+} from '@opencanvas/scene-graph/export-format'
 import {
   MAX_EXPORT_SCALE,
   MIN_EXPORT_SCALE,
   clampExportScale
-} from '@open-pencil/scene-graph/export-scale'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+} from '@opencanvas/scene-graph/export-scale'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
 
 import { useSceneComputed } from '#vue/internal/scene-computed/use'
 
@@ -147,7 +147,7 @@ function syncExportSettingsPluginData(
 ): PluginDataEntry[] {
   return withPluginData(
     pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.exportSettings,
+    OPEN_CANVAS_PLUGIN_DATA.exportSettings,
     settings.length > 0 ? settings : undefined
   )
 }

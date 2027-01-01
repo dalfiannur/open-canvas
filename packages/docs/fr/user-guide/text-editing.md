@@ -61,7 +61,7 @@ Les boutons sous **Redimensionnement**, dans la section **Disposition**, choisis
 
 Cliquez sur le nom de la police dans **Typographie**, puis tapez pour chercher. Chaque police de la liste s’affiche dans son propre caractère, avec sa provenance.
 
-Les polices disponibles dépendent de l’endroit où vous utilisez OpenPencil :
+Les polices disponibles dépendent de l’endroit où vous utilisez Open Canvas :
 
 - **Application de bureau** : les polices de votre ordinateur, et celles de Google Fonts, Fontsource, Bunny Fonts et Fontshare. Les polices téléchargées sont conservées pour la prochaine fois.
 - **Navigateur** : Fontsource, Bunny Fonts et Fontshare. Chrome et Edge affichent aussi les polices de votre ordinateur une fois que vous l’avez autorisé.
@@ -76,7 +76,7 @@ Une police variable, comme Inter, peut être dessinée avec n’importe quelle g
 
 ## Quand une police manque
 
-Quand un fichier utilise une police qu’OpenPencil ne peut pas charger, une note s’affiche au-dessus du canevas. Ouvrez-la pour voir quelles polices manquent et ce qui s’affiche à leur place.
+Quand un fichier utilise une police qu’Open Canvas ne peut pas charger, une note s’affiche au-dessus du canevas. Ouvrez-la pour voir quelles polices manquent et ce qui s’affiche à leur place.
 
 - **Sélectionner les calques** sélectionne le texte qui les utilise.
 - **Réessayer les polices** fait une nouvelle tentative, par exemple après que vous avez autorisé l’accès aux polices de votre ordinateur ou activé une autre source.

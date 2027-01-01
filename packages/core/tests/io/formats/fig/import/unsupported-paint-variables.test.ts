@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange, VariableAnyValue } from '@open-pencil/kiwi/fig/codec'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { materializeDocument } from '@opencanvas/fig'
+import type { NodeChange, VariableAnyValue } from '@opencanvas/kiwi/fig/codec'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 import { readerSessionOptions, type FigReaderDiagnostic } from '#core/kiwi/fig/session/options'
 

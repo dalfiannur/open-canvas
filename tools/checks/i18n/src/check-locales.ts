@@ -5,13 +5,13 @@ import { join, relative, sep } from 'node:path'
 import { compact } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import type { JSONObject } from '@open-pencil/std/json'
+import type { JSONObject } from '@opencanvas/std/json'
 import {
   LOCALE_DIR_NAMES,
   TRANSLATED_LOCALES,
   type TranslatedLocale,
   messageDefaults
-} from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/i18n'
 
 import { hasMixedLatinAndCjk, hasShortcutText, placeholders } from './quality'
 

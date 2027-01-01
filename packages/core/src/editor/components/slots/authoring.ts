@@ -1,15 +1,15 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   removeComponentProperty,
   createComponentPropertyId
-} from '@open-pencil/scene-graph/components'
+} from '@opencanvas/scene-graph/components'
 import {
   canCreateSlot,
   createSlotProperty,
   slotOwner,
   updateSlotProperty,
   type SlotPropertyPatch
-} from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/slots'
 
 import { recordEdit } from '#core/editor/history/edit'
 import { wrapInAutoLayout } from '#core/editor/structure/auto-layout-wrap'

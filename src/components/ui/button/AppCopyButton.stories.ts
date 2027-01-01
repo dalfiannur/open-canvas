@@ -18,7 +18,7 @@ const meta = preview.type<{ args: AppCopyButtonStoryArgs }>().meta({
   title: 'Design System/Actions/Copy Button',
   component: AppCopyButton,
   args: {
-    value: 'npx @open-pencil/mcp',
+    value: 'npx @opencanvas/mcp',
     label: 'Copy command',
     copiedLabel: 'Copied',
     icon: false,

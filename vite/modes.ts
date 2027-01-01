@@ -4,7 +4,7 @@ import type { PluginOption } from 'vite'
 
 import { browserTestPlugin } from './e2e.ts'
 import { metricsBrandPlugin } from './metrics.ts'
-import { openPencilPwaPlugin } from './pwa.ts'
+import { openCanvasPwaPlugin } from './pwa.ts'
 
 /** What one `vite build --mode …` builds, and how it differs from the others. */
 export type BuildMode = {
@@ -46,7 +46,7 @@ const BUILD_MODES = {
     automation: true,
     // The editor ships inside the desktop app, which has no service worker or web manifest; the
     // plugin's modules stay for the code that registers a worker in a browser.
-    plugins: () => [openPencilPwaPlugin({ disable: true })]
+    plugins: () => [openCanvasPwaPlugin({ disable: true })]
   },
   // `--mode metrics`: only the metrics dashboard, which the feedback Worker serves under /admin
   // behind Cloudflare Access.
@@ -71,7 +71,7 @@ const BUILD_MODES = {
     publicDir: true,
     sourcemaps: false,
     automation: true,
-    plugins: () => [openPencilPwaPlugin({ disable: true }), browserTestPlugin()]
+    plugins: () => [openCanvasPwaPlugin({ disable: true }), browserTestPlugin()]
   }
 } satisfies Record<string, BuildMode>
 

@@ -1,19 +1,19 @@
-import type { Canvas, EmbindEnumEntity, Paint, Path } from '@open-pencil/canvaskit'
-import type { BlendMode, SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { Canvas, EmbindEnumEntity, Paint, Path } from '@opencanvas/canvaskit'
+import type { BlendMode, SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
 import {
   arrowLinesSegments,
   circleCapRadius,
   diamondCapPoints,
   equilateralArrowPoints,
   triangleCapPoints
-} from '@open-pencil/scene-graph/arrow-caps'
-import type { ArrowEndpoint, ArrowWing } from '@open-pencil/scene-graph/arrow-caps'
-import { nodeHasSmoothCorners } from '@open-pencil/scene-graph/corners'
-import { drawsStroke, strokeAlignShare } from '@open-pencil/scene-graph/geometry'
-import { drawnImageHash } from '@open-pencil/scene-graph/images'
-import type { PathTrim } from '@open-pencil/scene-graph/motion'
-import { isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/arrow-caps'
+import type { ArrowEndpoint, ArrowWing } from '@opencanvas/scene-graph/arrow-caps'
+import { nodeHasSmoothCorners } from '@opencanvas/scene-graph/corners'
+import { drawsStroke, strokeAlignShare } from '@opencanvas/scene-graph/geometry'
+import { drawnImageHash } from '@opencanvas/scene-graph/images'
+import type { PathTrim } from '@opencanvas/scene-graph/motion'
+import { isFigmaShaderPaint } from '@opencanvas/scene-graph/paints'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { setPaintBlendMode } from '#core/canvas/blend/modes'
 import {

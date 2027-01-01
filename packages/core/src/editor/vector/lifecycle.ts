@@ -1,10 +1,7 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { cloneVectorNetwork } from '@open-pencil/scene-graph/copy'
-import {
-  transformVectorNetwork,
-  vectorNetworksEqual
-} from '@open-pencil/scene-graph/vector-network'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { cloneVectorNetwork } from '@opencanvas/scene-graph/copy'
+import { transformVectorNetwork, vectorNetworksEqual } from '@opencanvas/scene-graph/vector-network'
 
 import type { EditorContext } from '#core/editor/types'
 import { vectorChangesFromPagePath } from '#core/vector'

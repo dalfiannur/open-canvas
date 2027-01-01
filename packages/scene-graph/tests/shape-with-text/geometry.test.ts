@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Stroke } from '@open-pencil/scene-graph'
-import type { PolygonOutlineCommand } from '@open-pencil/scene-graph/polygon'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Stroke } from '@opencanvas/scene-graph'
+import type { PolygonOutlineCommand } from '@opencanvas/scene-graph/polygon'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 import {
   SHAPE_WITH_TEXT_TYPES,
   shapeWithTextCutsFill,
   shapeWithTextGeometry
-} from '@open-pencil/scene-graph/shape-with-text'
+} from '@opencanvas/scene-graph/shape-with-text'
 
 function points(commands: PolygonOutlineCommand[]): Vector[] {
   return commands.flatMap((command) => {

@@ -16,13 +16,13 @@ const EXECUTABLES: &[&str] = &[
     "cursor-agent",
     "grok",
     "omp",
-    "openpencil-harness",
+    "opencanvas-harness",
     "npm",
     "bun",
 ];
 
 // Open Canvas's own companions, whose installed version must match the app.
-const PACKAGES: &[(&str, &str)] = &[("openpencil-harness", "@open-pencil/harness")];
+const PACKAGES: &[(&str, &str)] = &[("opencanvas-harness", "@opencanvas/harness")];
 
 #[derive(serde::Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -113,7 +113,7 @@ fn nearest_existing(path: &Path) -> Option<&Path> {
 /// Whether this process can create files in `dir`, checked by creating and removing one, since
 /// permission bits alone do not account for ownership, ACLs, or read-only mounts.
 fn can_write(dir: &Path) -> bool {
-    let probe = dir.join(format!(".openpencil-write-check-{}", std::process::id()));
+    let probe = dir.join(format!(".opencanvas-write-check-{}", std::process::id()));
     match std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -219,7 +219,7 @@ mod tests {
         let result = lookup_with(
             agent_dir.to_string_lossy().into_owned(),
             |command| match command {
-                "claude" | "npm" | "openpencil-harness" => Some(agent_dir.join(command)),
+                "claude" | "npm" | "opencanvas-harness" => Some(agent_dir.join(command)),
                 _ => None,
             },
             |_| Some("0.15.1".to_owned()),
@@ -232,7 +232,7 @@ mod tests {
         );
         assert_eq!(result.executables["claude-agent-acp"], None);
         assert_eq!(
-            result.versions["@open-pencil/harness"],
+            result.versions["@opencanvas/harness"],
             Some("0.15.1".to_owned())
         );
     }
@@ -275,7 +275,7 @@ mod tests {
         );
         // A release older than `--version` prints its help instead.
         assert_eq!(
-            parse_version("openpencil-mcp-http\n\nStart the server."),
+            parse_version("opencanvas-mcp-http\n\nStart the server."),
             None
         );
         assert_eq!(parse_version("1.2\n"), None);

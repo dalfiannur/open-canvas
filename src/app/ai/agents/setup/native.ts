@@ -1,9 +1,9 @@
 import { invoke } from '@tauri-apps/api/core'
 import * as v from 'valibot'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import type { ACPAgentDef } from '@opencanvas/core/constants'
+import { createDeferred } from '@opencanvas/std/async'
+import { MINUTE_MS } from '@opencanvas/std/timing'
 
 import { APP_VERSION } from '@/app/runtime/version'
 import {

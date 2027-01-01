@@ -1,16 +1,16 @@
 import { invoke } from '@tauri-apps/api/core'
 import { platform } from '@tauri-apps/plugin-os'
 
-import type { Editor } from '@open-pencil/core'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
+import type { Editor } from '@opencanvas/core'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
 import {
   createIconProvider,
   createSFSymbolsProvider,
   SF_SYMBOLS_PREFIX
-} from '@open-pencil/core/icons'
-import { createIconMatcher, fetchIconIndex, type IconMatcher } from '@open-pencil/core/icons/match'
-import { createCanvasKitRasterCodec, renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { untilAborted } from '@open-pencil/std/timing'
+} from '@opencanvas/core/icons'
+import { createIconMatcher, fetchIconIndex, type IconMatcher } from '@opencanvas/core/icons/match'
+import { createCanvasKitRasterCodec, renderNodesToImage } from '@opencanvas/core/io/formats/raster'
+import { untilAborted } from '@opencanvas/std/timing'
 
 import { browserWebFontFetch } from '@/app/editor/fonts/browser-fetch'
 import { appPreferences } from '@/app/settings/preferences/store'

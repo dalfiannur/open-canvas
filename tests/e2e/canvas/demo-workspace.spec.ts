@@ -37,7 +37,7 @@ test.use({
           origin: new URL(baseURL).origin,
           localStorage: [
             {
-              name: 'open-pencil:preferences:v1',
+              name: 'opencanvas:preferences:v1',
               value: JSON.stringify({
                 version: 1,
                 onboarding: { aiSetup: 'done' },
@@ -54,7 +54,7 @@ test.use({
 test('the tour opens on its first chapter, the rest below it', async ({ page }) => {
   const canvas = await openDemo(page)
   const opened = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     const pageId = store.state.currentPageId
     const sections = store.graph
@@ -110,7 +110,7 @@ test('the tour draws in the light and in the dark app theme', async ({ page }) =
   const canvas = await openDemo(page)
   const themeMode = () =>
     page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Editor unavailable')
       const pageId = store.state.currentPageId
       const collection = [...store.graph.variableCollections.values()].find(

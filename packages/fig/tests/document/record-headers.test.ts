@@ -9,11 +9,11 @@ import {
   RECORD_HEADER_FIELDS
 } from '#fig/document/read'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { deduplicateNodeChangePluginData } from '@open-pencil/kiwi/fig/parse'
-import { decodeWhole } from '@open-pencil/kiwi/schema-runtime'
-import { setIdSession, type SceneGraph } from '@open-pencil/scene-graph'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { deduplicateNodeChangePluginData } from '@opencanvas/kiwi/fig/parse'
+import { decodeWhole } from '@opencanvas/kiwi/schema-runtime'
+import { setIdSession, type SceneGraph } from '@opencanvas/scene-graph'
+import { readFixtureArrayBuffer } from '@opencanvas/test-support/paths'
 
 const FIXTURE = 'gold-preview.fig'
 

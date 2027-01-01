@@ -1,4 +1,4 @@
-import type { EditorToolDef } from '@open-pencil/core'
+import type { EditorToolDef } from '@opencanvas/core'
 
 /**
  * The phone toolbar's tools in page order: the Hand tool right after the first tool, so it is on

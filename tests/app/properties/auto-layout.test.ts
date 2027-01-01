@@ -1,8 +1,8 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { counterAxisSpacingOf } from '@open-pencil/scene-graph/layout'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { messageDefaults } from '@open-pencil/vue/i18n'
+import { counterAxisSpacingOf } from '@opencanvas/scene-graph/layout'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { messageDefaults } from '@opencanvas/vue/i18n'
 
 import DesignPanel from '@/components/DesignPanel.vue'
 

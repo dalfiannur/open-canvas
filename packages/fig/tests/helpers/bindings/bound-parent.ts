@@ -1,7 +1,7 @@
 import { applyDocumentLayoutBindings, type SavedBoxes } from '#fig/document/bindings/layout'
 import { mapValues } from 'es-toolkit/object'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 export const NOTHING_SAVED: SavedBoxes = { sizes: new Set(), placements: new Set() }
 

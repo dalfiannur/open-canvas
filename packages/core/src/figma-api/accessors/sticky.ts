@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   generatedFrameText,
   isGeneratedFrame,
@@ -6,7 +6,7 @@ import {
   stickyScale,
   stickySublayers,
   stickyWidth
-} from '@open-pencil/scene-graph/generated'
+} from '@opencanvas/scene-graph/generated'
 
 import {
   raw,

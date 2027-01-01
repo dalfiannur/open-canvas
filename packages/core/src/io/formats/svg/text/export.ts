@@ -1,7 +1,7 @@
-import type { CharacterStyleOverride, Fill, SceneNode } from '@open-pencil/scene-graph'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import { textLengthPixels } from '@open-pencil/scene-graph/text'
-import { resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+import type { CharacterStyleOverride, Fill, SceneNode } from '@opencanvas/scene-graph'
+import { isDrawnPaint } from '@opencanvas/scene-graph/paints'
+import { textLengthPixels } from '@opencanvas/scene-graph/text'
+import { resolveNodeTextDirection } from '@opencanvas/scene-graph/text/direction'
 
 import { formatColor, resolveFill, type SVGExportContext } from '#core/io/formats/svg/defs'
 import { svg, type SVGNode } from '#core/io/formats/svg/node'

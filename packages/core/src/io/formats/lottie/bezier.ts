@@ -1,6 +1,6 @@
-import type { CanvasKit, Path } from '@open-pencil/canvaskit'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { PathSink } from '@open-pencil/scene-graph/paths'
+import type { CanvasKit, Path } from '@opencanvas/canvaskit'
+import type { Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { PathSink } from '@opencanvas/scene-graph/paths'
 
 import { tracePath } from '#core/canvas/paths/verbs'
 

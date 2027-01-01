@@ -1,9 +1,9 @@
-import type { DerivedTextGlyph, SceneNode } from '@open-pencil/scene-graph'
+import type { DerivedTextGlyph, SceneNode } from '@opencanvas/scene-graph'
 import {
   geometryBlobBounds,
   unionVisualBounds,
   type VisualBounds
-} from '@open-pencil/scene-graph/geometry'
+} from '@opencanvas/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { hasRotatedDerivedGlyphs, snapDerivedGlyphBaseline } from '#core/canvas/text/derived'

@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { designJSXRenderer } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { designJSXRenderer } from '@opencanvas/core/design-jsx'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { fetchStub } from '@opencanvas/test-support/fetch'
 
 import { createIconifyAPIClient } from '#core/icons/api'
 import { buildIconData } from '#core/icons/artwork'

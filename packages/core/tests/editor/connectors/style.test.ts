@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 import {
   boundEndpoint,
   buildConnectorSublayers,
   connectorSublayers
-} from '@open-pencil/scene-graph/connectors'
-import { figJamColor } from '@open-pencil/scene-graph/figjam'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/connectors'
+import { figJamColor } from '@opencanvas/scene-graph/figjam'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function setup() {
   const editor = createEditor()

@@ -2,7 +2,7 @@
 import { PopoverRoot } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import { useOverlayOpen, type OverlayKind } from '@open-pencil/vue/lifecycle/overlays'
+import { useOverlayOpen, type OverlayKind } from '@opencanvas/vue/lifecycle/overlays'
 
 // Reka's popover root, counted as an open overlay while it is open. Like Reka's root, an `open`
 // the parent passes decides, and without one the popover keeps its own, from `defaultOpen`. Its

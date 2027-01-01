@@ -5,8 +5,8 @@ import {
   type Editor,
   type EditorProfileInputs,
   type EditorState
-} from '@open-pencil/core'
-import { documentThumbnailSubject } from '@open-pencil/core/io/formats/fig'
+} from '@opencanvas/core'
+import { documentThumbnailSubject } from '@opencanvas/core/io/formats/fig'
 
 import type { EditorStore } from '@/app/editor/session'
 import {

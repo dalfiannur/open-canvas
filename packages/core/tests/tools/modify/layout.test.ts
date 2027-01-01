@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { hasInstanceOverride, syncInstances } from '@open-pencil/scene-graph/instances'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { hasInstanceOverride, syncInstances } from '@opencanvas/scene-graph/instances'
 
 import { FigmaAPI } from '#core/figma-api'
 import { computeAllLayouts } from '#core/layout'

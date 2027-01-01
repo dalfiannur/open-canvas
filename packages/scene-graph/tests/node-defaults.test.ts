@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
 
 describe('createDefaultNode', () => {
   test('new layers own their metadata and share frozen empty collections', () => {

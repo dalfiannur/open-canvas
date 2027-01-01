@@ -2,17 +2,17 @@ import { describe, expect, test } from 'bun:test'
 
 import { reactive } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   SceneGraph,
   type DerivedTextGlyph,
   type Fill,
   type SceneNode,
   type Stroke
-} from '@open-pencil/scene-graph'
-import { copyGeometryPaths, copyStrokes } from '@open-pencil/scene-graph/copy'
-import type { ResizeSnapshot } from '@open-pencil/scene-graph/resize'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph'
+import { copyGeometryPaths, copyStrokes } from '@opencanvas/scene-graph/copy'
+import type { ResizeSnapshot } from '@opencanvas/scene-graph/resize'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { applyResize, commitResizePreview } from '#vue/shared/input/resize/apply'
 import type { DragResize } from '#vue/shared/input/types'

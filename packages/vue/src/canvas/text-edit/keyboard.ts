@@ -1,5 +1,5 @@
-import type { Editor, SpecBlockDirection } from '@open-pencil/core'
-import type { SceneNode, TextListType } from '@open-pencil/scene-graph'
+import type { Editor, SpecBlockDirection } from '@opencanvas/core'
+import type { SceneNode, TextListType } from '@opencanvas/scene-graph'
 
 import { extendSelectionForDeletion, handleNavigationKey } from './navigation'
 

@@ -1,12 +1,12 @@
 import { deflateSync } from 'fflate'
 
-import { writeFigArchive } from '@open-pencil/fig'
+import { writeFigArchive } from '@opencanvas/fig'
 import {
   createNodeChangesMessage,
   encodeMessage,
   getSchemaBytes,
   initCodec
-} from '@open-pencil/kiwi/fig/codec'
+} from '@opencanvas/kiwi/fig/codec'
 
 /** A 3 × 2 PNG, as a `.fig` thumbnail holds one. */
 export const THUMBNAIL_PNG = Uint8Array.fromBase64(

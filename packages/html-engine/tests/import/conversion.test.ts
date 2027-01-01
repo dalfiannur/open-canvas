@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 
-import { htmlToDesignDocument, htmlToSceneGraph } from '@open-pencil/dom-css'
-import { sceneGraphToDesignDocument, serializeHTML } from '@open-pencil/dom-css/export'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
-import { cardCSS, cardHTML, fixtureCSS, fixtureHTML } from '@open-pencil/test-support/dom-css'
+import { htmlToDesignDocument, htmlToSceneGraph } from '@opencanvas/dom-css'
+import { sceneGraphToDesignDocument, serializeHTML } from '@opencanvas/dom-css/export'
+import { designDocumentToSceneGraph } from '@opencanvas/dom-css/scene-graph'
+import { cardCSS, cardHTML, fixtureCSS, fixtureHTML } from '@opencanvas/test-support/dom-css'
 
 import { engineRuntime } from '../helpers/engine'
 

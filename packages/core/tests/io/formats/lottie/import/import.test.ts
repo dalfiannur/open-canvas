@@ -12,8 +12,8 @@ import {
   track
 } from '#core-tests/helpers/lottie'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 import { importLottie } from '#core/io/formats/lottie/import'
 

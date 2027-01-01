@@ -3,10 +3,10 @@ import { describe, expect, test } from 'bun:test'
 import { encode, fromUint8Array, toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { GenerationRefusedError, type ImageGenerationRequest } from '@open-pencil/core/tools'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import { createDeferred } from '@open-pencil/std/async'
-import { isDeadline } from '@open-pencil/std/timing'
+import { GenerationRefusedError, type ImageGenerationRequest } from '@opencanvas/core/tools'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
+import { createDeferred } from '@opencanvas/std/async'
+import { isDeadline } from '@opencanvas/std/timing'
 
 import {
   serializeChatGPTCredential,

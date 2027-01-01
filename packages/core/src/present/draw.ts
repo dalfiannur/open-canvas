@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { documentSurfaceFor, presentDocumentSurface } from '#core/canvas/renderer/document-surface'
 import { withWorldViewport } from '#core/canvas/renderer/picture'

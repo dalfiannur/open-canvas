@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { computed, defineComponent, h, ref } from 'vue'
 
-import type { LayoutAlign, LayoutCounterAlign } from '@open-pencil/scene-graph'
+import type { LayoutAlign, LayoutCounterAlign } from '@opencanvas/scene-graph'
 
 import LayoutAlignmentControl from '@/components/properties/layout/alignment/LayoutAlignmentControl.vue'
 

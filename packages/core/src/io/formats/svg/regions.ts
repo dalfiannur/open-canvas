@@ -1,9 +1,9 @@
-import type { Fill, SceneNode, WindingRule } from '@open-pencil/scene-graph'
+import type { Fill, SceneNode, WindingRule } from '@opencanvas/scene-graph'
 import {
   fillGeometryMatchesRegions,
   hasRegionFills,
   regionSVGPaths
-} from '@open-pencil/scene-graph/vector-network'
+} from '@opencanvas/scene-graph/vector-network'
 
 import { drawnFills, paintFillOpacity, type SVGExportContext } from './defs'
 import { svg, type SVGNode } from './node'

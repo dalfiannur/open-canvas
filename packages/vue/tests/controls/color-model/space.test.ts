@@ -3,11 +3,11 @@ import { describe, expect, test } from 'bun:test'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import type { Ref } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import type { Fill, ColorProfile } from '@open-pencil/scene-graph'
-import { colorToProfileCSS, okhclToRGBA, rgbaToOkHCL } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
+import { createEditor } from '@opencanvas/core'
+import type { Fill, ColorProfile } from '@opencanvas/scene-graph'
+import { colorToProfileCSS, okhclToRGBA, rgbaToOkHCL } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { createTestRenderer, hostNode } from '@opencanvas/test-support/vue/renderer'
 
 import {
   linearGradientCSS,

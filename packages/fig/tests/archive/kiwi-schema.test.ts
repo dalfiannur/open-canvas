@@ -2,17 +2,17 @@ import { describe, expect, test } from 'bun:test'
 
 import { deflateSync, inflateSync } from 'fflate'
 
-import { figWriteSchema } from '@open-pencil/fig'
-import { figmaSchema } from '@open-pencil/kiwi/fig'
+import { figWriteSchema } from '@opencanvas/fig'
+import { figmaSchema } from '@opencanvas/kiwi/fig'
 import {
   decodeBinarySchema,
   encodeBinarySchema,
   findField,
   type Schema
-} from '@open-pencil/kiwi/schema-runtime'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/kiwi/schema-runtime'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
-/** OpenPencil's schema less `StackJustify.SPACE_BETWEEN`, as a file saved before Figma had it. */
+/** Open Canvas's schema less `StackJustify.SPACE_BETWEEN`, as a file saved before Figma had it. */
 function olderSchema(): Schema {
   const schema = structuredClone(figmaSchema)
   const justify = expectDefined(schema.definitions.find((d) => d.name === 'StackJustify'))
@@ -21,7 +21,7 @@ function olderSchema(): Schema {
 }
 
 describe('the schema a write into a .fig file encodes with', () => {
-  test('keeps the bytes of a file that lacks nothing, as one OpenPencil wrote', () => {
+  test('keeps the bytes of a file that lacks nothing, as one Open Canvas wrote', () => {
     const file = deflateSync(encodeBinarySchema(figmaSchema))
     expect(figWriteSchema(file).deflated).toBe(file)
   })

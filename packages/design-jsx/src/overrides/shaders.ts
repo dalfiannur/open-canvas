@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { withShaderPaints, type ShaderPaint } from '@open-pencil/scene-graph/shaders'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { withShaderPaints, type ShaderPaint } from '@opencanvas/scene-graph/shaders'
 
 /**
  * The layer's plugin data with `shaders` set, keeping the entries its fills, strokes, and Shader

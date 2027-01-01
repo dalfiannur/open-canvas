@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test'
 
 import { effectScope, shallowReactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { useNavigationSettle } from '#vue/shared/input/navigation-settle'
 

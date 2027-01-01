@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { boxOf, buildScene, settle, within } from '../app.ts'
 import type { Callout } from '../compose.ts'

@@ -97,7 +97,7 @@ jobs:
       # For the notices of what the bundled MCP server compiles in, the same for every target.
       - name: Compile the MCP server sidecar for its notices
         run: bun run generate:mcp-sidecar
-      # VITE_OPENPENCIL_FEEDBACK stays unset: the ping, usage stats and error reports it turns on go
+      # VITE_OPENCANVAS_FEEDBACK stays unset: the ping, usage stats and error reports it turns on go
       # to the upstream project's services.
       - name: Build shared desktop frontend and package outputs
         run: bun run build
@@ -327,7 +327,7 @@ jobs:
         run: bun .pipeline/tools/release/release-packages/src/native/attestations.ts
       # A nightly's go under the `nightly` dist-tag, before the nightly release names its version.
       # npm and the MCP Registry stay off until the repository variable PUBLISH_PACKAGES is `true`:
-      # the `@open-pencil/*` names and `dev.openpencil/mcp` belong to the upstream project.
+      # the `@opencanvas` scope and the registry name are not registered yet.
       - name: Publish verified npm artifacts with provenance
         if: vars.PUBLISH_PACKAGES == 'true'
         run: bun .pipeline/tools/release/release-packages/src/cli.ts publish

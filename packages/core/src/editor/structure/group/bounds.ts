@@ -4,7 +4,7 @@ import {
   fitBooleansAroundLayers,
   fitEnclosingGroups,
   type GroupFit
-} from '@open-pencil/scene-graph/group-bounds'
+} from '@opencanvas/scene-graph/group-bounds'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

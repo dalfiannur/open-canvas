@@ -1,8 +1,8 @@
 import { describe, expect, mock, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createRendererImages } from '#core/canvas/images/state'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

@@ -1,10 +1,10 @@
 import { EditorView } from '@codemirror/view'
 import type { ChatTransport, UIMessage } from 'ai'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit, setCanvasKitLocator } from '@open-pencil/core/canvaskit'
-import { AI_PROVIDERS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit, setCanvasKitLocator } from '@opencanvas/core/canvaskit'
+import { AI_PROVIDERS } from '@opencanvas/core/constants'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { overrideDocumentChatTransports } from '@/app/ai/chat/document'
 import { setAPIKey } from '@/app/ai/chat/storage'
@@ -201,7 +201,7 @@ export async function submitComposer(chat: MountedComponent, text: string): Prom
 export async function chatStoreWithCanvas(): Promise<EditorStore> {
   const store = createEditorStore()
   // With a window installed the app looks for its files at the site root; they are beside the package.
-  setCanvasKitLocator((file) => new URL(file, import.meta.resolve('@open-pencil/canvaskit')).href)
+  setCanvasKitLocator((file) => new URL(file, import.meta.resolve('@opencanvas/canvaskit')).href)
   const ck = await getCanvasKit()
   const surface = ck.MakeSurface(1, 1)
   if (!surface) throw new Error('Failed to create CanvasKit surface')

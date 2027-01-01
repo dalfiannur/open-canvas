@@ -66,7 +66,7 @@ fn across(boxes: &[(u32, Area)], main: usize) -> Across {
 }
 
 /// The settings that stack a frame's shown layers about as they are: in a row where they are
-/// further apart across than down, as `inferDirection` in `@open-pencil/core` has it, with the
+/// further apart across than down, as `inferDirection` in `@opencanvas/core` has it, with the
 /// smallest gap between them, and the room around them as padding.
 #[must_use]
 pub fn inferred(frame: &Layer) -> Inferred {

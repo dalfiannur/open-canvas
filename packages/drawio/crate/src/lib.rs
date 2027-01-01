@@ -1,6 +1,6 @@
 //! Reads and writes draw.io (diagrams.net) files: `.drawio` and `.dio`, plain or with compressed
 //! pages, and the diagram a draw.io PNG or SVG export embeds. The result is the document model of
-//! `packages/drawio/src/model.ts`, with no scene graph; `@open-pencil/core` converts it to and
+//! `packages/drawio/src/model.ts`, with no scene graph; `@opencanvas/core` converts it to and
 //! from design layers.
 //!
 //! Everything a file unpacks, its compressed pages and image chunks together, shares one size

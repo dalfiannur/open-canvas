@@ -104,14 +104,14 @@ L’onglet **Local MCP** règle les outils des [agents de code et autres clients
 
 ::: v-pre
 
-**Paramètres → Prompts** contient ce qu’OpenPencil dit à l’IA :
+**Paramètres → Prompts** contient ce qu’Open Canvas dit à l’IA :
 
-- **Agent de design** : vos instructions pour le chat, ajoutées après celles d’OpenPencil. **Remplacer celles d’OpenPencil** utilise les vôtres à la place ; sans celles d’OpenPencil, l’IA risque de mal utiliser ses outils.
+- **Agent de design** : vos instructions pour le chat, ajoutées après celles d’Open Canvas. **Remplacer celles d’Open Canvas** utilise les vôtres à la place ; sans celles d’Open Canvas, l’IA risque de mal utiliser ses outils.
 - **Révision**, **Titres des discussions** et **Résumés de compactage** : les prompts de ces tâches. Ce sont des modèles [Knap](https://knap.md), dans lesquels `{{ focus }}` insère une valeur. L’éditeur signale les erreurs et affiche un aperçu du résultat.
 
 :::
 
-**Rétablir les valeurs par défaut** remet ceux d’OpenPencil.
+**Rétablir les valeurs par défaut** remet ceux d’Open Canvas.
 
 ## Connecter d’autres outils {#external-mcp-connections}
 
@@ -121,4 +121,4 @@ Avec un modèle d’API, le chat demande avant chaque appel aux outils d’un au
 
 ## Recevoir des notifications
 
-Quand l’IA demande une autorisation et que vous ne répondez pas dans les secondes qui suivent, OpenPencil envoie une notification : vous pouvez donc travailler dans une autre app en attendant. **Paramètres → Notifications** peut aussi vous avertir quand une réponse est terminée. Dans le navigateur, cliquez d’abord sur **Autoriser les notifications** à cet endroit.
+Quand l’IA demande une autorisation et que vous ne répondez pas dans les secondes qui suivent, Open Canvas envoie une notification : vous pouvez donc travailler dans une autre app en attendant. **Paramètres → Notifications** peut aussi vous avertir quand une réponse est terminée. Dans le navigateur, cliquez d’abord sur **Autoriser les notifications** à cet endroit.

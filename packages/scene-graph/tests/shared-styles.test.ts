@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { sharedStylePatch, styleDetachmentChanges } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { sharedStylePatch, styleDetachmentChanges } from '@opencanvas/scene-graph/shared-styles'
 
 function styledText() {
   const graph = new SceneGraph()

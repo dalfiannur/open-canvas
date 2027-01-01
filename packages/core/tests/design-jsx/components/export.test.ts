@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX, selectionToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { sceneNodeToJSX, selectionToJSX } from '@opencanvas/design-jsx'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 const BUTTON = `<Frame name="Library">
   <Component name="Star" w={4} h={4} />

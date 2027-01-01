@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import { createDefaultEditorState } from '@open-pencil/core'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { createDefaultEditorState } from '@opencanvas/core'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import * as browserIO from '@/app/document/io/browser'
 import { createSaveActions } from '@/app/document/io/save/actions'

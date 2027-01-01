@@ -1,18 +1,18 @@
 ---
 pageClass: guide
 title: Coming from pen.dev
-description: Open pen.dev (formerly Pencil) files in OpenPencil, see what comes along, and keep designing with an AI agent.
+description: Open pen.dev (formerly Pencil) files in Open Canvas, see what comes along, and keep designing with an AI agent.
 ---
 
 # Coming from pen.dev
 
-OpenPencil opens the `.pen` files of pen.dev, formerly called Pencil. Your design comes in as layers you can edit, and you keep working with the AI agent you already use.
+Open Canvas opens the `.pen` files of pen.dev, formerly called Pencil. Your design comes in as layers you can edit, and you keep working with the AI agent you already use.
 
 ## Open a `.pen` File
 
 Press <Keys mac="⌘ O" other="Ctrl O" /> and choose the file, or drag it onto the window. On your computer, you can also open it from Finder or File Explorer with the desktop app.
 
-OpenPencil reads `.pen` files but doesn't write them. The first time you save, it asks where to put a new `.fig` file, named like the original; a browser without a save dialog downloads it instead. The `.pen` file stays as it was, and the `.fig` file opens in Figma too.
+Open Canvas reads `.pen` files but doesn't write them. The first time you save, it asks where to put a new `.fig` file, named like the original; a browser without a save dialog downloads it instead. The `.pen` file stays as it was, and the `.fig` file opens in Figma too.
 
 ## What Comes Along
 
@@ -30,9 +30,9 @@ Some things don't come along yet:
 
 ## Keep Working With an AI Agent
 
-The agent you design with in pen.dev can work in OpenPencil too:
+The agent you design with in pen.dev can work in Open Canvas too:
 
 - In the desktop app, use [Claude Code, Codex, Cursor, or another coding agent](./coding-agents) you already have as the AI chat.
-- Or connect your agent to OpenPencil's [MCP server](/developers/mcp-server) from its own terminal or editor, and it edits the open document.
+- Or connect your agent to Open Canvas's [MCP server](/developers/mcp-server) from its own terminal or editor, and it edits the open document.
 
 Agents edit the document while it's open, so they don't need a `.pen` file on disk.

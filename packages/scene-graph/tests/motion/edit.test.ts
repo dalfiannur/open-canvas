@@ -12,9 +12,9 @@ import {
   retimeKeyframe,
   trimPreset,
   type KeyframeTrack
-} from '@open-pencil/scene-graph/motion'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/motion'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 const float = (value: number) => ({ type: 'FLOAT' as const, value })
 const track = (...stops: [number, number][]): KeyframeTrack => ({

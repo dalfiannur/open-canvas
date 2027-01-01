@@ -6,10 +6,10 @@ import type {
   Paragraph,
   ParagraphBuilder,
   TypefaceFontProvider
-} from '@open-pencil/canvaskit'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+} from '@opencanvas/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { LabelParagraphCache } from '#core/canvas/labels/paragraphs'
 let ck: Awaited<ReturnType<typeof getCanvasKit>>

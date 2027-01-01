@@ -2,7 +2,7 @@ import { mapValues } from 'es-toolkit'
 import { computed, ref } from 'vue'
 import type { ComputedRef, Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import type {
   GridTrack,
   LayoutAlign,
@@ -12,7 +12,7 @@ import type {
   RelativeSize,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   aspectRatioLockEditable,
   axisSizing,
@@ -29,14 +29,14 @@ import {
   sizeKeepingAspectRatio,
   type AxisSizing,
   type LayoutSizingAxis
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges,
   constrainedGeometryChanges,
   createResizeSnapshot,
   type ResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
+} from '@opencanvas/scene-graph/resize'
 
 import { useNodePreview } from '#vue/controls/node-preview/use'
 import { usePanelSize } from '#vue/controls/panel-size/use'

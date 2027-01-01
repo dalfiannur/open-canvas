@@ -1,4 +1,4 @@
-import type { ConnectorEndpoint, SceneNode } from '@open-pencil/scene-graph'
+import type { ConnectorEndpoint, SceneNode } from '@opencanvas/scene-graph'
 import {
   connectorLabelPositionAt,
   connectorRoute,
@@ -11,10 +11,10 @@ import {
   type ConnectorPiece,
   type ConnectorRoute,
   type ConnectorSide
-} from '@open-pencil/scene-graph/connectors'
-import { getParentWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/connectors'
+import { getParentWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { NodePreview } from '#core/editor/nodes/preview'
 import type { EditorContext } from '#core/editor/types'

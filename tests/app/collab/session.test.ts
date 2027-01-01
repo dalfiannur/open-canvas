@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { createMemoryRooms } from '@opencanvas/test-support/collab/memory-transport'
 
 import { openRoomSession, type RoomSession, type RoomSessionOptions } from '@/app/collab/session'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

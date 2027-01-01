@@ -2,14 +2,14 @@
 //   bun scripts/wasm.ts [--check]
 import { join } from 'node:path'
 
-import { buildWasmModule } from '@open-pencil/package-artifacts-tools/wasm'
+import { buildWasmModule } from '@opencanvas/package-artifacts-tools/wasm'
 
 import { EXPORTS } from '../src/exports'
 
 await buildWasmModule(
   {
     packageDir: join(import.meta.dir, '..'),
-    library: 'open_pencil_drawio',
+    library: 'opencanvas_drawio',
     output: 'drawio.wasm',
     features: ['exports'],
     exports: [...EXPORTS, 'memory']

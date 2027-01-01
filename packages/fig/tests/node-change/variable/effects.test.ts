@@ -8,9 +8,9 @@ import {
   kiwiEffectWithBindings
 } from '#fig/node-change/variable/effects'
 
-import type { Effect, VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import { floatVariableAlias } from '@open-pencil/test-support/fig/variable-expressions'
+import type { Effect, VariableDataEntry } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
+import { floatVariableAlias } from '@opencanvas/test-support/fig/variable-expressions'
 
 const SIZE = 4
 const LIFT = 5

@@ -2,21 +2,21 @@ import { describe, expect, test } from 'bun:test'
 
 import { defineComponent, h } from 'vue'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { ConstraintType } from '@open-pencil/scene-graph'
+import { createEditor, type Editor } from '@opencanvas/core'
+import type { ConstraintType } from '@opencanvas/scene-graph'
 import {
   collectResizeDescendants,
   constrainedChildRect,
   createResizeSnapshot,
   type ResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
-import { firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
+} from '@opencanvas/scene-graph/resize'
+import { firstPageId, makeSceneGraph } from '@opencanvas/test-support/scene'
+import { createTestRenderer, hostNode } from '@opencanvas/test-support/vue/renderer'
 import {
   constraintPins,
   toggleConstraintPin,
   useConstraints
-} from '@open-pencil/vue/controls/constraints'
+} from '@opencanvas/vue/controls/constraints'
 
 import { MIXED } from '#vue/controls/node-props/use'
 import { provideEditor } from '#vue/editor/context'

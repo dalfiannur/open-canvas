@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import vue from '@vitejs/plugin-vue'
 import { createServer, type Plugin } from 'vite'
 
-import { COMPONENT_ATTRIBUTES } from '@open-pencil/dom-css/scene-graph'
-import { appSourceConfig } from '@open-pencil/vite-config/app-source'
+import { COMPONENT_ATTRIBUTES } from '@opencanvas/dom-css/scene-graph'
+import { appSourceConfig } from '@opencanvas/vite-config/app-source'
 
 import { imagesLoading } from '../dom/globals'
 import { createKitMarks, type RenderRequest } from '../kit'

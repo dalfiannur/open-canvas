@@ -7,6 +7,6 @@ export default { title: 'shadcn/Skeleton' }
 
 /** Skeleton, a line. */
 export const Default = {
-  parameters: { openpencil: { properties: { Type: 'Line' } } },
+  parameters: { opencanvas: { properties: { Type: 'Line' } } },
   render: () => <Skeleton className="h-4 w-60" />
 }

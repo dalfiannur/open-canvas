@@ -1,6 +1,6 @@
 ---
 title: Prywatność
-description: Co OpenPencil wysyła przez sieć, dlaczego wysyła anonimowe statystyki użycia i jak wyłączyć każdą z tych rzeczy.
+description: Co Open Canvas wysyła przez sieć, dlaczego wysyła anonimowe statystyki użycia i jak wyłączyć każdą z tych rzeczy.
 ---
 
 <script setup>
@@ -9,7 +9,7 @@ import {
   describePingFields,
   describeReportFields,
   describeUsageEvents
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 const columns = [
   { key: 'name', label: 'Pole', kind: 'code' },
@@ -38,9 +38,15 @@ const reportRows = rows(describeReportFields(), 'Dowolny tekst')
 - Oficjalne wersje wysyłają raz dziennie jeden anonimowy ping, bez identyfikatora. Możesz go wyłączyć.
 - Szczegółowe statystyki użycia są wysyłane tylko wtedy, gdy się na to zgodzisz, i w każdej chwili możesz z tego zrezygnować.
 
+::: warning
+
+Wydania Open Canvas są budowane bez pingu, statystyk użycia i zgłoszeń, więc nie wysyłają niczego, co opisano przed sekcją **Inne żądania sieciowe**. `feedback.openpencil.dev` należy do projektu OpenPencil, z którego wywodzi się Open Canvas.
+
+:::
+
 ## Dlaczego w ogóle zbieramy dane
 
-OpenPencil tworzy mały zespół. Musimy wiedzieć, z jakich platform, formatów plików i funkcji korzystają ludzie, żeby zdecydować, co zbudować w następnej kolejności. Musimy też pokazać, że OpenPencil jest używany, bo od tego zależy finansowanie projektu. Liczba aktywnych instalacji i obraz tego, które funkcje są ważne, odpowiadają na oba pytania bez wiedzy o tobie i twojej pracy.
+Open Canvas tworzy mały zespół. Musimy wiedzieć, z jakich platform, formatów plików i funkcji korzystają ludzie, żeby zdecydować, co zbudować w następnej kolejności. Musimy też pokazać, że Open Canvas jest używany, bo od tego zależy finansowanie projektu. Liczba aktywnych instalacji i obraz tego, które funkcje są ważne, odpowiadają na oba pytania bez wiedzy o tobie i twojej pracy.
 
 ## Codzienny ping
 
@@ -62,7 +68,7 @@ Ping jest domyślnie włączony. Wyłączysz go w **Ustawienia → Prywatność*
 
 ## Statystyki użycia
 
-Statystyki użycia są wyłączone, dopóki się nie zgodzisz. OpenPencil pyta raz, w małym okienku, które pojawia się po ekranie powitalnym przy pierwszym uruchomieniu albo przy kolejnym, jeśli jeszcze nie odpowiedziałeś, z dwoma równorzędnymi wyborami: **Nie, dziękuję** i **Udostępniaj statystyki**. Nic nie jest wybrane za ciebie, a odpowiedź możesz później zmienić w **Ustawienia → Prywatność**.
+Statystyki użycia są wyłączone, dopóki się nie zgodzisz. Open Canvas pyta raz, w małym okienku, które pojawia się po ekranie powitalnym przy pierwszym uruchomieniu albo przy kolejnym, jeśli jeszcze nie odpowiedziałeś, z dwoma równorzędnymi wyborami: **Nie, dziękuję** i **Udostępniaj statystyki**. Nic nie jest wybrane za ciebie, a odpowiedź możesz później zmienić w **Ustawienia → Prywatność**.
 
 Gdy się zgodzisz, aplikacja tworzy na urządzeniu losowy identyfikator instalacji. Nie jest on powiązany z kontem, adresem e-mail ani niczym innym, co dotyczy ciebie. Zdarzenia użycia są wysyłane razem z nim oraz z polami wersji opisanymi wyżej (<code>{{ buildFields }}</code>). Gdy przestaniesz udostępniać statystyki, aplikacja usuwa identyfikator; ponowna zgoda tworzy nowy.
 
@@ -78,9 +84,9 @@ Przyjęte zdarzenia trafiają do [PostHog](https://posthog.com), usługi anality
 
 ## Zgłoszenia błędów i problemów
 
-Gdy własny kod OpenPencil zgłosi nieoczekiwany błąd, oficjalna wersja dodaje do powiadomienia o błędzie **Zgłoś…**; błędy z rozszerzeń przeglądarki lub bez śladu stosu go nie dostają. Jeśli OpenPencil zamknął się nieoczekiwanie po błędzie albo aplikacja desktopowa napotkała błąd wewnętrzny, przy następnym uruchomieniu pojawia się ta sama propozycja, jeden raz. **Pomoc → Zgłoś problem…** jest dostępne zawsze. Obie drogi otwierają formularz, a nic nie zostaje wysłane, dopóki nie wybierzesz **Wyślij zgłoszenie**. **Co zostanie wysłane** pokazuje dokładną treść zgłoszenia przed wysłaniem. Zawiera ono:
+Gdy własny kod Open Canvas zgłosi nieoczekiwany błąd, oficjalna wersja dodaje do powiadomienia o błędzie **Zgłoś…**; błędy z rozszerzeń przeglądarki lub bez śladu stosu go nie dostają. Jeśli Open Canvas zamknął się nieoczekiwanie po błędzie albo aplikacja desktopowa napotkała błąd wewnętrzny, przy następnym uruchomieniu pojawia się ta sama propozycja, jeden raz. **Pomoc → Zgłoś problem…** jest dostępne zawsze. Obie drogi otwierają formularz, a nic nie zostaje wysłane, dopóki nie wybierzesz **Wyślij zgłoszenie**. **Co zostanie wysłane** pokazuje dokładną treść zgłoszenia przed wysłaniem. Zawiera ono:
 
-- W przypadku błędu: jego typ i komunikat, oczyszczone z kluczy, tokenów, adresów e-mail i twojej nazwy użytkownika w ścieżkach folderów, oraz miejsce w kodzie OpenPencil, w którym wystąpił. Błędy od dostawców AI, które mogą cytować twoje prompty, są wysyłane bez komunikatu.
+- W przypadku błędu: jego typ i komunikat, oczyszczone z kluczy, tokenów, adresów e-mail i twojej nazwy użytkownika w ścieżkach folderów, oraz miejsce w kodzie Open Canvas, w którym wystąpił. Błędy od dostawców AI, które mogą cytować twoje prompty, są wysyłane bez komunikatu.
 - To, co napiszesz, oraz adres e-mail, jeśli go podasz, abyśmy mogli odpowiedzieć.
 - Pola wersji opisane wyżej (<code>{{ buildFields }}</code>) oraz twój identyfikator instalacji, jeśli udostępniasz statystyki użycia.
 - Jeśli zostawisz włączone **Dołącz ostatnią aktywność**: ostatnie 50 zdarzeń z **Ustawienia → Diagnostyka**, takich jak błędy, pomiary czasu i formaty plików. Nigdy nie zawierają wiadomości czatu ani wyników narzędzi.
@@ -95,12 +101,12 @@ Zgłoszenia trafiają do `feedback.openpencil.dev`, które przekazuje je do śle
 ## Wyłączanie wszystkiego
 
 - **Ustawienia → Prywatność** mają przełącznik pingu i przełącznik statystyk użycia.
-- W aplikacji desktopowej uruchomienie OpenPencil z `OPENPENCIL_TELEMETRY=0` lub `DO_NOT_TRACK=1` w środowisku wyłącza oba.
+- W aplikacji desktopowej uruchomienie Open Canvas z `OPENCANVAS_TELEMETRY=0` lub `DO_NOT_TRACK=1` w środowisku wyłącza oba.
 - Cokolwiek wysyłają tylko oficjalne wydania. Serwery deweloperskie, samodzielnie zbudowane aplikacje i forki nie wysyłają niczego, bo przełącznik włączający wysyłanie ustawiamy tylko podczas budowania wydania.
 
 ## Inne żądania sieciowe
 
-OpenPencil działa przede wszystkim lokalnie, ale niektóre funkcje korzystają z sieci. Aplikacja desktopowa sprawdza aktualizacje przy uruchomieniu, chyba że wyłączysz to w **Ustawienia → Ogólne**. **Pomoc → Sprawdź aktualizacje…** nadal sprawdza. Wszystko inne poniżej łączy się tylko wtedy, gdy używasz danej funkcji, i tylko z wymienioną usługą.
+Open Canvas działa przede wszystkim lokalnie, ale niektóre funkcje korzystają z sieci. Aplikacja desktopowa sprawdza aktualizacje przy uruchomieniu, chyba że wyłączysz to w **Ustawienia → Ogólne**. **Pomoc → Sprawdź aktualizacje…** nadal sprawdza. Wszystko inne poniżej łączy się tylko wtedy, gdy używasz danej funkcji, i tylko z wymienioną usługą.
 
 | Funkcja                       | Z czym się łączy                                                                                                                                                                                                                                                                    |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -110,8 +116,8 @@ OpenPencil działa przede wszystkim lokalnie, ale niektóre funkcje korzystają 
 | Przechowywanie w chmurze       | Skonfigurowany przez ciebie dostawca przechowywania                                                                                                                                                                                                                                |
 | Czcionki                       | Google Fonts i Fontsource, a po włączeniu w **Ustawienia → Czcionki** także Bunny Fonts i Fontshare, które mogą dostarczyć używaną w dokumencie czcionkę, której nie masz zainstalowanej                                                                                                                                                                                   |
 | Ikony                          | Iconify API, gdy wyszukujesz lub wstawiasz ikony                                                                                                                                                                                                                                    |
-| Ikony w importowanym HTML      | jsDelivr, po indeks ikon, oraz Iconify API, po ikony-kandydatów, z którymi porównywany jest osadzony SVG, według nazwy (sam SVG nigdy nie jest wysyłany), gdy importujesz HTML; wyłączysz to w **Ustawienia → Edytor** lub przekazując `--no-icon-names` do `openpencil import` |
+| Ikony w importowanym HTML      | jsDelivr, po indeks ikon, oraz Iconify API, po ikony-kandydatów, z którymi porównywany jest osadzony SVG, według nazwy (sam SVG nigdy nie jest wysyłany), gdy importujesz HTML; wyłączysz to w **Ustawienia → Edytor** lub przekazując `--no-icon-names` do `opencanvas import` |
 | Otwórz z adresu URL            | Otwierany adres oraz arkusze stylów, czcionki i obrazy, do których prowadzi jego strona, pobierane z twojego urządzenia                                                                                                                                                             |
 | Zdjęcia stockowe               | Unsplash lub Pexels, z twoim własnym kluczem, gdy je wyszukujesz lub umieszczasz jedno z ich zdjęć                                                                                                                                                                                 |
 
-Aplikacja, usługa opinii i ta strona są open source. Lista zdarzeń znajduje się w [`packages/feedback/src/contract`](https://github.com/open-pencil/open-pencil/tree/master/packages/feedback/src/contract), a powyższe tabele są z niej generowane.
+Aplikacja, usługa opinii i ta strona są open source. Lista zdarzeń znajduje się w [`packages/feedback/src/contract`](https://github.com/dalfiannur/open-canvas/tree/master/packages/feedback/src/contract), a powyższe tabele są z niej generowane.

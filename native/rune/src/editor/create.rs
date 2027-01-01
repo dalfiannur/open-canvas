@@ -1,6 +1,6 @@
 //! Making layers: the tool picked by its key, the box drawn with it, and the layer put there.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     create::NewLayer,
     history::Property,
     layout::{Direction, drop_cell, drop_index, flow_of},

@@ -1,6 +1,6 @@
 //! Drawing lines, polygons, and stars, and setting their numbers.
 
-use open_pencil_native_model::{document::Layer, regular::Regular};
+use opencanvas_native_model::{document::Layer, regular::Regular};
 
 use super::{clicking::later, resize::handle_of, *};
 

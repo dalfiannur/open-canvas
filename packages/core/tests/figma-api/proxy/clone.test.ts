@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { createAPI, solidFill } from '#core-tests/helpers/figma-api'
 
-import { expectFills } from '@open-pencil/test-support/assert'
+import { expectFills } from '@opencanvas/test-support/assert'
 describe('clone', () => {
   test('clone creates a deep copy', () => {
     const api = createAPI()

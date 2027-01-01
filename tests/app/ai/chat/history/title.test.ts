@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import type { UIMessage } from 'ai'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { conversationTitle, type TitleDependencies } from '@/app/ai/chat/history/title'
 import type { ModelQuestion } from '@/app/ai/models/ask'

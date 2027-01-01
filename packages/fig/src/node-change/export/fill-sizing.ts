@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { layoutSizing } from '@opencanvas/scene-graph/layout'
 
 export type OwnSizingField = 'stackPrimarySizing' | 'stackCounterSizing'
 

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Keyframe, KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Keyframe, KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { drawnPoints } from '#core/editor/selection/drawn-hit'
 import { motionAtPlayhead } from '#core/geometry/motion'

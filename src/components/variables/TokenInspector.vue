@@ -3,14 +3,14 @@ import { computedAsync } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, reactive, ref, useId, watch } from 'vue'
 
-import type { VariableTokenFields } from '@open-pencil/core'
+import type { VariableTokenFields } from '@opencanvas/core'
 import {
   cssNameCodeSyntax,
   explicitCSSName,
   loadTokenValidator,
   parseCSSName,
   variableUnit
-} from '@open-pencil/dom-css/export'
+} from '@opencanvas/dom-css/export'
 import {
   isLibraryVariable,
   TOKEN_UNITS,
@@ -19,15 +19,11 @@ import {
   type VariableCollection,
   type VariableScope,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import {
-  isEasing,
-  tokenNumberFromUnit,
-  tokenNumberInUnit
-} from '@open-pencil/scene-graph/variables'
-import { randomHex } from '@open-pencil/std/random'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { isEasing, tokenNumberFromUnit, tokenNumberInUnit } from '@opencanvas/scene-graph/variables'
+import { randomHex } from '@opencanvas/std/random'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   parseTokenValueText,

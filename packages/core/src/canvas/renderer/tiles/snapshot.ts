@@ -1,6 +1,6 @@
-import type { Canvas, Paint } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { intersectVisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Canvas, Paint } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { intersectVisualBounds } from '@opencanvas/scene-graph/geometry'
 
 import type { RenderChunkIndex } from '#core/canvas/renderer/chunks'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

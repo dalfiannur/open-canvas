@@ -2,11 +2,11 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { pick } from 'es-toolkit'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { ISOMETRIC_FACES, isometricFace, takesSkew } from '@open-pencil/core/geometry'
-import { getWorldHandles, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { ISOMETRIC_FACES, isometricFace, takesSkew } from '@opencanvas/core/geometry'
+import { getWorldHandles, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 const opened: Editor[] = []
 afterEach(() => {

@@ -1,4 +1,4 @@
-import type { OpenPencilWindowAPI } from './app/browser-bridge'
+import type { OpenCanvasWindowAPI } from './app/browser-bridge'
 
 export {}
 
@@ -30,11 +30,11 @@ declare global {
   }
 
   interface Window {
-    openPencil?: OpenPencilWindowAPI
+    openCanvas?: OpenCanvasWindowAPI
     showOpenFilePicker?(options?: FilePickerOptions): Promise<FileSystemFileHandle[]>
     showSaveFilePicker?(options?: FilePickerOptions): Promise<FileSystemFileHandle>
     mockWindowOpen?(url: string): void
     /** Defined by the desktop shell; read through `src/app/tauri/capabilities.ts`. */
-    readonly __OPENPENCIL_DESKTOP_CAPABILITIES__?: unknown
+    readonly __OPENCANVAS_DESKTOP_CAPABILITIES__?: unknown
   }
 }

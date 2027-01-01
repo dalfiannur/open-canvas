@@ -1,8 +1,8 @@
 import { clamp } from 'es-toolkit'
 
-import type { ArcData, SceneNode } from '@open-pencil/scene-graph'
-import { isWholeArc } from '@open-pencil/scene-graph/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { ArcData, SceneNode } from '@opencanvas/scene-graph'
+import { isWholeArc } from '@opencanvas/scene-graph/geometry'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 /**
  * On-canvas arc handles, as Figma desktop draws and drags them on a selected ellipse. Angles run

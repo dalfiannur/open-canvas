@@ -10,11 +10,11 @@ import type {
 } from '@figma/plugin-typings/plugin-api-standalone'
 import * as v from 'valibot'
 
-import type { BlendMode, Effect, Fill, NoiseEffectParams } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { BLACK, UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import type { EffectBindingProperty } from '@open-pencil/scene-graph/variables'
+import type { BlendMode, Effect, Fill, NoiseEffectParams } from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { BLACK, UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@opencanvas/scene-graph/constants'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import type { EffectBindingProperty } from '@opencanvas/scene-graph/variables'
 
 import { TRANSPARENT } from '#core/constants'
 import { invalid, parseFigma } from '#core/figma-api/validation'

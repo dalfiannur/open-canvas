@@ -1,6 +1,6 @@
 import type { Page, Locator } from '@playwright/test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { allowAppBoot, APP_BOOT_TIMEOUT_MS } from '#tests/e2e/fixtures'
 
@@ -32,7 +32,7 @@ export class CanvasHelper extends CanvasPointer {
 
   /** Probe whether the canvas is drawing a selection marquee. */
   hasMarquee() {
-    return this.page.evaluate(() => Boolean(window.openPencil?.getStore?.()?.state.marquee))
+    return this.page.evaluate(() => Boolean(window.openCanvas?.getStore?.()?.state.marquee))
   }
 
   async waitForRender() {
@@ -61,7 +61,7 @@ export class CanvasHelper extends CanvasPointer {
    */
   async useLightPage() {
     await this.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) return
       const pages = store.graph.getPages()
       const [first] = pages
@@ -88,7 +88,7 @@ export class CanvasHelper extends CanvasPointer {
   async pasteSVG(markup: string, x: number, y: number) {
     return this.page.evaluate(
       async ({ markup, x, y }) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const pasted = await store.pasteSVG(markup, x, y)
         store.clearSelection()
@@ -101,7 +101,7 @@ export class CanvasHelper extends CanvasPointer {
 
   async setView(view: { panX: number; panY: number; zoom: number }) {
     await this.page.evaluate((next) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) {
         throw new Error('Open Canvas store not initialized')
       }
@@ -113,7 +113,7 @@ export class CanvasHelper extends CanvasPointer {
 
   async screenPositionOf(point: Vector): Promise<Vector> {
     return this.page.evaluate((scenePoint) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) {
         throw new Error('Open Canvas store not initialized')
       }
@@ -196,7 +196,7 @@ export class CanvasHelper extends CanvasPointer {
 
   /** As in a freshly opened document: nothing to undo yet. */
   async clearHistory() {
-    await this.page.evaluate(() => window.openPencil?.getStore?.().undo.clear())
+    await this.page.evaluate(() => window.openCanvas?.getStore?.().undo.clear())
   }
 
   async selectAll() {

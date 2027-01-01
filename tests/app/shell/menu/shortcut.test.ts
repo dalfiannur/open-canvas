@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import type { KeyBinding } from '@codemirror/view'
 import { compact } from 'es-toolkit'
 
-import { editorCommandMetadata } from '@open-pencil/vue/editor/commands'
+import { editorCommandMetadata } from '@opencanvas/vue/editor/commands'
 
 import type { AppMenuGroupSchema } from '@/app/shell/menu/schema'
 import {

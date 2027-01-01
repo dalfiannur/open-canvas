@@ -10,7 +10,7 @@ import {
 import { withBlendedShadow } from '#dom-css-tests/behaviours/fixtures/sets'
 import { exportStorybook } from '#dom-css/index'
 
-import { cssRules, fileText } from '@open-pencil/test-support/dom-css'
+import { cssRules, fileText } from '@opencanvas/test-support/dom-css'
 
 /** The open look a trigger frame draws around its button, tested on the button it holds. */
 const OPEN_LOOK = '.popover .popover__trigger:has(.popover__button[data-state="open"])'

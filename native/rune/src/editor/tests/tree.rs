@@ -1,6 +1,6 @@
 //! Moving layers by dragging their rows in the tree.
 
-use open_pencil_native_model::document::Page;
+use opencanvas_native_model::document::Page;
 use rune::PhysicalInput;
 
 use super::{layout::order, *};

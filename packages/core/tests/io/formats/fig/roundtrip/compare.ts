@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { JSONObject } from '@open-pencil/std/json'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { JSONObject } from '@opencanvas/std/json'
 
 import {
   type Mismatch,

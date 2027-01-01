@@ -1,6 +1,6 @@
 import type { HotkeyChord } from '@tanstack/hotkeys'
 
-import type { EditorCommandId } from '@open-pencil/vue/editor/commands'
+import type { EditorCommandId } from '@opencanvas/vue/editor/commands'
 
 export type AppMenuTarget = 'all' | 'browser' | 'native'
 

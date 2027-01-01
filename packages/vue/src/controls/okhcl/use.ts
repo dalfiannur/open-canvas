@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { useColorSpaces } from '#vue/controls/color-model/space'
 import type { ColorFieldFormat } from '#vue/controls/color-model/types'

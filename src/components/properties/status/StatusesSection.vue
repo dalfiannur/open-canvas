@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openStatusesDialog } from '@/app/editor/statuses/dialog'

@@ -2,7 +2,7 @@ import type {
   ComponentPropertyReferenceField,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 
 import { getNodeEditCapability } from '#core/editor/capabilities'
 

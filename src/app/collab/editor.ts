@@ -1,4 +1,4 @@
-import type { RoomEditor } from '@open-pencil/collab'
+import type { RoomEditor } from '@opencanvas/collab'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

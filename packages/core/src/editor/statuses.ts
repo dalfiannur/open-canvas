@@ -1,11 +1,11 @@
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
 import {
   cachedStatusWorkflow,
   shownStatusState,
   statusPlacement,
   type StatusState,
   type StatusWorkflow
-} from '@open-pencil/scene-graph/statuses'
+} from '@opencanvas/scene-graph/statuses'
 
 import { recordEdit } from './history/edit'
 import type { EditorContext } from './types'
@@ -57,7 +57,7 @@ export function createStatusActions(ctx: EditorContext) {
     next: StatusWorkflow,
     moves: Readonly<Record<string, string | null>> = {}
   ): void {
-    const { statuses } = OPEN_PENCIL_PLUGIN_DATA
+    const { statuses } = OPEN_CANVAS_PLUGIN_DATA
     const rootId = ctx.graph.rootId
     const moved = new Map<string, string | null>()
     for (const node of ctx.graph.getAllNodes()) {

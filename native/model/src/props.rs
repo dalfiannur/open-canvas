@@ -3,7 +3,7 @@
 //! values. A variant is a component of a set that says which value of each variant property it
 //! is.
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     ComponentPropDef, ComponentPropType, ComponentPropValue, NodeChange, NodeType,
     VariableDataType, VariableField,
 };
@@ -140,7 +140,7 @@ pub(crate) fn def_of(def: &ComponentPropDef) -> Option<PropDef> {
         canonical: def
             .parent_prop_def_id
             .as_ref()
-            .map_or(id, open_pencil_fig::model::GUID::packed),
+            .map_or(id, opencanvas_fig::model::GUID::packed),
         name: def.name.clone().unwrap_or_default(),
         kind: kind_of(def.r#type.as_ref()?)?,
         initial: def.initial_value.as_deref().and_then(value_of),

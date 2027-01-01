@@ -12,9 +12,9 @@ import {
   INPUT_RESET,
   type ControlModel,
   type ControlRole
-} from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { findLayerByPath, numberSettings } from '@open-pencil/scene-graph/behaviours'
+} from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { findLayerByPath, numberSettings } from '@opencanvas/scene-graph/behaviours'
 
 import type { ElementOverride, IslandRenderContext } from '#vue/canvas/islands/render'
 import { TEXT_INPUTS } from '#vue/canvas/islands/state'

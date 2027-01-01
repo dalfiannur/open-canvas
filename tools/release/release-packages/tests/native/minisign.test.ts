@@ -44,7 +44,7 @@ let directory = ''
 let artifact = ''
 
 beforeAll(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'open-pencil-minisign-'))
+  directory = await mkdtemp(join(tmpdir(), 'opencanvas-minisign-'))
   artifact = join(directory, 'OpenPencil.app.tar.gz')
   await writeFile(artifact, contents)
 })

@@ -5,8 +5,8 @@ import {
   generateImageForSize,
   GenerationRefusedError,
   MAX_GENERATION_PROMPT_LENGTH
-} from '@open-pencil/core/tools'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/tools'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { imageGenerationAvailable } from '@/app/ai/generation/state'
 import { openSettingsDialog } from '@/app/settings/dialog'

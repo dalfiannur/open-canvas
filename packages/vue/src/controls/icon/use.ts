@@ -1,9 +1,9 @@
 import { watchImmediate } from '@vueuse/core'
 import { computed, ref, shallowRef } from 'vue'
 
-import { iconColor, iconOptionApplies, type IconCollection } from '@open-pencil/core/icons'
-import { isIconModified, readIcon, type IconOptions } from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { iconColor, iconOptionApplies, type IconCollection } from '@opencanvas/core/icons'
+import { isIconModified, readIcon, type IconOptions } from '@opencanvas/scene-graph/icons'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { useUndoBatch } from '#vue/controls/undo-batch/use'
 import { useEditor } from '#vue/editor/context'

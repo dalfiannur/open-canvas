@@ -2,7 +2,7 @@ import { parseDate } from '@internationalized/date'
 import { sumBy } from 'es-toolkit'
 import { computed, ref } from 'vue'
 
-import type { MetricsSnapshot } from '@open-pencil/feedback/contract'
+import type { MetricsSnapshot } from '@opencanvas/feedback/contract'
 
 import { presetRange } from '@/app/metrics/range'
 import type { MetricsRange } from '@/app/metrics/range'
@@ -360,12 +360,12 @@ function scope(range: MetricsRange, withUsage: boolean, withActivity: boolean): 
     npm: {
       daily: inRange(npmDaily),
       packages: [
-        { name: '@open-pencil/core', value: 21_840 },
-        { name: '@open-pencil/scene-graph', value: 9_120 },
-        { name: '@open-pencil/fig', value: 4_515 },
-        { name: '@open-pencil/vue', value: 2_960 },
-        { name: '@open-pencil/mcp', value: 1_230 },
-        { name: '@open-pencil/cli', value: 941 }
+        { name: '@opencanvas/core', value: 21_840 },
+        { name: '@opencanvas/scene-graph', value: 9_120 },
+        { name: '@opencanvas/fig', value: 4_515 },
+        { name: '@opencanvas/vue', value: 2_960 },
+        { name: '@opencanvas/mcp', value: 1_230 },
+        { name: '@opencanvas/cli', value: 941 }
       ]
     },
     usage: withUsage

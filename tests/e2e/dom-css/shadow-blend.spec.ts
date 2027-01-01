@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test'
 import { fromUint8Array } from 'js-base64'
 
-import { renderNodesToHTML } from '@open-pencil/core/io/formats/html'
-import { SceneGraph, type BlendMode } from '@open-pencil/scene-graph'
+import { renderNodesToHTML } from '@opencanvas/core/io/formats/html'
+import { SceneGraph, type BlendMode } from '@opencanvas/scene-graph'
 
 import { expect, test } from '../fixtures'
 

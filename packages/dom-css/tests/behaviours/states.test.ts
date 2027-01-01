@@ -15,9 +15,9 @@ import type { DesignElement, DesignNode } from '#dom-css/types'
 import { sortBy } from 'es-toolkit/array'
 import { isEqual } from 'es-toolkit/predicate'
 
-import { emptyBehaviour, readBehaviour, withBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { cssRules } from '@open-pencil/test-support/dom-css'
+import { emptyBehaviour, readBehaviour, withBehaviour } from '@opencanvas/scene-graph/behaviours'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { cssRules } from '@opencanvas/test-support/dom-css'
 
 import {
   buttonSet,

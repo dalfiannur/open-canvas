@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Folien
-description: In OpenPencil eine Präsentation erstellen, ihre Folien anordnen, Vortragsnotizen und Animationen hinzufügen, sie vorführen und Figma-Slides-Dateien öffnen oder exportieren.
+description: In Open Canvas eine Präsentation erstellen, ihre Folien anordnen, Vortragsnotizen und Animationen hinzufügen, sie vorführen und Figma-Slides-Dateien öffnen oder exportieren.
 ---
 
 # Folien
 
-Eine Präsentation ist ein Dokument aus Folien, gebaut aus denselben Ebenen, Komponenten, Variablen und Bibliotheken wie deine Designs. OpenPencil öffnet und speichert Figma-Slides-Dateien (`.deck`) und exportiert Präsentationen als PDF und PowerPoint.
+Eine Präsentation ist ein Dokument aus Folien, gebaut aus denselben Ebenen, Komponenten, Variablen und Bibliotheken wie deine Designs. Open Canvas öffnet und speichert Figma-Slides-Dateien (`.deck`) und exportiert Präsentationen als PDF und PowerPoint.
 
 <GuideImage name="slides/grid" alt="Eine Präsentation in der Rasteransicht: Der Folienstreifen links listet fünf Folien in zwei Abschnitten auf, und die Arbeitsfläche zeigt sie in Reihen" />
 

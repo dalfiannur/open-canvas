@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderJSX, renderTree } from '@open-pencil/core/design-jsx'
+import { renderJSX, renderTree } from '@opencanvas/core/design-jsx'
 import {
   createSpecNode,
   parseSpecBlocks,
@@ -8,12 +8,12 @@ import {
   renderSpecMarkdown,
   replaceInMarkdown,
   specBlockLines
-} from '@open-pencil/core/specs'
-import { Component, Rectangle } from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { generatedFrameText } from '@open-pencil/scene-graph/generated'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+} from '@opencanvas/core/specs'
+import { Component, Rectangle } from '@opencanvas/design-jsx'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { generatedFrameText } from '@opencanvas/scene-graph/generated'
+import { readSpecBlock } from '@opencanvas/scene-graph/specs'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 
 import { blockMarkdown, markdownDefinitions, parseSpecBlock } from '#core/specs/parse'
 import { codeBlock, textBlock } from '#core/specs/text'
@@ -48,7 +48,7 @@ async function written(graph: SceneGraph, node: SceneNode): Promise<string[]> {
 const CANONICAL = [
   '# Title',
   '### Smaller heading',
-  'Some **bold**, *italic*, ~~gone~~ and `code` with a [link](https://openpencil.dev).',
+  'Some **bold**, *italic*, ~~gone~~ and `code` with a [link](https://example.com).',
   'A paragraph\nover two lines.',
   '- one\n- two\n  - nested',
   '1. first\n2. second',

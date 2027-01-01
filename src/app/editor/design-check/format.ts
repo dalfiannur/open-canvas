@@ -1,5 +1,5 @@
-import type { LintFix, LintFixRequest } from '@open-pencil/core/lint'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { LintFix, LintFixRequest } from '@opencanvas/core/lint'
+import type { MessagesOf } from '@opencanvas/vue/i18n'
 
 import { formatNumber } from '@/app/i18n/number'
 

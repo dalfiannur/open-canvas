@@ -1,18 +1,18 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { Effect as KiwiEffect, NodeChange, Paint } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { scaleGeometryPaths } from '@open-pencil/scene-graph/copy'
+import type { Effect as KiwiEffect, NodeChange, Paint } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph, SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import { scaleGeometryPaths } from '@opencanvas/scene-graph/copy'
 import {
   assignmentOverrideField,
   bindingOverrideField,
   setInstanceOverride,
   variableModeOverrideField
-} from '@open-pencil/scene-graph/instances/overrides'
-import { SHAPE_ADDRESS } from '@open-pencil/scene-graph/motion'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { EFFECT_BINDING_PROPERTIES, effectBindingField } from '@open-pencil/scene-graph/variables'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
+} from '@opencanvas/scene-graph/instances/overrides'
+import { SHAPE_ADDRESS } from '@opencanvas/scene-graph/motion'
+import { createDefaultSourceMetadata } from '@opencanvas/scene-graph/node-defaults'
+import { EFFECT_BINDING_PROPERTIES, effectBindingField } from '@opencanvas/scene-graph/variables'
+import { transformVectorNetwork } from '@opencanvas/scene-graph/vector-network'
 
 import { nodeChangeToProps } from '../node-change'
 import { modeledEffectIndexes } from '../node-change/paint'

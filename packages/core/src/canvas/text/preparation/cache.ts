@@ -1,7 +1,7 @@
-import type { TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { TypefaceFontProvider } from '@opencanvas/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 import { ResourceCache } from '#core/cache/resource'
 import type { missingGlyphOccurrences } from '#core/text/resolver'

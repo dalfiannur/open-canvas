@@ -1,4 +1,4 @@
-import { paragraphStyleAt, textVerticalOffset } from '@open-pencil/scene-graph/text'
+import { paragraphStyleAt, textVerticalOffset } from '@opencanvas/scene-graph/text'
 
 import { checklistBoxIn } from '#core/canvas/text/checklist'
 import { recordEdit } from '#core/editor/history/edit'

@@ -6,7 +6,7 @@ description: Repérez les problèmes d’accessibilité, de cohérence et de str
 
 # Vérifier les designs
 
-OpenPencil vérifie la page en cours pendant que vous travaillez et signale les calques qui enfreignent les règles de design courantes : texte difficile à lire, commandes trop petites pour être touchées, couleurs qui devraient utiliser une variable et espacements hors échelle.
+Open Canvas vérifie la page en cours pendant que vous travaillez et signale les calques qui enfreignent les règles de design courantes : texte difficile à lire, commandes trop petites pour être touchées, couleurs qui devraient utiliser une variable et espacements hors échelle.
 
 ## Trouver les problèmes
 
@@ -62,4 +62,4 @@ Le menu des réglages du panneau **Vérifier** permet de passer d’un prérégl
 
 Désactivez une règle depuis le menu de son groupe. **Réactiver les règles désactivées**, dans le menu des réglages, les rétablit. Les préréglages et les règles désactivées sont conservés d’une session à l’autre.
 
-Les mêmes règles s’exécutent en ligne de commande avec `openpencil lint` ; voir [Inspecter les fichiers](/fr/developers/cli/inspecting).
+Les mêmes règles s’exécutent en ligne de commande avec `opencanvas lint` ; voir [Inspecter les fichiers](/fr/developers/cli/inspecting).

@@ -8,7 +8,7 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { STARTUP_BUDGET_KIB, STARTUP_ENTRY, parseManifest, staticFiles } from './budget'
 

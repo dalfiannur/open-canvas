@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Easing } from '@open-pencil/scene-graph'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type Easing } from '@opencanvas/scene-graph'
 
 import { exportFigFile, parseFigFile } from '#core/io/formats/fig'
 

@@ -2,9 +2,9 @@
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 
-import type { SlotDefinitionControl, SlotInstanceOption } from '@open-pencil/vue/controls/slots'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { SlotDefinitionControl, SlotInstanceOption } from '@opencanvas/vue/controls/slots'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'

@@ -1,20 +1,20 @@
 ---
 title: Convert Figma to Lottie
-description: Export a Figma Motion or OpenPencil animation from a .fig file as Lottie JSON or a dotLottie .lottie file, without plugins, using the free, open-source OpenPencil CLI.
+description: Export a Figma Motion or Open Canvas animation from a .fig file as Lottie JSON or a dotLottie .lottie file, without plugins, using the free, open-source Open Canvas CLI.
 ---
 
 # Convert Figma to Lottie
 
-The OpenPencil CLI exports an animated frame as a Lottie animation that apps and websites play with any Lottie player. It reads the animations Figma Motion saves in a `.fig` file and those made in OpenPencil's [Motion](/user-guide/motion) panel. No plugin and no Figma account are needed.
+The Open Canvas CLI exports an animated frame as a Lottie animation that apps and websites play with any Lottie player. It reads the animations Figma Motion saves in a `.fig` file and those made in Open Canvas's [Motion](/user-guide/motion) panel. No plugin and no Figma account are needed.
 
-Install the CLI first with `npm install -g @open-pencil/cli`, or put `npx @open-pencil/cli` in place of `openpencil` in every command below. See [Install](./#install).
+Install the CLI first with `npm install -g @opencanvas/cli`, or put `npx @opencanvas/cli` in place of `opencanvas` in every command below. See [Install](./#install).
 
 ## Find the frame
 
 Lottie holds one animation, so name the frame that plays it. List the layers to find its ID:
 
 ```sh
-openpencil tree design.fig
+opencanvas tree design.fig
 ```
 
 ```text
@@ -26,7 +26,7 @@ openpencil tree design.fig
 ## Convert to Lottie JSON
 
 ```sh
-openpencil export design.fig -f lottie --node 1:3
+opencanvas export design.fig -f lottie --node 1:3
 ```
 
 This writes `design.json`, which `lottie-web`, the Lottie apps for iOS and Android, and most players open.
@@ -34,7 +34,7 @@ This writes `design.json`, which `lottie-web`, the Lottie apps for iOS and Andro
 ## Convert to dotLottie
 
 ```sh
-openpencil export design.fig -f dotlottie --node 1:3 -o spinner.lottie
+opencanvas export design.fig -f dotlottie --node 1:3 -o spinner.lottie
 ```
 
 A `.lottie` file holds the same animation, compressed, with its images kept as files inside it. It is smaller than the JSON and is what the dotLottie players and LottieFiles expect.

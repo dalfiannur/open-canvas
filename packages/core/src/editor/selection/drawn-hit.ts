@@ -1,8 +1,8 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import type { DrawnPoint } from '@open-pencil/scene-graph/hit-test'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import type { DrawnPoint } from '@opencanvas/scene-graph/hit-test'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { MotionView } from '#core/geometry/motion'
 import { createSceneGeometry } from '#core/geometry/scene'

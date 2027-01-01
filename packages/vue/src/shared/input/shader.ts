@@ -7,14 +7,14 @@ import {
   shaderHandles,
   withShaderHandleAt,
   type Editor
-} from '@open-pencil/core'
-import { createSceneGeometry } from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
+} from '@opencanvas/core'
+import { createSceneGeometry } from '@opencanvas/core/geometry'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   withShaderPaints,
   type ShaderComponent,
   type ShaderPaint
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import { withShaderComponent } from '#vue/controls/shader/preset'
 import type { DragShaderHandle, DragState } from '#vue/shared/input/types'

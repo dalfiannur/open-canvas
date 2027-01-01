@@ -4,7 +4,7 @@ import { useDevicePixelRatio, useElementBounding, useWindowFocus } from '@vueuse
 import { tv } from 'tailwind-variants'
 import { computed, onBeforeUnmount, shallowRef, watchEffect, type StyleValue } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { windowState } from '@/app/shell/title-bar'
 import { windowButtonTheme, type ThemedButton } from '@/app/shell/title-bar/button-theme'

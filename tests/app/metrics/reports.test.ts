@@ -3,7 +3,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import { omitBy } from 'es-toolkit'
 import { nextTick } from 'vue'
 
-import type { InboxReport, ReportStatus, ReportTriage } from '@open-pencil/feedback/contract'
+import type { InboxReport, ReportStatus, ReportTriage } from '@opencanvas/feedback/contract'
 
 import { useReportInbox, useReportTriage } from '@/app/metrics/reports'
 

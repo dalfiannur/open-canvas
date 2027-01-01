@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { parseVariableFormula } from '@open-pencil/scene-graph/variables'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { layoutSizing } from '@opencanvas/scene-graph/layout'
+import { parseVariableFormula } from '@opencanvas/scene-graph/variables'
 
 import { bindVariable } from '#core/tools/variables/bindings'
 import { getVariable, listVariables } from '#core/tools/variables/read'

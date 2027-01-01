@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { test, expect, openPage } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
@@ -13,7 +13,7 @@ test.describe('SkPicture scene caching', () => {
     await page.goto('/?test&no-chrome&no-rulers')
     await helper.waitForInit()
     await page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       const pageId = store.state.currentPageId
       store.graph.createNode('FRAME', pageId, {
@@ -61,7 +61,7 @@ test.describe('SkPicture scene caching', () => {
   async function cycleHover({ realMouse = false } = {}) {
     const framePoint = await helper.page.evaluate(
       ({ realMouse }) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const page = store.graph.getNode(store.state.currentPageId)
         if (!page) throw new Error('Current page not found')
@@ -81,12 +81,12 @@ test.describe('SkPicture scene caching', () => {
       const box = expectDefined(await helper.canvas.boundingBox(), 'canvas bounds')
       await helper.page.mouse.move(box.x + 800, box.y + 600)
     }
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.setHoveredNode(null))
+    await helper.page.evaluate(() => window.openCanvas?.getStore?.()?.setHoveredNode(null))
     await helper.waitForRender()
   }
 
   test('text survives real mouse hover on/off', async () => {
-    await helper.page.evaluate(() => window.openPencil?.getStore?.()?.setHoveredNode(null))
+    await helper.page.evaluate(() => window.openCanvas?.getStore?.()?.setHoveredNode(null))
     await helper.waitForRender()
     const baseline = await helper.screenshotCanvas()
     await cycleHover({ realMouse: true })

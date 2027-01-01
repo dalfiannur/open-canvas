@@ -1,11 +1,11 @@
-import type { TreeNode } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { TreeNode } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   claimSlotContent,
   instanceSlotFrames,
   slotPropertyId,
   slotScope
-} from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/slots'
 
 import { renderTree } from './icons'
 

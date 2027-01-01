@@ -1,6 +1,6 @@
 import { isEqual } from 'es-toolkit'
 
-import type { EnabledLibraryBinding } from '@open-pencil/scene-graph'
+import type { EnabledLibraryBinding } from '@opencanvas/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 

@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { acpAgentFor, AI_PROVIDERS } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { acpAgentFor, AI_PROVIDERS } from '@opencanvas/core/constants'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { AgentSetupState, PiSetupState } from '@/app/ai/agents/setup/view'
 import { modelProviderName } from '@/app/ai/models/provider-name'

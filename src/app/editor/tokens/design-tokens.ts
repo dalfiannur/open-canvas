@@ -6,13 +6,13 @@ import {
   designSystemMarkdown,
   readTokenSources,
   writeDesignMarkdown
-} from '@open-pencil/core/io/formats/design-md'
+} from '@opencanvas/core/io/formats/design-md'
 import {
   exportDesignTokens,
   type DesignTokenBundle,
   type DesignTokenIssue,
   type DesignTokenSourceFile
-} from '@open-pencil/core/io/formats/design-tokens'
+} from '@opencanvas/core/io/formats/design-tokens'
 
 import { saveExportedFile } from '@/app/document/export/files'
 import { downloadBlob } from '@/app/document/io/browser'

@@ -1,8 +1,8 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   reconcileVariableBindingUpdates,
   type BindingScope
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { computeLayout, computeSubtreeLayouts } from '#core/layout'
 import { textAutoResizeChanges } from '#core/layout/text/auto-resize'

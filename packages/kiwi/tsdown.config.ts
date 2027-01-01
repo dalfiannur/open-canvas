@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { defineConfig } from 'tsdown'
 import type { Rolldown } from 'tsdown'
 
-import { libraryConfig } from '@open-pencil/package-artifacts-tools/tsdown'
+import { libraryConfig } from '@opencanvas/package-artifacts-tools/tsdown'
 
 function rawText(): Rolldown.Plugin {
   return {

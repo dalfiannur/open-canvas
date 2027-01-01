@@ -3,8 +3,8 @@ import { expect, test } from 'bun:test'
 import { interpretInstance } from '#fig/instance-overrides/interpret'
 import type { ComponentPropAssignment, SymbolOverride } from '#fig/instance-overrides/types'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const SHOWN = guid(90)
 const TEXT = guid(91)

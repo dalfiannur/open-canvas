@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Tool } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { provideEditor } from '@open-pencil/vue'
-import { CanvasRoot, CanvasSurface } from '@open-pencil/vue/canvas'
-import { LayerTreeItem, LayerTreeRoot } from '@open-pencil/vue/primitives/LayerTree'
-import { PageListRoot } from '@open-pencil/vue/primitives/PageList'
-import { PositionControlsRoot } from '@open-pencil/vue/primitives/PositionControls'
-import { ToolbarItem, ToolbarRoot } from '@open-pencil/vue/primitives/Toolbar'
+import { createDefaultEditorState, createEditor, type Tool } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { provideEditor } from '@opencanvas/vue'
+import { CanvasRoot, CanvasSurface } from '@opencanvas/vue/canvas'
+import { LayerTreeItem, LayerTreeRoot } from '@opencanvas/vue/primitives/LayerTree'
+import { PageListRoot } from '@opencanvas/vue/primitives/PageList'
+import { PositionControlsRoot } from '@opencanvas/vue/primitives/PositionControls'
+import { ToolbarItem, ToolbarRoot } from '@opencanvas/vue/primitives/Toolbar'
 
 const graph = new SceneGraph()
 const page = graph.getPages()[0]

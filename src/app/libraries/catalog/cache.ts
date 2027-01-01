@@ -4,13 +4,13 @@ import {
   deserializeLibraryRevision,
   librarySummary,
   serializeLibraryRevision
-} from '@open-pencil/core/library'
+} from '@opencanvas/core/library'
 import type {
   ComponentLibraryRevision,
   LibrarySummary,
   SerializedComponentLibraryRevision
-} from '@open-pencil/core/library'
-import type { LibraryLocation } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import type { LibraryLocation } from '@opencanvas/scene-graph'
 
 import { libraryKey } from '@/app/libraries/keys'
 import {

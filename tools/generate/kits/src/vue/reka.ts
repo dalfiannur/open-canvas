@@ -17,7 +17,7 @@ const MARKED = '\0marked-reka'
 export function markedRekaPlugin(): Plugin {
   const parts = rekaPartMarks()
   return {
-    name: 'open-pencil:marked-reka',
+    name: 'opencanvas:marked-reka',
     enforce: 'pre',
     resolveId(id, importer) {
       return id === REKA && importer !== MARKED ? MARKED : undefined

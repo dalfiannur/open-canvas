@@ -2,10 +2,10 @@
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { createLibraryUpdatePreview, type LibraryUpdatePreview } from '@open-pencil/core/library'
-import { errorMessage } from '@open-pencil/std/errors'
-import { focusStyles } from '@open-pencil/theme'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { createLibraryUpdatePreview, type LibraryUpdatePreview } from '@opencanvas/core/library'
+import { errorMessage } from '@opencanvas/std/errors'
+import { focusStyles } from '@opencanvas/theme'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { notificationMessages } from '@/app/i18n/notifications'

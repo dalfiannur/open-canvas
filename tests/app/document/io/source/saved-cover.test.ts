@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import {
   createDocumentSourceActions,

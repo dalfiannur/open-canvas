@@ -4,7 +4,7 @@ import { effectiveFigmaSourcePayload } from '#fig/source-metadata'
 /* eslint-disable max-lines */
 import { compact } from 'es-toolkit/array'
 
-import type { Effect as KiwiEffect, NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { Effect as KiwiEffect, NodeChange } from '@opencanvas/kiwi/fig/codec'
 import type {
   ComponentPropertyDefinition,
   ComponentPropertyReferenceField,
@@ -12,24 +12,24 @@ import type {
   SceneGraph,
   SceneNode,
   VariantPropSpec
-} from '@open-pencil/scene-graph'
-import { variantOptions } from '@open-pencil/scene-graph/components'
+} from '@opencanvas/scene-graph'
+import { variantOptions } from '@opencanvas/scene-graph/components'
 import {
   DEFAULT_STROKE_MITER_LIMIT,
   DEFAULT_STROKE_WEIGHT
-} from '@open-pencil/scene-graph/constants'
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { unusedKeptComponents } from '@open-pencil/scene-graph/instances'
+} from '@opencanvas/scene-graph/constants'
+import { isGeneratedFrame } from '@opencanvas/scene-graph/generated'
+import { unusedKeptComponents } from '@opencanvas/scene-graph/instances'
 import {
   layoutGridAlignment,
   layoutGridColor,
   layoutGridCount,
   layoutGridPattern
-} from '@open-pencil/scene-graph/layout'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
-import type { GUID, Matrix, Vector } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/layout'
+import { siblingOrderKeys } from '@opencanvas/scene-graph/order-keys'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
+import type { GUID, Matrix, Vector } from '@opencanvas/scene-graph/primitives'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { exportCanvasGuides } from '../canvas-guides'
 import {
@@ -806,11 +806,11 @@ export function sceneNodeToKiwiWithContext(
   applyDeletedFrom(context, node, nc, localIdCounter)
   applyInstancePayload(context, node, nc, localIdCounter)
   if (node.type === 'COMPONENT_SET') {
-    node.pluginData = withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.nodeType, node.type)
+    node.pluginData = withPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.nodeType, node.type)
     applyStateGroup(context, node, nc)
   }
   if (node.type === 'SPEC')
-    node.pluginData = withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.nodeType, node.type)
+    node.pluginData = withPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.nodeType, node.type)
   if (nc.type === 'CANVAS') nc.pageType = 'DESIGN'
   if (node.type === 'BOOLEAN_OPERATION')
     nc.booleanOperation = toKiwiBooleanOperation(node.booleanOperation)

@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { ListVariablesResult } from '@open-pencil/core/tools'
+import type { ListVariablesResult } from '@opencanvas/core/tools'
 
 import { appTargetOptions } from '#cli/app/target'
 import { bold, entity, fmtList, fmtSummary } from '#cli/format'

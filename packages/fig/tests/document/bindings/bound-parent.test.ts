@@ -8,7 +8,7 @@ import {
 } from '#fig-tests/helpers/bindings/bound-parent'
 import { applyDocumentLayoutBindings } from '#fig/document/bindings/layout'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 const WIDER = { width: 200 }
 const TALLER = { height: 160 }

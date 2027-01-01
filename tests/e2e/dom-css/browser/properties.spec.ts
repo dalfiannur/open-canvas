@@ -1,9 +1,9 @@
-import { parseHTMLDocument, type DesignNode } from '@open-pencil/dom-css'
+import { parseHTMLDocument, type DesignNode } from '@opencanvas/dom-css'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { browserRuntimeComputeStyles } from '#tests/helpers/dom-css/browser'
 
-test.describe('@open-pencil/dom-css browser runtime properties', () => {
+test.describe('@opencanvas/dom-css browser runtime properties', () => {
   test('reports the properties the importer reads from a stylesheet, as the HTML engine does', async ({
     page
   }) => {

@@ -17,14 +17,14 @@ fn main() {
     let repeat: usize = args.next().map_or(1, |n| n.parse().unwrap());
     let file = std::fs::read(&path).unwrap();
     let start = Instant::now();
-    let doc = open_pencil_fig::Document::open(&file).unwrap();
+    let doc = opencanvas_fig::Document::open(&file).unwrap();
     println!(
         "open {:?}, {} records",
         start.elapsed(),
         doc.index.records.len()
     );
     {
-        use open_pencil_fig::expand::{Source, Step};
+        use opencanvas_fig::expand::{Source, Step};
         let (mut layers, mut distinct_total) = (0usize, 0usize);
         let mut everywhere = std::collections::HashSet::new();
         for page in 0..doc.index.pages.len() {

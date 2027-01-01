@@ -1,4 +1,4 @@
-import type { HyperlinkTarget } from '@open-pencil/scene-graph'
+import type { HyperlinkTarget } from '@opencanvas/scene-graph'
 
 /**
  * URLs Figma links to: web addresses with a host, in lower case and without surrounding space,
@@ -6,7 +6,7 @@ import type { HyperlinkTarget } from '@open-pencil/scene-graph'
  */
 export const LINK_URL = /^(?:https?:\/\/[^\s/?#]+\S*|mailto:\S+|tel:\S+)$/
 
-/** A host such as `openpencil.dev` or `openpencil.dev:8080`, which a link typed without its scheme starts with. */
+/** A host such as `example.com` or `example.com:8080`, which a link typed without its scheme starts with. */
 const BARE_HOST = /^[\w-]+(?:\.[\w-]+)+(?::\d+)?(?:[/?#]\S*)?$/
 const BARE_EMAIL = /^[^\s@:/]+@[\w-]+(?:\.[\w-]+)+$/
 

@@ -1,17 +1,17 @@
 import { beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { maxOf } from '@open-pencil/std/arrays'
-import { parseFixture } from '@open-pencil/test-support/fig/fixtures'
+import { parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { maxOf } from '@opencanvas/std/arrays'
+import { parseFixture } from '@opencanvas/test-support/fig/fixtures'
 import {
   childMatching,
   childNamed,
   collectAllNodes,
   previewChild
-} from '@open-pencil/test-support/fig/traversal'
-import { readFixtureBytes } from '@open-pencil/test-support/paths'
+} from '@opencanvas/test-support/fig/traversal'
+import { readFixtureBytes } from '@opencanvas/test-support/paths'
 
 import { computeContentBounds } from '#core/io/formats/raster'
 setDefaultTimeout(60_000)

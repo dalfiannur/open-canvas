@@ -1,8 +1,8 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode, SceneGraph } from '@open-pencil/scene-graph'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { shownStatusState } from '@open-pencil/scene-graph/statuses'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneNode, SceneGraph } from '@opencanvas/scene-graph'
+import type { Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { shownStatusState } from '@opencanvas/scene-graph/statuses'
 
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'
 import { SECTION_TITLE_RADIUS } from '#core/constants'

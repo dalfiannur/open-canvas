@@ -133,12 +133,12 @@ export const ControlSizes = meta.story({
 
 type SelectArgs = { size: keyof typeof selectTheme.variants.size; disabled: boolean }
 
-/** A closed select in each size, as Open Canvas's own UI kit draws it (`parameters.openpencil`). */
+/** A closed select in each size, as Open Canvas's own UI kit draws it (`parameters.opencanvas`). */
 export const Variants = meta.type<{ args: SelectArgs }>().story({
   args: { size: 'xs', disabled: false },
   argTypes: { size: { control: 'select', options: Object.keys(selectTheme.variants.size) } },
   parameters: {
-    openpencil: { variants: { size: 'Size' }, states: true, cell: { width: 176, height: 52 } }
+    opencanvas: { variants: { size: 'Size' }, states: true, cell: { width: 176, height: 52 } }
   },
   render: (args: SelectArgs) => ({
     components: { AppSelect },

@@ -5,14 +5,14 @@ import {
   sceneNodeToDesignDocument,
   type DesignElement,
   type DesignNode
-} from '@open-pencil/dom-css/export'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/dom-css/export'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createSlide,
   createSlideGrid,
   createSlideRow,
   defaultLayerAnimation
-} from '@open-pencil/scene-graph/slides'
+} from '@opencanvas/scene-graph/slides'
 
 function element(node: DesignNode | undefined): DesignElement {
   if (node?.type !== 'element') throw new Error('Expected an element')

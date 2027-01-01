@@ -1,8 +1,8 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { ColorProfile, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { trimsPath } from '@open-pencil/scene-graph/motion'
+import type { ColorProfile, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { readIcon } from '@opencanvas/scene-graph/icons'
+import { trimsPath } from '@opencanvas/scene-graph/motion'
 
 import { DesignTokens, type CSSModes } from '../tokens/references'
 import type { DesignDocument, DesignElement, DesignNode, DesignStyleDeclaration } from '../types'

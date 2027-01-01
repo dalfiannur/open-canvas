@@ -2,9 +2,9 @@ import { describe, test, expect } from 'bun:test'
 
 import { setupTextEdit } from '#core-tests/helpers/text/edit'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { getInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 describe('text edit undo in an instance', () => {
   test('keeps an empty text override inside an instance through sync and undo', () => {

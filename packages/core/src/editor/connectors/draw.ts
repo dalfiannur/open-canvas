@@ -1,6 +1,6 @@
-import type { ConnectorEndpoint } from '@open-pencil/scene-graph'
-import { createConnector, layoutConnector } from '@open-pencil/scene-graph/connectors'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { ConnectorEndpoint } from '@opencanvas/scene-graph'
+import { createConnector, layoutConnector } from '@opencanvas/scene-graph/connectors'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import {
   connectorAttachment,

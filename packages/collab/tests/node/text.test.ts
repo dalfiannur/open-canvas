@@ -4,8 +4,8 @@ import { decodeNodeFromYjs, syncEncodedNodeToYMap } from '#collab/node/codec'
 import { SPEC_SOURCE_FIELD, writeText } from '#collab/node/text'
 import * as Y from 'yjs'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { readSpecBlock, withSpecBlock } from '@open-pencil/scene-graph/specs'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { readSpecBlock, withSpecBlock } from '@opencanvas/scene-graph/specs'
 
 function blockLayer(source: string): SceneNode {
   const graph = new SceneGraph()

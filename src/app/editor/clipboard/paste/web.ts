@@ -1,9 +1,9 @@
 import { escapeRegExp } from 'es-toolkit'
 
-import type { ClipboardSnapshot, Editor, EditorUndoEntry, PastedTextLink } from '@open-pencil/core'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { ClipboardSnapshot, Editor, EditorUndoEntry, PastedTextLink } from '@opencanvas/core'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { errorMessage } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { loadHTMLImporter } from '@/app/document/io/importer'
 import { pageFetch } from '@/app/document/io/url/fetch'

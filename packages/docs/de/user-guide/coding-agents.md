@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Coding-Agents
-description: Claude Code, Codex, Cursor oder einen anderen Coding-Agenten, den du schon hast, als KI in der OpenPencil-Desktop-App verwenden.
+description: Claude Code, Codex, Cursor oder einen anderen Coding-Agenten, den du schon hast, als KI in der Open Canvas-Desktop-App verwenden.
 ---
 
 # Coding-Agents
 
-Die Desktop-App kann einen Coding-Agenten, den du schon hast, als ihre KI verwenden: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursor](#cursor), [Grok Build](#grok-build) oder [Pi](#pi). Der Agent läuft auf deinem Computer mit deinem eigenen Abo, und OpenPencil gibt ihm die Werkzeuge, um auf der Arbeitsfläche zu arbeiten.
+Die Desktop-App kann einen Coding-Agenten, den du schon hast, als ihre KI verwenden: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursor](#cursor), [Grok Build](#grok-build) oder [Pi](#pi). Der Agent läuft auf deinem Computer mit deinem eigenen Abo, und Open Canvas gibt ihm die Werkzeuge, um auf der Arbeitsfläche zu arbeiten.
 
 Coding-Agenten brauchen die [Desktop-App](/de/download): Der Browser kann keine Programme auf deinem Computer starten.
 
@@ -19,7 +19,7 @@ Coding-Agenten brauchen die [Desktop-App](/de/download): Der Browser kann keine 
 
 Der MCP-Server, der dem Agenten die Werkzeuge für die Arbeitsfläche gibt, ist in die App eingebaut; mehr musst du nicht installieren.
 
-**OpenPencil-Werkzeuge** zeigt, ob der Agent die Werkzeuge für die Arbeitsfläche erreicht. **Erneut prüfen** sieht noch einmal nach, nachdem du etwas installiert oder dich angemeldet hast.
+**Open Canvas-Werkzeuge** zeigt, ob der Agent die Werkzeuge für die Arbeitsfläche erreicht. **Erneut prüfen** sieht noch einmal nach, nachdem du etwas installiert oder dich angemeldet hast.
 
 Nutzt du den Agenten schon in einem Terminal, kann er sich selbst einrichten: Klicke auf seiner Karte auf **Einrichtungs-Prompt kopieren** und füge den Prompt in den Agenten ein.
 
@@ -102,21 +102,21 @@ Unter Windows verwendest du den PowerShell-Befehl auf dieser Seite. Führe einma
 
 ## Pi
 
-Pi läuft über das Begleitprogramm von OpenPencil, das Node.js 22.15 oder neuer oder Bun braucht. Die geführte Einrichtung installiert es mit einem Klick, oder du installierst es selbst:
+Pi läuft über das Begleitprogramm von Open Canvas, das Node.js 22.15 oder neuer oder Bun braucht. Die geführte Einrichtung installiert es mit einem Klick, oder du installierst es selbst:
 
 ```sh
-npm install -g @open-pencil/harness
+npm install -g @opencanvas/harness
 ```
 
-Pi verwendet die Anbieter, bei denen du dich in Pi angemeldet hast, daher musst du keinen Schlüssel einfügen. Führe `pi` aus, melde dich mit `/login` an und wähle mit `/model` ein Standardmodell. Um in OpenPencil ein anderes Modell zu verwenden, gib es in den Pi-Einstellungen in OpenPencil als `provider/model` ein. Mit einem Schlüssel für [AI Gateway](https://vercel.com/ai-gateway) verwendet Pi stattdessen das Gateway.
+Pi verwendet die Anbieter, bei denen du dich in Pi angemeldet hast, daher musst du keinen Schlüssel einfügen. Führe `pi` aus, melde dich mit `/login` an und wähle mit `/model` ein Standardmodell. Um in Open Canvas ein anderes Modell zu verwenden, gib es in den Pi-Einstellungen in Open Canvas als `provider/model` ein. Mit einem Schlüssel für [AI Gateway](https://vercel.com/ai-gateway) verwendet Pi stattdessen das Gateway.
 
-Pi kann keine Bilder lesen. Nach einem Neustart von Pi oder OpenPencil geht eine Unterhaltung in einer neuen Pi-Sitzung weiter.
+Pi kann keine Bilder lesen. Nach einem Neustart von Pi oder Open Canvas geht eine Unterhaltung in einer neuen Pi-Sitzung weiter.
 
 ## Fehlerbehebung
 
-- **Nach der Installation nicht gefunden.** Apps, die über das Dock oder das Startmenü gestartet werden, sehen nicht jeden Ordner, den dein Terminal sieht. OpenPencil sucht in den üblichen Ordnern von npm, Bun, Volta, mise und Homebrew. Liegt deiner woanders, füge ihn zum `PATH` deiner Login-Shell hinzu und starte OpenPencil neu.
+- **Nach der Installation nicht gefunden.** Apps, die über das Dock oder das Startmenü gestartet werden, sehen nicht jeden Ordner, den dein Terminal sieht. Open Canvas sucht in den üblichen Ordnern von npm, Bun, Volta, mise und Homebrew. Liegt deiner woanders, füge ihn zum `PATH` deiner Login-Shell hinzu und starte Open Canvas neu.
 - **Aktualisierung nötig.** Das Begleitprogramm von Pi passt nicht zur Version der App. Klicke auf den Aktualisierungs-Button oder führe den Befehl aus, den die geführte Einrichtung zeigt, und dann **Erneut prüfen**.
-- **Der Agent erreicht die Werkzeuge von OpenPencil nicht** oder kann die Arbeitsfläche nicht bearbeiten. Prüfe, ob der MCP-Server unter **Einstellungen → MCP** läuft. Codex überspringt den Server von OpenPencil, wenn seine eigene `config.toml` einen Server namens `open-pencil` enthält: Entferne diesen Eintrag.
+- **Der Agent erreicht die Werkzeuge von Open Canvas nicht** oder kann die Arbeitsfläche nicht bearbeiten. Prüfe, ob der MCP-Server unter **Einstellungen → MCP** läuft. Codex überspringt den Server von Open Canvas, wenn seine eigene `config.toml` einen Server namens `opencanvas` enthält: Entferne diesen Eintrag.
 - **Der Agent bittet dich, dich anzumelden.** Klicke in der geführten Einrichtung auf **Anmelden** oder melde dich mit dem eigenen Befehl des Agenten an und sende deine Nachricht dann erneut.
 
-Der Agent arbeitet in einem eigenen Ordner in den App-Daten von OpenPencil, daher übernimmt er keine Projekteinstellungen aus deinem Home-Ordner. Er verwendet aber weiterhin seine eigenen Einstellungen, etwa die MCP-Server und Regeln in `~/.codex` oder `~/.claude`.
+Der Agent arbeitet in einem eigenen Ordner in den App-Daten von Open Canvas, daher übernimmt er keine Projekteinstellungen aus deinem Home-Ordner. Er verwendet aber weiterhin seine eigenen Einstellungen, etwa die MCP-Server und Regeln in `~/.codex` oder `~/.claude`.

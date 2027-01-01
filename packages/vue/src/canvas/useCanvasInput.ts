@@ -1,8 +1,8 @@
 import { useEventListener } from '@vueuse/core'
 import { getCurrentInstance, onDeactivated, onScopeDispose, ref, watch, type Ref } from 'vue'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { resolveEditorProfile, type Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { createAutoLayoutValueEdit } from '#vue/canvas/auto-layout/value-edit'
 import { createGuideInput } from '#vue/canvas/guides/input'

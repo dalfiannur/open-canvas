@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { LottieLeftOut } from '@open-pencil/scene-graph/lottie'
-import { useLottie } from '@open-pencil/vue/controls/lottie'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { LottieLeftOut } from '@opencanvas/scene-graph/lottie'
+import { useLottie } from '@opencanvas/vue/controls/lottie'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import PanelSection from '@/components/ui/panel/PanelSection.vue'

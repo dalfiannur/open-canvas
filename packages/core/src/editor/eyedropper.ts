@@ -1,10 +1,10 @@
 import { isEqual } from 'es-toolkit'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import { newStrokeGeometry } from '@open-pencil/scene-graph/node-defaults'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { Fill, SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { toExtendedSRGB } from '@opencanvas/scene-graph/color'
+import { newStrokeGeometry } from '@opencanvas/scene-graph/node-defaults'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { drawAtDetail } from '#core/canvas/images/sampling'
 import { documentImageInfo } from '#core/canvas/renderer/colors'

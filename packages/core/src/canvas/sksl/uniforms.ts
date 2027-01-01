@@ -1,4 +1,4 @@
-import type { RuntimeEffect } from '@open-pencil/canvaskit'
+import type { RuntimeEffect } from '@opencanvas/canvaskit'
 
 export type Float2 = readonly [number, number]
 export type Float3 = readonly [number, number, number]

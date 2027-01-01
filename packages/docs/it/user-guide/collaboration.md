@@ -26,7 +26,7 @@ Entri con un nome inventato, come *Teal Fox*. Cambialo nel pannello Condividi o 
 
 Non c’è un server che conserva il file: si trova sui computer delle persone che sono state nella stanza. Quindi una stanza si apre solo mentre una di loro è online. Fino ad allora, la scheda indica che è in attesa, e il file si apre appena entra qualcuno che lo possiede. Una stanza in cui sei già stato si apre subito dalla tua copia, e le tue modifiche si sincronizzano quando gli altri tornano.
 
-Le modifiche di persone diverse si uniscono, anche quando due persone spostano o riordinano livelli nello stesso momento. Per stare nella stessa stanza, tutti devono avere una versione recente di OpenPencil.
+Le modifiche di persone diverse si uniscono, anche quando due persone spostano o riordinano livelli nello stesso momento. Per stare nella stessa stanza, tutti devono avere una versione recente di Open Canvas.
 
 **Esci dalla stanza**, nel pannello Condividi, termina la tua partecipazione alla stanza. Il file resta aperto come una copia che puoi salvare.
 

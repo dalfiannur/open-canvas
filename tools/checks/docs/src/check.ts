@@ -21,8 +21,8 @@ import type { ProgrammableLabels, SidebarLabels } from '#docs-config/labels'
 import { sdkSidebar } from '#docs-config/sdk/sidebar'
 import { developersSidebar, docsSidebar } from '#docs-config/sidebars'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import { checkGuideMap } from './guides'
 import { checkDocsIntegrity } from './integrity'

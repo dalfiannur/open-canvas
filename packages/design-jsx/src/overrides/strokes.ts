@@ -3,9 +3,9 @@ import { STROKE_ALIGN, STROKE_CAP, STROKE_JOIN } from '#design-jsx/enums'
 import type { LayerProps } from '#design-jsx/schema'
 import { omit } from 'es-toolkit'
 
-import type { ColorProfile, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { ColorProfile, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { isColor } from './fills'
 

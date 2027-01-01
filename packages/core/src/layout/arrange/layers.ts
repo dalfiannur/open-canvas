@@ -1,9 +1,9 @@
 import { uniq } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { connectorsAffectedBy, layoutConnector } from '@open-pencil/scene-graph/connectors'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { minOf } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { connectorsAffectedBy, layoutConnector } from '@opencanvas/scene-graph/connectors'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { minOf } from '@opencanvas/std/arrays'
 
 import { applyArrangement } from './apply'
 import {

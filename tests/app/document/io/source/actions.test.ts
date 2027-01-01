@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, jest, test, vi } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
-import { libraryResourcesPastedTwice } from '@open-pencil/test-support/library'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { asDouble } from '@opencanvas/test-support/doubles'
+import { libraryResourcesPastedTwice } from '@opencanvas/test-support/library'
 
 import { autosaveFilesEnabled, setAutosaveFilesEnabled } from '@/app/document/autosave/preferences'
 import * as saveTargets from '@/app/document/io/save/targets'

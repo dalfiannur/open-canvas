@@ -1,6 +1,6 @@
-import type { Canvas, ImageFilter } from '@open-pencil/canvaskit'
-import type { BlendMode, Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { blurSigma, drawnBlurRadius, blurReach } from '@open-pencil/scene-graph/blur'
+import type { Canvas, ImageFilter } from '@opencanvas/canvaskit'
+import type { BlendMode, Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { blurSigma, drawnBlurRadius, blurReach } from '@opencanvas/scene-graph/blur'
 import {
   computeAccurateBounds,
   rectToVisualBounds,
@@ -8,12 +8,12 @@ import {
   unionVisualBounds,
   visualBoundsToRect,
   type VisualBounds
-} from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { regionFills } from '@open-pencil/scene-graph/vector-network'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/geometry'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { isLayerContainer } from '@opencanvas/scene-graph/node-defaults'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { regionFills } from '@opencanvas/scene-graph/vector-network'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import {
   needsIsolatedBlendLayer,

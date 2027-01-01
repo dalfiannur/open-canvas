@@ -6,20 +6,20 @@ import { $ } from 'bun'
 import { toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { createOffscreenRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { prepareGraphFonts } from '@open-pencil/core/text'
-import { parseFigBuffer } from '@open-pencil/fig'
+import { createOffscreenRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { renderNodesToImage } from '@opencanvas/core/io/formats/raster'
+import { prepareGraphFonts } from '@opencanvas/core/text'
+import { parseFigBuffer } from '@opencanvas/fig'
 import {
   interpretInstance,
   materializeInstance,
   type InstanceOccurrence,
   type InstancePathDiagnostic
-} from '@open-pencil/fig/instance-overrides'
-import { nodeChangeToProps } from '@open-pencil/fig/node-change'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/fig/instance-overrides'
+import { nodeChangeToProps } from '@opencanvas/fig/node-change'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 // Render the interpreter output directly. No legacy import, export/reimport, or layout pass.
 const { values } = parseArgs({

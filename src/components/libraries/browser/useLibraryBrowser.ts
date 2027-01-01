@@ -1,18 +1,18 @@
 import { computed, onScopeDispose, ref, shallowReactive, shallowRef, watch } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
+import { createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
 import {
   createComponentPreview,
   showPreviewVariant,
   isLibraryComponentAsset,
   type ComponentLibraryRevision,
   type ComponentPreview
-} from '@open-pencil/core/library'
-import type { ComponentPropertyType, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { defaultVariant } from '@open-pencil/scene-graph/components'
-import { instanceSlotFrames, ownsSlotContent, slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useLocale } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/library'
+import type { ComponentPropertyType, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { defaultVariant } from '@opencanvas/scene-graph/components'
+import { instanceSlotFrames, ownsSlotContent, slotPropertyId } from '@opencanvas/scene-graph/slots'
+import { errorMessage } from '@opencanvas/std/errors'
+import { useLocale } from '@opencanvas/vue/i18n'
 
 import { loadFont } from '@/app/editor/fonts'
 import type { EditorStore } from '@/app/editor/session'

@@ -41,7 +41,7 @@ export async function lintFiles(
   sources: Record<string, string>,
   rules: Record<string, string | readonly unknown[]>
 ): Promise<Diagnostic[]> {
-  const directory = await mkdtemp(join(tmpdir(), 'open-pencil-oxlint-plugin-'))
+  const directory = await mkdtemp(join(tmpdir(), 'opencanvas-oxlint-plugin-'))
   try {
     const sourcePaths = await Promise.all(
       Object.entries(sources).map(async ([relativePath, source]) => {
@@ -89,7 +89,7 @@ export async function lintWithConfig(
   return diagnostics
 }
 
-/** The diagnostics of one rule, by its full ID: Oxlint reports `@open-pencil/data/no-x` as `@open-pencil/data(no-x)`. */
+/** The diagnostics of one rule, by its full ID: Oxlint reports `@opencanvas/data/no-x` as `@opencanvas/data(no-x)`. */
 export function ruleDiagnostics(diagnostics: Diagnostic[], rule: string): Diagnostic[] {
   const at = rule.lastIndexOf('/')
   const code = `${rule.slice(0, at)}(${rule.slice(at + 1)})`

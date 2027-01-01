@@ -3,7 +3,7 @@ import {
   ChannelSliderRoot,
   ChannelSliderThumb,
   ChannelSliderTrack
-} from '@open-pencil/vue/primitives/ChannelSlider'
+} from '@opencanvas/vue/primitives/ChannelSlider'
 
 import { useColorSliderUI } from '@/components/color-picker-panel/ui'
 import type { ColorSliderUI } from '@/components/color-picker-panel/ui'

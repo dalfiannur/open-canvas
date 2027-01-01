@@ -1,4 +1,4 @@
-import type { EditorCommandId } from '@open-pencil/vue/editor/commands'
+import type { EditorCommandId } from '@opencanvas/vue/editor/commands'
 
 import type { runFocusedCommand } from '@/app/shell/commands/focused'
 
@@ -16,7 +16,7 @@ async function runAsNativeMenu(id: EditorCommandId): Promise<string[]> {
     '/src/app/shell/commands/focused.ts'
   )
   return focusedModule.evaluate(async (commands, id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const ran: string[] = []
     commands.runFocusedCommand(store, (command) => ran.push(command), id)

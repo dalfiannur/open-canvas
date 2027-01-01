@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 interface RawMetadataOracle {
   page: {

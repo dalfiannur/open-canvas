@@ -2,8 +2,8 @@
 import { useObjectUrl } from '@vueuse/core'
 import { computed, ref, toRef } from 'vue'
 
-import { focusStyles } from '@open-pencil/theme'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { focusStyles } from '@opencanvas/theme'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { AttachmentPresentation } from '@/app/ai/attachment/presentation/types'
 import { AppDialogBody, AppDialogHeader, AppDialogRoot } from '@/components/ui/dialog'

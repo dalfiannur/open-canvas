@@ -3,7 +3,7 @@ import { compact } from 'es-toolkit/array'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { DesignIssueCounts } from '@/app/editor/design-check/issues'
 import Tip from '@/components/ui/overlay/Tip.vue'

@@ -2,10 +2,10 @@ import { mock } from 'bun:test'
 
 import { asRenderer } from '#core-tests/canvas/helpers'
 
-import type { InputRect, Paint } from '@open-pencil/canvaskit'
-import { SceneGraph, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { InputRect, Paint } from '@opencanvas/canvaskit'
+import { SceneGraph, type Fill, type SceneNode } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { createRendererImages } from '#core/canvas/images/state'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

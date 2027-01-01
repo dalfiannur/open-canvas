@@ -3,10 +3,10 @@ import { afterEach, expect, test, vi } from 'bun:test'
 import 'fake-indexeddb/auto'
 import { isEqual } from 'es-toolkit'
 
-import { MemoryLibraryCatalog, type LibraryCatalog } from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { MemoryLibraryCatalog, type LibraryCatalog } from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   setActiveEditorStore,

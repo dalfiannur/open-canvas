@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { readSpecMarkdown } from '@open-pencil/core/specs'
-import { readSpecBlock, withSpecBlock } from '@open-pencil/scene-graph/specs'
-import { DEADLINE_MS, sleep, withDeadline } from '@open-pencil/std/timing'
+import { createEditor } from '@opencanvas/core'
+import { readSpecMarkdown } from '@opencanvas/core/specs'
+import { readSpecBlock, withSpecBlock } from '@opencanvas/scene-graph/specs'
+import { DEADLINE_MS, sleep, withDeadline } from '@opencanvas/std/timing'
 
 type Editor = ReturnType<typeof createEditor>
 

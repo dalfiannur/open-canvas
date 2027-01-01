@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { effectiveFigmaRawNodeFields, parseFigBuffer, materializeDocument } from '@open-pencil/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { MAX_EXPORT_SCALE } from '@open-pencil/scene-graph/export-scale'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { effectiveFigmaRawNodeFields, parseFigBuffer, materializeDocument } from '@opencanvas/fig'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { MAX_EXPORT_SCALE } from '@opencanvas/scene-graph/export-scale'
 
 function decodeExport(bytes: Uint8Array) {
   return parseFigBuffer(new Uint8Array(bytes).buffer)

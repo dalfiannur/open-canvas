@@ -1,5 +1,5 @@
-import type { VariableModeChoice } from '@open-pencil/vue/controls/variable-modes'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { VariableModeChoice } from '@opencanvas/vue/controls/variable-modes'
+import type { MessagesOf } from '@opencanvas/vue/i18n'
 
 type PanelMessages = MessagesOf<'panels'>
 

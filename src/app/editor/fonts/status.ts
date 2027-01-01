@@ -1,11 +1,11 @@
 import { computed, onScopeDispose, ref, watch } from 'vue'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { DocumentFontUses, fontFaceDemand, fontManager, fontResolver } from '@open-pencil/core/text'
-import { errorMessage } from '@open-pencil/std/errors'
-import { untilAborted } from '@open-pencil/std/timing'
-import { useEditorEvent } from '@open-pencil/vue/editor/events'
-import { useLocale } from '@open-pencil/vue/i18n'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { DocumentFontUses, fontFaceDemand, fontManager, fontResolver } from '@opencanvas/core/text'
+import { errorMessage } from '@opencanvas/std/errors'
+import { untilAborted } from '@opencanvas/std/timing'
+import { useEditorEvent } from '@opencanvas/vue/editor/events'
+import { useLocale } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { loadFont, onInstalledFontsChanged, requestLocalFontAccess } from '@/app/editor/fonts'

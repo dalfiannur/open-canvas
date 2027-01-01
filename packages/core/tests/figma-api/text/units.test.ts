@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { lineHeightPixels, percentLength, pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { lineHeightPixels, percentLength, pixelLength } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { registerTestFont } from '@opencanvas/test-support/fonts/bundled'
 
 beforeAll(() => registerTestFont())
 

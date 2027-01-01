@@ -12,11 +12,11 @@ import {
   watch
 } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { JSX_REFERENCE } from '@open-pencil/design-jsx'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { useEditorEvent } from '@open-pencil/vue/editor/events'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@opencanvas/core'
+import { JSX_REFERENCE } from '@opencanvas/design-jsx'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { useEditorEvent } from '@opencanvas/vue/editor/events'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   commitDOMCodeSession,

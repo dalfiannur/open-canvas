@@ -1,6 +1,6 @@
 import { generate, parse, walk } from 'css-tree'
 
-import { parseCSSColor } from '@open-pencil/scene-graph/css'
+import { parseCSSColor } from '@opencanvas/scene-graph/css'
 
 import type { KitTheme } from './kit'
 

@@ -9,7 +9,7 @@ use tauri::{Runtime, Webview};
 use crate::files::grants::from_editor;
 
 /// The pasteboard type Sketch puts copied layers under, gzip-compressed JSON
-/// (`SKETCH_PASTEBOARD_TYPE` in `@open-pencil/sketch`).
+/// (`SKETCH_PASTEBOARD_TYPE` in `@opencanvas/sketch`).
 #[cfg(target_os = "macos")]
 const SKETCH_LAYERS: &str = "com.bohemiancoding.sketch.v3";
 

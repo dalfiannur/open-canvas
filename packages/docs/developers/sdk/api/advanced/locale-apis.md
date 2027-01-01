@@ -1,6 +1,6 @@
 ---
 title: Locale APIs
-description: Lower-level locale stores and metadata exported by @open-pencil/vue.
+description: Lower-level locale stores and metadata exported by @opencanvas/vue.
 ---
 
 # Locale APIs
@@ -18,7 +18,7 @@ Use these when you want direct store access or need to integrate locale state wi
 ## Usage
 
 ```ts
-import { locale, localeSetting, setLocale, AVAILABLE_LOCALES, LOCALE_LABELS } from '@open-pencil/vue/i18n'
+import { locale, localeSetting, setLocale, AVAILABLE_LOCALES, LOCALE_LABELS } from '@opencanvas/vue/i18n'
 ```
 
 ## Notes

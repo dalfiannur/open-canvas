@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { createSpecNode, readSpecMarkdown, renderSpecMarkdown } from '@open-pencil/core/specs'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { createSpecNode, readSpecMarkdown, renderSpecMarkdown } from '@opencanvas/core/specs'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { readSpecBlock } from '@opencanvas/scene-graph/specs'
+import { uint8ArrayToArrayBuffer } from '@opencanvas/test-support/paths'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 
 test('a spec saves to .fig as a frame with its layers and opens again as a spec', async () => {
   await initCodec()

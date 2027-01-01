@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { singleExportNode } from '#core/io/targets'
 import type { ExportRequest, ExportWarning, IOContext, IOFormatAdapter } from '#core/io/types'

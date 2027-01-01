@@ -1,6 +1,6 @@
 import { expect, fn, userEvent, within } from 'storybook/test'
 
-import type { CampaignContent } from '@open-pencil/feedback/contract'
+import type { CampaignContent } from '@opencanvas/feedback/contract'
 
 import { provideCollabPanel } from '@/components/collab-panel/context'
 import ShareOrJoinRoom from '@/components/collab-panel/ShareOrJoinRoom.vue'

@@ -1,11 +1,11 @@
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import type {
   ComponentPropertyDefinition,
   ComponentPropertyType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { canCreateInstance } from '@open-pencil/scene-graph/instances'
+} from '@opencanvas/scene-graph'
+import { canCreateInstance } from '@opencanvas/scene-graph/instances'
 
 import { MIXED, type MixedValue } from '#vue/controls/node-props/helpers'
 import { locale } from '#vue/i18n/locale'

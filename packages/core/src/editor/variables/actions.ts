@@ -9,12 +9,12 @@ import {
   type VariableCollection,
   type VariableType,
   type VariableValue
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   everyVariableIdOf,
   tokenExpressionForValue,
   type BindingScope
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

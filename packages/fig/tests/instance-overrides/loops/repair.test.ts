@@ -24,8 +24,8 @@ import { createReferenceGraph, loopReferences } from '#fig/instance-overrides/lo
 import { createSourceIndex, parentIdOf } from '#fig/instance-overrides/source-index'
 import { DEFAULT_SLOT_CONTENT } from '#fig/instance-overrides/types'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 // How the repair walks a document's definitions, which every read and save must agree with. The
 // walk is the one measured in Figma; cases Figma's editor cannot produce, such as a component

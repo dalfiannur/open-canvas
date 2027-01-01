@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { settingsErrorMessage } from '@/app/settings/credentials/errors'
 import { CredentialStoreError } from '@/app/settings/credentials/types'

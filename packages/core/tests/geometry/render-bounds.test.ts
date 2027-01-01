@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportBounds } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { exportBounds } from '@opencanvas/core/io/formats/raster'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { registerTestFont } from '@opencanvas/test-support/fonts/bundled'
 
 type Rectangle = ReturnType<FigmaAPI['createRectangle']>
 

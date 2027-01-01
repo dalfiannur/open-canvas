@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { ListPagesResult } from '@open-pencil/core/tools'
+import type { ListPagesResult } from '@opencanvas/core/tools'
 
 import { documentArgs } from '#cli/app/target'
 import { bold, fmtList, entity } from '#cli/format'

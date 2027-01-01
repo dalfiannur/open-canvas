@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   colorToProfileCSS,
   convertColor,
@@ -12,7 +12,7 @@ import {
   setNodeFillOkHCL,
   toExtendedSRGB,
   tryParseColor
-} from '@open-pencil/scene-graph/color'
+} from '@opencanvas/scene-graph/color'
 
 /** #2563EB as authored in an sRGB document. */
 const BLUE = { r: 0.1450980392156863, g: 0.38823529411764707, b: 0.9215686274509803, a: 1 }

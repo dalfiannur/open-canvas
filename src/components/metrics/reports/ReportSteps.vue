@@ -5,7 +5,7 @@ import IconCircleAlert from '~icons/lucide/circle-alert'
 import IconDot from '~icons/lucide/dot'
 import IconTriangleAlert from '~icons/lucide/triangle-alert'
 
-import type { InboxReportStep } from '@open-pencil/feedback/contract'
+import type { InboxReportStep } from '@opencanvas/feedback/contract'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import { metricsStepsTheme } from '@/theme/metrics/dashboard'

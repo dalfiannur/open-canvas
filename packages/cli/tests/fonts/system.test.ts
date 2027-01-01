@@ -3,8 +3,8 @@ import { copyFile, mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
 
-import { fontFaceName, UnsupportedFontFormatError } from '@open-pencil/core/text'
-import { FONT_FIXTURES, fontCollection } from '@open-pencil/test-support/fonts/files'
+import { fontFaceName, UnsupportedFontFormatError } from '@opencanvas/core/text'
+import { FONT_FIXTURES, fontCollection } from '@opencanvas/test-support/fonts/files'
 
 import {
   FONT_DIRS_ENV,
@@ -19,7 +19,7 @@ import {
  * font packages link theirs, whose own link back to the folder must not loop.
  */
 async function fontFolder(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'open-pencil-system-fonts-'))
+  const root = await mkdtemp(join(tmpdir(), 'opencanvas-system-fonts-'))
   const folder = join(root, 'fonts')
   const linked = join(root, 'package')
   await mkdir(folder)
@@ -41,7 +41,7 @@ async function fontFolder(): Promise<string> {
 }
 
 describe('systemFontDirectories', () => {
-  test('lists the folders OPENPENCIL_FONT_DIRS names in place of the system ones', async () => {
+  test('lists the folders OPENCANVAS_FONT_DIRS names in place of the system ones', async () => {
     const env = { [FONT_DIRS_ENV]: ['/a', '', '/b'].join(delimiter) }
     expect(await systemFontDirectories(env, 'linux', () => '/home/me')).toEqual(['/a', '/b'])
     const none = { [FONT_DIRS_ENV]: '' }

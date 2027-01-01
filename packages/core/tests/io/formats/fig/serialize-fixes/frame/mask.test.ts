@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { pageId, toKiwi } from '#core-tests/io/formats/fig/serialize-fixes/helpers'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 describe('Fix 2: frameMaskDisabled is inverse of clipsContent', () => {
   test('FRAME without clipsContent gets frameMaskDisabled=true', () => {

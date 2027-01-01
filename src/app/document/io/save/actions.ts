@@ -1,5 +1,5 @@
-import { isAbortError } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { isAbortError } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { downloadBlob } from '@/app/document/io/browser'
 import { isFileWriteRefused } from '@/app/document/io/capability'

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { cssFormulaSource } from '#dom-css/tokens/formula'
 
-import { SceneGraph, type TokenUnit, type Variable } from '@open-pencil/scene-graph'
+import { SceneGraph, type TokenUnit, type Variable } from '@opencanvas/scene-graph'
 
 const graph = new SceneGraph()
 const collection = graph.createCollection('Tokens')

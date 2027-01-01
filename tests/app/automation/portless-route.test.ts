@@ -22,27 +22,27 @@ describe('Portless MCP routing', () => {
   })
 
   test('derives a sibling MCP service for the main checkout', () => {
-    expect(devAutomationRoute('https://open-pencil.localhost', 7600)).toEqual({
-      browserURL: 'wss://mcp.open-pencil.localhost',
-      corsOrigin: 'https://open-pencil.localhost',
-      portlessServiceName: 'mcp.open-pencil',
-      runtimeId: 'mcp.open-pencil.localhost'
+    expect(devAutomationRoute('https://opencanvas.localhost', 7600)).toEqual({
+      browserURL: 'wss://mcp.opencanvas.localhost',
+      corsOrigin: 'https://opencanvas.localhost',
+      portlessServiceName: 'mcp.opencanvas',
+      runtimeId: 'mcp.opencanvas.localhost'
     })
   })
 
   test('preserves the worktree prefix for the MCP service', () => {
-    expect(devAutomationRoute('https://portless-mcp-routing.open-pencil.localhost', 7600)).toEqual({
-      browserURL: 'wss://portless-mcp-routing.mcp.open-pencil.localhost',
-      corsOrigin: 'https://portless-mcp-routing.open-pencil.localhost',
-      portlessServiceName: 'mcp.open-pencil',
-      runtimeId: 'portless-mcp-routing.mcp.open-pencil.localhost'
+    expect(devAutomationRoute('https://portless-mcp-routing.opencanvas.localhost', 7600)).toEqual({
+      browserURL: 'wss://portless-mcp-routing.mcp.opencanvas.localhost',
+      corsOrigin: 'https://portless-mcp-routing.opencanvas.localhost',
+      portlessServiceName: 'mcp.opencanvas',
+      runtimeId: 'portless-mcp-routing.mcp.opencanvas.localhost'
     })
   })
 
   test('preserves a nonstandard HTTPS proxy port', () => {
-    const route = devAutomationRoute('https://chat-history.open-pencil.localhost:1355', 7600)
-    expect(route.browserURL).toBe('wss://chat-history.mcp.open-pencil.localhost:1355')
-    expect(route.corsOrigin).toBe('https://chat-history.open-pencil.localhost:1355')
+    const route = devAutomationRoute('https://chat-history.opencanvas.localhost:1355', 7600)
+    expect(route.browserURL).toBe('wss://chat-history.mcp.opencanvas.localhost:1355')
+    expect(route.corsOrigin).toBe('https://chat-history.opencanvas.localhost:1355')
   })
 
   test('rejects unrelated Portless hostnames', () => {

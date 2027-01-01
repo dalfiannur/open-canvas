@@ -1,8 +1,8 @@
 import { tryOnScopeDispose, useIntervalFn } from '@vueuse/core'
 import { computed, ref, watch, type Ref } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { errorMessage } from '@opencanvas/std/errors'
+import { SECOND_MS } from '@opencanvas/std/timing'
 
 import {
   findCredentialConnectionForDraft,

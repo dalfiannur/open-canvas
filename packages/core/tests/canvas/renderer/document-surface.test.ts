@@ -2,9 +2,9 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { buildP3BlendCells, P3_BLENDS, P3_CELL } from '#core-tests/helpers/display-p3'
 
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type ColorProfile } from '@opencanvas/scene-graph'
+import { toExtendedSRGB } from '@opencanvas/scene-graph/color'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { render } from '#core/canvas/renderer/pipeline'
 import { SkiaRenderer } from '#core/canvas/renderer/skia'

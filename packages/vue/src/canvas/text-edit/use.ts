@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import { shallowRef, type Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 import { useMessages } from '#vue/i18n'
 

@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { LayoutGrid, LayoutMode, LayoutSizing, SceneNode } from '@open-pencil/scene-graph'
+import type { LayoutGrid, LayoutMode, LayoutSizing, SceneNode } from '@opencanvas/scene-graph'
 import {
   aspectRatioLockEditable,
   counterAxisSpacingOf,
@@ -15,8 +15,8 @@ import {
   layoutGridColor,
   layoutGridCount,
   layoutGridPattern
-} from '@open-pencil/scene-graph/layout'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/layout'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import {
   prepareFollowedFieldEdit,

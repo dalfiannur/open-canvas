@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 
@@ -18,7 +18,7 @@ test('keeps middle-button panning active beyond the canvas edge', async () => {
     })
   const panX = () =>
     page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Editor not initialized')
       return store.state.panX
     })

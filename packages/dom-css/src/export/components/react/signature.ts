@@ -1,6 +1,6 @@
 import { upperFirst } from 'es-toolkit/string'
 
-import { es } from '@open-pencil/emit'
+import { es } from '@opencanvas/emit'
 
 import type { ComponentModel, GeneratedComponent, GeneratedKind } from '../model'
 import { referencedComponents } from '../references'

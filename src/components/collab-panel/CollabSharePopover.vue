@@ -2,7 +2,7 @@
 import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed } from 'vue'
 
-import { showsRoomDocument } from '@open-pencil/collab'
+import { showsRoomDocument } from '@opencanvas/collab'
 
 import CampaignNoteHost from '@/components/campaigns/CampaignNoteHost.vue'
 import ConnectedRoom from '@/components/collab-panel/ConnectedRoom.vue'

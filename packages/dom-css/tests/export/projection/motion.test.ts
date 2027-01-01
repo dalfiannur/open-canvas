@@ -5,10 +5,10 @@ import {
   sceneNodesToTailwindJSX,
   type DesignElement,
   type DesignNode
-} from '@open-pencil/dom-css/export'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { Keyframe, KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/dom-css/export'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import type { Keyframe, KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 function element(node: DesignNode | undefined): DesignElement {
   if (node?.type !== 'element') throw new Error('Expected an element')

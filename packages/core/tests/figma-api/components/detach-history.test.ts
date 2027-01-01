@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function withEditor(run: (editor: Editor) => void): void {
   const editor = createEditor()

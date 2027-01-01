@@ -6,7 +6,7 @@ description: Open documents and web pages, place files, and save your work.
 
 # Opening and Saving
 
-OpenPencil opens and saves `.fig` files, the same format Figma uses. It opens web pages, pen.dev's `.pen` files, and Sketch files too.
+Open Canvas opens and saves `.fig` files, the same format Figma uses. It opens web pages, pen.dev's `.pen` files, and Sketch files too.
 
 ## Open a Document
 
@@ -64,6 +64,6 @@ Smaller files take longer to save. **Fast** saves the way Figma does, and Figma 
 
 ## Recover Unsaved Work
 
-OpenPencil keeps a copy of documents you never saved to a file, even after you close their tabs. Home lists them under **Unsaved work**: open one to keep working on it, or choose **Discard** to delete the copy.
+Open Canvas keeps a copy of documents you never saved to a file, even after you close their tabs. Home lists them under **Unsaved work**: open one to keep working on it, or choose **Discard** to delete the copy.
 
 The copies stay on this computer, in this browser or app, and don't replace saving. To stop keeping them, turn off **Automatically preserve unsaved work** in **Settings → General → Recovery**.

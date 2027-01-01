@@ -5,13 +5,13 @@ import {
   getTextMeasurer,
   setTextMeasurer,
   type TextMeasurer
-} from '@open-pencil/core/layout'
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+} from '@opencanvas/core/layout'
+import { materializeDocument } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const collection = guid(10)
 const roomy = guid(11)

@@ -1,12 +1,12 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { readBehaviour, withBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { readBehaviour, withBehaviour } from '@opencanvas/scene-graph/behaviours'
 import {
   bindingOverrideField,
   variableModeOverrideField
-} from '@open-pencil/scene-graph/instances/overrides'
-import { prepareNodeTransfer, type NodeTransferReferences } from '@open-pencil/scene-graph/transfer'
+} from '@opencanvas/scene-graph/instances/overrides'
+import { prepareNodeTransfer, type NodeTransferReferences } from '@opencanvas/scene-graph/transfer'
 
 const references = (): NodeTransferReferences => ({
   nodes: new Map([['component', 'new-component']]),

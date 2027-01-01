@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 
 import * as v from 'valibot'
 
-import { getDiscoveryPath } from '@open-pencil/mcp/transport'
+import { getDiscoveryPath } from '@opencanvas/mcp/transport'
 
 const healthSchema = v.pipe(v.string(), v.parseJson(), v.object({ status: v.string() }))
 
@@ -107,13 +107,13 @@ describe('native MCP server lifecycle', () => {
 
   it('runs the server it carries, and again after a restart', async () => {
     await browser.waitUntil(
-      async () => browser.execute(() => Boolean(window.openPencil?.getStore?.())),
+      async () => browser.execute(() => Boolean(window.openCanvas?.getStore?.())),
       { timeout: 30_000, timeoutMsg: 'Open Canvas editor did not initialize' }
     )
     await openMCPSettings()
 
     await waitForStatus('Running')
-    // The app keeps `OPENPENCIL_MCP_*` from the host environment away from the server, so an
+    // The app keeps `OPENCANVAS_MCP_*` from the host environment away from the server, so an
     // override cannot move the discovery file: it is at the platform default.
     const discovery = v.parse(discoveryFileSchema, readFileSync(await getDiscoveryPath(), 'utf8'))
     assert.ok(discovery.authToken, 'discovery file omitted the auth token')

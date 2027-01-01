@@ -1,6 +1,6 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { scaledAtFloat32 } from '@open-pencil/scene-graph/scaling'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { scaledAtFloat32 } from '@opencanvas/scene-graph/scaling'
 
 const scaledVector = (value: Vector, factor: number): Vector => ({
   x: value.x * factor,

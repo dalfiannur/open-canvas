@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ComponentBinding } from '@open-pencil/vue/controls/component-props'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { ComponentBinding } from '@opencanvas/vue/controls/component-props'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { sceneNodeIcon } from '@/components/icons'
 import AppButton from '@/components/ui/button/AppButton.vue'

@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { canvas, doc, node } from '#core-tests/io/formats/fig/import/legacy/helpers'
 
-import { materializeDocument } from '@open-pencil/fig'
-import { nodeChangeToProps } from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import { materializeDocument } from '@opencanvas/fig'
+import { nodeChangeToProps } from '@opencanvas/fig/node-change'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 describe('fig-import: auto-layout alignment', () => {
   test('keeps leading padding independent when trailing fields are omitted', () => {

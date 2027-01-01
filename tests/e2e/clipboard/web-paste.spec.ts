@@ -6,7 +6,7 @@ const editor = useEditorSetup()
 
 const WEB_HTML =
   '<h2 style="font-size: 32px; font-weight: 700">Design without lock-in</h2>' +
-  '<p>Open files and <a href="https://openpencil.dev">an editor</a>.</p>' +
+  '<p>Open files and <a href="https://example.com">an editor</a>.</p>' +
   '<div style="display: flex; gap: 8px"><span style="background-color: rgb(37, 99, 235); padding: 8px 12px">Get started</span></div>'
 const WEB_TEXT = 'Design without lock-in\nOpen files and an editor.\nGet started'
 const SOURCE =
@@ -20,7 +20,7 @@ type Layer = { type: string; text: string; links: string[]; children: Layer[] }
 
 function pageLayers() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const describe = (id: string): Layer => {
       const node = store.graph.getNode(id)

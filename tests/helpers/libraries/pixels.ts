@@ -1,9 +1,6 @@
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import {
-  createCanvasKitRasterCodec,
-  headlessRenderNodes
-} from '@open-pencil/core/io/formats/raster'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { createCanvasKitRasterCodec, headlessRenderNodes } from '@opencanvas/core/io/formats/raster'
 
 import type { EditorStore } from '@/app/editor/session'
 

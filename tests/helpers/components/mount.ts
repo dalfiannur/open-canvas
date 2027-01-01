@@ -3,10 +3,10 @@ import { mock } from 'bun:test'
 import { Window } from 'happy-dom'
 import { createApp, defineComponent, h, nextTick, type App, type Component } from 'vue'
 
-import * as constants from '@open-pencil/core/constants'
-import { bindDocument } from '@open-pencil/test-support/vue/document'
-import { createOpenOverlaysPlugin } from '@open-pencil/vue/lifecycle/overlays'
-import { createRetainedScopePlugin } from '@open-pencil/vue/lifecycle/retention'
+import * as constants from '@opencanvas/core/constants'
+import { bindDocument } from '@opencanvas/test-support/vue/document'
+import { createOpenOverlaysPlugin } from '@opencanvas/vue/lifecycle/overlays'
+import { createRetainedScopePlugin } from '@opencanvas/vue/lifecycle/retention'
 
 import { setRecoveryRuntimeOverride } from '@/app/document/recovery/preferences'
 import { provideTabEditorStore } from '@/app/editor/active-store'
@@ -95,7 +95,7 @@ function shortenInspection(window: Window): void {
 
 /** Core's constants as they stood before any window: `IS_BROWSER` reads `window` once, when it loads. */
 const withoutWindow = { ...constants }
-const CONSTANTS = '@open-pencil/core/constants'
+const CONSTANTS = '@opencanvas/core/constants'
 
 let dom: Window | undefined
 let saved = new Map<string, PropertyDescriptor | undefined>()
@@ -142,7 +142,7 @@ export function installDom(): void {
   // A browser keeps crash-recovery copies of edits, which draw covers with CanvasKit.
   setRecoveryRuntimeOverride(false)
   // Modules that already read `IS_BROWSER` see the live binding change.
-  // oxlint-disable-next-line @open-pencil/runtime/no-module-mocking -- Flips one platform constant that is fixed when Core loads, and `uninstallDom` puts it back; nothing else is replaced.
+  // oxlint-disable-next-line @opencanvas/runtime/no-module-mocking -- Flips one platform constant that is fixed when Core loads, and `uninstallDom` puts it back; nothing else is replaced.
   mock.module(CONSTANTS, () => ({ ...withoutWindow, IS_BROWSER: true }))
 }
 
@@ -167,7 +167,7 @@ export async function uninstallDom(): Promise<void> {
     saved.clear()
     bindDocument(undefined)
     setRecoveryRuntimeOverride(null)
-    // oxlint-disable-next-line @open-pencil/runtime/no-module-mocking -- Undoes `installDom`.
+    // oxlint-disable-next-line @opencanvas/runtime/no-module-mocking -- Undoes `installDom`.
     mock.module(CONSTANTS, () => withoutWindow)
     // Closing the window stops its timers and requests, so none reach into the next file's page.
     const closing = dom?.happyDOM.close()

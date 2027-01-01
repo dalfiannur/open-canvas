@@ -401,10 +401,10 @@ describe('metrics snapshot API', () => {
         .insertInto('npmDownloads')
         .values({ day, package: name, downloads: count })
         .execute()
-    await downloads('2026-10-13', '@open-pencil/core', 900)
-    await downloads('2026-10-15', '@open-pencil/core', 120)
-    await downloads('2026-10-15', '@open-pencil/vue', 30)
-    await downloads('2026-10-16', '@open-pencil/vue', 45)
+    await downloads('2026-10-13', '@opencanvas/core', 900)
+    await downloads('2026-10-15', '@opencanvas/core', 120)
+    await downloads('2026-10-15', '@opencanvas/vue', 30)
+    await downloads('2026-10-16', '@opencanvas/vue', 45)
     const { npm } = await snapshot('2026-10-15', '2026-10-17')
     expect(npm).toEqual({
       daily: [
@@ -413,8 +413,8 @@ describe('metrics snapshot API', () => {
         { day: '2026-10-17', downloads: 0 }
       ],
       packages: [
-        { name: '@open-pencil/core', value: 120 },
-        { name: '@open-pencil/vue', value: 75 }
+        { name: '@opencanvas/core', value: 120 },
+        { name: '@opencanvas/vue', value: 75 }
       ]
     })
     expect((await snapshot('2026-10-17', '2026-10-17')).npm).toEqual({ daily: [], packages: [] })

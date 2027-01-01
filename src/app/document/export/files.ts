@@ -1,22 +1,22 @@
 import { save } from '@tauri-apps/plugin-dialog'
 import { writeFile as tauriWrite } from '@tauri-apps/plugin-fs'
 
-import type { Editor, EditorState } from '@open-pencil/core'
+import type { Editor, EditorState } from '@opencanvas/core'
 import {
   findPageId,
   type ExportRequest,
   type ExportWarning,
   type IOFormatAdapter,
   type IORegistry
-} from '@open-pencil/core/io'
-import { fileName } from '@open-pencil/core/io/file-names'
+} from '@opencanvas/core/io'
+import { fileName } from '@opencanvas/core/io/file-names'
 import {
   headlessRenderNodes,
   type RasterExportFormat,
   renderNodesToImage
-} from '@open-pencil/core/io/formats/raster'
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import { isAbortError } from '@open-pencil/std/errors'
+} from '@opencanvas/core/io/formats/raster'
+import type { ColorProfile, SceneGraph } from '@opencanvas/scene-graph'
+import { isAbortError } from '@opencanvas/std/errors'
 
 import type { ExportOptions } from '@/app/document/export/types'
 import type { ZipEntryFile } from '@/app/document/export/zip'

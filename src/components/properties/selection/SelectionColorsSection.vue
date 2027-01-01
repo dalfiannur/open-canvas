@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useSelectionColors } from '@open-pencil/vue/controls/selection-colors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useSelectionColors } from '@opencanvas/vue/controls/selection-colors'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import PaintField from '@/components/inputs/PaintField.vue'

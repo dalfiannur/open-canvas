@@ -1,9 +1,9 @@
 import { basename, dirname, join } from 'pathe'
 import { filename } from 'pathe/utils'
 
-import { DOCUMENT_EXTENSIONS } from '@open-pencil/core/io'
-import { fileName } from '@open-pencil/core/io/file-names'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import { DOCUMENT_EXTENSIONS } from '@opencanvas/core/io'
+import { fileName } from '@opencanvas/core/io/file-names'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 /** Whether a file is a Figma archive: a design's `.fig`, a FigJam board's `.jam`, or a Slides `.deck`. */
 export function isFigArchiveName(name: string): boolean {

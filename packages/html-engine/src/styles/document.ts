@@ -5,12 +5,12 @@ import type {
   DesignLayout,
   DesignStyleDeclaration,
   DesignViewport
-} from '@open-pencil/dom-css'
-import { serializeHTML } from '@open-pencil/dom-css/export'
-import { parseCSSColor } from '@open-pencil/scene-graph/css'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { insertAll, maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/dom-css'
+import { serializeHTML } from '@opencanvas/dom-css/export'
+import { parseCSSColor } from '@opencanvas/scene-graph/css'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { insertAll, maxOf, minOf } from '@opencanvas/std/arrays'
 
 import type { HTMLEngine, HTMLEngineLayout } from '../engine'
 import type { HTMLEngineCapture, HTMLEngineLine, HTMLEngineNode } from '../schema'

@@ -2,11 +2,11 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { getTool, setupToolTest } from '#core-tests/helpers/tools'
 
-import { isEmptyDocumentChange } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { setWebPageImporter, type WebPageImportRequest } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { readWebPage, withWebPage } from '@open-pencil/scene-graph/web-page'
+import { isEmptyDocumentChange } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { setWebPageImporter, type WebPageImportRequest } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { readWebPage, withWebPage } from '@opencanvas/scene-graph/web-page'
 
 import { captureDocumentChange } from '#core/editor/history/document-change'
 

@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { clearInMemoryClipboardHTML } from '@/app/editor/clipboard/memory'
 import type { EditorStore } from '@/app/editor/session'

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 

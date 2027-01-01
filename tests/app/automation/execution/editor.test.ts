@@ -1,9 +1,9 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
 
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
+import { fontManager } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
 
 import {
   DOCUMENT_REPLACED,

@@ -1,11 +1,11 @@
 ---
 title: CanvasRoot
-description: Headless canvas primitive for OpenPencil rendering surfaces.
+description: Headless canvas primitive for Open Canvas rendering surfaces.
 ---
 
 # CanvasRoot
 
-`CanvasRoot` is the structural canvas primitive in `@open-pencil/vue`.
+`CanvasRoot` is the structural canvas primitive in `@opencanvas/vue`.
 
 Use it when you want SDK-provided canvas structure and context with app-owned layout and styling. It draws the page in the `CanvasSurface` inside it and takes that canvas's pointer input and typing: selecting, dragging, drawing with the active tool, panning and zooming, and editing paths and text.
 

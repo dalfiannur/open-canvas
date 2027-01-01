@@ -18,7 +18,7 @@ export default { title: 'shadcn/Table' }
 
 /** A table of invoices, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => (
     <div className="w-[480px]">
       <Table>

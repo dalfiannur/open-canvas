@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { fittedLayerRenderer, headlessRenderNodes } from '@open-pencil/core/io/formats/raster'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { fittedLayerRenderer, headlessRenderNodes } from '@opencanvas/core/io/formats/raster'
 import {
   createLibraryRevision,
   createSelectiveLibraryRevision,
@@ -13,9 +13,9 @@ import {
   LIBRARY_THUMBNAIL_SIZE,
   storedLibraryRevisionSchema,
   validateLibraryRevision
-} from '@open-pencil/core/library'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
 
 const RED = { r: 1, g: 0, b: 0, a: 1 }
 const BLUE = { r: 0, g: 0, b: 1, a: 1 }

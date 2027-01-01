@@ -4,8 +4,8 @@ import {
   createLibraryRevision,
   materializeLibraryAsset,
   planOutdatedLibraryInstances
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 function source(label: string) {
   const graph = new SceneGraph()

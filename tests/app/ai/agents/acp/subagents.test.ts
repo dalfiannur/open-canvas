@@ -2,14 +2,14 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import type { SessionNotification, SessionUpdate } from '@agentclientprotocol/sdk/unstable'
 
-import { OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
+import { OPEN_CANVAS_MCP_SERVER } from '@opencanvas/core/constants'
 
 import { noteSubagents } from '@/app/ai/agents/acp/subagents'
 import { restAgents, withSubagent } from '@/app/automation/agents'
 
 const CHAT = '0123456789abcdef'
 const ROOT = 'session-root'
-const TOOL = `mcp__${OPEN_PENCIL_MCP_SERVER}__create_shape`
+const TOOL = `mcp__${OPEN_CANVAS_MCP_SERVER}__create_shape`
 
 afterEach(() => restAgents('acp'))
 

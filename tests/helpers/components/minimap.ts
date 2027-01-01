@@ -1,10 +1,10 @@
 import { ContextMenuPortal } from 'reka-ui'
 import { defineComponent, h } from 'vue'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import type { Rect, Size, Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import type { Rect, Size, Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import CanvasMenu from '@/components/canvas/CanvasMenu.vue'

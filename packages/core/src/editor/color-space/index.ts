@@ -1,6 +1,6 @@
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import { convertColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { ColorProfile, SceneGraph } from '@opencanvas/scene-graph'
+import { convertColor } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

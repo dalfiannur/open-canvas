@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { VariableDataEntry } from '@opencanvas/kiwi/fig/codec'
 
 const guidSchema = v.looseObject({
   sessionID: v.pipe(v.number(), v.integer(), v.minValue(0)),

@@ -1,6 +1,6 @@
 //! The `Fill` and `Stroke` sections: each paint a row of its color, and the stroke's weight.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Layer, Shape, StrokeSide},
     history::{Entry, PaintList, Property},
     paint::{Fill, GradientKind, Rgba},

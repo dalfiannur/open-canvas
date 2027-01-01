@@ -1,13 +1,13 @@
 import { expect, test } from 'bun:test'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { materializeDocument, parseFigBuffer } from '@open-pencil/fig'
-import { encodePathCommandsBlob } from '@open-pencil/fig/node-change'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type VectorNetwork } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { renderNodesToSVG } from '@opencanvas/core/io/formats/svg'
+import { materializeDocument, parseFigBuffer } from '@opencanvas/fig'
+import { encodePathCommandsBlob } from '@opencanvas/fig/node-change'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type VectorNetwork } from '@opencanvas/scene-graph'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const BLACK = { r: 0, g: 0, b: 0, a: 1 }
 

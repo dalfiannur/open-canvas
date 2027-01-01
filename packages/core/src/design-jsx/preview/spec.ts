@@ -1,9 +1,9 @@
-import { node, SPEC_ELEMENT } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { besideContent } from '@open-pencil/scene-graph/coordinate'
+import { node, SPEC_ELEMENT } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { besideContent } from '@opencanvas/scene-graph/coordinate'
 
 import { findPageChildId, findPageId } from '#core/io/subgraph'
-import { writeSpecMarkdown } from '#core/openpencil-api/specs'
+import { writeSpecMarkdown } from '#core/opencanvas-api/specs'
 
 import { namedComponents } from './components'
 import { contextFits, previewContext, stageJSXPreview, type StagedJSXPreview } from './stage'

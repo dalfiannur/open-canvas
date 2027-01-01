@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { KeyableField } from '@open-pencil/scene-graph/motion'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { KeyableField } from '@opencanvas/scene-graph/motion'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import IconButton from '@/components/ui/button/IconButton.vue'

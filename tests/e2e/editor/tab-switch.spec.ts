@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { expect, test, useEditorSetup } from '#tests/e2e/fixtures'
 import { getSelectedNode } from '#tests/helpers/store'

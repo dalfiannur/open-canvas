@@ -1,6 +1,6 @@
 import type { ComputedRef } from 'vue'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
+import { resolveEditorProfile, type Editor } from '@opencanvas/core'
 
 import { isCanvasTextInput } from '#vue/canvas/text-edit'
 import type { OpenOverlays } from '#vue/lifecycle/overlays'

@@ -28,7 +28,7 @@ describe('runtime assets', () => {
         'setCanvasKitLocator'
       )
     ).toBe(
-      "canvaskit.wasm is not served at /canvaskit.wasm (it answered text/html). Add openPencil() from '@open-pencil/core/node/vite' to the Vite config, or serve the file and point Core at it with setCanvasKitLocator."
+      "canvaskit.wasm is not served at /canvaskit.wasm (it answered text/html). Add openCanvas() from '@opencanvas/core/node/vite' to the Vite config, or serve the file and point Core at it with setCanvasKitLocator."
     )
     expect(
       unservedRuntimeAssetMessage('Inter.ttf', '/Inter.ttf', response(404, 'text/plain'), 'x')

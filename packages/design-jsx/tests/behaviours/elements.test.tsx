@@ -1,4 +1,4 @@
-/** @jsxImportSource @open-pencil/design-jsx */
+/** @jsxImportSource @opencanvas/design-jsx */
 import { describe, expect, expectTypeOf, test } from 'bun:test'
 
 import { REKA_ELEMENTS } from '#design-jsx/behaviours'

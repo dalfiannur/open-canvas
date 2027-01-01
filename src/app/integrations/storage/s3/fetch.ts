@@ -1,4 +1,4 @@
-import { anySignal } from '@open-pencil/std/timing'
+import { anySignal } from '@opencanvas/std/timing'
 
 import { isTauri } from '@/app/tauri/env'
 import { tauriFetch } from '@/app/tauri/http'

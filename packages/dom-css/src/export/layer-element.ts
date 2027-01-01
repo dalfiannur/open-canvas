@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
+import { shaderOfPaint } from '@opencanvas/scene-graph/shaders'
 
 const DOM_CSS_PLUGIN_ID = 'open-pencil-dom-css'
 const IMAGE_SOURCE_URL_KEY = 'image-source-url'

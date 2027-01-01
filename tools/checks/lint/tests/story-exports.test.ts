@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/structure/story-exports'
+const rule = '@opencanvas/structure/story-exports'
 
 test('requires every export of a story file to be a meta.story call', async () => {
   const diagnostics = ruleDiagnostics(

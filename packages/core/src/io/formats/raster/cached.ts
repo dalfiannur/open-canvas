@@ -1,7 +1,7 @@
-import type { Surface } from '@open-pencil/canvaskit'
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Surface } from '@opencanvas/canvaskit'
+import type { ColorProfile, SceneGraph } from '@opencanvas/scene-graph'
+import { toExtendedSRGB } from '@opencanvas/scene-graph/color'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { documentImageInfo } from '#core/canvas/renderer/colors'

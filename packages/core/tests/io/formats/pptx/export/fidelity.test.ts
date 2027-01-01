@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToPPTX, type PPTXExportStats } from '@open-pencil/core/io'
-import type { Effect } from '@open-pencil/scene-graph'
-import TransformMatrix from '@open-pencil/scene-graph/matrix'
+import { renderNodesToPPTX, type PPTXExportStats } from '@opencanvas/core/io'
+import type { Effect } from '@opencanvas/scene-graph'
+import TransformMatrix from '@opencanvas/scene-graph/matrix'
 
 import { hasUnsupportedTransform, nodeBox } from '#core/io/formats/pptx/geometry'
 

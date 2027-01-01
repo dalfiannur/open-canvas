@@ -36,7 +36,7 @@ export async function showWideGamutScene(
   page: Page,
   scene: 'createWideGamutScene' | 'createP3RenderingScene' = 'createWideGamutScene'
 ) {
-  await page.evaluate(() => window.openPencil?.getStore?.().setDocumentColorSpace('display-p3'))
+  await page.evaluate(() => window.openCanvas?.getStore?.().setDocumentColorSpace('display-p3'))
   const { frameId } = await pageScene<typeof WideGamutScene>(
     () => page,
     '/tests/helpers/canvas/color-space/scene.ts'
@@ -49,7 +49,7 @@ export async function focusWideGamutScene(page: Page, frameId: string) {
   // Zooming to a layer fits the viewport size the editor last measured.
   await waitForCanvasToFitArea(page)
   await page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     store.select([id])
     store.zoomToSelection()
@@ -67,7 +67,7 @@ export async function sceneBufferState(page: Page) {
     if (!gl) throw new Error('Scene WebGL context unavailable')
     return {
       colorSpace: gl.drawingBufferColorSpace,
-      documentColorSpace: window.openPencil?.getStore?.().graph.documentColorSpace,
+      documentColorSpace: window.openCanvas?.getStore?.().graph.documentColorSpace,
       error: gl.getError()
     }
   })

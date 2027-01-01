@@ -4,7 +4,7 @@ import { expectPathError } from '#fig-tests/helpers/errors'
 import { interpretInstance } from '#fig/instance-overrides/interpret'
 import { symbolDataOf } from '#fig/instance-overrides/types'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 /** Source records are read-only for the interpreter; a write into one throws once frozen. */
 function deepFreeze(value: unknown): void {

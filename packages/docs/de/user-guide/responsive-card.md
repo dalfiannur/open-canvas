@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Eine responsive Karte bauen
-description: "Ein erstes Projekt in OpenPencil, Schritt für Schritt: eine Produktkarte, deren Text umbricht und deren Höhe bei jeder Breite dem Inhalt folgt."
+description: "Ein erstes Projekt in Open Canvas, Schritt für Schritt: eine Produktkarte, deren Text umbricht und deren Höhe bei jeder Breite dem Inhalt folgt."
 ---
 
 # Eine responsive Karte bauen

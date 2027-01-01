@@ -21,7 +21,7 @@ mod rich;
 pub(crate) use paint::scene_color;
 use std::collections::{BTreeMap, HashMap};
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     compose::Blend,
     document::{Affine, Layer, Page},
     layout::Measure,

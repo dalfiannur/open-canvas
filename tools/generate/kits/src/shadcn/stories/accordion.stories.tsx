@@ -27,7 +27,7 @@ export default { title: 'shadcn/Accordion', args: { border: false, open: false }
  */
 export const Item = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       set: 'Accordion Item',
       variants: { border: 'Border', open: 'Open' },
       behaviour: binary('Open', 'open', false),
@@ -58,7 +58,7 @@ export const Item = {
 /** An accordion of items, each an instance of the item set, opened as the accordion opens it. */
 export const Group = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       behaviour: {},
       reka: 'Accordion',
       text: TEXT,

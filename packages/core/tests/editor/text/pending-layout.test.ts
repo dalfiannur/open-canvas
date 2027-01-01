@@ -2,11 +2,11 @@ import { afterEach, expect, spyOn, test } from 'bun:test'
 
 import { noop } from 'es-toolkit'
 
-import { createEditor } from '@open-pencil/core'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { setTextMeasurer, sizeAutoResizingText } from '@open-pencil/core/layout'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { setTextMeasurer, sizeAutoResizingText } from '@opencanvas/core/layout'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { GraphEventRenderer } from '#core/editor/graph-events'
 import {

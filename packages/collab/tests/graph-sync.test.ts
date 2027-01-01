@@ -3,15 +3,15 @@ import { describe, expect, test } from 'bun:test'
 import { createYjsGraphSync, registerYjsObservers, type CollabEditor } from '#collab/index'
 import * as Y from 'yjs'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createSlide,
   createSlideGrid,
   createSlideRow,
   defaultLayerAnimation,
   type SlideSettings
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 /** An editor with nothing to redraw and no edits of its own, as a server reading a room has. */
 function headlessEditor(graph: SceneGraph): CollabEditor {

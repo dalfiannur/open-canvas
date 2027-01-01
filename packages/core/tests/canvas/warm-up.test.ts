@@ -1,10 +1,10 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import type { Surface } from '@open-pencil/canvaskit'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Surface } from '@opencanvas/canvaskit'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { GLASS_GEOMETRY_MAP } from '#core/canvas/glass/shader'
 import { warmUpEffectPrograms } from '#core/canvas/warm-up'

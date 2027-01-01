@@ -1,5 +1,5 @@
-import type { PDFDocument } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { PDFDocument } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { drawingExport } from '#core/canvas/images/exporting'

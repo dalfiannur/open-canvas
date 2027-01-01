@@ -1,7 +1,7 @@
-import type { Effect, SceneGraph } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Effect, SceneGraph } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { solid } from '../paints'
 

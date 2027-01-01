@@ -1,4 +1,4 @@
-import type { InputMatrix, Shader } from '@open-pencil/canvaskit'
+import type { InputMatrix, Shader } from '@opencanvas/canvaskit'
 
 import { compiledProgram } from '#core/canvas/renderer/shaders'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/structure/story-titles'
+const rule = '@opencanvas/structure/story-titles'
 const story = (title: string) => `const meta = preview.meta({ title: '${title}' })\n`
 
 test('places Design System and App stories under a listed family or area, in Title Case', async () => {

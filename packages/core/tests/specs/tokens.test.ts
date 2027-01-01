@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { instanceKey, SPEC_BUNDLE_FORMAT } from '@open-pencil/comark'
+import { instanceKey, SPEC_BUNDLE_FORMAT } from '@opencanvas/comark'
 import {
   createSpecNode,
   exportSpecBundle,
@@ -8,9 +8,9 @@ import {
   redrawSpecTokens,
   renderSpecMarkdown,
   specTokenVariables
-} from '@open-pencil/core/specs'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
+} from '@opencanvas/core/specs'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
 
 function tokenGraph() {
   const graph = new SceneGraph()

@@ -2,17 +2,17 @@ import { expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { createEditor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { OpenPencilAPI } from '@open-pencil/core/openpencil-api'
-import { materializeDocument, parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { cloneInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { readFixture } from '@open-pencil/test-support/fig/fixtures'
-import { inheritedNestedBindingRecords } from '@open-pencil/test-support/fig/nested-binding'
-import { capturedFigRecordsSchema } from '@open-pencil/test-support/fig/schema'
+import { createEditor } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { OpenCanvasAPI } from '@opencanvas/core/opencanvas-api'
+import { materializeDocument, parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { cloneInstanceOverrideState } from '@opencanvas/scene-graph/instances/overrides'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { readFixture } from '@opencanvas/test-support/fig/fixtures'
+import { inheritedNestedBindingRecords } from '@opencanvas/test-support/fig/nested-binding'
+import { capturedFigRecordsSchema } from '@opencanvas/test-support/fig/schema'
 
 /** Only the component-edit measurements this file asserts against are read from the oracle. */
 const authoringOracleSchema = v.looseObject({
@@ -46,11 +46,11 @@ for (const caller of ['editor', 'api'] as const) {
   test(`${caller} authors new root and nested aliases in occurrence-owner units`, async () => {
     const { graph, root, nested } = document()
     const editor = caller === 'editor' ? createEditor({ graph }) : undefined
-    const openpencil = new OpenPencilAPI(new FigmaAPI(graph))
+    const opencanvas = new OpenCanvasAPI(new FigmaAPI(graph))
     const bind = (id: string) =>
       editor
         ? editor.bindVariable(id, 'paddingRight', '293742:7')
-        : openpencil.bindVariable(id, 'paddingRight', { id: '293742:7' })
+        : opencanvas.bindVariable(id, 'paddingRight', { id: '293742:7' })
     bind(nested.id)
     bind(root.id)
     expect(nested.paddingRight).toBe(6)

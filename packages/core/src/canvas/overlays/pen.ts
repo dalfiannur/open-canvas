@@ -1,5 +1,5 @@
-import type { Canvas, Paint } from '@open-pencil/canvaskit'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, Paint } from '@opencanvas/canvaskit'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { SkiaRenderer, RenderOverlays } from '#core/canvas/renderer/skia'
 import {

@@ -2,7 +2,7 @@ import { createInterface } from 'node:readline'
 
 import * as v from 'valibot'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@opencanvas/std/async'
 
 import { readsFileInput } from '#mcp/tool/input'
 import { writesFileOutput } from '#mcp/tool/output'

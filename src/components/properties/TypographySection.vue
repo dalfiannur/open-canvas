@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { TextCase, TextListType } from '@open-pencil/scene-graph'
-import { MIXED, type MixedValue } from '@open-pencil/vue/controls/node-props'
-import type { FontFeatureSections } from '@open-pencil/vue/controls/typography'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { TypographyControlsRoot } from '@open-pencil/vue/primitives/TypographyControls'
+import type { TextCase, TextListType } from '@opencanvas/scene-graph'
+import { MIXED, type MixedValue } from '@opencanvas/vue/controls/node-props'
+import type { FontFeatureSections } from '@opencanvas/vue/controls/typography'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { TypographyControlsRoot } from '@opencanvas/vue/primitives/TypographyControls'
 
 import { loadFont } from '@/app/editor/fonts'
 import { openSettingsDialog } from '@/app/settings/dialog'

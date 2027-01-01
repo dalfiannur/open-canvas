@@ -8,9 +8,9 @@ description: Consulter pages, objets, hiérarchies, variables et formats des doc
 La CLI permet de comprendre la structure d’un fichier sans ouvrir l’éditeur.
 
 ```sh
-bun open-pencil info design.fig
-bun open-pencil pages design.fig
-bun open-pencil tree design.fig
+bun opencanvas info design.fig
+bun opencanvas pages design.fig
+bun opencanvas tree design.fig
 ```
 
 ## Résumé
@@ -26,8 +26,8 @@ bun open-pencil tree design.fig
 `find` recherche par nom, type ou autres critères.
 
 ```sh
-bun open-pencil find design.fig --name Button
-bun open-pencil find design.fig --type TEXT
+bun opencanvas find design.fig --name Button
+bun opencanvas find design.fig --type TEXT
 ```
 
 ## Afficher un objet
@@ -47,22 +47,22 @@ bun open-pencil find design.fig --type TEXT
 Lorsque l’application de bureau est lancée, omettez le fichier : la CLI se connecte via RPC et agit sur la zone de travail active :
 
 ```sh
-openpencil documents list    # list open document/page IDs
-openpencil tree              # inspect the active live document
-openpencil tree --document-id tab-123 --page-id 0:1
-openpencil eval --document-id tab-123 --page-id 0:1 -c "..."
+opencanvas documents list    # list open document/page IDs
+opencanvas tree              # inspect the active live document
+opencanvas tree --document-id tab-123 --page-id 0:1
+opencanvas eval --document-id tab-123 --page-id 0:1 -c "..."
 ```
 
-Dans les workflows d’agents, utilisez `openpencil documents list --json`, puis passez explicitement `--document-id` et `--page-id` au lieu de vous fier à l’onglet ou à la page visibles. Pour ouvrir, enregistrer, changer et fermer des documents, annuler, modifier les réglages ou appeler un outil de l’éditeur, consultez [Piloter l’application](/developers/cli/app-control).
+Dans les workflows d’agents, utilisez `opencanvas documents list --json`, puis passez explicitement `--document-id` et `--page-id` au lieu de vous fier à l’onglet ou à la page visibles. Pour ouvrir, enregistrer, changer et fermer des documents, annuler, modifier les réglages ou appeler un outil de l’éditeur, consultez [Piloter l’application](/developers/cli/app-control).
 
 ## Analyser la qualité du design
 
 ```sh
-openpencil lint design.fig
-openpencil lint design.pen --preset strict
-openpencil lint design.fig --rule color-contrast
-openpencil lint design.fig --list-rules
-openpencil lint design.fig --fix -o fixed.fig
+opencanvas lint design.fig
+opencanvas lint design.pen --preset strict
+opencanvas lint design.fig --rule color-contrast
+opencanvas lint design.fig --list-rules
+opencanvas lint design.fig --fix -o fixed.fig
 ```
 
 Utilisez `--json` pour une sortie exploitable par une machine ; chaque message porte ses `fix` et `suggestions` sous forme de données. `--fix` applique les corrections sûres — liaison des couleurs à la variable de couleur correspondante et arrondi de la géométrie au pixel entier — et écrit le résultat dans le fichier `.fig` indiqué avec `-o`.
@@ -72,7 +72,7 @@ Utilisez `--json` pour une sortie exploitable par une machine ; chaque message p
 Les commandes de consultation acceptent `--json`, adapté à `jq`, la CI et aux programmes qui nécessitent une sortie stable et exploitable par une machine.
 
 ```sh
-bun open-pencil pages design.fig --json | jq '.pages[].name'
+bun opencanvas pages design.fig --json | jq '.pages[].name'
 ```
 
-Utilisez `bun open-pencil --help` ou ajoutez `--help` à une sous-commande pour voir toutes les options.
+Utilisez `bun opencanvas --help` ou ajoutez `--help` à une sous-commande pour voir toutes les options.

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { toUint8Array } from 'js-base64'
 
-import { GenerationRefusedError } from '@open-pencil/core/tools'
+import { GenerationRefusedError } from '@opencanvas/core/tools'
 
 import { testProviderConnection } from '@/app/ai/models/connection-test'
 import { createInferenceEndpointsClient } from '@/app/ai/providers/huggingface/api'

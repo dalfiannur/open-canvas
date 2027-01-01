@@ -26,7 +26,7 @@ Te unes con un nombre inventado, como *Teal Fox*. Cámbialo en el panel Comparti
 
 No hay ningún servidor que guarde el archivo: está en los ordenadores de las personas que han estado en la sala. Por eso una sala solo se abre mientras alguna de ellas está conectada. Hasta entonces, la pestaña indica que está esperando, y el archivo se abre en cuanto se une alguien que lo tiene. Una sala en la que ya has estado se abre al momento desde tu propia copia, y tus cambios se sincronizan cuando vuelven los demás.
 
-Las ediciones de distintas personas se combinan, también cuando dos personas mueven o reordenan capas a la vez. Todos necesitan una versión reciente de OpenPencil para estar en la misma sala.
+Las ediciones de distintas personas se combinan, también cuando dos personas mueven o reordenan capas a la vez. Todos necesitan una versión reciente de Open Canvas para estar en la misma sala.
 
 **Salir de la sala**, en el panel Compartir, termina tu participación en la sala. El archivo sigue abierto como una copia que puedes guardar.
 

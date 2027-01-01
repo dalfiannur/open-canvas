@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import { panelNumber } from '@open-pencil/core/geometry'
-import type { LayoutMode, NodeType, SceneNode } from '@open-pencil/scene-graph'
+import { panelNumber } from '@opencanvas/core/geometry'
+import type { LayoutMode, NodeType, SceneNode } from '@opencanvas/scene-graph'
 
 import { MIXED, useNodeProps, type MixedValue } from '#vue/controls/node-props/use'
 import { useUndoBatch } from '#vue/controls/undo-batch/use'

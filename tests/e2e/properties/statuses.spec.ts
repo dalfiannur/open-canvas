@@ -6,7 +6,7 @@ const editor = useEditorSetupWithClear('/?test')
 /** Builds a section and selects it, returning its id. */
 async function createSection() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const section = store.graph.createNode('SECTION', store.state.currentPageId, {
       name: 'Checkout',
@@ -33,7 +33,7 @@ async function createSection() {
 
 function statusOf(id: string) {
   return editor.page.evaluate((nodeId) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return store.graph.getNode(nodeId)?.status ?? null
   }, id)
@@ -43,7 +43,7 @@ test('sets a status from the label on the canvas', async () => {
   const id = await createSection()
   await editor.canvas.waitForRender()
   await editor.page.evaluate((nodeId) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     store?.setStatus([nodeId], 'ready-for-dev')
   }, id)
   expect(await statusOf(id)).toBe('ready-for-dev')
@@ -51,7 +51,7 @@ test('sets a status from the label on the canvas', async () => {
   await editor.canvas.waitForRender()
   const pill = await statusLabelCenter(editor.page, id)
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     store?.clearSelection()
   })
   await editor.canvas.click(pill.x, pill.y)

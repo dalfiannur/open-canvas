@@ -2,7 +2,7 @@ import { collectionVariables, variableCSSNames } from '#dom-css/tokens/names'
 import { easingToCSS } from '#dom-css/tokens/values'
 import type { DesignElement } from '#dom-css/types'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   hasMotion,
   keyframeEasing,
@@ -10,9 +10,9 @@ import {
   type Keyframe,
   type MotionTarget,
   type MotionTimeline
-} from '@open-pencil/scene-graph/motion'
-import { liveVariable } from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/motion'
+import { liveVariable } from '@opencanvas/scene-graph/variables'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { skewCSS } from '../box'
 import { buildPlay, buildSteps } from './build'

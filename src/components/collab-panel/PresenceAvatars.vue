@@ -10,7 +10,7 @@ import {
 } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { FollowTarget } from '@/app/presence/types'
 import AvatarStack from '@/components/presence/AvatarStack.vue'

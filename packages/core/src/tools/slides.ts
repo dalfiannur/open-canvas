@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   animatedLayers,
   animationSlide,
@@ -23,8 +23,8 @@ import {
   transitionStyle,
   type LayerAnimation,
   type SlideTransition
-} from '@open-pencil/scene-graph/slides'
-import { motionFromSpec, motionSpecSchema, motionToSpec } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { motionFromSpec, motionSpecSchema, motionToSpec } from '@opencanvas/scene-graph/variables'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'

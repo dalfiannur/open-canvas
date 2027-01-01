@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { toast } from '@/app/shell/ui'

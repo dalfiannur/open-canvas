@@ -1,7 +1,7 @@
 import * as awarenessProtocol from 'y-protocols/awareness'
 import * as Y from 'yjs'
 
-import { isAbortError } from '@open-pencil/std/errors'
+import { isAbortError } from '@opencanvas/std/errors'
 
 import { bindDocumentSync, roomDocumentData } from '../document/sync'
 import type { CollabEditor } from '../editor'

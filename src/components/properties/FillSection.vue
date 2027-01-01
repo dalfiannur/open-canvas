@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import { meshOfPaint } from '@open-pencil/scene-graph/mesh'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
-import { useColorBindingProvider } from '@open-pencil/vue/controls/binding-provider'
-import { useFillControls } from '@open-pencil/vue/controls/fill'
-import { useOkHCL } from '@open-pencil/vue/controls/okhcl'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Fill, SceneNode } from '@opencanvas/scene-graph'
+import { colorToHexRaw } from '@opencanvas/scene-graph/color'
+import { meshOfPaint } from '@opencanvas/scene-graph/mesh'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { shaderOfPaint } from '@opencanvas/scene-graph/shaders'
+import { useColorBindingProvider } from '@opencanvas/vue/controls/binding-provider'
+import { useFillControls } from '@opencanvas/vue/controls/fill'
+import { useOkHCL } from '@opencanvas/vue/controls/okhcl'
+import { useMessages } from '@opencanvas/vue/i18n'
 import {
   BindableValueRoot,
   type BindableValueActions
-} from '@open-pencil/vue/primitives/BindableValue'
+} from '@opencanvas/vue/primitives/BindableValue'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import FillPicker from '@/components/fill-picker/FillPicker.vue'

@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { openCollabRoom, type RoomEditor } from '#collab/room/session'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createMemoryRooms } from '@opencanvas/test-support/collab/memory-transport'
 
 /** An editor of its own graph that only shows what the room sends. */
 function viewer(graph = new SceneGraph()): RoomEditor & { name: string } {

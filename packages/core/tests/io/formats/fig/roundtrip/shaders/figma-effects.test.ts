@@ -2,17 +2,17 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { archiveOfRecords } from '#core-tests/helpers/fig/archive'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec, type Effect as KiwiEffect, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec, type Effect as KiwiEffect, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 import {
   SHADER_ASSET,
   shaderDefinitionRecords
-} from '@open-pencil/test-support/fig/shader-definition'
-import { collectAllNodes } from '@open-pencil/test-support/fig/traversal'
+} from '@opencanvas/test-support/fig/shader-definition'
+import { collectAllNodes } from '@opencanvas/test-support/fig/traversal'
 
 const ASSIGNMENTS = [
   {

@@ -148,7 +148,7 @@ pub struct ImagePaint {
 
 impl ImagePaint {
     /// Texels of the image to the space of a layer of `size`, as `imageFillMatrix` in
-    /// `@open-pencil/scene-graph/images` places them.
+    /// `@opencanvas/scene-graph/images` places them.
     #[must_use]
     pub fn to_layer(&self, [width, height]: [f64; 2]) -> Affine {
         let [image_width, image_height] = self.bitmap.size();

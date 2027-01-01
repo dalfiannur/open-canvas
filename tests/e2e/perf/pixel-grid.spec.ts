@@ -11,7 +11,7 @@ test('the pixel grid adds no CPU time to panning frames', async ({ page }) => {
   await page.goto('/?test&no-chrome&no-rulers')
   await new CanvasHelper(page).waitForInit()
   const cost = await page.evaluate(async () => {
-    const found = window.openPencil?.getStore?.()
+    const found = window.openCanvas?.getStore?.()
     if (!found?.renderer) throw new Error('Open Canvas renderer not initialized')
     const store = found
     const profiler = found.renderer.profiler

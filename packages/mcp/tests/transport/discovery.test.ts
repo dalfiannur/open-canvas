@@ -6,13 +6,13 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { parseDiscoveryInfo } from '@open-pencil/mcp/discovery'
+import { parseDiscoveryInfo } from '@opencanvas/mcp/discovery'
 
 import { readDiscoveryFile } from '#mcp/transport/discovery'
 
 const VALID = {
   pid: 4242,
-  socketPath: '/tmp/open-pencil.sock',
+  socketPath: '/tmp/opencanvas.sock',
   httpPort: 7650,
   authRequired: true,
   authToken: 'token',
@@ -26,10 +26,10 @@ test.skipIf(process.platform === 'win32')(
     const dir = await mkdtemp(join(tmpdir(), 'op-mcp-'))
     const socketPath = join(dir, 'mcp.sock')
     const path = join(dir, 'discovery.json')
-    const previous = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+    const previous = process.env.OPENCANVAS_MCP_DISCOVERY_PATH
     const server = createServer((socket) => socket.end())
     try {
-      process.env.OPENPENCIL_MCP_DISCOVERY_PATH = path
+      process.env.OPENCANVAS_MCP_DISCOVERY_PATH = path
       await writeFile(
         path,
         JSON.stringify({ ...VALID, pid: 2147483647, socketPath, scope: 'selection' })
@@ -40,8 +40,8 @@ test.skipIf(process.platform === 'win32')(
       })
       expect(await readDiscoveryFile()).toMatchObject({ socketPath, scope: 'selection' })
     } finally {
-      if (previous === undefined) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-      else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = previous
+      if (previous === undefined) delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+      else process.env.OPENCANVAS_MCP_DISCOVERY_PATH = previous
       if (server.listening) {
         await new Promise<void>((resolve) => {
           server.close(() => resolve())
@@ -59,12 +59,12 @@ test.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
     const dir = await mkdtemp(join(tmpdir(), 'op-mcp-'))
     const locked = join(dir, 'locked')
     const path = join(dir, 'discovery.json')
-    const previous = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+    const previous = process.env.OPENCANVAS_MCP_DISCOVERY_PATH
     const http = createHttpServer((_request, response) => {
       response.end('{"status":"ok"}')
     })
     try {
-      process.env.OPENPENCIL_MCP_DISCOVERY_PATH = path
+      process.env.OPENCANVAS_MCP_DISCOVERY_PATH = path
       await mkdir(locked, { mode: 0o000 })
       await new Promise<void>((resolve) => {
         http.listen(0, '127.0.0.1', resolve)
@@ -79,8 +79,8 @@ test.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
       })
       expect(await readDiscoveryFile()).toBeNull()
     } finally {
-      if (previous === undefined) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-      else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = previous
+      if (previous === undefined) delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+      else process.env.OPENCANVAS_MCP_DISCOVERY_PATH = previous
       if (http.listening) http.close()
       await chmod(locked, 0o700).catch(() => undefined)
       await rm(dir, { recursive: true, force: true })
@@ -95,7 +95,7 @@ test.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
     const dir = await mkdtemp(join(tmpdir(), 'op-mcp-'))
     const locked = join(dir, 'locked')
     const path = join(dir, 'discovery.json')
-    const previous = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+    const previous = process.env.OPENCANVAS_MCP_DISCOVERY_PATH
     let reply = (response: ServerResponse) => {
       response.writeHead(404).end('{"status":"ok"}')
     }
@@ -103,7 +103,7 @@ test.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
       reply(response)
     })
     try {
-      process.env.OPENPENCIL_MCP_DISCOVERY_PATH = path
+      process.env.OPENCANVAS_MCP_DISCOVERY_PATH = path
       await mkdir(locked, { mode: 0o000 })
       await new Promise<void>((resolve) => {
         http.listen(0, '127.0.0.1', resolve)
@@ -121,8 +121,8 @@ test.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
       }
       expect(await readDiscoveryFile()).toMatchObject({ httpPort: port })
     } finally {
-      if (previous === undefined) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-      else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = previous
+      if (previous === undefined) delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+      else process.env.OPENCANVAS_MCP_DISCOVERY_PATH = previous
       if (http.listening) http.close()
       await chmod(locked, 0o700).catch(() => undefined)
       await rm(dir, { recursive: true, force: true })

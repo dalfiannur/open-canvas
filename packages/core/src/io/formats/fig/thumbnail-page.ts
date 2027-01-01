@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { documentThumbnail } from '@open-pencil/scene-graph/thumbnail'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { documentThumbnail } from '@opencanvas/scene-graph/thumbnail'
 
 type ThumbnailPage = {
   id: string

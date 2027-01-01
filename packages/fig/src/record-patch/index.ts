@@ -1,18 +1,18 @@
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 import {
   buildFigKiwi,
   type FigDataCompressor,
   type FigFileKind
-} from '@open-pencil/kiwi/fig/container'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+} from '@opencanvas/kiwi/fig/container'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
 import {
   ByteBuffer,
   compileSchema,
   type RuntimeCodec,
   type RuntimeMessage,
   type Schema
-} from '@open-pencil/kiwi/schema-runtime'
+} from '@opencanvas/kiwi/schema-runtime'
 
 import { readFigArchiveParts, streamFigArchive, type FigImageEntry } from '../archive'
 import { figWriteSchema } from '../archive/kiwi-schema'

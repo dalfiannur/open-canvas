@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { instanceSlotFrames, slotPropertyId } from '@open-pencil/scene-graph/slots'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { instanceSlotFrames, slotPropertyId } from '@opencanvas/scene-graph/slots'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { SLOT_EMPTY_FILL_ALPHA } from '#core/constants'

@@ -6,7 +6,7 @@
  */
 
 const SETUP_HINT =
-  "Add openPencil() from '@open-pencil/core/node/vite' to the Vite config, or serve the file and point Core at it with"
+  "Add openCanvas() from '@opencanvas/core/node/vite' to the Vite config, or serve the file and point Core at it with"
 
 /** `204 No Content`: `ok`, but with no file to read. */
 const NO_CONTENT = 204

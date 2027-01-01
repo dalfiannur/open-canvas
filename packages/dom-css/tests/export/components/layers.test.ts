@@ -15,9 +15,9 @@ import {
 import { layerComponents, layerMarkup } from '#dom-css/export'
 import { compileTailwindCSS } from '#dom-css/import/tailwind'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { withIcon } from '@open-pencil/scene-graph/icons'
-import { fileText } from '@open-pencil/test-support/dom-css'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { withIcon } from '@opencanvas/scene-graph/icons'
+import { fileText } from '@opencanvas/test-support/dom-css'
 
 function card(graph: SceneGraph, name: string) {
   const frame = graph.createNode('FRAME', graph.getPages()[0].id, {

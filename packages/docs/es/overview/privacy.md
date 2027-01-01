@@ -1,6 +1,6 @@
 ---
 title: Privacidad
-description: Qué envía OpenPencil por la red, por qué envía estadísticas de uso anónimas y cómo desactivar cada parte.
+description: Qué envía Open Canvas por la red, por qué envía estadísticas de uso anónimas y cómo desactivar cada parte.
 ---
 
 <script setup>
@@ -9,7 +9,7 @@ import {
   describePingFields,
   describeReportFields,
   describeUsageEvents
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 const columns = [
   { key: 'name', label: 'Campo', kind: 'code' },
@@ -38,9 +38,15 @@ const reportRows = rows(describeReportFields(), 'Texto libre')
 - Las versiones oficiales envían un ping anónimo al día, sin ningún identificador. Puedes desactivarlo.
 - Las estadísticas de uso detalladas solo se envían si respondes que sí cuando se te pregunta, y puedes dejar de compartirlas en cualquier momento.
 
+::: warning
+
+Las versiones de Open Canvas se compilan sin el ping, las estadísticas de uso ni los informes, así que no envían nada de lo descrito antes de **Otras peticiones de red**. `feedback.openpencil.dev` pertenece al proyecto OpenPencil, del que surgió Open Canvas.
+
+:::
+
 ## Por qué recopilamos datos
 
-OpenPencil lo desarrolla un equipo pequeño. Necesitamos saber qué plataformas, formatos de archivo y funciones usa la gente para decidir qué desarrollar a continuación. También necesitamos demostrar que OpenPencil se usa, porque eso es lo que mantiene la financiación del proyecto. Un recuento de instalaciones activas y una idea de qué funciones importan responden a ambas preguntas sin saber nada de ti ni de tu trabajo.
+Open Canvas lo desarrolla un equipo pequeño. Necesitamos saber qué plataformas, formatos de archivo y funciones usa la gente para decidir qué desarrollar a continuación. También necesitamos demostrar que Open Canvas se usa, porque eso es lo que mantiene la financiación del proyecto. Un recuento de instalaciones activas y una idea de qué funciones importan responden a ambas preguntas sin saber nada de ti ni de tu trabajo.
 
 ## El ping diario
 
@@ -62,7 +68,7 @@ El ping está activado de forma predeterminada. Desactívalo en **Ajustes → Pr
 
 ## Estadísticas de uso
 
-Las estadísticas de uso están desactivadas hasta que des tu consentimiento. OpenPencil lo pregunta una sola vez, en un pequeño aviso que aparece tras la pantalla de bienvenida en el primer inicio, o en un inicio posterior si no has respondido, con dos opciones equivalentes: **No, gracias** y **Compartir estadísticas**. No hay nada seleccionado de antemano, y puedes cambiar tu respuesta más adelante en **Ajustes → Privacidad**.
+Las estadísticas de uso están desactivadas hasta que des tu consentimiento. Open Canvas lo pregunta una sola vez, en un pequeño aviso que aparece tras la pantalla de bienvenida en el primer inicio, o en un inicio posterior si no has respondido, con dos opciones equivalentes: **No, gracias** y **Compartir estadísticas**. No hay nada seleccionado de antemano, y puedes cambiar tu respuesta más adelante en **Ajustes → Privacidad**.
 
 Cuando aceptas, la app crea en tu dispositivo un identificador de instalación aleatorio. No está vinculado a ninguna cuenta, dirección de correo ni ningún otro dato sobre ti. Los eventos de uso se envían con él, junto con los campos de versión indicados arriba (<code>{{ buildFields }}</code>). Cuando dejas de compartir, la app borra el identificador; si vuelves a aceptar, se crea uno nuevo.
 
@@ -78,9 +84,9 @@ Los eventos aceptados van a [PostHog](https://posthog.com), un servicio de anal�
 
 ## Informes de errores y problemas
 
-Cuando el propio código de OpenPencil produce un error inesperado, una versión oficial añade **Informar…** al aviso de error; los errores de extensiones del navegador o sin traza de pila no lo incluyen. Si OpenPencil se cerró de forma inesperada después de un error, o la app de escritorio sufrió un error interno, el siguiente inicio ofrece lo mismo, una vez. **Ayuda → Informar de un problema…** está siempre disponible. Ambos abren un formulario, y no se envía nada hasta que eliges **Enviar informe**. **Qué se enviará** muestra el informe exacto antes de enviarlo. Contiene:
+Cuando el propio código de Open Canvas produce un error inesperado, una versión oficial añade **Informar…** al aviso de error; los errores de extensiones del navegador o sin traza de pila no lo incluyen. Si Open Canvas se cerró de forma inesperada después de un error, o la app de escritorio sufrió un error interno, el siguiente inicio ofrece lo mismo, una vez. **Ayuda → Informar de un problema…** está siempre disponible. Ambos abren un formulario, y no se envía nada hasta que eliges **Enviar informe**. **Qué se enviará** muestra el informe exacto antes de enviarlo. Contiene:
 
-- Para un error: su tipo y su mensaje, sin claves, tokens, direcciones de correo ni tu nombre de usuario en las rutas de carpetas, y en qué parte del código de OpenPencil ocurrió. Los errores de los proveedores de IA, que pueden citar tus prompts, se envían sin mensaje.
+- Para un error: su tipo y su mensaje, sin claves, tokens, direcciones de correo ni tu nombre de usuario en las rutas de carpetas, y en qué parte del código de Open Canvas ocurrió. Los errores de los proveedores de IA, que pueden citar tus prompts, se envían sin mensaje.
 - Lo que escribas y, si la indicas, una dirección de correo para que podamos responderte.
 - Los campos de versión indicados arriba (<code>{{ buildFields }}</code>) y tu identificador de instalación si compartes estadísticas de uso.
 - Si dejas activado **Incluir la actividad reciente**: los últimos 50 eventos de **Ajustes → Diagnóstico**, como errores, tiempos y formatos de archivo. Nunca incluyen mensajes del chat ni resultados de herramientas.
@@ -95,12 +101,12 @@ Los informes van a `feedback.openpencil.dev`, que los pasa al seguimiento de err
 ## Desactivarlo todo
 
 - **Ajustes → Privacidad** tiene un interruptor para el ping y otro para las estadísticas de uso.
-- En la app de escritorio, iniciar OpenPencil con `OPENPENCIL_TELEMETRY=0` o `DO_NOT_TRACK=1` en su entorno desactiva ambos.
+- En la app de escritorio, iniciar Open Canvas con `OPENCANVAS_TELEMETRY=0` o `DO_NOT_TRACK=1` en su entorno desactiva ambos.
 - Solo las versiones oficiales envían algo. Los servidores de desarrollo, las apps compiladas por uno mismo y los forks no envían nada, porque el interruptor que habilita el envío solo se activa cuando compilamos una versión oficial.
 
 ## Otras peticiones de red
 
-OpenPencil funciona primero en local, pero algunas funciones se conectan a la red. La app de escritorio busca actualizaciones al iniciarse, salvo que lo desactives en **Ajustes → General**. **Ayuda → Buscar actualizaciones…** sigue buscándolas. Todo lo demás que aparece a continuación solo se conecta cuando usas esa función, y solo al servicio indicado.
+Open Canvas funciona primero en local, pero algunas funciones se conectan a la red. La app de escritorio busca actualizaciones al iniciarse, salvo que lo desactives en **Ajustes → General**. **Ayuda → Buscar actualizaciones…** sigue buscándolas. Todo lo demás que aparece a continuación solo se conecta cuando usas esa función, y solo al servicio indicado.
 
 | Función                          | A dónde se conecta                                                                                                                                                                                                                                                                       |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -110,8 +116,8 @@ OpenPencil funciona primero en local, pero algunas funciones se conectan a la re
 | Almacenamiento en la nube        | El proveedor de almacenamiento que configures                                                                                                                                                                                                                                            |
 | Fuentes                          | Google Fonts y Fontsource, y Bunny Fonts y Fontshare una vez activados en **Ajustes → Fuentes**, que pueden proporcionar una fuente que usa un documento y que no está instalada                                                                                                                                                                                             |
 | Iconos                           | La API de Iconify, cuando buscas o insertas iconos                                                                                                                                                                                                                                       |
-| Iconos en HTML importado         | jsDelivr, para obtener un índice de iconos, y la API de Iconify, para los iconos candidatos con los que se compara un SVG en línea, por nombre (el SVG nunca se envía), cuando importas HTML; desactívalo en **Ajustes → Editor**, o pasa `--no-icon-names` a `openpencil import` |
+| Iconos en HTML importado         | jsDelivr, para obtener un índice de iconos, y la API de Iconify, para los iconos candidatos con los que se compara un SVG en línea, por nombre (el SVG nunca se envía), cuando importas HTML; desactívalo en **Ajustes → Editor**, o pasa `--no-icon-names` a `opencanvas import` |
 | Abrir desde URL                  | La dirección que abres, y las hojas de estilo, fuentes e imágenes que enlaza su página, descargadas desde tu dispositivo                                                                                                                                                                  |
 | Fotos de stock                   | Unsplash o Pexels, con tu propia clave, cuando buscas en ellos o colocas una de sus fotos                                                                                                                                                                                                |
 
-La app, el servicio de feedback y esta página son de código abierto. La lista de eventos está en [`packages/feedback/src/contract`](https://github.com/open-pencil/open-pencil/tree/master/packages/feedback/src/contract), y las tablas de arriba se generan a partir de ella.
+La app, el servicio de feedback y esta página son de código abierto. La lista de eventos está en [`packages/feedback/src/contract`](https://github.com/dalfiannur/open-canvas/tree/master/packages/feedback/src/contract), y las tablas de arriba se generan a partir de ella.

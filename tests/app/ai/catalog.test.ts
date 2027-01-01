@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@opencanvas/test-support/fetch'
 
 import {
   listCatalogModels,

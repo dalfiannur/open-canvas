@@ -1,4 +1,4 @@
-import type { CollabActionReceiver, CollabRoomTransport, JoinCollabRoom } from '@open-pencil/collab'
+import type { CollabActionReceiver, CollabRoomTransport, JoinCollabRoom } from '@opencanvas/collab'
 
 type MemoryPeer = {
   id: string

@@ -2,7 +2,7 @@ import * as v from 'valibot'
 
 /** The channel a presentation and its presenter's window talk on, by the presentation's ID. */
 export function presenterChannelName(presentationId: string): string {
-  return `openpencil-presenter:${presentationId}`
+  return `opencanvas-presenter:${presentationId}`
 }
 
 const slideSchema = v.object({

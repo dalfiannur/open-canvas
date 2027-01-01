@@ -1,9 +1,9 @@
 import { describe, expect, spyOn, test } from 'bun:test'
 
-import { IORegistry, penFormat } from '@open-pencil/core/io'
-import { fontManager } from '@open-pencil/core/text'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { IORegistry, penFormat } from '@opencanvas/core/io'
+import { fontManager } from '@opencanvas/core/text'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 const io = new IORegistry([penFormat])
 

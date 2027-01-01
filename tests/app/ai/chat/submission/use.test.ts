@@ -4,7 +4,7 @@ import type { Chat } from '@ai-sdk/vue'
 import type { UIMessage } from 'ai'
 import { ref, shallowRef } from 'vue'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { AgentSetupError } from '@/app/ai/agents/setup/readiness'
 import { useChatSubmission } from '@/app/ai/chat/submission/use'

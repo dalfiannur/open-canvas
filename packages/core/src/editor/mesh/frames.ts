@@ -1,4 +1,4 @@
-import { readMeshPaints } from '@open-pencil/scene-graph/mesh'
+import { readMeshPaints } from '@opencanvas/scene-graph/mesh'
 
 import { drawNodeMeshFrames, nodesWithStaleMeshFrames } from '#core/canvas/mesh/frame'
 import { getCanvasKit } from '#core/canvaskit'

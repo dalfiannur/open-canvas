@@ -1,14 +1,14 @@
 import { unzipSync, zipSync, type Unzipped } from 'fflate'
 import * as v from 'valibot'
 
-import { isZstdCompressed } from '@open-pencil/kiwi/fig'
-import { decompressFigKiwiDataAsync, loadFigDataCompressor } from '@open-pencil/kiwi/fig/container'
+import { isZstdCompressed } from '@opencanvas/kiwi/fig'
+import { decompressFigKiwiDataAsync, loadFigDataCompressor } from '@opencanvas/kiwi/fig/container'
 import {
   ByteBuffer,
   compileSchemaTables,
   decodeBinarySchema,
   type RuntimeMessage
-} from '@open-pencil/kiwi/schema-runtime'
+} from '@opencanvas/kiwi/schema-runtime'
 
 const PREFIX = new TextEncoder().encode('pixso-kw\x00\x02\rcompress:zstd')
 // Keep room for the decoded message and media copies alongside the entire unzipped archive.

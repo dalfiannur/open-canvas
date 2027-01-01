@@ -9,9 +9,9 @@ import {
   stillController
 } from '#core-tests/canvas/renderer/tiles/helpers'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { RenderChunkPictureCache } from '#core/canvas/renderer/chunks'
 import { TileImageCache, TiledSceneController, tileChunks } from '#core/canvas/renderer/tiles'

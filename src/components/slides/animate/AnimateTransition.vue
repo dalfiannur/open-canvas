@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
+import type { Easing } from '@opencanvas/scene-graph'
 import {
   SLIDE_TRANSITION_KINDS,
   transitionDirection,
@@ -10,9 +10,9 @@ import {
   type MotionDirection,
   type SlideTransition,
   type SlideTransitionKind
-} from '@open-pencil/scene-graph/slides'
-import { bindMotion, motionControl, setMotion } from '@open-pencil/vue/controls/motion'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/scene-graph/slides'
+import { bindMotion, motionControl, setMotion } from '@opencanvas/vue/controls/motion'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import MotionFields from '@/components/inputs/MotionFields.vue'

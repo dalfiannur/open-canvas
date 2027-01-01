@@ -6,9 +6,9 @@ import {
   type SessionNotification
 } from '@agentclientprotocol/sdk/unstable'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { isDeadline, withDeadline } from '@open-pencil/std/timing'
+import type { ACPAgentDef } from '@opencanvas/core/constants'
+import { createDeferred } from '@opencanvas/std/async'
+import { isDeadline, withDeadline } from '@opencanvas/std/timing'
 
 import {
   AUTH_STATUS_UPDATE_METHOD,

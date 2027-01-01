@@ -1,6 +1,6 @@
 import { getCurrentInstance, provide, ref } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { COLLAB_KEY, useCollab } from '@/app/collab/use'
 import { provideTabEditorStore } from '@/app/editor/active-store'

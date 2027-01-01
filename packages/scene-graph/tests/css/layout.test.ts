@@ -6,7 +6,7 @@ import {
   parseCSSAspectRatio,
   parseCSSFlexDirection,
   parseCSSJustifyContent
-} from '@open-pencil/scene-graph/css'
+} from '@opencanvas/scene-graph/css'
 
 describe('CSS layout values', () => {
   test('flex directions that auto layout stacks along', () => {

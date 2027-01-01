@@ -7,7 +7,7 @@ import {
   stillController
 } from '#core-tests/canvas/renderer/tiles/helpers'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 
 import { TiledSceneController } from '#core/canvas/renderer/tiles'
 

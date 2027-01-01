@@ -1,4 +1,4 @@
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import type { FontFallbackScript } from '#core/text/fallbacks'
 import { fontManager } from '#core/text/font/manager'

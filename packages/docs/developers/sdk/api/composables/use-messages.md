@@ -1,6 +1,6 @@
 ---
 title: useMessages
-description: Read localized OpenPencil UI messages and switch the active SDK locale.
+description: Read localized Open Canvas UI messages and switch the active SDK locale.
 ---
 
 # useMessages
@@ -8,7 +8,7 @@ description: Read localized OpenPencil UI messages and switch the active SDK loc
 `useMessages(namespace)` returns one namespace's messages in the current locale, as a reactive ref. A namespace is named by the path of its catalog, so `'panels/pickers'` is `messages/panels/pickers.ts` in the SDK, with each locale's translations in `locales/<locale>/panels/pickers.json`.
 
 ```ts twoslash
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 const settings = useMessages('settings')
 const pickers = useMessages('panels/pickers')
@@ -24,7 +24,7 @@ Outside a component, read a namespace's store from `messageStores`: `messageStor
 
 ```vue
 <script setup lang="ts">
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { useLocale, useMessages } from '@opencanvas/vue/i18n'
 
 const menu = useMessages('menu')
 const { locale, availableLocales, localeLabels, setLocale } = useLocale()

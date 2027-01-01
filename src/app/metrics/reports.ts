@@ -3,7 +3,7 @@ import { omitBy } from 'es-toolkit'
 import * as v from 'valibot'
 import { ref, shallowRef, watch } from 'vue'
 
-import { createFeedbackClient } from '@open-pencil/feedback/client'
+import { createFeedbackClient } from '@opencanvas/feedback/client'
 import {
   reportDetailSchema,
   reportInboxSchema,
@@ -15,7 +15,7 @@ import {
   type ReportStatus,
   type ReportTriage,
   type ReportTriageRecord
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 /** How long typing pauses before a search asks PostHog. */
 const SEARCH_DELAY_MS = 300

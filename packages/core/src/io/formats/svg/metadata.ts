@@ -1,8 +1,8 @@
 import type { Element } from '@xmldom/xmldom'
 
-import { dimension } from '@open-pencil/scene-graph/css'
-import { parseSVGViewBoxValue } from '@open-pencil/scene-graph/parse-path'
-import type { Rect, Size } from '@open-pencil/scene-graph/primitives'
+import { dimension } from '@opencanvas/scene-graph/css'
+import { parseSVGViewBoxValue } from '@opencanvas/scene-graph/parse-path'
+import type { Rect, Size } from '@opencanvas/scene-graph/primitives'
 
 import { parseSVGDocument } from './document'
 

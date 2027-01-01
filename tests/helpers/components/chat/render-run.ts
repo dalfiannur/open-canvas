@@ -4,9 +4,9 @@ import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { watch } from 'vue'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { documentChat, overrideDocumentChatTransports } from '@/app/ai/chat/document'
 import { aiToolOverrides } from '@/app/ai/tools/preferences'

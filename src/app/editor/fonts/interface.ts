@@ -1,5 +1,5 @@
-import interVariableItalic from '@open-pencil/core/assets/InterVariable-Italic.ttf?url'
-import interVariable from '@open-pencil/core/assets/InterVariable.ttf?url'
+import interVariableItalic from '@opencanvas/core/assets/InterVariable-Italic.ttf?url'
+import interVariable from '@opencanvas/core/assets/InterVariable.ttf?url'
 
 /**
  * The interface's font, as `app.css` names it: the bundled Inter under a name of its own, so a

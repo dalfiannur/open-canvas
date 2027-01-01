@@ -1,7 +1,7 @@
 import { generateText, jsonSchema, tool } from 'ai'
 
-import { AI_PROVIDERS } from '@open-pencil/core/constants'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { AI_PROVIDERS } from '@opencanvas/core/constants'
+import { DEADLINE_MS } from '@opencanvas/std/timing'
 
 import { isInsufficientCreditError, providerErrorStatus } from '@/app/ai/chat/failure'
 import {

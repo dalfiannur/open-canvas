@@ -4,7 +4,7 @@ import { useEventListener, useIntervalFn, useTimestamp } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { useLocale, useMessages } from '@opencanvas/vue/i18n'
 
 import { usePresenter } from '@/app/editor/present/presenter'
 import { useAppTheme } from '@/app/shell/theme'

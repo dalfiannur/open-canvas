@@ -1,7 +1,7 @@
 import type { DesignDocument, DesignNode } from '#dom-css/types'
 import { escapeAttribute } from 'entities'
 
-import { html as markup } from '@open-pencil/emit'
+import { html as markup } from '@opencanvas/emit'
 
 import { serializeHTML, tailwindClasses } from '../html'
 import { assetFiles, type ExportHTMLFile } from './files'
@@ -94,7 +94,7 @@ async function exportStandaloneHTML(
   const assets = assetFiles(options.assetBasePath)
   const body = serializeHTML({ ...document, children: styled.nodes.map(assets.extract) })
   const fonts = await fontFaces(document, options)
-  const cssPath = `${options.assetBasePath}/openpencil.css`
+  const cssPath = `${options.assetBasePath}/opencanvas.css`
   const link = `<link rel="stylesheet" href="${escapeAttribute(cssPath)}">`
   return {
     entrypoint: 'index.html',

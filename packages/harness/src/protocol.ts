@@ -1,4 +1,4 @@
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@opencanvas/std/records'
 export type JSONPrimitive = null | boolean | number | string
 export type JSONValue = JSONPrimitive | JSONValue[] | { [key: string]: JSONValue }
 

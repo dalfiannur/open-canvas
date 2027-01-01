@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { isIconModified, readIcon, readIconTint, withIcon } from '@open-pencil/scene-graph/icons'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import { isIconModified, readIcon, readIconTint, withIcon } from '@opencanvas/scene-graph/icons'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges
-} from '@open-pencil/scene-graph/resize'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/resize'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { buildIconData } from '#core/icons/artwork'
 import { detachIcon, iconColor, placeIcon, recolorIcon, swapIcon } from '#core/icons/render'

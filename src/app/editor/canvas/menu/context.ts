@@ -1,11 +1,11 @@
 import { compact } from 'es-toolkit'
 import { computed, type Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { readSpecMarkdown } from '@open-pencil/core/specs'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { formatShortcut, type useEditorCommands } from '@open-pencil/vue/editor/commands'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { Editor } from '@opencanvas/core'
+import { readSpecMarkdown } from '@opencanvas/core/specs'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { formatShortcut, type useEditorCommands } from '@opencanvas/vue/editor/commands'
+import type { MenuEntry } from '@opencanvas/vue/editor/menu-model'
 
 import type { CanvasContextTarget } from '@/app/editor/canvas/context-selection'
 import type { createCanvasMenuActions } from '@/app/editor/canvas/menu/actions'

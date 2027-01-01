@@ -1,8 +1,8 @@
 import { useElementSize, useElementVisibility } from '@vueuse/core'
 import type { Ref } from 'vue'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { Editor } from '@open-pencil/core'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { Editor } from '@opencanvas/core'
 
 import {
   createCanvasSurfaceManager,

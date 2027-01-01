@@ -1,11 +1,11 @@
 import { compact, isEqual, isPlainObject } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { copiedComponentLayerId } from '@open-pencil/scene-graph/instances/overrides'
-import { scaleNodeChanges } from '@open-pencil/scene-graph/scaling'
-import { instanceSlotFrames, slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { effectBindingTarget } from '@open-pencil/scene-graph/variables'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
+import { copiedComponentLayerId } from '@opencanvas/scene-graph/instances/overrides'
+import { scaleNodeChanges } from '@opencanvas/scene-graph/scaling'
+import { instanceSlotFrames, slotPropertyId } from '@opencanvas/scene-graph/slots'
+import { effectBindingTarget } from '@opencanvas/scene-graph/variables'
 
 import type { SceneNodeToKiwiContext } from '../context'
 import { componentPropAssignment } from './values'

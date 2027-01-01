@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { existsSync, renameSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -11,7 +12,7 @@ import type { HarnessRequest, HarnessSidecarMessage } from '#harness/protocol'
 import { HarnessSessionService } from '#harness/service'
 import { FileResumeStateStore } from '#harness/session-store'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import packageJSON from '../package.json' with { type: 'json' }
 
@@ -23,10 +24,17 @@ if (process.argv.includes('--version')) {
 
 const writeProtocol = reserveProtocolOutput()
 
-const stateRoot =
-  process.env.OPENPENCIL_HARNESS_STATE_DIR ?? join(homedir(), '.open-pencil', 'harness-sessions')
-const agentDir = process.env.OPENPENCIL_HARNESS_AGENT_DIR
-const apiKey = process.env.OPENPENCIL_HARNESS_API_KEY
+/** The sessions folder, moved once from where it was while the app was called OpenPencil. */
+function defaultStateRoot(): string {
+  const root = join(homedir(), '.opencanvas')
+  const old = join(homedir(), '.open-pencil')
+  if (!existsSync(root) && existsSync(old)) renameSync(old, root)
+  return join(root, 'harness-sessions')
+}
+
+const stateRoot = process.env.OPENCANVAS_HARNESS_STATE_DIR ?? defaultStateRoot()
+const agentDir = process.env.OPENCANVAS_HARNESS_AGENT_DIR
+const apiKey = process.env.OPENCANVAS_HARNESS_API_KEY
 const backendOptions: PiHarnessBackendOptions = {}
 if (agentDir) backendOptions.agentDir = agentDir
 if (apiKey) backendOptions.apiKey = apiKey

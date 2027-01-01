@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { PING_STEP_STARTS } from '@open-pencil/feedback/contract'
+import { PING_STEP_STARTS } from '@opencanvas/feedback/contract'
 
 import { formatCount, formatDay, formatPercent } from '@/app/metrics/format'
 import { metricsStepReturnsTheme } from '@/theme/metrics/dashboard'

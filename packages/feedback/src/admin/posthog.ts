@@ -11,8 +11,8 @@ import { type CalendarDate, minDate, parseDate } from '@internationalized/date'
 import { groupBy, orderBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { compareCodeUnits } from '@open-pencil/std/strings'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { compareCodeUnits } from '@opencanvas/std/strings'
+import { DEADLINE_MS } from '@opencanvas/std/timing'
 
 const QUERY_TIMEOUT_MS = DEADLINE_MS.slowRequest
 

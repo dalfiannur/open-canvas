@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import { behaviourSpecSchema } from '@open-pencil/scene-graph/behaviours'
+import { behaviourSpecSchema } from '@opencanvas/scene-graph/behaviours'
 
-import { OpenPencilAPI } from '#core/openpencil-api'
-import { LISTING_ROLES } from '#core/openpencil-api/behaviours'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
+import { LISTING_ROLES } from '#core/opencanvas-api/behaviours'
 import { defineTool, toolFailure } from '#core/tools/schema'
 
 export const setBehaviour = defineTool({
@@ -29,9 +29,9 @@ export const setBehaviour = defineTool({
   }),
   execute: (figma, { id, behaviour }) => {
     try {
-      const openpencil = new OpenPencilAPI(figma)
-      if (behaviour) return openpencil.setBehaviour(id, behaviour).toJSON()
-      openpencil.getBehaviour(id)?.remove()
+      const opencanvas = new OpenCanvasAPI(figma)
+      if (behaviour) return opencanvas.setBehaviour(id, behaviour).toJSON()
+      opencanvas.getBehaviour(id)?.remove()
       return { ok: true }
     } catch (error) {
       return toolFailure(error)
@@ -50,7 +50,7 @@ export const createSlot = defineTool({
   }),
   execute: (figma, { id }) => {
     try {
-      return { slot: new OpenPencilAPI(figma).createSlot(id) }
+      return { slot: new OpenCanvasAPI(figma).createSlot(id) }
     } catch (error) {
       return toolFailure(error)
     }
@@ -72,10 +72,10 @@ export const getBehaviour = defineTool({
     id: v.optional(v.pipe(v.string(), v.description('Component, set, or variant ID')))
   }),
   execute: (figma, { id }) => {
-    const openpencil = new OpenPencilAPI(figma)
-    if (!id) return { kinds: openpencil.behaviourKinds }
+    const opencanvas = new OpenCanvasAPI(figma)
+    if (!id) return { kinds: opencanvas.behaviourKinds }
     try {
-      return openpencil.getBehaviour(id)?.toJSON() ?? { behaviour: null }
+      return opencanvas.getBehaviour(id)?.toJSON() ?? { behaviour: null }
     } catch (error) {
       return toolFailure(error)
     }
@@ -96,7 +96,7 @@ export const setListingRole = defineTool({
   }),
   execute: (figma, { id, role }) => {
     try {
-      new OpenPencilAPI(figma).setListingRole(id, role)
+      new OpenCanvasAPI(figma).setListingRole(id, role)
       return { id, role }
     } catch (error) {
       return toolFailure(error)

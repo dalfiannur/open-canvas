@@ -2,10 +2,10 @@ import { afterAll, describe, expect, spyOn, test } from 'bun:test'
 
 import { effect } from '#core-tests/canvas/blur/helpers'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type BlendMode, type Fill, type VectorNetwork } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type BlendMode, type Fill, type VectorNetwork } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { restoreBlendedLayer, saveLayerOverBackdrop } from '#core/canvas/blend/modes'
 import { withNodeLayer } from '#core/canvas/blend/node-layer'

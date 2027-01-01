@@ -1,6 +1,6 @@
 import type { Element } from '@xmldom/xmldom'
 
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 import type { SVGClipPathRegion, SVGElementLayer, SVGTextInfo } from '#core/icons/types'
 

@@ -5,8 +5,8 @@ import type {
   NodeChange,
   Paint,
   StyleReference
-} from '@open-pencil/kiwi/fig/codec'
-import { guidToString, isUnsetGuid, stringToGuid, UNSET_GUID } from '@open-pencil/kiwi/fig/guid'
+} from '@opencanvas/kiwi/fig/codec'
+import { guidToString, isUnsetGuid, stringToGuid, UNSET_GUID } from '@opencanvas/kiwi/fig/guid'
 import type {
   ComponentPropertyDefinition,
   Effect,
@@ -16,17 +16,17 @@ import type {
   SceneGraph,
   SceneNode,
   TextureEffectParams
-} from '@open-pencil/scene-graph'
-import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import type { Color, GUID, Matrix } from '@open-pencil/scene-graph/primitives'
-import { ownInstanceScale } from '@open-pencil/scene-graph/scaling'
-import { isFigmaShaderEffect } from '@open-pencil/scene-graph/shaders'
-import { sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
+} from '@opencanvas/scene-graph'
+import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@opencanvas/scene-graph/constants'
+import type { Color, GUID, Matrix } from '@opencanvas/scene-graph/primitives'
+import { ownInstanceScale } from '@opencanvas/scene-graph/scaling'
+import { isFigmaShaderEffect } from '@opencanvas/scene-graph/shaders'
+import { sharedStyleLayers } from '@opencanvas/scene-graph/shared-styles'
 import {
   EFFECT_BINDING_PROPERTIES,
   effectBindingField,
   type TextStyleLookup
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import type { FigBlobTable } from '../blobs'
 import { kiwiFigmaShaderFields, modeledEffectIndexes } from '../paint'

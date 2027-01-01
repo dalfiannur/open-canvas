@@ -17,7 +17,7 @@ export interface UploadedAssets {
 /** Downloads each named asset of the release back and refuses one whose bytes differ. */
 export async function verifyUploadedAssets(assets: UploadedAssets): Promise<void> {
   const { github, repository, tag, names, directory } = assets
-  const temporary = await mkdtemp(join(tmpdir(), 'open-pencil-release-verify-'))
+  const temporary = await mkdtemp(join(tmpdir(), 'opencanvas-release-verify-'))
   try {
     await github(
       [

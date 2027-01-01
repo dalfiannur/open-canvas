@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { SOLID_FILL } from '@open-pencil/test-support/scene'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { SOLID_FILL } from '@opencanvas/test-support/scene'
 
 // Figma desktop (2026-11-14): a 100×100 rectangle with corners 90, 30, 0, 60 draws its top-left
 // corner at 60, so a point 16px in from that corner is outside it.

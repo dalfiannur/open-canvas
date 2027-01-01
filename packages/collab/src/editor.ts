@@ -3,9 +3,9 @@ import type {
   DocumentKind,
   SceneGraph,
   SceneGraphEvents
-} from '@open-pencil/scene-graph'
-import type { HistoryChange } from '@open-pencil/scene-graph/undo'
-import type { BindingScope } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import type { HistoryChange } from '@opencanvas/scene-graph/undo'
+import type { BindingScope } from '@opencanvas/scene-graph/variables'
 
 /** The editor events a room follows to send this peer's edits. */
 export interface CollabEditorEvents extends Omit<SceneGraphEvents, 'node:previewUpdated'> {

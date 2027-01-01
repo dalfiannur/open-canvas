@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { uniq } from 'es-toolkit'
 
-import { createLibraryRevision } from '@open-pencil/core/library'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createLibraryRevision } from '@opencanvas/core/library'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { getSharedStyles } from '@opencanvas/scene-graph/shared-styles'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   createLibraryAssetSource,

@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { drawnAsFile } from '#core/canvas/lottie/frames'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

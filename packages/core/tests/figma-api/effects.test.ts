@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 // Accepted shapes, read-back values, and rejections were recorded by running the
 // same assignments against a rectangle in live Figma through figma-use.
@@ -147,7 +147,7 @@ describe('node.effects', () => {
     expect(() => assign([{ type: 'SHADER', visible: true }])).toThrow(
       'Required value missing at [0].id'
     )
-    expect(() => assign([{ type: 'SHADER', id: 'openpencil.Blur' }])).toThrow(
+    expect(() => assign([{ type: 'SHADER', id: 'opencanvas.Blur' }])).toThrow(
       'Required value missing at [0].visible'
     )
   })

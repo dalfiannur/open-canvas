@@ -2,8 +2,8 @@
 import { useStore } from '@nanostores/vue'
 import { computed } from 'vue'
 
-import type { CampaignContent } from '@open-pencil/feedback/contract'
-import { locale } from '@open-pencil/vue/i18n'
+import type { CampaignContent } from '@opencanvas/feedback/contract'
+import { locale } from '@opencanvas/vue/i18n'
 
 import { actOnCampaign, dismissCampaign, promptCampaign } from '@/app/campaigns'
 import { campaignContent } from '@/app/campaigns/schedule'

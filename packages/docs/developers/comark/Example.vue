@@ -10,7 +10,7 @@ import LiveCanvas from './LiveCanvas.vue'
     <Suspense>
       <MarkdownDocument
         :value="{ nodes: data.nodes }"
-        :components="{ 'open-pencil-canvas': LiveCanvas }"
+        :components="{ 'opencanvas-canvas': LiveCanvas }"
       />
     </Suspense>
   </div>

@@ -1,11 +1,11 @@
 {
-  "name": "@open-pencil/theme",
+  "name": "@opencanvas/theme",
   "version": "0.19.0-beta.1",
-  "description": "OpenPencil's look as Tailwind CSS: the design tokens, light and dark, and tailwind-variants configs for buttons, inputs, alerts, links, and settings. No framework and no runtime dependencies; bring Tailwind CSS 4 and tailwind-variants.",
+  "description": "Open Canvas's look as Tailwind CSS: the design tokens, light and dark, and tailwind-variants configs for buttons, inputs, alerts, links, and settings. No framework and no runtime dependencies; bring Tailwind CSS 4 and tailwind-variants.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/open-pencil/open-pencil.git",
+    "url": "git+https://github.com/dalfiannur/open-canvas.git",
     "directory": "packages/theme"
   },
   "funding": "https://ko-fi.com/dannote",
@@ -45,7 +45,7 @@
     "typecheck": "bunx tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@opencanvas/package-artifacts-tools": "workspace:*",
     "@types/bun": "^1.4.5",
     "tsdown": "^0.23.8",
     "typescript": "npm:@typescript/typescript6@^6.0.2"

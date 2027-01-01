@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ToolbarAlign, ToolbarSide } from '@open-pencil/vue/primitives/Toolbar'
+import type { ToolbarAlign, ToolbarSide } from '@opencanvas/vue/primitives/Toolbar'
 
 import type { ToolbarAction } from '@/app/editor/toolbar/layout'
 import InsertIconButton from '@/components/icon-picker/InsertIconButton.vue'

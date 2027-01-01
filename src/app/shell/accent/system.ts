@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 import { shallowRef } from 'vue'
 
-import { parseColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { followDesktopValue } from '@/app/tauri/follow'
 import { IS_TAURI } from '@/constants'

@@ -92,7 +92,7 @@ Scrivi `/` e il nome di una variabile o di una raccolta per inserire l’uno o l
 ## Condividere una specifica
 
 - **Copia Markdown** nella sezione Specifica, o **Copia/Incolla come → Copia come Markdown** nel menu della tela, copia il Markdown della specifica.
-- Nella sezione **Esporta**, aggiungi un’esportazione e scegli **MD** per salvarla come file `.md`, oppure **Spec bundle** per salvare un file `.spec.json` che contiene anche i valori dei suoi token e le immagini delle sue istanze, che [`@open-pencil/comark`](https://www.npmjs.com/package/@open-pencil/comark) visualizza su un sito creato con VitePress, Nuxt Content o Vue.
+- Nella sezione **Esporta**, aggiungi un’esportazione e scegli **MD** per salvarla come file `.md`, oppure **Spec bundle** per salvare un file `.spec.json` che contiene anche i valori dei suoi token e le immagini delle sue istanze, che [`@opencanvas/comark`](https://www.npmjs.com/package/@opencanvas/comark) visualizza su un sito creato con VitePress, Nuxt Content o Vue.
 
 I blocchi copiati da una Spec di Figma si incollano sulla tela come una specifica del loro Markdown, e una specifica copiata con **Copia come Markdown** si incolla in una Spec di Figma come i suoi blocchi.
 

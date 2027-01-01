@@ -1,18 +1,18 @@
 ---
 pageClass: guide
 title: Arrivare da pen.dev
-description: Apri i file di pen.dev (in precedenza Pencil) in OpenPencil, scopri cosa viene importato e continua a progettare con un agente IA.
+description: Apri i file di pen.dev (in precedenza Pencil) in Open Canvas, scopri cosa viene importato e continua a progettare con un agente IA.
 ---
 
 # Arrivare da pen.dev
 
-OpenPencil apre i file `.pen` di pen.dev, che in precedenza si chiamava Pencil. Il tuo design arriva come livelli modificabili, e continui a lavorare con l’agente IA che usi già.
+Open Canvas apre i file `.pen` di pen.dev, che in precedenza si chiamava Pencil. Il tuo design arriva come livelli modificabili, e continui a lavorare con l’agente IA che usi già.
 
 ## Aprire un file `.pen`
 
 Premi <Keys mac="⌘ O" other="Ctrl O" /> e scegli il file, oppure trascinalo sulla finestra. Sul computer puoi anche aprirlo dal Finder o da Esplora file con l’app desktop.
 
-OpenPencil legge i file `.pen` ma non li scrive. Al primo salvataggio, ti chiede dove mettere un nuovo file `.fig`, con lo stesso nome dell’originale; un browser senza finestra di salvataggio lo scarica invece. Il file `.pen` resta com’era, e il file `.fig` si apre anche in Figma.
+Open Canvas legge i file `.pen` ma non li scrive. Al primo salvataggio, ti chiede dove mettere un nuovo file `.fig`, con lo stesso nome dell’originale; un browser senza finestra di salvataggio lo scarica invece. Il file `.pen` resta com’era, e il file `.fig` si apre anche in Figma.
 
 ## Cosa viene importato
 
@@ -30,9 +30,9 @@ Alcune cose non vengono ancora importate:
 
 ## Continuare a lavorare con un agente IA
 
-L’agente con cui progetti in pen.dev può lavorare anche in OpenPencil:
+L’agente con cui progetti in pen.dev può lavorare anche in Open Canvas:
 
 - Nell’app desktop, usa come chat IA [Claude Code, Codex, Cursor o un altro agente di programmazione](./coding-agents) che hai già.
-- Oppure collega il tuo agente al [server MCP](/developers/mcp-server) di OpenPencil dal suo terminale o editor, e modificherà il documento aperto.
+- Oppure collega il tuo agente al [server MCP](/developers/mcp-server) di Open Canvas dal suo terminale o editor, e modificherà il documento aperto.
 
 Gli agenti modificano il documento mentre è aperto, quindi non hanno bisogno di un file `.pen` sul disco.

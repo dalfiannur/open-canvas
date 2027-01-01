@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { ToolbarRoot } from '@open-pencil/vue/primitives/Toolbar'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
+import { ToolbarRoot } from '@opencanvas/vue/primitives/Toolbar'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { useToolbarCanvasRoom, type ToolbarDock } from '@/app/editor/toolbar/dock'

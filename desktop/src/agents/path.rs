@@ -78,7 +78,7 @@ mod tests {
             (current.path().to_path_buf(), appended.path().to_path_buf());
 
         let current =
-            std::env::join_paths([PathBuf::from("/open-pencil-first"), current_dir.clone()])
+            std::env::join_paths([PathBuf::from("/opencanvas-first"), current_dir.clone()])
                 .expect("join path list");
         let candidates = vec![current_dir.clone(), appended_dir.clone()];
         let entries: Vec<PathBuf> =
@@ -89,7 +89,7 @@ mod tests {
         assert_eq!(
             entries,
             vec![
-                PathBuf::from("/open-pencil-first"),
+                PathBuf::from("/opencanvas-first"),
                 current_dir,
                 appended_dir,
             ]
@@ -99,10 +99,10 @@ mod tests {
     #[test]
     fn augment_path_ignores_candidates_that_do_not_exist() {
         let current =
-            std::env::join_paths([PathBuf::from("/open-pencil-only")]).expect("join path list");
+            std::env::join_paths([PathBuf::from("/opencanvas-only")]).expect("join path list");
         let augmented = augment_path(
             &current.to_string_lossy(),
-            &[PathBuf::from("/open-pencil-nonexistent")],
+            &[PathBuf::from("/opencanvas-nonexistent")],
         );
 
         assert!(!augmented.contains("nonexistent"));

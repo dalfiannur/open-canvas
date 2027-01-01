@@ -5,12 +5,12 @@ import { uniq } from 'es-toolkit/array'
 import { basename } from 'pathe'
 import { decode } from 'ufo'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { MAX_REMOTE_FILE_BYTES, readBoundedBody } from '@open-pencil/core/io/remote'
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
-import { anySignal, untilAborted } from '@open-pencil/std/timing'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
+import { MAX_REMOTE_FILE_BYTES, readBoundedBody } from '@opencanvas/core/io/remote'
+import { errorMessage, isAbortError } from '@opencanvas/std/errors'
+import { anySignal, untilAborted } from '@opencanvas/std/timing'
 
-import { setOpenPencilOpenFileHandler } from '@/app/browser-bridge'
+import { setOpenCanvasOpenFileHandler } from '@/app/browser-bridge'
 import { resolveBrowserFileURL } from '@/app/document/io/browser'
 import { readFileModified } from '@/app/document/io/source/modified'
 import type { EditorStore } from '@/app/editor/active-store'
@@ -59,7 +59,7 @@ export async function openDesignFile(file: File, handle?: FileSystemFileHandle):
 }
 
 if (IS_BROWSER && 'window' in globalThis) {
-  setOpenPencilOpenFileHandler(async (path: string) => {
+  setOpenCanvasOpenFileHandler(async (path: string) => {
     await openBrowserFileFromURL(resolveBrowserFileURL(path))
   })
 }

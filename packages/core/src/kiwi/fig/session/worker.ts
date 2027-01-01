@@ -1,5 +1,5 @@
-import { loadFigDataDecompressor } from '@open-pencil/kiwi/fig/container'
-import { errorMessage } from '@open-pencil/std/errors'
+import { loadFigDataDecompressor } from '@opencanvas/kiwi/fig/container'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { serializeSceneGraph } from '#core/kiwi/fig/parse/transfer'
 import { applyFigGraphEdits } from '#core/kiwi/fig/population/edits'

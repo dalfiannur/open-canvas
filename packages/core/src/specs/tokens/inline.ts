@@ -4,15 +4,15 @@ import type {
   SceneNode,
   Variable,
   VariableLiteral
-} from '@open-pencil/scene-graph'
-import { colorToHex, colorToHex8 } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { isDesignSystemSpec, specBlockLayers } from '@open-pencil/scene-graph/specs'
+} from '@opencanvas/scene-graph'
+import { colorToHex, colorToHex8 } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { isDesignSystemSpec, specBlockLayers } from '@opencanvas/scene-graph/specs'
 import {
   lookupVariable,
   resolveVariableForNode,
   variableText
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import type { Segment } from '#core/text/markdown/read'
 

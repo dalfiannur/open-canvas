@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import { fetchStub } from '@open-pencil/test-support/fetch'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
+import { fetchStub } from '@opencanvas/test-support/fetch'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { MAX_PAGE_FILE_BYTES, MAX_REMOTE_FILE_BYTES, networkResourceFetch } from '#core/io/remote'
 

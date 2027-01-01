@@ -2,8 +2,8 @@
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger, ToolbarButton } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import { motionTimeline, type MotionTimeline } from '@open-pencil/scene-graph/motion'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { motionTimeline, type MotionTimeline } from '@opencanvas/scene-graph/motion'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'

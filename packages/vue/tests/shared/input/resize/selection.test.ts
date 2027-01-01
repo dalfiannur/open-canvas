@@ -2,10 +2,10 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { compact, mapValues } from 'es-toolkit'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import { createEditor, type Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
 
 import {
   applySelectionResize,

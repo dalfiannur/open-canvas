@@ -2,7 +2,7 @@
 import { ProgressIndicator, ProgressRoot } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { EditorPreparation } from '@/app/editor/preparation/types'
 import { resolvedAppTheme } from '@/app/shell/theme'

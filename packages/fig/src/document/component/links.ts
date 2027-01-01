@@ -1,6 +1,6 @@
-import { stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
+import { stringToGuid } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { instanceMainComponent } from '@opencanvas/scene-graph/instances'
 
 /**
  * A component set's boolean, text, instance swap, and slot properties are its own, but a .fig

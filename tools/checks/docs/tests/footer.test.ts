@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { footerColumns } from '#docs-config/theme/site/links'
 import { SITE_MESSAGES } from '#docs-config/theme/site/messages'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 const DOCS = join(await resolveWorkspaceRoot(import.meta.dir), 'packages/docs')
 

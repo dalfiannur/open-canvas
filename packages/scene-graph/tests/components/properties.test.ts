@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   applyComponentPropertyValue,
   componentPropertyDefinitions,
@@ -8,8 +8,8 @@ import {
   findComponentPropertyTarget,
   removeComponentProperty,
   resolveComponentPropertyValue
-} from '@open-pencil/scene-graph/components'
-import { forEachInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/components'
+import { forEachInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 
 function component(
   graph: SceneGraph,

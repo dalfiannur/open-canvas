@@ -2,7 +2,7 @@
 import { DropdownMenuRoot } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
+import { useOverlayOpen } from '@opencanvas/vue/lifecycle/overlays'
 
 // Reka's dropdown menu root, counted as an open overlay while it is open. Like Reka's root, an
 // `open` the parent passes decides, and without one the menu keeps its own, from `defaultOpen`.

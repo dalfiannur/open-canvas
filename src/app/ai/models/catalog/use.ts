@@ -1,6 +1,6 @@
 import { ref, watch, type Ref } from 'vue'
 
-import type { AIProviderID, ModelOption } from '@open-pencil/core/constants'
+import type { AIProviderID, ModelOption } from '@opencanvas/core/constants'
 
 import { listCatalogModels } from './index'
 

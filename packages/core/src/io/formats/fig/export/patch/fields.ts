@@ -6,13 +6,13 @@ import {
   type FigArchiveRecordInfo,
   type FigEntryListPatch,
   type FigRecordFieldPatch
-} from '@open-pencil/fig'
-import { derivedSymbolDataOf, symbolDataOf } from '@open-pencil/fig/instance-overrides'
-import type { FigBlobTable, FigNodeChangeExportRuntime } from '@open-pencil/fig/node-change'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/fig'
+import { derivedSymbolDataOf, symbolDataOf } from '@opencanvas/fig/instance-overrides'
+import type { FigBlobTable, FigNodeChangeExportRuntime } from '@opencanvas/fig/node-change'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { prepareFigExport, type FigExportSetup } from '#core/io/formats/fig/export/setup'
 import { cloneSceneGraphForFigExport } from '#core/kiwi/fig/parse/transfer'

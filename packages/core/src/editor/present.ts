@@ -1,5 +1,5 @@
-import { presentedSlides, slideRows } from '@open-pencil/scene-graph/slides'
-import { randomHex } from '@open-pencil/std/random'
+import { presentedSlides, slideRows } from '@opencanvas/scene-graph/slides'
+import { randomHex } from '@opencanvas/std/random'
 
 import { nextFrame } from '#core/editor/next-frame'
 import type { EditorContext } from '#core/editor/types'

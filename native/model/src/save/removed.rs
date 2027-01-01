@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use open_pencil_fig::{Document as FigDocument, kiwi::Reader};
+use opencanvas_fig::{Document as FigDocument, kiwi::Reader};
 
 use super::{
     SaveError, archive,

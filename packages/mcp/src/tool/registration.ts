@@ -9,8 +9,8 @@ import type {
 } from '@modelcontextprotocol/server'
 import * as v from 'valibot'
 
-import { toolInputFor } from '@open-pencil/core/tools'
-import { DOCUMENT_KINDS, type DocumentKind } from '@open-pencil/scene-graph'
+import { toolInputFor } from '@opencanvas/core/tools'
+import { DOCUMENT_KINDS, type DocumentKind } from '@opencanvas/scene-graph'
 
 import { askPath, type PathConsent } from '#mcp/consent'
 import { MCP_GUIDES } from '#mcp/guides'
@@ -56,11 +56,11 @@ export interface MCPAgentSession {
   id: string
   kind: MCPAgentKind
   resumes?: string
-  /** The app chat the session belongs to, from its `x-openpencil-chat` header. */
+  /** The app chat the session belongs to, from its `x-opencanvas-chat` header. */
   chat?: string
   /**
    * Whether the client loads tools only up to a total schema size, from its
-   * `x-openpencil-defers-tools` header: the session gets `call_mcp_tool`, and tool schemas
+   * `x-opencanvas-defers-tools` header: the session gets `call_mcp_tool`, and tool schemas
    * leave out `document_id` and `page_id`, since its calls go to its chat's document.
    */
   defersTools?: boolean
@@ -131,7 +131,7 @@ export function registerTools(mcpServer: McpServer, options: RegisterToolsOption
         description: toolOptions.description ?? descriptor.description,
         inputSchema: toolInputSchema(toolOptions.inputSchema, toolOptions.advertised),
         annotations: toolAnnotations(descriptor.effect),
-        _meta: { 'openpencil/capabilities': descriptor.capabilities }
+        _meta: { 'opencanvas/capabilities': descriptor.capabilities }
       },
       async (args, context) => {
         try {

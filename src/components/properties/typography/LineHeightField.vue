@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { SceneNode, TextLength } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { useEditor } from '@open-pencil/vue'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { SceneNode, TextLength } from '@opencanvas/scene-graph'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { useEditor } from '@opencanvas/vue'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'
 import AppSelectContent from '@/components/ui/select/AppSelectContent.vue'

@@ -7,8 +7,8 @@ import {
   fillToKiwiPaint
 } from '#fig/node-change/paint'
 
-import type { Paint } from '@open-pencil/kiwi/fig/codec'
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Paint } from '@opencanvas/kiwi/fig/codec'
+import type { Fill } from '@opencanvas/scene-graph'
 
 /** Every adjustment Figma's image panel offers, as the archive names and scales them. */
 const PAINT_FILTER = {

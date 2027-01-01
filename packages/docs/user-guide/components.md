@@ -45,7 +45,7 @@ You can also right-click a component on the canvas and choose **Create instance*
 
 Edit the component: its size, colors, text, layout, or the layers inside it. Every instance follows, except where you changed that instance yourself.
 
-To find the component an instance comes from, right-click the instance and choose **Go to main component**. OpenPencil opens its page and selects it.
+To find the component an instance comes from, right-click the instance and choose **Go to main component**. Open Canvas opens its page and selects it.
 
 ## Change One Instance
 

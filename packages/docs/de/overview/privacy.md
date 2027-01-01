@@ -1,6 +1,6 @@
 ---
 title: Datenschutz
-description: Was OpenPencil über das Netzwerk sendet, warum es anonyme Nutzungsstatistiken sendet und wie du jeden Teil davon ausschaltest.
+description: Was Open Canvas über das Netzwerk sendet, warum es anonyme Nutzungsstatistiken sendet und wie du jeden Teil davon ausschaltest.
 ---
 
 <script setup>
@@ -9,7 +9,7 @@ import {
   describePingFields,
   describeReportFields,
   describeUsageEvents
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 const columns = [
   { key: 'name', label: 'Feld', kind: 'code' },
@@ -38,9 +38,15 @@ const reportRows = rows(describeReportFields(), 'Freitext')
 - Offizielle Builds senden einmal am Tag einen anonymen Ping ohne ID. Du kannst ihn ausschalten.
 - Ausführliche Nutzungsstatistiken werden nur gesendet, wenn du auf Nachfrage zustimmst, und du kannst jederzeit damit aufhören.
 
+::: warning
+
+Open-Canvas-Releases werden ohne Ping, Nutzungsstatistiken und Meldungen gebaut und senden daher nichts von dem, was vor **Weitere Netzwerkanfragen** beschrieben ist. `feedback.openpencil.dev` gehört zum Projekt OpenPencil, aus dem Open Canvas hervorgegangen ist.
+
+:::
+
 ## Warum wir überhaupt etwas erheben
 
-OpenPencil wird von einem kleinen Team entwickelt. Wir müssen wissen, welche Plattformen, Dateiformate und Funktionen genutzt werden, um entscheiden zu können, was wir als Nächstes bauen. Außerdem müssen wir zeigen, dass OpenPencil genutzt wird, denn davon hängt die Finanzierung des Projekts ab. Eine Zahl aktiver Installationen und ein Bild davon, welche Funktionen wichtig sind, beantworten beide Fragen, ohne etwas über dich oder deine Arbeit zu wissen.
+Open Canvas wird von einem kleinen Team entwickelt. Wir müssen wissen, welche Plattformen, Dateiformate und Funktionen genutzt werden, um entscheiden zu können, was wir als Nächstes bauen. Außerdem müssen wir zeigen, dass Open Canvas genutzt wird, denn davon hängt die Finanzierung des Projekts ab. Eine Zahl aktiver Installationen und ein Bild davon, welche Funktionen wichtig sind, beantworten beide Fragen, ohne etwas über dich oder deine Arbeit zu wissen.
 
 ## Der tägliche Ping
 
@@ -62,7 +68,7 @@ Der Ping ist standardmäßig eingeschaltet. Schalte ihn unter **Einstellungen �
 
 ## Nutzungsstatistiken
 
-Nutzungsstatistiken sind ausgeschaltet, bis du zustimmst. OpenPencil fragt einmal, in einem kleinen Hinweis, der beim ersten Start nach dem Willkommensbildschirm erscheint, oder bei einem späteren Start, wenn du noch nicht geantwortet hast, mit zwei gleichwertigen Möglichkeiten: **Nein, danke** und **Statistik teilen**. Nichts ist für dich vorausgewählt, und du kannst deine Antwort später unter **Einstellungen → Datenschutz** ändern.
+Nutzungsstatistiken sind ausgeschaltet, bis du zustimmst. Open Canvas fragt einmal, in einem kleinen Hinweis, der beim ersten Start nach dem Willkommensbildschirm erscheint, oder bei einem späteren Start, wenn du noch nicht geantwortet hast, mit zwei gleichwertigen Möglichkeiten: **Nein, danke** und **Statistik teilen**. Nichts ist für dich vorausgewählt, und du kannst deine Antwort später unter **Einstellungen → Datenschutz** ändern.
 
 Wenn du zustimmst, erzeugt die App auf deinem Gerät eine zufällige Installations-ID. Sie ist nicht mit einem Konto, einer E-Mail-Adresse oder sonst etwas über dich verknüpft. Nutzungsereignisse werden mit ihr gesendet, zusammen mit den Build-Feldern oben (<code>{{ buildFields }}</code>). Wenn du das Teilen beendest, löscht die App die ID; stimmst du erneut zu, wird eine neue erzeugt.
 
@@ -78,9 +84,9 @@ Angenommene Ereignisse gehen an [PostHog](https://posthog.com), einen Dienst fü
 
 ## Fehler- und Problemmeldungen
 
-Wenn OpenPencils eigener Code einen unerwarteten Fehler auslöst, ergänzt ein offizieller Build die Fehlermeldung um **Melden…**; Fehler aus Browsererweiterungen oder ohne Stacktrace erhalten das nicht. Wurde OpenPencil nach einem Fehler unerwartet beendet oder ist in der Desktop-App ein interner Fehler aufgetreten, bietet der nächste Start einmal dasselbe an. **Hilfe → Problem melden…** ist immer da. Beides öffnet ein Formular, und nichts wird gesendet, bevor du **Bericht senden** wählst. **Was gesendet wird** zeigt den genauen Bericht, bevor er rausgeht. Er enthält:
+Wenn OpenCanvass eigener Code einen unerwarteten Fehler auslöst, ergänzt ein offizieller Build die Fehlermeldung um **Melden…**; Fehler aus Browsererweiterungen oder ohne Stacktrace erhalten das nicht. Wurde Open Canvas nach einem Fehler unerwartet beendet oder ist in der Desktop-App ein interner Fehler aufgetreten, bietet der nächste Start einmal dasselbe an. **Hilfe → Problem melden…** ist immer da. Beides öffnet ein Formular, und nichts wird gesendet, bevor du **Bericht senden** wählst. **Was gesendet wird** zeigt den genauen Bericht, bevor er rausgeht. Er enthält:
 
-- Bei einem Fehler: seinen Typ und seine Meldung, bereinigt um Schlüssel, Token, E-Mail-Adressen und deinen Benutzernamen in Ordnerpfaden, und wo in OpenPencils Code er aufgetreten ist. Fehler von KI-Anbietern, die deine Prompts zitieren können, werden ohne Meldung gesendet.
+- Bei einem Fehler: seinen Typ und seine Meldung, bereinigt um Schlüssel, Token, E-Mail-Adressen und deinen Benutzernamen in Ordnerpfaden, und wo in OpenCanvass Code er aufgetreten ist. Fehler von KI-Anbietern, die deine Prompts zitieren können, werden ohne Meldung gesendet.
 - Was du schreibst, und eine E-Mail-Adresse, wenn du eine angibst, damit wir antworten können.
 - Die Build-Felder oben (<code>{{ buildFields }}</code>) und deine Installations-ID, wenn du Nutzungsstatistiken teilst.
 - Wenn du **Letzte Aktivität einbeziehen** eingeschaltet lässt: die letzten 50 Ereignisse aus **Einstellungen → Diagnose**, etwa Fehler, Zeitmessungen und Dateiformate. Sie enthalten nie Chatnachrichten oder Werkzeugausgaben.
@@ -95,12 +101,12 @@ Berichte gehen an `feedback.openpencil.dev`, das sie an die Fehlerverfolgung von
 ## Alles ausschalten
 
 - **Einstellungen → Datenschutz** hat einen Schalter für den Ping und einen für Nutzungsstatistiken.
-- In der Desktop-App schaltet ein Start von OpenPencil mit `OPENPENCIL_TELEMETRY=0` oder `DO_NOT_TRACK=1` in der Umgebung beides aus.
+- In der Desktop-App schaltet ein Start von Open Canvas mit `OPENCANVAS_TELEMETRY=0` oder `DO_NOT_TRACK=1` in der Umgebung beides aus.
 - Nur offizielle Releases senden überhaupt etwas. Entwicklungsserver, selbst gebaute Apps und Forks senden nichts, weil der Schalter, der das Senden aktiviert, nur gesetzt wird, wenn wir ein Release bauen.
 
 ## Weitere Netzwerkanfragen
 
-OpenPencil arbeitet lokal, aber einige Funktionen greifen auf das Netzwerk zu. Die Desktop-App sucht beim Start nach Updates, sofern du das nicht unter **Einstellungen → Allgemein** ausschaltest. **Hilfe → Nach Updates suchen…** sucht trotzdem. Alles Weitere unten verbindet sich nur, wenn du die jeweilige Funktion nutzt, und nur mit dem genannten Dienst.
+Open Canvas arbeitet lokal, aber einige Funktionen greifen auf das Netzwerk zu. Die Desktop-App sucht beim Start nach Updates, sofern du das nicht unter **Einstellungen → Allgemein** ausschaltest. **Hilfe → Nach Updates suchen…** sucht trotzdem. Alles Weitere unten verbindet sich nur, wenn du die jeweilige Funktion nutzt, und nur mit dem genannten Dienst.
 
 | Funktion | Wohin die Verbindung geht |
 | --- | --- |
@@ -110,8 +116,8 @@ OpenPencil arbeitet lokal, aber einige Funktionen greifen auf das Netzwerk zu. D
 | Cloud-Speicher | Der Speicheranbieter, den du einrichtest |
 | Schriften | Google Fonts und Fontsource sowie Bunny Fonts und Fontshare, sobald sie unter **Einstellungen → Schriften** eingeschaltet sind; sie können eine Schrift liefern, die ein Dokument verwendet und die nicht installiert ist |
 | Symbole | Die Iconify-API, wenn du Symbole suchst oder einfügst |
-| Symbole in importiertem HTML | jsDelivr für einen Symbolindex und die Iconify-API für die infrage kommenden Symbole, mit denen ein Inline-SVG verglichen wird, per Name (das SVG wird nie gesendet), wenn du HTML importierst; schalte das unter **Einstellungen → Editor** aus oder übergib `--no-icon-names` an `openpencil import` |
+| Symbole in importiertem HTML | jsDelivr für einen Symbolindex und die Iconify-API für die infrage kommenden Symbole, mit denen ein Inline-SVG verglichen wird, per Name (das SVG wird nie gesendet), wenn du HTML importierst; schalte das unter **Einstellungen → Editor** aus oder übergib `--no-icon-names` an `opencanvas import` |
 | Von URL öffnen | Die Adresse, die du öffnest, und die Stylesheets, Schriften und Bilder, auf die ihre Seite verweist, abgerufen von deinem Gerät |
 | Stockfotos | Unsplash oder Pexels, mit deinem eigenen Schlüssel, wenn du dort suchst oder eines ihrer Fotos platzierst |
 
-Die App, der Feedback-Dienst und diese Seite sind Open Source. Die Ereignisliste liegt in [`packages/feedback/src/contract`](https://github.com/open-pencil/open-pencil/tree/master/packages/feedback/src/contract), und die Tabellen oben werden daraus erzeugt.
+Die App, der Feedback-Dienst und diese Seite sind Open Source. Die Ereignisliste liegt in [`packages/feedback/src/contract`](https://github.com/dalfiannur/open-canvas/tree/master/packages/feedback/src/contract), und die Tabellen oben werden daraus erzeugt.

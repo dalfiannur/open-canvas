@@ -2,7 +2,7 @@ import { partition } from 'es-toolkit'
 import { gunzipSync, strFromU8 } from 'fflate'
 import * as v from 'valibot'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { MAX_UNPACKED_BYTES, SketchFileError, type SketchContents } from './archive'
 import { parsePoint } from './geometry'

@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { strFromU8, unzipSync } from 'fflate'
 
-import { exportHTMLBundle, sceneNodesToDesignDocument } from '@open-pencil/dom-css/export'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { parseDataURL } from '@open-pencil/scene-graph/images'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportHTMLBundle, sceneNodesToDesignDocument } from '@opencanvas/dom-css/export'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { parseDataURL } from '@opencanvas/scene-graph/images'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { layerCode } from '#core/io/code'
 import { renderNodesToHTML } from '#core/io/formats/html'

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { fetchStub } from '@opencanvas/test-support/fetch'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 import {

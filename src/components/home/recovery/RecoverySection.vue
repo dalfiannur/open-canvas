@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useWindowFocus, watchImmediate } from '@vueuse/core'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useDateFormat } from '@/app/i18n/date'
 import { useNotificationMessages } from '@/app/i18n/notifications'

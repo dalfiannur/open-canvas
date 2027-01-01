@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { setUsageStatsConsent, usageStatsConsent } from '@/app/telemetry'
 import ExternalLink from '@/components/links/ExternalLink.vue'

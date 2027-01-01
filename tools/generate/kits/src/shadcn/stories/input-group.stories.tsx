@@ -10,7 +10,7 @@ export default { title: 'shadcn/Input Group' }
 
 /** Input Group, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => (
     <InputGroup className="w-80">
       <InputGroupAddon>

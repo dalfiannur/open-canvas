@@ -5,7 +5,7 @@ import {
   layoutGridAlignment,
   layoutGridColor,
   layoutGridPattern
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 
 // One reading of a guide for the canvas, the plugin API and export: a guide set without an
 // alignment stretches, and one without a color takes Figma's new-guide red at 10%.

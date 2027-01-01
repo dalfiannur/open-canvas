@@ -6,8 +6,8 @@ import {
   exportBounds,
   MAX_RASTER_PIXELS,
   renderNodesToImage
-} from '@open-pencil/core/io/formats/raster'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/io/formats/raster'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { ensureGraphFonts } from '@/app/editor/fonts'

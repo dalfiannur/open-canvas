@@ -1,4 +1,4 @@
-import type { Blender, Canvas, CanvasKit, Image, Paint, Rect, Shader } from '@open-pencil/canvaskit'
+import type { Blender, Canvas, CanvasKit, Image, Paint, Rect, Shader } from '@opencanvas/canvaskit'
 
 import { ResourceCache } from '#core/cache/resource'
 import {

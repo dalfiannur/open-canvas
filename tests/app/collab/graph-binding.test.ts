@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import type * as Y from 'yjs'
 
-import { bindCollabGraphEvents } from '@open-pencil/collab'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { bindCollabGraphEvents } from '@opencanvas/collab'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { collabEditor } from '@/app/collab/editor'
 

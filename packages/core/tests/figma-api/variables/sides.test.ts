@@ -2,9 +2,9 @@ import { expect, test } from 'bun:test'
 
 import { createAPI } from '#core-tests/helpers/figma-api'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 
 // Expected values were recorded by running the same calls in Figma desktop 126.
 

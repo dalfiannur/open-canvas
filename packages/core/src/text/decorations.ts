@@ -5,9 +5,9 @@ import type {
   Fill,
   SceneNode,
   TextDecorationStyle
-} from '@open-pencil/scene-graph'
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph'
+import { faceStyleKey } from '@opencanvas/scene-graph/font-style'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { characterStyles, TEXT_STYLE_KEYS, type CharacterStyle } from './character/style'
 import { fontDecorationMetricsSync, type FontDecorationMetrics } from './font/glyphs'

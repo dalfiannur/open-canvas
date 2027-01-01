@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { detectMermaidDiagram, parseFlowchart } from '@open-pencil/mermaid'
-import { besideContent } from '@open-pencil/scene-graph/coordinate'
-import { errorMessage } from '@open-pencil/std/errors'
+import { detectMermaidDiagram, parseFlowchart } from '@opencanvas/mermaid'
+import { besideContent } from '@opencanvas/scene-graph/coordinate'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { graphOf } from '#core/figma-api/graph'
 import { prepareSlotInsertion } from '#core/figma-api/slots'

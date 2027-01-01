@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 
-import { discoverPublicPackages } from '@open-pencil/package-artifacts-tools'
+import { discoverPublicPackages } from '@opencanvas/package-artifacts-tools'
 
 import { DIST, RELEASE_FILE, readRelease, releaseFileURL, type Release, sha256 } from './release'
 

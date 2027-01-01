@@ -7,6 +7,6 @@ export default { title: 'shadcn/Separator' }
 
 /** Separator, horizontal. */
 export const Default = {
-  parameters: { openpencil: { properties: { Orientation: 'Horizontal' } } },
+  parameters: { opencanvas: { properties: { Orientation: 'Horizontal' } } },
   render: () => <Separator className="w-60" />
 }

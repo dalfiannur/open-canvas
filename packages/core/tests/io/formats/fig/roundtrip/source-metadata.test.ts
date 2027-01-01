@@ -2,12 +2,12 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { setRawFields } from '#core-tests/helpers/fig/raw-fields'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { effectiveFigmaRawNodeFields, parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { effectiveFigmaRawNodeFields, parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 /** The codec types only the fields it writes; raw passthrough metadata is read through these. */
 interface RawLayoutGrid {

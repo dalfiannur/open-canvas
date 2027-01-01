@@ -45,7 +45,7 @@ También puedes hacer clic derecho en un componente en el lienzo y elegir **Crea
 
 Edita el componente: su tamaño, sus colores, su texto, su diseño o las capas que contiene. Todas las instancias lo siguen, salvo en lo que hayas cambiado tú mismo en esa instancia.
 
-Para encontrar el componente del que procede una instancia, haz clic derecho en la instancia y elige **Ir al componente principal**. OpenPencil abre su página y lo selecciona.
+Para encontrar el componente del que procede una instancia, haz clic derecho en la instancia y elige **Ir al componente principal**. Open Canvas abre su página y lo selecciona.
 
 ## Cambiar una sola instancia
 

@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneGraphEvents, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSFORM_FIELDS } from '@open-pencil/scene-graph/fields'
+import type { SceneGraph, SceneGraphEvents, SceneNode } from '@opencanvas/scene-graph'
+import { TRANSFORM_FIELDS } from '@opencanvas/scene-graph/fields'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { markFlowChanged } from '#core/layout/derived'

@@ -1,6 +1,6 @@
 import { claimName } from '#dom-css/export/storybook/names'
 
-import { es } from '@open-pencil/emit'
+import { es } from '@opencanvas/emit'
 
 import type { ComponentGeneratorOptions, ComponentModel } from '../model'
 import {

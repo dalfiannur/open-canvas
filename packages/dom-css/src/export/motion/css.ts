@@ -1,12 +1,12 @@
 import type { DesignStyleDeclaration } from '#dom-css/types'
 
-import type { Easing, SceneNode } from '@open-pencil/scene-graph'
+import type { Easing, SceneNode } from '@opencanvas/scene-graph'
 import type {
   AnimatedLayer,
   Keyframe,
   MotionTarget,
   MotionTimeline
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 
 import { layerAnimationPlan, type AnimationTarget, type StyleOf } from './plan'
 

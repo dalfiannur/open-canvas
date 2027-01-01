@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import * as v from 'valibot'
 import { parse as parseYAML } from 'yaml'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools/workspace'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools/workspace'
 
 import type { KitDoc, KitSources } from '../kit'
 import {

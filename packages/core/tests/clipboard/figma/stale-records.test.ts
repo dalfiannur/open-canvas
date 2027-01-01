@@ -2,12 +2,12 @@ import { expect, test } from 'bun:test'
 
 import { encodeArchive, open } from '#core-tests/helpers/fig/archive'
 
-import { parseFigBuffer } from '@open-pencil/fig'
-import { encodeFigmaClipboard, parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { encodeFigmaClipboard, parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 import { buildFigmaClipboardHTML } from '#core/clipboard'
 import { prepareClipboardImport } from '#core/clipboard/fig-import'

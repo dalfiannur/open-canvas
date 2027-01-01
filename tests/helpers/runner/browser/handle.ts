@@ -7,7 +7,7 @@ import type { JSHandle, Page } from '@playwright/test'
  */
 export function pageModule<Module>(page: Page, path: string): Promise<JSHandle<Module>> {
   return page.evaluateHandle(async (path) => {
-    const load = window.openPencil?.test?.modules
+    const load = window.openCanvas?.test?.modules
     if (!load) throw new Error("The page is not the browser tests' build, which loads test modules")
     // The registry returns the module the build bundled at that path, whatever its type.
     return (await load(path)) as Module

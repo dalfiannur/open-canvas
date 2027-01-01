@@ -13,7 +13,7 @@ export const de: LandingMessages = {
     figma: {
       title: 'Öffne, was du schon hast',
       detail:
-        'OpenPencil liest .fig-Dateien direkt: Seiten, Komponenten, Instanzen, Variablen und Auto-Layout kommen als bearbeitbare Ebenen an, und du kannst wieder als .fig speichern. Auch Sketch-Dateien lassen sich öffnen, mit ihren Symbolen und gemeinsamen Stilen. Füge SVG ein oder öffne HTML und CSS, und auch daraus werden Ebenen, angeordnet wie im Browser.',
+        'Open Canvas liest .fig-Dateien direkt: Seiten, Komponenten, Instanzen, Variablen und Auto-Layout kommen als bearbeitbare Ebenen an, und du kannst wieder als .fig speichern. Auch Sketch-Dateien lassen sich öffnen, mit ihren Symbolen und gemeinsamen Stilen. Füge SVG ein oder öffne HTML und CSS, und auch daraus werden Ebenen, angeordnet wie im Browser.',
       hint: 'Das ist die Tour der App selbst, eine echte .fig-Datei. Öffne ein Kapitel in den Ebenen und klick dich durch.'
     },
     design: {
@@ -55,7 +55,7 @@ export const de: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil prüft das Design, während du arbeitest: Kontrast, zu kleine Schrift, Standardnamen, versteckte und leere Ebenen, überflüssige Gruppen. Probleme werden auf der Arbeitsfläche markiert, viele lassen sich mit einem Klick beheben, und dieselben Regeln laufen in der CLI und für Agenten.',
+        'Open Canvas prüft das Design, während du arbeitest: Kontrast, zu kleine Schrift, Standardnamen, versteckte und leere Ebenen, überflüssige Gruppen. Probleme werden auf der Arbeitsfläche markiert, viele lassen sich mit einem Klick beheben, und dieselben Regeln laufen in der CLI und für Agenten.',
       hint: 'Klicke auf eine Markierung auf der Arbeitsfläche oder wende eine Korrektur aus der Liste an.'
     },
     ai: {
@@ -79,13 +79,13 @@ export const de: LandingMessages = {
     script: {
       title: 'Alles per Skript',
       detail:
-        'Die openpencil-CLI arbeitet mit einer Datei, ohne dass die App läuft, oder steuert die geöffnete App. Untersuche ein Dokument, frage es mit XPath ab, prüfe es mit dem Linter, exportiere es oder führe mit eval Figma-Plugin-Code darauf aus. Der MCP-Server gibt Agenten dieselben Möglichkeiten über stdio oder HTTP.',
+        'Die opencanvas-CLI arbeitet mit einer Datei, ohne dass die App läuft, oder steuert die geöffnete App. Untersuche ein Dokument, frage es mit XPath ab, prüfe es mit dem Linter, exportiere es oder führe mit eval Figma-Plugin-Code darauf aus. Der MCP-Server gibt Agenten dieselben Möglichkeiten über stdio oder HTTP.',
       hint: 'Führe einen Befehl aus und beobachte die Arbeitsfläche.'
     },
     sdk: {
       title: 'Bau es in dein eigenes Produkt ein',
       detail:
-        'OpenPencil ist ebenso Werkzeugkasten wie App: eine Framework-unabhängige Engine, ein Headless-Vue-SDK und eigene Pakete für Szenengraph und Dateiformate. Bette eine Arbeitsfläche in dein Produkt ein, rendere und prüfe Designs in der CI oder baue einen anderen Editor auf derselben Engine. Jede Arbeitsfläche auf dieser Seite ist dieses SDK, eingebettet in eine Dokumentationsseite.',
+        'Open Canvas ist ebenso Werkzeugkasten wie App: eine Framework-unabhängige Engine, ein Headless-Vue-SDK und eigene Pakete für Szenengraph und Dateiformate. Bette eine Arbeitsfläche in dein Produkt ein, rendere und prüfe Designs in der CI oder baue einen anderen Editor auf derselben Engine. Jede Arbeitsfläche auf dieser Seite ist dieses SDK, eingebettet in eine Dokumentationsseite.',
       hint: 'Der Code neben der Arbeitsfläche ist alles, was man zum Einbinden braucht.'
     }
   },
@@ -217,7 +217,7 @@ export const de: LandingMessages = {
       {
         question: 'Brauche ich einen API-Schlüssel oder KI-Guthaben?',
         answer:
-          'Nicht, wenn du schon für einen Agenten bezahlst. Claude Code, Codex, Cursor und andere MCP-Clients steuern OpenPencil mit dem Abo, das du hast, und OpenPencil berechnet nichts. Der eingebaute Chat nimmt deinen eigenen Schlüssel von einem beliebigen Anbieter.',
+          'Nicht, wenn du schon für einen Agenten bezahlst. Claude Code, Codex, Cursor und andere MCP-Clients steuern Open Canvas mit dem Abo, das du hast, und Open Canvas berechnet nichts. Der eingebaute Chat nimmt deinen eigenen Schlüssel von einem beliebigen Anbieter.',
         more: 'Modelle und Anbieter'
       },
       {
@@ -253,7 +253,7 @@ export const de: LandingMessages = {
   },
   closing: {
     title: 'Nimm deine Designs mit.',
-    download: 'OpenPencil herunterladen',
+    download: 'Open Canvas herunterladen',
     docs: 'Dokumentation lesen'
   },
   clipboard: {
@@ -290,7 +290,7 @@ export const de: LandingMessages = {
     }
   },
   download: {
-    title: 'OpenPencil herunterladen',
+    title: 'Open Canvas herunterladen',
     lede: 'Die Desktop-App für macOS, Windows und Linux. Kostenlos und quelloffen, ohne Anmeldung.',
     version: 'Version {version}, veröffentlicht am {date}',
     forPlatform: 'Für {platform} herunterladen',
@@ -319,11 +319,6 @@ export const de: LandingMessages = {
       'Die Liste der Downloads konnte nicht geladen werden. Alle Dateien finden Sie auf der Release-Seite auf GitHub.',
     others: {
       title: 'Weitere Wege',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'Die signierte macOS-App aus dem offiziellen Cask. Homebrew prüft jedes Update, daher kann es etwas später ankommen als hier.'
-      },
       cli: {
         title: 'Kommandozeile',
         detail:

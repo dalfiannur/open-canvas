@@ -2,7 +2,7 @@ import { homeDir, join, runtimeDir } from '@tauri-apps/api/path'
 import { readTextFile, exists } from '@tauri-apps/plugin-fs'
 import * as v from 'valibot'
 
-import type { DiscoveryInfo } from '@open-pencil/mcp/discovery'
+import type { DiscoveryInfo } from '@opencanvas/mcp/discovery'
 
 /** The one discovery-file field the app reads; the MCP package validates the whole file. */
 const discoveryTokenSchema = v.pipe(

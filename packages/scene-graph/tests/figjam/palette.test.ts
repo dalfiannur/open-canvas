@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
 import {
   figJamColor,
   figJamColorName,
@@ -15,8 +15,8 @@ import {
   figJamSectionTitleColors,
   figJamSectionColorName,
   figJamShapePaint
-} from '@open-pencil/scene-graph/figjam'
-import { createShapeWithText, shapeWithTextLabel } from '@open-pencil/scene-graph/generated'
+} from '@opencanvas/scene-graph/figjam'
+import { createShapeWithText, shapeWithTextLabel } from '@opencanvas/scene-graph/generated'
 
 /** A shape as FigJam's tool places it: white, with its #757575 outline and a dark label. */
 function placedShape() {

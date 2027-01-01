@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
 
-import type { Editor, Tool } from '@open-pencil/core'
+import type { Editor, Tool } from '@opencanvas/core'
 
 import { handleEyedropperDown } from '#vue/canvas/eyedropper'
 import { startPenInput, updatePenHover } from '#vue/canvas/pen/input'

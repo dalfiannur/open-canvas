@@ -1,10 +1,10 @@
 import { fromUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import type { ExportImageOptions } from '@open-pencil/core/figma-api'
-import type { RasterExportFormat } from '@open-pencil/core/io/formats/raster'
-import { selectionToJSX } from '@open-pencil/design-jsx'
-import { sceneNodesToTailwindJSX } from '@open-pencil/dom-css/export'
+import type { ExportImageOptions } from '@opencanvas/core/figma-api'
+import type { RasterExportFormat } from '@opencanvas/core/io/formats/raster'
+import { selectionToJSX } from '@opencanvas/design-jsx'
+import { sceneNodesToTailwindJSX } from '@opencanvas/dom-css/export'
 
 import type { AutomationTarget } from '@/app/automation/bridge/target'
 import type { EditorStore } from '@/app/editor/active-store'

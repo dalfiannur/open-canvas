@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 /**
  * A read-only library component whose width is bound to a fractional variable, so the panel gives

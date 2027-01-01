@@ -1,15 +1,15 @@
 import { beforeAll, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { exportFigFile, parseFigFile, populateAllFigPages } from '@open-pencil/core/io/formats/fig'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { solidFill } from '@open-pencil/test-support/library'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@opencanvas/core/clipboard'
+import { exportFigFile, parseFigFile, populateAllFigPages } from '@opencanvas/core/io/formats/fig'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { sharedStyleLayers } from '@opencanvas/scene-graph/shared-styles'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { solidFill } from '@opencanvas/test-support/library'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 beforeAll(initCodec)
 

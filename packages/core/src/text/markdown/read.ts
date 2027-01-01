@@ -6,14 +6,14 @@ import type {
   SceneNode,
   StyleRun,
   TextParagraphStyle
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   appendStyleRun,
   MAX_LIST_INDENTATION,
   PLAIN_PARAGRAPH,
   trimParagraphStyles
-} from '@open-pencil/scene-graph/text'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/text'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { isMarkdownElement, markdownAttribute, markdownChildren } from './tree'
 

@@ -21,7 +21,7 @@ import { clearToasts } from '#tests/helpers/toasts'
 
 const WEB_HTML =
   '<h2 style="font-size: 32px; font-weight: 700">Design without lock-in</h2>' +
-  '<p>Open files and <a href="https://openpencil.dev">an editor</a>.</p>' +
+  '<p>Open files and <a href="https://example.com">an editor</a>.</p>' +
   '<div style="display: flex; gap: 8px"><span style="background-color: rgb(37, 99, 235); padding: 8px 12px">Get started</span></div>'
 const WEB_TEXT = 'Design without lock-in\nOpen files and an editor.\nGet started'
 const SOURCE =
@@ -87,9 +87,7 @@ test('a web page pastes as text with its links, and a notice offers it as layers
   pasteData({ 'text/html': WEB_HTML, 'text/plain': WEB_TEXT })
 
   await untilLayers(1)
-  expect(pageLayers()).toEqual([
-    { type: 'TEXT', text: WEB_TEXT, links: ['https://openpencil.dev'] }
-  ])
+  expect(pageLayers()).toEqual([{ type: 'TEXT', text: WEB_TEXT, links: ['https://example.com'] }])
   await until(panel, () => offers().length > 0, 'the notice')
   expect(toast.toasts.value.map((entry) => [entry.message, entry.variant])).toEqual([
     ['Pasted as text.', 'default']
@@ -102,7 +100,7 @@ test('a sentence copied from a page pastes as text without offering layers', asy
   const textStyle = 'color: rgb(0, 0, 0); font-family: system-ui; font-size: 16px'
   const clipboardHTML =
     `<span style="${textStyle}; display: inline !important;">Open files and </span>` +
-    `<a href="https://openpencil.dev/" style="${textStyle}">an editor</a>`
+    `<a href="https://example.com/" style="${textStyle}">an editor</a>`
   const copy = { html: clipboardHTML, text: 'Open files and an editor' }
 
   expect(await pasteWebClipboard(store, copy)).toBe(true)
@@ -110,7 +108,7 @@ test('a sentence copied from a page pastes as text without offering layers', asy
   expect(await offersLayers(copy)).toBe(false)
 
   expect(pageLayers()).toEqual([
-    { type: 'TEXT', text: 'Open files and an editor', links: ['https://openpencil.dev/'] }
+    { type: 'TEXT', text: 'Open files and an editor', links: ['https://example.com/'] }
   ])
   expect(offers()).toEqual([])
 })

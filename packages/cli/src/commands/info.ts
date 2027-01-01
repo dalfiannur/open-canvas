@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { DocumentInfoResult } from '@open-pencil/core/tools'
+import type { DocumentInfoResult } from '@opencanvas/core/tools'
 
 import { documentArgs } from '#cli/app/target'
 import { bold, fmtHistogram, fmtSummary, kv } from '#cli/format'

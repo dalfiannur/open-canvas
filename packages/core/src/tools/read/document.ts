@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import { graphOf } from '#core/figma-api/graph'
 import { collectNodeFontFaceRefs } from '#core/text/requirements/collect'

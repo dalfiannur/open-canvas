@@ -2,9 +2,10 @@ import { useClipboard } from '@vueuse/core'
 import { computed, inject, provide, proxyRefs, ref, watch } from 'vue'
 import type { InjectionKey, ShallowUnwrapRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useJoinRoom } from '@/app/collab/join'
+import { getShareURL } from '@/app/collab/room/links'
 import { activeRoom } from '@/app/collab/rooms'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
@@ -13,7 +14,6 @@ import { presenceOf, renameAgent } from '@/app/presence/registry'
 import type { FollowTarget } from '@/app/presence/types'
 import { toast } from '@/app/shell/ui'
 import { presenceRows as buildPresenceRows } from '@/components/presence/rows'
-import { getShareURL } from '@/constants'
 
 function createCollabPanelContext() {
   const collab = useCollabInjected()

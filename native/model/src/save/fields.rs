@@ -1,7 +1,7 @@
 //! A Kiwi message as its fields' encoded bytes, so that a field nobody changed is written back
 //! as it was, whether or not this crate knows what it means.
 
-use open_pencil_fig::kiwi::{Malformed, Reader, Result, Schema};
+use opencanvas_fig::kiwi::{Malformed, Reader, Result, Schema};
 
 #[derive(Clone)]
 pub(super) struct Fields<'s> {

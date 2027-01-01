@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigBlobTable } from '@open-pencil/fig/node-change'
+import { FigBlobTable } from '@opencanvas/fig/node-change'
 
 describe('FigBlobTable', () => {
   test('gives bytes it holds their index, and new bytes the next one', () => {

@@ -1,4 +1,4 @@
-import { adjustLayerForNewBinding } from '@open-pencil/scene-graph/variables'
+import { adjustLayerForNewBinding } from '@opencanvas/scene-graph/variables'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

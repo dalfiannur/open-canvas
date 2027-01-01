@@ -2,7 +2,7 @@
 import { ContextMenuRoot } from 'reka-ui'
 import { ref } from 'vue'
 
-import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
+import { useOverlayOpen } from '@opencanvas/vue/lifecycle/overlays'
 
 // Reka's context menu root, counted as an open overlay while it is open. Reka opens a context
 // menu itself and only reports it, so the root follows `update:open`. Its other props, such as

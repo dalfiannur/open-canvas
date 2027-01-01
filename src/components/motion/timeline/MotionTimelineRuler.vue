@@ -2,7 +2,7 @@
 import { SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
 import { computed } from 'vue'
 
-import { TIMELINE_FPS } from '@open-pencil/scene-graph/motion'
+import { TIMELINE_FPS } from '@opencanvas/scene-graph/motion'
 
 import { useMotionTimeline } from './context'
 import { keepNavigationKeys } from './keys'

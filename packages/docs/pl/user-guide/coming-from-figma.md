@@ -1,23 +1,23 @@
 ---
 pageClass: guide
 title: Przejście z Figmy
-description: Przenoszenie plików i warstw z Figmy do OpenPencil oraz to, co działa tak samo, a co inaczej.
+description: Przenoszenie plików i warstw z Figmy do Open Canvas oraz to, co działa tak samo, a co inaczej.
 ---
 
 # Przejście z Figmy
 
-OpenPencil odczytuje i zapisuje pliki `.fig` w formacie Figmy oraz używa nazw i skrótów z Figmy, więc większość tego, co znasz, działa tu tak samo. Twoje pliki pozostają twoje: w każdej chwili otworzysz je z powrotem w Figmie.
+Open Canvas odczytuje i zapisuje pliki `.fig` w formacie Figmy oraz używa nazw i skrótów z Figmy, więc większość tego, co znasz, działa tu tak samo. Twoje pliki pozostają twoje: w każdej chwili otworzysz je z powrotem w Figmie.
 
 ## Przenoszenie plików
 
 1. W Figmie otwórz plik i wybierz **File → Save local copy…**.
-2. W OpenPencil otwórz plik `.fig` albo przeciągnij go na okno. Zobacz [Otwieranie i zapisywanie](./files).
+2. W Open Canvas otwórz plik `.fig` albo przeciągnij go na okno. Zobacz [Otwieranie i zapisywanie](./files).
 
-Zapisanie w OpenPencil tworzy plik `.fig`, który otwiera się także w Figmie.
+Zapisanie w Open Canvas tworzy plik `.fig`, który otwiera się także w Figmie.
 
 ## Kopiowanie warstw między aplikacjami
 
-Zaznacz warstwy w Figmie, naciśnij <Keys mac="⌘ C" other="Ctrl C" /> i wklej je w OpenPencil skrótem <Keys mac="⌘ V" other="Ctrl V" />. Działa to też w drugą stronę. Przenoszą się wypełnienia, obrysy, efekty, tekst, auto-layout, promienie narożników i ścieżki wektorowe.
+Zaznacz warstwy w Figmie, naciśnij <Keys mac="⌘ C" other="Ctrl C" /> i wklej je w Open Canvas skrótem <Keys mac="⌘ V" other="Ctrl V" />. Działa to też w drugą stronę. Przenoszą się wypełnienia, obrysy, efekty, tekst, auto-layout, promienie narożników i ścieżki wektorowe.
 
 Obrazy we wklejonych warstwach są pobierane z Figmy, więc plik Figmy, z którego pochodzą, musi być plikiem, który możesz otworzyć. <Keys mac="⌥ ⌘ C" other="Ctrl Alt C" /> i <Keys mac="⌥ ⌘ V" other="Ctrl Alt V" /> kopiują i wklejają tylko wygląd warstwy, również do Figmy i z Figmy.
 
@@ -31,13 +31,13 @@ Obrazy we wklejonych warstwach są pobierane z Figmy, więc plik Figmy, z które
 
 ## Co działa inaczej
 
-- **Biblioteki.** Biblioteki zespołowe Figmy nie łączą się z OpenPencil. Aby udostępniać komponenty między plikami w OpenPencil, [opublikuj bibliotekę OpenPencil](/user-guide/component-libraries).
+- **Biblioteki.** Biblioteki zespołowe Figmy nie łączą się z Open Canvas. Aby udostępniać komponenty między plikami w Open Canvas, [opublikuj bibliotekę Open Canvas](/user-guide/component-libraries).
 - **Style.** Możesz stosować i odłączać style, ale nie możesz jeszcze ich tworzyć ani edytować. Do nowych kolorów i rozmiarów używaj [zmiennych](./variables).
 - **Czcionki.** Aplikacja desktopowa używa czcionek zainstalowanych na komputerze. W przeglądarce Chrome i Edge też mogą z nich korzystać, gdy na to zezwolisz. Zobacz [Wybieranie czcionki](./text-editing#wybieranie-czcionki).
 - **Prototypowania** jeszcze nie ma. W podglądzie komponenty mogą [działać jak kontrolki](./components#zamiana-komponentu-w-kontrolke), na przykład przełącznik, który się przestawia.
 - **Historii wersji** jeszcze nie ma. Zapisz kopię pliku, aby zachować wcześniejszy stan.
 
-[Zgodność z Figmą](/pl/reference/figma-compatibility) zawiera listę wszystkich funkcji Figmy i tego, w jakim stopniu OpenPencil je obsługuje.
+[Zgodność z Figmą](/pl/reference/figma-compatibility) zawiera listę wszystkich funkcji Figmy i tego, w jakim stopniu Open Canvas je obsługuje.
 
 ## Zamiast wtyczek i Dev Mode
 

@@ -1,6 +1,6 @@
-import type { SceneNode, TextAlignVertical, TextAutoResize } from '@open-pencil/scene-graph'
-import { parseFontStyle, type FontFamilyStyle } from '@open-pencil/scene-graph/font-style'
-import { percentLength, pixelLength } from '@open-pencil/scene-graph/text'
+import type { SceneNode, TextAlignVertical, TextAutoResize } from '@opencanvas/scene-graph'
+import { parseFontStyle, type FontFamilyStyle } from '@opencanvas/scene-graph/font-style'
+import { percentLength, pixelLength } from '@opencanvas/scene-graph/text'
 
 import type { PenNode } from './schema'
 import { bindIfVar, isVarRef, resolveNumber, resolveString, type VarContext } from './variables'

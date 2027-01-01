@@ -5,8 +5,8 @@ import { compact } from 'es-toolkit/array'
 import { noop } from 'es-toolkit/function'
 import * as v from 'valibot'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { errorMessage, toError } from '@open-pencil/std/errors'
+import { createDeferred } from '@opencanvas/std/async'
+import { errorMessage, toError } from '@opencanvas/std/errors'
 
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
@@ -56,8 +56,8 @@ export function getMCPServerURL(): string {
 }
 
 const DEV_AUTOMATION_AUTH_TOKEN =
-  import.meta.env.DEV && typeof __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__ === 'string'
-    ? __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__
+  import.meta.env.DEV && typeof __OPENCANVAS_LOCAL_AUTOMATION_TOKEN__ === 'string'
+    ? __OPENCANVAS_LOCAL_AUTOMATION_TOKEN__
     : null
 const MAX_STARTUP_STDERR_LENGTH = 8_192
 
@@ -65,7 +65,7 @@ const MAX_STARTUP_STDERR_LENGTH = 8_192
 // or reconnect before closing itself and removing its discovery file. This
 // prevents a server that outlives a crashed/reloaded app from squatting the
 // port forever while still allowing brief renderer reloads (issue #488). The
-// desktop app passes it as `OPENPENCIL_MCP_APP_TIMEOUT_MS` (`desktop/src/host/program.rs`).
+// desktop app passes it as `OPENCANVAS_MCP_APP_TIMEOUT_MS` (`desktop/src/host/program.rs`).
 const MCP_APP_ATTACH_TIMEOUT_MS = 30_000
 // A cold start can take longer than a few seconds to answer (14.8 s on a Windows VM, issue
 // #1167). The app waits this long for it, leaving the rest of the attach grace above for the
@@ -376,7 +376,7 @@ async function launchMCPServer(timing: MCPStartupTiming): Promise<AutomationServ
       )
     )
   }
-  // The port the app started it on, which `OPENPENCIL_MCP_PORT` may have chosen over Settings.
+  // The port the app started it on, which `OPENCANVAS_MCP_PORT` may have chosen over Settings.
   // A server that ended already, even before its port arrived, leaves the Settings port.
   launchedPort = tokens.port
   if (!hasEnded()) runningAutomationPort.value = tokens.port
@@ -455,7 +455,7 @@ export async function spawnMCPIfNeeded(
 }
 
 /**
- * Returns the user's home directory. Used as the default OPENPENCIL_MCP_ROOT
+ * Returns the user's home directory. Used as the default OPENCANVAS_MCP_ROOT
  * so file-scoped tools operate on paths inside ~, which is writable and
  * matches user expectations. Throws if the Tauri path plugin is unavailable
  * — this function is only invoked under !import.meta.env.DEV && isTauri(),

@@ -12,7 +12,7 @@ export default { title: 'shadcn/Textarea', args: { filled: false, disabled: fals
  */
 export const Variants = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       variants: { filled: 'Filled' },
       states: STATES,
       behaviour: {

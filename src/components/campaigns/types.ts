@@ -1,4 +1,4 @@
-import type { CampaignContent } from '@open-pencil/feedback/contract'
+import type { CampaignContent } from '@opencanvas/feedback/contract'
 
 /** What a campaign's prompt or note shows. */
 export type CampaignView = {

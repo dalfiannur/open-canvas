@@ -42,9 +42,9 @@ Use a button for the main action on a screen. Primary buttons use :token{name="A
 async function openSpec(page: Page): Promise<string> {
   const id = await page.evaluate(
     async ({ components, markdown }) => {
-      const store = window.openPencil?.getStore?.()
-      const run = window.openPencil?.test?.automation
-      if (!store || !run) throw new Error('OpenPencil store not initialized')
+      const store = window.openCanvas?.getStore?.()
+      const run = window.openCanvas?.test?.automation
+      if (!store || !run) throw new Error('Open Canvas store not initialized')
       for (const layer of store.graph.getChildren(store.state.currentPageId)) {
         store.graph.deleteNode(layer.id)
       }
@@ -70,11 +70,11 @@ const EDIT_FLASH_MS = 1000
 
 /** Fits the page's layers in the canvas, once the flash on the layers the tools drew is gone. */
 async function fit(page: Page) {
-  await page.evaluate(() => window.openPencil?.getStore?.()?.zoomToFit())
+  await page.evaluate(() => window.openCanvas?.getStore?.()?.zoomToFit())
   await page.mouse.move(5, 400)
   // The flash fades, but only a new frame shows it gone.
   await page.waitForTimeout(EDIT_FLASH_MS)
-  await page.evaluate(() => window.openPencil?.getStore?.()?.requestRender())
+  await page.evaluate(() => window.openCanvas?.getStore?.()?.requestRender())
   await settle(page)
 }
 
@@ -82,7 +82,7 @@ async function fit(page: Page) {
 function blockPoint(page: Page, spec: string, index: number) {
   return page.evaluate(
     ({ spec, index }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       const canvas = document.querySelector('[data-test-id="canvas-element"]')
       const block = store?.graph.getChildren(spec)[index]
       if (!store || !canvas || !block) throw new Error('No block')
@@ -138,7 +138,7 @@ export const SHOTS: Record<string, Shot> = {
     window: WINDOW,
     async take(page) {
       const spec = await openSpec(page)
-      await page.evaluate((id) => window.openPencil?.getStore?.()?.select([id]), spec)
+      await page.evaluate((id) => window.openCanvas?.getStore?.()?.select([id]), spec)
       await page.getByTestId('properties-tab-code').click()
       await fit(page)
       return windowPicture(page)

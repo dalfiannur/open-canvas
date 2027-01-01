@@ -1,8 +1,8 @@
 import { expectRgbaPixels } from '#core-tests/canvas/helpers'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { renderNodesToImage } from '#core/io/formats/raster/render'

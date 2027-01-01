@@ -1,5 +1,5 @@
-import type { Fill, Stroke, VectorNetwork, WindingRule } from '@open-pencil/scene-graph'
-import type { IconOptions, IconPaint } from '@open-pencil/scene-graph/icons'
+import type { Fill, Stroke, VectorNetwork, WindingRule } from '@opencanvas/scene-graph'
+import type { IconOptions, IconPaint } from '@opencanvas/scene-graph/icons'
 
 /** One path of an icon, in the icon's box, with the paints SVG import gives it. */
 export interface IconPath {

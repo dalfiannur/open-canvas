@@ -1,11 +1,11 @@
 # Every Rust crate in the repository: the desktop app, the crates npm packages build to
-# WebAssembly, each in its package's `crate/`, `crates/open-pencil`, which gathers the crates
+# WebAssembly, each in its package's `crate/`, `crates/opencanvas`, which gathers the crates
 # published to crates.io, and `packages/fig/model-gen`, which writes the fig crate's model.
 # One lockfile, one toolchain (`rust-toolchain.toml`), and one `target/`.
 [workspace]
 resolver = "3"
 members = [
-  "crates/open-pencil",
+  "crates/opencanvas",
   "desktop",
   "native/model",
   "packages/fig/crate",
@@ -19,15 +19,15 @@ members = [
 [workspace.package]
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/open-pencil/open-pencil"
-homepage = "https://openpencil.dev"
+repository = "https://github.com/dalfiannur/open-canvas"
+homepage = "https://github.com/dalfiannur/open-canvas"
 publish = false
 
 # The workspace's published crates, for the crates that depend on them; `cargo package` keeps the
 # version and drops the path.
 [workspace.dependencies]
-open-pencil-fig = { version = "0.3.0", path = "packages/fig/crate" }
-open-pencil-scene-graph = { version = "0.2.0", path = "packages/scene-graph/crate" }
+opencanvas-fig = { version = "0.3.0", path = "packages/fig/crate" }
+opencanvas-scene-graph = { version = "0.2.0", path = "packages/scene-graph/crate" }
 
 # Pedantic lints for crates that read untrusted input (casts that truncate, wrap, or lose a sign)
 # and a few that keep the code uniform. A crate opts in with `[lints] workspace = true`.

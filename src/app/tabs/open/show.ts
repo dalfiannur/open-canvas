@@ -1,8 +1,8 @@
 import { createEventHook } from '@vueuse/core'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
-import { nextShownFrame } from '@open-pencil/vue/shared/frame'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { errorMessage, isAbortError } from '@opencanvas/std/errors'
+import { nextShownFrame } from '@opencanvas/vue/shared/frame'
 
 import { applyImportedDocument } from '@/app/document/io/imported-document'
 import type { EditorPreparationHandle as DocumentLoadSession } from '@/app/editor/preparation/types'

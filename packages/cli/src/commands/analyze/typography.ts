@@ -1,7 +1,7 @@
 import { defineCommand } from 'citty'
 
-import type { AnalyzeTypographyResult } from '@open-pencil/core/tools'
-import { standardStyleName } from '@open-pencil/scene-graph/font-style'
+import type { AnalyzeTypographyResult } from '@opencanvas/core/tools'
+import { standardStyleName } from '@opencanvas/scene-graph/font-style'
 
 import { pageOptions } from '#cli/app/target'
 import { bold, fmtHistogram, fmtSummary, printError } from '#cli/format'

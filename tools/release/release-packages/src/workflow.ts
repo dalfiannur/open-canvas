@@ -12,12 +12,9 @@ import {
   readPackageManifest,
   runCommand,
   type WorkspacePackage
-} from '@open-pencil/package-artifacts-tools'
-import {
-  inspectTarball,
-  validatePackedTarballs
-} from '@open-pencil/package-artifacts-tools/tarball'
-import { verifyArtifactConsumers } from '@open-pencil/package-quality-tools/consumer'
+} from '@opencanvas/package-artifacts-tools'
+import { inspectTarball, validatePackedTarballs } from '@opencanvas/package-artifacts-tools/tarball'
+import { verifyArtifactConsumers } from '@opencanvas/package-quality-tools/consumer'
 
 import { assertNoticesPrepared } from './notices/artifacts'
 import { NPM_RELEASE_POLICY } from './policy'

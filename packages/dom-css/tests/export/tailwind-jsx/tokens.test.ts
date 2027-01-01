@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { sceneNodesToTailwindJSX } from '#dom-css/export/tailwind-jsx'
 
-import { makeSceneGraph, firstPageId } from '@open-pencil/test-support/scene'
+import { makeSceneGraph, firstPageId } from '@opencanvas/test-support/scene'
 
 const INK = { r: 0.07, g: 0.09, b: 0.15, a: 1 }
 

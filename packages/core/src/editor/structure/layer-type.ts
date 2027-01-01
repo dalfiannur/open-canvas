@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { fitEnclosingGroups } from '@open-pencil/scene-graph/group-bounds'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { fitEnclosingGroups } from '@opencanvas/scene-graph/group-bounds'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

@@ -7,8 +7,8 @@ import {
   sceneNodesToDesignDocument,
   type DesignDocument,
   type LottieFileSource
-} from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { lottieFileSource } from '#core/io/formats/lottie/files'
 import { withBooleanOutlines } from '#core/io/formats/svg/boolean/combine'

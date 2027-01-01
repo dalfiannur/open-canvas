@@ -5,8 +5,8 @@ import { collectAllNodes } from '#test-support/fig/traversal'
 import { FIXTURES, readFixtureArrayBuffer } from '#test-support/paths'
 import * as v from 'valibot'
 
-import { parseFigFile, type ParseFigFileOptions } from '@open-pencil/core/io/formats/fig'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { parseFigFile, type ParseFigFileOptions } from '@opencanvas/core/io/formats/fig'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 export const VALID_NODE_TYPES = new Set<string>([
   'CANVAS',

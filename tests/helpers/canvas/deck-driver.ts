@@ -16,7 +16,7 @@ export function deckDriver(page: () => Page) {
      */
     async open(sections: readonly number[]): Promise<string[]> {
       return (await decks()).evaluate((module, sections) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         return module.openDeckSlides(store, sections)
       }, sections)
@@ -25,7 +25,7 @@ export function deckDriver(page: () => Page) {
     /** Takes the deck away and makes the document a design again, for the tests after. */
     async close() {
       await page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) return
         store.focusSlide(null)
         for (const node of store.graph.getChildren(store.state.currentPageId)) {
@@ -40,7 +40,7 @@ export function deckDriver(page: () => Page) {
     /** Puts a slide on the stage, fitted, or with null shows the whole deck fitted. */
     async show(id: string | null) {
       await page().evaluate((id) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.focusSlide(id)
         store.zoomToFit()
@@ -56,7 +56,7 @@ export function deckDriver(page: () => Page) {
     /** Selects these slides or layers, or nothing. */
     async select(ids: readonly string[]) {
       await page().evaluate((ids) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.select([...ids])
         store.requestRender()
@@ -66,7 +66,7 @@ export function deckDriver(page: () => Page) {
     /** Adds a red box to a slide reaching past its right edge, selected, and returns its ID. */
     async addBoxPastRightEdge(slideId: string): Promise<string> {
       return page().evaluate((slideId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const fill = { r: 0.9, g: 0.3, b: 0.2, a: 1 }
         const id = store.graph.createNode('RECTANGLE', slideId, {
@@ -83,7 +83,7 @@ export function deckDriver(page: () => Page) {
 
     async order(): Promise<string[][]> {
       return (await decks()).evaluate((module) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         return store ? module.slideOrder(store) : []
       })
     },
@@ -92,7 +92,7 @@ export function deckDriver(page: () => Page) {
     async addText(slideId: string, text: string): Promise<string> {
       return page().evaluate(
         ({ slideId, text }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           const layer = store.graph.createNode('TEXT', slideId, {
             name: 'Title',
@@ -116,7 +116,7 @@ export function deckDriver(page: () => Page) {
     async addAnimatedBox(slideId: string, name = 'Box'): Promise<string> {
       return (await decks()).evaluate(
         (module, { slideId, name }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           return module.animateNewBox(store, slideId, name)
         },
@@ -131,7 +131,7 @@ export function deckDriver(page: () => Page) {
      */
     async addTimelineBox(slideId: string): Promise<string> {
       return page().evaluate((slideId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const easing = { easing: 'LINEAR' as const }
         const track = (first: unknown, last: unknown) => ({
@@ -190,7 +190,7 @@ export function deckDriver(page: () => Page) {
      */
     async addPresetLayers(slideId: string): Promise<void> {
       await page().evaluate((slideId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const ink = { r: 0.1, g: 0.12, b: 0.2, a: 1 }
         store.graph.createNode('VECTOR', slideId, {
@@ -246,12 +246,12 @@ export function deckDriver(page: () => Page) {
 
     /** Whether a slide's build is playing on the canvas, as the Animate tab's Play starts it. */
     async buildPreviewPlaying(): Promise<boolean> {
-      return page().evaluate(() => Boolean(window.openPencil?.getStore?.().state.buildPreview))
+      return page().evaluate(() => Boolean(window.openCanvas?.getStore?.().state.buildPreview))
     },
 
     async animations(slideId: string): Promise<{ name: string; style: string; trigger: string }[]> {
       return (await decks()).evaluate((module, slideId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         return module.slideBuild(store, slideId)
       }, slideId)
@@ -261,7 +261,7 @@ export function deckDriver(page: () => Page) {
     async placeOnSlide(layerId: string, slideId: string, x: number, y: number) {
       await page().evaluate(
         ({ layerId, slideId, x, y }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           store.graph.reparentNode(layerId, slideId)
           store.graph.updateNode(layerId, { x, y })
@@ -273,25 +273,25 @@ export function deckDriver(page: () => Page) {
     /** Sets a slide's speaker notes. */
     async setNotes(slideId: string, notes: string) {
       await page().evaluate(
-        ({ slideId, notes }) => window.openPencil?.getStore?.().setSlideNotes(slideId, notes),
+        ({ slideId, notes }) => window.openCanvas?.getStore?.().setSlideNotes(slideId, notes),
         { slideId, notes }
       )
     },
 
     /** Presents the deck from a slide, or from its start. */
     async present(slideId?: string) {
-      await page().evaluate((id) => window.openPencil?.getStore?.().present(id), slideId)
+      await page().evaluate((id) => window.openCanvas?.getStore?.().present(id), slideId)
     },
 
     /** Ends the presentation, if one is on. */
     async stopPresenting() {
-      await page().evaluate(() => window.openPencil?.getStore?.().stopPresenting())
+      await page().evaluate(() => window.openCanvas?.getStore?.().stopPresenting())
     },
 
     /** Where the presentation is: the slide on show, the steps of its build played, and all slides. */
     async presentation(): Promise<{ index: number; played: number; slideIds: string[] } | null> {
       return page().evaluate(() => {
-        const status = window.openPencil?.getStore?.().state.presentation
+        const status = window.openCanvas?.getStore?.().state.presentation
         return status
           ? { index: status.index, played: status.played, slideIds: [...status.slideIds] }
           : null
@@ -301,7 +301,7 @@ export function deckDriver(page: () => Page) {
     /** A white glow inside `parentId` that fades out and back over the first second of the loop. */
     async addFadingGlow(parentId: string): Promise<void> {
       await page().evaluate((parentId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const at = (time: number, value: number) => ({
           time,
@@ -330,7 +330,7 @@ export function deckDriver(page: () => Page) {
           const host = document.querySelector(`[data-island="${islandId}"]`)
           const root = host?.shadowRoot ?? host
           const found = root?.querySelector<HTMLElement>(`[data-layer="${layer}"]`)
-          const time = window.openPencil?.getStore?.().presentationTime() ?? null
+          const time = window.openCanvas?.getStore?.().presentationTime() ?? null
           return { time, opacity: found ? Number(getComputedStyle(found).opacity) : null }
         },
         { islandId, layer }

@@ -2,9 +2,9 @@ import { expect, test } from 'bun:test'
 
 import { restoreBakedShaderEffects } from '#fig/document/shaders/effects'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
-import { createShaderEffect, withShaderPaints } from '@open-pencil/scene-graph/shaders'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
+import { createShaderEffect, withShaderPaints } from '@opencanvas/scene-graph/shaders'
 
 /** A fill showing the frame stored under `image`. */
 const frameFill = (image: string): Fill => ({
@@ -23,7 +23,7 @@ test('a frame standing in for a layer the file no longer holds stays, as Figma s
     name: 'Card',
     locked: true,
     fills: [frameFill('frame')],
-    pluginData: withPluginData([], OPEN_PENCIL_PLUGIN_DATA.shaderFrame, true)
+    pluginData: withPluginData([], OPEN_CANVAS_PLUGIN_DATA.shaderFrame, true)
   })
   restoreBakedShaderEffects(graph, [frame])
   expect(graph.getNode(frame.id)?.name).toBe('Card')
@@ -48,7 +48,7 @@ test('a layer takes the opacity its frame was given in Figma', () => {
     locked: true,
     opacity: 0.4,
     fills: [frameFill(shader.image)],
-    pluginData: withPluginData([], OPEN_PENCIL_PLUGIN_DATA.shaderFrame, true)
+    pluginData: withPluginData([], OPEN_CANVAS_PLUGIN_DATA.shaderFrame, true)
   })
   const nodes = [graph.getNode(layer.id), frame].flatMap((node) => (node ? [node] : []))
   restoreBakedShaderEffects(graph, nodes)

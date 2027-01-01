@@ -1,4 +1,4 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
+import type { CanvasKit } from '@opencanvas/canvaskit'
 
 import type { BlockPlacement } from '#core/canvas/text/layout/lines'
 import { offsetAt } from '#core/canvas/text/layout/placement'

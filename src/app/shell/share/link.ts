@@ -1,8 +1,8 @@
 import { useClipboard, useShare } from '@vueuse/core'
 import { computed } from 'vue'
 
-import { isAbortError } from '@open-pencil/std/errors'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
+import { isAbortError } from '@opencanvas/std/errors'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
 
 /** How a link went out: through the system share sheet, onto the clipboard, or not at all. */
 export type SentLink = 'shared' | 'copied' | 'cancelled'

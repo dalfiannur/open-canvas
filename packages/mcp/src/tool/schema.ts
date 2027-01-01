@@ -7,7 +7,7 @@ import {
   toolJSONSchema,
   toolNumberSchema,
   type JSONSchemaTarget
-} from '@open-pencil/core/tools'
+} from '@opencanvas/core/tools'
 
 type ConversionConfig = NonNullable<Parameters<typeof toolJSONSchema>[1]>
 type ToolInputSchema<T extends v.GenericSchema> = StandardSchemaWithJSON<

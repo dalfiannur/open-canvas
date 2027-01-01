@@ -1,4 +1,4 @@
-import { reapplyInstanceComponentProperties } from '@open-pencil/core'
+import { reapplyInstanceComponentProperties } from '@opencanvas/core'
 import {
   heldAssetHashes,
   materializeLibraryAsset,
@@ -6,7 +6,7 @@ import {
   updateLibraryDefinitions,
   type ComponentLibraryRevision,
   type LibraryDefinitionUpdate
-} from '@open-pencil/core/library'
+} from '@opencanvas/core/library'
 
 import type { EditorStore } from '@/app/editor/session'
 import type { LibraryRevisionReader } from '@/app/libraries/updates/groups'

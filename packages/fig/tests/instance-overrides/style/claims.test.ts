@@ -5,11 +5,11 @@ import { interpretInstance } from '#fig/instance-overrides/interpret'
 import { materializeInstance } from '#fig/instance-overrides/materialize-instance'
 import { mapInstanceSourceChildren } from '#fig/instance-overrides/source-children'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { copyStyleRuns } from '@open-pencil/scene-graph/copy'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { copyStyleRuns } from '@opencanvas/scene-graph/copy'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('style claims read from a file survive edits to the component, as in Figma', () => {
   const changes: NodeChange[] = [

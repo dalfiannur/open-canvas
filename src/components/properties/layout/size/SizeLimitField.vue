@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { panelNumber } from '@open-pencil/core/geometry'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { panelNumber } from '@opencanvas/core/geometry'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
+import { useLayoutControlsContext } from '@opencanvas/vue/primitives/LayoutControls'
 
 import type { SizeLimitFieldProps } from '@/components/properties/layout/size/types'
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'

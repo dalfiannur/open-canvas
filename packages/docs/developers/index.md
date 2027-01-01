@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Developers
-description: Script design files from the terminal, let an AI agent drive the editor, or build your own editor on the OpenPencil engine.
+description: Script design files from the terminal, let an AI agent drive the editor, or build your own editor on the Open Canvas engine.
 ---
 
 # Developers
@@ -10,13 +10,13 @@ Everything the editor does is available outside it: from the terminal, to AI age
 
 ## Script design files
 
-The `openpencil` CLI reads, checks, exports, and edits `.fig` and `.pen` files without opening the app, and prints JSON for scripts and CI. While the desktop app runs, the same CLI drives it: open and save documents, undo, change settings, and call any editor tool.
+The `opencanvas` CLI reads, checks, exports, and edits `.fig` and `.pen` files without opening the app, and prints JSON for scripts and CI. While the desktop app runs, the same CLI drives it: open and save documents, undo, change settings, and call any editor tool.
 
 <SdkCardGroup>
   <SdkCard title="Command reference" to="/reference/cli" description="Every command and its options." />
   <SdkCard title="Inspecting files" to="/developers/cli/inspecting" description="Pages, nodes, XPath queries, and design tokens." />
   <SdkCard title="Exporting" to="/developers/cli/exporting" description="Images, JSX, HTML, design tokens, and Storybook stories." />
-  <SdkCard title="Scripting" to="/developers/cli/scripting" description="The Figma Plugin API and an openpencil API through eval." />
+  <SdkCard title="Scripting" to="/developers/cli/scripting" description="The Figma Plugin API and an opencanvas API through eval." />
 </SdkCardGroup>
 
 ## Let an AI agent design
@@ -33,7 +33,7 @@ To use an agent inside the app instead, see [AI Chat](../user-guide/ai-chat) and
 
 ## Build your own editor
 
-`@open-pencil/vue` is the Vue SDK the app is built with: editor context, the canvas, selection, commands, and headless panels you style yourself. The engine's own libraries work without Vue, in the browser or on a server.
+`@opencanvas/vue` is the Vue SDK the app is built with: editor context, the canvas, selection, commands, and headless panels you style yourself. The engine's own libraries work without Vue, in the browser or on a server.
 
 <SdkCardGroup>
   <SdkCard title="Vue SDK" to="/developers/sdk/" description="Embed the editor or build a focused one." />

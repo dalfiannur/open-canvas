@@ -1,6 +1,6 @@
 import { uniq } from 'es-toolkit'
 
-import { AI_PROVIDERS } from '@open-pencil/core/constants'
+import { AI_PROVIDERS } from '@opencanvas/core/constants'
 
 import { isAgentProvider } from '@/app/ai/models/agent'
 import { DEFAULT_MAX_OUTPUT_TOKENS, isFreshModel } from '@/app/ai/models/fresh'

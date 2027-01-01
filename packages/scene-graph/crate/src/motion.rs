@@ -3,7 +3,7 @@
 //! the 2 s default, and the playback switches beside the frame's video settings. The TypeScript
 //! stays the reference, and `packages/fig/tests/crate/layers/` compares the two.
 
-use open_pencil_fig::model::NodeChange;
+use opencanvas_fig::model::NodeChange;
 use serde::Serialize;
 
 /// The duration of a timeline that saved none, in seconds (`DEFAULT_MOTION_TIMELINE`).

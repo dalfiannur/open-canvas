@@ -13,8 +13,8 @@ import type {
   TextLength,
   TextParagraphSpacingField,
   TextParagraphStyle
-} from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+} from '@opencanvas/scene-graph'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
 import {
   MAX_LIST_INDENTATION,
   paragraphIndexAt,
@@ -28,7 +28,7 @@ import {
   withIndentation,
   withListType,
   withParagraphSpacing
-} from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/text'
 
 import { lengthOrAuto, letterSpacingLength } from '#core/figma-api/accessors/text/values'
 import { assertTextFontsLoaded } from '#core/figma-api/fonts/loaded'

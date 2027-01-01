@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { checkoutSources, planNightly, type NightlySources } from '#release/nightly/plan'
 
-import { CommandError } from '@open-pencil/package-artifacts-tools'
+import { CommandError } from '@opencanvas/package-artifacts-tools'
 
 const MASTER = 'a'.repeat(40)
 const NIGHT = new Date('2026-11-16T03:00:00Z')
@@ -74,7 +74,7 @@ describe('the published nightly', () => {
   test('is the commit the release manifest names, which publishing uploads last', async () => {
     const github = async () => JSON.stringify({ sourceCommit: 'c'.repeat(40), tag: 'nightly' })
     expect(
-      await checkoutSources(git, github, 'open-pencil/open-pencil', '/repo').lastNightly()
+      await checkoutSources(git, github, 'dalfiannur/open-canvas', '/repo').lastNightly()
     ).toBe('c'.repeat(40))
   })
 
@@ -82,19 +82,14 @@ describe('the published nightly', () => {
     'is none when GitHub answers %s',
     async (stderr) => {
       expect(
-        await checkoutSources(
-          git,
-          failing(stderr),
-          'open-pencil/open-pencil',
-          '/repo'
-        ).lastNightly()
+        await checkoutSources(git, failing(stderr), 'dalfiannur/open-canvas', '/repo').lastNightly()
       ).toBeUndefined()
     }
   )
 
   test('fails on any other answer rather than building again blindly', async () => {
     await expect(
-      checkoutSources(git, failing('HTTP 502'), 'open-pencil/open-pencil', '/repo').lastNightly()
+      checkoutSources(git, failing('HTTP 502'), 'dalfiannur/open-canvas', '/repo').lastNightly()
     ).rejects.toThrow()
   })
 })

@@ -1,6 +1,6 @@
 import { availableParallelism } from 'node:os'
 
-import { discoverPublicPackages, runCommand } from '@open-pencil/package-artifacts-tools'
+import { discoverPublicPackages, runCommand } from '@opencanvas/package-artifacts-tools'
 
 import { runPackageChecks } from './run'
 

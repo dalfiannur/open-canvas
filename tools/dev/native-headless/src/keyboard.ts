@@ -25,7 +25,7 @@ function binaryPath(): string {
     readFileSync(join(SOURCES, 'keyboard.c'), 'utf8') +
       readFileSync(join(SOURCES, `${PROTOCOL}.xml`), 'utf8')
   ).toString(16)
-  return join(tmpdir(), `openpencil-native-headless-${hash}`, 'keyboard')
+  return join(tmpdir(), `opencanvas-native-headless-${hash}`, 'keyboard')
 }
 
 /** Compiles the keyboard client, unless a build of these sources is already there. */

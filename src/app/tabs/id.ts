@@ -1,4 +1,4 @@
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@opencanvas/std/random'
 
 const PAGE_LOAD_TOKEN_BYTES = 3
 const TAB_ID_PATTERN = /^tab-([0-9a-f]+)-\d+$/

@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /** Accent color swatches in Settings › General › Appearance. */
 export default {

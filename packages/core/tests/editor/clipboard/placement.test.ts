@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import { createEditor, type Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
 
 // Each case matches Cmd+D or Cmd+V observed in Figma desktop 126.
 

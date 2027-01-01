@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { getSharedStyles } from '@opencanvas/scene-graph/shared-styles'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
 
 import { designSystem, exported, importInto } from './helpers'
 

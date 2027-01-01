@@ -1,8 +1,8 @@
 import type { STYLE_REFERENCE_FIELDS } from '#fig/document/style-dependencies'
 import { isPlainObject } from 'es-toolkit'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { UNSET_GUID } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { UNSET_GUID } from '@opencanvas/kiwi/fig/guid'
 
 import { OVERRIDE_FIELDS } from '../fields'
 import type { InstanceOccurrence } from '../occurrence/types'

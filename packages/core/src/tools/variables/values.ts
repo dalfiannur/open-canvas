@@ -9,10 +9,10 @@ import {
   type TokenExpression,
   type Variable,
   type VariableType
-} from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { parseCSSEasing, parseCSSTime } from '@open-pencil/scene-graph/css'
-import { parseVariableFormula, VariableFormulaError } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import { parseCSSEasing, parseCSSTime } from '@opencanvas/scene-graph/css'
+import { parseVariableFormula, VariableFormulaError } from '@opencanvas/scene-graph/variables'
 
 import { tokenCSSValue } from '#core/editor/variables/css'
 import type { FigmaVariableValue } from '#core/figma-api'

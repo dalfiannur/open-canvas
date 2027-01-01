@@ -1,5 +1,5 @@
-import { CODEGEN_PROMPT } from '@open-pencil/core/tools'
-import { JSX_REFERENCE } from '@open-pencil/design-jsx'
+import { CODEGEN_PROMPT } from '@opencanvas/core/tools'
+import { JSX_REFERENCE } from '@opencanvas/design-jsx'
 
 /** Guidance an agent reads before a kind of work, from a tool that answers it as `{ [field]: text }`. */
 export type MCPGuide = {

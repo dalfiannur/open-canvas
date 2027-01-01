@@ -1,11 +1,11 @@
 import { isEmptyObject } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { bindingOverrideFields } from '@open-pencil/scene-graph/instances'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { bindingOverrideFields } from '@opencanvas/scene-graph/instances'
 import {
   hasInstanceOverride,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances/overrides'
 import {
   relativeBasisSize,
   relativeSizeField,
@@ -13,12 +13,12 @@ import {
   relativeSizeUpdates,
   resolveRelativeSize,
   type LayoutSizingAxis
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges,
   resizedGeometryChanges
-} from '@open-pencil/scene-graph/resize'
+} from '@opencanvas/scene-graph/resize'
 
 import { designJSXPropertyNames } from '../definitions'
 import { applySizeOverrides } from '../overrides'

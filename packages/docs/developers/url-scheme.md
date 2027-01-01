@@ -20,7 +20,7 @@ With a node name, the app selects every layer carrying that exact name on the cu
 A build of the web app you serve yourself takes the same link from its own address bar:
 
 ```
-https://design.example.com/?file=https://raw.githubusercontent.com/open-pencil/open-pencil/master/tests/fixtures/pencil_button.pen&node=Button/Large/Default
+https://design.example.com/?file=https://raw.githubusercontent.com/dalfiannur/open-canvas/master/tests/fixtures/pencil_button.pen&node=Button/Large/Default
 ```
 
 Here `file` is an absolute `https:` URL ending in `.pen` or `.fig` — the web app has no filesystem, so a relative path, an `http:` URL or any other extension is refused with a console warning and nothing else. The extension is read off the URL's path, so a query string on the linked file changes nothing. A fragment is dropped before the fetch: it never reaches the server, so `…/hikyo.pen#a` and `…/hikyo.pen#b` open one tab, not two. `node` behaves exactly as above: the same exact-name selection and zoom, the same notice when no layer carries the name. Both values are URL-encoded, a literal `+` must be sent as `%2B`, and a repeated key takes its last value, as on the desktop. The link is handled on any route, so `/share/<room>?file=…` and `/demo?file=…` work like `/?file=…`.
@@ -31,12 +31,12 @@ On macOS the scheme belongs to the installed app bundle, so links reach an insta
 
 ## Embedding the web app
 
-A page that frames the web app can open a document in it and keep the file itself, through [`@open-pencil/embed`](https://github.com/open-pencil/open-pencil/tree/master/packages/embed). This works with a build of the web app you serve yourself, such as the `dist/` of `bun run build`. `embedOpenPencil` puts the frame in place of an element, names the page's origin in the frame's address as `embedder`, and resolves once the frame answers:
+A page that frames the web app can open a document in it and keep the file itself, through [`@opencanvas/embed`](https://github.com/dalfiannur/open-canvas/tree/master/packages/embed). This works with a build of the web app you serve yourself, such as the `dist/` of `bun run build`. `embedOpenCanvas` puts the frame in place of an element, names the page's origin in the frame's address as `embedder`, and resolves once the frame answers:
 
 ```ts
-import { embedOpenPencil } from '@open-pencil/embed'
+import { embedOpenCanvas } from '@opencanvas/embed'
 
-const editor = await embedOpenPencil('#editor', 'https://design.example.com/', {
+const editor = await embedOpenCanvas('#editor', 'https://design.example.com/', {
   save: async ({ file }) => {
     const response = await fetch('/designs/42', { method: 'PUT', body: file })
     if (!response.ok) throw new Error(`The design was not stored (${response.status})`)
@@ -48,7 +48,7 @@ await editor.open(file, { save: true })
 editor.on('edited', ({ edited }) => showUnsavedBadge(edited))
 ```
 
-A page with a frame of its own connects with `connectOpenPencil(iframe, { save })` instead, with `?embedder=<its origin>` in the frame's address.
+A page with a frame of its own connects with `connectOpenCanvas(iframe, { save })` instead, with `?embedder=<its origin>` in the frame's address.
 
 `embedder` must be an `http:` or `https:` origin with nothing after it; anything else, including `*`, is ignored. The app then reads messages only from its parent frame and only from that origin, and posts only to that origin.
 

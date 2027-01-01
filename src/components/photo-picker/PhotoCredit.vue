@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { StockPhoto } from '@open-pencil/core/tools'
-import { linkTheme } from '@open-pencil/theme'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { StockPhoto } from '@opencanvas/core/tools'
+import { linkTheme } from '@opencanvas/theme'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import LinkedText from '@/components/links/LinkedText.vue'
 

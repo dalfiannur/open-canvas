@@ -1,7 +1,7 @@
-import type { Shader } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { createPatternSourceLookup } from '@open-pencil/scene-graph/paints'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { Shader } from '@opencanvas/canvaskit'
+import type { Fill, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { createPatternSourceLookup } from '@opencanvas/scene-graph/paints'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { ResourceCache } from '#core/cache/resource'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

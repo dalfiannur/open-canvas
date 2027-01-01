@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { APICallError, StreamProviderError } from 'ai'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@opencanvas/core/constants'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { AgentNotInstalledError } from '@/app/ai/agents/setup/readiness'
 import {

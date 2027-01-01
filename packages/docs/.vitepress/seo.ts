@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import * as v from 'valibot'
 import type { HeadConfig } from 'vitepress'
 
-export const BASE = 'https://openpencil.dev'
+export const BASE = 'https://dalfiannur.github.io/open-canvas'
 
 const docsRoot = fileURLToPath(new URL('..', import.meta.url))
 
@@ -22,7 +22,7 @@ const { version } = v.parse(
 const SOFTWARE_APPLICATION = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'OpenPencil',
+  name: 'Open Canvas',
   applicationCategory: 'DesignApplication',
   operatingSystem: 'Windows, macOS, Linux',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -33,13 +33,13 @@ const SOFTWARE_APPLICATION = {
   license: 'https://opensource.org/licenses/MIT',
   screenshot: `${BASE}/screenshot.png`,
   downloadUrl: `${BASE}/download`,
-  // Another, unrelated project is also named OpenPencil; these profiles say which one this is.
+  // Another, unrelated project is also named Open Canvas; these profiles say which one this is.
   sameAs: [
-    'https://github.com/open-pencil/open-pencil',
-    'https://www.npmjs.com/package/@open-pencil/cli',
-    'https://x.com/openpencildev',
-    'https://alternativeto.net/software/open-pencil/about/',
-    'https://openalternative.co/openpencil'
+    'https://github.com/dalfiannur/open-canvas',
+    'https://www.npmjs.com/package/@opencanvas/cli',
+    'https://x.com/opencanvasdev',
+    'https://alternativeto.net/software/opencanvas/about/',
+    'https://openalternative.co/opencanvas'
   ],
   featureList: [
     'Opens and saves Figma .fig files',
@@ -75,13 +75,13 @@ export const siteHead: [string, Record<string, string>][] = [
     { rel: 'alternate', type: 'text/plain', title: 'llms-full.txt', href: '/llms-full.txt' }
   ],
   ['meta', { property: 'og:type', content: 'website' }],
-  ['meta', { property: 'og:site_name', content: 'OpenPencil' }],
+  ['meta', { property: 'og:site_name', content: 'Open Canvas' }],
   ['meta', { property: 'og:image', content: `${BASE}/social.png` }],
   ['meta', { property: 'og:image:width', content: '2400' }],
   ['meta', { property: 'og:image:height', content: '1260' }],
-  ['meta', { property: 'og:image:alt', content: 'OpenPencil — Open-Source Design Editor' }],
+  ['meta', { property: 'og:image:alt', content: 'Open Canvas — Open-Source Design Editor' }],
   ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-  ['meta', { name: 'twitter:site', content: '@openpencildev' }],
+  ['meta', { name: 'twitter:site', content: '@opencanvasdev' }],
   ['meta', { name: 'twitter:image', content: `${BASE}/social.png` }]
 ]
 
@@ -189,7 +189,7 @@ export function applyPageSeo(pageData: PageDataLike): void {
   head.push(['link', { rel: 'alternate', hreflang: 'x-default', href: enSlug }])
 
   if (pageData.title) {
-    const ogTitle = `${pageData.title} — OpenPencil`
+    const ogTitle = `${pageData.title} — Open Canvas`
     head.push(['meta', { property: 'og:title', content: ogTitle }])
     head.push(['meta', { name: 'twitter:title', content: ogTitle }])
   }

@@ -5,10 +5,10 @@ import {
   withoutPluginData,
   withPluginData
 } from '../plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import type { CommentThread, PluginDataEntry } from '../types'
 
-const { comments } = OPEN_PENCIL_PLUGIN_DATA
+const { comments } = OPEN_CANVAS_PLUGIN_DATA
 
 /**
  * A document's comment threads, deleted ones included. Comments are part of the document: they

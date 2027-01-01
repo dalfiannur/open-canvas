@@ -1,4 +1,4 @@
-import type { AIProviderID } from '@open-pencil/core/constants'
+import type { AIProviderID } from '@opencanvas/core/constants'
 
 import type { AgentChoices } from '@/app/ai/agents/acp/options'
 

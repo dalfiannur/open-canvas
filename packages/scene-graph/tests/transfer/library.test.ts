@@ -1,16 +1,16 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { internalCanvas, sharedStyleLayers } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { internalCanvas, sharedStyleLayers } from '@opencanvas/scene-graph/shared-styles'
 import {
   applyGraphTransfer,
   captureTransferredState,
   prepareGraphTransfer,
   removeGraphTransfer
-} from '@open-pencil/scene-graph/transfer'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { addLibraryFillStyle, solidFill } from '@open-pencil/test-support/library'
+} from '@opencanvas/scene-graph/transfer'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { addLibraryFillStyle, solidFill } from '@opencanvas/test-support/library'
 
 const RED: Color = { r: 1, g: 0, b: 0, a: 1 }
 const BLUE: Color = { r: 0, g: 0, b: 1, a: 1 }

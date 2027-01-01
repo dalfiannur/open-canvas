@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { DEFAULT_GLASS } from '@open-pencil/scene-graph/constants'
+import type { Effect } from '@opencanvas/scene-graph'
+import { DEFAULT_GLASS } from '@opencanvas/scene-graph/constants'
 
 import { createDefaultEffect, effectOptions, effectOptionsFor } from '#vue/controls/effects/helpers'
 import { messageDefaults, messageStores } from '#vue/i18n'

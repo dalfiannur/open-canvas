@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { CODEGEN_PROMPT } from '@open-pencil/core/tools'
+import { CODEGEN_PROMPT } from '@opencanvas/core/tools'
 
 import { skillCatalog } from '@/app/ai/skills/catalog'
 import { enabledSkillsFrom } from '@/app/ai/skills/preferences'

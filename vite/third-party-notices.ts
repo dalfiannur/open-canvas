@@ -7,8 +7,8 @@ import satisfies from 'spdx-satisfies'
 import * as v from 'valibot'
 import type { Plugin, PluginOption } from 'vite'
 
-import { maxOf } from '@open-pencil/std/arrays'
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { maxOf } from '@opencanvas/std/arrays'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 /**
  * The licenses a bundled npm package may carry. EPL-2.0 and MPL-2.0 are file-level copyleft, met
@@ -210,7 +210,7 @@ export function bundledNotices(root: string, modules: string[]): string {
 export function thirdPartyNoticesPlugin(root: string, outDir: string): PluginOption[] {
   const own = workspacePackages(root)
   const serviceWorker: Plugin = {
-    name: 'open-pencil-service-worker-notices',
+    name: 'opencanvas-service-worker-notices',
     apply: 'build',
     closeBundle: {
       order: 'post',

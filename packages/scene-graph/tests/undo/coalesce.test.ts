@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { createValueHistory, setValue, type ValueChange } from '@open-pencil/test-support/undo'
+import { createValueHistory, setValue, type ValueChange } from '@opencanvas/test-support/undo'
 
 test('steps sharing a coalesce key undo and redo together, each change of the run included', () => {
   const { undo, state } = createValueHistory()

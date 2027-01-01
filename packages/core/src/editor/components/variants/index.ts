@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit/array'
 
-import type { ComponentPropertyDefinition, ComponentPropertyType } from '@open-pencil/scene-graph'
-import { buildVariantName, parseVariantName } from '@open-pencil/scene-graph/variant-name'
+import type { ComponentPropertyDefinition, ComponentPropertyType } from '@opencanvas/scene-graph'
+import { buildVariantName, parseVariantName } from '@opencanvas/scene-graph/variant-name'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import { reapplyInstanceComponentProperties } from '#core/editor/components/properties'

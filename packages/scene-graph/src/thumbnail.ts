@@ -1,9 +1,9 @@
 import type { SceneGraph } from './graph'
 import { readPluginData, withPluginData } from './plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from './plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from './plugin-data/fields'
 import type { SceneNode } from './types'
 
-const { thumbnail } = OPEN_PENCIL_PLUGIN_DATA
+const { thumbnail } = OPEN_CANVAS_PLUGIN_DATA
 
 /** Layers that frame a picture of their own, as Figma lets frames and sections be thumbnails. */
 const THUMBNAIL_TYPES: ReadonlySet<SceneNode['type']> = new Set([

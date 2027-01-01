@@ -1,13 +1,13 @@
 ---
 title: Convert Mermaid to draw.io
-description: Turn a Mermaid flowchart into an editable draw.io diagram, SVG, PNG, PDF, or board with the free, open-source OpenPencil CLI.
+description: Turn a Mermaid flowchart into an editable draw.io diagram, SVG, PNG, PDF, or board with the free, open-source Open Canvas CLI.
 ---
 
 # Convert Mermaid to draw.io
 
-A Mermaid flowchart is quick to write but hard to rearrange by hand. The OpenPencil CLI lays the chart out and writes it as a draw.io diagram whose boxes and arrows you can move, restyle, and keep editing in draw.io or diagrams.net.
+A Mermaid flowchart is quick to write but hard to rearrange by hand. The Open Canvas CLI lays the chart out and writes it as a draw.io diagram whose boxes and arrows you can move, restyle, and keep editing in draw.io or diagrams.net.
 
-Install the CLI first with `npm install -g @open-pencil/cli`, or put `npx @open-pencil/cli` in place of `openpencil` in every command below. See [Install](./#install).
+Install the CLI first with `npm install -g @opencanvas/cli`, or put `npx @opencanvas/cli` in place of `opencanvas` in every command below. See [Install](./#install).
 
 ## Convert to draw.io
 
@@ -23,7 +23,7 @@ flowchart LR
 Then convert it:
 
 ```sh
-openpencil convert signup.mmd -f drawio
+opencanvas convert signup.mmd -f drawio
 ```
 
 This writes `signup.drawio`. Each node becomes a draw.io shape of the same kind, such as a rectangle or a decision diamond, and each link becomes a connector with its label.
@@ -31,9 +31,9 @@ This writes `signup.drawio`. Each node becomes a draw.io shape of the same kind,
 ## Convert to SVG, PNG, or PDF
 
 ```sh
-openpencil export signup.mmd -f svg
-openpencil export signup.mmd -f png -s 2
-openpencil export signup.mmd -f pdf
+opencanvas export signup.mmd -f svg
+opencanvas export signup.mmd -f png -s 2
+opencanvas export signup.mmd -f pdf
 ```
 
 The SVG keeps its text as text, so it stays searchable and sharp at any size.
@@ -41,10 +41,10 @@ The SVG keeps its text as text, so it stays searchable and sharp at any size.
 ## Convert to a FigJam board
 
 ```sh
-openpencil convert signup.mmd
+opencanvas convert signup.mmd
 ```
 
-This writes `signup.fig`, a board that opens in the [OpenPencil editor](/download) with every node and connector as its own layer.
+This writes `signup.fig`, a board that opens in the [Open Canvas editor](/download) with every node and connector as its own layer.
 
 ## Convert draw.io files
 
@@ -57,6 +57,6 @@ To turn a draw.io diagram into a PDF, a picture, or a `.fig` file, see [draw.io 
 
 ## Questions
 
-**Does this need Mermaid or a browser?** No. OpenPencil parses and lays out the chart itself.
+**Does this need Mermaid or a browser?** No. Open Canvas parses and lays out the chart itself.
 
 **Can I convert a draw.io diagram back to Mermaid?** No. Mermaid is read, not written.

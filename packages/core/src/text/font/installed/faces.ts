@@ -13,7 +13,7 @@ import {
   normalizeFontFamily,
   parseFontStyle,
   styleSpelling
-} from '@open-pencil/scene-graph/font-style'
+} from '@opencanvas/scene-graph/font-style'
 
 import type { HostFontFamily } from '#core/text/font/catalog'
 import type { FamilyFace } from '#core/text/font/faces'

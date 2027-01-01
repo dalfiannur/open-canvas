@@ -1,15 +1,15 @@
 import { omit } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   isLibraryCollection,
   type SceneGraph,
   type SceneNode,
   type VariableCollection,
   type VariableCollectionMode
-} from '@open-pencil/scene-graph'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
-import { collectionsBoundIn } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { isLayerContainer } from '@opencanvas/scene-graph/node-defaults'
+import { collectionsBoundIn } from '@opencanvas/scene-graph/variables'
 
 import { MIXED, type MixedValue } from '#vue/controls/node-props/use'
 import {

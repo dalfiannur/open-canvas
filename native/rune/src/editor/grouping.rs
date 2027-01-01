@@ -1,6 +1,6 @@
 //! Grouping the selected layers, ungrouping them, and flattening them.
 
-use open_pencil_native_model::{document::Document, group::Grouping, remove::Refusal};
+use opencanvas_native_model::{document::Document, group::Grouping, remove::Refusal};
 use rune::Tx;
 
 use super::{Editor, layers};

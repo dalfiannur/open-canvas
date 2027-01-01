@@ -1,6 +1,6 @@
 import { markRaw, shallowRef } from 'vue'
 
-import { fittedLayerRenderer, renderNodesToImage } from '@open-pencil/core/io/formats/raster'
+import { fittedLayerRenderer, renderNodesToImage } from '@opencanvas/core/io/formats/raster'
 import {
   bindLibraryRevision,
   materializeLibraryAsset,
@@ -18,15 +18,15 @@ import {
   type LibraryUpdateImpact,
   type LibraryUpdateSummary,
   type LibraryThumbnailRenderer
-} from '@open-pencil/core/library'
+} from '@opencanvas/core/library'
 import type {
   ComponentCatalog,
   ComponentCatalogInsertInput,
   ComponentCatalogLibraryAsset
-} from '@open-pencil/core/tools'
-import type { LibraryLocation, SceneGraph } from '@open-pencil/scene-graph'
-import { appendAll } from '@open-pencil/std/arrays'
-import type { LibraryAssetSource } from '@open-pencil/vue/controls/library-assets'
+} from '@opencanvas/core/tools'
+import type { LibraryLocation, SceneGraph } from '@opencanvas/scene-graph'
+import { appendAll } from '@opencanvas/std/arrays'
+import type { LibraryAssetSource } from '@opencanvas/vue/controls/library-assets'
 
 import { getActiveEditorStoreOrNull, ownEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'

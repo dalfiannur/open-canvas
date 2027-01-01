@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { designDocumentToLayers, designDocumentToSceneGraph } from '#dom-css/import/scene-graph'
 import type { DesignElement } from '#dom-css/index'
 
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 function box(name: string, visibility: string, children: DesignElement[] = []): DesignElement {
   return {

@@ -6,7 +6,7 @@ description: Trova problemi di accessibilità, coerenza e struttura con il panne
 
 # Verificare i design
 
-OpenPencil controlla la pagina corrente mentre lavori e segnala i livelli che violano le regole comuni del design: testo difficile da leggere, controlli troppo piccoli da toccare, colori che dovrebbero usare una variabile e spaziature fuori scala.
+Open Canvas controlla la pagina corrente mentre lavori e segnala i livelli che violano le regole comuni del design: testo difficile da leggere, controlli troppo piccoli da toccare, colori che dovrebbero usare una variabile e spaziature fuori scala.
 
 ## Trovare i problemi
 
@@ -62,4 +62,4 @@ Il menu delle impostazioni del pannello Verifica passa da un insieme di regole p
 
 Disattiva una singola regola dal menu del suo gruppo. **Riattiva regole disattivate** nel menu delle impostazioni le riattiva. Gli insiemi di regole e le regole disattivate vengono salvati tra una sessione e l’altra.
 
-Le stesse regole si eseguono dalla riga di comando con `openpencil lint`; vedi [Esaminare file con la CLI](/it/developers/cli/inspecting).
+Le stesse regole si eseguono dalla riga di comando con `opencanvas lint`; vedi [Esaminare file con la CLI](/it/developers/cli/inspecting).

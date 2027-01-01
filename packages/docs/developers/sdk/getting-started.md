@@ -1,6 +1,6 @@
 ---
 title: SDK Getting Started
-description: Set up @open-pencil/vue with createEditor, provideEditor, and a canvas.
+description: Set up @opencanvas/vue with createEditor, provideEditor, and a canvas.
 ---
 
 # SDK Getting Started
@@ -8,40 +8,40 @@ description: Set up @open-pencil/vue with createEditor, provideEditor, and a can
 ## Installation
 
 ```bash
-bun add @open-pencil/core @open-pencil/scene-graph @open-pencil/vue @open-pencil/canvaskit
+bun add @opencanvas/core @opencanvas/scene-graph @opencanvas/vue @opencanvas/canvaskit
 ```
 
-The SDK lives in the monorepo and is published as `@open-pencil/vue`. The current development version requires Vue `^3.5.41` and, when using its optional CanvasKit peer, `@open-pencil/canvaskit` of the same version as `@open-pencil/core`. Check the installed package's peer requirements when using an older release.
+The SDK lives in the monorepo and is published as `@opencanvas/vue`. The current development version requires Vue `^3.5.41` and, when using its optional CanvasKit peer, `@opencanvas/canvaskit` of the same version as `@opencanvas/core`. Check the installed package's peer requirements when using an older release.
 
 ```ts
-import { createEditor } from '@open-pencil/core'
-import { provideEditor } from '@open-pencil/vue'
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
+import { createEditor } from '@opencanvas/core'
+import { provideEditor } from '@opencanvas/vue'
+import { useCanvas } from '@opencanvas/vue/canvas/surface'
 ```
 
 ## Serve the engine's files
 
-The canvas loads files at run time: CanvasKit's WebAssembly and the bundled fonts. With Vite, add the `openPencil()` plugin and they are served in development and emitted with the build:
+The canvas loads files at run time: CanvasKit's WebAssembly and the bundled fonts. With Vite, add the `openCanvas()` plugin and they are served in development and emitted with the build:
 
 ```ts
 // vite.config.ts
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
-import { openPencil } from '@open-pencil/core/node/vite'
+import { openCanvas } from '@opencanvas/core/node/vite'
 
 export default defineConfig({
-  plugins: [vue(), openPencil()],
+  plugins: [vue(), openCanvas()],
 })
 ```
 
-The plugin adds `@open-pencil/core/runtime-assets/install` to `index.html`, a module that imports each file as a Vite asset and tells Core where it is. An app that loads Core behind a gate of its own, or has no `index.html`, passes `openPencil({ inject: false })` and imports that module itself before Core loads anything.
+The plugin adds `@opencanvas/core/runtime-assets/install` to `index.html`, a module that imports each file as a Vite asset and tells Core where it is. An app that loads Core behind a gate of its own, or has no `index.html`, passes `openCanvas({ inject: false })` and imports that module itself before Core loads anything.
 
 With another bundler, serve these files and point Core at them before the canvas mounts:
 
 | File | Comes from | Point Core at it with |
 | --- | --- | --- |
-| `canvaskit.wasm` | `@open-pencil/canvaskit/dist/` | `setCanvasKitLocator` from `@open-pencil/core/canvaskit` |
-| Bundled fonts (`*.ttf`, `*.woff2`) | `@open-pencil/core/assets/` | `fontManager.setBundledFontLocator` from `@open-pencil/core/text` |
+| `canvaskit.wasm` | `@opencanvas/canvaskit/dist/` | `setCanvasKitLocator` from `@opencanvas/core/canvaskit` |
+| Bundled fonts (`*.ttf`, `*.woff2`) | `@opencanvas/core/assets/` | `fontManager.setBundledFontLocator` from `@opencanvas/core/text` |
 
 Without a locator, Core requests each file from the site root, such as `/canvaskit.wasm`. When a file is missing there, the error names it and the locator to set.
 
@@ -55,7 +55,7 @@ Downloaded fonts last only as long as the page unless you give Core somewhere to
 // @module: esnext
 // @moduleResolution: bundler
 // ---cut---
-import { createIndexedDBFontStore, fontManager } from '@open-pencil/core/text'
+import { createIndexedDBFontStore, fontManager } from '@opencanvas/core/text'
 
 const fonts = createIndexedDBFontStore()
 fontManager.setWebFontStore(fonts)
@@ -73,8 +73,8 @@ A store is anything with `getItem`, `setItem`, `getItemRaw`, and `setItemRaw`, s
 
 There are three layers:
 
-1. `@open-pencil/core` — framework-agnostic editor engine
-2. `@open-pencil/vue` — Vue composables and headless primitives
+1. `@opencanvas/core` — framework-agnostic editor engine
+2. `@opencanvas/vue` — Vue composables and headless primitives
 3. your app — styling, routing, file flows, product-specific UI
 
 ## Minimal setup
@@ -86,8 +86,8 @@ There are three layers:
 // @moduleResolution: bundler
 // ---cut---
 import { reactive } from 'vue'
-import { createDefaultEditorState, createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createDefaultEditorState, createEditor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 const graph = new SceneGraph()
 const page = graph.getPages()[0]
@@ -101,15 +101,15 @@ const editor = createEditor({
 
 Core state is framework-neutral; passing reactive state lets Vue controls observe editor changes. The canvas tells the editor its size as it draws, which zooming to fit and centring use; an editor with no canvas, such as one in a script, can pass `getViewportSize` instead.
 
-Icons come from Iconify by default. To serve them from elsewhere, such as a bundled or self-hosted set, pass an `IconProvider` from `@open-pencil/core/icons` as `icons`; the editor's commands, its icon picker, and its AI tools all use it.
+Icons come from Iconify by default. To serve them from elsewhere, such as a bundled or self-hosted set, pass an `IconProvider` from `@opencanvas/core/icons` as `icons`; the editor's commands, its icon picker, and its AI tools all use it.
 
 ### 2. Provide it to Vue
 
 ```vue
 <script setup lang="ts">
-import { provideEditor } from '@open-pencil/vue'
+import { provideEditor } from '@opencanvas/vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 const props = defineProps<{
   editor: Editor
@@ -131,8 +131,8 @@ You can think of this as the provider layer for the editor tree. The docs prefer
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { useEditor } from '@open-pencil/vue'
+import { useCanvas } from '@opencanvas/vue/canvas/surface'
+import { useEditor } from '@opencanvas/vue'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const editor = useEditor()
@@ -150,8 +150,8 @@ useCanvas(canvasRef, editor)
 Once the editor is provided, child components can read selection and issue commands:
 
 ```ts
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
+import { useEditorCommands } from '@opencanvas/vue/editor/commands'
+import { useSelectionState } from '@opencanvas/vue/editor/selection-state'
 
 const selection = useSelectionState()
 const commands = useEditorCommands()
@@ -163,9 +163,9 @@ const commands = useEditorCommands()
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { useEditor } from '@open-pencil/vue'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
+import { useCanvas } from '@opencanvas/vue/canvas/surface'
+import { useEditor } from '@opencanvas/vue'
+import { useSelectionState } from '@opencanvas/vue/editor/selection-state'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const editor = useEditor()
@@ -192,7 +192,7 @@ useCanvas(canvasRef, editor, {
 
 These changes describe the current development version; use them when upgrading beyond v0.14.0.
 
-- **Scene Graph overrides:** replace `SceneNode.overrides` records with `instanceOverrides`, whose `self` and `descendants` maps distinguish instance-level and descendant overrides. Use the public override helpers from `@open-pencil/scene-graph` rather than treating this as a simple field rename.
+- **Scene Graph overrides:** replace `SceneNode.overrides` records with `instanceOverrides`, whose `self` and `descendants` maps distinguish instance-level and descendant overrides. Use the public override helpers from `@opencanvas/scene-graph` rather than treating this as a simple field rename.
 - **Derived geometry:** rename `figmaDerivedLayout` to `derivedLayout`, `figmaDerivedTextGlyphs` to `derivedTextGlyphs`, and the exported `FigmaDerivedTextGlyph` type to `DerivedTextGlyph`.
 - **Binding providers:** implement `getBindingId()` and handle `unresolved`. For `edit-variable`, replace `setValue()` with `prepareEdit()`, which captures the edit key, value, setter, and restoration callback. See [BindableValue](./api/components/bindable-value).
 - **Translations:** read messages with `useMessages(namespace)`, where a namespace is named by its catalog's path, such as `'settings'` or `'panels/pickers'`, and locale state with `useLocale()`. `useI18n()`, the `use*Messages()` composables, and the per-catalog stores such as `panelMessages` are removed; outside components use `messageStores`. Messages of the pickers, libraries, and behaviours left `panels` for `panels/pickers`, `panels/libraries`, and `panels/behaviours`. See [useMessages](./api/composables/use-messages).

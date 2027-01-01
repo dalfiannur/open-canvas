@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { interpretInstance } from '#fig/instance-overrides/interpret'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const STYLE_SIZE = 28
 const STALE_SOURCE_SIZE = 16

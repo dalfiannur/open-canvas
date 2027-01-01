@@ -6,7 +6,7 @@ import {
 } from '@internationalized/date'
 import { createSharedComposable, useNow } from '@vueuse/core'
 
-import { useLocale } from '@open-pencil/vue/i18n'
+import { useLocale } from '@opencanvas/vue/i18n'
 
 /** How each kind of date in the interface reads, shown here in English. */
 const DATE_FORMATS = {

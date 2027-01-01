@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor, type MoveChange } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor, type Editor, type MoveChange } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 let editor: Editor
 

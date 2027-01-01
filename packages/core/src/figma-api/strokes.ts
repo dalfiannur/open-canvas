@@ -1,12 +1,12 @@
-import type { SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+import type { SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
 import {
   independentStrokeWeightChanges,
   STROKE_WEIGHT_SIDES,
   uniformStrokeWeightChanges,
   type StrokeSideWeightField
-} from '@open-pencil/scene-graph/strokes'
-import { applySidesApart } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/strokes'
+import { applySidesApart } from '@opencanvas/scene-graph/variables'
 
 /**
  * Sets the weight of all of a node's strokes and the weight it keeps with none, as Figma's

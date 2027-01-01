@@ -12,6 +12,6 @@ export default {
 
 /** A badge in each variant. */
 export const Variants = {
-  parameters: { openpencil: { variants: { variant: 'Variant' } } },
+  parameters: { opencanvas: { variants: { variant: 'Variant' } } },
   render: (args: Args) => <Badge variant={args.variant}>Badge</Badge>
 }

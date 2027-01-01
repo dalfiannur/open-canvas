@@ -3,8 +3,8 @@ import { useStore } from '@nanostores/vue'
 import { tv } from 'tailwind-variants'
 import { type ComponentPublicInstance, computed, useTemplateRef } from 'vue'
 
-import { locale, useMessages } from '@open-pencil/vue/i18n'
-import type { LayerNode } from '@open-pencil/vue/primitives/LayerTree'
+import { locale, useMessages } from '@opencanvas/vue/i18n'
+import type { LayerNode } from '@opencanvas/vue/primitives/LayerTree'
 
 import {
   showsLayerIssueMark,

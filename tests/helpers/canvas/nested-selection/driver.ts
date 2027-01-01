@@ -12,7 +12,7 @@ export function nestedSelectionDriver(page: () => Page) {
         '/tests/helpers/canvas/nested-selection/scene.ts'
       ).build('createNestedSelectionScene')
       await showView(page(), { zoom: 1, panX: 0, panY: 0 })
-      await page().evaluate((id) => window.openPencil?.getStore?.().select([id]), ids.rectangle)
+      await page().evaluate((id) => window.openCanvas?.getStore?.().select([id]), ids.rectangle)
     }
   }
 }

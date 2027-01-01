@@ -1,6 +1,6 @@
 import { partition } from 'es-toolkit'
 
-import { figArchiveMetaJSON, type FigUnreadVariable } from '@open-pencil/fig'
+import { figArchiveMetaJSON, type FigUnreadVariable } from '@opencanvas/fig'
 import {
   applyVariableModes,
   buildComponentPropIndex,
@@ -14,21 +14,21 @@ import {
   makeCanvasNodeChange,
   makeDocumentNodeChange,
   savedPropertyCopyIds
-} from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { PluginDataEntry, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+} from '@opencanvas/fig/node-change'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@opencanvas/kiwi/fig/guid'
+import type { PluginDataEntry, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   mapTransitionVariables,
   readBehaviour,
   renameBehaviourProperties,
   withBehaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { hasMotion } from '@open-pencil/scene-graph/motion'
-import { orderKeyBetween, siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/behaviours'
+import { hasMotion } from '@opencanvas/scene-graph/motion'
+import { orderKeyBetween, siblingOrderKeys } from '@opencanvas/scene-graph/order-keys'
+import type { GUID } from '@opencanvas/scene-graph/primitives'
+import { ownsSlotContent } from '@opencanvas/scene-graph/slots'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { CANVAS_BG_COLOR } from '#core/constants'
 import { getPageColor } from '#core/figma-api/page-backgrounds'

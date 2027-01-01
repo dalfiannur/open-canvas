@@ -1,9 +1,9 @@
-import type { Editor } from '@open-pencil/core'
-import type { VariableCollection } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { randomHex } from '@open-pencil/std/random'
+import type { Editor } from '@opencanvas/core'
+import type { VariableCollection } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { randomHex } from '@opencanvas/std/random'
 
-import { useOpenPencilBindingProvider } from '#vue/controls/binding-provider/open-pencil'
+import { useOpenCanvasBindingProvider } from '#vue/controls/binding-provider/opencanvas'
 import type { BindingTarget } from '#vue/controls/binding-provider/types'
 
 import { prepareModeEdit } from './mode-edit'
@@ -60,7 +60,7 @@ function resolveColor(editor: Editor, id: string, target?: BindingTarget) {
 }
 
 export function useColorBindingProvider() {
-  return useOpenPencilBindingProvider<Color>({
+  return useOpenCanvasBindingProvider<Color>({
     types: ['COLOR'],
     resolve: resolveColor,
     prepareEdit: (editor, id, target) =>

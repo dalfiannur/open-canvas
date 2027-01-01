@@ -1,7 +1,7 @@
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { ShapedText, ShapedTextGlyph } from '@open-pencil/fig/node-change'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { textVerticalOffset } from '@open-pencil/scene-graph/text'
+import type { CanvasKit, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import type { ShapedText, ShapedTextGlyph } from '@opencanvas/fig/node-change'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { textVerticalOffset } from '@opencanvas/scene-graph/text'
 
 import { buildParagraph } from '#core/canvas/text'
 import { laidOutGlyphs, type LaidOutGlyph } from '#core/canvas/text/placed'

@@ -1,6 +1,6 @@
-import type { Canvas, Path } from '@open-pencil/canvaskit'
-import { readEffectiveFigmaRawField } from '@open-pencil/fig'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas, Path } from '@opencanvas/canvaskit'
+import { readEffectiveFigmaRawField } from '@opencanvas/fig'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   hasLayoutGridAlignment,
   layoutGridAlignment,
@@ -9,8 +9,8 @@ import {
   layoutGridPattern,
   layoutGuideLines,
   layoutGuideSections
-} from '@open-pencil/scene-graph/layout'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/layout'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import type { SkiaRenderer } from './renderer/skia'
 

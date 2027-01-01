@@ -1,13 +1,13 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createShaderEffect,
   createShaderPaint,
   withShaderPaints,
   type ShaderComponent
-} from '@open-pencil/scene-graph/shaders'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/shaders'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { shaderHandles, withShaderHandleAt, type ShaderHandle } from '#core/editor/handles/shader'
 import type { ShaderEdit } from '#core/editor/types'

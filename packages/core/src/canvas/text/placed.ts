@@ -1,14 +1,14 @@
 import { uniq } from 'es-toolkit/array'
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { Paragraph } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { styleRunAt, textLengthPixels } from '@open-pencil/scene-graph/text'
+import type { Paragraph } from '@opencanvas/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { styleRunAt, textLengthPixels } from '@opencanvas/scene-graph/text'
 import {
   resolveNodeTextDirection,
   resolveTextDirection
-} from '@open-pencil/scene-graph/text/direction'
-import { appendAll, maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/text/direction'
+import { appendAll, maxOf, minOf } from '@opencanvas/std/arrays'
 
 import type { CheckboxMarker, TextLayout, TextLayoutMarker } from '#core/canvas/text/layout'
 import type { ParagraphNode } from '#core/canvas/text/paragraph/inputs'

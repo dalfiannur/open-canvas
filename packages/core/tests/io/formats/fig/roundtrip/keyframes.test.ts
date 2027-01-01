@@ -5,21 +5,21 @@ import { recordsOf } from '#core-tests/helpers/fig/patch'
 import { maxBy } from 'es-toolkit'
 import { deflateSync, inflateSync } from 'fflate'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@opencanvas/core/clipboard'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
 import {
   getSchemaBytes,
   initCodec,
   type Effect,
   type VariableDataEntry
-} from '@open-pencil/kiwi/fig/codec'
-import { decodeBinarySchema, encodeBinarySchema } from '@open-pencil/kiwi/schema-runtime'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/kiwi/fig/codec'
+import { decodeBinarySchema, encodeBinarySchema } from '@opencanvas/kiwi/schema-runtime'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import type { KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 beforeAll(initCodec)
 

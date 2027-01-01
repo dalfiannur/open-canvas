@@ -10,7 +10,7 @@ import {
   readPackageManifest,
   resolveWorkspaceRoot,
   runCommand
-} from '@open-pencil/package-artifacts-tools'
+} from '@opencanvas/package-artifacts-tools'
 
 import { assertInjectedChunks, listSourceMaps, POSTHOG_RELEASE_NAME } from './bundle.ts'
 

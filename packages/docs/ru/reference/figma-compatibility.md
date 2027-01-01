@@ -1,6 +1,6 @@
 # Совместимость с Figma
 
-Сравнение возможностей Figma Design с текущим состоянием OpenPencil.
+Сравнение возможностей Figma Design с текущим состоянием Open Canvas.
 
 ::: tip Статус
 ✅ Поддерживается полностью · 🟡 Поддерживается частично · 🔲 Пока не реализовано
@@ -218,7 +218,7 @@
 | Фрагменты кода | 🟡 | Design JSX, HTML, Vue и React с CSS или Tailwind и значениями из токенов; нет Swift, Kotlin и Compose |
 | Tailwind CSS v4 | ✅ | HTML с классами из вкладки «Код», CLI или программного API |
 | Figma for VS Code | 🔲 | Нет интеграции с редактором кода |
-| Сервер MCP | ✅ | `@open-pencil/mcp`, stdio и HTTP; 125 основных инструментов, а также инструменты документов, истории и настроек |
+| Сервер MCP | ✅ | `@opencanvas/mcp`, stdio и HTTP; 125 основных инструментов, а также инструменты документов, истории и настроек |
 | CLI | ✅ | 24 команды, среди них `info`, `tree`, `find`, `query`, `node`, `pages`, `variables`, `tokens`, `fonts`, `lint`, `analyze`, `export`, `import`, `convert`, `diff`, `eval` и `tool` |
 
 ## Figma Draw

@@ -7,7 +7,7 @@ import {
   locale,
   type Locale,
   type TranslatedLocale
-} from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/i18n'
 
 export const notificationMessageDefaults = {
   chatInitializationFailed: params('Could not initialize chat: {error}'),

@@ -1,14 +1,14 @@
 import { elementPath } from '#dom-css/behaviours/states/layers'
 import type { StateElement } from '#dom-css/behaviours/states/types'
 
-import { es, jsx } from '@open-pencil/emit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { findLayerByPath } from '@open-pencil/scene-graph/behaviours'
+import { es, jsx } from '@opencanvas/emit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { findLayerByPath } from '@opencanvas/scene-graph/behaviours'
 import {
   shaderOfPaint,
   type ShaderComponent,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import { isPositioned } from '../position'
 import type { ComponentElement, ComponentNode } from './model'

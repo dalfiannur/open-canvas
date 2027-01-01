@@ -1,6 +1,6 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { SceneGraph, SceneNode, Variable, VariableCollection } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode, Variable, VariableCollection } from '@opencanvas/scene-graph'
 
 import { settingsSnapshot, type SettingsSnapshot } from '#core/kiwi/fig/session/archive/changes'
 

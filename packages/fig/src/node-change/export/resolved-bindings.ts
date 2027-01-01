@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   createStyleBindingLookup,
   resolvedEffectBindings,
@@ -6,7 +6,7 @@ import {
   resolvedRunBindings,
   resolvedValueBindings,
   type TextStyleLookup
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 /**
  * Figma draws the value a bound field stores until something makes it resolve the binding

@@ -10,9 +10,9 @@ import {
 } from '#oxlint-plugin/rules/typescript'
 import { definePlugin } from '@oxlint/plugins'
 
-/** OpenPencil's types and assertions rules, named `@open-pencil/types/<rule>`. Every rule is off until a configuration turns it on. */
+/** Open Canvas's types and assertions rules, named `@opencanvas/types/<rule>`. Every rule is off until a configuration turns it on. */
 export default definePlugin({
-  meta: { name: '@open-pencil/types' },
+  meta: { name: '@opencanvas/types' },
   rules: {
     'no-broad-double-cast': noBroadDoubleCast,
     'no-broad-unknown-assertions': noBroadUnknownTypeAssertions,

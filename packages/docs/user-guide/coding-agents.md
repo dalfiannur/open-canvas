@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Coding Agents
-description: Use Claude Code, Codex, Cursor, or another coding agent you already have as the AI in the OpenPencil desktop app.
+description: Use Claude Code, Codex, Cursor, or another coding agent you already have as the AI in the Open Canvas desktop app.
 ---
 
 # Coding Agents
 
-The desktop app can use a coding agent you already have as its AI: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursor](#cursor), [Grok Build](#grok-build), [omp](#omp), or [Pi](#pi). The agent runs on your computer with your own subscription, and OpenPencil gives it the tools to work on the canvas.
+The desktop app can use a coding agent you already have as its AI: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursor](#cursor), [Grok Build](#grok-build), [omp](#omp), or [Pi](#pi). The agent runs on your computer with your own subscription, and Open Canvas gives it the tools to work on the canvas.
 
 Coding agents need the [desktop app](/download): the browser can't start programs on your computer.
 
@@ -19,7 +19,7 @@ Coding agents need the [desktop app](/download): the browser can't start program
 
 The MCP server that gives the agent the canvas tools is built into the app, so there's nothing else to install.
 
-**OpenPencil tools** shows whether the agent can reach the canvas tools. **Check again** looks again after you install something or sign in.
+**Open Canvas tools** shows whether the agent can reach the canvas tools. **Check again** looks again after you install something or sign in.
 
 If you already use the agent in a terminal, it can set itself up: click **Copy setup prompt** on its card and paste the prompt into the agent.
 
@@ -104,25 +104,25 @@ On Windows, use the PowerShell command on that page. Run `grok login` once to si
 
 ## omp
 
-omp needs no connector: OpenPencil runs `omp acp`. Install it from the [omp repository](https://github.com/can1357/oh-my-pi). Run `omp` once and use `/login` to sign in.
+omp needs no connector: Open Canvas runs `omp acp`. Install it from the [omp repository](https://github.com/can1357/oh-my-pi). Run `omp` once and use `/login` to sign in.
 
 ## Pi
 
-Pi runs through OpenPencil's companion program, which needs Node.js 22.15 or later, or Bun. Guided setup installs it with one click, or install it yourself:
+Pi runs through Open Canvas's companion program, which needs Node.js 22.15 or later, or Bun. Guided setup installs it with one click, or install it yourself:
 
 ```sh
-npm install -g @open-pencil/harness
+npm install -g @opencanvas/harness
 ```
 
-Pi uses the providers you signed in to in Pi, so there's no key to paste. Run `pi`, sign in with `/login`, and pick a default model with `/model`. To use another model in OpenPencil, type it as `provider/model` in Pi's settings in OpenPencil. With an [AI Gateway](https://vercel.com/ai-gateway) key, Pi uses the gateway instead.
+Pi uses the providers you signed in to in Pi, so there's no key to paste. Run `pi`, sign in with `/login`, and pick a default model with `/model`. To use another model in Open Canvas, type it as `provider/model` in Pi's settings in Open Canvas. With an [AI Gateway](https://vercel.com/ai-gateway) key, Pi uses the gateway instead.
 
-Pi can't read images. After Pi or OpenPencil restarts, a conversation goes on in a new Pi session.
+Pi can't read images. After Pi or Open Canvas restarts, a conversation goes on in a new Pi session.
 
 ## Troubleshooting
 
-- **Not found after installing.** Apps started from the Dock or Start menu don't see every folder your terminal does. OpenPencil looks in the usual folders for npm, Bun, Volta, mise, and Homebrew. If yours is elsewhere, add it to your login shell's `PATH` and restart OpenPencil.
+- **Not found after installing.** Apps started from the Dock or Start menu don't see every folder your terminal does. Open Canvas looks in the usual folders for npm, Bun, Volta, mise, and Homebrew. If yours is elsewhere, add it to your login shell's `PATH` and restart Open Canvas.
 - **Update needed.** Pi's companion doesn't match the app's version. Click the update button, or run the command guided setup shows, then **Check again**.
-- **The agent can't reach OpenPencil's tools** or can't edit the canvas. Check that the MCP server is running in **Settings → MCP**. Codex skips OpenPencil's server when its own `config.toml` has a server named `open-pencil`: remove that entry.
+- **The agent can't reach Open Canvas's tools** or can't edit the canvas. Check that the MCP server is running in **Settings → MCP**. Codex skips Open Canvas's server when its own `config.toml` has a server named `opencanvas`: remove that entry.
 - **The agent asks you to sign in.** Click **Sign in** in guided setup, or sign in with the agent's own command, then send your message again.
 
-The agent works in a folder of its own in OpenPencil's app data, so it doesn't pick up project settings from your home folder. It still uses its own settings, such as the MCP servers and rules in `~/.codex` or `~/.claude`.
+The agent works in a folder of its own in Open Canvas's app data, so it doesn't pick up project settings from your home folder. It still uses its own settings, such as the MCP servers and rules in `~/.codex` or `~/.claude`.

@@ -3,11 +3,11 @@ import { expect, test } from 'bun:test'
 import type { KiwiNodeChange } from '#fig/node-change/export/context'
 import { applyVariableModes, claimedVariableModes } from '#fig/node-change/export/variable-modes'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 import {
   setInstanceOverride,
   variableModeOverrideField
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances/overrides'
 
 const SIZES = '1:3'
 const COMPACT = '1:10'

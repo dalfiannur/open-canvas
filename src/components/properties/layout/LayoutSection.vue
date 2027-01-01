@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { LAYOUT_CONTAINER_TYPES } from '@open-pencil/vue/controls/selection-layout'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { LayoutControlsRoot } from '@open-pencil/vue/primitives/LayoutControls'
+import { isGeneratedFrame } from '@opencanvas/scene-graph/generated'
+import { LAYOUT_CONTAINER_TYPES } from '@opencanvas/vue/controls/selection-layout'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { LayoutControlsRoot } from '@opencanvas/vue/primitives/LayoutControls'
 
 import ClipContentControl from '@/components/properties/layout/ClipContentControl.vue'
 import FlexControls from '@/components/properties/layout/flex/FlexControls.vue'

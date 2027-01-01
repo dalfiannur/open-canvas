@@ -1,8 +1,8 @@
 import { expect, spyOn, test } from 'bun:test'
 
-import { exportFigFile, populateFigPage } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportFigFile, populateFigPage } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { parseFigFileInWorker, parseFigFileViaWorker } from '#core/io/formats/fig/read'
 import { releaseFigPopulationWorker } from '#core/kiwi/fig/population/client'

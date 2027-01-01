@@ -1,22 +1,22 @@
-import type { Canvas, EmbindEnumEntity, Paint, Path } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas, EmbindEnumEntity, Paint, Path } from '@opencanvas/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   nodeCornerRadii,
   nodeHasRadius,
   nodeHasSmoothCorners
-} from '@open-pencil/scene-graph/corners'
+} from '@opencanvas/scene-graph/corners'
 import {
   arcOutline,
   replayOutline,
   sweepsWholeEllipse,
   traceSmoothRect
-} from '@open-pencil/scene-graph/paths'
-import { polygonOutline, type PolygonOutlineCommand } from '@open-pencil/scene-graph/polygon'
+} from '@opencanvas/scene-graph/paths'
+import { polygonOutline, type PolygonOutlineCommand } from '@opencanvas/scene-graph/polygon'
 import {
   SHAPE_WITH_TEXT_LINE_GAP,
   shapeWithTextCutsFill,
   shapeWithTextGeometry
-} from '@open-pencil/scene-graph/shape-with-text'
+} from '@opencanvas/scene-graph/shape-with-text'
 
 import { vectorNetworkToPath, geometryBlobToPath } from '#core/vector'
 

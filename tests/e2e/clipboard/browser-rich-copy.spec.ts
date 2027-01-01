@@ -42,7 +42,7 @@ test('browser menu copy writes rich and plain Open Canvas clipboard formats', as
   expect(clipboard.plainText).not.toBe('')
 
   const before = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return store.graph.getChildren(store.state.currentPageId).length
   })
@@ -51,7 +51,7 @@ test('browser menu copy writes rich and plain Open Canvas clipboard formats', as
   await expect
     .poll(() =>
       editor.page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         return store.graph.getChildren(store.state.currentPageId).length
       })

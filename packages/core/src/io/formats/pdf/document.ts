@@ -1,6 +1,6 @@
 import { groupBy } from 'es-toolkit'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { populateFigPage } from '#core/io/formats/fig'

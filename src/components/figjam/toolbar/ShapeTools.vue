@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useShapeWithText } from '@open-pencil/vue/controls/shape-with-text'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useShapeWithText } from '@opencanvas/vue/controls/shape-with-text'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useFigJamColorCSS } from '@/components/figjam/color'
 import FigJamPalette from '@/components/figjam/FigJamPalette.vue'

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import type { ColorProfile } from '@open-pencil/scene-graph'
-import type { FigCompression } from '@open-pencil/scene-graph/fig-compression'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import type { ColorProfile } from '@opencanvas/scene-graph'
+import type { FigCompression } from '@opencanvas/scene-graph/fig-compression'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'

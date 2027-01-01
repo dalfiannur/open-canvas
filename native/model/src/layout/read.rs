@@ -1,6 +1,6 @@
 //! The layout settings of a record, as Figma's own fields have them.
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     ConstraintType, GUID, GUIDGridTrackSizeMap, GUIDPositionMap, GridChildAlign,
     GridTrackSizingType, NodeChange, NodeType, StackAlign, StackCounterAlign,
     StackCounterAlignContent, StackJustify, StackMode, StackPositioning, StackSize, StackWrap,
@@ -65,7 +65,7 @@ pub(crate) fn stack_of(fields: &NodeChange) -> Option<Box<Stack>> {
     let strokes = (fields.borders_take_space() == Some(true)
         && matches!(
             fields.stroke_align(),
-            Some(open_pencil_fig::model::StrokeAlign::Inside)
+            Some(opencanvas_fig::model::StrokeAlign::Inside)
         ))
     .then(|| {
         #[expect(clippy::cast_possible_truncation, reason = "stroke weights are small")]
@@ -167,7 +167,7 @@ fn constraint_of(constraint: Option<&ConstraintType>) -> Constraint {
 }
 
 pub(crate) fn place_of(fields: &NodeChange) -> Place {
-    let limit = |size: Option<&open_pencil_fig::model::OptionalVector>, least: f64| {
+    let limit = |size: Option<&opencanvas_fig::model::OptionalVector>, least: f64| {
         let value = size.and_then(|size| size.value.as_ref());
         [value.map(|v| v.x), value.map(|v| v.y)]
             .map(|side| side.filter(|side| side.is_finite() && *side >= least))

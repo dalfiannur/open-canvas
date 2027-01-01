@@ -1,10 +1,10 @@
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, toolFailure } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS, toolFailure } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 export { ALL_TOOLS }
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 export interface ToolResult {
   id?: string
   name?: string

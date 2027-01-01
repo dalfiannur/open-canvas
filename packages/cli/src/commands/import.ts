@@ -5,15 +5,15 @@ import { pathToFileURL } from 'node:url'
 import { defineCommand } from 'citty'
 import * as v from 'valibot'
 
-import { createHeadlessIconMatcher } from '@open-pencil/core/icons/match'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
+import { createHeadlessIconMatcher } from '@opencanvas/core/icons/match'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
 import {
   readHTMLDocument,
   type ReadHTMLMode,
   type ReadHTMLResult
-} from '@open-pencil/core/io/formats/html/import'
-import { fetchRemoteFile, type RemoteFileKind } from '@open-pencil/core/io/remote'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@opencanvas/core/io/formats/html/import'
+import { fetchRemoteFile, type RemoteFileKind } from '@opencanvas/core/io/remote'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { requireFile } from '#cli/app/client'
 import { fmtList, ok, printError } from '#cli/format'

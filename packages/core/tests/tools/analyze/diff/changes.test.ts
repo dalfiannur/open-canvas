@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor, graphFromPageSnapshot } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, graphFromPageSnapshot } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { graphOf } from '#core/figma-api/graph'
 

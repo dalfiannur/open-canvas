@@ -6,9 +6,9 @@ import { computed } from 'vue'
 import Search from '~icons/lucide/search'
 import X from '~icons/lucide/x'
 
-import { isInputElement } from '@open-pencil/vue/editor/keyboard'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { CommandPaletteRoot } from '@open-pencil/vue/primitives/CommandPalette'
+import { isInputElement } from '@opencanvas/vue/editor/keyboard'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { CommandPaletteRoot } from '@opencanvas/vue/primitives/CommandPalette'
 
 import { usePagePaletteGroup } from '@/app/editor/pages/palette'
 import { useAppMenu } from '@/app/shell/menu/app-menu'

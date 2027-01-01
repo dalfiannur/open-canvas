@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { AnalyzeSpacingResult } from '@open-pencil/core/tools'
+import type { AnalyzeSpacingResult } from '@opencanvas/core/tools'
 
 import { pageOptions } from '#cli/app/target'
 import { bold, kv, fmtHistogram, fmtSummary } from '#cli/format'

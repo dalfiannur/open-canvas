@@ -1,8 +1,8 @@
 import { iconToSVG, type IconifyIcon } from '@iconify/utils'
 
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import type { Rect, Size } from '@open-pencil/scene-graph/primitives'
+import type { VectorNetwork } from '@opencanvas/scene-graph'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import type { Rect, Size } from '@opencanvas/scene-graph/primitives'
 
 import { extractSVGContent, isSVGPathShown, type SVGContent } from '#core/icons/svg'
 import { vectorizeSVGContent } from '#core/vector/vectorize/svg/to-vectors'

@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
 
-import { FigmaAPI, type FigmaInstanceNode } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { applyComponentPropertyValue } from '@open-pencil/scene-graph/components'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI, type FigmaInstanceNode } from '@opencanvas/core/figma-api'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { applyComponentPropertyValue } from '@opencanvas/scene-graph/components'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function dialogWithCaption() {
   const graph = new SceneGraph()

@@ -1,4 +1,4 @@
-import type { AutomationDocumentSummary } from '@open-pencil/core/tools'
+import type { AutomationDocumentSummary } from '@opencanvas/core/tools'
 
 import { rpc } from '#cli/app/client'
 import { printError } from '#cli/format'
@@ -66,7 +66,7 @@ export function pageOptions(fallback: string) {
     },
     'page-id': {
       type: 'string',
-      description: `Page ID, as \`openpencil pages\` lists it (default: ${fallback})`,
+      description: `Page ID, as \`opencanvas pages\` lists it (default: ${fallback})`,
       required: false
     }
   } as const

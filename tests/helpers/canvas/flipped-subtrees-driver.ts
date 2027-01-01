@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { fromUint8Array } from 'js-base64'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
 
@@ -13,7 +13,7 @@ export interface TiledSubmission {
 export function flippedSubtreesDriver(page: () => Page) {
   async function settle() {
     await page().evaluate(async () => {
-      const hooks = window.openPencil?.test?.navigation
+      const hooks = window.openCanvas?.test?.navigation
       if (!hooks) throw new Error('Navigation hooks unavailable')
       await hooks.waitForSettlement()
     })
@@ -60,8 +60,8 @@ export function flippedSubtreesDriver(page: () => Page) {
 
     async show(): Promise<void> {
       await page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
-        const hooks = window.openPencil?.test?.navigation
+        const store = window.openCanvas?.getStore?.()
+        const hooks = window.openCanvas?.test?.navigation
         if (!store || !hooks) throw new Error('Editor unavailable')
         hooks.startRecording('tiled-flipped-subtrees')
         store.setZoomAroundPoint(1, 0, 0)
@@ -127,7 +127,7 @@ export function flippedSubtreesDriver(page: () => Page) {
       await settle()
       const pixels = await crop()
       const submission = await page().evaluate((): TiledSubmission => {
-        const hooks = window.openPencil?.test?.navigation
+        const hooks = window.openCanvas?.test?.navigation
         if (!hooks) throw new Error('Navigation hooks unavailable')
         const recording = hooks.stopRecording()
         const presented = recording.trace
@@ -144,7 +144,7 @@ export function flippedSubtreesDriver(page: () => Page) {
 
     async direct() {
       const probe = await page().evaluateHandle(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Editor unavailable')
         const renderer = store.canvasRenderers.find((r) => r.tracksSceneSettlement)
         if (!renderer) throw new Error('Scene renderer unavailable')

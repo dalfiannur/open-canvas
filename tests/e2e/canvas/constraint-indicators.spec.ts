@@ -1,4 +1,4 @@
-import type { ConstraintType } from '@open-pencil/scene-graph'
+import type { ConstraintType } from '@opencanvas/scene-graph'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 import { constraintIndicatorDriver } from '#tests/helpers/canvas/constraint-indicators/driver'

@@ -1,7 +1,7 @@
-import { IS_BROWSER } from '@open-pencil/core/constants'
-import { minOf } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
-import { BACKOFF, backoffDelay } from '@open-pencil/std/timing'
+import { IS_BROWSER } from '@opencanvas/core/constants'
+import { minOf } from '@opencanvas/std/arrays'
+import { errorMessage } from '@opencanvas/std/errors'
+import { BACKOFF, backoffDelay } from '@opencanvas/std/timing'
 
 import {
   describeDiagnosticError,

@@ -5,7 +5,7 @@ import { expect } from '#tests/e2e/fixtures'
 /** Setup: add pages by name without visiting them. */
 export function addPages(page: Page, names: string[]): Promise<void> {
   return page.evaluate((pageNames) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     for (const name of pageNames) store.graph.addPage(name)
     store.requestRender()
@@ -15,14 +15,14 @@ export function addPages(page: Page, names: string[]): Promise<void> {
 /** Probe: the name of the page on screen. */
 export function currentPageName(page: Page): Promise<string | undefined> {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     return store?.graph.getNode(store.state.currentPageId)?.name
   })
 }
 
 /** Probe: the identity of the page being shown. */
 export function currentPageId(page: Page): Promise<string | undefined> {
-  return page.evaluate(() => window.openPencil?.getStore?.().state.currentPageId)
+  return page.evaluate(() => window.openCanvas?.getStore?.().state.currentPageId)
 }
 
 /** Driver: open a page from the Pages panel, as a user would. */

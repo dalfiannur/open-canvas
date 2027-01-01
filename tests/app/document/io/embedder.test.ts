@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { ref } from 'vue'
 
-import { connectOpenPencil } from '@open-pencil/embed'
-import { createDeferred } from '@open-pencil/std/async'
-import { FakeWindow, pair, settle } from '@open-pencil/test-support/embed/windows'
+import { connectOpenCanvas } from '@opencanvas/embed'
+import { createDeferred } from '@opencanvas/std/async'
+import { FakeWindow, pair, settle } from '@opencanvas/test-support/embed/windows'
 
 import { startEmbedderBridge, type EmbeddedDocument } from '@/app/document/io/embedder'
 import type { DocumentKeeper } from '@/app/document/io/types'
@@ -21,7 +21,7 @@ async function harness({
   const appWindow = new FakeWindow(APP)
   const { toPage, toFrame } = pair(pageWindow, appWindow)
   const kept: File[] = []
-  const connecting = connectOpenPencil(
+  const connecting = connectOpenCanvas(
     { contentWindow: toFrame, src: `${APP}/?embedder=${PAGE}` },
     {
       listener: pageWindow,

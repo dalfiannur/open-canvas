@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { createDesignJSXRenderer } from '#design-jsx/index'
 
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { SceneGraph, type ColorProfile } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 const renderer = createDesignJSXRenderer<never>({
   icon: () => Promise.resolve(null),

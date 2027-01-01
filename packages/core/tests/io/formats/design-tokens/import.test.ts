@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
+import { SceneGraph, type ColorProfile } from '@opencanvas/scene-graph'
 
 import {
   defaultTokenImportOptions,
   importTokensIntoGraph,
-  OPENPENCIL_EXTENSION,
+  OPENCANVAS_EXTENSION,
   planTokenImport,
   readDesignTokens,
   type DesignTokenSourceFile
@@ -386,7 +386,7 @@ describe('applying an import', () => {
           accent: {
             $type: 'color',
             $value: '#ff0000',
-            $extensions: { [OPENPENCIL_EXTENSION]: { hiddenFromPublishing: false } }
+            $extensions: { [OPENCANVAS_EXTENSION]: { hiddenFromPublishing: false } }
           }
         }
       })

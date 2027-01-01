@@ -2,12 +2,12 @@ import { expect, test } from 'bun:test'
 
 import { populationPort } from '#core-tests/helpers/fig/population-worker'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { compareCodeUnits } from '@open-pencil/std/strings'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { compareCodeUnits } from '@opencanvas/std/strings'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { parseFigFileViaWorker } from '#core/io/formats/fig/read'
 import { deserializeSceneGraph, serializeSceneGraph } from '#core/kiwi/fig/parse/transfer'

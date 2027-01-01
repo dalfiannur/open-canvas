@@ -2,7 +2,7 @@ import { invoke } from '@tauri-apps/api/core'
 import { lstat, remove, rename, writeFile as tauriWrite } from '@tauri-apps/plugin-fs'
 import * as v from 'valibot'
 
-import { createMutex } from '@open-pencil/std/async'
+import { createMutex } from '@opencanvas/std/async'
 
 import { describeDiagnosticError, recordDocumentFailure } from '@/app/diagnostics'
 import type { DocumentKeeper } from '@/app/document/io/types'

@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { FigUnreadVariable } from '@open-pencil/fig'
+import type { FigUnreadVariable } from '@opencanvas/fig'
 import {
   claimNewGuid,
   collectionPluginDataNodeChange,
@@ -12,18 +12,18 @@ import {
   variableAlias,
   variableMetadataNodeChange,
   safeColor
-} from '@open-pencil/fig/node-change'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange, VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
+} from '@opencanvas/fig/node-change'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange, VariableDataEntry } from '@opencanvas/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@opencanvas/kiwi/fig/guid'
 import type {
   SceneGraph,
   SceneNode,
   VariableFormulaNode,
   VariableCollectionMode,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { fractionalPosition, orderKeyBetween } from '@open-pencil/scene-graph/order-keys'
+} from '@opencanvas/scene-graph'
+import { fractionalPosition, orderKeyBetween } from '@opencanvas/scene-graph/order-keys'
 import {
   everyVariableIdOf,
   modesDefaultFirst,
@@ -35,7 +35,7 @@ import {
   inferFormulaType,
   variableFormulaSchema,
   variableColorExpressionSchema
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 /**
  * Identity allocation shared by the two writers. The document exporter and the clipboard

@@ -2,9 +2,9 @@ import { afterEach, describe, expect, jest, spyOn, test } from 'bun:test'
 
 import { nextTick, toRaw, watch } from 'vue'
 
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
+import { fontManager } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
 
 import { createEditorStore } from '@/app/editor/session'
 import { appPreferences, parseAppPreferences } from '@/app/settings/preferences/store'

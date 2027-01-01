@@ -2,7 +2,7 @@
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/vue-table'
 import { computed, h } from 'vue'
 
-import type { CampaignPlacement } from '@open-pencil/feedback/contract'
+import type { CampaignPlacement } from '@opencanvas/feedback/contract'
 
 import { formatCount, formatShare } from '@/app/metrics/format'
 import AppDataTable from '@/components/ui/table/AppDataTable.vue'

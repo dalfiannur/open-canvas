@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, ref } from 'vue'
 
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { errorMessage, isAbortError } from '@opencanvas/std/errors'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { ChatReference } from '@/app/ai/chat/references/link'
 import { openReference, resolveReference } from '@/app/ai/chat/references/resolve'

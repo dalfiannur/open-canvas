@@ -1,8 +1,8 @@
 import { invoke } from '@tauri-apps/api/core'
 import * as v from 'valibot'
 
-import type { DesignViewport } from '@open-pencil/dom-css'
-import { randomHex } from '@open-pencil/std/random'
+import type { DesignViewport } from '@opencanvas/dom-css'
+import { randomHex } from '@opencanvas/std/random'
 
 import settleSource from '@/app/document/io/url/render/scripts/settle.ts?script'
 import snapshotSource from '@/app/document/io/url/render/scripts/snapshot.ts?script'
@@ -17,7 +17,7 @@ export type RenderedWebPage = v.InferOutput<typeof renderedPageSchema>
  * export, which the bundle leaves on the global the inline-script build names.
  */
 function answering(source: string): string {
-  return `${source}\n;openPencilInlineScript`
+  return `${source}\n;openCanvasInlineScript`
 }
 
 /** The scripts the desktop app runs in a page it renders, as the webview runs them. */

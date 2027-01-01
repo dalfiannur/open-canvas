@@ -1,5 +1,5 @@
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import { scaledOutline, type OutlineCommand } from './font/glyphs'
 import { KEYCAP_FRAME } from './font/keycap'

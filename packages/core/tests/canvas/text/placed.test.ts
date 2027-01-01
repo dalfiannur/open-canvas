@@ -1,10 +1,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { TextLayout } from '#core/canvas/text/layout'
 import { laidOutGlyphs } from '#core/canvas/text/placed'

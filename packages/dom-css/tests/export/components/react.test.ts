@@ -45,7 +45,7 @@ import {
 } from '#dom-css-tests/export/components/tsx'
 import { createElement } from 'react'
 
-import { cssRules, fileText } from '@open-pencil/test-support/dom-css'
+import { cssRules, fileText } from '@opencanvas/test-support/dom-css'
 
 afterAll(removeApp)
 

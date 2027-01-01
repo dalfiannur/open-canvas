@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
 import {
   createSlide,
   createSlideRow,
@@ -8,8 +8,8 @@ import {
   slideDropAt,
   slideRows,
   slideSettings
-} from '@open-pencil/scene-graph/slides'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/slides'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { canvasRootId, createEditor } from '#core/editor'
 import { resolvePasteTarget, sourcePasteTarget } from '#core/editor/clipboard/paste/target'

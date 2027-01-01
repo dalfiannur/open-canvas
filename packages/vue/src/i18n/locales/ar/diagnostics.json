@@ -77,7 +77,7 @@
   "sharingUsageStatsDescription": "الميزات وتنسيقات الملفات المستخدمة، تحت معرّف عشوائي لا يدل على أي شخص. متوقفة ما لم توافق.",
   "sharingDetails": "ما الذي يُرسَل",
   "sharingUnofficialBuild": "لا يرسل هذا الإصدار أي شيء. ترسل إصدارات Open Canvas الرسمية فقط الإشارات أو إحصاءات الاستخدام.",
-  "sharingDisabledByEnvironment": "أوقفه OPENPENCIL_TELEMETRY أو DO_NOT_TRACK في بيئتك.",
+  "sharingDisabledByEnvironment": "أوقفه OPENCANVAS_TELEMETRY أو DO_NOT_TRACK في بيئتك.",
   "sharingQuestionTitle": "هل تساعد في تحسين Open Canvas؟",
   "sharingQuestionDescription": "شارك إحصاءات استخدام مجهولة الهوية: مرات تشغيل التطبيق وتنسيقات الملفات والميزات المستخدمة. لا تشمل أبدًا تصاميمك أو أسماء ملفاتك أو طلباتك. فهي تُظهر لنا ما يجب بناؤه لاحقًا وأن Open Canvas مُستخدَم، مما يحافظ على تمويله.",
   "sharingQuestionDecline": "لا، شكرًا",

@@ -4,7 +4,7 @@
 
 use std::collections::HashSet;
 
-use open_pencil_fig::{
+use opencanvas_fig::{
     index::{RecordFlags, RecordId},
     model::NodeChange,
 };

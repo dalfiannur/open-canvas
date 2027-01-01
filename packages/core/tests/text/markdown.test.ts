@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { markdownText } from '@open-pencil/core/text'
-import type { CharacterStyleOverride } from '@open-pencil/scene-graph'
+import { markdownText } from '@opencanvas/core/text'
+import type { CharacterStyleOverride } from '@opencanvas/scene-graph'
 
 const BASE = { fontSize: 24, fontWeight: 500 }
 

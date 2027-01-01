@@ -1,8 +1,8 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { canCreateInstance } from '@open-pencil/scene-graph/instances'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { canCreateInstance } from '@opencanvas/scene-graph/instances'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { prepareSlotEdits } from '#core/editor/components/slots'
 import { recordEdit } from '#core/editor/history/edit'

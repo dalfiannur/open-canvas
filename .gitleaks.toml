@@ -1,4 +1,4 @@
-title = "OpenPencil Gitleaks configuration"
+title = "Open Canvas Gitleaks configuration"
 
 [extend]
 useDefault = true

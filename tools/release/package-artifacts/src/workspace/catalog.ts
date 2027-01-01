@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-import { maxOf } from '@open-pencil/std/arrays'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import { parseJSONObject } from '../json'
 import { parsePackageManifest } from '../manifest/read'

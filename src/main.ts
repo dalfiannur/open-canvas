@@ -5,6 +5,10 @@ import { reportBootFailure, runSupportGate } from '@/app/shell/support/gate'
 async function start(): Promise<void> {
   if (!(await runSupportGate())) return
   try {
+    const { moveRenamedStorage } = await import('@/app/storage/renamed/move')
+    await moveRenamedStorage().catch((error: unknown) => {
+      console.warn('[Storage] Could not move what was stored under the old name', error)
+    })
     const { boot } = await import('./boot')
     await boot()
   } catch (error) {

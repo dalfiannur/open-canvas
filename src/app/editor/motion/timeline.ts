@@ -1,6 +1,6 @@
 import { ref, type Ref } from 'vue'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

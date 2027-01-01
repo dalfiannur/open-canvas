@@ -1,7 +1,7 @@
 import { uniq, uniqBy } from 'es-toolkit/array'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { variantOptions } from '@open-pencil/scene-graph/components'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { variantOptions } from '@opencanvas/scene-graph/components'
 
 /** One component or component set in the browser's sidebar. */
 export interface ComponentTreeItem {

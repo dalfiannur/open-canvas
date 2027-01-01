@@ -1,8 +1,8 @@
 import { expect, spyOn, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createShaderPaint, withShaderPaints } from '@open-pencil/scene-graph/shaders'
+import { createEditor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createShaderPaint, withShaderPaints } from '@opencanvas/scene-graph/shaders'
 
 import { applyImportedDocument } from '@/app/document/io/imported-document'
 import { createEditorPreparationController } from '@/app/editor/preparation/controller'

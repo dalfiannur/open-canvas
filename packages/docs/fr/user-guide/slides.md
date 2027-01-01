@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Diapositives
-description: Créez une présentation dans OpenPencil, organisez ses diapositives, ajoutez des notes de l’orateur et des animations, présentez-la, et ouvrez ou exportez des fichiers Figma Slides.
+description: Créez une présentation dans Open Canvas, organisez ses diapositives, ajoutez des notes de l’orateur et des animations, présentez-la, et ouvrez ou exportez des fichiers Figma Slides.
 ---
 
 # Diapositives
 
-Une présentation est un document fait de diapositives, construit avec les mêmes calques, composants, variables et bibliothèques que vos designs. OpenPencil ouvre et enregistre les fichiers Figma Slides (`.deck`), et exporte les présentations en PDF et en PowerPoint.
+Une présentation est un document fait de diapositives, construit avec les mêmes calques, composants, variables et bibliothèques que vos designs. Open Canvas ouvre et enregistre les fichiers Figma Slides (`.deck`), et exporte les présentations en PDF et en PowerPoint.
 
 <GuideImage name="slides/grid" alt="Une présentation en Vue grille : la pellicule à gauche liste cinq diapositives réparties en deux sections, et le canevas les affiche en rangées" />
 

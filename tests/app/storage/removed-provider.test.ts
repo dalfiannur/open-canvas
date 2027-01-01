@@ -1,9 +1,9 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, expect, test } from 'bun:test'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { StorageDocument } from '@/app/integrations/storage'
 import { recentDocuments, rememberRecentStorageDocument } from '@/app/recent-files'
@@ -25,7 +25,7 @@ import { closeTab, getActiveStore, getTabsSnapshot, openStorageDocumentInNewTab 
 import { settle, useAutomationHandlerGlobals } from '#tests/helpers/automation/handlers'
 
 /** Where an older version kept documents, with a provider this build does not have. */
-const REMOVED = { providerId: 'openpencil-cloud', profileId: 'server' }
+const REMOVED = { providerId: 'opencanvas-cloud', profileId: 'server' }
 
 // Opening a document waits for the page's frames, which nothing draws here.
 useAutomationHandlerGlobals()

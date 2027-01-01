@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { createDocumentGraph, createEditor, type Editor } from '@open-pencil/core'
+import { createDocumentGraph, createEditor, type Editor } from '@opencanvas/core'
 
 import { findEnclosingDrawParent } from '#vue/shared/input/drop-target'
 

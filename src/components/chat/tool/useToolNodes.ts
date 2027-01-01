@@ -1,6 +1,6 @@
 import { computed, inject, ref } from 'vue'
 
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
+import { errorMessage, isAbortError } from '@opencanvas/std/errors'
 
 import { getActiveEditorStoreOrNull, useActiveEditorStoreRef } from '@/app/editor/active-store'
 import { focusNodesOnTheirPage } from '@/app/editor/selection/focus'

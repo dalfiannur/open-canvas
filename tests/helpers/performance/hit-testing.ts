@@ -4,7 +4,7 @@ import { readProbe } from './probe'
 
 export async function measureHitTesting(page: Page, run: () => Promise<void>) {
   const probe = await page.evaluateHandle(() => {
-    const graph = window.openPencil?.getStore?.().graph
+    const graph = window.openCanvas?.getStore?.().graph
     if (!graph) throw new Error('Open Canvas graph not initialized')
     const original = graph.hitTestSelectable
     let calls = 0

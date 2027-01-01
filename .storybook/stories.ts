@@ -1,7 +1,7 @@
 /**
  * What stories share: a model that follows its arg, and the parts of a story for a control drawn
- * off and on, as the checkbox and the switch are, which OpenPencil's own UI kit draws as a set
- * (`parameters.openpencil`, `tools/generate/kits`).
+ * off and on, as the checkbox and the switch are, which Open Canvas's own UI kit draws as a set
+ * (`parameters.opencanvas`, `tools/generate/kits`).
  */
 import { expect, userEvent, within } from 'storybook/test'
 import { ref, watch, type Ref } from 'vue'
@@ -27,7 +27,7 @@ export interface CheckedArgs {
  * `reka`.
  */
 export const checkedKitSet = (reka: string) => ({
-  openpencil: {
+  opencanvas: {
     variants: { checked: 'Checked' },
     states: true,
     behaviour: {

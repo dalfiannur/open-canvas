@@ -1,4 +1,4 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
+import type { CanvasKit } from '@opencanvas/canvaskit'
 import type {
   ColorProfile,
   DocumentKind,
@@ -8,13 +8,13 @@ import type {
   VectorNetwork,
   VectorSegment,
   VectorVertex
-} from '@open-pencil/scene-graph'
-import type { CanvasGuide } from '@open-pencil/scene-graph/guides'
-import type { Color, Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import type { LayerFrame } from '@open-pencil/scene-graph/slides'
-import type { SnapGuide } from '@open-pencil/scene-graph/snap'
-import type { HistoryChange } from '@open-pencil/scene-graph/undo'
+} from '@opencanvas/scene-graph'
+import type { CanvasGuide } from '@opencanvas/scene-graph/guides'
+import type { Color, Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import type { ShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
+import type { LayerFrame } from '@opencanvas/scene-graph/slides'
+import type { SnapGuide } from '@opencanvas/scene-graph/snap'
+import type { HistoryChange } from '@opencanvas/scene-graph/undo'
 
 import type { GuideOverlayState } from '#core/canvas/guides/types'
 import type { DesignIssueOverlay } from '#core/canvas/issues/types'

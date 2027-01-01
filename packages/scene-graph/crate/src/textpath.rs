@@ -3,8 +3,8 @@
 //! does (`packages/fig/src/node-change/convert.ts`, `path/text-layout.ts`). The TypeScript stays
 //! the reference, and `packages/fig/tests/crate/layers/` compares the two.
 
-use open_pencil_fig::Document;
-use open_pencil_fig::model::{NodeChange, NodeType};
+use opencanvas_fig::Document;
+use opencanvas_fig::model::{NodeChange, NodeType};
 use serde::Serialize;
 use serde_json::Value;
 

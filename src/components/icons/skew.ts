@@ -1,4 +1,4 @@
-import type { IsometricFace } from '@open-pencil/core/geometry'
+import type { IsometricFace } from '@opencanvas/core/geometry'
 
 import { maskIcon } from './mask'
 

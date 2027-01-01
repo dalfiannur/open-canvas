@@ -5,8 +5,8 @@ import {
   NO_HOST_RESTRICTIONS,
   resolveEditorProfile,
   TOOL_SHORTCUTS
-} from '@open-pencil/core'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+} from '@opencanvas/core'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 import {
   combineToolbarEntry,

@@ -1,7 +1,7 @@
 import { onTestFinished } from 'bun:test'
 
-import type { Canvas, CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { Canvas, CanvasKit, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { fontManager } from '#core/text/font/manager'

@@ -1,7 +1,7 @@
 import { ref, shallowRef } from 'vue'
 
-import type { ReportErrorSource, ReportException } from '@open-pencil/feedback/contract'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { ReportErrorSource, ReportException } from '@opencanvas/feedback/contract'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import type { ToastAction } from '@/app/shell/ui'
 import { FEEDBACK_ENABLED } from '@/app/telemetry/config'

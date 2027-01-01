@@ -9,11 +9,11 @@ import {
   VARIABLE_SCOPES,
   type ColorProfile,
   type SceneGraph
-} from '@open-pencil/scene-graph'
-import { colorToHex8, colorToProfileCSS } from '@open-pencil/scene-graph/color'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { joinSpecBlocks } from '@open-pencil/scene-graph/specs'
-import { tokenNumberInUnit } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { colorToHex8, colorToProfileCSS } from '@opencanvas/scene-graph/color'
+import { getSharedStyles } from '@opencanvas/scene-graph/shared-styles'
+import { joinSpecBlocks } from '@opencanvas/scene-graph/specs'
+import { tokenNumberInUnit } from '@opencanvas/scene-graph/variables'
 
 import { decodeColor, referencePath } from '#core/io/formats/design-tokens/decode'
 import {
@@ -24,7 +24,7 @@ import {
 } from '#core/io/formats/design-tokens/export'
 import { tokenTree } from '#core/io/formats/design-tokens/paths'
 import { documentTokens, type ReadToken } from '#core/io/formats/design-tokens/read'
-import { designTokenIssueMessage, OPENPENCIL_EXTENSION } from '#core/io/formats/design-tokens/types'
+import { designTokenIssueMessage, OPENCANVAS_EXTENSION } from '#core/io/formats/design-tokens/types'
 import { trimNumber } from '#core/io/formats/design-tokens/values'
 import { parseSpecBlocks, type ParsedSpecBlock } from '#core/specs/parse'
 import { codeText } from '#core/text/markdown/read'
@@ -81,7 +81,7 @@ interface Placed {
 
 /** Open Canvas's own fields of a token: the scopes and unit of the variable it came from. */
 function ownFields(token: ReadToken) {
-  const own = v.safeParse(ownFieldsSchema, token.extensions[OPENPENCIL_EXTENSION])
+  const own = v.safeParse(ownFieldsSchema, token.extensions[OPENCANVAS_EXTENSION])
   return own.success ? own.output : {}
 }
 
@@ -122,7 +122,7 @@ const ownTextSchema = v.object({
  * Figma does: `-2%` is `-0.02em`, which follows the size as the style does, where pixels would not.
  */
 function percentLetterSpacing(token: ReadToken | undefined): string | undefined {
-  const own = token && v.safeParse(ownTextSchema, token.extensions[OPENPENCIL_EXTENSION])
+  const own = token && v.safeParse(ownTextSchema, token.extensions[OPENCANVAS_EXTENSION])
   if (!own?.success) return undefined
   const { value, unit } = own.output.text.letterSpacing
   return unit === 'PERCENT' ? `${trimNumber(value / 100)}em` : undefined
@@ -191,7 +191,7 @@ function defaultModeTokens({ files, variables }: DesignTokenExport): ExportedTok
         variableId: undefined
       }))
     const extensions = isPlainObject(file.content.$extensions) ? file.content.$extensions : {}
-    const mode = v.safeParse(modeExtensionSchema, extensions[OPENPENCIL_EXTENSION])
+    const mode = v.safeParse(modeExtensionSchema, extensions[OPENCANVAS_EXTENSION])
     if (!mode.success || !mode.output.default) return []
     const collection = mode.output.collection
     return documentTokens(file.content).map((token) => ({

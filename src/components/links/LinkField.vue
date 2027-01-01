@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 
-import { linkFromInput } from '@open-pencil/core/text'
-import type { HyperlinkTarget } from '@open-pencil/scene-graph'
-import { useEditor } from '@open-pencil/vue'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { linkFromInput } from '@opencanvas/core/text'
+import type { HyperlinkTarget } from '@opencanvas/scene-graph'
+import { useEditor } from '@opencanvas/vue'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { textLinkRequests } from '@/app/editor/text-link'
 import IconButton from '@/components/ui/button/IconButton.vue'

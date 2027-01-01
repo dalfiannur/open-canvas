@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Editor } from '@open-pencil/core'
-import { provideEditor } from '@open-pencil/vue'
+import type { Editor } from '@opencanvas/core'
+import { provideEditor } from '@opencanvas/vue'
 
 import LibraryBrowserPropertyRows from './LibraryBrowserPropertyRows.vue'
 

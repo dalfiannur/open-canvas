@@ -1,12 +1,12 @@
 import * as v from 'valibot'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
 import {
-  OPEN_PENCIL_PLUGIN_DATA,
+  OPEN_CANVAS_PLUGIN_DATA,
   readPluginData,
   withPluginData
-} from '@open-pencil/scene-graph/plugin-data'
+} from '@opencanvas/scene-graph/plugin-data'
 
 import { ensureLibraryAssetKeys } from './asset-keys'
 import { createLibraryRevision } from './revision'
@@ -20,7 +20,7 @@ import { readSourceLibraryPublication, writeSourceLibraryPublication } from './s
 import type { ComponentLibraryRevision, PublishLibraryInput } from './types'
 import { LibraryRevisionIntegrityError, validateLibraryRevision } from './validation'
 
-const { publishedLibraryRevision } = OPEN_PENCIL_PLUGIN_DATA
+const { publishedLibraryRevision } = OPEN_CANVAS_PLUGIN_DATA
 
 /**
  * Keeps `revision` in the library's own document as the version it published, so the file is the

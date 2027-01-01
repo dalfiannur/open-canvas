@@ -8,7 +8,7 @@ import {
   GenerationRefusedError,
   setImageGenerator,
   type ImageGenerationRequest
-} from '@open-pencil/core/tools'
+} from '@opencanvas/core/tools'
 
 import { graphOf } from '#core/figma-api/graph'
 import { storeImage } from '#core/figma-api/images'

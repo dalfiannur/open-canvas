@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { renderNodesToPPTX } from '@open-pencil/core/io'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderNodesToPPTX } from '@opencanvas/core/io'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { makeGraph, makeSlideFrame, pageId, slideXML, stubRasterize, unzipPPTX } from './helpers'
 

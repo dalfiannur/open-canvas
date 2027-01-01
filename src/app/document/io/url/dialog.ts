@@ -1,8 +1,8 @@
 import { ref } from 'vue'
 
-import { parseWebAddress } from '@open-pencil/core/io/remote'
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { parseWebAddress } from '@opencanvas/core/io/remote'
+import { errorMessage, isAbortError } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { notificationMessages } from '@/app/i18n/notifications'
 import { appPreferences } from '@/app/settings/preferences/store'

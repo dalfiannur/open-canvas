@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { releaseTagSchema, releaseVersionSchema } from '#release/version'
 import * as v from 'valibot'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { releaseCommands } from '../native/commands.ts'
 import { commitSchema } from '../native/context.ts'
@@ -55,5 +55,5 @@ await appendFile(
 )
 
 console.log(
-  `OpenPencil Chromium ${config.version} from ${source}${tag ? `, for ${tag}` : ', build only'}`
+  `Open Canvas Chromium ${config.version} from ${source}${tag ? `, for ${tag}` : ', build only'}`
 )

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, watch } from 'vue'
 
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {

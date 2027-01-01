@@ -10,7 +10,7 @@ import type {
   SceneNode,
   StyleRun,
   TextParagraphStyle
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   dimension,
   parseCSSColor,
@@ -18,10 +18,10 @@ import {
   parseCSSLetterSpacing,
   parseCSSLineHeight,
   parseCSSNumber
-} from '@open-pencil/scene-graph/css'
-import { solidPaintColor } from '@open-pencil/scene-graph/paints'
-import { appendStyleRun } from '@open-pencil/scene-graph/text'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/css'
+import { solidPaintColor } from '@opencanvas/scene-graph/paints'
+import { appendStyleRun } from '@opencanvas/scene-graph/text'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { anyCSSColor, colorToFillFromCSS, mergedStyle, pickStyle } from '../css-values'
 import { CHARACTER_PROPERTIES, elementDisplay } from '../flow'

@@ -1,15 +1,10 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import {
-  generateId,
-  SceneGraph,
-  type SceneNode,
-  type VectorNetwork
-} from '@open-pencil/scene-graph'
-import { SHAPE_ADDRESS } from '@open-pencil/scene-graph/motion'
-import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
-import { internalCanvas } from '@open-pencil/scene-graph/shared-styles'
-import { remapStyleRunReferences } from '@open-pencil/scene-graph/text'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { generateId, SceneGraph, type SceneNode, type VectorNetwork } from '@opencanvas/scene-graph'
+import { SHAPE_ADDRESS } from '@opencanvas/scene-graph/motion'
+import { OPEN_CANVAS_PLUGIN_DATA } from '@opencanvas/scene-graph/plugin-data'
+import { internalCanvas } from '@opencanvas/scene-graph/shared-styles'
+import { remapStyleRunReferences } from '@opencanvas/scene-graph/text'
 
 import {
   reconcileLiveComponentEdits,
@@ -195,7 +190,7 @@ function createImportedGraph(
  * Figma always saves as `0:0`.
  */
 function documentRootId(document: NodeChange, recordIds: ReadonlySet<string>): string | undefined {
-  const saved = readNodeChangePluginData(document, OPEN_PENCIL_PLUGIN_DATA.documentId)
+  const saved = readNodeChangePluginData(document, OPEN_CANVAS_PLUGIN_DATA.documentId)
   if (saved && !recordIds.has(saved)) return saved
   return document.guid && guidToString(document.guid)
 }

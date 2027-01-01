@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { nextFrame } from '#core/editor/next-frame'
 import type { EditorContext } from '#core/editor/types'

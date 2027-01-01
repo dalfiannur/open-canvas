@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { getNodeEditCapability, resolveEditorProfile } from '@open-pencil/core'
-import { isGeneratedFrame, layerMoves, layerResizes } from '@open-pencil/scene-graph/generated'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { getNodeEditCapability, resolveEditorProfile } from '@opencanvas/core'
+import { isGeneratedFrame, layerMoves, layerResizes } from '@opencanvas/scene-graph/generated'
+import { readIcon } from '@opencanvas/scene-graph/icons'
+import { useEditorCommands } from '@opencanvas/vue/editor/commands'
+import { useSelectionState } from '@opencanvas/vue/editor/selection-state'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openVariablesDialog } from '@/app/editor/tokens/dialog'

@@ -1,11 +1,11 @@
 // A page that frames the browser app can hand it a document and keep it, through
-// `@open-pencil/embed`: it names its own origin with `?embedder=<origin>`, opens a file, hears when
+// `@opencanvas/embed`: it names its own origin with `?embedder=<origin>`, opens a file, hears when
 // the document's edits are unsaved, and keeps the file each time the document is saved, or asks
 // for it.
 import { watch } from 'vue'
 
-import { serveEmbedder, type EmbedListener, type EmbedPeer } from '@open-pencil/embed'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import { serveEmbedder, type EmbedListener, type EmbedPeer } from '@opencanvas/embed'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 import { documentFileName } from '@/app/document/io/names'
 import type { DocumentKeeper } from '@/app/document/io/types'

@@ -132,7 +132,7 @@ mod tests {
         let parse = |text: &str| serde_json::from_str::<Id>(text).unwrap();
         assert_eq!(parse("3"), parse("3"));
         assert_ne!(parse("3"), parse("\"3\""));
-        assert_eq!(parse("\"openpencil-1\"").as_str(), Some("openpencil-1"));
+        assert_eq!(parse("\"opencanvas-1\"").as_str(), Some("opencanvas-1"));
     }
 
     #[test]

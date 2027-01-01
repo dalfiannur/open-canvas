@@ -1,10 +1,10 @@
 import type { LayerMotion, MotionEase } from '#dom-css/types'
 import { camelCase } from 'es-toolkit/string'
 
-import type { Easing, SceneNode } from '@open-pencil/scene-graph'
-import { segmentSpring } from '@open-pencil/scene-graph/motion'
-import type { Keyframe, MotionTarget, MotionTimeline } from '@open-pencil/scene-graph/motion'
-import { easingBezier } from '@open-pencil/scene-graph/variables'
+import type { Easing, SceneNode } from '@opencanvas/scene-graph'
+import { segmentSpring } from '@opencanvas/scene-graph/motion'
+import type { Keyframe, MotionTarget, MotionTimeline } from '@opencanvas/scene-graph/motion'
+import { easingBezier } from '@opencanvas/scene-graph/variables'
 
 import { CSS_ANIMATION, trimContinuous } from './css'
 import { layerAnimationPlan, type AnimationStop, type AnimationTarget, type StyleOf } from './plan'

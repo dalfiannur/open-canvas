@@ -207,7 +207,7 @@ jobs:
       - uses: ./.github/actions/setup/workspace
         with:
           pr-run: ${{ needs.changes.outputs.pr-run }}
-          packages: '@open-pencil/core'
+          packages: '@opencanvas/core'
 
       - name: Validate generated brand assets
         run: bun run check:icons
@@ -408,11 +408,11 @@ jobs:
         working-directory: packages/scene-graph
         run: bun run check:rust
 
-      - name: Check the open-pencil crate's formatting and lints
-        run: cargo fmt -p open-pencil --check && cargo clippy -p open-pencil --all-targets -- -D warnings
+      - name: Check the opencanvas crate's formatting and lints
+        run: cargo fmt -p opencanvas --check && cargo clippy -p opencanvas --all-targets -- -D warnings
 
       - name: Check the crates published to crates.io package and build from their contents
-        run: cargo package -p open-pencil-fig -p open-pencil-scene-graph -p open-pencil
+        run: cargo package -p opencanvas-fig -p opencanvas-scene-graph -p opencanvas
 
       - name: Check the HTML engine's dependencies
         working-directory: packages/html-engine
@@ -485,7 +485,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends libvulkan1 mesa-vulkan-drivers
 
       - name: Check the document model's formatting, lints, and tests
-        run: cargo fmt -p open-pencil-native-model --check && cargo clippy -p open-pencil-native-model --all-targets -- -D warnings && cargo test -p open-pencil-native-model
+        run: cargo fmt -p opencanvas-native-model --check && cargo clippy -p opencanvas-native-model --all-targets -- -D warnings && cargo test -p opencanvas-native-model
 
       - name: Check the window's formatting, lints, tests, and build
         working-directory: native/rune
@@ -523,7 +523,7 @@ jobs:
           # Quick shards read only the small fixtures; ci-heavy.yml pulls the large .fig corpora.
           lfs-include: tests/fixtures/gold-preview.fig,tests/fixtures/circle-text.fig,tests/fixtures/slots.fig,tests/fixtures/variable-override-precedence.fig,tests/fixtures/fonts/*
           # Core is a shared test dependency.
-          packages: '@open-pencil/core'
+          packages: '@opencanvas/core'
 
       - name: Run ${{ matrix.group }} unit tests
         run: bun tools/dev/unit-tests/src/run.ts "${{ matrix.group }}"
@@ -543,7 +543,7 @@ jobs:
 
       # The Worker reads a reported document's thumbnail with it; Bun runs its source, tsc reads its types.
       - name: Build the .fig reader the Worker uses
-        run: bun --filter @open-pencil/fig build
+        run: bun --filter @opencanvas/fig build
 
       - name: Typecheck and test the feedback Worker against a local D1
         run: bun run test:feedback

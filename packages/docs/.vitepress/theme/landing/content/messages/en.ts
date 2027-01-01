@@ -13,7 +13,7 @@ export const en: LandingMessages = {
     figma: {
       title: 'Open what you already have',
       detail:
-        'OpenPencil reads .fig files directly: pages, components, instances, variables, and auto layout arrive as editable layers, and you can save back to .fig. Sketch files open too, with their symbols and shared styles. Paste SVG or open HTML and CSS, and they become layers too, laid out as a browser lays them out.',
+        'Open Canvas reads .fig files directly: pages, components, instances, variables, and auto layout arrive as editable layers, and you can save back to .fig. Sketch files open too, with their symbols and shared styles. Paste SVG or open HTML and CSS, and they become layers too, laid out as a browser lays them out.',
       hint: 'This is the app’s own tour, a real .fig file. Open a chapter in the layers and click around.'
     },
     design: {
@@ -55,7 +55,7 @@ export const en: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil checks the design as you work: contrast, text too small to read, default names, hidden and empty layers, stray groups. Problems are marked on the canvas, many come with a fix you apply in one click, and the same rules run in the CLI and for agents.',
+        'Open Canvas checks the design as you work: contrast, text too small to read, default names, hidden and empty layers, stray groups. Problems are marked on the canvas, many come with a fix you apply in one click, and the same rules run in the CLI and for agents.',
       hint: 'Click a marker on the canvas, or apply a fix from the list.'
     },
     ai: {
@@ -79,13 +79,13 @@ export const en: LandingMessages = {
     script: {
       title: 'Script everything',
       detail:
-        'The openpencil CLI works on a file with no app running, or drives the app you have open. Inspect a document, query it with XPath, lint it, export it, or run Figma plugin code against it with eval. The MCP server gives agents the same reach over stdio or HTTP.',
+        'The opencanvas CLI works on a file with no app running, or drives the app you have open. Inspect a document, query it with XPath, lint it, export it, or run Figma plugin code against it with eval. The MCP server gives agents the same reach over stdio or HTTP.',
       hint: 'Run a command and watch the canvas.'
     },
     sdk: {
       title: 'Build it into your own product',
       detail:
-        'OpenPencil is a toolkit as much as an app: a framework-neutral engine, a headless Vue SDK, and separate packages for the scene graph and file formats. Embed a canvas in your product, render and check designs in CI, or build a different editor on the same engine. Every canvas on this page is that SDK running inside a documentation site.',
+        'Open Canvas is a toolkit as much as an app: a framework-neutral engine, a headless Vue SDK, and separate packages for the scene graph and file formats. Embed a canvas in your product, render and check designs in CI, or build a different editor on the same engine. Every canvas on this page is that SDK running inside a documentation site.',
       hint: 'The code beside the canvas is all it takes to mount one.'
     }
   },
@@ -212,7 +212,7 @@ export const en: LandingMessages = {
       {
         question: 'Do I need an API key or AI credits?',
         answer:
-          'Not if you already pay for an agent. Claude Code, Codex, Cursor, and other MCP clients drive OpenPencil on the subscription you have, and OpenPencil meters nothing. The built-in chat takes your own key from any provider.',
+          'Not if you already pay for an agent. Claude Code, Codex, Cursor, and other MCP clients drive Open Canvas on the subscription you have, and Open Canvas meters nothing. The built-in chat takes your own key from any provider.',
         more: 'Models and providers'
       },
       {
@@ -248,7 +248,7 @@ export const en: LandingMessages = {
   },
   closing: {
     title: 'Take your designs with you.',
-    download: 'Download OpenPencil',
+    download: 'Download Open Canvas',
     docs: 'Read the docs'
   },
   clipboard: {
@@ -285,7 +285,7 @@ export const en: LandingMessages = {
     }
   },
   download: {
-    title: 'Download OpenPencil',
+    title: 'Download Open Canvas',
     lede: 'The desktop app for macOS, Windows, and Linux. Free and open source, with nothing to sign up for.',
     version: 'Version {version}, released {date}',
     forPlatform: 'Download for {platform}',
@@ -314,11 +314,6 @@ export const en: LandingMessages = {
       'The list of downloads could not be loaded. Every file is on the releases page on GitHub.',
     others: {
       title: 'Other ways to get it',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'The signed macOS app from the official cask. Homebrew reviews each update, so it can arrive a little later than here.'
-      },
       cli: {
         title: 'Command line',
         detail: 'Inspect, export, lint, and script .fig files without opening the app.'

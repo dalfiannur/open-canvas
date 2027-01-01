@@ -3,8 +3,8 @@
 
 use std::collections::BTreeSet;
 
-use open_pencil_native_model::props::BindField;
-use open_pencil_native_model::{
+use opencanvas_native_model::props::BindField;
+use opencanvas_native_model::{
     document::Layer,
     history::Property,
     styles::StyleSlot,

@@ -126,7 +126,7 @@ El botón de copiar encima de la hoja de estilos copia todas las colecciones com
 
 ## Importar y exportar design tokens
 
-Las variables y los estilos pasan entre OpenPencil, Figma y el código como [design tokens](https://www.designtokens.org/).
+Las variables y los estilos pasan entre Open Canvas, Figma y el código como [design tokens](https://www.designtokens.org/).
 
 - **Exportar:** en el menú de copiar de la hoja de estilos, elige **Exportar como design tokens**. Obtienes un zip con un archivo por cada modo, que Figma importa como un modo, y los estilos de texto y de efecto.
 - **Importar:** haz clic en **Importar design tokens** en la parte superior de la ventana y elige archivos de tokens o un zip. Funcionan los archivos de Figma y de Tokens Studio, y también un [DESIGN.md](https://github.com/google-labs-code/design.md), cuyos colores, radios, espaciados, tipografía y movimiento forman una colección con el nombre de su sistema de diseño, con la tipografía como estilos de texto.

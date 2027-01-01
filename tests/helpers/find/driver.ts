@@ -28,7 +28,7 @@ export function findDriver(page: () => Page) {
     /** Closes Find and empties it: a document keeps its search, and these specs share one. */
     reset() {
       return page().evaluate(() => {
-        const search = window.openPencil?.getStore?.()?.find
+        const search = window.openCanvas?.getStore?.()?.find
         if (!search) return
         search.close()
         search.replacing.value = false
@@ -37,11 +37,11 @@ export function findDriver(page: () => Page) {
     },
 
     clearSelection() {
-      return page().evaluate(() => window.openPencil?.getStore?.().clearSelection())
+      return page().evaluate(() => window.openCanvas?.getStore?.().clearSelection())
     },
 
     selectedIds() {
-      return page().evaluate(() => [...(window.openPencil?.getStore?.().state.selectedIds ?? [])])
+      return page().evaluate(() => [...(window.openCanvas?.getStore?.().state.selectedIds ?? [])])
     }
   }
 }

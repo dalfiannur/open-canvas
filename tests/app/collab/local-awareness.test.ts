@@ -3,8 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import { Awareness } from 'y-protocols/awareness'
 import { Doc } from 'yjs'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { isRecord } from '@open-pencil/std/records'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { isRecord } from '@opencanvas/std/records'
 
 import { publishLocalAgents } from '@/app/collab/local-awareness'
 import { createEditorStore } from '@/app/editor/session'

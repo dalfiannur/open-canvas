@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { counterAxisSpacingOf, primaryAxisSpacingOf } from '@open-pencil/scene-graph/layout'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { counterAxisSpacingOf, primaryAxisSpacingOf } from '@opencanvas/scene-graph/layout'
 
 export function primaryAxisGap(node: SceneNode): number {
   return Math.max(0, primaryAxisSpacingOf(node))

@@ -1,10 +1,10 @@
 import { afterAll, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { LayerFrame } from '@open-pencil/scene-graph/slides'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { LayerFrame } from '@opencanvas/scene-graph/slides'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { renderFromEditorState } from '#core/canvas/renderer/pipeline'
 import { BLACK } from '#core/constants'

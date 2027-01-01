@@ -1,7 +1,7 @@
-// eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+// eslint-disable-next-line @opencanvas/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
 import { generate, parse, walk, type CssNode as CSSNode } from 'css-tree'
 
-import { parseCSSFontFamily, splitCSSValue } from '@open-pencil/scene-graph/css'
+import { parseCSSFontFamily, splitCSSValue } from '@opencanvas/scene-graph/css'
 
 /** A stylesheet's `@font-face` rule: the face it declares and the files it loads from. */
 export interface CSSFontFaceRule {

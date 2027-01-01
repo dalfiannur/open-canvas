@@ -48,7 +48,7 @@ test('a dropped SVG draws its colours', async () => {
   await expect
     .poll(() =>
       editor.page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         return store?.graph.getChildren(store.state.currentPageId).length ?? 0
       })
     )

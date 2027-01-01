@@ -1,6 +1,6 @@
 //! Typing text on the canvas: how it starts and ends, and what the keys do meanwhile.
 
-use open_pencil_native_model::create::NewLayer;
+use opencanvas_native_model::create::NewLayer;
 use rune::WheelEvent;
 
 use super::*;

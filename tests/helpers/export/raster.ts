@@ -2,14 +2,14 @@ import { readFileSync } from 'node:fs'
 
 import type { Page } from '@playwright/test'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { withOffscreenRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { fontManager } from '@open-pencil/core/text'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { svgDataURL } from '@open-pencil/scene-graph/images'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import { withOffscreenRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { renderNodesToImage } from '@opencanvas/core/io/formats/raster'
+import { fontManager } from '@opencanvas/core/text'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { svgDataURL } from '@opencanvas/scene-graph/images'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { expect } from '#tests/e2e/fixtures'
 

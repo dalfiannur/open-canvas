@@ -9,10 +9,10 @@ import {
   type ControlRole,
   type DesignElement,
   type DesignNode
-} from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { layerPath } from '@open-pencil/scene-graph/behaviours'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { layerPath } from '@opencanvas/scene-graph/behaviours'
+import { shaderOfPaint } from '@opencanvas/scene-graph/shaders'
 
 import { wrapRole } from './controls'
 import IslandShader from './IslandShader.vue'

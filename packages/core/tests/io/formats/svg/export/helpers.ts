@@ -1,7 +1,7 @@
-import { renderNodesToSVG, type SVGExportOptions } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type Fill, type Stroke } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { firstPageId } from '@open-pencil/test-support/scene'
+import { renderNodesToSVG, type SVGExportOptions } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph, type Fill, type Stroke } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { firstPageId } from '@opencanvas/test-support/scene'
 
 export function exportSVG(graph: SceneGraph, nodeIds: string[], xmlDecl = false): string | null {
   return renderNodesToSVG(graph, firstPageId(graph), nodeIds, { xmlDeclaration: xmlDecl })

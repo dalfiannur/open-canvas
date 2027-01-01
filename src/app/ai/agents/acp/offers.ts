@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 import { shallowRef } from 'vue'
 
-import type { ACPAgentDef, ACPAgentID } from '@open-pencil/core/constants'
-import { DAY_MS } from '@open-pencil/std/timing'
+import type { ACPAgentDef, ACPAgentID } from '@opencanvas/core/constants'
+import { DAY_MS } from '@opencanvas/std/timing'
 
 import { readCacheJSON, writeCacheJSON } from '@/app/cache'
 

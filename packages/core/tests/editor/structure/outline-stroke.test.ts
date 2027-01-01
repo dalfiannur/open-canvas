@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { fontManager } from '@open-pencil/core/text'
-import { vectorNetworkToPath } from '@open-pencil/core/vector'
-import type { Effect, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { createEditor } from '@opencanvas/core'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { fontManager } from '@opencanvas/core/text'
+import { vectorNetworkToPath } from '@opencanvas/core/vector'
+import type { Effect, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 // Figma's Outline stroke (⇧⌘O), measured live: each stroked layer becomes its fill, "<name>", under
 // "<name> (Stroke)", painted with the stroke where it is drawn; both keep the layer's turn,

@@ -1,10 +1,10 @@
 import { omit } from 'es-toolkit/object'
 
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import { SHADER_EFFECT_INPUT } from '@open-pencil/scene-graph/shaders'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import type { Size } from '@opencanvas/scene-graph/primitives'
+import { SHADER_EFFECT_INPUT } from '@opencanvas/scene-graph/shaders'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { createCanvasKitRasterCodec } from '#core/io/formats/raster/pixels'

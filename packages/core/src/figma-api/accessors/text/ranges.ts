@@ -10,7 +10,7 @@ import type {
   TextCase,
   TextDecoration,
   TextDecorationStyle
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 
 import {
   assertProxyEditable,

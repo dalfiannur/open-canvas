@@ -1,4 +1,4 @@
-import type { CanvasKit, Canvas, Font } from '@open-pencil/canvaskit'
+import type { CanvasKit, Canvas, Font } from '@opencanvas/canvaskit'
 
 import { createCaptureSession, createFrameCapture } from './capture-session'
 import type { CaptureSession } from './capture-session'
@@ -145,7 +145,7 @@ export class RenderProfiler {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `openpencil-frame-${Date.now()}.speedscope.json`
+    a.download = `opencanvas-frame-${Date.now()}.speedscope.json`
     a.click()
     URL.revokeObjectURL(url)
   }

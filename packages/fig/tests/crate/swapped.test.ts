@@ -42,8 +42,8 @@ import {
 } from '#fig-tests/helpers/swapped-layer'
 import { interpretInstance } from '#fig/instance-overrides/interpret'
 
-import type { NodeChange, VariableAliasValue } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange, VariableAliasValue } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const PUBLISHED_VARIABLES = [60, 61, 62]
 

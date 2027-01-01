@@ -1,8 +1,8 @@
 import type { BaseNode } from '@figma/plugin-typings/plugin-api-standalone'
 import * as v from 'valibot'
 
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { ZOOM_MAX, ZOOM_MIN } from '#core/constants'
 import type { FigmaNodeProxy } from '#core/figma-api/proxy'

@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { MAX_SPEC_SOURCE_LENGTH } from '@open-pencil/scene-graph/specs'
+import { MAX_SPEC_SOURCE_LENGTH } from '@opencanvas/scene-graph/specs'
 
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
 import { defineTool, layoutLength, layoutPosition, toolFailure } from '#core/tools/schema'
 
 const markdownSchema = v.pipe(
@@ -46,7 +46,7 @@ export const createSpec = defineTool({
   }),
   execute: async (figma, { markdown, design_system: designSystem, ...options }) => {
     try {
-      const spec = await new OpenPencilAPI(figma).createSpec(markdown, { ...options, designSystem })
+      const spec = await new OpenCanvasAPI(figma).createSpec(markdown, { ...options, designSystem })
       return { id: spec.id }
     } catch (error) {
       return toolFailure(error)
@@ -62,7 +62,7 @@ export const getSpec = defineTool({
   input: v.strictObject({ id: specIdSchema }),
   execute: async (figma, { id }) => {
     try {
-      return { markdown: await new OpenPencilAPI(figma).getSpecMarkdown(id) }
+      return { markdown: await new OpenCanvasAPI(figma).getSpecMarkdown(id) }
     } catch (error) {
       return toolFailure(error)
     }
@@ -78,7 +78,7 @@ export const setSpec = defineTool({
   input: v.strictObject({ id: specIdSchema, markdown: markdownSchema }),
   execute: async (figma, { id, markdown }) => {
     try {
-      await new OpenPencilAPI(figma).setSpecMarkdown(id, markdown)
+      await new OpenCanvasAPI(figma).setSpecMarkdown(id, markdown)
       return { ok: true }
     } catch (error) {
       return toolFailure(error)
@@ -99,7 +99,7 @@ export const editSpec = defineTool({
   }),
   execute: async (figma, { id, old_string, new_string }) => {
     try {
-      const markdown = await new OpenPencilAPI(figma).editSpecMarkdown(id, old_string, new_string)
+      const markdown = await new OpenCanvasAPI(figma).editSpecMarkdown(id, old_string, new_string)
       return { markdown }
     } catch (error) {
       return toolFailure(error)

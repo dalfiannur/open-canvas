@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { openPencilArchitecturePlugin } from '../src/steiger-rules/index'
+import { openCanvasArchitecturePlugin } from '../src/steiger-rules/index'
 
-const rule = openPencilArchitecturePlugin.ruleDefinitions.find(
-  (candidate) => candidate.name === 'open-pencil/prefer-domain-folders-over-filename-prefixes'
+const rule = openCanvasArchitecturePlugin.ruleDefinitions.find(
+  (candidate) => candidate.name === 'opencanvas/prefer-domain-folders-over-filename-prefixes'
 )
 
 /** Entries ending in `/` are folders; the rest are files. */

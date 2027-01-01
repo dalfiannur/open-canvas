@@ -1,8 +1,8 @@
 import { computed } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { listBindingsAfterEdit } from '@open-pencil/scene-graph/variables'
-import { regionFillsDiffer } from '@open-pencil/scene-graph/vector-network'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { listBindingsAfterEdit } from '@opencanvas/scene-graph/variables'
+import { regionFillsDiffer } from '@opencanvas/scene-graph/vector-network'
 
 import { isNodeArrayMixed } from '#vue/controls/node-props/helpers'
 import { useNodeProps } from '#vue/controls/node-props/use'

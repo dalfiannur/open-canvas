@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import type { NodeChange, VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { CubicBezier, Easing } from '@open-pencil/scene-graph'
+import type { NodeChange, VariableDataEntry } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { CubicBezier, Easing } from '@opencanvas/scene-graph'
 import {
   DEFAULT_MOTION_TIMELINE,
   defaultKeyframeEasing,
@@ -12,8 +12,8 @@ import {
   type KeyframeTrack,
   type KeyframeValue,
   type MotionTimeline
-} from '@open-pencil/scene-graph/motion'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/motion'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { float32Decimal } from '../basics'
 import { modeledEffectIndexes } from '../paint'

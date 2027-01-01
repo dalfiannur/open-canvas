@@ -3,9 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import type { CallToolResult, Tool as MCPTool } from '@modelcontextprotocol/client'
 import type { ModelMessage, ToolSet } from 'ai'
 
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
-import { isRecord } from '@open-pencil/std/records'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createDeferred, type Deferred } from '@opencanvas/std/async'
+import { isRecord } from '@opencanvas/std/records'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   createMCPToolSource,

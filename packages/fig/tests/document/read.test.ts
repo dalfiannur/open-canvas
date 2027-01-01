@@ -7,9 +7,9 @@ import { createDocumentReader } from '#fig/document/read'
 import { indexRecords } from '#fig/instance-overrides/source-index'
 import { savedStyleReference } from '#fig/node-change/style/detached'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('reads pages independently through one index with cross-page component expansion', () => {
   const changes: NodeChange[] = [
@@ -87,7 +87,7 @@ test('reads pages independently through one index with cross-page component expa
   expect(() => reader.readPage('1:4')).toThrow('Unknown page')
 })
 
-// OpenPencil 0.16 saved NaN stroke weights from some `.pen` files; one NaN box hides every layer of
+// Open Canvas 0.16 saved NaN stroke weights from some `.pen` files; one NaN box hides every layer of
 // its page from the renderer's spatial index. Figma's own NaN and Infinity values mean something.
 test('reads a saved NaN or Infinity as a missing value, except where Figma saves one', async () => {
   const records: NodeChange[] = [

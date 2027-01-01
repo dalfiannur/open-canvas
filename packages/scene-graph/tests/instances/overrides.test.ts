@@ -12,7 +12,7 @@ import {
   overriddenBindingField,
   serializeInstanceOverrideState,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances/overrides'
 
 describe('instance override state', () => {
   test('stores self and descendant values structurally', () => {

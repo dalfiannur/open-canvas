@@ -1,6 +1,6 @@
 import { expectDefined } from '#test-support/assert'
 
-import { fontManager } from '@open-pencil/core/text'
+import { fontManager } from '@opencanvas/core/text'
 
 /**
  * Registers the app's bundled variable Inter as `family`, its upright file and its italic one, as

@@ -1,18 +1,18 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { materializeDocument, parseFigBuffer } from '@open-pencil/fig'
-import { symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { createEditor } from '@opencanvas/core'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { materializeDocument, parseFigBuffer } from '@opencanvas/fig'
+import { symbolOverridesOf } from '@opencanvas/fig/instance-overrides'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 import {
   floatVariableAlias,
   multipliedVariable
-} from '@open-pencil/test-support/fig/variable-expressions'
+} from '@opencanvas/test-support/fig/variable-expressions'
 
 const COLLECTION = 3
 const VARIABLE = 4

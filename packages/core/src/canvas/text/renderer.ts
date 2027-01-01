@@ -1,5 +1,5 @@
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { ColorProfile, SceneNode } from '@open-pencil/scene-graph'
+import type { CanvasKit, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import type { ColorProfile, SceneNode } from '@opencanvas/scene-graph'
 
 import type { FontResolutionSettled } from '#core/text/resolver'
 

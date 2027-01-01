@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { useId } from 'vue'
 
-import { settingsTheme } from '@open-pencil/theme'
+import { settingsTheme } from '@opencanvas/theme'
 
 import SettingsResetButton from './SettingsResetButton.vue'
 

@@ -1,15 +1,12 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import {
-  createCanvasKitRasterCodec,
-  headlessRenderNodes
-} from '@open-pencil/core/io/formats/raster'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color, Rect } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { createCanvasKitRasterCodec, headlessRenderNodes } from '@opencanvas/core/io/formats/raster'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Color, Rect } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 type VisualDiff = {
   error?: string

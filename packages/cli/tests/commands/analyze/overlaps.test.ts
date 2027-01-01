@@ -6,10 +6,10 @@ import { join } from 'node:path'
 import { requireBuiltWorkspacePackages } from '#cli-tests/helpers/paths'
 import { runCLI } from '#cli-tests/helpers/run'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { heavy } from '@open-pencil/test-support/heavy'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { heavy } from '@opencanvas/test-support/heavy'
+import { repoPath } from '@opencanvas/test-support/paths'
 requireBuiltWorkspacePackages()
 
 setDefaultTimeout(30_000)

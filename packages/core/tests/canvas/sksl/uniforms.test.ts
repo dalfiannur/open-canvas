@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 
 import { compileProgram, defineShader, type Float2, packUniforms } from '#core/canvas/sksl'
 

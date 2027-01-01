@@ -1,14 +1,14 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { materializeDocument, parseFigBuffer } from '@open-pencil/fig'
-import { symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { readFixture } from '@open-pencil/test-support/fig/fixtures'
-import { nestedLayoutScaleFixtureSchema } from '@open-pencil/test-support/fig/schema'
+import { createEditor } from '@opencanvas/core'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { materializeDocument, parseFigBuffer } from '@opencanvas/fig'
+import { symbolOverridesOf } from '@opencanvas/fig/instance-overrides'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { hasInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { readFixture } from '@opencanvas/test-support/fig/fixtures'
+import { nestedLayoutScaleFixtureSchema } from '@opencanvas/test-support/fig/schema'
 
 const fixture = readFixture('nested-layout-scale.json', nestedLayoutScaleFixtureSchema)
 

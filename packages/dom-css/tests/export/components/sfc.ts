@@ -8,14 +8,14 @@ import { createSSRApp, h, type Component } from 'vue'
 import { compileScript, parse } from 'vue/compiler-sfc'
 import { renderToString } from 'vue/server-renderer'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import { linkedApp } from './app'
 
 /** The packages generated code imports, linked so it resolves them as an app would. */
 const APP_PACKAGES = ['vue', 'reka-ui', '@iconify/vue', 'storybook', 'shaders', 'tailwind-variants']
 
-const app = linkedApp('open-pencil-vue-', APP_PACKAGES)
+const app = linkedApp('opencanvas-vue-', APP_PACKAGES)
 
 /** Removes the app the generated components are written into; once a test file is done with it. */
 export const removeApp = () => app.remove()

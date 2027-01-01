@@ -1,8 +1,8 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { getWorldHandles } from '@open-pencil/scene-graph/coordinate'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { getWorldHandles } from '@opencanvas/scene-graph/coordinate'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import {
   commitRotationDrag,

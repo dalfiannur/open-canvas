@@ -1,7 +1,7 @@
 import { guid } from '#test-support/fig/guid'
 import { childOf, pageRecords } from '#test-support/fig/page'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 export function absoluteConstraintRecords(): NodeChange[] {
   return [

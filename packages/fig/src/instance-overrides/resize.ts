@@ -1,6 +1,6 @@
-import type { Matrix, Vector } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { constrainedChildRect, type ConstrainedRect } from '@open-pencil/scene-graph/resize'
+import type { Matrix, Vector } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { constrainedChildRect, type ConstrainedRect } from '@opencanvas/scene-graph/resize'
 
 import { mapConstraint, recordAspectRatio } from '../node-change/convert'
 import type { InstanceOccurrence } from './occurrence/types'

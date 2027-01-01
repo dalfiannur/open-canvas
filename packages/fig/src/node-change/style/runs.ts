@@ -1,15 +1,15 @@
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, isUnsetGuid } from '@open-pencil/kiwi/fig/guid'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString, isUnsetGuid } from '@opencanvas/kiwi/fig/guid'
 import type {
   CharacterStyleOverride,
   HyperlinkTarget,
   StyleRun,
   TextCase
-} from '@open-pencil/scene-graph'
-import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
+} from '@opencanvas/scene-graph'
+import { OPEN_CANVAS_PLUGIN_DATA } from '@opencanvas/scene-graph/plugin-data'
 
 import { convertFontFeatures } from '../font/features'
 import { savedFace } from '../font/style'
@@ -70,7 +70,7 @@ function applyRangeReferences(
   }
   const boundVariables = {
     // Bindings Figma has no field for, which Open Canvas keeps on the text's own record.
-    ...readNodeChangePluginData(text, OPEN_PENCIL_PLUGIN_DATA.textRunBindings)?.[
+    ...readNodeChangePluginData(text, OPEN_CANVAS_PLUGIN_DATA.textRunBindings)?.[
       String(override.styleID)
     ],
     ...textRunVariableBindings(override),

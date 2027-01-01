@@ -1,20 +1,20 @@
 import { bench, group, run } from 'mitata'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
+import { computeAllLayouts } from '@opencanvas/core/layout'
 import {
   createSpecNode,
   parseSpecBlocks,
   readSpecMarkdown,
   renderSpecMarkdown
-} from '@open-pencil/core/specs'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/specs'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 /** A long spec: sections of headings, marked prose, lists, a checklist, quotes, and code. */
 function specMarkdown(sections: number): string {
   const body = Array.from({ length: sections }, (_, section) =>
     [
       `## Section ${section + 1}`,
-      'Body text with **bold**, *italic*, `code`, and a [link](https://openpencil.dev).',
+      'Body text with **bold**, *italic*, `code`, and a [link](https://example.com).',
       '- First point\n- Second point\n  - Nested point',
       '- [ ] Open task\n- [x] Done task',
       '> A quoted note.',

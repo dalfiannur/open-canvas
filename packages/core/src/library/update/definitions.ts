@@ -1,10 +1,10 @@
 import { countBy, groupBy } from 'es-toolkit/array'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { instanceSwapPropertyIds, resolvedReferences } from '@open-pencil/scene-graph/transfer'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { cloneNodeProps } from '@opencanvas/scene-graph/copy'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
+import { instanceSwapPropertyIds, resolvedReferences } from '@opencanvas/scene-graph/transfer'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { componentSyncOrder } from '#core/editor/components/sync'
 import { bindLibraryRevision } from '#core/library/held'

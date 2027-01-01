@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type ConstraintType } from '@open-pencil/scene-graph'
+import { SceneGraph, type ConstraintType } from '@opencanvas/scene-graph'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges,
   constrainedChildRect,
   scaledGeometryChanges
-} from '@open-pencil/scene-graph/resize'
+} from '@opencanvas/scene-graph/resize'
 
 // Live Figma, 2026-10-10: a locked 100×50 rectangle at 50,50 in a 200×200 frame.
 const child = { x: 50, y: 50, width: 100, height: 50 }

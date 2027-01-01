@@ -1,14 +1,14 @@
 import { uniqBy } from 'es-toolkit'
 
-import type { DesignDocument } from '@open-pencil/dom-css'
-import type { HTMLEngine } from '@open-pencil/html-engine'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { DesignDocument } from '@opencanvas/dom-css'
+import type { HTMLEngine } from '@opencanvas/html-engine'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   CSS_GENERIC_FONT_FAMILIES,
   cssFontFamilyName,
   parseCSSFontFamilies
-} from '@open-pencil/scene-graph/css'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/css'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { DEFAULT_FONT_FAMILY } from '#core/constants'
 import { fontManager } from '#core/text/font/manager'

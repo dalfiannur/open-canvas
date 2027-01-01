@@ -51,7 +51,7 @@ async function watchScripts(page: Page): Promise<{ ran: string[]; images: string
   return { ran, images }
 }
 
-test.describe('@open-pencil/dom-css browser runtime with untrusted markup', () => {
+test.describe('@opencanvas/dom-css browser runtime with untrusted markup', () => {
   test('lays imported HTML out without running its scripts', async ({ page }) => {
     const { ran, images } = await watchScripts(page)
 

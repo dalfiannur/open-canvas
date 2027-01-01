@@ -1,5 +1,5 @@
-import type { AutomationTurn } from '@open-pencil/collab/automation'
-import { createMutex, type Mutex } from '@open-pencil/std/async'
+import type { AutomationTurn } from '@opencanvas/collab/automation'
+import { createMutex, type Mutex } from '@opencanvas/std/async'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

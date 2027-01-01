@@ -12,8 +12,8 @@ import {
   type VariableScope,
   type VariableType,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import { everyVariableIdOf, updateTokenExpression } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { everyVariableIdOf, updateTokenExpression } from '@opencanvas/scene-graph/variables'
 
 import { reconcileVariableLayouts } from '#core/layout/variables'
 

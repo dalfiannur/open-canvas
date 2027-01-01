@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import { sceneNodeToJSX, type JSXExportOptions } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { sceneNodeToJSX, type JSXExportOptions } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { graphOf } from '#core/figma-api/graph'
 import { readSpecMarkdown } from '#core/specs'
@@ -76,7 +76,7 @@ export const getJSX = defineTool({
         v.string(),
         v.minLength(1),
         v.description(
-          'Write the complete JSX to this path instead of returning it (requires OPENPENCIL_MCP_ROOT)'
+          'Write the complete JSX to this path instead of returning it (requires OPENCANVAS_MCP_ROOT)'
         )
       )
     )
@@ -115,7 +115,7 @@ export const diffJSX = defineTool({
   description:
     'Structural diff between two nodes in JSX format. Shows added/removed children, changed props.',
   execution: { kind: 'sync', mutation: 'none' },
-  // Kept for `open-pencil diff jsx`; agents get diff_nodes, which also gives an appliable patch.
+  // Kept for `opencanvas diff jsx`; agents get diff_nodes, which also gives an appliable patch.
   exposure: { mcp: false, ai: false, webmcp: false },
   input: nodeComparisonInputSchema,
   execute: (figma, { from, to }) => {

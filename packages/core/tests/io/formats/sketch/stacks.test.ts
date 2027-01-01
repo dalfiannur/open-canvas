@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { IORegistry, sketchFormat } from '@open-pencil/core/io'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { readSketchArchive, type SketchLayer } from '@open-pencil/sketch'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { IORegistry, sketchFormat } from '@opencanvas/core/io'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { readSketchArchive, type SketchLayer } from '@opencanvas/sketch'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 const bytes = new Uint8Array(
   await Bun.file(repoPath('packages/sketch/tests/fixtures/stacks.sketch')).arrayBuffer()

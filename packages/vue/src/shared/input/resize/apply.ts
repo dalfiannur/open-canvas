@@ -1,38 +1,38 @@
 import { isEqual, omit } from 'es-toolkit'
 import { toRaw } from 'vue'
 
-import { resizedPathTextGlyphs, type Editor } from '@open-pencil/core'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { calibratePathTextLayout, reflowPathTextGlyphs } from '@open-pencil/core/text'
-import type { SceneNode, DerivedTextGlyph, TextPathData } from '@open-pencil/scene-graph'
+import { resizedPathTextGlyphs, type Editor } from '@opencanvas/core'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { calibratePathTextLayout, reflowPathTextGlyphs } from '@opencanvas/core/text'
+import type { SceneNode, DerivedTextGlyph, TextPathData } from '@opencanvas/scene-graph'
 import {
   canvasDeltaInLayer,
   placeInResizedFrame,
   selectionPlacement,
   type LayerPlacement,
   type SelectionPlacement
-} from '@open-pencil/scene-graph/coordinate'
+} from '@opencanvas/scene-graph/coordinate'
 import {
   cloneVectorNetwork,
   copyDerivedGlyphs,
   copyGeometryPaths,
   copyStrokes
-} from '@open-pencil/scene-graph/copy'
-import { findInstanceAncestor, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
+} from '@opencanvas/scene-graph/copy'
+import { findInstanceAncestor, recordInstanceOverride } from '@opencanvas/scene-graph/instances'
 import {
   cloneInstanceOverrideState,
   type InstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
-import { recapturedAspectRatio } from '@open-pencil/scene-graph/layout'
-import { SHAPE_ADDRESS } from '@open-pencil/scene-graph/motion'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/instances/overrides'
+import { recapturedAspectRatio } from '@opencanvas/scene-graph/layout'
+import { SHAPE_ADDRESS } from '@opencanvas/scene-graph/motion'
+import { FITTED_CONTAINER_TYPES } from '@opencanvas/scene-graph/node-defaults'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 import {
   computeConstrainedResizeChanges,
   scaledGeometryChanges,
   type ResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
-import { markSourceFieldsEdited } from '@open-pencil/scene-graph/source-metadata'
+} from '@opencanvas/scene-graph/resize'
+import { markSourceFieldsEdited } from '@opencanvas/scene-graph/source-metadata'
 
 import { draggedSizing, layerSizing } from '#vue/shared/input/resize/sizing'
 import { layerSnapSource, resizedRect } from '#vue/shared/input/resize/snap'

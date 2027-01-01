@@ -1,7 +1,7 @@
 import type { ComarkPlugin, MarkdownExitPlugin } from 'comark/core'
 
-import type { SceneGraph, Variable } from '@open-pencil/scene-graph'
-import { lookupVariable } from '@open-pencil/scene-graph/variables'
+import type { SceneGraph, Variable } from '@opencanvas/scene-graph'
+import { lookupVariable } from '@opencanvas/scene-graph/variables'
 
 import { DESIGN_MD_SECTIONS } from '#core/io/formats/design-md/sections'
 
@@ -17,7 +17,7 @@ export const SPEC_TOKEN_REFERENCE = 'ref'
 
 /** Reads `{colors.primary}` in prose as a token element holding the reference as written. */
 const referenceRule: MarkdownExitPlugin = (md) => {
-  md.inline.ruler.before('comark_inline_props', 'open-pencil-token-reference', (state, silent) => {
+  md.inline.ruler.before('comark_inline_props', 'opencanvas-token-reference', (state, silent) => {
     if (state.src[state.pos] !== '{') return false
     const match = REFERENCE.exec(state.src.slice(state.pos, state.posMax))
     if (!match) return false
@@ -32,7 +32,7 @@ const referenceRule: MarkdownExitPlugin = (md) => {
 
 /** The Comark plugin that reads token references, after the attributes plugin it goes before. */
 export function tokenReferences(): ComarkPlugin {
-  return { name: 'open-pencil-token-references', markdownItPlugins: [referenceRule] }
+  return { name: 'opencanvas-token-references', markdownItPlugins: [referenceRule] }
 }
 
 /** A reference as written: `{colors.primary}`. */

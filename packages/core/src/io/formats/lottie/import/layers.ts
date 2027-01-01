@@ -1,12 +1,12 @@
 import { compact } from 'es-toolkit/array'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { parseDataURL } from '@open-pencil/scene-graph/images'
-import type { Keyframe, KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { appendAll, maxOf, minOf } from '@open-pencil/std/arrays'
-import { isRecord } from '@open-pencil/std/records'
+import type { Fill } from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import { parseDataURL } from '@opencanvas/scene-graph/images'
+import type { Keyframe, KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { appendAll, maxOf, minOf } from '@opencanvas/std/arrays'
+import { isRecord } from '@opencanvas/std/records'
 
 import { TRANSPARENT } from '#core/constants'
 

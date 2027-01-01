@@ -1,7 +1,7 @@
 import { computed, ref, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { getActiveEditorStoreOrNull, useEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'

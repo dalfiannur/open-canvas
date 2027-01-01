@@ -5,7 +5,7 @@ import {
   resetSlotContent,
   slotScope,
   type SlotScope
-} from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/slots'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

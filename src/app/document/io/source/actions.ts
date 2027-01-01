@@ -2,12 +2,12 @@ import { createEventHook } from '@vueuse/core'
 import { isEqual } from 'es-toolkit'
 import { watch } from 'vue'
 
-import type { Editor, EditorState } from '@open-pencil/core'
+import type { Editor, EditorState } from '@opencanvas/core'
 import {
   exportFigFile,
   exportFigFileStream,
   madeDuplicateResourcesLocal
-} from '@open-pencil/core/io/formats/fig'
+} from '@opencanvas/core/io/formats/fig'
 
 import { createAutosave } from '@/app/document/autosave'
 import { autosaveFilesEnabled, setAutosaveFilesEnabled } from '@/app/document/autosave/preferences'

@@ -1,14 +1,14 @@
 import { isEmptyObject, isEqual, pick } from 'es-toolkit'
 import { toRaw } from 'vue'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { embedsLayer, isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { readLottie } from '@open-pencil/scene-graph/lottie'
-import { isVisibleNonZeroPaint } from '@open-pencil/scene-graph/paints'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { readWebPage } from '@open-pencil/scene-graph/web-page'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { embedsLayer, isGeneratedFrame } from '@opencanvas/scene-graph/generated'
+import { readIcon } from '@opencanvas/scene-graph/icons'
+import { readLottie } from '@opencanvas/scene-graph/lottie'
+import { isVisibleNonZeroPaint } from '@opencanvas/scene-graph/paints'
+import type { ShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
+import { slotPropertyId } from '@opencanvas/scene-graph/slots'
+import { readWebPage } from '@opencanvas/scene-graph/web-page'
 
 import { LAYER_OUTLINE_FIELDS } from '#vue/primitives/LayerTree/context'
 import type {

@@ -35,7 +35,7 @@ jobs:
           no-cache: true
 
       - name: Install the script's dependencies
-        run: bun install --frozen-lockfile --filter @open-pencil/pr-review-guidance-tools
+        run: bun install --frozen-lockfile --filter @opencanvas/pr-review-guidance-tools
 
       - name: Record CodeRabbit review guidance
         env:

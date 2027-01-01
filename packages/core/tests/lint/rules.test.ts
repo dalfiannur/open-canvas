@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createLinter, type LintMessage } from '@open-pencil/core/lint'
-import { SceneGraph, type ColorProfile, type SceneNode } from '@open-pencil/scene-graph'
+import { createLinter, type LintMessage } from '@opencanvas/core/lint'
+import { SceneGraph, type ColorProfile, type SceneNode } from '@opencanvas/scene-graph'
 
 const WHITE = { r: 1, g: 1, b: 1, a: 1 }
 const BLACK = { r: 0, g: 0, b: 0, a: 1 }

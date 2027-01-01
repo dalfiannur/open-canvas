@@ -48,11 +48,11 @@ export const SHOTS: Record<string, Shot> = {
       await buildScene(page, playlist(), GUIDE_ZOOM)
       await page.evaluate(
         async ({ jsx, zoom }) => {
-          await window.openPencil?.test?.automation?.('tool', {
+          await window.openCanvas?.test?.automation?.('tool', {
             name: 'render',
             args: { jsx, x: 340, y: 0 }
           })
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           store?.clearSelection()
           store?.centerOn(320, 96, zoom)
         },
@@ -71,7 +71,7 @@ export const SHOTS: Record<string, Shot> = {
       await page.mouse.up()
       // Dragging lands between whole pixels; the picture shows a round position.
       await page.evaluate((position) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const pageNode = store?.graph.getNode(store.state.currentPageId)
         if (!store || !pageNode?.guides?.length) throw new Error('No guide')
         store.graph.updateNode(pageNode.id, {

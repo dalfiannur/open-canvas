@@ -1,7 +1,7 @@
-import type { LottieFileSource } from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { dataURL } from '@open-pencil/scene-graph/images'
-import { readLottie } from '@open-pencil/scene-graph/lottie'
+import type { LottieFileSource } from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { dataURL } from '@opencanvas/scene-graph/images'
+import { readLottie } from '@opencanvas/scene-graph/lottie'
 
 import type { IOContext } from '#core/io/types'
 

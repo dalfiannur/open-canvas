@@ -61,7 +61,7 @@ I pulsanti sotto **Ridimensionamento** nella sezione Layout scelgono come la cas
 
 Fai clic sul nome del font in Tipografia, poi scrivi per cercare. Ogni font dell’elenco è mostrato nel proprio carattere, con l’indicazione della sua provenienza.
 
-I font che puoi scegliere dipendono da dove usi OpenPencil:
+I font che puoi scegliere dipendono da dove usi Open Canvas:
 
 - **App desktop**: i font del tuo computer e quelli di Google Fonts, Fontsource, Bunny Fonts e Fontshare. I font scaricati vengono conservati per la volta successiva.
 - **Browser**: Fontsource, Bunny Fonts e Fontshare. Chrome ed Edge mostrano anche i font del tuo computer, dopo che lo hai consentito.
@@ -76,7 +76,7 @@ Un font variabile, come Inter, può essere disegnato con qualsiasi peso, larghez
 
 ## Quando manca un font
 
-Quando un file usa un font che OpenPencil non riesce a caricare, sopra la tela compare un avviso. Aprilo per vedere quali font mancano e cosa viene mostrato al loro posto.
+Quando un file usa un font che Open Canvas non riesce a caricare, sopra la tela compare un avviso. Aprilo per vedere quali font mancano e cosa viene mostrato al loro posto.
 
 - **Seleziona livelli** seleziona il testo che li usa.
 - **Riprova i font** riprova a caricarli, per esempio dopo che hai consentito l’accesso ai font del computer o attivato un’altra fonte.

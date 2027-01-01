@@ -5,23 +5,23 @@ import type {
   SceneGraph,
   SceneNode,
   Stroke
-} from '@open-pencil/scene-graph'
-import { colorToProfileCSS, colorToSRGBHex } from '@open-pencil/scene-graph/color'
-import { computeBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
+} from '@opencanvas/scene-graph'
+import { colorToProfileCSS, colorToSRGBHex } from '@opencanvas/scene-graph/color'
+import { computeBounds, type VisualBounds } from '@opencanvas/scene-graph/geometry'
 import {
   gradientPoint,
   invertGradientTransform,
   isGradientFill,
   isIdentityGradientTransform
-} from '@open-pencil/scene-graph/gradient'
+} from '@opencanvas/scene-graph/gradient'
 import {
   drawnImageHash,
   imageDataURL,
   imageFillMatrix,
   imageSize
-} from '@open-pencil/scene-graph/images'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/images'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import type { SVGBooleanOutlines } from './boolean/outline'
 import type { ExportEffectWarning } from './effects'

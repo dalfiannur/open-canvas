@@ -1,7 +1,7 @@
-import type { LayoutSizing, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { layoutSizing, layoutSizingInParent } from '@open-pencil/scene-graph/layout'
-import type { LayoutNode } from '@open-pencil/taffy'
+import type { LayoutSizing, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { computeAccurateBounds } from '@opencanvas/scene-graph/geometry'
+import { layoutSizing, layoutSizingInParent } from '@opencanvas/scene-graph/layout'
+import type { LayoutNode } from '@opencanvas/taffy'
 
 import { derivedMainAxisFitsParent } from './fills-parent'
 import { keepsOwnAxes } from './turn/kind'

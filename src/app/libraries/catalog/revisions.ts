@@ -2,8 +2,8 @@ import type {
   ComponentLibraryRevision,
   LibraryCatalog,
   LibrarySummary
-} from '@open-pencil/core/library'
-import type { EnabledLibraryBinding } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import type { EnabledLibraryBinding } from '@opencanvas/scene-graph'
 
 import { libraryKey } from '@/app/libraries/keys'
 

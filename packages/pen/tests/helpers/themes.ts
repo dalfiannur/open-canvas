@@ -1,4 +1,4 @@
-import type { PenDocument } from '@open-pencil/pen'
+import type { PenDocument } from '@opencanvas/pen'
 
 type PenVariable = NonNullable<PenDocument['variables']>[string]
 type Scalar = string | number | boolean

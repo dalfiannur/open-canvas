@@ -12,7 +12,7 @@ export default { title: 'shadcn/Collapsible', args: { open: false } }
 /** A collapsible closed and open, which behaves as Radix's. */
 export const Variants = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       variants: { open: 'Open' },
       behaviour: binary('Open', 'open', false),
       reka: 'Collapsible'

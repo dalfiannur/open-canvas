@@ -7,7 +7,7 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 // cursor is blue, and a cursor within 4 pixels of a vertex's y snaps to it with a guide.
 test('the pen draws a continued path and the guide that lines its next point up', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const straight = { tangentStart: { x: 0, y: 0 }, tangentEnd: { x: 0, y: 0 } }
     const vector = store.graph.createNode('VECTOR', store.state.currentPageId, {

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onActivated, onMounted, provide, useTemplateRef, watch } from 'vue'
 
-import { providerKind } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { providerKind } from '@opencanvas/core/constants'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { isAttachableImageFile, revokeImagePreviewURL } from '@/app/ai/attachment/image/prepare'
 import { useChatContext } from '@/app/ai/chat/compaction/limits'

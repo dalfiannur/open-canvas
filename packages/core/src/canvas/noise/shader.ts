@@ -7,9 +7,9 @@
  * remains unmeasured.
  */
 
-import type { Effect, NoiseEffectParams } from '@open-pencil/scene-graph'
-import { UNSET_NOISE } from '@open-pencil/scene-graph/constants'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+import type { Effect, NoiseEffectParams } from '@opencanvas/scene-graph'
+import { UNSET_NOISE } from '@opencanvas/scene-graph/constants'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
 
 import { defineShader, type Float2, type Float4 } from '#core/canvas/sksl'
 

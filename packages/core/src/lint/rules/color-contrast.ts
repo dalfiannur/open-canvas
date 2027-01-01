@@ -1,15 +1,15 @@
-import { clipPolygon } from '@open-pencil/scene-graph/clipping'
+import { clipPolygon } from '@opencanvas/scene-graph/clipping'
 import {
   colorToSRGBHex,
   compositeOver,
   contrastRatio,
   convertColor
-} from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { isVisibleNonZeroPaint } from '@open-pencil/scene-graph/paints'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/color'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import { getNodeLocalMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { isVisibleNonZeroPaint } from '@opencanvas/scene-graph/paints'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { defineRule } from '#core/lint/rule'
 import type { LintNode, RuleContext } from '#core/lint/types'

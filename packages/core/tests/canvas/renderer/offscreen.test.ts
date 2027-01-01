@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createOffscreenRenderer, withOffscreenRenderer, type SkiaRenderer } from '#core/canvas'
 import { getCanvasKit } from '#core/canvaskit'

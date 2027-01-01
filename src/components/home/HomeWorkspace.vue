@@ -2,11 +2,11 @@
 import { useLocalStorage } from '@vueuse/core'
 import { computed, ref, shallowRef } from 'vue'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
-import { searchFold } from '@open-pencil/std/strings'
-import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentKind } from '@opencanvas/scene-graph'
+import { errorMessage, isAbortError } from '@opencanvas/std/errors'
+import { searchFold } from '@opencanvas/std/strings'
+import { useDocumentWorkspace } from '@opencanvas/vue/document/workspace'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { homeLocation } from '@/app/home/location'
 import { useDateFormat } from '@/app/i18n/date'
@@ -48,9 +48,9 @@ const files = useMessages('files')
 const common = useMessages('common')
 const settings = useMessages('settings')
 const credentials = useMessages('credentials')
-const view = useLocalStorage<'grid' | 'list'>('open-pencil:home-files-view', 'grid')
+const view = useLocalStorage<'grid' | 'list'>('opencanvas:home-files-view', 'grid')
 /** Which kind of file Home lists, as Figma's file filter picks; a file of unknown kind shows in all. */
-const kindFilter = useLocalStorage<DocumentKindFilter>('open-pencil:home-files-kind', 'all')
+const kindFilter = useLocalStorage<DocumentKindFilter>('opencanvas:home-files-kind', 'all')
 const query = ref('')
 const openError = ref<string | null>(null)
 const storageConfigured = ref(storagePreferencesComplete(activeStorageProviderID.value))

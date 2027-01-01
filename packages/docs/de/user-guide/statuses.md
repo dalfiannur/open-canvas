@@ -38,8 +38,8 @@ Vor dem Anwenden zeigt der Dialog, wie viele Ebenen von einem Status in einen an
 
 ## Mit Figma-Dateien arbeiten
 
-**Ready for dev** und **Completed** werden als Figmas eigene Status geöffnet und gespeichert, sodass sie in Figma und im Dev Mode erscheinen. Sie bleiben auch nach dem Umbenennen Figmas Status, sodass **Done** und **Shipped** aus den Vorlagen als Completed gespeichert werden; der Dialog markiert diese Status. Andere Status bleiben für OpenPencil in der Datei, und ein in Figma geänderter Status gewinnt, wenn die Datei wieder geöffnet wird.
+**Ready for dev** und **Completed** werden als Figmas eigene Status geöffnet und gespeichert, sodass sie in Figma und im Dev Mode erscheinen. Sie bleiben auch nach dem Umbenennen Figmas Status, sodass **Done** und **Shipped** aus den Vorlagen als Completed gespeichert werden; der Dialog markiert diese Status. Andere Status bleiben für Open Canvas in der Datei, und ein in Figma geänderter Status gewinnt, wenn die Datei wieder geöffnet wird.
 
 ## Agenten Status lesen und setzen lassen
 
-Der KI-Chat und Coding-Agents können die Ebenen mit jedem Status auflisten und Status setzen, etwa um alles zu finden, was noch im Review ist. Skripte verwenden `openpencil.statuses` und `openpencil.setStatus`; siehe [Skripte](/de/developers/cli/scripting) und die [Werkzeuge des MCP-Servers](/developers/mcp-server#statuses).
+Der KI-Chat und Coding-Agents können die Ebenen mit jedem Status auflisten und Status setzen, etwa um alles zu finden, was noch im Review ist. Skripte verwenden `opencanvas.statuses` und `opencanvas.setStatus`; siehe [Skripte](/de/developers/cli/scripting) und die [Werkzeuge des MCP-Servers](/developers/mcp-server#statuses).

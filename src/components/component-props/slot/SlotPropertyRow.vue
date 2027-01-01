@@ -6,8 +6,8 @@ import {
   DropdownMenuTrigger
 } from 'reka-ui'
 
-import type { SlotInstanceOption, SlotLimit } from '@open-pencil/vue/controls/slots'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SlotInstanceOption, SlotLimit } from '@opencanvas/vue/controls/slots'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'

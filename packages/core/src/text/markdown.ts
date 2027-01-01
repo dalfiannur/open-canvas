@@ -5,7 +5,7 @@ import linkify from 'comark/plugins/linkify'
 import taskList from 'comark/plugins/task-list'
 import { uniq } from 'es-toolkit'
 
-import type { CharacterStyleOverride, SceneNode } from '@open-pencil/scene-graph'
+import type { CharacterStyleOverride, SceneNode } from '@opencanvas/scene-graph'
 
 import {
   BOLD,

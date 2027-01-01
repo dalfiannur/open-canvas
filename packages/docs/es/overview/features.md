@@ -2,9 +2,9 @@
 
 ## Archivos de Figma
 
-OpenPencil abre y guarda archivos `.fig` directamente. La importación y exportación usan el mismo códec binario Kiwi que Figma: 194 definiciones de esquema y unos 390 campos por objeto. Guardar: <kbd>⌘</kbd><kbd>S</kbd>. Guardar como: <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>.
+Open Canvas abre y guarda archivos `.fig` directamente. La importación y exportación usan el mismo códec binario Kiwi que Figma: 194 definiciones de esquema y unos 390 campos por objeto. Guardar: <kbd>⌘</kbd><kbd>S</kbd>. Guardar como: <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>.
 
-**Copiar y pegar con Figma:** selecciona objetos en Figma, pulsa <kbd>⌘</kbd><kbd>C</kbd>, cambia a OpenPencil y usa <kbd>⌘</kbd><kbd>V</kbd>. Los rellenos, contornos, la disposición automática, el texto, los efectos, los radios de esquina y las redes vectoriales se conservan en ambas direcciones.
+**Copiar y pegar con Figma:** selecciona objetos en Figma, pulsa <kbd>⌘</kbd><kbd>C</kbd>, cambia a Open Canvas y usa <kbd>⌘</kbd><kbd>V</kbd>. Los rellenos, contornos, la disposición automática, el texto, los efectos, los radios de esquina y las redes vectoriales se conservan en ambas direcciones.
 
 ## Dibujo y edición
 
@@ -33,7 +33,7 @@ Las pestañas Diseño, Código, IA y Revisar se adaptan a la selección:
 
 ## Renderizado
 
-OpenPencil usa Skia mediante CanvasKit WASM, el mismo motor gráfico de Figma:
+Open Canvas usa Skia mediante CanvasKit WASM, el mismo motor gráfico de Figma:
 
 - degradados lineales, radiales, angulares y diamante;
 - rellenos de imagen con varios modos de escala y ajustes (exposición, contraste, saturación, temperatura, matiz, iluminaciones, sombras);
@@ -61,7 +61,7 @@ Puedes crear, eliminar y renombrar páginas; cada una conserva su posición y es
 - **Copiar como:** texto, SVG, PNG o JSX desde el menú contextual.
 
 ```sh
-openpencil export design.fig -f jsx --style tailwind
+opencanvas export design.fig -f jsx --style tailwind
 ```
 
 ## Chat con AI
@@ -75,7 +75,7 @@ Las llamadas a herramientas aparecen en una cronología plegable. Para verificar
 Claude Code, Cursor, Windsurf y otros clientes MCP se conectan a la aplicación abierta para leer y modificar el documento con más de 100 herramientas. Están disponibles stdio y HTTP. Para trabajar con archivos `.fig` sin la aplicación, usa la [CLI](/es/developers/cli/inspecting).
 
 ```sh
-npm install -g @open-pencil/mcp
+npm install -g @opencanvas/mcp
 ```
 
 ## CLI
@@ -83,15 +83,15 @@ npm install -g @open-pencil/mcp
 La CLI examina, exporta y analiza archivos `.fig`:
 
 ```sh
-openpencil tree design.fig              # Árbol del documento
-openpencil find design.fig --type TEXT  # Búsqueda
-openpencil export design.fig -f png     # Exportación
-openpencil analyze colors design.fig    # Análisis de colores
-openpencil analyze clusters design.fig  # Estructuras repetidas
-openpencil eval design.fig -c "..."     # Figma Plugin API
+opencanvas tree design.fig              # Árbol del documento
+opencanvas find design.fig --type TEXT  # Búsqueda
+opencanvas export design.fig -f png     # Exportación
+opencanvas analyze colors design.fig    # Análisis de colores
+opencanvas analyze clusters design.fig  # Estructuras repetidas
+opencanvas eval design.fig -c "..."     # Figma Plugin API
 ```
 
-Todos los comandos admiten `--json`. Instalación: `npm install -g @open-pencil/cli` o `bun add -g @open-pencil/cli`.
+Todos los comandos admiten `--json`. Instalación: `npm install -g @opencanvas/cli` o `bun add -g @opencanvas/cli`.
 
 ## Colaboración en tiempo real
 
@@ -103,4 +103,4 @@ La colaboración funciona directamente entre participantes mediante WebRTC y no 
 
 ## Carga alternativa desde Google Fonts
 
-Si una fuente no está disponible localmente, OpenPencil la descarga automáticamente desde Google Fonts. No hace falta instalarla manualmente.
+Si una fuente no está disponible localmente, Open Canvas la descarga automáticamente desde Google Fonts. No hace falta instalarla manualmente.

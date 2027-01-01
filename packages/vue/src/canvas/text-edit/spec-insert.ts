@@ -1,12 +1,12 @@
 import { compact, countBy } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   SPEC_BLOCK_TYPES,
   specComponents,
   type SpecBlockType,
   type SpecInsertion
-} from '@open-pencil/core/specs'
+} from '@opencanvas/core/specs'
 
 import type { MessagesOf } from '#vue/i18n'
 import { fuzzySearch } from '#vue/shared/search/fuzzy'

@@ -11,11 +11,11 @@
 
 use std::cell::RefCell;
 
-use open_pencil_fig::Document;
+use opencanvas_fig::Document;
 use serde::Serialize;
 use serde_json::{Value as Json, json};
 
-use open_pencil_fig::model::NodeChange;
+use opencanvas_fig::model::NodeChange;
 
 use crate::bindings::{BoundValue, Field, Target, apply, bound_values};
 use crate::convert::layer_settings;
@@ -168,7 +168,7 @@ fn bindings(file: &[u8]) -> Result<Json, String> {
             entry.insert("applied".to_owned(), applied);
         }
         let record = document.index.pages[page];
-        let id = open_pencil_fig::index::guid_string(document.index.records[record].guid);
+        let id = opencanvas_fig::index::guid_string(document.index.records[record].guid);
         pages.push(json!({ "id": id, "layers": layers }));
     }
     Ok(json!({ "pages": pages }))
@@ -197,7 +197,7 @@ fn layers(file: &[u8]) -> Result<Json, String> {
             }));
         }
         let record = document.index.pages[page];
-        let id = open_pencil_fig::index::guid_string(document.index.records[record].guid);
+        let id = opencanvas_fig::index::guid_string(document.index.records[record].guid);
         pages.push(json!({ "id": id, "layers": layers }));
     }
     Ok(json!({ "pages": pages }))

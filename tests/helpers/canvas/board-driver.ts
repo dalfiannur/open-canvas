@@ -26,7 +26,7 @@ export function boardDriver(page: () => Page) {
     async open() {
       designPanels = !(await canvasFillsWindow(page()))
       await page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.setDocumentKind('board')
         store.state.pageColor = { r: 245 / 255, g: 245 / 255, b: 245 / 255, a: 1 }
@@ -41,7 +41,7 @@ export function boardDriver(page: () => Page) {
      */
     async close() {
       await page().evaluate(() => {
-        window.openPencil?.getStore?.().setDocumentKind('design')
+        window.openCanvas?.getStore?.().setDocumentKind('design')
       })
       await expect.poll(() => canvasFillsWindow(page())).toBe(!designPanels)
     },
@@ -49,7 +49,7 @@ export function boardDriver(page: () => Page) {
     /** Shows the board at `zoom` with the canvas origin at the view's top-left corner. */
     async showAt(zoom: number) {
       await page().evaluate((zoom) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.state.zoom = zoom
         store.state.panX = 0
@@ -62,7 +62,7 @@ export function boardDriver(page: () => Page) {
     async addRectangle(x: number, y: number, width: number, height: number) {
       await page().evaluate(
         ({ x, y, width, height }) => {
-          window.openPencil?.getStore?.().createShape('RECTANGLE', x, y, width, height)
+          window.openCanvas?.getStore?.().createShape('RECTANGLE', x, y, width, height)
         },
         { x, y, width, height }
       )

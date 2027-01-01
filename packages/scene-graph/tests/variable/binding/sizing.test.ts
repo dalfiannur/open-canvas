@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { adjustLayerForNewBinding } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { hasInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { layoutSizing } from '@opencanvas/scene-graph/layout'
+import { adjustLayerForNewBinding } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function sizeVariable() {
   const graph = new SceneGraph()

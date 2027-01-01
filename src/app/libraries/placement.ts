@@ -1,6 +1,6 @@
-import { canvasRootId } from '@open-pencil/core'
-import { createSceneGeometry } from '@open-pencil/core/geometry'
-import { cycleSafeParent } from '@open-pencil/scene-graph/instances'
+import { canvasRootId } from '@opencanvas/core'
+import { createSceneGeometry } from '@opencanvas/core/geometry'
+import { cycleSafeParent } from '@opencanvas/scene-graph/instances'
 
 import type { EditorStore } from '@/app/editor/session'
 

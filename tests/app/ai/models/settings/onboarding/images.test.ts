@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { effectScope, nextTick, ref, type EffectScope } from 'vue'
 
-import type { AIProviderID } from '@open-pencil/core/constants'
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
+import type { AIProviderID } from '@opencanvas/core/constants'
+import { createDeferred, type Deferred } from '@opencanvas/std/async'
 
 import type { RememberedAgentOffer } from '@/app/ai/agents/acp/offers'
 import type { AgentOffer } from '@/app/ai/agents/acp/oneoff'

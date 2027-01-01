@@ -1,4 +1,4 @@
-import { emptyBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { emptyBehaviour } from '@opencanvas/scene-graph/behaviours'
 
 import { COLORS, componentSet, slot, solid, standalone, withTextProperty } from './sets'
 

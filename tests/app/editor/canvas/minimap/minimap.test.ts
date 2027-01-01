@@ -2,9 +2,9 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { defineComponent, h, type ShallowRef } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { resolveEditorProfile } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { createEditorStore } from '@/app/editor/session/create'

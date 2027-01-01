@@ -1,11 +1,11 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   animatedLayersAt,
   animatesUnder,
   motionTimeline,
   type AnimatedLayer,
   type MotionTimeline
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 import {
   layerAtRest,
   layerFrameAt,
@@ -18,8 +18,8 @@ import {
   type ResolvedSlideTransition,
   type SlideFrame,
   type TimedStep
-} from '@open-pencil/scene-graph/slides'
-import { easingPosition, easingSeconds, resolveMotion } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { easingPosition, easingSeconds, resolveMotion } from '@opencanvas/scene-graph/variables'
 
 import { withMotionLayout } from '#core/layout/motion'
 

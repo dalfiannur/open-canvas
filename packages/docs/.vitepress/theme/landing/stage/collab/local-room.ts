@@ -1,4 +1,4 @@
-import type { CollabActionReceiver, CollabRoomTransport, JoinCollabRoom } from '@open-pencil/collab'
+import type { CollabActionReceiver, CollabRoomTransport, JoinCollabRoom } from '@opencanvas/collab'
 
 interface LocalPeer {
   id: string

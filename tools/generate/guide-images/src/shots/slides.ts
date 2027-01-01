@@ -60,9 +60,9 @@ const DECK: SampleSlide[][] = [
 /** Makes the open document the sample deck, and returns its slides' IDs in order. */
 async function openDeck(page: Page): Promise<string[]> {
   const ids = await page.evaluate(async (sections) => {
-    const store = window.openPencil?.getStore?.()
-    const run = window.openPencil?.test?.automation
-    if (!store || !run) throw new Error('OpenPencil store not initialized')
+    const store = window.openCanvas?.getStore?.()
+    const run = window.openCanvas?.test?.automation
+    if (!store || !run) throw new Error('Open Canvas store not initialized')
     for (const layer of store.graph.getChildren(store.state.currentPageId)) {
       store.graph.deleteNode(layer.id)
     }
@@ -110,8 +110,8 @@ const EDIT_FLASH_MS = 1000
 /** Shows one slide fitted on the stage, or with null the whole deck. */
 async function show(page: Page, id: string | null) {
   await page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.openCanvas?.getStore?.()
+    if (!store) throw new Error('Open Canvas store not initialized')
     store.focusSlide(id)
     store.state.hoveredNodeId = null
     store.zoomToFit()
@@ -121,12 +121,12 @@ async function show(page: Page, id: string | null) {
   await page.mouse.move(1150, 480)
   // The flash marking layers the tools just drew fades, but only a new frame shows it gone.
   await page.waitForTimeout(EDIT_FLASH_MS)
-  await page.evaluate(() => window.openPencil?.getStore?.()?.requestRender())
+  await page.evaluate(() => window.openCanvas?.getStore?.()?.requestRender())
   await settle(page)
 }
 
 async function select(page: Page, ids: string[]) {
-  await page.evaluate((ids) => window.openPencil?.getStore?.()?.select(ids), ids)
+  await page.evaluate((ids) => window.openCanvas?.getStore?.()?.select(ids), ids)
   await settle(page)
 }
 

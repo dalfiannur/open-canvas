@@ -2,14 +2,14 @@ import { expect, test } from 'bun:test'
 
 import { mean } from 'es-toolkit'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 import {
   createCanvasKitRasterCodec,
   headlessRenderer,
   renderNodesToImage
-} from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/io/formats/raster'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const ck = await getCanvasKit()
 const renderer = await headlessRenderer()

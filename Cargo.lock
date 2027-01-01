@@ -3916,91 +3916,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "open-pencil"
+name = "opencanvas"
 version = "0.3.0"
 dependencies = [
- "open-pencil-fig",
- "open-pencil-scene-graph",
+ "opencanvas-fig",
+ "opencanvas-scene-graph",
 ]
 
 [[package]]
-name = "open-pencil-drawio"
-version = "0.0.0"
-dependencies = [
- "miniz_oxide 0.9.1",
- "roxmltree 0.21.2",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "open-pencil-fig"
-version = "0.3.0"
-dependencies = [
- "bitflags 2.13.2",
- "miniz_oxide 0.9.1",
- "rawzip",
- "rustc-hash",
- "serde",
- "serde_bytes",
- "serde_json",
- "typed-index-collections",
- "zrip-core",
- "zrip-decode",
- "zrip-encode",
-]
-
-[[package]]
-name = "open-pencil-fig-model-gen"
-version = "0.0.0"
-dependencies = [
- "prettyplease",
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-[[package]]
-name = "open-pencil-html-engine"
-version = "0.0.0"
-dependencies = [
- "blitz-dom",
- "blitz-html",
- "blitz-traits",
- "cssparser 0.38.0",
- "parley",
- "serde_json",
- "stylo",
- "stylo_dom",
- "stylo_static_prefs",
- "stylo_traits",
- "url",
-]
-
-[[package]]
-name = "open-pencil-native-model"
-version = "0.0.0"
-dependencies = [
- "image",
- "kurbo",
- "linesweeper",
- "miniz_oxide 0.9.1",
- "open-pencil-fig",
- "rawzip",
- "zrip-encode",
-]
-
-[[package]]
-name = "open-pencil-scene-graph"
-version = "0.2.0"
-dependencies = [
- "open-pencil-fig",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "open_pencil"
+name = "opencanvas-desktop"
 version = "0.19.0-beta.1"
 dependencies = [
  "arboard",
@@ -4055,6 +3979,82 @@ dependencies = [
  "windows",
  "zbus 5.19.0",
  "zstd",
+]
+
+[[package]]
+name = "opencanvas-drawio"
+version = "0.0.0"
+dependencies = [
+ "miniz_oxide 0.9.1",
+ "roxmltree 0.21.2",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "opencanvas-fig"
+version = "0.3.0"
+dependencies = [
+ "bitflags 2.13.2",
+ "miniz_oxide 0.9.1",
+ "rawzip",
+ "rustc-hash",
+ "serde",
+ "serde_bytes",
+ "serde_json",
+ "typed-index-collections",
+ "zrip-core",
+ "zrip-decode",
+ "zrip-encode",
+]
+
+[[package]]
+name = "opencanvas-fig-model-gen"
+version = "0.0.0"
+dependencies = [
+ "prettyplease",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "opencanvas-html-engine"
+version = "0.0.0"
+dependencies = [
+ "blitz-dom",
+ "blitz-html",
+ "blitz-traits",
+ "cssparser 0.38.0",
+ "parley",
+ "serde_json",
+ "stylo",
+ "stylo_dom",
+ "stylo_static_prefs",
+ "stylo_traits",
+ "url",
+]
+
+[[package]]
+name = "opencanvas-native-model"
+version = "0.0.0"
+dependencies = [
+ "image",
+ "kurbo",
+ "linesweeper",
+ "miniz_oxide 0.9.1",
+ "opencanvas-fig",
+ "rawzip",
+ "zrip-encode",
+]
+
+[[package]]
+name = "opencanvas-scene-graph"
+version = "0.2.0"
+dependencies = [
+ "opencanvas-fig",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

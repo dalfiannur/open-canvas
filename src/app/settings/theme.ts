@@ -6,7 +6,7 @@
 export const APP_THEMES = ['dark', 'light', 'auto'] as const
 export type AppTheme = (typeof APP_THEMES)[number]
 
-export const THEME_STORAGE_KEY = 'open-pencil:theme'
+export const THEME_STORAGE_KEY = 'opencanvas:theme'
 /** The system's light or dark appearance, which new installs and Reset follow. */
 export const DEFAULT_THEME: AppTheme = 'auto'
 

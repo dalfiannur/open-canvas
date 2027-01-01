@@ -8,8 +8,8 @@ import { resolveCommand } from 'package-manager-detector/commands'
 import { detect, getUserAgent } from 'package-manager-detector/detect'
 import { WebSocketServer, type WebSocket } from 'ws'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
-import { errorMessage } from '@open-pencil/std/errors'
+import { AUTOMATION_HTTP_PORT } from '@opencanvas/core/constants'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import {
   bearerToken,
@@ -60,8 +60,8 @@ async function resolveMCPInstallCommand(): Promise<string> {
       })
     )?.agent ??
     'npm'
-  const resolved = resolveCommand(agent, 'global', [`@open-pencil/mcp@${MCP_VERSION}`])
-  if (!resolved) return `npm install -g @open-pencil/mcp@${MCP_VERSION}`
+  const resolved = resolveCommand(agent, 'global', [`@opencanvas/mcp@${MCP_VERSION}`])
+  if (!resolved) return `npm install -g @opencanvas/mcp@${MCP_VERSION}`
   return [resolved.command, ...resolved.args].join(' ')
 }
 
@@ -81,7 +81,7 @@ export {
   type RegisterToolsOptions
 } from '#mcp/tool/registration'
 export type { RPCSender } from '#mcp/tool/rpc'
-import { MAX_TIMER_MS } from '@open-pencil/std/timing'
+import { MAX_TIMER_MS } from '@opencanvas/std/timing'
 
 export interface ServerHandle {
   /** The Hono app (routes) */
@@ -292,7 +292,7 @@ async function buildServerContext(options: ServerOptions) {
     options.mcpRoots === undefined
       ? normalizedRoots(options.mcpRoot)
       : await canonicalRoots(options.mcpRoots)
-  // Auto-generated so all transports require auth by default. Override via OPENPENCIL_MCP_AUTH_TOKEN or authToken option.
+  // Auto-generated so all transports require auth by default. Override via OPENCANVAS_MCP_AUTH_TOKEN or authToken option.
   // Pass authToken: null explicitly to disable auth entirely.
   const authToken =
     options.authToken === undefined ? randomBytes(16).toString('hex') : options.authToken
@@ -309,7 +309,7 @@ async function buildServerContext(options: ServerOptions) {
     process.stderr.write(
       `WARNING: MCP server is running without authentication on TCP port ${httpPort}. ` +
         'Any local process can interact with the server. ' +
-        'Set OPENPENCIL_MCP_AUTH_TOKEN to enable auth, or use PORT=0 for socket-only transport.\n'
+        'Set OPENCANVAS_MCP_AUTH_TOKEN to enable auth, or use PORT=0 for socket-only transport.\n'
     )
   }
 

@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import { imageMimeType, imageSize } from '@open-pencil/scene-graph/images'
-import { errorMessage } from '@open-pencil/std/errors'
+import { imageMimeType, imageSize } from '@opencanvas/scene-graph/images'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { getNodeEditCapability, ReadOnlyLibraryDefinitionError } from '#core/editor/capabilities'
 import type { FigmaAPI } from '#core/figma-api'

@@ -6,9 +6,9 @@ import type {
   ArcData,
   NodeType,
   RelativeSize
-} from '@open-pencil/scene-graph'
-import { colorToFill } from '@open-pencil/scene-graph/color'
-import { parseCSSGridTracks, parseCSSNumber } from '@open-pencil/scene-graph/css'
+} from '@opencanvas/scene-graph'
+import { colorToFill } from '@opencanvas/scene-graph/color'
+import { parseCSSGridTracks, parseCSSNumber } from '@opencanvas/scene-graph/css'
 import {
   autoLayoutSizingFields,
   clampFontSize,
@@ -22,9 +22,9 @@ import {
   parseCounterAxisAlign,
   parsePrimaryAxisAlign,
   parseRelativeSize
-} from '@open-pencil/scene-graph/layout'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import type { JSONObject } from '@open-pencil/std/json'
+} from '@opencanvas/scene-graph/layout'
+import type { Size } from '@opencanvas/scene-graph/primitives'
+import type { JSONObject } from '@opencanvas/std/json'
 
 import { DESIGN_JSX_STYLE_KEYS, designJSXProp } from '../definitions'
 import {

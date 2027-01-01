@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, graphFromPageSnapshot } from '@open-pencil/core'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { createEditor, graphFromPageSnapshot } from '@opencanvas/core'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 import {
   comparePNGs,
   createCanvasKitRasterCodec,
   renderRegionToImage
-} from '@open-pencil/core/io/formats/raster'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/io/formats/raster'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function setup() {
   const editor = createEditor()

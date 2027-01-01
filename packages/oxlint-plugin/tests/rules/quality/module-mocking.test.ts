@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
-const rule = '@open-pencil/runtime/no-module-mocking'
+const rule = '@opencanvas/runtime/no-module-mocking'
 const rules = { [rule]: 'error' }
 
-describe('@open-pencil/runtime/no-module-mocking', () => {
+describe('@opencanvas/runtime/no-module-mocking', () => {
   test.each([
     "vi.mock('./store')",
     "jest['doMock']('./store')",

@@ -1,8 +1,8 @@
 import { toUint8Array } from 'js-base64'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect, Size } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { Rect, Size } from '@opencanvas/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { IS_BROWSER, IS_TAURI } from '#core/constants'

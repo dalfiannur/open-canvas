@@ -11,7 +11,7 @@ import {
 import { computed, ref, useTemplateRef } from 'vue'
 import IconChevronRight from '~icons/lucide/chevron-right'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useAppMenu } from '@/app/shell/menu/app-menu'
 import AppMenuItems from '@/components/shell/AppMenuItems.vue'

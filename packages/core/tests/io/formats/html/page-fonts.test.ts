@@ -1,8 +1,8 @@
 import { describe, expect, spyOn, test } from 'bun:test'
 import { join } from 'node:path'
 
-import type { DesignDocument, DesignResourceFetch } from '@open-pencil/dom-css'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import type { DesignDocument, DesignResourceFetch } from '@opencanvas/dom-css'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { readHTMLDocument } from '#core/io/formats/html/import'
 import { loadPageFontFaces } from '#core/io/formats/html/page-fonts'

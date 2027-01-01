@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
-const rule = '@open-pencil/data/no-spread-arguments'
+const rule = '@opencanvas/data/no-spread-arguments'
 const rules = { [rule]: 'error' }
 
-describe('@open-pencil/data/no-spread-arguments', () => {
+describe('@opencanvas/data/no-spread-arguments', () => {
   test.each([
     'pending.push(...node.childIds)',
     'list.unshift(...items)',

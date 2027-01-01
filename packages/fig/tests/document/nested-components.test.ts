@@ -5,8 +5,8 @@ import { checkpointComponent } from '#fig/document/component/checkpoint'
 import { materializeDocument } from '#fig/document/materialize'
 import { createFigDocumentSession } from '#fig/document/session'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('constructs nested definitions once under their actual component parent', () => {
   const changes: NodeChange[] = [

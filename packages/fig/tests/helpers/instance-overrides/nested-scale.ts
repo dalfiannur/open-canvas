@@ -1,8 +1,8 @@
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import { childOf, pageRecords } from '@open-pencil/test-support/fig/page'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
+import { childOf, pageRecords } from '@opencanvas/test-support/fig/page'
 
 /** The placed instance of `nestedScaledText`, whose text sits in an inner instance. */
 export const NESTED_SCALE_OUTER = guid(5)

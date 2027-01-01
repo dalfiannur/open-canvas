@@ -1,6 +1,6 @@
 //! The shown page's layers as the tree of the left sidebar holds them.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     compose::mask_runs,
     document::{Layer, Page, Shape},
     layout::Direction,

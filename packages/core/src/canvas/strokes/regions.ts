@@ -1,14 +1,14 @@
 import { clamp } from 'es-toolkit'
 
-import type { Path } from '@open-pencil/canvaskit'
-import type { SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { isVisibleNonZeroStroke } from '@open-pencil/scene-graph/geometry'
+import type { Path } from '@opencanvas/canvaskit'
+import type { SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import { isVisibleNonZeroStroke } from '@opencanvas/scene-graph/geometry'
 import {
   addStrokeRunToPath,
   leavingDirection,
   segmentsByVertex,
   strokeRuns
-} from '@open-pencil/scene-graph/paths'
+} from '@opencanvas/scene-graph/paths'
 
 import { unitedPath } from '#core/canvas/paths/union'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

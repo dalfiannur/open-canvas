@@ -28,14 +28,14 @@ async function problem(lookup: () => Promise<AgentLookup>) {
 
 describe('assertPiReady', () => {
   test('lets a chat start when the companion matches the app', async () => {
-    const lookup = installed({ '@open-pencil/harness': '0.0.2' }, 'openpencil-harness')
+    const lookup = installed({ '@opencanvas/harness': '0.0.2' }, 'opencanvas-harness')
     expect(await problem(lookup)).toBeNull()
   })
 
   test('names the missing or mismatched companion', async () => {
     expect(await problem(installed())).toBe('companion-missing')
     expect(
-      await problem(installed({ '@open-pencil/harness': '0.12.0' }, 'openpencil-harness'))
+      await problem(installed({ '@opencanvas/harness': '0.12.0' }, 'opencanvas-harness'))
     ).toBe('companion-outdated')
   })
 

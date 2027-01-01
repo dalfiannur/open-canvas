@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, lintFiles, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
-const rule = '@open-pencil/imports/no-deep-parent-relative-imports'
+const rule = '@opencanvas/imports/no-deep-parent-relative-imports'
 
 async function diagnostics(source: string, options?: Record<string, unknown>) {
   const config = options ? ['error', options] : 'error'
@@ -39,8 +39,8 @@ describe(rule, () => {
   })
 })
 
-describe('@open-pencil/imports/no-function-aliases', () => {
-  const aliasRule = '@open-pencil/imports/no-function-aliases'
+describe('@opencanvas/imports/no-function-aliases', () => {
+  const aliasRule = '@opencanvas/imports/no-function-aliases'
   const count = async (source: string) =>
     ruleDiagnostics(await lint(source, { [aliasRule]: 'error' }), aliasRule).length
 
@@ -57,8 +57,8 @@ describe('@open-pencil/imports/no-function-aliases', () => {
 // A template that climbs one level and then names a folder, assembled so it stays source text.
 const oneLevelTemplate = ['join(import.meta.dir, `../', '$', "{folder}`, '..', 'assets')"].join('')
 
-describe('@open-pencil/imports/no-deep-parent-relative-paths', () => {
-  const rule = '@open-pencil/imports/no-deep-parent-relative-paths'
+describe('@opencanvas/imports/no-deep-parent-relative-paths', () => {
+  const rule = '@opencanvas/imports/no-deep-parent-relative-paths'
   const rules = { [rule]: 'error' }
 
   test.each([
@@ -87,7 +87,7 @@ describe('@open-pencil/imports/no-deep-parent-relative-paths', () => {
 })
 
 test('no-cwd-relative-paths flags file and script paths taken from the working directory', async () => {
-  const rule = '@open-pencil/imports/no-cwd-relative-paths'
+  const rule = '@opencanvas/imports/no-cwd-relative-paths'
   const cases = {
     'bun-spawn.ts': ["Bun.spawn([process.execPath, 'tests/helpers/fixture.ts'])", 1],
     'bun-cmd.ts': [

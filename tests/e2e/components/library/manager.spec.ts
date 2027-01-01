@@ -11,7 +11,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
   await canvas.waitForInit()
 
   const source = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageNode = store.graph.getNode(store.state.currentPageId)
     if (!pageNode) throw new Error('Current page missing')
@@ -62,7 +62,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
   await expect(publish.getByLabel('Library ID')).toBeHidden()
   await page.keyboard.press('Escape')
   await page.keyboard.press('ControlOrMeta+KeyN')
-  await expect.poll(() => page.evaluate(() => !!window.openPencil?.getStore?.())).toBe(true)
+  await expect.poll(() => page.evaluate(() => !!window.openCanvas?.getStore?.())).toBe(true)
 
   await page.getByTestId('left-panel-assets-tab').click()
   await page.getByRole('button', { name: 'Manage libraries' }).click()
@@ -83,7 +83,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
     .click()
 
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const instances = [...store.graph.getAllNodes()].filter((node) => node.type === 'INSTANCE')
     if (instances.some((instance) => !instance.componentId))
@@ -97,7 +97,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
 
   await page.getByTestId('tabbar-tab').nth(0).click()
   await page.evaluate(({ buttonId, cardId }) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.graph.updateNode(buttonId, {
       width: 144,
@@ -138,7 +138,7 @@ test('library publish and update review dialogs render the changes', async ({ pa
 
   await page.getByTestId('left-panel-assets-tab').click()
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const ids = [...store.graph.getAllNodes()]
       .filter((node) => {

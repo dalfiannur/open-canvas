@@ -1,6 +1,6 @@
 import { pick } from 'es-toolkit/object'
 
-import { readLottie, withLottie } from '@open-pencil/scene-graph/lottie'
+import { readLottie, withLottie } from '@opencanvas/scene-graph/lottie'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

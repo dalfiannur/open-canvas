@@ -5,9 +5,9 @@ import {
   loadShaderCatalog,
   shaderEffectLabel,
   type ShaderDefinition
-} from '@open-pencil/core/shaders'
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
-import { canDrawShaders } from '@open-pencil/vue/canvas/surface'
+} from '@opencanvas/core/shaders'
+import type { ShaderPreset } from '@opencanvas/scene-graph/shaders'
+import { canDrawShaders } from '@opencanvas/vue/canvas/surface'
 import {
   addShaderEffect,
   DEFAULT_SHADER_EFFECT,
@@ -18,9 +18,9 @@ import {
   setShaderEffectProp,
   setShaderEffectType,
   shaderPresetJSON
-} from '@open-pencil/vue/controls/shader'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useFlatReorderDrag } from '@open-pencil/vue/shared/drag'
+} from '@opencanvas/vue/controls/shader'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useFlatReorderDrag } from '@opencanvas/vue/shared/drag'
 
 import { useShaderEditing, type ShaderTarget } from '@/components/fill-picker/shader/shader-edit'
 import ShaderEffectControls from '@/components/fill-picker/shader/ShaderEffectControls.vue'

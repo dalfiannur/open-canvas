@@ -1,6 +1,6 @@
 import { useEventListener } from '@vueuse/core'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@opencanvas/core/constants'
 
 import { overrideDocumentChatTransports, settleDocumentChats } from '@/app/ai/chat/document'
 import { propertiesTab } from '@/app/ai/chat/panel'

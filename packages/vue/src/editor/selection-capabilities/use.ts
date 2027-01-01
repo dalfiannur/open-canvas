@@ -1,7 +1,7 @@
 import { computed, shallowRef } from 'vue'
 
-import { canMakeBooleanSourceNode, layersToOutline } from '@open-pencil/core/canvas'
-import { takesSkew } from '@open-pencil/core/geometry'
+import { canMakeBooleanSourceNode, layersToOutline } from '@opencanvas/core/canvas'
+import { takesSkew } from '@opencanvas/core/geometry'
 
 import { useEditorEvent } from '#vue/editor/events/use'
 import { useSelectionState } from '#vue/editor/selection-state/use'

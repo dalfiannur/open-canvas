@@ -1,8 +1,8 @@
 import { compact } from 'es-toolkit/array'
 import { computed } from 'vue'
 
-import { providerKind } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { providerKind } from '@opencanvas/core/constants'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   aiModelSettings,

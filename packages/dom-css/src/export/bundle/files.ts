@@ -1,6 +1,6 @@
 import type { DesignElement, DesignNode } from '#dom-css/types'
 
-import { parseDataURL } from '@open-pencil/scene-graph/images'
+import { parseDataURL } from '@opencanvas/scene-graph/images'
 
 import { LOTTIE_SOURCE_ATTRIBUTE } from '../lottie'
 

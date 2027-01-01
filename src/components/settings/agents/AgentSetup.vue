@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { ACPAgentDef } from '@opencanvas/core/constants'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { codingAgentGuideURL, codingAgentSetupPrompt } from '@/app/ai/agents/setup/prompt'
 import { agentSetupView, type AgentSetupState } from '@/app/ai/agents/setup/view'

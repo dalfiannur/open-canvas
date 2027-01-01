@@ -1,5 +1,5 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { idOf, parentIdOf, type SourceIndex } from '../instance-overrides/source-index'
 import { isComponentSetRecord } from '../node-change/convert'

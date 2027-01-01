@@ -1,17 +1,17 @@
 import { isEqual } from 'es-toolkit'
 import { computed, shallowRef, watch } from 'vue'
 
-import { parseColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 import {
   STATUS_WORKFLOW_PRESETS,
   statusWorkflowImpact,
   type StatusState,
   type StatusWorkflow,
   type StatusWorkflowPreset
-} from '@open-pencil/scene-graph/statuses'
-import { randomHex } from '@open-pencil/std/random'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+} from '@opencanvas/scene-graph/statuses'
+import { randomHex } from '@opencanvas/std/random'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 

@@ -3,9 +3,9 @@ import { join } from 'node:path'
 
 import { fakeGoogleFonts, withGoogleFonts } from '#core-tests/helpers/google-fonts'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { FontManager, facesFromStyles } from '@open-pencil/core/text'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import type { CanvasKit, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import { FontManager, facesFromStyles } from '@opencanvas/core/text'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { getCanvasKit } from '#core/canvaskit'
 

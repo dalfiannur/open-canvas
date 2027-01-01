@@ -4,7 +4,7 @@ import {
   parseCSSTransform,
   parseCSSTransformOrigin,
   parseCSSTransforms
-} from '@open-pencil/scene-graph/css'
+} from '@opencanvas/scene-graph/css'
 
 const BOX = { width: 100, height: 50 }
 

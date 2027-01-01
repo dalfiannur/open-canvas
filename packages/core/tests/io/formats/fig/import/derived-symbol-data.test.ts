@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { DerivedSymbolOverride } from '@open-pencil/fig/instance-overrides'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
+import { materializeDocument } from '@opencanvas/fig'
+import type { DerivedSymbolOverride } from '@opencanvas/fig/instance-overrides'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { getNodeLocalMatrix } from '@opencanvas/scene-graph/coordinate'
 
 const guid = (localID: number) => ({ sessionID: 1, localID })
 function derivedChild(

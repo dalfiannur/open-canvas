@@ -1,7 +1,7 @@
 //! Dragging rows of the layer tree: onto a row to go into its layer, or between rows to take a
 //! turn among their siblings.
 
-use open_pencil_native_model::document::Layer;
+use opencanvas_native_model::document::Layer;
 use rune::{Color, DragPayload, El, PayloadHover, PayloadHoverPhase, PointerEvent, Tx, el};
 
 use super::{Editor, canvas::SELECTION, layers};

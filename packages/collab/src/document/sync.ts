@@ -9,23 +9,23 @@ import type {
   DocumentKind,
   EnabledLibraryBinding,
   PluginDataEntry
-} from '@open-pencil/scene-graph'
-import { colorProfileSchema } from '@open-pencil/scene-graph/color'
-import { commentThreadsSchema } from '@open-pencil/scene-graph/comments'
-import { enabledLibraryBindingSchema } from '@open-pencil/scene-graph/libraries'
+} from '@opencanvas/scene-graph'
+import { colorProfileSchema } from '@opencanvas/scene-graph/color'
+import { commentThreadsSchema } from '@opencanvas/scene-graph/comments'
+import { enabledLibraryBindingSchema } from '@opencanvas/scene-graph/libraries'
 import {
   isPluginDataEntry,
-  OPEN_PENCIL_PLUGIN_DATA,
+  OPEN_CANVAS_PLUGIN_DATA,
   readPluginData,
   withPluginData
-} from '@open-pencil/scene-graph/plugin-data'
-import { compareCodeUnits } from '@open-pencil/std/strings'
+} from '@opencanvas/scene-graph/plugin-data'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import type { CollabEditor } from '../editor'
 import { changedIds, writeChanges, type YRecords } from '../records'
 import { readRoot, type YMeta } from '../shared-tree/fields'
 
-const { comments } = OPEN_PENCIL_PLUGIN_DATA
+const { comments } = OPEN_CANVAS_PLUGIN_DATA
 const COLOR_SPACE_KEY = 'colorSpace'
 const KIND_KEY = 'documentKind'
 /** A thread's replies are a map of their own by id, so replies written at once all stay. */

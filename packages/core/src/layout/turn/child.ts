@@ -1,9 +1,9 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getNodeWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
-import type { Box, LayoutNode } from '@open-pencil/taffy'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getNodeWorldBounds } from '@opencanvas/scene-graph/coordinate'
+import type { Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { transformVectorNetwork } from '@opencanvas/scene-graph/vector-network'
+import type { Box, LayoutNode } from '@opencanvas/taffy'
 
 import { stretchesAcross } from '#core/layout/node'
 import {

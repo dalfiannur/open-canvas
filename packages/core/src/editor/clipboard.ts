@@ -1,16 +1,16 @@
 import { uniq } from 'es-toolkit'
 
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { CommittedGraphEventError, type SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { attachedConnectors } from '@open-pencil/scene-graph/connectors'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { CommittedGraphEventError, type SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { attachedConnectors } from '@opencanvas/scene-graph/connectors'
 import {
   getAxisAlignedBoundsInParent,
   getNodeLocalMatrix
-} from '@open-pencil/scene-graph/coordinate'
-import { keepUsedMainComponents, usedMainComponents } from '@open-pencil/scene-graph/instances'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
-import { keepPastedBoundPaints, type AppliedBoundPaints } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/coordinate'
+import { keepUsedMainComponents, usedMainComponents } from '@opencanvas/scene-graph/instances'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import { layerImageHashes } from '@opencanvas/scene-graph/transfer'
+import { keepPastedBoundPaints, type AppliedBoundPaints } from '@opencanvas/scene-graph/variables'
 
 import { prepareClipboardImport } from '#core/clipboard/fig-import'
 import type { FigReaderDiagnostic } from '#core/kiwi/fig/session/options'
@@ -143,7 +143,7 @@ export function createClipboardActions(ctx: EditorContext) {
     ctx.undo.runBatch('Paste', () => {
       const sameDocument = snapshot.sourceRootId === ctx.graph.rootId
       const dependencies = importClipboardDependenciesWithUndo(ctx, snapshot)
-      created = pasteOpenPencilNodes(
+      created = pasteOpenCanvasNodes(
         dependencies.nodes,
         snapshot.placement,
         snapshot.images,
@@ -220,7 +220,7 @@ export function createClipboardActions(ctx: EditorContext) {
     return diagnostics
   }
 
-  function pasteOpenPencilNodes(
+  function pasteOpenCanvasNodes(
     nodes: Array<ClipboardNodeTree>,
     placement: ClipboardPlacement,
     images: Map<string, Uint8Array>,

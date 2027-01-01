@@ -5,9 +5,9 @@ import {
   FIGJAM_COLOR_NAMES,
   figJamColor,
   type FigJamColorName
-} from '@open-pencil/scene-graph/figjam'
-import { useColorCSS } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/scene-graph/figjam'
+import { useColorCSS } from '@opencanvas/vue/controls/color-model'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import FigJamSwatches from './FigJamSwatches.vue'
 

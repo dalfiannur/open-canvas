@@ -68,7 +68,7 @@ export const overlaySet = (
   cell: { width: number; height: number },
   align: 'start' | 'center' = 'start'
 ) => ({
-  openpencil: {
+  opencanvas: {
     variants: { open: 'Open' },
     columns: 'open',
     behaviour: { values: { open: OPEN } },

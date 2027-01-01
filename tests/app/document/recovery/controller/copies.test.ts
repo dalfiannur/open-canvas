@@ -2,8 +2,8 @@ import { describe, expect, jest, test } from 'bun:test'
 
 import { reactive, ref } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import { createDeferred } from '@open-pencil/std/async'
+import { createEditor } from '@opencanvas/core'
+import { createDeferred } from '@opencanvas/std/async'
 
 import { createDocumentChanges } from '@/app/document/io/changes'
 import { createDocumentRecovery } from '@/app/document/recovery/controller'

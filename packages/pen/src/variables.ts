@@ -8,10 +8,10 @@ import {
   type VariableCollectionMode,
   type VariableType,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import type { PenDocument, PenNumber, PenVariable, PenVariableScalar } from './schema'
 

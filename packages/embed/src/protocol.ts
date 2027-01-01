@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-/** The protocol's version, carried by every message as its `openpencil` field. */
+/** The protocol's version, carried by every message as its `opencanvas` field. */
 export const EMBED_PROTOCOL_VERSION = 1
 
 const fileSchema = v.instance(File)

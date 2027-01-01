@@ -1,6 +1,6 @@
 import { defineComponent, h, ref } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { timelineUI } from '@/app/editor/motion/timeline'
 import type { EditorStore } from '@/app/editor/session'

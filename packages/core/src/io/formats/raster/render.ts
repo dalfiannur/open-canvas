@@ -1,27 +1,24 @@
 import { pick, uniq } from 'es-toolkit'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode, ColorProfile } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode, ColorProfile } from '@opencanvas/scene-graph'
+import { toExtendedSRGB } from '@opencanvas/scene-graph/color'
 import {
   getAxisAlignedWorldBounds,
   getNodeLocalMatrix,
   localTransformFromWorld,
   getWorldMatrix
-} from '@open-pencil/scene-graph/coordinate'
-import { CORNER_FIELDS } from '@open-pencil/scene-graph/fields'
-import { unionVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+} from '@opencanvas/scene-graph/coordinate'
+import { CORNER_FIELDS } from '@opencanvas/scene-graph/fields'
+import { unionVisualBounds, type VisualBounds } from '@opencanvas/scene-graph/geometry'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
 import {
   animatedLayersAt,
   type AnimatedLayer,
   type MotionTransform
-} from '@open-pencil/scene-graph/motion'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import {
-  createPatternSourceLookup,
-  resolvedPatternSourceIds
-} from '@open-pencil/scene-graph/paints'
+} from '@opencanvas/scene-graph/motion'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
+import { createPatternSourceLookup, resolvedPatternSourceIds } from '@opencanvas/scene-graph/paints'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { absoluteRenderBounds } from '#core/geometry/render-bounds'

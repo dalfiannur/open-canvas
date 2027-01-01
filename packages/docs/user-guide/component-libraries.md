@@ -78,11 +78,11 @@ Versions you've used are kept on your computer, so their components still show a
 The CLI publishes a `.fig` file as a library the way the app does, keeping the version in the file:
 
 ```sh
-open-pencil libraries publish design-system.fig --id design-system --name "Design System"
+opencanvas libraries publish design-system.fig --id design-system --name "Design System"
 ```
 
-`open-pencil libraries list` shows the library a file publishes and the libraries it uses, with where it finds each:
+`opencanvas libraries list` shows the library a file publishes and the libraries it uses, with where it finds each:
 
 ```sh
-open-pencil libraries list screens.fig
+opencanvas libraries list screens.fig
 ```

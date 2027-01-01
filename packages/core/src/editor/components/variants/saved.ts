@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit/array'
 
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { parseVariantName } from '@open-pencil/scene-graph/variant-name'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { parseVariantName } from '@opencanvas/scene-graph/variant-name'
 
 import { createFigPopulationWorker } from '#core/kiwi/fig/population/client'
 import {

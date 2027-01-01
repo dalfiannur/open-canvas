@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { behaviourControls } from '@open-pencil/dom-css/export'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { emptyBehaviour, withBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { behaviourControls } from '@opencanvas/dom-css/export'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { emptyBehaviour, withBehaviour } from '@opencanvas/scene-graph/behaviours'
 
 import { createIslandState, instanceStates } from '#vue/canvas/islands/state'
 

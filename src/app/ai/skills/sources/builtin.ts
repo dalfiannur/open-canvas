@@ -1,4 +1,4 @@
-import { CODEGEN_PROMPT } from '@open-pencil/core/tools'
+import { CODEGEN_PROMPT } from '@opencanvas/core/tools'
 
 import type { Skill } from '../types'
 

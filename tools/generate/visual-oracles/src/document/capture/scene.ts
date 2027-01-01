@@ -1,6 +1,6 @@
-import type { Fill, SceneGraph, Stroke } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, SceneGraph, Stroke } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import type { SceneOracleNode } from '../scene-oracle'
 

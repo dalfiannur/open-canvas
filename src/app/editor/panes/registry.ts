@@ -5,7 +5,7 @@ import {
   type EditorViewState,
   copyEditorViewState,
   pickEditorViewState
-} from '@open-pencil/core'
+} from '@opencanvas/core'
 
 import {
   closePaneNode,

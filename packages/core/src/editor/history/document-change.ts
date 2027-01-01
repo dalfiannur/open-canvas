@@ -9,15 +9,15 @@ import type {
   SourceMetadata,
   Variable,
   VariableCollection
-} from '@open-pencil/scene-graph'
-import type { TouchedCheckpoint } from '@open-pencil/scene-graph/checkpoint'
-import { withLiveComments } from '@open-pencil/scene-graph/comments'
-import { cloneInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph'
+import type { TouchedCheckpoint } from '@opencanvas/scene-graph/checkpoint'
+import { withLiveComments } from '@opencanvas/scene-graph/comments'
+import { cloneInstanceOverrideState } from '@opencanvas/scene-graph/instances/overrides'
 import {
   createSceneMutationImpact,
   recordSceneMutations
-} from '@open-pencil/scene-graph/mutation-impact'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+} from '@opencanvas/scene-graph/mutation-impact'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
 
 import { diffFields, type FieldChanges } from './diff'
 import {
@@ -154,7 +154,7 @@ function withCommentsOf(root: SceneNode, live: SceneNode): SceneNode {
 
 /**
  * A copy that keeps the layer's values as they are now. Values are replaced, never written into
- * (`materialize-instance.ts` in `@open-pencil/fig`), so sharing them is safe; the graph edits
+ * (`materialize-instance.ts` in `@opencanvas/fig`), so sharing them is safe; the graph edits
  * child lists, source metadata, and override maps in place, so those are copied.
  */
 function captureNode(node: SceneNode): SceneNode {

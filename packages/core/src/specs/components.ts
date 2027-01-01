@@ -1,8 +1,8 @@
 import { sortBy } from 'es-toolkit'
 
-import { elementProps } from '@open-pencil/comark'
-import { componentReferences, Instance, type TreeNode } from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { elementProps } from '@opencanvas/comark'
+import { componentReferences, Instance, type TreeNode } from '@opencanvas/design-jsx'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import { parseSpecBlocks } from './parse'
 

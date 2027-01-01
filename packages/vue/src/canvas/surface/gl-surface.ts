@@ -1,8 +1,8 @@
-import type { CanvasKit, Surface } from '@open-pencil/canvaskit'
-import type { Editor } from '@open-pencil/core'
-import { IS_BROWSER } from '@open-pencil/core/constants'
-import type { ColorProfile } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit, Surface } from '@opencanvas/canvaskit'
+import type { Editor } from '@opencanvas/core'
+import { IS_BROWSER } from '@opencanvas/core/constants'
+import type { ColorProfile } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { UseCanvasOptions } from '#vue/canvas/surface/types'
 

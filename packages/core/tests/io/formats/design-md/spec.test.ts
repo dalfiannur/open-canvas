@@ -2,12 +2,12 @@ import { expect, setDefaultTimeout, test } from 'bun:test'
 
 import { parseFrontmatter } from 'comark'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { readSpecMarkdown } from '@open-pencil/core/specs'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { isDesignSystemSpec } from '@open-pencil/scene-graph/specs'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { readSpecMarkdown } from '@opencanvas/core/specs'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { isDesignSystemSpec } from '@opencanvas/scene-graph/specs'
 
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
 
 setDefaultTimeout(30_000)
 
@@ -17,7 +17,7 @@ test('a DESIGN.md spec placed with no Markdown is made from the document', async
   graph.createVariable('colors/primary', 'COLOR', collection.id, { r: 0, g: 0, b: 0, a: 1 })
   const radius = graph.createVariable('Card', 'FLOAT', collection.id, 12)
   radius.scopes = ['CORNER_RADIUS']
-  const proxy = await new OpenPencilAPI(new FigmaAPI(graph)).createSpec('', { designSystem: true })
+  const proxy = await new OpenCanvasAPI(new FigmaAPI(graph)).createSpec('', { designSystem: true })
   const spec = graph.getNode(proxy.id)
   if (!spec) throw new Error('No spec')
   expect(spec.name).toBe('DESIGN')
@@ -56,7 +56,7 @@ test('a DESIGN.md spec placed on no page keeps the tokens the document lacks', a
   const markdown = ['---', 'name: Heritage', 'rounded:', '  sm: 4px', '---', '', '# Heritage'].join(
     '\n'
   )
-  const proxy = await new OpenPencilAPI(new FigmaAPI(graph)).createSpec(markdown, {
+  const proxy = await new OpenCanvasAPI(new FigmaAPI(graph)).createSpec(markdown, {
     designSystem: true,
     parent: graph.rootId
   })

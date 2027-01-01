@@ -1,4 +1,4 @@
-import type { Canvas, CanvasKit, Paint } from '@open-pencil/canvaskit'
+import type { Canvas, CanvasKit, Paint } from '@opencanvas/canvaskit'
 import type {
   SceneGraph,
   SceneNode,
@@ -6,12 +6,12 @@ import type {
   VectorRegion,
   VectorSegment,
   VectorVertex
-} from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { cubicPoint } from '@open-pencil/scene-graph/geometry'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
+} from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { cubicPoint } from '@opencanvas/scene-graph/geometry'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
+import { transformVectorNetwork } from '@opencanvas/scene-graph/vector-network'
 
 import { drawRegionHatch } from '#core/canvas/overlays/region-hatch'
 import type { SkiaRenderer, RenderOverlays } from '#core/canvas/renderer/skia'

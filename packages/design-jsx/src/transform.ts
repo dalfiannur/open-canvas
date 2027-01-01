@@ -1,7 +1,7 @@
 import { parse } from 'acorn'
 import { transform } from 'sucrase'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 const options = {
   transforms: ['typescript', 'jsx'] as Array<'typescript' | 'jsx'>,

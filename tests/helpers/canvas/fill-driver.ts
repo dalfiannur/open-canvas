@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test'
 export function fillDriver(page: () => Page) {
   function selectedPaint(kind: 'fills' | 'strokes' = 'fills') {
     return page().evaluate((kind) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       const id = store ? [...store.state.selectedIds][0] : undefined
       return id ? (store?.graph.getNode(id)?.[kind][0] ?? null) : null
     }, kind)
@@ -20,7 +20,7 @@ export function fillDriver(page: () => Page) {
     /** The first paint's colour and the variable bound to it, if any; fails with no paint. */
     boundPaint(kind: 'fills' | 'strokes' = 'fills') {
       return page().evaluate((kind) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const id = store ? [...store.state.selectedIds][0] : undefined
         const node = id ? store?.graph.getNode(id) : undefined
         const paint = node?.[kind][0]

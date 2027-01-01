@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, expect, test, vi } from 'bun:test'
 
 import 'fake-indexeddb/auto'
 
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditorStore } from '@/app/editor/session/create'
 import { watchLibraryMainComponents } from '@/app/libraries/main-component'

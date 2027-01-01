@@ -1,4 +1,4 @@
-import { nextShownFrame } from '@open-pencil/vue/shared/frame'
+import { nextShownFrame } from '@opencanvas/vue/shared/frame'
 
 /** How long a download's link stays after its click: long enough for the browser to start it. */
 const DOWNLOAD_LINK_LIFETIME_MS = 100

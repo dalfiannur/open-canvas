@@ -1,13 +1,13 @@
 import { isEqual } from 'es-toolkit'
 
-import { BLACK } from '@open-pencil/scene-graph/constants'
+import { BLACK } from '@opencanvas/scene-graph/constants'
 import {
   isIconModified,
   readIcon,
   type Icon,
   type IconOptions
-} from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/icons'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

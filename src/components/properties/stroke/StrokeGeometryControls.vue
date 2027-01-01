@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { isStrokeCapValue, useStrokeControls } from '@open-pencil/vue/controls/stroke'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MIXED } from '@opencanvas/vue/controls/node-props'
+import { isStrokeCapValue, useStrokeControls } from '@opencanvas/vue/controls/stroke'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import Tip from '@/components/ui/overlay/Tip.vue'

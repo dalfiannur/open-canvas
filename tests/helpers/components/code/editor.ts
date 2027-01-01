@@ -1,6 +1,6 @@
 import { EditorView } from '@codemirror/view'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 /** The CodeMirror view of the editor named `label`, which its content element carries as its name. */
 export function editorViewNamed(label: string): { view: EditorView; content: HTMLElement } {

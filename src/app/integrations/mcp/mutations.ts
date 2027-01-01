@@ -1,4 +1,4 @@
-import { createKeyedMutex } from '@open-pencil/std/async'
+import { createKeyedMutex } from '@opencanvas/std/async'
 
 import type { MCPConnectionID } from './types'
 

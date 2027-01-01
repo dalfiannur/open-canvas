@@ -1,6 +1,6 @@
 //! What a layer's shadows and blurs add around its body.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Layer, Shape as Body},
     paint::{Effect, blur_sigma},
 };

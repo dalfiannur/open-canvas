@@ -12,7 +12,7 @@ export default { title: 'shadcn/Breadcrumb' }
 
 /** Breadcrumb, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => (
     <Breadcrumb>
       <BreadcrumbList>

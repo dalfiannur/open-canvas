@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { openPopup, settleFully } from '#tests/helpers/components/interact'
 import type { MountedComponent } from '#tests/helpers/components/mount'

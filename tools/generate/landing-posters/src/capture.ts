@@ -12,7 +12,7 @@ import {
 import { chromium, type Browser } from '@playwright/test'
 import sharp from 'sharp'
 
-import { withDeadline } from '@open-pencil/std/timing'
+import { withDeadline } from '@opencanvas/std/timing'
 
 /**
  * The visitor's screen for each layout. On a desktop the page caps its content width, so one

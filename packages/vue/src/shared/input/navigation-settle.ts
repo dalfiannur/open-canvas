@@ -1,6 +1,6 @@
 import { onScopeDispose } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 const NAVIGATION_SETTLE_DELAY_MS = 120
 

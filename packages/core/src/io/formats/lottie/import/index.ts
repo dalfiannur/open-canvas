@@ -1,10 +1,10 @@
 import { uniq } from 'es-toolkit'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { lottieFingerprint, withLottie, type Lottie } from '@open-pencil/scene-graph/lottie'
-import { DEFAULT_MOTION_TIMELINE } from '@open-pencil/scene-graph/motion'
-import { isRecord } from '@open-pencil/std/records'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import { lottieFingerprint, withLottie, type Lottie } from '@opencanvas/scene-graph/lottie'
+import { DEFAULT_MOTION_TIMELINE } from '@opencanvas/scene-graph/motion'
+import { isRecord } from '@opencanvas/std/records'
 
 import { IDENTITY_SPACE, type ImportContext, type LottieImportWarning } from './context'
 import { writeLayers } from './layers'

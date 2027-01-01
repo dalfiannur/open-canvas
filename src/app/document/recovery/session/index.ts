@@ -4,7 +4,7 @@ import { createCanvasId } from '@/app/storage/id'
 /** This window's app session; the recovery copies it writes carry this id. */
 export const recoverySessionId = createCanvasId()
 
-const SESSION_LOCK_PREFIX = 'open-pencil:recovery-session:'
+const SESSION_LOCK_PREFIX = 'opencanvas:recovery-session:'
 
 type SessionLocks = Pick<LockManager, 'query' | 'request'>
 

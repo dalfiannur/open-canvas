@@ -1,14 +1,14 @@
-import type { Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { PILL_RADIUS } from '@open-pencil/scene-graph/corners'
+import type { Fill, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { PILL_RADIUS } from '@opencanvas/scene-graph/corners'
 import {
   dimension,
   parseCSSAspectRatio,
   parseCSSNumber,
   parseCSSShadows,
   splitCSSValue
-} from '@open-pencil/scene-graph/css'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/css'
+import type { Size } from '@opencanvas/scene-graph/primitives'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import type { DesignElement, DesignStyleDeclaration } from '../types'
 import { anyCSSColor, colorToFillFromCSS, colorToStrokeFromCSS, pickStyle } from './css-values'

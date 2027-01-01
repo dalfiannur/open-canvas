@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function scene() {
   const editor = createEditor()

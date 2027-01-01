@@ -1,8 +1,8 @@
 import { expect, setSystemTime, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createShaderPaint, withShaderPaints } from '@open-pencil/scene-graph/shaders'
+import { createEditor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createShaderPaint, withShaderPaints } from '@opencanvas/scene-graph/shaders'
 
 import { createDocumentChanges } from '@/app/document/io/changes'
 

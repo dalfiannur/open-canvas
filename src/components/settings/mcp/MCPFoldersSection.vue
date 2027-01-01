@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { mcpDirectories } from '@/app/automation/mcp/preferences'
 import { mcpFolderRows } from '@/app/automation/mcp/settings/tree'

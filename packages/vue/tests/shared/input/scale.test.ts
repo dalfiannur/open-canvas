@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { snapshotScale } from '@open-pencil/scene-graph/scaling'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import { snapshotScale } from '@opencanvas/scene-graph/scaling'
 
 import {
   applyScale,

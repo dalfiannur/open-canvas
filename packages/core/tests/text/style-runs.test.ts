@@ -11,8 +11,8 @@ import {
   toggleBoldInRange,
   toggleDecorationInRange,
   toggleItalicInRange
-} from '@open-pencil/core/text'
-import type { StyleRun } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/text'
+import type { StyleRun } from '@opencanvas/scene-graph'
 
 describe('getStyleAt', () => {
   test('returns style within run', () => {

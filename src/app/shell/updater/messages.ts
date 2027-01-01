@@ -1,4 +1,4 @@
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { MessagesOf } from '@opencanvas/vue/i18n'
 
 export type UpdaterMessages = MessagesOf<'updates'>
 

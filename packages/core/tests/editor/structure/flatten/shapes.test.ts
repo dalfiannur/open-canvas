@@ -2,10 +2,10 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { createEditorWithRenderer, disposeFlattenEditors } from '#core-tests/helpers/flatten'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { BLACK, TRANSPARENT } from '@open-pencil/core/constants'
-import { vectorNetworkToPath } from '@open-pencil/core/vector'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { BLACK, TRANSPARENT } from '@opencanvas/core/constants'
+import { vectorNetworkToPath } from '@opencanvas/core/vector'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 afterEach(disposeFlattenEditors)
 

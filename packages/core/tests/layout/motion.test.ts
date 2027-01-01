@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { animatedLayersAt } from '@open-pencil/scene-graph/motion'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { animatedLayersAt } from '@opencanvas/scene-graph/motion'
 
 import { computeAllLayouts } from '#core/layout'
 import { withMotionLayout } from '#core/layout/motion'

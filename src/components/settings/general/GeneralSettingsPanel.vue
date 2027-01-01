@@ -2,7 +2,7 @@
 import { isEqual } from 'es-toolkit'
 import { computed } from 'vue'
 
-import { type Locale, useMessages, useLocale } from '@open-pencil/vue/i18n'
+import { type Locale, useMessages, useLocale } from '@opencanvas/vue/i18n'
 
 import { recoveryEnabled, setRecoveryEnabled } from '@/app/document/recovery/preferences'
 import { isRightToLeftLocale, mirrorInterfacePreference } from '@/app/i18n/direction'

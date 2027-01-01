@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test'
 import { invalidCheckboxSet, switchSet } from '#dom-css-tests/behaviours/fixtures/controls'
 import { variantStories } from '#dom-css/index'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 /** Each variant's story, by the variant's name, as a reader compares them. */
 function byVariant(graph: SceneGraph, set: SceneNode) {

@@ -1,4 +1,4 @@
-import { useEditorKeyboard, type EditorShortcut } from '@open-pencil/vue/editor/keyboard'
+import { useEditorKeyboard, type EditorShortcut } from '@opencanvas/vue/editor/keyboard'
 
 import { useComments } from '@/app/comments/use'
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'

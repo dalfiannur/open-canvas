@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import type { ShaderPreset } from '@opencanvas/scene-graph/shaders'
 
 import type { CSSFontFaceRule } from './import/font-faces'
 import type { DesignTokens } from './tokens/references'

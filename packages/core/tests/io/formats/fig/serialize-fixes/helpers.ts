@@ -1,8 +1,8 @@
 import { beforeAll } from 'bun:test'
 
-import { sceneNodeToKiwi, FigBlobTable } from '@open-pencil/fig/node-change'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { sceneNodeToKiwi, FigBlobTable } from '@opencanvas/fig/node-change'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 beforeAll(async () => {
   await initCodec()

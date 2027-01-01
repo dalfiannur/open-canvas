@@ -3,8 +3,8 @@ import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, watchEffect } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@opencanvas/core'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useAIChat } from '@/app/ai/chat/use'
 import { useEditorStore } from '@/app/editor/active-store'

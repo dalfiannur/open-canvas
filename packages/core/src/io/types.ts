@@ -1,5 +1,5 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode, ColorProfile } from '@open-pencil/scene-graph'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode, ColorProfile } from '@opencanvas/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas'
 import type { IconProvider } from '#core/icons'

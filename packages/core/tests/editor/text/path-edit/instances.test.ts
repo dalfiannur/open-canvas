@@ -2,8 +2,8 @@ import { afterEach, expect, test } from 'bun:test'
 
 import { straightLineNetwork } from '#core-tests/helpers/text/path'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { createEditor, type Editor } from '#core/editor'
 import { fontManager } from '#core/text/font/manager'

@@ -79,7 +79,7 @@ export const SHOTS: Record<string, Shot> = {
     async take(page) {
       await buildScene(page, playlist())
       await page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const card = store?.graph.getChildren(store.state.currentPageId).at(0)
         if (!store || !card) throw new Error('No playlist')
         store.select(
@@ -100,7 +100,7 @@ export const SHOTS: Record<string, Shot> = {
     async take(page) {
       await buildScene(page, playlist())
       await page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const card = store?.graph.getChildren(store.state.currentPageId).at(0)
         if (!store || !card) throw new Error('No playlist')
         store.select(

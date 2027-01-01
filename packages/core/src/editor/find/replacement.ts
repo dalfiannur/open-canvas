@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { paragraphStylesAfterEdit } from '@open-pencil/scene-graph/text'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { paragraphStylesAfterEdit } from '@opencanvas/scene-graph/text'
 
 import { runsAfterTyping } from '#core/text/style-runs'
 

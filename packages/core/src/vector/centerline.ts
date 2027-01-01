@@ -1,7 +1,7 @@
-import type { CanvasKit, Path } from '@open-pencil/canvaskit'
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { addOpenSegmentsToPath } from '@open-pencil/scene-graph/paths'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit, Path } from '@opencanvas/canvaskit'
+import type { VectorNetwork } from '@opencanvas/scene-graph'
+import { addOpenSegmentsToPath } from '@opencanvas/scene-graph/paths'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 export function fitCircleArc(
   pts: Vector[]

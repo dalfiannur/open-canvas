@@ -2,7 +2,7 @@
 //! bindings, and GUIDs.
 
 use super::patch::styles::reference_of;
-use open_pencil_fig::kiwi::{Malformed, Reader, Result};
+use opencanvas_fig::kiwi::{Malformed, Reader, Result};
 
 use super::fields::{Fields, boolean, string, varuint};
 use crate::{

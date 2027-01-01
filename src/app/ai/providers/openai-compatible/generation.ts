@@ -12,9 +12,9 @@ import {
   type AspectRatio,
   type ImageGenerationRequest,
   type ImageGenerator
-} from '@open-pencil/core/tools'
-import { imageSize } from '@open-pencil/scene-graph/images'
-import { withDeadline } from '@open-pencil/std/timing'
+} from '@opencanvas/core/tools'
+import { imageSize } from '@opencanvas/scene-graph/images'
+import { withDeadline } from '@opencanvas/std/timing'
 
 import {
   assertGenerated,

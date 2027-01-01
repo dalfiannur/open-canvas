@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined, expectFills } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { fontManager } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { expectDefined, expectFills } from '@opencanvas/test-support/assert'
 
 // Results recorded from the same scripts run in live Figma (2026-10-11). Open Canvas reports
 // lengths in pixels, as its node getters do, and paints in the shape `fills` returns.

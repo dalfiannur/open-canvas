@@ -26,7 +26,7 @@ export const Prose = meta.story({
   args: {
     content: `# Compact heading
 
-A paragraph with **bold text**, *emphasis*, and [a link](https://openpencil.dev).
+A paragraph with **bold text**, *emphasis*, and [a link](https://example.com).
 
 ## Smaller heading
 
@@ -89,7 +89,7 @@ export const TaskList = meta.story({
     content: `- [x] Variants created
 - [ ] Checked in preview
 
-See [the guide](https://openpencil.dev/guide).`
+See [the guide](https://example.com/guide).`
   }
 })
 
@@ -105,7 +105,7 @@ export const Streaming = meta.story({
 export const Finishing = meta.story({
   args: {
     content:
-      'The card now **hugs** its content, with `16px` between [its rows](https://openpencil.dev).'
+      'The card now **hugs** its content, with `16px` between [its rows](https://example.com).'
   },
   render: (args) => ({
     components: { ChatMarkdown },

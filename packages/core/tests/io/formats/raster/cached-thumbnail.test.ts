@@ -7,14 +7,14 @@ import {
   renderUntilSettled
 } from '#core-tests/canvas/renderer/tiles/helpers'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 import {
   createCanvasKitRasterCodec,
   readCachedThumbnail,
   renderCachedThumbnail,
   renderThumbnail
-} from '@open-pencil/core/io/formats/raster'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/io/formats/raster'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { BOARD_GRID } from '#core/constants'

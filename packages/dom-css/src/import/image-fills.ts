@@ -1,7 +1,7 @@
-import type { Fill, ImageScaleMode, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
-import { parseCSSURLs, splitCSSLayers } from '@open-pencil/scene-graph/css'
-import { computeImageHash, imageHeader } from '@open-pencil/scene-graph/images'
+import type { Fill, ImageScaleMode, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { TRANSPARENT } from '@opencanvas/scene-graph/constants'
+import { parseCSSURLs, splitCSSLayers } from '@opencanvas/scene-graph/css'
+import { computeImageHash, imageHeader } from '@opencanvas/scene-graph/images'
 
 import type { DesignElement, DesignResource, DesignStyleDeclaration } from '../types'
 import { borderWidths, contentInsets, type ContentInsets } from './box'

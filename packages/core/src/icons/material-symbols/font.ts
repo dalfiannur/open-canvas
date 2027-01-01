@@ -1,7 +1,7 @@
 import { mapValues } from 'es-toolkit'
 
-import type { IconOptions } from '@open-pencil/scene-graph/icons'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
+import type { IconOptions } from '@opencanvas/scene-graph/icons'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
 
 import { tintedIconPath } from '#core/icons/artwork'
 import { resolveIconOptions } from '#core/icons/options'

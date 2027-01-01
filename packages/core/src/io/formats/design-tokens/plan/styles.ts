@@ -7,15 +7,15 @@ import type {
   SceneGraph,
   SceneNode,
   TextLength
-} from '@open-pencil/scene-graph'
-import { colorProfileSchema } from '@open-pencil/scene-graph/color'
-import { mapEffectColors } from '@open-pencil/scene-graph/copy'
-import { parseCSSLetterSpacing } from '@open-pencil/scene-graph/css'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { percentLength, pixelLength, textLengthSchema } from '@open-pencil/scene-graph/text'
-import { effectBindingField, effectBindingTarget } from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph'
+import { colorProfileSchema } from '@opencanvas/scene-graph/color'
+import { mapEffectColors } from '@opencanvas/scene-graph/copy'
+import { parseCSSLetterSpacing } from '@opencanvas/scene-graph/css'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { getSharedStyles } from '@opencanvas/scene-graph/shared-styles'
+import { percentLength, pixelLength, textLengthSchema } from '@opencanvas/scene-graph/text'
+import { effectBindingField, effectBindingTarget } from '@opencanvas/scene-graph/variables'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { tryParseFigmaEffects } from '#core/figma-api/effects'
 import {
@@ -34,7 +34,7 @@ import {
   shadowTokenValue,
   typographyValue
 } from '#core/io/formats/design-tokens/styles'
-import { OPENPENCIL_EXTENSION } from '#core/io/formats/design-tokens/types'
+import { OPENCANVAS_EXTENSION } from '#core/io/formats/design-tokens/types'
 import { trimNumber } from '#core/io/formats/design-tokens/values'
 
 import type { AliasTarget, ImportSkip, ResolvedReference } from './'
@@ -132,7 +132,7 @@ const pixels = (value: unknown) =>
  * the edit wins over the exact fields.
  */
 function ownText(token: ReadToken) {
-  const own = v.safeParse(ownTextSchema, token.extensions[OPENPENCIL_EXTENSION])
+  const own = v.safeParse(ownTextSchema, token.extensions[OPENCANVAS_EXTENSION])
   if (!own.success) return null
   const { text, bindings = {} } = own.output
   return { ...own.output, current: isEqual(token.value, typographyValue(text, bindings)) }
@@ -339,7 +339,7 @@ function effectStyle(
   alias: Alias,
   profile: ColorProfile
 ): Pick<PlannedStyle, 'fields' | 'bindings'> | null {
-  const parsed = v.safeParse(ownEffectsSchema, token.extensions[OPENPENCIL_EXTENSION])
+  const parsed = v.safeParse(ownEffectsSchema, token.extensions[OPENCANVAS_EXTENSION])
   const own = parsed.success ? parsed.output : null
   const ownBindings = own?.bindings ?? {}
   // Extension effects that do not read fall back to the token's own shadows.

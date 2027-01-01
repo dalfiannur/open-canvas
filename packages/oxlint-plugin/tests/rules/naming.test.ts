@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
-const rule = '@open-pencil/structure/no-mixed-case-acronym-identifiers'
+const rule = '@opencanvas/structure/no-mixed-case-acronym-identifiers'
 
 async function count(source: string, options?: Record<string, unknown>): Promise<number> {
   const config = options ? ['error', options] : 'error'

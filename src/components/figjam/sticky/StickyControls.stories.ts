@@ -1,9 +1,9 @@
 import { expect, userEvent, within } from 'storybook/test'
 import { ref } from 'vue'
 
-import type { FigJamTextSize } from '@open-pencil/scene-graph/figjam'
-import { DEFAULT_STICKY_COLOR } from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { FigJamTextSize } from '@opencanvas/scene-graph/figjam'
+import { DEFAULT_STICKY_COLOR } from '@opencanvas/scene-graph/generated'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import preview from '#storybook/preview'
 

@@ -1,6 +1,6 @@
 ---
 title: Privacy and Usage Stats
-description: What OpenPencil sends over the network, why it sends anonymous usage stats, and how to turn every part of it off.
+description: What Open Canvas sends over the network, why it sends anonymous usage stats, and how to turn every part of it off.
 ---
 
 <script setup>
@@ -9,7 +9,7 @@ import {
   describePingFields,
   describeReportFields,
   describeUsageEvents
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 const columns = [
   { key: 'name', label: 'Field', kind: 'code' },
@@ -38,9 +38,15 @@ const reportRows = rows(describeReportFields(), 'Free-form')
 - Official builds send one anonymous ping a day, with no ID. You can turn it off.
 - Detailed usage stats are sent only if you say yes when asked, and you can stop at any time.
 
+::: warning
+
+Open Canvas releases are built with the ping, usage stats, and reports turned off, so they send nothing described above **Other network requests**. `feedback.openpencil.dev` belongs to the OpenPencil project, which Open Canvas started from.
+
+:::
+
 ## Why we collect anything
 
-OpenPencil is built by a small team. We need to know which platforms, file formats, and features people use so we can decide what to build next. We also need to show that OpenPencil is used, because that is what keeps the project funded. A count of active installs and a picture of which features matter answer both questions without knowing anything about you or your work.
+Open Canvas is built by a small team. We need to know which platforms, file formats, and features people use so we can decide what to build next. We also need to show that Open Canvas is used, because that is what keeps the project funded. A count of active installs and a picture of which features matter answer both questions without knowing anything about you or your work.
 
 ## The daily ping
 
@@ -62,7 +68,7 @@ The ping is on by default. Turn it off in **Settings → Privacy**; the app then
 
 ## Usage stats
 
-Usage stats are off until you agree. OpenPencil asks once, in a small prompt that appears after the welcome screen on first launch, or on a later launch if you have not answered, with two equal choices: **No thanks** and **Share stats**. Nothing is selected for you, and you can change your answer later in **Settings → Privacy**.
+Usage stats are off until you agree. Open Canvas asks once, in a small prompt that appears after the welcome screen on first launch, or on a later launch if you have not answered, with two equal choices: **No thanks** and **Share stats**. Nothing is selected for you, and you can change your answer later in **Settings → Privacy**.
 
 When you agree, the app creates a random install ID on your device. It is not linked to an account, an email address, or anything else about you. Usage events are sent with it, together with the build fields above (<code>{{ buildFields }}</code>). When you stop sharing, the app deletes the ID; agreeing again creates a new one.
 
@@ -78,9 +84,9 @@ Accepted events go to [PostHog](https://posthog.com), a product analytics servic
 
 ## Error and problem reports
 
-When OpenPencil's own code throws an unexpected error, an official build adds **Report…** to the error notice; errors from browser extensions or without a stack trace get none. If OpenPencil closed unexpectedly after an error, or the desktop app hit an internal error, the next launch offers the same, once. **Help → Report a Problem…** is always there. Both open a form, and nothing is sent until you choose **Send report**. **What will be sent** shows the exact report before it goes. It has:
+When Open Canvas's own code throws an unexpected error, an official build adds **Report…** to the error notice; errors from browser extensions or without a stack trace get none. If Open Canvas closed unexpectedly after an error, or the desktop app hit an internal error, the next launch offers the same, once. **Help → Report a Problem…** is always there. Both open a form, and nothing is sent until you choose **Send report**. **What will be sent** shows the exact report before it goes. It has:
 
-- For an error: its type and message, scrubbed of keys, tokens, email addresses, and your user name in folder paths, and where in OpenPencil's code it happened. Errors from AI providers, which can quote your prompts, are sent without a message.
+- For an error: its type and message, scrubbed of keys, tokens, email addresses, and your user name in folder paths, and where in Open Canvas's code it happened. Errors from AI providers, which can quote your prompts, are sent without a message.
 - What you write, and an email address if you give one so we can reply.
 - The build fields above (<code>{{ buildFields }}</code>), and your install ID if you share usage stats.
 - If you leave **Include recent activity** on: the last 50 events from **Settings → Diagnostics**, such as errors, timings, and file formats. They never include chat messages or tool output.
@@ -95,12 +101,12 @@ Reports go to `feedback.openpencil.dev`, which passes them to PostHog's error tr
 ## Turning it all off
 
 - **Settings → Privacy** has a switch for the ping and one for usage stats.
-- In the desktop app, starting OpenPencil with `OPENPENCIL_TELEMETRY=0` or `DO_NOT_TRACK=1` in its environment turns off both.
+- In the desktop app, starting Open Canvas with `OPENCANVAS_TELEMETRY=0` or `DO_NOT_TRACK=1` in its environment turns off both.
 - Only official releases send anything. Development servers, self-built apps, and forks send nothing, because the switch that enables sending is set only when we build a release.
 
 ## Other network requests
 
-OpenPencil is local-first, but some features reach the network. The desktop app checks for updates on startup unless you turn that off in **Settings → General**. **Help → Check for Updates…** still checks. Everything else below connects only when you use that feature, and only to the service named.
+Open Canvas is local-first, but some features reach the network. The desktop app checks for updates on startup unless you turn that off in **Settings → General**. **Help → Check for Updates…** still checks. Everything else below connects only when you use that feature, and only to the service named.
 
 | Feature                 | Where it connects                                                                                                                                                                                                                                           |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -110,8 +116,8 @@ OpenPencil is local-first, but some features reach the network. The desktop app 
 | Cloud storage           | The storage provider you configure                                                                                                                                                                                                                          |
 | Fonts                   | Google Fonts and Fontsource, and Bunny Fonts and Fontshare once turned on in **Settings → Fonts**, which can supply a font a document uses that is not installed                                                                                                                                                                                 |
 | Icons                   | The Iconify API, when you search or insert icons                                                                                                                                                                                                            |
-| Icons in imported HTML  | jsDelivr, for an index of icons, and the Iconify API, for the candidate icons an inline SVG is compared with, by name (the SVG is never sent), when you import HTML; turn it off in **Settings → Editor**, or pass `--no-icon-names` to `openpencil import` |
+| Icons in imported HTML  | jsDelivr, for an index of icons, and the Iconify API, for the candidate icons an inline SVG is compared with, by name (the SVG is never sent), when you import HTML; turn it off in **Settings → Editor**, or pass `--no-icon-names` to `opencanvas import` |
 | Open from URL           | The address you open, and the stylesheets, fonts, and pictures its page links, fetched from your device |
 | Stock photos            | Unsplash or Pexels, with your own key, when you search them or place one of their photos                                                                                                                                                                    |
 
-The app, the feedback service, and this page are open source. The event list lives in [`packages/feedback/src/contract`](https://github.com/open-pencil/open-pencil/tree/master/packages/feedback/src/contract), and the tables above are generated from it.
+The app, the feedback service, and this page are open source. The event list lives in [`packages/feedback/src/contract`](https://github.com/dalfiannur/open-canvas/tree/master/packages/feedback/src/contract), and the tables above are generated from it.

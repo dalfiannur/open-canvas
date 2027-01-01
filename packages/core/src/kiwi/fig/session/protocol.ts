@@ -3,9 +3,9 @@ import type {
   FigPatchedArchiveInput,
   FigRecordPatch,
   FigSessionCheckpoint
-} from '@open-pencil/fig'
-import type { FigPageManifestEntry } from '@open-pencil/kiwi/fig'
-import type { SceneNode } from '@open-pencil/scene-graph'
+} from '@opencanvas/fig'
+import type { FigPageManifestEntry } from '@opencanvas/kiwi/fig'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import type { ParseFigFileOptions } from '#core/io/formats/fig/read'
 import type { SerializedSceneGraph } from '#core/kiwi/fig/parse/transfer'

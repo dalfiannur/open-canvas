@@ -1,6 +1,6 @@
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import { motionAddress, type KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import type { Mat3 } from '@opencanvas/scene-graph/matrix'
+import { motionAddress, type KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import type { Container, ImportContext } from './context'
 import { paintedLists, type Paint } from './paints'

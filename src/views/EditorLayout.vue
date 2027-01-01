@@ -2,8 +2,8 @@
 import { useEventListener } from '@vueuse/core'
 import { onMounted, onScopeDispose, watch } from 'vue'
 
-import { provideLibraryAssetSource } from '@open-pencil/vue/controls/library-assets'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { provideLibraryAssetSource } from '@opencanvas/vue/controls/library-assets'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useAutosaveFeedback } from '@/app/document/autosave/feedback'
 import { useDocumentCloseProtection } from '@/app/document/close/use'

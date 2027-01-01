@@ -7,8 +7,8 @@ import {
 import { createSourceIndex } from '#fig/instance-overrides/source-index'
 import { isComponentSetRecord } from '#fig/node-change/convert'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 /** Two sets saved as frames with a variant property, three variants each. */
 function twoSets(): NodeChange[] {

@@ -73,12 +73,12 @@ export async function createTestService() {
     }),
     // Not the wrangler default: a variable of the same name in the process, such as the one GitHub
     // Actions sets to the repository a run belongs to, replaces the configured value.
-    GITHUB_REPOSITORY: 'open-pencil/open-pencil',
+    GITHUB_REPOSITORY: 'dalfiannur/open-canvas',
     POSTHOG_HOST: 'https://eu.i.posthog.com',
     POSTHOG_KEY: 'phc_test',
     GITHUB_TOKEN: 'github-token',
     CLOUDFLARE_ANALYTICS_TOKEN: 'cloudflare-token',
-    ACCESS_TEAM_DOMAIN: 'https://openpencil.cloudflareaccess.com',
+    ACCESS_TEAM_DOMAIN: 'https://opencanvas.cloudflareaccess.com',
     ACCESS_AUD: 'admin-audience',
     POSTHOG_PERSONAL_KEY: 'phx_test',
     // The built dashboard page as the asset binding serves it, at its file path only.

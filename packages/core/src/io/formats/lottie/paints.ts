@@ -1,6 +1,6 @@
-import type { Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { gradientPoint, isGradientFill } from '@open-pencil/scene-graph/gradient'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+import type { Fill, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { gradientPoint, isGradientFill } from '@opencanvas/scene-graph/gradient'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
 
 import { normalizeDashPattern } from '#core/canvas/strokes/draw'
 

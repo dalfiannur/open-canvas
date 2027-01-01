@@ -1,6 +1,6 @@
 //! The constraints panel: its diagram and menus, and what the frame then does.
 
-use open_pencil_native_model::layout::Constraint;
+use opencanvas_native_model::layout::Constraint;
 use rune::PhysicalInput;
 
 use super::*;

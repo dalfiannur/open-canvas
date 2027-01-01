@@ -1,9 +1,9 @@
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js'
 
-import type { NodeChange, PluginData } from '@open-pencil/kiwi/fig/codec'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { renameStillPaintImage } from '@open-pencil/scene-graph/paints'
-import { OPEN_PENCIL_PLUGIN_ID } from '@open-pencil/scene-graph/plugin-data'
+import type { NodeChange, PluginData } from '@opencanvas/kiwi/fig/codec'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import { renameStillPaintImage } from '@opencanvas/scene-graph/paints'
+import { OPEN_CANVAS_PLUGIN_ID } from '@opencanvas/scene-graph/plugin-data'
 
 /** The fields of a paint that reference an image. */
 const IMAGE_FIELDS = ['image', 'imageThumbnail', 'animatedImage'] as const
@@ -94,7 +94,7 @@ export function nameImagesForFigma(
       image.hash = typeof image.hash === 'string' ? renamed : hexToBytes(renamed)
     },
     pluginData(entry) {
-      if (entry.pluginID !== OPEN_PENCIL_PLUGIN_ID) return
+      if (entry.pluginID !== OPEN_CANVAS_PLUGIN_ID) return
       const renamed = renameStillPaintImage(entry.key, entry.value, figmaName)
       if (renamed !== null) entry.value = renamed
     }

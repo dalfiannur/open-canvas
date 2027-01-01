@@ -2,19 +2,19 @@ import type * as BrowserRuntimeModule from '#dom-css/runtime/browser'
 import type { Page } from '@playwright/test'
 import { groupBy, pick } from 'es-toolkit'
 
-import type * as LayersModule from '@open-pencil/core/io/formats/html/layers'
-import type { CSSComputeOptions, DesignDocument, DesignNode } from '@open-pencil/dom-css'
-import type * as DOMCSSBrowserModule from '@open-pencil/dom-css/browser'
-import type * as ExportModule from '@open-pencil/dom-css/export'
-import type { SceneGraph, SceneNode, Variable } from '@open-pencil/scene-graph'
-import type * as SceneGraphModule from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type * as LayersModule from '@opencanvas/core/io/formats/html/layers'
+import type { CSSComputeOptions, DesignDocument, DesignNode } from '@opencanvas/dom-css'
+import type * as DOMCSSBrowserModule from '@opencanvas/dom-css/browser'
+import type * as ExportModule from '@opencanvas/dom-css/export'
+import type { SceneGraph, SceneNode, Variable } from '@opencanvas/scene-graph'
+import type * as SceneGraphModule from '@opencanvas/scene-graph'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import { test } from '#tests/e2e/fixtures'
 import { pageModule } from '#tests/helpers/runner/browser/handle'
 
 const BROWSER_RUNTIME_MODULE = '/packages/dom-css/src/runtime/browser.ts'
-const DOM_CSS_BROWSER_MODULE = '@open-pencil/dom-css/browser'
+const DOM_CSS_BROWSER_MODULE = '@opencanvas/dom-css/browser'
 
 async function ensureAppPage(page: Page) {
   const baseURL = test.info().project.use.baseURL
@@ -31,8 +31,8 @@ async function ensureAppPage(page: Page) {
  */
 export async function browserTokenStylesheet(page: Page) {
   await ensureAppPage(page)
-  const exportModule = await pageModule<typeof ExportModule>(page, '@open-pencil/dom-css/export')
-  const graphModule = await pageModule<typeof SceneGraphModule>(page, '@open-pencil/scene-graph')
+  const exportModule = await pageModule<typeof ExportModule>(page, '@opencanvas/dom-css/export')
+  const graphModule = await pageModule<typeof SceneGraphModule>(page, '@opencanvas/scene-graph')
   return exportModule.evaluate(
     async ({ tokenStylesheet }, { graphModule: { SceneGraph } }) => {
       const graph = new SceneGraph()
@@ -129,7 +129,7 @@ type BrowserImportSource = { html: string } | { classes: readonly string[] }
 
 /**
  * The first layer on the page a public browser import builds from `source`, and the image
- * hashes whose bytes it stored, read in the page through `@open-pencil/dom-css/browser`.
+ * hashes whose bytes it stored, read in the page through `@opencanvas/dom-css/browser`.
  */
 async function importedFirstLayer(page: Page, source: BrowserImportSource, cssText: string) {
   await ensureAppPage(page)
@@ -213,7 +213,7 @@ export async function computedStyleProperties(
   }, properties)
 }
 
-const CORE_HTML_LAYERS_MODULE = '@open-pencil/core/io/formats/html/layers'
+const CORE_HTML_LAYERS_MODULE = '@opencanvas/core/io/formats/html/layers'
 
 /** A layer of imported HTML, as the probes below report it. */
 export interface ImportedLayerSummary {

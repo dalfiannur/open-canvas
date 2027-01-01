@@ -4,10 +4,10 @@ import type {
   Font,
   Paragraph,
   TypefaceFontProvider
-} from '@open-pencil/canvaskit'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
-import type { Size } from '@open-pencil/scene-graph/primitives'
-import { detectTextDirection } from '@open-pencil/scene-graph/text/direction'
+} from '@opencanvas/canvaskit'
+import { faceLoadKey } from '@opencanvas/scene-graph/font-style'
+import type { Size } from '@opencanvas/scene-graph/primitives'
+import { detectTextDirection } from '@opencanvas/scene-graph/text/direction'
 
 import { ResourceCache } from '#core/cache/resource'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

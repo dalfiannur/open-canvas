@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { repairDoubledCopies } from '@open-pencil/scene-graph/instances'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { DEFAULT_HISTORY_LIMIT } from '@open-pencil/scene-graph/undo'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { repairDoubledCopies } from '@opencanvas/scene-graph/instances'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { DEFAULT_HISTORY_LIMIT } from '@opencanvas/scene-graph/undo'
 
 /**
  * A List component whose layer A an instance overrides, deleted, then `edits` other edits that

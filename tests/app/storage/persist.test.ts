@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import {
   createMemoryLocalCanvasStore,

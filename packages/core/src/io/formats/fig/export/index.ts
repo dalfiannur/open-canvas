@@ -5,7 +5,7 @@ import {
   renameFigArchive,
   streamFigArchive,
   type FigUnreadVariable
-} from '@open-pencil/fig'
+} from '@opencanvas/fig'
 import {
   isUnusedDeletedComponent,
   nameImagesForFigma,
@@ -13,13 +13,13 @@ import {
   placeSlotContent,
   type FigNodeChangeExportRuntime,
   sceneNodeToKiwi
-} from '@open-pencil/fig/node-change'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { fractionalPosition } from '@open-pencil/scene-graph/order-keys'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/fig/node-change'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { fractionalPosition } from '@opencanvas/scene-graph/order-keys'
+import type { GUID } from '@opencanvas/scene-graph/primitives'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { figCompressionLevel } from '#core/io/formats/fig/compression'
 import { cloneSceneGraphForFigExport } from '#core/kiwi/fig/parse/transfer'

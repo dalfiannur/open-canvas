@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 import { renderNodesToPixels, withHeadlessExport } from '#core/io/formats/raster'
 import { computeAllLayouts } from '#core/layout'

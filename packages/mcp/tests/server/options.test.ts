@@ -12,10 +12,10 @@ import {
   MCP_AGENT_HEADER,
   MCP_DEFERS_TOOLS_HEADER,
   MCP_CHAT_HEADER
-} from '@open-pencil/core/constants'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { MAX_LAYOUT_SPACING } from '@open-pencil/scene-graph/layout'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/constants'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { MAX_LAYOUT_SPACING } from '@opencanvas/scene-graph/layout'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { startServer, type ServerHandle } from '#mcp/server'
 import { createToolDescriptors, getMCPToolDefinitions } from '#mcp/tool/manifest'
@@ -32,8 +32,8 @@ import {
 } from '../helpers/server'
 
 const isUnix = process.platform !== 'win32'
-const SOCKET_DIR = join(tmpdir(), `openpencil-test-server-${process.pid}`)
-const TEST_MCP_ROOT = join(tmpdir(), 'open-pencil-mcp-root')
+const SOCKET_DIR = join(tmpdir(), `opencanvas-test-server-${process.pid}`)
+const TEST_MCP_ROOT = join(tmpdir(), 'opencanvas-mcp-root')
 const TEST_AUTH_TOKEN = 'test-auth-token'
 const TEST_CLIENT_AUTH_TOKEN = 'test-client-token'
 let testCounter = 0
@@ -1028,7 +1028,7 @@ describe('MCP sessions as agents', () => {
 
   test('every resumed call carries its predecessor even if the open notice is lost', async () => {
     const resumes = '123e4567-e89b-12d3-a456-426614174000'
-    await withAgentClient({ 'x-openpencil-resumes': resumes }, async (client, browser) => {
+    await withAgentClient({ 'x-opencanvas-resumes': resumes }, async (client, browser) => {
       await client.callTool({ name: 'get_page_tree', arguments: {} })
       expect(agentOf(browser)).toMatchObject({ resumes })
     })

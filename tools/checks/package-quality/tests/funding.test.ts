@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { FUNDING_URL, validateFunding } from '#package-quality/checks/funding'
 
-const manifest = { name: '@open-pencil/example', version: '1.0.0' }
-const fork = { name: '@open-pencil/taffy', version: '1.0.0' }
+const manifest = { name: '@opencanvas/example', version: '1.0.0' }
+const fork = { name: '@opencanvas/taffy', version: '1.0.0' }
 
 describe('funding metadata', () => {
   test('requires the funding URL on our own packages', () => {

@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { slotScope } from '@open-pencil/scene-graph/slots'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { slotScope } from '@opencanvas/scene-graph/slots'
 
 import { getNodeEditCapability } from '#core/editor/capabilities'
 import { resolveEditorProfile } from '#core/editor/views'

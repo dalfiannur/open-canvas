@@ -3,7 +3,7 @@ import { afterEach, expect, test, vi } from 'bun:test'
 import 'fake-indexeddb/auto'
 import { effectScope } from 'vue'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { setActiveEditorStore, useActiveEditorStoreRef } from '@/app/editor/active-store'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

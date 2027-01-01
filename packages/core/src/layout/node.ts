@@ -1,4 +1,4 @@
-import type { GridTrack, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { GridTrack, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   clampLayoutLength,
   enforcedAspectRatio,
@@ -9,13 +9,13 @@ import {
   MAX_LAYOUT_LENGTH,
   relativeBasisSize,
   resolveRelativeSize
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 import {
   type AlignContent,
   type AlignItems,
   type GridTrack as LayoutTrack,
   LayoutNode
-} from '@open-pencil/taffy'
+} from '@opencanvas/taffy'
 
 import { ownAxisAlong, turnOf } from './turn/kind'
 

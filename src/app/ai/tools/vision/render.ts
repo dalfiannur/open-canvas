@@ -1,4 +1,4 @@
-import { computeContentBounds } from '@open-pencil/core/io/formats/raster'
+import { computeContentBounds } from '@opencanvas/core/io/formats/raster'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

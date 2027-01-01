@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import * as figModule from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { untilAborted } from '@open-pencil/std/timing'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import * as figModule from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { untilAborted } from '@opencanvas/std/timing'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'

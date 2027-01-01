@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 import {
   applyLintFixes,
   createLinter,
   graphFixTarget,
   safeFixes,
   type LintMessage
-} from '@open-pencil/core/lint'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/lint'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 const BLUE = { r: 0.23, g: 0.51, b: 0.96, a: 1 }
 const RED = { r: 0.9, g: 0.1, b: 0.1, a: 1 }
 

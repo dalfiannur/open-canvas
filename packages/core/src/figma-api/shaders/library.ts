@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { Effect, Fill, SceneNode } from '@open-pencil/scene-graph'
+import type { Effect, Fill, SceneNode } from '@opencanvas/scene-graph'
 import {
   createShaderEffect,
   createShaderPaint,
@@ -8,7 +8,7 @@ import {
   shaderOfPaint,
   shaderPresetSchema,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import {
   loadedShaderCatalog,
@@ -27,8 +27,8 @@ import {
 import type { FigmaShader, FigmaShaderEffect, ShaderSite, ShaderWrites } from './types'
 
 /**
- * Open Canvas's own shaders are the `shaders` library's components, named `openpencil.<Type>`,
- * such as `openpencil.Aurora`; `openpencil.preset` takes a whole preset, several components
+ * Open Canvas's own shaders are the `shaders` library's components, named `opencanvas.<Type>`,
+ * such as `opencanvas.Aurora`; `opencanvas.preset` takes a whole preset, several components
  * stacked, as its `properties`. Their properties are the components' props, keyed by name and
  * holding the library's own values: positions from 0 to 1 and colours as CSS strings.
  */

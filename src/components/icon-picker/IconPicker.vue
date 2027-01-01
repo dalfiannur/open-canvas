@@ -2,10 +2,10 @@
 import { compact } from 'es-toolkit'
 import { computed, ref, watch } from 'vue'
 
-import type { IconCollection } from '@open-pencil/core/icons'
-import { iconNames } from '@open-pencil/scene-graph/icons'
-import { useIconSearch } from '@open-pencil/vue/controls/icon'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { IconCollection } from '@opencanvas/core/icons'
+import { iconNames } from '@opencanvas/scene-graph/icons'
+import { useIconSearch } from '@opencanvas/vue/controls/icon'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { lastIconSet, recentIcons, rememberIcon } from '@/app/editor/icons/history'

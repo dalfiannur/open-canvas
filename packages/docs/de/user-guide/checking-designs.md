@@ -6,7 +6,7 @@ description: Probleme bei Barrierefreiheit, Konsistenz und Struktur mit dem Prü
 
 # Designs prüfen
 
-OpenPencil prüft die aktuelle Seite, während du arbeitest, und weist auf Ebenen hin, die gängige Designregeln verletzen: schwer lesbarer Text, Bedienelemente, die zum Antippen zu klein sind, Farben, die eine Variable verwenden sollten, und Abstände außerhalb der Skala.
+Open Canvas prüft die aktuelle Seite, während du arbeitest, und weist auf Ebenen hin, die gängige Designregeln verletzen: schwer lesbarer Text, Bedienelemente, die zum Antippen zu klein sind, Farben, die eine Variable verwenden sollten, und Abstände außerhalb der Skala.
 
 ## Probleme finden
 
@@ -62,4 +62,4 @@ Das Einstellungsmenü im Prüfen-Panel wechselt zwischen Regelvorgaben:
 
 Schalte eine einzelne Regel über das Menü ihrer Gruppe aus. **Turn on turned-off rules** im Einstellungsmenü schaltet sie wieder ein. Vorgaben und ausgeschaltete Regeln bleiben zwischen Sitzungen gespeichert.
 
-Dieselben Regeln laufen in der Kommandozeile mit `openpencil lint`; siehe [Dateien inspizieren](/de/developers/cli/inspecting).
+Dieselben Regeln laufen in der Kommandozeile mit `opencanvas lint`; siehe [Dateien inspizieren](/de/developers/cli/inspecting).

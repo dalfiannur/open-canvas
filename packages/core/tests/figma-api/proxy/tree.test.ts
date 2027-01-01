@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { createAPI } from '#core-tests/helpers/figma-api'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 describe('tree operations', () => {
   test('appendChild reparents', () => {
     const api = createAPI()

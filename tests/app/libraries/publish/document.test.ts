@@ -6,11 +6,11 @@ import {
   readPublishedLibraryRevision,
   readSourceLibraryPublication,
   writeSourceLibraryPublication
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+} from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import {
   setActiveEditorStore,

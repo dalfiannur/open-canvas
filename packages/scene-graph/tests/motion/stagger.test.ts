@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { mapValues } from 'es-toolkit/object'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   animatedLayer,
   animatesUnder,
@@ -11,9 +11,9 @@ import {
   staggerPieces,
   staggerSteps,
   type MotionPreset
-} from '@open-pencil/scene-graph/motion'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/motion'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 const stagger = (settings: MotionPreset['settings'] = {}, offset = 0): MotionPreset => ({
   kind: 'text_stagger',

@@ -9,7 +9,7 @@ import {
 } from '@tanstack/hotkeys'
 import { compact } from 'es-toolkit'
 
-import { parseShortcut } from '@open-pencil/vue/editor/commands'
+import { parseShortcut } from '@opencanvas/vue/editor/commands'
 
 /** A shortcut as a CodeMirror key: `Alt+Enter` is `Alt-Enter`, `Mod+Z` is `Mod-z`. */
 export function codeMirrorKey(shortcut: HotkeyChord): string {

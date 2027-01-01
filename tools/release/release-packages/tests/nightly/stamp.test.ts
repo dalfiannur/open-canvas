@@ -18,39 +18,39 @@ test('writes the nightly version where the editor, the bundles, and the npm pack
     await writeFile(
       join(root, 'package.json'),
       JSON.stringify({
-        name: 'open-pencil',
+        name: 'opencanvas',
         version: '0.17.0-beta.5',
         workspaces: ['packages/mcp', 'packages/internal']
       })
     )
     await writeFile(
       join(root, 'desktop/tauri.conf.json'),
-      JSON.stringify({ productName: 'OpenPencil', version: '0.17.0-beta.5' })
+      JSON.stringify({ productName: 'Open Canvas', version: '0.17.0-beta.5' })
     )
     await writeFile(
       join(root, 'packages/mcp/package.json'),
-      JSON.stringify({ name: '@open-pencil/mcp', version: '0.17.0-beta.5' })
+      JSON.stringify({ name: '@opencanvas/mcp', version: '0.17.0-beta.5' })
     )
     await writeFile(
       join(root, 'packages/internal/package.json'),
-      JSON.stringify({ name: '@open-pencil/internal', version: '0.0.0', private: true })
+      JSON.stringify({ name: '@opencanvas/internal', version: '0.0.0', private: true })
     )
     await stampNightlyVersion(root, '0.17.0-nightly.20261116')
     expect(await readJSON(join(root, 'package.json'))).toEqual({
-      name: 'open-pencil',
+      name: 'opencanvas',
       version: '0.17.0-nightly.20261116',
       workspaces: ['packages/mcp', 'packages/internal']
     })
     expect(await readJSON(join(root, 'desktop/tauri.conf.json'))).toEqual({
-      productName: 'OpenPencil',
+      productName: 'Open Canvas',
       version: '0.17.0-nightly.20261116'
     })
     expect(await readJSON(join(root, 'packages/mcp/package.json'))).toEqual({
-      name: '@open-pencil/mcp',
+      name: '@opencanvas/mcp',
       version: '0.17.0-nightly.20261116'
     })
     expect(await readJSON(join(root, 'packages/internal/package.json'))).toEqual({
-      name: '@open-pencil/internal',
+      name: '@opencanvas/internal',
       version: '0.0.0',
       private: true
     })

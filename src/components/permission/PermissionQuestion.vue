@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { acpPermissionOptionTestId, vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { acpPermissionOptionTestId, vTestId } from '@opencanvas/vue/testing'
 
 import { ALLOW_MODE, type PermissionQuestion } from '@/app/shell/permission/questions'
 import { summarizeToolCall } from '@/app/shell/permission/tool-call'

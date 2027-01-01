@@ -6,7 +6,7 @@ import {
   parseCSSURLReferences,
   parseFragmentReference,
   trimCSSWhitespace
-} from '@open-pencil/scene-graph/css'
+} from '@opencanvas/scene-graph/css'
 
 describe('parseCSSNumber', () => {
   test.each([

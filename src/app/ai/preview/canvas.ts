@@ -1,17 +1,17 @@
 import { uniq } from 'es-toolkit/array'
 import { watch } from 'vue'
 
-import type { CanvasKit, SkPicture } from '@open-pencil/canvaskit'
+import type { CanvasKit, SkPicture } from '@opencanvas/canvaskit'
 import {
   recordJSXPreview,
   stageJSXPreview,
   stageSpecPreview,
   type StagedJSXPreview
-} from '@open-pencil/core/design-jsx'
-import { computeContentBounds } from '@open-pencil/core/io/formats/raster'
-import type { JSXPreviewNode } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/core/design-jsx'
+import { computeContentBounds } from '@opencanvas/core/io/formats/raster'
+import type { JSXPreviewNode } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import {
   getActiveEditorStoreOrNull,

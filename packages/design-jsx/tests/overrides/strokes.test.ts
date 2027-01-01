@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { applyStrokeOverrides } from '#design-jsx/overrides/strokes'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 function strokeOverrides(props: Record<string, unknown>): Partial<SceneNode> {
   const overrides: Partial<SceneNode> = {}

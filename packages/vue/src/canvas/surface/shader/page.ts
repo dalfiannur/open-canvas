@@ -1,10 +1,6 @@
-import type { Editor } from '@open-pencil/core'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import {
-  readShaderPaints,
-  shaderOfPaint,
-  type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+import type { Editor } from '@opencanvas/core'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { readShaderPaints, shaderOfPaint, type ShaderPreset } from '@opencanvas/scene-graph/shaders'
 
 /** A shader image painted on a page, with the layers that paint it. */
 export interface PageShader {

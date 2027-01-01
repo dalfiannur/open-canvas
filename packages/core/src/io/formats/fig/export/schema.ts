@@ -1,9 +1,9 @@
 import { deflateSync } from 'fflate'
 
-import { figWriteSchema } from '@open-pencil/fig'
-import { getCompiledSchema, getSchemaBytes } from '@open-pencil/kiwi/fig/codec'
-import { compileSchema } from '@open-pencil/kiwi/schema-runtime'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { figWriteSchema } from '@opencanvas/fig'
+import { getCompiledSchema, getSchemaBytes } from '@opencanvas/kiwi/fig/codec'
+import { compileSchema } from '@opencanvas/kiwi/schema-runtime'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 /**
  * The schema a write encodes with and embeds. A document from a .fig file keeps that file's own:

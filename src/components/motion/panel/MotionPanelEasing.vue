@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
-import type { Keyframe } from '@open-pencil/scene-graph/motion'
+import type { Easing } from '@opencanvas/scene-graph'
+import type { Keyframe } from '@opencanvas/scene-graph/motion'
 import {
   bindMotion,
   motionControl,
   setMotion,
   type MotionPatch
-} from '@open-pencil/vue/controls/motion'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+} from '@opencanvas/vue/controls/motion'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import MotionFields from '@/components/inputs/MotionFields.vue'

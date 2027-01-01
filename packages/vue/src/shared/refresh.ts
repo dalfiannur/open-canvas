@@ -1,6 +1,6 @@
 import { useEventListener, useIntervalFn } from '@vueuse/core'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@opencanvas/core/constants'
 
 export type UseAutoRefreshOptions = {
   /** How often to refresh while the page is visible, in milliseconds; off when absent or 0. */

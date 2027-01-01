@@ -4,10 +4,10 @@ import {
   sceneNodeToDesignDocument,
   type DesignElement,
   type DesignNode
-} from '@open-pencil/dom-css/export'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { Keyframe } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/dom-css/export'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import type { Keyframe } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 const at = (time: number, value: number): Keyframe => ({
   time,

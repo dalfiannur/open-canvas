@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { layoutSizingUpdates } from '@open-pencil/scene-graph/layout'
+import { createEditor } from '@opencanvas/core'
+import { layoutSizingUpdates } from '@opencanvas/scene-graph/layout'
 
 /** A 300-wide row, wrapping or not, with gap 16 around 100, 120 and 140 wide rectangles. */
 function row(layoutWrap: 'WRAP' | 'NO_WRAP') {

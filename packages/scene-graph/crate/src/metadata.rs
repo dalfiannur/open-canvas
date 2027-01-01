@@ -7,7 +7,7 @@
 
 use std::collections::BTreeMap;
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     ExportConstraintType, ExportSettings, ImageType, NodeChange, PluginData, PluginRelaunchData,
 };
 use serde::Serialize;

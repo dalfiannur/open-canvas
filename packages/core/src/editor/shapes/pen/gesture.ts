@@ -1,4 +1,4 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { PEN_CLOSE_MIN_POINTS, PEN_CLOSE_THRESHOLD } from '#core/constants'
 import type { EditorContext } from '#core/editor/types'

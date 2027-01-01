@@ -1,11 +1,11 @@
 ---
 title: MCP Server
-description: Connect Claude Code, Cursor, Windsurf, and other MCP clients to OpenPencil for AI-assisted design inspection and editing.
+description: Connect Claude Code, Cursor, Windsurf, and other MCP clients to Open Canvas for AI-assisted design inspection and editing.
 ---
 
 # MCP Server
 
-OpenPencil includes an MCP (Model Context Protocol) server that lets AI coding tools — Claude Code, Cursor, Windsurf, etc. — read and modify designs through the running app.
+Open Canvas includes an MCP (Model Context Protocol) server that lets AI coding tools — Claude Code, Cursor, Windsurf, etc. — read and modify designs through the running app.
 
 Two transports: **stdio** for MCP clients, and **Streamable HTTP** for browser extensions and scripts. On macOS and Linux, local clients prefer a private Unix domain socket; Windows and unavailable sockets fall back to localhost TCP.
 
@@ -27,7 +27,7 @@ Leave the permission switch off to keep file prompts. Turn it on only for a fold
 
 Turn on **Share only the selection** in **Settings → MCP → Local server** to let MCP clients read only the layers you select. Clients then get `get_selection`, `get_node`, `get_page_tree`, `describe`, and `export_image`, and no tools that edit, open files, list documents, or change settings. Every node a call names must be a selected layer or inside one; `describe` and `export_image` read the selection when given no IDs, and `get_page_tree` needs a `root_id` from the selection. `export_image` returns the image but cannot write it to a file. With nothing selected, calls fail and ask the user to select layers.
 
-The server enforces this on every call it sends to the app, including `POST /rpc` and stdio clients, so a client cannot widen it. Restart the MCP server to apply the change. For a server you start yourself, set `OPENPENCIL_MCP_SCOPE=selection`; a stdio client can also set it to limit itself while the server shares the whole document.
+The server enforces this on every call it sends to the app, including `POST /rpc` and stdio clients, so a client cannot widen it. Restart the MCP server to apply the change. For a server you start yourself, set `OPENCANVAS_MCP_SCOPE=selection`; a stdio client can also set it to limit itself while the server shares the whole document.
 
 ## Browser-native WebMCP (experimental) {#webmcp}
 
@@ -35,27 +35,25 @@ WebMCP is **off by default**. Open **Settings → MCP → WebMCP** and choose **
 
 For local testing, use a Chrome version exposing `document.modelContext`, enable `chrome://flags/#enable-webmcp-testing`, and relaunch the browser. Open a document, enable access in Settings, and connect a WebMCP-capable browser agent or the [Model Context Tool Inspector](https://developer.chrome.com/docs/ai/webmcp). Settings shows browser support and registration status. See the [Chrome WebMCP guide](https://developer.chrome.com/docs/ai/webmcp) for current availability.
 
-In supported browsers, OpenPencil registers the selected reviewed set of tools directly in the workspace. Browser agents can inspect nodes, JSX, variables, components, and design patterns, and edit existing layer properties and variable values without installing or connecting an MCP server.
+In supported browsers, Open Canvas registers the selected reviewed set of tools directly in the workspace. Browser agents can inspect nodes, JSX, variables, components, and design patterns, and edit existing layer properties and variable values without installing or connecting an MCP server.
 
 Tools target the document and page active when the call starts. Switching tabs does not redirect an in-flight call. Closing the workspace unregisters the tools. Tool inputs are validated and large inspection results require a narrower query. Oversized editing results are omitted with a committed-edit notice rather than reporting a successful edit as failed.
 
 Edits to geometry, paints, layout, text, and variable bindings/values commit synchronously as individual undoable operations. Failed edits roll back, and undo targets the original document/page even after a page switch. Cancellation prevents an edit from starting; cancellation after commit does not reverse it. Font loading finishes separately without holding a mutation transaction open. Atomic editing currently requires a document with at most 10,000 nodes and variables combined; this shared limit also applies when the same editing tools run through app AI/MCP.
 
-This surface does **not** expose structural creation/deletion, arbitrary JavaScript/JSX execution, image loading, filesystem operations, or credentials. Those tools retain their existing AI/MCP paths. WebMCP is an evolving browser proposal, not universally available; unsupported browsers continue to use OpenPencil normally. The stdio and HTTP integrations below remain independent.
+This surface does **not** expose structural creation/deletion, arbitrary JavaScript/JSX execution, image loading, filesystem operations, or credentials. Those tools retain their existing AI/MCP paths. WebMCP is an evolving browser proposal, not universally available; unsupported browsers continue to use Open Canvas normally. The stdio and HTTP integrations below remain independent.
 
 ## Install
 
 ```sh
-npm install -g @open-pencil/mcp
+npm install -g @opencanvas/mcp
 ```
 
-Or run it without installing: `npx -y @open-pencil/mcp` starts the stdio server. MCP clients that install servers from the [MCP Registry](https://registry.modelcontextprotocol.io) list it as `dev.openpencil/mcp`.
-
-The package is also listed in the [Glama MCP server directory](https://glama.ai/mcp/servers/open-pencil/open-pencil).
+Or run it without installing: `npx -y @opencanvas/mcp` starts the stdio server. MCP clients that install servers from the [MCP Registry](https://registry.modelcontextprotocol.io) list it as `io.github.dalfiannur/opencanvas-mcp`.
 
 ## Stdio (Claude Code, Cursor, etc.)
 
-The stdio server discovers the running OpenPencil app automatically. It prefers the app's Unix domain socket on macOS and Linux and falls back to localhost TCP when needed. Make sure the desktop app is open with a document loaded.
+The stdio server discovers the running Open Canvas app automatically. It prefers the app's Unix domain socket on macOS and Linux and falls back to localhost TCP when needed. Make sure the desktop app is open with a document loaded.
 
 If the connection drops during a file operation, check the document and the destination file (for example, the PNG requested from `export_image`) before repeating it: the server may already have applied the change. The stdio client looks for the server again but does not replay a request whose outcome is unknown. A replacement server must support the client's access restrictions. If the bridge reopens a session and the app no longer knows which document it targeted, pass an explicit `document_id` from `list_documents` rather than relying on the active tab.
 
@@ -64,8 +62,8 @@ If the connection drops during a file operation, check the document and the dest
 Install the MCP package and register it with Claude Code:
 
 ```sh
-npm install -g @open-pencil/mcp
-claude mcp add --scope user open-pencil -- openpencil-mcp
+npm install -g @opencanvas/mcp
+claude mcp add --scope user opencanvas -- opencanvas-mcp
 ```
 
 Check the connection:
@@ -74,12 +72,12 @@ Check the connection:
 claude mcp list
 ```
 
-Claude Code asks before using each MCP tool unless you allow the server's tools. To auto-approve OpenPencil tools only, add this to `~/.claude/settings.json`:
+Claude Code asks before using each MCP tool unless you allow the server's tools. To auto-approve Open Canvas tools only, add this to `~/.claude/settings.json`:
 
 ```json
 {
   "permissions": {
-    "allow": ["mcp__open-pencil__*"]
+    "allow": ["mcp__opencanvas__*"]
   }
 }
 ```
@@ -89,7 +87,7 @@ This is narrower than `--permission-mode bypassPermissions`, which skips prompts
 Example prompt:
 
 ```text
-Use the open-pencil MCP server to inspect the current page and create a small hero section on the canvas.
+Use the opencanvas MCP server to inspect the current page and create a small hero section on the canvas.
 ```
 
 ### Other MCP clients
@@ -99,8 +97,8 @@ Add to your MCP config (for example `.cursor/mcp.json`):
 ```json
 {
   "mcpServers": {
-    "open-pencil": {
-      "command": "openpencil-mcp"
+    "opencanvas": {
+      "command": "opencanvas-mcp"
     }
   }
 }
@@ -112,9 +110,9 @@ Or run from source without installing:
 ```json [Bun]
 {
   "mcpServers": {
-    "open-pencil": {
+    "opencanvas": {
       "command": "bun",
-      "args": ["/path/to/open-pencil/packages/mcp/src/stdio.ts"]
+      "args": ["/path/to/opencanvas/packages/mcp/src/stdio.ts"]
     }
   }
 }
@@ -123,9 +121,9 @@ Or run from source without installing:
 ```json [Node.js]
 {
   "mcpServers": {
-    "open-pencil": {
+    "opencanvas": {
       "command": "npx",
-      "args": ["tsx", "/path/to/open-pencil/packages/mcp/src/stdio.ts"]
+      "args": ["tsx", "/path/to/opencanvas/packages/mcp/src/stdio.ts"]
     }
   }
 }
@@ -137,7 +135,7 @@ Or run from source without installing:
 For browser extensions, scripts, CI, or any HTTP client:
 
 ```sh
-openpencil-mcp-http
+opencanvas-mcp-http
 ```
 
 Or from source: `bun packages/mcp/src/index.ts` / `npx tsx packages/mcp/src/index.ts`
@@ -145,18 +143,18 @@ Or from source: `bun packages/mcp/src/index.ts` / `npx tsx packages/mcp/src/inde
 Security defaults:
 
 - Unix socket and discovery files are created with owner-only permissions on macOS and Linux.
-- TCP binds to `127.0.0.1` and uses port 7600 by default. The desktop app starts its server on the port set in Settings › MCP, or on `OPENPENCIL_MCP_PORT` when the app is started with it; if another program holds that port, Settings says so and asks for another one.
-- A server on another port keeps its own socket and discovery file, `mcp-<port>.sock` and `mcp-<port>.json`, so it runs beside one on port 7600, such as a development server. The CLI and the stdio server reach the server whose port `OPENPENCIL_MCP_PORT` names, and the one on port 7600 without it.
+- TCP binds to `127.0.0.1` and uses port 7600 by default. The desktop app starts its server on the port set in Settings › MCP, or on `OPENCANVAS_MCP_PORT` when the app is started with it; if another program holds that port, Settings says so and asks for another one.
+- A server on another port keeps its own socket and discovery file, `mcp-<port>.sock` and `mcp-<port>.json`, so it runs beside one on port 7600, such as a development server. The CLI and the stdio server reach the server whose port `OPENCANVAS_MCP_PORT` names, and the one on port 7600 without it.
 - Authentication is enabled by default with a generated token stored in the private discovery file.
 - The discovery file holds two tokens. `authToken` is the server's own: the app, the CLI, and the stdio server use it, and it also opens `/rpc` and `/files`, which the tool settings do not limit. `clientToken` opens `/mcp` only, and other routes answer it with `403 insufficient_scope`. Give an MCP client you connect over HTTP the `clientToken`, so it gets the tools as configured and nothing else; the app does the same for the coding agents it starts.
 - `eval` is disabled.
 - The desktop app starts its own server and keeps the server's token: the editor gets an app token, which only registers it, and the client token. Before a tool reads or writes a file a client named, such as `open_document`, `save_document` with a path, or an export to a path, the server asks the desktop app, which asks you in a window of its own; an answer holds until the server stops. A document tool that names a document file in a folder you trusted in **Settings → MCP → MCP folders** goes ahead without the window, and so do an image fill from a PNG, JPEG, or WebP file and an image, SVG, or PDF export into a file named for its format. A package that starts no programs, such as the Snap, uses a server you start yourself.
-- A server you start yourself limits file tools to `OPENPENCIL_MCP_ROOT`, which defaults to the current working directory, or the home directory on Windows. It takes several absolute folders separated as in `PATH`, with `:` (`;` on Windows), such as `OPENPENCIL_MCP_ROOT="$HOME/work/app:$HOME/work/site"`; a list with a relative folder stops the server rather than widening access. File tools reject paths that escape the allowed folders through a symlink.
-- The stdio server takes its folders from the server it connects to. Its own `OPENPENCIL_MCP_ROOT` can only narrow them to a folder inside one.
+- A server you start yourself limits file tools to `OPENCANVAS_MCP_ROOT`, which defaults to the current working directory, or the home directory on Windows. It takes several absolute folders separated as in `PATH`, with `:` (`;` on Windows), such as `OPENCANVAS_MCP_ROOT="$HOME/work/app:$HOME/work/site"`; a list with a relative folder stops the server rather than widening access. File tools reject paths that escape the allowed folders through a symlink.
+- The stdio server takes its folders from the server it connects to. Its own `OPENCANVAS_MCP_ROOT` can only narrow them to a folder inside one.
 - The browser app reaches those files through the server: `open_document` reads one, and `save_document` or `create_document` with a path writes a copy, so a document opened in the browser keeps saving where it did before.
-- Only the desktop app's own origin (`tauri://localhost` and its `http(s)://tauri.localhost` variants) is allowed by default, so a server you start yourself works from the app without extra configuration. Set `OPENPENCIL_MCP_CORS_ORIGIN` to a comma-separated list to allow other origins, such as a worktree dev server.
+- Only the desktop app's own origin (`tauri://localhost` and its `http(s)://tauri.localhost` variants) is allowed by default, so a server you start yourself works from the app without extra configuration. Set `OPENCANVAS_MCP_CORS_ORIGIN` to a comma-separated list to allow other origins, such as a worktree dev server.
 
-Set `PORT=0` to disable TCP on macOS and Linux. Windows requires TCP. Set `OPENPENCIL_MCP_SOCKET` to override the Unix socket path, or `OPENPENCIL_MCP_DISCOVERY_PATH` to override the discovery file location. To provide a stable token, set `OPENPENCIL_MCP_AUTH_TOKEN`; an explicitly empty value disables authentication and should only be used with a trusted local socket. `OPENPENCIL_MCP_TOKENLESS_CLIENTS=1` lets MCP clients connect to `/mcp` without a token while every other route keeps needing one, `OPENPENCIL_MCP_APP_TOKEN` sets a token that only registers the app, and `OPENPENCIL_MCP_CONSENT=stdio` makes the server ask the program that started it, over its standard streams, before a tool reads or writes a file it was given.
+Set `PORT=0` to disable TCP on macOS and Linux. Windows requires TCP. Set `OPENCANVAS_MCP_SOCKET` to override the Unix socket path, or `OPENCANVAS_MCP_DISCOVERY_PATH` to override the discovery file location. To provide a stable token, set `OPENCANVAS_MCP_AUTH_TOKEN`; an explicitly empty value disables authentication and should only be used with a trusted local socket. `OPENCANVAS_MCP_TOKENLESS_CLIENTS=1` lets MCP clients connect to `/mcp` without a token while every other route keeps needing one, `OPENCANVAS_MCP_APP_TOKEN` sets a token that only registers the app, and `OPENCANVAS_MCP_CONSENT=stdio` makes the server ask the program that started it, over its standard streams, before a tool reads or writes a file it was given.
 
 Endpoints are available over both active transports:
 
@@ -185,17 +183,17 @@ When several agents share one MCP connection, the editor shows them as one agent
 
 ## AI Agent Skill
 
-Teach your AI coding agent to use OpenPencil tools:
+Teach your AI coding agent to use Open Canvas tools:
 
 ```sh
-npx skills add open-pencil/open-pencil
+npx skills add dalfiannur/open-canvas
 ```
 
 Works with Claude Code, Cursor, Windsurf, Codex, and any agent that supports [skills](https://skills.sh). The skill covers the CLI, MCP tools, JSX rendering, eval, and the running app's automation bridge.
 
 ## Tools
 
-OpenPencil currently registers 100+ shared design tools, plus MCP-only document and prompt operations when applicable.
+Open Canvas currently registers 100+ shared design tools, plus MCP-only document and prompt operations when applicable.
 
 ### Document
 

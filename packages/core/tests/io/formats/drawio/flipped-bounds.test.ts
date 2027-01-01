@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { RED, worldBox } from '#core-tests/helpers/flipped-layers'
 
-import { loadDrawIO } from '@open-pencil/drawio'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { shadowReach } from '@open-pencil/scene-graph/blur'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { loadDrawIO } from '@opencanvas/drawio'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { shadowReach } from '@opencanvas/scene-graph/blur'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 

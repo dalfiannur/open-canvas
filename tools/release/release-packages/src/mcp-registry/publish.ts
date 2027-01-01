@@ -9,8 +9,8 @@ import { digestFile } from '#release/native/manifest'
 import { isPrerelease } from '#release/version'
 import { defineCommand, runMain } from 'citty'
 
-import { resolveWorkspaceRoot, runCommand } from '@open-pencil/package-artifacts-tools'
-import { BACKOFF, backoffDelay, DEADLINE_MS, MINUTE_MS, sleep } from '@open-pencil/std/timing'
+import { resolveWorkspaceRoot, runCommand } from '@opencanvas/package-artifacts-tools'
+import { BACKOFF, backoffDelay, DEADLINE_MS, MINUTE_MS, sleep } from '@opencanvas/std/timing'
 
 import {
   MCP_PACKAGE_DIRECTORY,
@@ -101,7 +101,7 @@ async function installPublisher(directory: string): Promise<string> {
 }
 
 /**
- * Lists the release's MCP server in the official MCP Registry as `dev.openpencil/mcp`, after npm
+ * Lists the release's MCP server in the official MCP Registry as `io.github.dalfiannur/opencanvas-mcp`, after npm
  * has the package version it names. Stable releases only: a beta's higher version would become
  * the entry clients install. A version the registry already has is left alone, so a rerun of the
  * release goes through. Without `MCP_PRIVATE_KEY`, the Ed25519 key whose public half is in

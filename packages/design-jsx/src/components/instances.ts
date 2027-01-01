@@ -1,10 +1,10 @@
 import { isEmptyObject, isUndefined, mapValues, omitBy, partition, pick } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { INSTANCE_OVERRIDE_FIELDS } from '@open-pencil/scene-graph/instances'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { autoLayoutSizingField } from '@open-pencil/scene-graph/layout'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { INSTANCE_OVERRIDE_FIELDS } from '@opencanvas/scene-graph/instances'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { autoLayoutSizingField } from '@opencanvas/scene-graph/layout'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { designJSXProp } from '../definitions'
 import { elementProps } from '../elements'

@@ -2,11 +2,11 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { getTool, setupToolTest, type ALL_TOOLS, type ToolResult } from '#core-tests/helpers/tools'
 
-import { DEFAULT_FONT_FAMILY } from '@open-pencil/core/constants'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { fontManager } from '@open-pencil/core/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { DEFAULT_FONT_FAMILY } from '@opencanvas/core/constants'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { fontManager } from '@opencanvas/core/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { registerTestFont } from '@opencanvas/test-support/fonts/bundled'
 beforeAll(() => registerTestFont())
 
 /** The `list_pages` tool answers with the document's pages. */

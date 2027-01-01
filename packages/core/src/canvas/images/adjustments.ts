@@ -9,8 +9,8 @@
  * 3. Saturation, scaling the colour's distance from its luminance.
  */
 
-import type { Shader } from '@open-pencil/canvaskit'
-import type { ImageFilters } from '@open-pencil/scene-graph'
+import type { Shader } from '@opencanvas/canvaskit'
+import type { ImageFilters } from '@opencanvas/scene-graph'
 
 import { compiledProgram } from '#core/canvas/renderer/shaders'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

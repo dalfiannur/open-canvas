@@ -16,8 +16,8 @@
     "rootDir": "src",
     "paths": {
       "#core/*": ["./src/*"],
-      "@open-pencil/core": ["./src/index.ts"],
-      "@open-pencil/core/*": ["./src/*"]
+      "@opencanvas/core": ["./src/index.ts"],
+      "@opencanvas/core/*": ["./src/*"]
     }
   },
   "include": ["src"]

@@ -1,10 +1,10 @@
-import type { Effect, SceneGraph, SceneNode, Variable } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Effect, SceneGraph, SceneNode, Variable } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 import {
   effectBindingTarget,
   LENGTH_FIELDS,
   type EffectBindingProperty
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { collectionVariables, variableCSSNames, variableNamespace } from './names'
 import { modeAttribute } from './stylesheet'

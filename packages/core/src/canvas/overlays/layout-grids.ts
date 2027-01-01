@@ -1,10 +1,10 @@
 import RBush from 'rbush'
 
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { paintOrder } from '@open-pencil/scene-graph/layout'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { paintOrder } from '@opencanvas/scene-graph/layout'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
 
 import {
   deleteLayoutGridPaths,

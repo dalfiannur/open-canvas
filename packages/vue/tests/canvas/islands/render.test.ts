@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import type { VNode } from 'vue'
 
-import { sceneNodeToDesignDocument, type DesignElement } from '@open-pencil/dom-css/export'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
+import { sceneNodeToDesignDocument, type DesignElement } from '@opencanvas/dom-css/export'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
 
 import { renderElement, renderNode, type IslandRenderContext } from '#vue/canvas/islands/render'
 import { createIslandState } from '#vue/canvas/islands/state'

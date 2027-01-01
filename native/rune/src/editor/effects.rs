@@ -1,7 +1,7 @@
 //! The `Effects` section: the selected layer's shadows and blurs, added, removed, and set in a
 //! popover beside the panel. The popover of an effect style edits its effects the same way.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::Layer,
     history::{Property, effect_entries},
     paint::{ADDED, Effect, Shadow},

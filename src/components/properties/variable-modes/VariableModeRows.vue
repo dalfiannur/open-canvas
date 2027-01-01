@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useId } from 'vue'
 
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import type { VariableModeChoice } from '@open-pencil/vue/controls/variable-modes'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MIXED } from '@opencanvas/vue/controls/node-props'
+import type { VariableModeChoice } from '@opencanvas/vue/controls/variable-modes'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import AppSelect from '@/components/ui/select/AppSelect.vue'

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import type { DownloadEvent } from '@tauri-apps/plugin-updater'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@opencanvas/std/async'
 
 import {
   createUpdaterSession,

@@ -1,15 +1,15 @@
 ---
-title: OpenPencil vs Figma
-description: En qué se diferencia OpenPencil, un editor de diseño de código abierto que abre archivos .fig, de Figma en la propiedad de tus archivos, el uso sin conexión, el autoalojamiento, la IA y el precio.
+title: Open Canvas vs Figma
+description: En qué se diferencia Open Canvas, un editor de diseño de código abierto que abre archivos .fig, de Figma en la propiedad de tus archivos, el uso sin conexión, el autoalojamiento, la IA y el precio.
 ---
 
-# OpenPencil vs Figma
+# Open Canvas vs Figma
 
-Figma es la herramienta de diseño de interfaces más usada y funciona como un servicio: tus archivos viven en los servidores de Figma, y lo que puedes hacer con ellos depende de tu plan. OpenPencil es un editor de diseño de código abierto que abre y guarda los mismos archivos `.fig`, se ejecuta en tu dispositivo y te deja elegir dónde se guardan los documentos y qué IA trabaja con ellos. Esta página los compara a noviembre de 2026 y según OpenPencil 0.17.
+Figma es la herramienta de diseño de interfaces más usada y funciona como un servicio: tus archivos viven en los servidores de Figma, y lo que puedes hacer con ellos depende de tu plan. Open Canvas es un editor de diseño de código abierto que abre y guarda los mismos archivos `.fig`, se ejecuta en tu dispositivo y te deja elegir dónde se guardan los documentos y qué IA trabaja con ellos. Esta página los compara a noviembre de 2026 y según Open Canvas 0.17.
 
 ## De un vistazo
 
-|                         | OpenPencil                                                                                                     | Figma                                                                           |
+|                         | Open Canvas                                                                                                     | Figma                                                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Licencia                | Código abierto, MIT                                                                                            | Servicio propietario                                                            |
 | Precio                  | Gratis, sin límite de archivos                                                                                 | Plan gratuito con 3 archivos de diseño por equipo; planes de pago por puesto    |
@@ -29,25 +29,25 @@ Figma es la herramienta de diseño de interfaces más usada y funciona como un s
 
 En Figma, los documentos viven en la nube de Figma. **Save local copy** descarga un `.fig` cada vez, sin comentarios ni historial de versiones, y el propietario del archivo puede desactivarlo.
 
-OpenPencil guarda un `.fig` como un archivo normal en tu disco. Puedes abrirlo, cambiarlo y devolvérselo a alguien que use Figma. Los archivos complejos pueden verse distintos al reabrirlos en Figma, así que conserva el original hasta comprobar el resultado. Copiar capas en Figma y pegarlas en OpenPencil también funciona, en ambos sentidos. Para compartir documentos, guárdalos en tu propio [bucket compatible con S3](/user-guide/cloud-storage). Consulta [Compatibilidad con Figma](/es/reference/figma-compatibility) para saber qué se abre y se guarda fielmente hoy.
+Open Canvas guarda un `.fig` como un archivo normal en tu disco. Puedes abrirlo, cambiarlo y devolvérselo a alguien que use Figma. Los archivos complejos pueden verse distintos al reabrirlos en Figma, así que conserva el original hasta comprobar el resultado. Copiar capas en Figma y pegarlas en Open Canvas también funciona, en ambos sentidos. Para compartir documentos, guárdalos en tu propio [bucket compatible con S3](/user-guide/cloud-storage). Consulta [Compatibilidad con Figma](/es/reference/figma-compatibility) para saber qué se abre y se guarda fielmente hoy.
 
 ## Sin conexión y Linux
 
-Figma no tiene modo sin conexión: sin conexión puedes seguir editando los archivos que ya estaban abiertos. Su aplicación de escritorio es para macOS y Windows. OpenPencil funciona por completo sin conexión y tiene una aplicación de escritorio nativa para macOS, Windows y Linux.
+Figma no tiene modo sin conexión: sin conexión puedes seguir editando los archivos que ya estaban abiertos. Su aplicación de escritorio es para macOS y Windows. Open Canvas funciona por completo sin conexión y tiene una aplicación de escritorio nativa para macOS, Windows y Linux.
 
 ## IA y automatización
 
 Las funciones de IA de Figma usan los modelos que ofrece Figma y consumen créditos mensuales por puesto, y el servidor MCP de Figma permite a los agentes de código leer y editar diseños dentro de límites de llamadas que dependen del puesto.
 
-El [asistente de IA](/es/user-guide/ai-chat) de OpenPencil funciona con tu propia clave de Anthropic, OpenAI, Google AI, OpenRouter o cualquier endpoint compatible, sin límites por nuestra parte. Los agentes de código como Claude Code, Codex y Cursor obtienen más de 100 herramientas a través del [servidor MCP](/developers/mcp-server) y pueden crear y cambiar diseños. La [CLI](/es/developers/cli/inspecting) inspecciona, revisa y exporta archivos `.fig` sin abrir el editor, y [`eval`](/es/developers/cli/scripting) ejecuta sobre ellos scripts escritos para la Figma Plugin API.
+El [asistente de IA](/es/user-guide/ai-chat) de Open Canvas funciona con tu propia clave de Anthropic, OpenAI, Google AI, OpenRouter o cualquier endpoint compatible, sin límites por nuestra parte. Los agentes de código como Claude Code, Codex y Cursor obtienen más de 100 herramientas a través del [servidor MCP](/developers/mcp-server) y pueden crear y cambiar diseños. La [CLI](/es/developers/cli/inspecting) inspecciona, revisa y exporta archivos `.fig` sin abrir el editor, y [`eval`](/es/developers/cli/scripting) ejecuta sobre ellos scripts escritos para la Figma Plugin API.
 
 ## Dónde va por delante Figma
 
-- **Madurez y pulido.** Figma lleva muchos años refinándose con un equipo grande; OpenPencil es más joven y todavía tiene asperezas.
-- **Prototipado y Dev Mode.** Figma tiene prototipado completo, presentaciones y entrega a desarrollo. OpenPencil tiene comportamientos de componentes en vivo y exportación de código, pero aún no flujos de prototipo.
+- **Madurez y pulido.** Figma lleva muchos años refinándose con un equipo grande; Open Canvas es más joven y todavía tiene asperezas.
+- **Prototipado y Dev Mode.** Figma tiene prototipado completo, presentaciones y entrega a desarrollo. Open Canvas tiene comportamientos de componentes en vivo y exportación de código, pero aún no flujos de prototipo.
 - **Plugins y comunidad.** Figma tiene un gran catálogo de plugins y archivos de la comunidad.
-- **Productos más allá del diseño.** Figma también tiene Sites y Make. OpenPencil tiene archivos de diseño, tableros y [presentaciones](/es/user-guide/slides) que abren y guardan archivos de Figma Slides.
+- **Productos más allá del diseño.** Figma también tiene Sites y Make. Open Canvas tiene archivos de diseño, tableros y [presentaciones](/es/user-guide/slides) que abren y guardan archivos de Figma Slides.
 
 ## Cuál elegir
 
-Elige OpenPencil si quieres tus archivos de diseño en tu propio disco o servidor, un editor que funcione sin conexión y en Linux, o IA y agentes de código que eliges y pagas tú, sin dejar de intercambiar archivos `.fig` con usuarios de Figma. Elige Figma si tu equipo depende de su prototipado, Dev Mode o plugins.
+Elige Open Canvas si quieres tus archivos de diseño en tu propio disco o servidor, un editor que funcione sin conexión y en Linux, o IA y agentes de código que eliges y pagas tú, sin dejar de intercambiar archivos `.fig` con usuarios de Figma. Elige Figma si tu equipo depende de su prototipado, Dev Mode o plugins.

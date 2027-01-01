@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { createEditor, type Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import {
   cancelRotationDrag,

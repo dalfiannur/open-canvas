@@ -5,11 +5,11 @@ import {
   geometryBlobBounds,
   isVisibleNonZeroStroke,
   strokeOverflow
-} from '@open-pencil/scene-graph/geometry'
+} from '@opencanvas/scene-graph/geometry'
 import {
   straightSegment,
   triangleAroundASplitEdge
-} from '@open-pencil/test-support/junction-networks'
+} from '@opencanvas/test-support/junction-networks'
 
 describe('strokeOverflow at mitered corners', () => {
   const stroke = {

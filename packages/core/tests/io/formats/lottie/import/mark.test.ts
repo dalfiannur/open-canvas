@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { isLottieModified, readLottie } from '@open-pencil/scene-graph/lottie'
-import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { isLottieModified, readLottie } from '@opencanvas/scene-graph/lottie'
+import { layerImageHashes } from '@opencanvas/scene-graph/transfer'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 import { importLottie } from '#core/io/formats/lottie/import'

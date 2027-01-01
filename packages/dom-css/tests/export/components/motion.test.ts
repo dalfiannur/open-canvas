@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { layerComponents, type DesignElement } from '#dom-css/export'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Keyframe } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { fileText } from '@open-pencil/test-support/dom-css'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Keyframe } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { fileText } from '@opencanvas/test-support/dom-css'
 
 const at = (time: number, value: number, easing = easingPreset('LINEAR')): Keyframe => ({
   time,

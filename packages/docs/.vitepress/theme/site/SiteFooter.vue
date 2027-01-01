@@ -27,7 +27,7 @@ const year = new Date().getFullYear()
       <div class="brand">
         <VPLink :href="home" class="name">
           <VPImage :image="theme.logo" class="mark" />
-          OpenPencil
+          Open Canvas
         </VPLink>
         <p class="tagline">{{ messages.tagline }}</p>
       </div>

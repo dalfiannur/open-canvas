@@ -75,7 +75,7 @@ function mapsBytes(node: ESTree.Node, name: string): boolean {
 
 /**
  * Require the shared helpers over writing them inline: `errorMessage`, `toError`, and
- * `isAbortError` from `@open-pencil/std/errors`, and `bytesToHex` from `@noble/hashes/utils.js`.
+ * `isAbortError` from `@opencanvas/std/errors`, and `bytesToHex` from `@noble/hashes/utils.js`.
  */
 export const noHandRolledStdHelpers = defineRule({
   meta: {
@@ -85,9 +85,9 @@ export const noHandRolledStdHelpers = defineRule({
         'Disallow inline copies of errorMessage, toError, isAbortError, and bytesToHex; import the shared helpers.'
     },
     messages: {
-      errorMessage: 'Use errorMessage(error) from @open-pencil/std/errors.',
-      toError: 'Use toError(error) from @open-pencil/std/errors.',
-      isAbortError: 'Use isAbortError(error) from @open-pencil/std/errors.',
+      errorMessage: 'Use errorMessage(error) from @opencanvas/std/errors.',
+      toError: 'Use toError(error) from @opencanvas/std/errors.',
+      isAbortError: 'Use isAbortError(error) from @opencanvas/std/errors.',
       bytesToHex: 'Use bytesToHex(bytes) from @noble/hashes/utils.js.'
     }
   },

@@ -30,7 +30,7 @@ async function openMotion(page: Page) {
   await page.getByTestId('motion-timeline').waitFor()
   await settle(page)
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const frame = store?.graph.getChildren(store.state.currentPageId).at(0)
     if (!store || !frame) throw new Error('No frame')
     store.centerOn(frame.x + frame.width / 2, frame.y + frame.height / 2 + 40, 0.72)
@@ -52,7 +52,7 @@ async function pickedSection(page: Page) {
 /** Puts the playhead of the frame's timeline at `seconds`. */
 async function seek(page: Page, seconds: number) {
   await page.evaluate((seconds) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const frame = store?.graph.getChildren(store.state.currentPageId).at(0)
     if (!store || !frame) throw new Error('No frame')
     store.setMotionPlayhead(frame.id, seconds)

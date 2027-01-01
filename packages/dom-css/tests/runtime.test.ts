@@ -4,10 +4,10 @@ import { exportHTMLBundle } from '#dom-css/export/bundle'
 import { serializeHTML } from '#dom-css/export/html'
 import { parseHTMLDocument } from '#dom-css/import/markup'
 
-import { createCSSRuntime } from '@open-pencil/dom-css'
-import { cardDocument, simpleCardDocument } from '@open-pencil/test-support/dom-css'
+import { createCSSRuntime } from '@opencanvas/dom-css'
+import { cardDocument, simpleCardDocument } from '@opencanvas/test-support/dom-css'
 
-describe('@open-pencil/dom-css runtime', () => {
+describe('@opencanvas/dom-css runtime', () => {
   it('serializes DesignDOM as HTML', () => {
     expect(serializeHTML(cardDocument)).toContain('<article class="card">')
     expect(serializeHTML(cardDocument)).toContain('Open Canvas')
@@ -82,7 +82,7 @@ describe('@open-pencil/dom-css runtime', () => {
   })
 })
 
-describe('@open-pencil/dom-css', () => {
+describe('@opencanvas/dom-css', () => {
   it('serializes DesignDOM as HTML', () => {
     expect(serializeHTML(simpleCardDocument)).toBe(
       '<div class="card" data-id="node-1">Open Canvas</div>'

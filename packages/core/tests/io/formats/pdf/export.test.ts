@@ -9,10 +9,10 @@ import {
   type Effect,
   type Fill,
   type SceneNode
-} from '@open-pencil/scene-graph'
-import { slideRows } from '@open-pencil/scene-graph/slides'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+} from '@opencanvas/scene-graph'
+import { slideRows } from '@opencanvas/scene-graph/slides'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { SkiaRenderer } from '#core/canvas'
 import { getCanvasKit } from '#core/canvaskit'

@@ -5,16 +5,16 @@ import type { DesignStyleDeclaration } from '#dom-css/types'
 import { compact, uniq } from 'es-toolkit/array'
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourOwner,
   behaviourProperties,
   findLayerByPath
-} from '@open-pencil/scene-graph/behaviours'
-import { findComponentPropertyTargets } from '@open-pencil/scene-graph/components'
-import { isIconModified, isNamedIcon, readIcon } from '@open-pencil/scene-graph/icons'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/behaviours'
+import { findComponentPropertyTargets } from '@opencanvas/scene-graph/components'
+import { isIconModified, isNamedIcon, readIcon } from '@opencanvas/scene-graph/icons'
+import { instanceMainComponent } from '@opencanvas/scene-graph/instances'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { drawsAsMain } from './drawn'
 import type { ComponentModel, ComponentNode } from './model'

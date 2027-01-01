@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { invokeNative, writeNativeFile } from '#tests/helpers/tauri/invoke'
 
-const NAME = 'openpencil-native-test-scope.txt'
+const NAME = 'opencanvas-native-test-scope.txt'
 const DISCOVERY = join(homedir(), 'Library', 'Application Support', 'Open Canvas', 'mcp.json')
 
 describe('desktop file scope', () => {
@@ -15,7 +15,7 @@ describe('desktop file scope', () => {
   })
 
   it('reaches only the files it was given', async () => {
-    const documents = mkdtempSync(join(tmpdir(), 'openpencil-scope-'))
+    const documents = mkdtempSync(join(tmpdir(), 'opencanvas-scope-'))
     const given = join(documents, 'given.fig')
     try {
       const ungiven = await writeNativeFile(join(documents, 'other.fig'), 'design')
@@ -36,11 +36,11 @@ describe('desktop file scope', () => {
   })
 
   it('saves documents but not where a written file would run', async () => {
-    const documents = mkdtempSync(join(tmpdir(), 'openpencil-scope-'))
+    const documents = mkdtempSync(join(tmpdir(), 'opencanvas-scope-'))
     const refused = [
       join(homedir(), 'Library', 'LaunchAgents', NAME),
       join(homedir(), `.${NAME}`),
-      join(homedir(), '.openpencil', 'mcp.json')
+      join(homedir(), '.opencanvas', 'mcp.json')
     ]
     // Only files this test would have created are removed afterwards.
     const created = refused.filter((path) => !existsSync(path))

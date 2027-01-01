@@ -1,5 +1,5 @@
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { ShaderPaint } from '@open-pencil/scene-graph/shaders'
+import type { Fill, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { ShaderPaint } from '@opencanvas/scene-graph/shaders'
 
 import type { FigmaShaderPropertyDefinition } from './properties'
 

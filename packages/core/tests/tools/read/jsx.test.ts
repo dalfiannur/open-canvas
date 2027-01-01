@@ -2,13 +2,13 @@ import { describe, expect, test } from 'bun:test'
 
 import { asSchema, tool } from 'ai'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, toolsToAI } from '@open-pencil/core/tools'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { missingBindings, readBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS, toolsToAI } from '@opencanvas/core/tools'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { missingBindings, readBehaviour } from '@opencanvas/scene-graph/behaviours'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 const TILE_COUNT = 220
 

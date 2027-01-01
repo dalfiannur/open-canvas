@@ -3,12 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import { figImageEntries, nameImagesForFigma } from '#fig/node-change/images'
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import {
-  OPEN_PENCIL_PLUGIN_DATA,
-  OPEN_PENCIL_PLUGIN_ID
-} from '@open-pencil/scene-graph/plugin-data'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import { OPEN_CANVAS_PLUGIN_DATA, OPEN_CANVAS_PLUGIN_ID } from '@opencanvas/scene-graph/plugin-data'
 
 const STILL = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3])
 /** A shader still's own name, which is not the SHA-1 of its bytes. */
@@ -27,9 +24,9 @@ function records(): NodeChange[] {
       fillPaints: [imagePaint(STILL_NAME)],
       pluginData: [
         {
-          pluginID: OPEN_PENCIL_PLUGIN_ID,
-          key: OPEN_PENCIL_PLUGIN_DATA.shader.key,
-          value: OPEN_PENCIL_PLUGIN_DATA.shader.encode({ image: STILL_NAME, preset: PRESET })
+          pluginID: OPEN_CANVAS_PLUGIN_ID,
+          key: OPEN_CANVAS_PLUGIN_DATA.shader.key,
+          value: OPEN_CANVAS_PLUGIN_DATA.shader.encode({ image: STILL_NAME, preset: PRESET })
         }
       ],
       textData: { characters: '', styleOverrideTable: [{ fillPaints: [imagePaint(STILL_NAME)] }] }
@@ -58,7 +55,7 @@ describe('nameImagesForFigma', () => {
     nameImagesForFigma(changes, new Map([[STILL_NAME, STILL]]))
     const entry = changes[0].pluginData?.[0]
 
-    expect(OPEN_PENCIL_PLUGIN_DATA.shader.decode(entry?.value)).toEqual({
+    expect(OPEN_CANVAS_PLUGIN_DATA.shader.decode(entry?.value)).toEqual({
       image: FIGMA_NAME,
       preset: PRESET
     })
@@ -66,7 +63,7 @@ describe('nameImagesForFigma', () => {
 
   test('renames the image in mesh plugin data too', () => {
     const changes = records()
-    const mesh = OPEN_PENCIL_PLUGIN_DATA.mesh
+    const mesh = OPEN_CANVAS_PLUGIN_DATA.mesh
     const gradient = {
       columns: 2,
       rows: 2,
@@ -75,7 +72,7 @@ describe('nameImagesForFigma', () => {
     }
     changes[0].pluginData = [
       {
-        pluginID: OPEN_PENCIL_PLUGIN_ID,
+        pluginID: OPEN_CANVAS_PLUGIN_ID,
         key: mesh.key,
         value: mesh.encode({ image: STILL_NAME, mesh: gradient })
       }

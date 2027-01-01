@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { behaviourControls } from '@open-pencil/dom-css/export'
+import { createEditor } from '@opencanvas/core'
+import { behaviourControls } from '@opencanvas/dom-css/export'
 import {
   emptyBehaviour,
   missingBindings,
   readBehaviour,
   readListingPart,
   type Behaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/behaviours'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 describe('setBehaviour', () => {
   test('adds, edits, and removes as single undo steps', () => {

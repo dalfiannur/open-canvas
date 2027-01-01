@@ -41,7 +41,7 @@ test.describe.serial('large-document performance', () => {
       })
 
       const result = await page.evaluate((profile): TimingSummary => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const renderer = store.renderer
         if (!renderer) throw new Error('Open Canvas renderer not initialized')

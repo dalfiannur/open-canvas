@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { mentionsAsText } from '@/app/comments/format'
 import RelativeTime from '@/components/date/RelativeTime.vue'

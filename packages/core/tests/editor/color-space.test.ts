@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, ReadOnlyDocumentError, type Editor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { SceneNode, VariableFormulaNode, VariableValue } from '@open-pencil/scene-graph'
-import { convertColor, fitsGamut, toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { MAX_FORMULA_DEPTH } from '@open-pencil/scene-graph/variables'
+import { createEditor, ReadOnlyDocumentError, type Editor } from '@opencanvas/core'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { SceneNode, VariableFormulaNode, VariableValue } from '@opencanvas/scene-graph'
+import { convertColor, fitsGamut, toExtendedSRGB } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { MAX_FORMULA_DEPTH } from '@opencanvas/scene-graph/variables'
 
 import { getPageBackgrounds, pageSourceWithBackgrounds } from '#core/figma-api/page-backgrounds'
 

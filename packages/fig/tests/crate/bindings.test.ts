@@ -22,9 +22,9 @@ import {
   readerBindings
 } from '#fig-tests/helpers/scene-graph-crate/bindings'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import { readFixtureBytes } from '@open-pencil/test-support/paths'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
+import { readFixtureBytes } from '@opencanvas/test-support/paths'
 
 async function expectCrateBindsAsReader(records: NodeChange[]) {
   const file = new Uint8Array(await figArchiveOf(records))

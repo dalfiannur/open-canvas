@@ -1,9 +1,9 @@
 import { computed } from 'vue'
 
-import type { SharedStyleKind } from '@open-pencil/scene-graph'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { useSharedStyleBinding } from '@open-pencil/vue/controls/shared-style'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SharedStyleKind } from '@opencanvas/scene-graph'
+import { MIXED } from '@opencanvas/vue/controls/node-props'
+import { useSharedStyleBinding } from '@opencanvas/vue/controls/shared-style'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 export function useSharedStylePicker(kind: SharedStyleKind) {
   const panels = useMessages('panels')

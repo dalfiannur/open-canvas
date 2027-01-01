@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
 import { computed, watch } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
+import { resolveEditorProfile } from '@opencanvas/core'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { showsDocument } from '@/app/tabs'

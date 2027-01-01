@@ -67,7 +67,7 @@ pub fn set_compact_window_frame<R: tauri::Runtime>(
 
 /// The window's style class in the compact frame, which its corners are drawn for (`corners`).
 #[cfg(target_os = "linux")]
-const COMPACT_CLASS: &str = "openpencil-compact";
+const COMPACT_CLASS: &str = "opencanvas-compact";
 
 /// Swaps the window's title bar for an empty one, or back to GTK's, keeping its size.
 #[cfg(target_os = "linux")]

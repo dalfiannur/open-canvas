@@ -1,4 +1,4 @@
-import { createEditor, type Editor } from '@open-pencil/core'
+import { createEditor, type Editor } from '@opencanvas/core'
 
 export function setupEditorPage() {
   const editor = createEditor()

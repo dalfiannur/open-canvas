@@ -6,14 +6,14 @@ import { join } from 'node:path'
 import { corePackagePath } from '#core-tests/helpers/paths'
 import { build, defaultClientConditions, type Rolldown } from 'vite'
 
-import { openPencil, type OpenPencilPluginOptions } from '@open-pencil/core/node/vite'
+import { openCanvas, type OpenCanvasPluginOptions } from '@opencanvas/core/node/vite'
 
 const CORE_SOURCE = corePackagePath('src')
 const CORE_ASSETS = corePackagePath('assets')
 
 // A page loads CanvasKit, as an app does: a locator nothing reads is left out of the bundle.
 const LOAD_CANVASKIT =
-  "import { getCanvasKit } from '@open-pencil/core/canvaskit'\nwindow.loadCanvasKit = getCanvasKit\n"
+  "import { getCanvasKit } from '@opencanvas/core/canvaskit'\nwindow.loadCanvasKit = getCanvasKit\n"
 
 const roots: string[] = []
 
@@ -22,11 +22,11 @@ afterAll(() => Promise.all(roots.map((root) => rm(root, { recursive: true, force
 type Output = Array<Rolldown.OutputChunk | Rolldown.OutputAsset>
 
 async function buildPage(
-  options?: OpenPencilPluginOptions,
+  options?: OpenCanvasPluginOptions,
   { base = '/', main = LOAD_CANVASKIT } = {}
 ): Promise<Output> {
   // Real path: Vite names the page by its path relative to the root, which a symlinked temp dir breaks.
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'open-pencil-vite-')))
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'opencanvas-vite-')))
   roots.push(root)
   await writeFile(
     join(root, 'index.html'),
@@ -43,13 +43,13 @@ async function buildPage(
     // imports through their `bun` export condition.
     resolve: {
       alias: [
-        { find: /^@open-pencil\/core\/assets\//, replacement: `${CORE_ASSETS}/` },
-        { find: /^@open-pencil\/core\/(.*)$/, replacement: `${CORE_SOURCE}/$1` }
+        { find: /^@opencanvas\/core\/assets\//, replacement: `${CORE_ASSETS}/` },
+        { find: /^@opencanvas\/core\/(.*)$/, replacement: `${CORE_SOURCE}/$1` }
       ],
       conditions: ['bun', ...defaultClientConditions]
     },
     build: { write: false, minify: false },
-    plugins: [openPencil(options)]
+    plugins: [openCanvas(options)]
   })
   const outputs = Array.isArray(result) ? result : [result]
   return outputs.flatMap((output) => ('output' in output ? output.output : []))
@@ -75,7 +75,7 @@ async function expectEngineFiles(output: Output): Promise<void> {
     )
 }
 
-describe('openPencil Vite plugin', () => {
+describe('openCanvas Vite plugin', () => {
   test('emits every engine file under base and points Core at them from the page', async () => {
     const output = await buildPage(undefined, { base: '/editor/' })
     await expectEngineFiles(output)
@@ -96,7 +96,7 @@ describe('openPencil Vite plugin', () => {
 
     const imported = await buildPage(
       { inject: false },
-      { main: `import '@open-pencil/core/runtime-assets/install'\n${LOAD_CANVASKIT}` }
+      { main: `import '@opencanvas/core/runtime-assets/install'\n${LOAD_CANVASKIT}` }
     )
     await expectEngineFiles(imported)
     expect(code(imported)).toContain('/assets/canvaskit-')

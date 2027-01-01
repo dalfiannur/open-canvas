@@ -14,8 +14,8 @@ import {
   type PenIconRequest,
   type PenIconSource,
   type PenImports
-} from '@open-pencil/pen'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/pen'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { drawMeshFrames } from '#core/canvas/mesh/frame'
 import { defaultIcons, drawIcon, type IconData, type IconProvider } from '#core/icons'

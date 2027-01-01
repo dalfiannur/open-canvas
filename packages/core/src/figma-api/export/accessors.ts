@@ -1,6 +1,6 @@
 import type { ExportSettings } from '@figma/plugin-typings/plugin-api-standalone'
 
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
 
 import {
   nodeId,
@@ -30,7 +30,7 @@ export function installExportAccessors(target: object, internals: NodeProxyInter
       // Saved as the Export panel saves them, so a file keeps these rather than those it opened with.
       const pluginData = withPluginData(
         node.pluginData,
-        OPEN_PENCIL_PLUGIN_DATA.exportSettings,
+        OPEN_CANVAS_PLUGIN_DATA.exportSettings,
         exportSettings.length > 0 ? exportSettings : undefined
       )
       updateNode(this, internals, { exportSettings, pluginData })

@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test
 
 import { defineComponent, h, ref } from 'vue'
 
-import { useTextEdit } from '@open-pencil/vue/canvas/text-edit'
+import { useTextEdit } from '@opencanvas/vue/canvas/text-edit'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

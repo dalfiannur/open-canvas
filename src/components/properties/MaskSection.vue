@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { MaskType } from '@open-pencil/scene-graph'
-import { useMask } from '@open-pencil/vue/controls/mask'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { MaskType } from '@opencanvas/scene-graph'
+import { useMask } from '@opencanvas/vue/controls/mask'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import PanelSection from '@/components/ui/panel/PanelSection.vue'

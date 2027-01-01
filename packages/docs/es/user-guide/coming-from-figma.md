@@ -1,23 +1,23 @@
 ---
 pageClass: guide
 title: Si vienes de Figma
-description: Trae tus archivos y capas de Figma a OpenPencil, y descubre qué funciona igual y qué funciona de otra manera.
+description: Trae tus archivos y capas de Figma a Open Canvas, y descubre qué funciona igual y qué funciona de otra manera.
 ---
 
 # Si vienes de Figma
 
-OpenPencil lee y escribe los propios archivos `.fig` de Figma y usa los nombres y los atajos de Figma, así que casi todo lo que sabes te sirve aquí. Tus archivos siguen siendo tuyos: vuelven a abrirse en Figma siempre que lo necesites.
+Open Canvas lee y escribe los propios archivos `.fig` de Figma y usa los nombres y los atajos de Figma, así que casi todo lo que sabes te sirve aquí. Tus archivos siguen siendo tuyos: vuelven a abrirse en Figma siempre que lo necesites.
 
 ## Traer tus archivos
 
 1. En Figma, abre el archivo y elige **File → Save local copy…**.
-2. En OpenPencil, abre el archivo `.fig` o arrástralo a la ventana. Consulta [Abrir y guardar](./files).
+2. En Open Canvas, abre el archivo `.fig` o arrástralo a la ventana. Consulta [Abrir y guardar](./files).
 
-Al guardar en OpenPencil se escribe un archivo `.fig` que también se abre en Figma.
+Al guardar en Open Canvas se escribe un archivo `.fig` que también se abre en Figma.
 
 ## Copiar capas entre los dos
 
-Selecciona capas en Figma, pulsa <Keys mac="⌘ C" other="Ctrl C" /> y pégalas en OpenPencil con <Keys mac="⌘ V" other="Ctrl V" />. También funciona en sentido contrario. Los rellenos, trazos, efectos, textos, el auto-layout, los radios de esquina y los trazados vectoriales se conservan.
+Selecciona capas en Figma, pulsa <Keys mac="⌘ C" other="Ctrl C" /> y pégalas en Open Canvas con <Keys mac="⌘ V" other="Ctrl V" />. También funciona en sentido contrario. Los rellenos, trazos, efectos, textos, el auto-layout, los radios de esquina y los trazados vectoriales se conservan.
 
 Las imágenes de las capas pegadas se descargan de Figma, así que el archivo de Figma del que proceden tiene que ser uno que puedas abrir. <Keys mac="⌥ ⌘ C" other="Ctrl Alt C" /> y <Keys mac="⌥ ⌘ V" other="Ctrl Alt V" /> copian y pegan solo el aspecto de una capa, también hacia y desde Figma.
 
@@ -31,13 +31,13 @@ Las imágenes de las capas pegadas se descargan de Figma, así que el archivo de
 
 ## Qué funciona de otra manera
 
-- **Bibliotecas.** Las bibliotecas de equipo de Figma no se conectan a OpenPencil. Para compartir componentes entre archivos aquí, [publica una biblioteca de OpenPencil](/user-guide/component-libraries).
+- **Bibliotecas.** Las bibliotecas de equipo de Figma no se conectan a Open Canvas. Para compartir componentes entre archivos aquí, [publica una biblioteca de Open Canvas](/user-guide/component-libraries).
 - **Estilos.** Puedes aplicar y separar estilos, pero todavía no crearlos ni editarlos. Usa [variables](./variables) para los colores y tamaños nuevos.
 - **Fuentes.** La app de escritorio usa las fuentes de tu ordenador. En el navegador, Chrome y Edge también pueden usarlas una vez que das permiso. Consulta [Elegir una fuente](./text-editing#elegir-una-fuente).
 - El **prototipado** todavía no está disponible. Los componentes pueden [funcionar como controles](./components#hacer-que-un-componente-funcione-como-un-control) en la vista previa, como un interruptor que cambia de estado.
 - Todavía no hay **historial de versiones**. Guarda una copia del archivo para conservar un estado anterior.
 
-La [Matriz de funcionalidades Figma](/es/reference/figma-compatibility) recoge todas las funciones de Figma y hasta qué punto las admite OpenPencil.
+La [Matriz de funcionalidades Figma](/es/reference/figma-compatibility) recoge todas las funciones de Figma y hasta qué punto las admite Open Canvas.
 
 ## En lugar de plugins y Dev Mode
 

@@ -1,5 +1,5 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { componentDependencies, slotContentDependencies } from '../document/component/dependencies'
 import { guidKey } from './entry'

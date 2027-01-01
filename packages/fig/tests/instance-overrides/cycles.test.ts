@@ -16,7 +16,7 @@ import {
   type Shown
 } from '#fig-tests/helpers/component-loops'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 // Each case is a set of records Figma was given by paste, and each expectation is the layers
 // Figma kept: it leaves out an instance whose component would contain itself, choosing it by

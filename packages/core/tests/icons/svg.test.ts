@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Fill, VectorNetwork, VectorSegment } from '@open-pencil/scene-graph'
-import { gradientPoint } from '@open-pencil/scene-graph/gradient'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Fill, VectorNetwork, VectorSegment } from '@opencanvas/scene-graph'
+import { gradientPoint } from '@opencanvas/scene-graph/gradient'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { buildIconData, svgIconPaths } from '#core/icons/artwork'
 import { extractPaths, extractSVGContent, extractSVGContentFromElements } from '#core/icons/svg'

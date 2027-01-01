@@ -1,18 +1,18 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex8 } from '@open-pencil/scene-graph/color'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { colorToHex8 } from '@opencanvas/scene-graph/color'
 import {
   specTableCellFields,
   specTableFields,
   specTableRowFields,
   specTableSwatchFields,
   specTableTextFields
-} from '@open-pencil/scene-graph/generated'
+} from '@opencanvas/scene-graph/generated'
 import {
   getVariablesForCollection,
   lookupCollection,
   modesDefaultFirst,
   resolveVariable
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { tokenValueOf, type TokenValue } from './inline'
 

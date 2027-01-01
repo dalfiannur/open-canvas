@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SHADOW_CARRIER_ATTRIBUTE } from '@open-pencil/dom-css/export'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
-import { firstLayer } from '@open-pencil/test-support/dom-css'
+import { SHADOW_CARRIER_ATTRIBUTE } from '@opencanvas/dom-css/export'
+import { designDocumentToSceneGraph } from '@opencanvas/dom-css/scene-graph'
+import { firstLayer } from '@opencanvas/test-support/dom-css'
 
 describe('shadow carriers in imported HTML', () => {
   test('fold back into their parent’s effects, blended by their mix-blend-mode', () => {

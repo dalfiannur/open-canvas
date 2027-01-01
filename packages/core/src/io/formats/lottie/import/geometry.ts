@@ -1,8 +1,8 @@
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { segmentProgress } from '@open-pencil/scene-graph/motion'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { isRecord } from '@open-pencil/std/records'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { segmentProgress } from '@opencanvas/scene-graph/motion'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
+import { isRecord } from '@opencanvas/std/records'
 
 import { movesAlongCurve, straightenedPath } from './path'
 import {

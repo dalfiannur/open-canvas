@@ -8,8 +8,8 @@ import {
   photoPlacementOutputSchema,
   photoSearchOutputSchema,
   type StockPhoto
-} from '@open-pencil/core/tools'
-import { isRecord } from '@open-pencil/std/records'
+} from '@opencanvas/core/tools'
+import { isRecord } from '@opencanvas/std/records'
 
 import { searchResponseSchema, type SearchResult } from '@/app/ai/search/schema'
 
@@ -17,7 +17,7 @@ export type ChatMessagePart = UIMessagePart<UIDataTypes, UITools>
 export type ToolCallPart = Extract<ChatMessagePart, { toolCallId: string }>
 
 // `mcp__<server>__`. The server name may hold single underscores, as Pi writes `open-canvas` as
-// `open_pencil`, so the prefix ends at the first double one.
+// `opencanvas`, so the prefix ends at the first double one.
 const MCP_PREFIX = /^mcp__.+?__/
 const SUMMARY_LENGTH = 60
 const IMAGE_MEDIA_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp'])

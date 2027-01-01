@@ -10,8 +10,8 @@ import {
   type DesignElement,
   type DesignResource,
   type DesignResourceFetch
-} from '@open-pencil/dom-css'
-import { serializeHTML } from '@open-pencil/dom-css/export'
+} from '@opencanvas/dom-css'
+import { serializeHTML } from '@opencanvas/dom-css/export'
 
 import type { HTMLEngine } from './engine'
 import { loadHTMLEngine } from './load'

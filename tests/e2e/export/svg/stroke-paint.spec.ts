@@ -1,7 +1,7 @@
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type Fill, type Stroke } from '@open-pencil/scene-graph'
-import { polygonBlob } from '@open-pencil/test-support/geometry'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { renderNodesToSVG } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph, type Fill, type Stroke } from '@opencanvas/scene-graph'
+import { polygonBlob } from '@opencanvas/test-support/geometry'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import {

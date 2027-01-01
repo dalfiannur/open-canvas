@@ -1,12 +1,12 @@
 ---
 layout: doc
 title: Guía de usuario
-description: Cómo diseñar en OpenPencil — moverte por el editor, dibujar, sistemas de diseño, IA y revisar y compartir tu trabajo.
+description: Cómo diseñar en Open Canvas — moverte por el editor, dibujar, sistemas de diseño, IA y revisar y compartir tu trabajo.
 ---
 
 # Guía de usuario
 
-Cómo diseñar en OpenPencil, agrupado según lo que quieras hacer. ¿Es tu primera vez? Empieza por [Primeros pasos](/es/getting-started).
+Cómo diseñar en Open Canvas, agrupado según lo que quieras hacer. ¿Es tu primera vez? Empieza por [Primeros pasos](/es/getting-started).
 
 ::: tip Atajos
 Algunas páginas muestran los atajos de tu teclado, que puedes cambiar al final de la barra lateral. Las demás usan las teclas del Mac: <kbd>⌘</kbd> es <kbd>Ctrl</kbd> en Windows y Linux, <kbd>⌥</kbd> es <kbd>Alt</kbd> y <kbd>⇧</kbd> es <kbd>Shift</kbd>.
@@ -14,7 +14,7 @@ Algunas páginas muestran los atajos de tu teclado, que puedes cambiar al final 
 
 ## Primeros pasos
 
-- [Primeros pasos](/es/getting-started) — abre OpenPencil, oriéntate en el editor y crea tu primer diseño
+- [Primeros pasos](/es/getting-started) — abre Open Canvas, oriéntate en el editor y crea tu primer diseño
 - [Crear una tarjeta adaptable](./responsive-card) — un primer proyecto, paso a paso: una tarjeta que se adapta a cualquier ancho
 - [Si vienes de Figma](./coming-from-figma) — trae tus archivos y capas de Figma, y descubre qué funciona de otra manera
 - [Si vienes de pen.dev](./coming-from-pen-dev) — abre archivos `.pen` y sigue trabajando con tu agente de IA
@@ -57,13 +57,13 @@ Algunas páginas muestran los atajos de tu teclado, que puedes cambiar al final 
 - [Colaboración](./collaboration) — edita un archivo junto con otras personas
 - [Almacenamiento en la nube](/user-guide/cloud-storage) — archivos y bibliotecas en tu propio bucket compatible con S3
 
-## Acerca de OpenPencil
+## Acerca de Open Canvas
 
-- [Características](/es/overview/features) — qué puede hacer OpenPencil
+- [Características](/es/overview/features) — qué puede hacer Open Canvas
 - [Comparación](/es/overview/comparison/) — cómo se compara con otras herramientas de diseño
-- [Privacidad](/es/overview/privacy) — qué envía OpenPencil por la red y cómo desactivarlo
+- [Privacidad](/es/overview/privacy) — qué envía Open Canvas por la red y cómo desactivarlo
 
 ## Referencia
 
 - [Atajos de teclado](/reference/keyboard-shortcuts) — todos los atajos, para Mac y para Windows y Linux
-- [Matriz de funcionalidades Figma](/es/reference/figma-compatibility) — qué funciones de Figma admite OpenPencil
+- [Matriz de funcionalidades Figma](/es/reference/figma-compatibility) — qué funciones de Figma admite Open Canvas

@@ -1,15 +1,15 @@
 ---
-title: OpenPencil vs Lunacy
-description: En qué se diferencian OpenPencil y Lunacy, dos editores de diseño de escritorio gratuitos que abren archivos de Figma, en licencia, guardado de vuelta a Figma, IA y automatización, y autoalojamiento.
+title: Open Canvas vs Lunacy
+description: En qué se diferencian Open Canvas y Lunacy, dos editores de diseño de escritorio gratuitos que abren archivos de Figma, en licencia, guardado de vuelta a Figma, IA y automatización, y autoalojamiento.
 ---
 
-# OpenPencil vs Lunacy
+# Open Canvas vs Lunacy
 
-[Lunacy](https://icons8.com/lunacy), de Icons8, y OpenPencil son editores de diseño gratuitos con aplicaciones de escritorio nativas para macOS, Windows y Linux, y ambos abren los archivos `.fig` de Figma. Se diferencian en quién controla el software y en adónde va tu trabajo después. Esta página los compara según Lunacy 14 y OpenPencil 0.17.
+[Lunacy](https://icons8.com/lunacy), de Icons8, y Open Canvas son editores de diseño gratuitos con aplicaciones de escritorio nativas para macOS, Windows y Linux, y ambos abren los archivos `.fig` de Figma. Se diferencian en quién controla el software y en adónde va tu trabajo después. Esta página los compara según Lunacy 14 y Open Canvas 0.17.
 
 ## De un vistazo
 
-|                       | OpenPencil                                                                                                     | Lunacy                                                                                   |
+|                       | Open Canvas                                                                                                     | Lunacy                                                                                   |
 | --------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Licencia              | Código abierto, MIT                                                                                            | Freeware propietario                                                                     |
 | Precio                | Gratis                                                                                                         | Gratis; planes de pago para funciones de nube y equipo y gráficos sin atribución         |
@@ -28,22 +28,22 @@ description: En qué se diferencian OpenPencil y Lunacy, dos editores de diseño
 
 ## Trabajar con archivos de Figma
 
-Lunacy abre archivos `.fig` y guarda en su propio formato `.free` o en archivos de Sketch, así que un diseño que sale de Figma hacia Lunacy no puede volver como `.fig`; el camino de vuelta es un archivo de Sketch, que Figma importa con su propia conversión. OpenPencil guarda `.fig` directamente: puedes abrir un archivo de un compañero que usa Figma, cambiarlo y devolvérselo, y copiar y pegar capas entre las dos aplicaciones en cualquier sentido. Los archivos complejos pueden verse distintos al reabrirlos en Figma, así que conserva el original hasta comprobar el resultado; consulta [Compatibilidad con Figma](/es/reference/figma-compatibility).
+Lunacy abre archivos `.fig` y guarda en su propio formato `.free` o en archivos de Sketch, así que un diseño que sale de Figma hacia Lunacy no puede volver como `.fig`; el camino de vuelta es un archivo de Sketch, que Figma importa con su propia conversión. Open Canvas guarda `.fig` directamente: puedes abrir un archivo de un compañero que usa Figma, cambiarlo y devolvérselo, y copiar y pegar capas entre las dos aplicaciones en cualquier sentido. Los archivos complejos pueden verse distintos al reabrirlos en Figma, así que conserva el original hasta comprobar el resultado; consulta [Compatibilidad con Figma](/es/reference/figma-compatibility).
 
 ## Código abierto y alojamiento
 
-Lunacy es gratis pero de código cerrado, y ejecutar su nube privada en tus propios servidores requiere una licencia de pago. El código de OpenPencil es abierto, y los documentos se quedan en tu dispositivo o en tu propio [bucket de almacenamiento](/user-guide/cloud-storage).
+Lunacy es gratis pero de código cerrado, y ejecutar su nube privada en tus propios servidores requiere una licencia de pago. El código de Open Canvas es abierto, y los documentos se quedan en tu dispositivo o en tu propio [bucket de almacenamiento](/user-guide/cloud-storage).
 
 ## IA y automatización
 
-El chat de IA de Lunacy funciona en el servicio de Icons8 sin necesidad de clave de API. El [asistente de IA](/es/user-guide/ai-chat) de OpenPencil usa tu propia clave de proveedor, y más de 100 herramientas están abiertas a los agentes de código a través del [servidor MCP](/developers/mcp-server). La [CLI](/es/developers/cli/inspecting) inspecciona, revisa y exporta documentos sin abrir el editor, y [`eval`](/es/developers/cli/scripting) ejecuta scripts escritos para la Figma Plugin API.
+El chat de IA de Lunacy funciona en el servicio de Icons8 sin necesidad de clave de API. El [asistente de IA](/es/user-guide/ai-chat) de Open Canvas usa tu propia clave de proveedor, y más de 100 herramientas están abiertas a los agentes de código a través del [servidor MCP](/developers/mcp-server). La [CLI](/es/developers/cli/inspecting) inspecciona, revisa y exporta documentos sin abrir el editor, y [`eval`](/es/developers/cli/scripting) ejecuta scripts escritos para la Figma Plugin API.
 
 ## Dónde va por delante Lunacy
 
-- **Prototipado.** Lunacy tiene flujos, smart animate y animaciones de muelle; OpenPencil aún no tiene flujos de prototipo.
+- **Prototipado.** Lunacy tiene flujos, smart animate y animaciones de muelle; Open Canvas aún no tiene flujos de prototipo.
 - **Gráficos integrados.** Lunacy incluye los iconos, fotos, ilustraciones y kits de UI de Icons8.
 - **Madurez.** Lunacy lleva años en desarrollo y ha llegado a la versión 14.
 
 ## Cuál elegir
 
-Elige OpenPencil si necesitas seguir intercambiando archivos `.fig` con usuarios de Figma, quieres software y alojamiento que controlas tú, o quieres que agentes de código y scripts trabajen en tus diseños. Elige Lunacy si quieres prototipado y una gran biblioteca de gráficos integrada en una aplicación gratuita.
+Elige Open Canvas si necesitas seguir intercambiando archivos `.fig` con usuarios de Figma, quieres software y alojamiento que controlas tú, o quieres que agentes de código y scripts trabajen en tus diseños. Elige Lunacy si quieres prototipado y una gran biblioteca de gráficos integrada en una aplicación gratuita.

@@ -1,7 +1,7 @@
 import { isNumber } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourFromSpec,
   behaviourSpecSchema,
@@ -10,9 +10,9 @@ import {
   type BehaviourKind,
   type BehaviourSpec,
   type ListingPart
-} from '@open-pencil/scene-graph/behaviours'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
-import { createSlotProperty, slotOwner, slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/behaviours'
+import { createComponentPropertyId } from '@opencanvas/scene-graph/components'
+import { createSlotProperty, slotOwner, slotPropertyId } from '@opencanvas/scene-graph/slots'
 
 import { node, type TreeNode } from '../tree'
 

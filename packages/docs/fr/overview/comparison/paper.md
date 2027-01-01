@@ -1,15 +1,15 @@
 ---
-title: OpenPencil vs Paper
-description: Ce qui distingue OpenPencil, un éditeur de design open source, et Paper, un canevas de design commercial bâti sur HTML et CSS, sur les fichiers Figma, l’usage local, les agents IA et le prix.
+title: Open Canvas vs Paper
+description: Ce qui distingue Open Canvas, un éditeur de design open source, et Paper, un canevas de design commercial bâti sur HTML et CSS, sur les fichiers Figma, l’usage local, les agents IA et le prix.
 ---
 
-# OpenPencil vs Paper
+# Open Canvas vs Paper
 
-[Paper](https://paper.design) est un outil de design commercial dont le canevas est bâti sur HTML et CSS, conçu pour travailler avec des agents de code IA via MCP. OpenPencil est un éditeur de design open source qui ouvre les fichiers `.fig` de Figma, dispose de son propre assistant IA et donne aussi aux agents un jeu d’outils complet. Cette page compare Paper Desktop 0.5 et OpenPencil 0.17.
+[Paper](https://paper.design) est un outil de design commercial dont le canevas est bâti sur HTML et CSS, conçu pour travailler avec des agents de code IA via MCP. Open Canvas est un éditeur de design open source qui ouvre les fichiers `.fig` de Figma, dispose de son propre assistant IA et donne aussi aux agents un jeu d’outils complet. Cette page compare Paper Desktop 0.5 et Open Canvas 0.17.
 
 ## En bref
 
-|                          | OpenPencil                                                                                                   | Paper                                                                                  |
+|                          | Open Canvas                                                                                                   | Paper                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | Licence                  | Open source, MIT                                                                                             | Propriétaire                                                                           |
 | Prix                     | Gratuit                                                                                                      | Offre gratuite avec 100 appels MCP par semaine ; Pro par éditeur                       |
@@ -26,20 +26,20 @@ description: Ce qui distingue OpenPencil, un éditeur de design open source, et 
 
 ## Fichiers et hébergement
 
-Paper conserve les designs sur son propre service. OpenPencil enregistre des fichiers `.fig` ordinaires que Figma ouvre aussi, et vous laisse les garder sur votre appareil ou dans votre propre [bucket de stockage](/user-guide/cloud-storage). Il ouvre directement les fichiers Figma, là où Paper reprend des calques collés depuis Figma.
+Paper conserve les designs sur son propre service. Open Canvas enregistre des fichiers `.fig` ordinaires que Figma ouvre aussi, et vous laisse les garder sur votre appareil ou dans votre propre [bucket de stockage](/user-guide/cloud-storage). Il ouvre directement les fichiers Figma, là où Paper reprend des calques collés depuis Figma.
 
 ## IA et agents
 
 Les deux sont conçus pour les agents. Paper connecte des agents externes comme Claude Code ou Cursor via son serveur MCP, et son offre gratuite autorise 100 appels MCP par semaine.
 
-OpenPencil dispose d’un [assistant IA](/fr/user-guide/ai-chat) dans l’éditeur, avec votre propre clé de fournisseur, et plus de 100 outils sont ouverts aux agents externes via le [serveur MCP](/developers/mcp-server) sans limite d’appels. L’application de bureau peut aussi exécuter des [agents de code](/user-guide/coding-agents) dans l’éditeur, chacun avec son propre curseur sur le canevas. La [CLI](/fr/developers/cli/inspecting) et [`eval`](/fr/developers/cli/scripting) travaillent sur les documents sans ouvrir l’éditeur du tout.
+Open Canvas dispose d’un [assistant IA](/fr/user-guide/ai-chat) dans l’éditeur, avec votre propre clé de fournisseur, et plus de 100 outils sont ouverts aux agents externes via le [serveur MCP](/developers/mcp-server) sans limite d’appels. L’application de bureau peut aussi exécuter des [agents de code](/user-guide/coding-agents) dans l’éditeur, chacun avec son propre curseur sur le canevas. La [CLI](/fr/developers/cli/inspecting) et [`eval`](/fr/developers/cli/scripting) travaillent sur les documents sans ouvrir l’éditeur du tout.
 
 ## Là où Paper a l’avantage
 
-- **Canevas HTML et CSS.** Les calques de Paper sont de la mise en page web, donc ce que vous concevez est ce qu’un navigateur affiche. OpenPencil met en page avec flexbox et CSS Grid via Taffy et exporte du HTML, mais son canevas n’est pas une page web.
+- **Canevas HTML et CSS.** Les calques de Paper sont de la mise en page web, donc ce que vous concevez est ce qu’un navigateur affiche. Open Canvas met en page avec flexbox et CSS Grid via Taffy et exporte du HTML, mais son canevas n’est pas une page web.
 - **Médias générés.** Paper génère des images et des SVG et exporte de la vidéo.
 - **MCP distant.** Le serveur MCP hébergé de Paper fonctionne même quand l’application est fermée.
 
 ## Lequel choisir
 
-Choisissez OpenPencil si vous voulez un éditeur open source, des fichiers `.fig` que vous gardez, une IA intégrée en plus des agents, ou aucune limite d’appels pour les agents. Choisissez Paper si vous voulez un canevas entièrement en HTML et CSS.
+Choisissez Open Canvas si vous voulez un éditeur open source, des fichiers `.fig` que vous gardez, une IA intégrée en plus des agents, ou aucune limite d’appels pour les agents. Choisissez Paper si vous voulez un canevas entièrement en HTML et CSS.

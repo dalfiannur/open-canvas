@@ -6,7 +6,7 @@ description: Ouvrez des documents et des pages web, placez des fichiers et enreg
 
 # Ouvrir et enregistrer
 
-OpenPencil ouvre et enregistre les fichiers `.fig`, le format qu’utilise Figma. Il ouvre aussi les pages web, les fichiers `.pen` de pen.dev et les fichiers Sketch.
+Open Canvas ouvre et enregistre les fichiers `.fig`, le format qu’utilise Figma. Il ouvre aussi les pages web, les fichiers `.pen` de pen.dev et les fichiers Sketch.
 
 ## Ouvrir un document
 
@@ -62,6 +62,6 @@ Les fichiers plus petits prennent plus de temps à enregistrer. **Rapide** enreg
 
 ## Récupérer le travail non enregistré
 
-OpenPencil garde une copie des documents que vous n’avez jamais enregistrés dans un fichier, même après la fermeture de leurs onglets. L’Accueil les liste sous **Travail non enregistré** : ouvrez-en une pour continuer à travailler dessus, ou choisissez **Supprimer** pour effacer la copie.
+Open Canvas garde une copie des documents que vous n’avez jamais enregistrés dans un fichier, même après la fermeture de leurs onglets. L’Accueil les liste sous **Travail non enregistré** : ouvrez-en une pour continuer à travailler dessus, ou choisissez **Supprimer** pour effacer la copie.
 
 Les copies restent sur cet ordinateur, dans ce navigateur ou cette application, et ne remplacent pas l’enregistrement. Pour ne plus les conserver, désactivez **Conserver automatiquement le travail non enregistré** dans **Paramètres → Général → Récupération**.

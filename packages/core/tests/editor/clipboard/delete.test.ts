@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { autoFrame, rect } from '#core-tests/helpers/layout'
 
-import { createEditor } from '@open-pencil/core'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 describe('deleteSelected', () => {
   test('reflows fixed vertical auto-layout siblings', () => {

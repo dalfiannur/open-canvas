@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useLayoutControlsContext } from '@opencanvas/vue/primitives/LayoutControls'
 
 import SizeAxisField from '@/components/properties/layout/size/SizeAxisField.vue'
 import SizeLimitField from '@/components/properties/layout/size/SizeLimitField.vue'

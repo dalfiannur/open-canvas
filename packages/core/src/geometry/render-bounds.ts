@@ -1,8 +1,8 @@
 import { compact } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { blurReach, shadowReach, widestBlurRadius } from '@open-pencil/scene-graph/blur'
-import { getNodeLocalMatrix, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { blurReach, shadowReach, widestBlurRadius } from '@opencanvas/scene-graph/blur'
+import { getNodeLocalMatrix, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
 import {
   geometryBlobBounds,
   rectToVisualBounds,
@@ -15,14 +15,14 @@ import {
   textDecorationOverflow,
   unionVisualBounds,
   type VisualBounds
-} from '@open-pencil/scene-graph/geometry'
-import { isVisibleMask, maskRuns } from '@open-pencil/scene-graph/masks'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import { paintShows } from '@open-pencil/scene-graph/paints'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { textLinesReach } from '@open-pencil/scene-graph/text'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/geometry'
+import { isVisibleMask, maskRuns } from '@opencanvas/scene-graph/masks'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
+import { paintShows } from '@opencanvas/scene-graph/paints'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { textLinesReach } from '@opencanvas/scene-graph/text'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import { mayHoldEmoji } from '#core/text/emoji'
 import { measureTextInk } from '#core/text/ink'

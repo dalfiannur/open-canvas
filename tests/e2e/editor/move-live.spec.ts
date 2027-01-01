@@ -25,7 +25,7 @@ test.beforeEach(async () => {
 
 test('scene canvas repaints selected node during drag', async () => {
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const id = store.createShape('RECTANGLE', 120, 120, 80, 80)
     store.updateNode(id, {

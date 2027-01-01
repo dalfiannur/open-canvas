@@ -6,7 +6,7 @@ import {
   variableModeLayer
 } from '#fig/node-change/variable/maps'
 
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const SIZES = 3
 const THEME = 8

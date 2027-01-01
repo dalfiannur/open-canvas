@@ -1,13 +1,9 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import {
-  boundEndpoint,
-  createConnector,
-  layoutConnector
-} from '@open-pencil/scene-graph/connectors'
-import { createSticky } from '@open-pencil/scene-graph/generated'
+import { createEditor, type Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { boundEndpoint, createConnector, layoutConnector } from '@opencanvas/scene-graph/connectors'
+import { createSticky } from '@opencanvas/scene-graph/generated'
 
 import {
   MOVE_CURSOR,

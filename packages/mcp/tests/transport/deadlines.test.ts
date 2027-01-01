@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { ALL_TOOLS, SLOW_TOOL_DEADLINE_MS, toolDeadline } from '@open-pencil/core/tools'
+import { ALL_TOOLS, SLOW_TOOL_DEADLINE_MS, toolDeadline } from '@opencanvas/core/tools'
 
 import {
   APP_RPC_DEADLINE_MS,

@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { figmaTextAutoResize } from '@open-pencil/scene-graph/text'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { figmaTextAutoResize } from '@opencanvas/scene-graph/text'
 
 import { figmaNodeType } from './accessors/basic'
 import { pluginChildren } from './accessors/sticky'

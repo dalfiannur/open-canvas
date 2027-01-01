@@ -7,7 +7,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-use open_pencil_fig::{
+use opencanvas_fig::{
     Document as FigDocument,
     kiwi::{Malformed, Schema},
 };

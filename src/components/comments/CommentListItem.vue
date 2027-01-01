@@ -2,9 +2,9 @@
 import { uniqBy } from 'es-toolkit'
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { liveReplies } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@opencanvas/scene-graph'
+import { liveReplies } from '@opencanvas/scene-graph/comments'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { commentPreview } from '@/app/comments/format'
 import RelativeTime from '@/components/date/RelativeTime.vue'

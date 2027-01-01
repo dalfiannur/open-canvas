@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedBoundsInParent } from '@open-pencil/scene-graph/coordinate'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedBoundsInParent } from '@opencanvas/scene-graph/coordinate'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

@@ -1,6 +1,6 @@
-import type { ShaderDefinition } from '@open-pencil/core/shaders'
-import { imageMimeType } from '@open-pencil/scene-graph/images'
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
+import type { ShaderDefinition } from '@opencanvas/core/shaders'
+import { imageMimeType } from '@opencanvas/scene-graph/images'
+import type { ShaderPreset } from '@opencanvas/scene-graph/shaders'
 
 import { createShaderRasterizer } from '#vue/canvas/surface/shader/rasterizer'
 

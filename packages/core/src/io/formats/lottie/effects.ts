@@ -1,5 +1,5 @@
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
-import { blurSigma } from '@open-pencil/scene-graph/blur'
+import type { Effect, SceneNode } from '@opencanvas/scene-graph'
+import { blurSigma } from '@opencanvas/scene-graph/blur'
 
 import type { LottieEffect } from './model'
 

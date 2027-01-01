@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 

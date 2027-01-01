@@ -3,10 +3,10 @@ import {
   type DesignIssueHighlight,
   type DesignIssueMarker,
   type DesignIssueSeverity
-} from '@open-pencil/core/canvas'
-import type { LintIgnored, LintMessage } from '@open-pencil/core/lint'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { compareCodeUnits } from '@open-pencil/std/strings'
+} from '@opencanvas/core/canvas'
+import type { LintIgnored, LintMessage } from '@opencanvas/core/lint'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 export type { DesignIssueSeverity }
 

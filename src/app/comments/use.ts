@@ -10,8 +10,8 @@ import {
   deleteCommentThread,
   replyToCommentThread,
   resolveCommentThread
-} from '@open-pencil/scene-graph/comments'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/comments'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'

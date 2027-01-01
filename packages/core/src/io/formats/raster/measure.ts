@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { installBooleanMeasurer } from '@open-pencil/scene-graph/group-bounds'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { installBooleanMeasurer } from '@opencanvas/scene-graph/group-bounds'
 
 import { measureBooleanResult, type SkiaRenderer } from '#core/canvas'
 import { installTextMeasurer, layOutPreparedText } from '#core/layout'

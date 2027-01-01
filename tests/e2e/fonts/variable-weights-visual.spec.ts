@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer'
 
 import type { Page } from '@playwright/test'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import type { FontManager } from '#core/text/font/manager'
 
@@ -45,7 +45,7 @@ async function exportLines(
   }>(page, '/packages/core/src/text/font/manager.ts')
   return managerModule.evaluate(
     async ({ fontManager }, { lines, font }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store?.renderer) throw new Error('Open Canvas renderer not initialized')
       const pageId = store.state.currentPageId
       for (const id of store.graph.getNode(pageId)?.childIds.slice() ?? []) {

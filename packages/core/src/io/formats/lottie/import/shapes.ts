@@ -1,11 +1,11 @@
 import { noop } from 'es-toolkit/function'
 
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import type { LottieLeftOut } from '@open-pencil/scene-graph/lottie'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { SHAPE_ADDRESS, type KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { appendAll } from '@open-pencil/std/arrays'
-import { isRecord } from '@open-pencil/std/records'
+import { computeAccurateBounds } from '@opencanvas/scene-graph/geometry'
+import type { LottieLeftOut } from '@opencanvas/scene-graph/lottie'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { SHAPE_ADDRESS, type KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { appendAll } from '@opencanvas/std/arrays'
+import { isRecord } from '@opencanvas/std/records'
 
 import { changingShape } from './boxes'
 import type { Container, ImportContext } from './context'

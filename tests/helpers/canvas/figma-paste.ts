@@ -14,7 +14,7 @@ export function pasteFigmaClipboard(
 ): Promise<void> {
   return page.evaluate(
     async ({ markup, margin, region }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       await store.pasteFromHTML(markup)
       store.clearSelection()

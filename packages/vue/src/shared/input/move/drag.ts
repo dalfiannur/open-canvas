@@ -1,8 +1,8 @@
 import { pick } from 'es-toolkit/object'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { REPARENTED_SHAPE_FIELDS } from '@open-pencil/scene-graph/fields'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { REPARENTED_SHAPE_FIELDS } from '@opencanvas/scene-graph/fields'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import {
   autoLayoutInsertIndex,
@@ -16,7 +16,7 @@ import {
 } from '#vue/shared/input/drag-threshold'
 import { findMoveDropTarget, reparentDroppedNodes } from '#vue/shared/input/drop-target'
 export { duplicateAndDrag } from '#vue/shared/input/duplicate-drag'
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 import { flowBlockBounds, flowOrder, flowSlot, type FlowDrag } from '#vue/shared/input/flow-reorder'
 import { landingOf, previewMove } from '#vue/shared/input/move/policy'

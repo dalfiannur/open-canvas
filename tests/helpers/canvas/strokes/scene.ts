@@ -1,4 +1,4 @@
-import { computeAllLayouts } from '@open-pencil/core/layout'
+import { computeAllLayouts } from '@opencanvas/core/layout'
 import type {
   Effect,
   GradientTransform,
@@ -6,12 +6,12 @@ import type {
   SceneNode,
   Stroke,
   VectorNetwork
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   DEFAULT_GRADIENT_TRANSFORM,
   IDENTITY_GRADIENT_TRANSFORM
-} from '@open-pencil/scene-graph/gradient'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/gradient'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import { solid } from '../paints'
 

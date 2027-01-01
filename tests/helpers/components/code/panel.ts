@@ -4,9 +4,9 @@ import { EditorView as View } from '@codemirror/view'
 import type { EditorView } from '@codemirror/view'
 import type { Component } from 'vue'
 
-import { fontManager } from '@open-pencil/core/text'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { fontManager } from '@opencanvas/core/text'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { codeStyling } from '@/app/code/styling'
 import type { EditorStore } from '@/app/editor/session'

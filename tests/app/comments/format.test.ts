@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { Window } from 'happy-dom'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import {
   commentFormatForKey,

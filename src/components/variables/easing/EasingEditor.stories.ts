@@ -1,7 +1,7 @@
 import { expect, userEvent, within } from 'storybook/test'
 import { ref } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
+import type { Easing } from '@opencanvas/scene-graph'
 
 import preview from '#storybook/preview'
 

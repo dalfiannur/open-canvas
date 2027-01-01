@@ -5,10 +5,10 @@ import {
   replaceSelectionColor,
   selectionColors,
   selectionColorsShown
-} from '@open-pencil/core'
-import type { Fill } from '@open-pencil/scene-graph'
-import { createSticky, stickySublayers } from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/core'
+import type { Fill } from '@opencanvas/scene-graph'
+import { createSticky, stickySublayers } from '@opencanvas/scene-graph/generated'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 const RED = { r: 1, g: 0.3, b: 0.2, a: 1 }
 const BLUE = { r: 0.2, g: 0.4, b: 1, a: 1 }

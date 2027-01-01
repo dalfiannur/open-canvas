@@ -1,9 +1,9 @@
 import { computed, shallowRef, triggerRef } from 'vue'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import type { DocumentKind, SceneGraph } from '@open-pencil/scene-graph'
+import { createDocumentGraph } from '@opencanvas/core'
+import type { DocumentKind, SceneGraph } from '@opencanvas/scene-graph'
 
-import { setOpenPencilStore } from '@/app/browser-bridge'
+import { setOpenCanvasStore } from '@/app/browser-bridge'
 import { confirmAllDocuments } from '@/app/document/close/all'
 import { confirmDocumentClose } from '@/app/document/close/controller'
 import { requestDocumentClose } from '@/app/document/close/prompt'
@@ -210,7 +210,7 @@ function activateTab(tab: Tab) {
   activeTabId.value = tab.id
   setActiveEditorStore(tab.store)
   triggerRef(tabsRef)
-  setOpenPencilStore(tab.store)
+  setOpenCanvasStore(tab.store)
 }
 
 /** Activates the tab. False when no tab carries that id, so callers can tell a no-op apart. */

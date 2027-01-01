@@ -3,14 +3,14 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
 import { toUint8Array } from 'js-base64'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { stillFramePixels, stillContentKey } from '@open-pencil/scene-graph/paints'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { stillFramePixels, stillContentKey } from '@opencanvas/scene-graph/paints'
 import {
   isShaderFrameCurrent,
   shaderOfPaint,
   withShaderPaints,
   type ShaderPaint
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import type { ShaderStillPage } from './page'
 

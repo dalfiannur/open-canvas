@@ -4,7 +4,7 @@ import { compact } from 'es-toolkit'
 import { basename } from 'pathe'
 import * as v from 'valibot'
 
-import { imageHeader } from '@open-pencil/scene-graph/images'
+import { imageHeader } from '@opencanvas/scene-graph/images'
 
 import { isTauri } from '@/app/tauri/env'
 

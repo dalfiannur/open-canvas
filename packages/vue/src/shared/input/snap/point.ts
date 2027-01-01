@@ -1,5 +1,5 @@
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { resolveEditorProfile, type Editor } from '@opencanvas/core'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { resolveVertexSnap, type PointSnapResult } from '#vue/shared/input/snap/resolve'
 

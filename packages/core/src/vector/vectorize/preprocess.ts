@@ -1,5 +1,5 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 const MIN_DIMENSION = 256
 const MAX_DIMENSION = 4096

@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { rescaleNodeTree } from '@opencanvas/scene-graph/scaling'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { registerTestFont } from '@opencanvas/test-support/fonts/bundled'
 
 import { graphOf } from '#core/figma-api/graph'
 
@@ -25,7 +25,7 @@ function styledText(characters = 'Hello world') {
 }
 
 const RED: Color = { r: 1, g: 0, b: 0, a: 1 }
-const LINK = { type: 'URL' as const, value: 'https://openpencil.dev' }
+const LINK = { type: 'URL' as const, value: 'https://example.com' }
 
 function textStyle(api: FigmaAPI, id: string, fields: Record<string, unknown>) {
   const page = graphOf(api).getPages()[0]

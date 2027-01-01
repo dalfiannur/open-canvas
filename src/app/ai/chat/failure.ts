@@ -1,6 +1,6 @@
 import { APICallError, StreamProviderError } from 'ai'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { AgentNotInstalledError } from '@/app/ai/agents/setup/readiness'
 

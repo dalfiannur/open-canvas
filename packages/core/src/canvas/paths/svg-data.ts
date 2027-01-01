@@ -1,5 +1,5 @@
-import type { CanvasKit, Path } from '@open-pencil/canvaskit'
-import { svgPathSink } from '@open-pencil/scene-graph/paths'
+import type { CanvasKit, Path } from '@opencanvas/canvaskit'
+import { svgPathSink } from '@opencanvas/scene-graph/paths'
 
 import { tracePath } from '#core/canvas/paths/verbs'
 

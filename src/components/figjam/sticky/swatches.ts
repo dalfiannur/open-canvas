@@ -1,10 +1,10 @@
 import { computed } from 'vue'
 
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { STICKY_COLORS } from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useColorCSS } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { STICKY_COLORS } from '@opencanvas/scene-graph/generated'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { useColorCSS } from '@opencanvas/vue/controls/color-model'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 export type StickyColorName = keyof typeof STICKY_COLORS
 

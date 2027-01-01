@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { coveredRasterPixels, shaderIsCheaper } from '#core/canvas/images/export-cost'
 import { getCanvasKit } from '#core/canvaskit'

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { syncInstances } from '@open-pencil/scene-graph/instances'
-import { layoutSizing, type LayoutSizingAxis } from '@open-pencil/scene-graph/layout'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { syncInstances } from '@opencanvas/scene-graph/instances'
+import { layoutSizing, type LayoutSizingAxis } from '@opencanvas/scene-graph/layout'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { renderJSX } from '#core/design-jsx'
 import { computeAllLayouts } from '#core/layout'

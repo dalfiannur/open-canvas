@@ -1,7 +1,7 @@
 import { message } from '@tauri-apps/plugin-dialog'
 import type { MessageDialogOptions, MessageDialogResult } from '@tauri-apps/plugin-dialog'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import type { CloseChoice } from './controller'
 

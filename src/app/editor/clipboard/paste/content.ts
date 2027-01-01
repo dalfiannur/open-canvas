@@ -1,9 +1,9 @@
-import type { Editor } from '@open-pencil/core'
-import { isSVGMarkup } from '@open-pencil/core/io/formats/svg'
-import { detectMermaidDiagram } from '@open-pencil/mermaid'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { MAX_SPEC_SOURCE_LENGTH } from '@open-pencil/scene-graph/specs'
-import { messageStores } from '@open-pencil/vue/i18n'
+import type { Editor } from '@opencanvas/core'
+import { isSVGMarkup } from '@opencanvas/core/io/formats/svg'
+import { detectMermaidDiagram } from '@opencanvas/mermaid'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { MAX_SPEC_SOURCE_LENGTH } from '@opencanvas/scene-graph/specs'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { toast } from '@/app/shell/ui'
 

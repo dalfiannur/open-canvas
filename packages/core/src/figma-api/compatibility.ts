@@ -40,7 +40,7 @@ import type {
   FigmaInstanceNode,
   FigmaSlotNode
 } from './node-types'
-import type { OpenPencilPaint } from './paints'
+import type { OpenCanvasPaint } from './paints'
 import type { FigmaNodeProxy } from './proxy'
 import type { FigmaShaderPaint } from './shaders'
 import type {
@@ -176,7 +176,7 @@ const _effectShapeMatch: EffectShapeMatch = true
 // the `shaders` library's values; and they take every paint Figma's types allow.
 type ReadPaint = Exclude<
   Exclude<FigmaNodeProxy['fills'], symbol>[number],
-  OpenPencilPaint | FigmaShaderPaint
+  OpenCanvasPaint | FigmaShaderPaint
 >
 type PaintShapeMatch = Expect<Extends<ReadPaint, Paint>>
 const _paintShapeMatch: PaintShapeMatch = true
@@ -329,7 +329,7 @@ const _nodeBindingMatch: NodeBindingMatch = true
 
 // --- Surface: nothing beyond Figma's Plugin API except what `surface.ts` lists ---
 // Each check is a `Record` of the offending names, so a failure names them: "Property 'x' is
-// missing". Add a Figma member as Figma types it; put an Open Canvas feature on `openpencil`.
+// missing". Add a Figma member as Figma types it; put an Open Canvas feature on `opencanvas`.
 
 type HostMembers = (typeof FIGMA_API_HOST_MEMBERS)[number]
 type IncompleteMembers = (typeof FIGMA_API_INCOMPLETE_MEMBERS)[number]
@@ -448,7 +448,7 @@ const _textStyleMatch: Expect<StyleMatch<FigmaTextStyle, TextStyle>> = true
 
 // A paint style's paints are those `fills` reads; a text style's fields are never mixed.
 type StylePaintsMatch = Expect<
-  Extends<Exclude<FigmaPaintStyle['paints'][number], OpenPencilPaint | FigmaShaderPaint>, Paint>
+  Extends<Exclude<FigmaPaintStyle['paints'][number], OpenCanvasPaint | FigmaShaderPaint>, Paint>
 >
 const _stylePaintsMatch: StylePaintsMatch = true
 type TextStyleKeys =

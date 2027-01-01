@@ -4,8 +4,8 @@ import {
   designJSXElement,
   selectionToJSXWithLayers,
   type DesignJSXElement
-} from '@open-pencil/design-jsx'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/design-jsx'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { GeneratedCode } from '@/app/code/generated'
 import type { DesignJSXLayerLine } from '@/app/code/live-preview'

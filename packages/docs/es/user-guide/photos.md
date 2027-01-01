@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Fotos
-description: Rellena una capa con una foto de stock gratuita de Unsplash o Pexels en OpenPencil.
+description: Rellena una capa con una foto de stock gratuita de Unsplash o Pexels en Open Canvas.
 ---
 
 # Fotos
 
-OpenPencil busca en las bibliotecas de fotos gratuitas de [Unsplash](https://unsplash.com) y [Pexels](https://www.pexels.com) desde el relleno de imagen de una capa. Ambas permiten a cualquiera usar sus fotos gratis, y ambas piden una clave de API para buscar en ellas, que también es gratuita. La clave se queda en tu dispositivo.
+Open Canvas busca en las bibliotecas de fotos gratuitas de [Unsplash](https://unsplash.com) y [Pexels](https://www.pexels.com) desde el relleno de imagen de una capa. Ambas permiten a cualquiera usar sus fotos gratis, y ambas piden una clave de API para buscar en ellas, que también es gratuita. La clave se queda en tu dispositivo.
 
 Para buscar y usar fotos se necesita conexión de red con el servicio en el que buscas.
 
@@ -27,6 +27,6 @@ Pexels ha dejado de emitir claves de API nuevas por ahora. Si ya tienes una clav
 
 ## Créditos y claves
 
-Unsplash y Pexels piden que se dé crédito a las personas que hicieron las fotos; el selector indica el fotógrafo de cada foto. OpenPencil avisa a Unsplash cuando se usa una de sus fotos, como exigen las condiciones de su API.
+Unsplash y Pexels piden que se dé crédito a las personas que hicieron las fotos; el selector indica el fotógrafo de cada foto. Open Canvas avisa a Unsplash cuando se usa una de sus fotos, como exigen las condiciones de su API.
 
 Cambia o quita las claves en **Ajustes → Multimedia**. La herramienta de fotos de stock del chat de IA usa las mismas claves.

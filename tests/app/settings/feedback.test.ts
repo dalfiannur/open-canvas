@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { toRaw } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { setLocale } from '@open-pencil/vue/i18n'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { setLocale } from '@opencanvas/vue/i18n'
 
 import * as models from '@/app/ai/models'
 import type { AIModelSettings } from '@/app/ai/models'

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { compact } from 'es-toolkit'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { SearchResult } from '@/app/ai/search/schema'
 import { useDateFormat } from '@/app/i18n/date'

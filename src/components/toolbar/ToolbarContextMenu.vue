@@ -10,8 +10,8 @@ import {
   ContextMenuSeparator
 } from 'reka-ui'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useToolbar } from '@open-pencil/vue/primitives/Toolbar'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useToolbar } from '@opencanvas/vue/primitives/Toolbar'
 
 import { isToolbarAlign, isToolbarSide } from '@/app/editor/toolbar/dock'
 import { openSettingsDialog } from '@/app/settings/dialog'

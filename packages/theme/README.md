@@ -1,19 +1,19 @@
-# @open-pencil/theme
+# @opencanvas/theme
 
-OpenPencil's look as Tailwind CSS 4, for pages built apart from the editor that should look like it. It has no framework and no runtime dependencies: the component styles are [tailwind-variants](https://www.tailwind-variants.org) configs, plain objects you pass to `tv()` in Vue, React, or plain HTML.
+Open Canvas's look as Tailwind CSS 4, for pages built apart from the editor that should look like it. It has no framework and no runtime dependencies: the component styles are [tailwind-variants](https://www.tailwind-variants.org) configs, plain objects you pass to `tv()` in Vue, React, or plain HTML.
 
 | Import | What it has |
 | --- | --- |
-| `@open-pencil/theme/tokens.css` | The design tokens, light and dark, with OpenPencil's custom variants and utilities. Import it into your own Tailwind stylesheet; it also registers the configs' classes, so Tailwind generates them. |
-| `@open-pencil/theme` | tailwind-variants configs: `buttonTheme`, `inputTheme`, `alertTheme`, `linkTheme`, `focusStyles`, `panelFieldBase` and `panelFieldState`, and `settingsTheme`. |
+| `@opencanvas/theme/tokens.css` | The design tokens, light and dark, with Open Canvas's custom variants and utilities. Import it into your own Tailwind stylesheet; it also registers the configs' classes, so Tailwind generates them. |
+| `@opencanvas/theme` | tailwind-variants configs: `buttonTheme`, `inputTheme`, `alertTheme`, `linkTheme`, `focusStyles`, `panelFieldBase` and `panelFieldState`, and `settingsTheme`. |
 
 ```css
 @import 'tailwindcss';
-@import '@open-pencil/theme/tokens.css';
+@import '@opencanvas/theme/tokens.css';
 ```
 
 ```ts
-import { buttonTheme } from '@open-pencil/theme'
+import { buttonTheme } from '@opencanvas/theme'
 import { tv } from 'tailwind-variants'
 
 const button = tv(buttonTheme)

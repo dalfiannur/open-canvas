@@ -1,7 +1,7 @@
-import type { Editor, NodeEditState } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { pointBounds, visualBoundsToRect } from '@open-pencil/scene-graph/geometry'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor, NodeEditState } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { pointBounds, visualBoundsToRect } from '@opencanvas/scene-graph/geometry'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { explicitSnapTargets } from '#vue/shared/input/snap/explicit-targets'
 import {

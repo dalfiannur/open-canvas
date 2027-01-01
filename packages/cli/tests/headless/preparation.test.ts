@@ -3,8 +3,8 @@ import { mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { loadDocument, populateNodePage, populateWholeDocument } from '#cli/headless'
 import { openDocumentForReading } from '#cli/tool-data'
@@ -40,7 +40,7 @@ async function writeLazyFixture() {
       height: 40
     })
 
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-headless-lazy-'))
+  const dir = await mkdtemp(join(tmpdir(), 'opencanvas-headless-lazy-'))
   const path = join(dir, 'lazy.fig')
   const result = await io.writeDocument('fig', graph)
   await Bun.write(path, result.data as Uint8Array)

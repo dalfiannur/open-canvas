@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-const RULE = '@open-pencil/vue/no-overlay-content-from-open-state'
+const RULE = '@opencanvas/vue/no-overlay-content-from-open-state'
 const SCRIPT = '<script setup lang="ts">\nconst removing = null\nconst shown = null\n</script>\n'
 
 async function flagged(files: Record<string, string>): Promise<string[]> {

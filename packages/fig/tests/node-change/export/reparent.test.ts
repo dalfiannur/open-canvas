@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { FigBlobTable, sceneNodeToKiwi } from '#fig/node-change/index'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 test('an outline moved out of a skewed frame is saved at its new size', () => {
   const graph = new SceneGraph()

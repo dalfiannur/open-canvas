@@ -5,7 +5,7 @@ import { openReportDialog, REPORTS_ENABLED } from '@/app/reports/state'
 import { APP_VERSION } from '@/app/runtime/version'
 import { openSettingsDialog } from '@/app/settings/dialog'
 import { detectEnvironment } from '@/app/shell/support/gate'
-import { problemReportIssueURL, type EditorSite } from '@/app/shell/support/guidance'
+import { problemReportIssueURL } from '@/app/shell/support/guidance'
 import { openExternalLink } from '@/app/shell/ui'
 import { checkForAppUpdate } from '@/app/shell/updater/check'
 import type { UpdaterMessages } from '@/app/shell/updater/messages'
@@ -14,19 +14,13 @@ import {
   DOCS_URL,
   KEYBOARD_SHORTCUTS_URL,
   releaseNotesURL,
-  REPOSITORY_URL,
-  WEB_APP_ORIGIN
+  REPOSITORY_URL
 } from '@/constants'
 
 function open(url: string) {
   openExternalLink(url).catch((error: unknown) => {
     console.warn('[Menu] Failed to open a link', error)
   })
-}
-
-/** Where this editor was loaded from, for the bug report's platform. */
-function editorSite(): EditorSite {
-  return globalThis.location.origin === WEB_APP_ORIGIN ? 'web-app' : 'other'
 }
 
 /**
@@ -39,7 +33,7 @@ function reportProblem() {
     openReportDialog()
     return
   }
-  void detectEnvironment().then((env) => open(problemReportIssueURL(env, editorSite())))
+  void detectEnvironment().then((env) => open(problemReportIssueURL(env)))
 }
 
 /**

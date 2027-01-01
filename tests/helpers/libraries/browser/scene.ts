@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 /** A Button set with a Type variant property and a Label text property. */
 export function createButtonSet(graph: SceneGraph, pageId: string) {

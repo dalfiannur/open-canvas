@@ -3,7 +3,7 @@ import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, useId } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { VoiceCallError } from '@/app/collab/voice/call'
 import AvatarStack from '@/components/presence/AvatarStack.vue'

@@ -2,10 +2,10 @@ export const LINKS = {
   /** The download page, in the visitor's locale. */
   downloadPage: '/download',
   /** Every release file on GitHub, where the download page falls back. */
-  download: 'https://github.com/open-pencil/open-pencil/releases/latest',
-  github: 'https://github.com/open-pencil/open-pencil',
-  /** The launch post on Product Hunt, where OpenPencil was #4 Product of the Day. */
-  productHunt: 'https://www.producthunt.com/posts/openpencil-2',
+  download: 'https://github.com/dalfiannur/open-canvas/releases/latest',
+  github: 'https://github.com/dalfiannur/open-canvas',
+  /** The launch post on Product Hunt, where Open Canvas was #4 Product of the Day. */
+  productHunt: 'https://www.producthunt.com/posts/opencanvas-2',
   docs: '/getting-started',
   roadmap: '/development/roadmap',
   comparison: '/overview/comparison/',

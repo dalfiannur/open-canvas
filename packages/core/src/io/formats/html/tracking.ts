@@ -1,5 +1,5 @@
-import type { CharacterStyleOverride, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { pixelLength, textLengthPixels } from '@open-pencil/scene-graph/text'
+import type { CharacterStyleOverride, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { pixelLength, textLengthPixels } from '@opencanvas/scene-graph/text'
 
 import { fontManager } from '#core/text/font/manager'
 import { fontTracking } from '#core/text/font/tracking'

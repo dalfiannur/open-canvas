@@ -4,7 +4,7 @@
 //! the shared style a layer is. The TypeScript stays the reference, and
 //! `packages/fig/tests/crate/layers/` compares the two.
 
-use open_pencil_fig::model::{NodeChange, StyleId};
+use opencanvas_fig::model::{NodeChange, StyleId};
 use serde::Serialize;
 
 use crate::records::{finite, id_of, is_unset_guid, kiwi_name, plugin_direction};

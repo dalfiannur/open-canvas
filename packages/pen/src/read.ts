@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { FontFamilyStyle } from '@open-pencil/scene-graph/font-style'
-import { internalCanvas } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { FontFamilyStyle } from '@opencanvas/scene-graph/font-style'
+import { internalCanvas } from '@opencanvas/scene-graph/shared-styles'
 
 import { pathNetwork } from './geometry'
 import { removeUnusedIconComponents } from './icons'

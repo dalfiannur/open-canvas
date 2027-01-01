@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { SdkErrorCode, SdkHttpError, UnauthorizedError } from '@modelcontextprotocol/client'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@opencanvas/std/async'
 
 import { testMCPConnection } from '@/app/integrations/mcp/probe'
 import type { MCPToolSession } from '@/app/integrations/mcp/tools'

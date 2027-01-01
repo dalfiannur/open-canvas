@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { KeyableField } from '@open-pencil/scene-graph/motion'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { KeyableField } from '@opencanvas/scene-graph/motion'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import NumberField from '@/components/inputs/NumberField.vue'

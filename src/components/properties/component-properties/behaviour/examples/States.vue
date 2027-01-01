@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { interactionStatesOf } from '@open-pencil/scene-graph/behaviours'
-import type { BehaviourControl } from '@open-pencil/vue/controls/behaviour'
+import { interactionStatesOf } from '@opencanvas/scene-graph/behaviours'
+import type { BehaviourControl } from '@opencanvas/vue/controls/behaviour'
 
 import BehaviourSection from '../BehaviourSection.vue'
 

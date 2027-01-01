@@ -4,7 +4,7 @@ import { afterEach, beforeEach, spyOn } from 'bun:test'
 import type { ToolExecutionOptions } from 'ai'
 import { effectScope, shallowRef, toRaw, type EffectScope } from 'vue'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
 
 import { snapshotMessages } from '@/app/ai/chat/history/messages'
 import { changePreviewSize } from '@/app/ai/chat/preferences'

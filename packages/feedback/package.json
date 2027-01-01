@@ -1,9 +1,9 @@
 {
-  "name": "@open-pencil/feedback",
+  "name": "@opencanvas/feedback",
   "version": "0.19.0-beta.1",
   "private": true,
   "license": "MIT",
-  "description": "The OpenPencil feedback service on Cloudflare Workers: usage pings, opt-in usage stats, error and problem reports, and the daily metrics snapshot.",
+  "description": "The Open Canvas feedback service on Cloudflare Workers: usage pings, opt-in usage stats, error and problem reports, and the daily metrics snapshot.",
   "type": "module",
   "imports": {
     "#feedback/*": "./src/*",
@@ -22,9 +22,9 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
-    "@open-pencil/fig": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
-    "@open-pencil/std": "workspace:*",
+    "@opencanvas/fig": "workspace:*",
+    "@opencanvas/scene-graph": "workspace:*",
+    "@opencanvas/std": "workspace:*",
     "es-toolkit": "^1.53.2",
     "hono": "^5.0.2",
     "jose": "^6.2.19",

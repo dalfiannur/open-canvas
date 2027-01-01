@@ -14,11 +14,11 @@ import {
   useEditorCommands,
   editorCommandMetadata,
   type EditorCommandId
-} from '@open-pencil/vue/editor/commands'
-import { useMenuModel } from '@open-pencil/vue/editor/menu-model'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+} from '@opencanvas/vue/editor/commands'
+import { useMenuModel } from '@opencanvas/vue/editor/menu-model'
+import { useSelectionState } from '@opencanvas/vue/editor/selection-state'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { vTestId } from '@opencanvas/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import type { CanvasContextTarget } from '@/app/editor/canvas/context-selection'

@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /** The metrics dashboard: a bar, then cards on a grid. */
 export const metricsDashboardTheme = {

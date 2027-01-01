@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit'
 import { computed, reactive, ref, watch } from 'vue'
 
-import { acpAgentFor } from '@open-pencil/core/constants'
+import { acpAgentFor } from '@opencanvas/core/constants'
 
 import {
   codingAgentDetection,

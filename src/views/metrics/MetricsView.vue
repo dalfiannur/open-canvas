@@ -2,7 +2,7 @@
 import { usePreferredDark } from '@vueuse/core'
 import { computed, defineAsyncComponent, ref, watchEffect } from 'vue'
 
-import type { MetricsSnapshot } from '@open-pencil/feedback/contract'
+import type { MetricsSnapshot } from '@opencanvas/feedback/contract'
 
 import { useMetricsSnapshot } from '@/app/metrics/load'
 import type { MetricsRange } from '@/app/metrics/range'

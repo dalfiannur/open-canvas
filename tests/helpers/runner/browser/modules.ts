@@ -82,15 +82,15 @@ const SOURCES = import.meta.glob([
 
 const PACKAGES: Record<string, () => Promise<unknown>> = {
   vue: () => import('vue'),
-  '@open-pencil/core/io/formats/html/layers': () =>
-    import('@open-pencil/core/io/formats/html/layers'),
-  '@open-pencil/dom-css/browser': () => import('@open-pencil/dom-css/browser'),
-  '@open-pencil/dom-css/export': () => import('@open-pencil/dom-css/export'),
-  '@open-pencil/fig/node-change': () => import('@open-pencil/fig/node-change'),
-  '@open-pencil/scene-graph': () => import('@open-pencil/scene-graph')
+  '@opencanvas/core/io/formats/html/layers': () =>
+    import('@opencanvas/core/io/formats/html/layers'),
+  '@opencanvas/dom-css/browser': () => import('@opencanvas/dom-css/browser'),
+  '@opencanvas/dom-css/export': () => import('@opencanvas/dom-css/export'),
+  '@opencanvas/fig/node-change': () => import('@opencanvas/fig/node-change'),
+  '@opencanvas/scene-graph': () => import('@opencanvas/scene-graph')
 }
 
-const api = (window.openPencil ??= {})
+const api = (window.openCanvas ??= {})
 ;(api.test ??= {}).modules = (path) => {
   const load = SOURCES[path] ?? PACKAGES[path]
   if (!load) {

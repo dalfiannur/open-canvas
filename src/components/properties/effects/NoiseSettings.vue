@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { UNSET_NOISE } from '@open-pencil/scene-graph/constants'
+import type { Effect } from '@opencanvas/scene-graph'
+import { UNSET_NOISE } from '@opencanvas/scene-graph/constants'
 import {
   type EffectChange,
   grainSizeChange,
   noiseChange,
   noiseTypeChange,
   type NoiseType
-} from '@open-pencil/vue/controls/effects'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/controls/effects'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import NumberField from '@/components/inputs/NumberField.vue'

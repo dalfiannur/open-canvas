@@ -9,7 +9,7 @@ test('large layer trees stay virtualized and scrollable', async ({ page }) => {
   await canvas.waitForInit()
 
   await page.evaluate((count: number) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
 
     const activeGraph = store.graph
@@ -46,7 +46,7 @@ test('large layer trees stay virtualized and scrollable', async ({ page }) => {
   await expect.poll(() => rows.count()).toBeLessThan(250)
 
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageNode = store.graph.getNode(store.state.currentPageId)
     const lastId = pageNode?.childIds[0]
@@ -59,7 +59,7 @@ test('large layer trees stay virtualized and scrollable', async ({ page }) => {
   const scrollBefore = await scroller.evaluate((el) => el.scrollTop)
 
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
 
     const pageNode = store.graph.getNode(store.state.currentPageId)
@@ -78,7 +78,7 @@ test('large layer trees stay virtualized and scrollable', async ({ page }) => {
   await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBe(scrollBefore)
 
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
 
     const pageNode = store.graph.getNode(store.state.currentPageId)
@@ -94,7 +94,7 @@ test('large layer trees stay virtualized and scrollable', async ({ page }) => {
   await expect(renameInput).toBeFocused()
 
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const firstId = store.graph.getNode(store.state.currentPageId)?.childIds.at(-1)
     if (!firstId) throw new Error('First layer not found')

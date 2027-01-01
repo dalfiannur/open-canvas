@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /** The presenter's window: the slide on show, the next one, notes, a timer, and every slide. */
 const presenterTheme = {

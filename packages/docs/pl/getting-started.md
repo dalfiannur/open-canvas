@@ -1,20 +1,20 @@
 ---
 pageClass: guide
 title: Rozpoczęcie pracy
-description: Zainstaluj OpenPencil, poznaj edytor i zrób pierwszy projekt.
+description: Zainstaluj Open Canvas, poznaj edytor i zrób pierwszy projekt.
 ---
 
 # Rozpoczęcie pracy
 
-OpenPencil to edytor do projektowania ekranów, od jednego przycisku po całą aplikację. Otwiera i zapisuje pliki Figma, a działa jako aplikacja desktopowa.
+Open Canvas to edytor do projektowania ekranów, od jednego przycisku po całą aplikację. Otwiera i zapisuje pliki Figma, a działa jako aplikacja desktopowa.
 
-## Otwieranie OpenPencil
+## Otwieranie Open Canvas
 
-Pobierz aplikację na macOS, Windows lub Linuksa ze [strony pobierania](/pl/download). Na Macu możesz ją też zainstalować przez Homebrew: `brew install --cask openpencil`.
+Pobierz aplikację na macOS, Windows lub Linuksa ze [strony pobierania](/pl/download).
 
 ## Wymagania systemowe
 
-W przeglądarce OpenPencil wymaga Chrome lub Edge 111, Firefoksa 128 albo Safari 16.4 lub nowszych. Przeglądarki oparte na Chrome, takie jak Brave i Opera, działają od tych samych wersji.
+W przeglądarce Open Canvas wymaga Chrome lub Edge 111, Firefoksa 128 albo Safari 16.4 lub nowszych. Przeglądarki oparte na Chrome, takie jak Brave i Opera, działają od tych samych wersji.
 
 Aplikacja desktopowa wymaga:
 
@@ -22,7 +22,7 @@ Aplikacja desktopowa wymaga:
 - **Windows** 10 lub nowszego, ze środowiskiem Microsoft Edge WebView2, które Windows aktualizuje samodzielnie.
 - **Linuksa** z WebKitGTK 2.40 lub nowszym (`webkit2gtk-4.1`).
 
-Jeśli przeglądarka lub system są za stare, OpenPencil podpowie, co zaktualizować. Jeśli ten komunikat pojawi się w systemie spełniającym te wymagania, kliknij w nim **Zgłoś problem**.
+Jeśli przeglądarka lub system są za stare, Open Canvas podpowie, co zaktualizować. Jeśli ten komunikat pojawi się w systemie spełniającym te wymagania, kliknij w nim **Zgłoś problem**.
 
 ## Poznawanie edytora
 
@@ -62,4 +62,4 @@ Na małym ekranie panele przenoszą się do szuflady na dole. Jej przyciski otwi
 - [Warstwy i strony](./user-guide/layers-and-pages): porządkowanie zawartości pliku.
 - [Auto-layout](./user-guide/auto-layout): ramki, które dopasowują rozmiar do zawartości.
 
-Chcesz samodzielnie zbudować OpenPencil? Zobacz [Contributing](/development/contributing#build-from-source).
+Chcesz samodzielnie zbudować Open Canvas? Zobacz [Contributing](/development/contributing#build-from-source).

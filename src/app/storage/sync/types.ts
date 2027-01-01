@@ -1,4 +1,4 @@
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@opencanvas/std/random'
 
 export type OutboxJobType = 'putCanvas' | 'deleteCanvas'
 

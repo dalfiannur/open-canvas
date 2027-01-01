@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { LayerRow } from '@open-pencil/vue/primitives/LayerTree'
+import type { LayerRow } from '@opencanvas/vue/primitives/LayerTree'
 
 import {
   type LayerRowDecorations,

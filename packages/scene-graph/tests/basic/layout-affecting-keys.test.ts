@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { LAYOUT_AFFECTING_KEYS } from '@open-pencil/scene-graph/fields'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { LAYOUT_AFFECTING_KEYS } from '@opencanvas/scene-graph/fields'
 
 describe('LAYOUT_AFFECTING_KEYS membership', () => {
   test('contains all direct transform properties', () => {

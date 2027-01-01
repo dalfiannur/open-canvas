@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { effectScope, nextTick, reactive, ref, type EffectScope } from 'vue'
 
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
+import { createDeferred, type Deferred } from '@opencanvas/std/async'
 
 import type { AgentOffer } from '@/app/ai/agents/acp/oneoff'
 import type { AIModelProfileDraft } from '@/app/ai/models'

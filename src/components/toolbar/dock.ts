@@ -4,9 +4,9 @@ import IconPanelLeft from '~icons/lucide/panel-left'
 import IconPanelRight from '~icons/lucide/panel-right'
 import IconPanelTop from '~icons/lucide/panel-top'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { TOOLBAR_ALIGNS, toolbarOrientation } from '@open-pencil/vue/primitives/Toolbar'
-import type { ToolbarAlign, ToolbarSide } from '@open-pencil/vue/primitives/Toolbar'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { TOOLBAR_ALIGNS, toolbarOrientation } from '@opencanvas/vue/primitives/Toolbar'
+import type { ToolbarAlign, ToolbarSide } from '@opencanvas/vue/primitives/Toolbar'
 
 export interface ToolbarDockOption<T extends string> {
   value: T

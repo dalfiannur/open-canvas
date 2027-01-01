@@ -94,17 +94,17 @@ const noDirectGraphEmitterSubscriptions = {
   }
 } satisfies RuleDefinition
 
-const noDirectOpenPencilBrowserStore = {
+const noDirectOpenCanvasBrowserStore = {
   meta: {
     docs: {
-      description: 'Disallow direct window.openPencil.store access'
+      description: 'Disallow direct window.openCanvas.store access'
     }
   },
   create(context) {
-    function isOpenPencilMember(node: TSESTree.Expression): boolean {
+    function isOpenCanvasMember(node: TSESTree.Expression): boolean {
       return (
         node?.type === 'MemberExpression' &&
-        staticPropertyName(node.property) === 'openPencil' &&
+        staticPropertyName(node.property) === 'openCanvas' &&
         ((node.object?.type === 'Identifier' && node.object.name === 'window') ||
           (node.object?.type === 'Identifier' && node.object.name === 'globalThis'))
       )
@@ -113,32 +113,32 @@ const noDirectOpenPencilBrowserStore = {
     return {
       MemberExpression(node) {
         if (staticPropertyName(node.property) !== 'store') return
-        if (!isOpenPencilMember(node.object)) return
+        if (!isOpenCanvasMember(node.object)) return
         context.report({
           node,
           message:
-            'Use window.openPencil.getStore() instead of accessing window.openPencil.store directly.'
+            'Use window.openCanvas.getStore() instead of accessing window.openCanvas.store directly.'
         })
       }
     }
   }
 } satisfies RuleDefinition
 
-const noDirectOpenPencilWindowInternals = {
+const noDirectOpenCanvasWindowInternals = {
   meta: {
     docs: {
-      description: 'Disallow direct access to private OpenPencil window internals'
+      description: 'Disallow direct access to private Open Canvas window internals'
     }
   },
   create(context) {
     return {
       MemberExpression(node) {
         const name = staticPropertyName(node.property)
-        if (!name?.startsWith('__OPEN_PENCIL')) return
+        if (!name?.startsWith('__OPEN_CANVAS')) return
         context.report({
           node,
           message:
-            'Do not access window.__OPEN_PENCIL* directly. Use src/app/browser-bridge.ts or tests/helpers/store.ts instead.'
+            'Do not access window.__OPEN_CANVAS* directly. Use src/app/browser-bridge.ts or tests/helpers/store.ts instead.'
         })
       }
     }
@@ -340,7 +340,7 @@ const noStructuredCloneSceneArrays = {
           if (props.has(arg.property.name)) {
             context.report({
               node,
-              message: `Use the typed copy helper instead of structuredClone for '${arg.property.name}'. Import from '@open-pencil/core'.`
+              message: `Use the typed copy helper instead of structuredClone for '${arg.property.name}'. Import from '@opencanvas/core'.`
             })
           }
         }
@@ -383,8 +383,8 @@ const noDirectSelectionToolStateMutation = {
 export {
   noZoomInSceneDrawing,
   noDirectGraphEmitterSubscriptions,
-  noDirectOpenPencilBrowserStore,
-  noDirectOpenPencilWindowInternals,
+  noDirectOpenCanvasBrowserStore,
+  noDirectOpenCanvasWindowInternals,
   noInlinePromptConstants,
   noDocumentChangeCapture,
   noEditorProfileInputs,

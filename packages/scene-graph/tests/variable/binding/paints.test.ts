@@ -1,11 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import {
-  copiesComponentPaints,
-  reconcileVariableBindings
-} from '@open-pencil/scene-graph/variables'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { copiesComponentPaints, reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
 
 const RED: Color = { r: 1, g: 0, b: 0, a: 1 }
 const HALF_BLUE: Color = { r: 0, g: 0, b: 1, a: 0.5 }

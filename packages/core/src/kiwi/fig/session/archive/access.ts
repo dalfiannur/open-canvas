@@ -5,10 +5,10 @@ import {
   type FigArchiveRecordInfo,
   type FigPatchedArchiveInput,
   type FigRecordPatch
-} from '@open-pencil/fig'
-import { loadFigDataCompressor } from '@open-pencil/kiwi/fig/container'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { randomHex } from '@open-pencil/std/random'
+} from '@opencanvas/fig'
+import { loadFigDataCompressor } from '@opencanvas/kiwi/fig/container'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { randomHex } from '@opencanvas/std/random'
 
 import { receiveStream } from '#core/kiwi/fig/session/port-stream'
 import type { FigSessionRequest, FigSessionResponse } from '#core/kiwi/fig/session/protocol'

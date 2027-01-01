@@ -2,12 +2,12 @@ import { expect, test } from 'bun:test'
 
 import { autoFrame, loadFixtureGraph, pageId, rect } from '#core-tests/helpers/layout'
 
-import { createEditor } from '@open-pencil/core'
-import { computeAllLayouts, setTextMeasurer } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { heavy, HEAVY_TEST_TIMEOUT_MS } from '@open-pencil/test-support/heavy'
+import { createEditor } from '@opencanvas/core'
+import { computeAllLayouts, setTextMeasurer } from '@opencanvas/core/layout'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { heavy, HEAVY_TEST_TIMEOUT_MS } from '@opencanvas/test-support/heavy'
 heavy('text measurement', () => {
   test('derived text layout preserves imported auto-layout text bounds during measurement', () => {
     const graph = new SceneGraph()

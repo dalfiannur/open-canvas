@@ -3,9 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import { compact } from 'es-toolkit/array'
 import { computed, ref } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { createEditor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { firstPageId, makeSceneGraph } from '@opencanvas/test-support/scene'
 
 import { MIXED, type MixedValue } from '#vue/controls/node-props/use'
 import {

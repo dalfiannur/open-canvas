@@ -1,9 +1,9 @@
-import { stagedSlide, type Editor } from '@open-pencil/core'
+import { stagedSlide, type Editor } from '@opencanvas/core'
 import {
   hitTestIssueMarkers,
   hitTestStatusLabels,
   type SkiaRenderer
-} from '@open-pencil/core/canvas'
+} from '@opencanvas/core/canvas'
 
 import { useViewportKind } from '#vue/editor/viewport-kind/use'
 

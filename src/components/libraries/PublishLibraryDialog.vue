@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { readSourceLibraryPublication } from '@open-pencil/core/library'
-import type { LibraryAssetChange } from '@open-pencil/core/library'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { readSourceLibraryPublication } from '@opencanvas/core/library'
+import type { LibraryAssetChange } from '@opencanvas/core/library'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { ownEditorStore, useEditorStore } from '@/app/editor/active-store'
 import { publishLibraryDialogOpen, useLibraryService } from '@/app/libraries'

@@ -1,6 +1,6 @@
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 
-// The app's module that points Core at the files the openPencil() Vite plugin serves.
+// The app's module that points Core at the files the openCanvas() Vite plugin serves.
 import '@/app/editor/canvas/canvaskit'
 import { registerInterfaceFont } from '@/app/editor/fonts/interface'
 

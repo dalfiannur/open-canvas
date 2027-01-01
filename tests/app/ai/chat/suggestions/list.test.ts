@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { messageDefaults } from '@open-pencil/vue/i18n'
+import { messageDefaults } from '@opencanvas/vue/i18n'
 
 import { PROMPT_SUGGESTIONS, promptSuggestionGroupsFor } from '@/app/ai/chat/suggestions/list'
 

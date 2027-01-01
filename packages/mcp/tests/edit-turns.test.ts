@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test'
 
 import type { WebSocket } from 'ws'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { createMCPAccess } from '#mcp/auth'
 import { createBrowserRPCBridge } from '#mcp/browser-rpc'

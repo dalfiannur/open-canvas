@@ -9,7 +9,7 @@ import {
   REPORT_INBOX_FILTERS,
   type InboxReport,
   type ReportInboxFilter
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 import { useDateFormat } from '@/app/i18n/date'
 import AppPlaceholder from '@/components/ui/feedback/AppPlaceholder.vue'

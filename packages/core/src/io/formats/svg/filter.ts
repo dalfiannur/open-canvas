@@ -1,5 +1,5 @@
-import type { Effect } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Effect } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { formatColor, type SVGExportContext } from './defs'
 import { svg, svgElement, type SVGNode } from './node'

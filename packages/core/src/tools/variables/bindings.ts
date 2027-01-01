@@ -1,10 +1,10 @@
 import * as v from 'valibot'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
 import { nodeIdInputSchema, defineTool, nodeNotFound } from '#core/tools/schema'
 
 function unbind(figma: FigmaAPI, nodeId: string, field: string) {
@@ -12,7 +12,7 @@ function unbind(figma: FigmaAPI, nodeId: string, field: string) {
   if (!node) return nodeNotFound(nodeId)
   if (!node.boundVariables[field])
     return { error: `No binding found for field "${field}" on node "${nodeId}"` }
-  new OpenPencilAPI(figma).unbindVariable(nodeId, field)
+  new OpenCanvasAPI(figma).unbindVariable(nodeId, field)
   return { unbound: true, node_id: nodeId, field }
 }
 
@@ -43,7 +43,7 @@ export const bindVariable = defineTool({
     const variable = figma.variables.getVariableById(args.variable_id)
     if (!variable) return { error: `Variable "${args.variable_id}" not found` }
     try {
-      new OpenPencilAPI(figma).bindVariable(args.node_id, args.field, variable)
+      new OpenCanvasAPI(figma).bindVariable(args.node_id, args.field, variable)
     } catch (err) {
       return { error: errorMessage(err) }
     }

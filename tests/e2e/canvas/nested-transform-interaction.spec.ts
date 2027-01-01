@@ -1,7 +1,7 @@
-import { ROTATION_HANDLE_DISTANCE } from '@open-pencil/core/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { applyFixtureTransform, nestedGeometryData } from '@open-pencil/test-support/geometry'
+import { ROTATION_HANDLE_DISTANCE } from '@opencanvas/core/constants'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { applyFixtureTransform, nestedGeometryData } from '@opencanvas/test-support/geometry'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
@@ -11,7 +11,7 @@ for (const flipX of [false, true]) {
     test(`nested rotation, labels and cancellation (flipX=${flipX}, flipY=${flipY})`, async () => {
       const data = nestedGeometryData(flipX, flipY)
       await editor.page.evaluate((fixture) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Editor unavailable')
         const s = fixture.section
         const sectionId = store.createShape('SECTION', s.x, s.y, s.width, s.height)
@@ -41,7 +41,7 @@ for (const flipX of [false, true]) {
         'canvas bounds'
       )
       const viewport = await editor.page.evaluate(() => {
-        const state = window.openPencil?.getStore?.().state
+        const state = window.openCanvas?.getStore?.().state
         if (!state) throw new Error('Editor unavailable')
         return { zoom: state.zoom, panX: state.panX, panY: state.panY }
       })

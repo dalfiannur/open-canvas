@@ -16,7 +16,7 @@
     "types": ["bun"],
     "paths": {
       "#html-engine/*": ["./src/*"],
-      "@open-pencil/html-engine": ["./src/index.ts"]
+      "@opencanvas/html-engine": ["./src/index.ts"]
     }
   },
   "include": ["src/**/*.ts"],

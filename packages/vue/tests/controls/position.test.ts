@@ -2,10 +2,10 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { defineComponent, h, reactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
-import { usePosition } from '@open-pencil/vue/controls/position'
+import { createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createTestRenderer, hostNode } from '@opencanvas/test-support/vue/renderer'
+import { usePosition } from '@opencanvas/vue/controls/position'
 
 import { provideEditor } from '#vue/editor/context'
 

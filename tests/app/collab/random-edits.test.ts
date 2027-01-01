@@ -3,8 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import { create as createPRNG, oneOf, real53, type PRNG } from 'lib0/prng'
 import { TestConnector, type TestYInstance } from 'yjs/testHelper'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   expectSameLayerTree,

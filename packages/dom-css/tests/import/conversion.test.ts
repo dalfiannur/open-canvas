@@ -5,9 +5,9 @@ import { sceneGraphToDesignDocument } from '#dom-css/export/projection'
 import { designDocumentToSceneGraph } from '#dom-css/import/scene-graph'
 import type { DesignElement, DesignNode } from '#dom-css/index'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { DOM_CSS_COLORS, expectFrame } from '@open-pencil/test-support/dom-css'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { DOM_CSS_COLORS, expectFrame } from '@opencanvas/test-support/dom-css'
 
 const TRANSPARENT_PIXEL_DATA_URL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADElEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
@@ -146,7 +146,7 @@ function expectStyleRoundTripHTML(graph: SceneGraph) {
   expectRoundTripHeadingStyle(roundTripHeading)
 }
 
-describe('@open-pencil/dom-css conversion', () => {
+describe('@opencanvas/dom-css conversion', () => {
   it('rejects pre-aborted browser conversion before runtime work', async () => {
     const abort = new AbortController()
     abort.abort()

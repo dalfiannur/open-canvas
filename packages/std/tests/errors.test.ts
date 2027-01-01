@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { errorMessage, isAbortError, toError } from '@open-pencil/std/errors'
+import { errorMessage, isAbortError, toError } from '@opencanvas/std/errors'
 
 describe('errors', () => {
   test('errorMessage reads an Error’s message and turns anything else into text', () => {

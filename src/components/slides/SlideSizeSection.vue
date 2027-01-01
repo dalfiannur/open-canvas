@@ -1,14 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import {
-  SLIDE_SIZE_PRESETS,
-  slideRows,
-  type SlideSizePreset
-} from '@open-pencil/scene-graph/slides'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { SLIDE_SIZE_PRESETS, slideRows, type SlideSizePreset } from '@opencanvas/scene-graph/slides'
+import { MIXED } from '@opencanvas/vue/controls/node-props'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import NumberField from '@/components/inputs/NumberField.vue'

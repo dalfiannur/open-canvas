@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   clearNodeFillOkHCL,
   clearNodeStrokeOkHCL,
@@ -8,8 +8,8 @@ import {
   getStrokeOkHCL,
   setNodeFillOkHCL,
   setNodeStrokeOkHCL
-} from '@open-pencil/scene-graph/color'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/color'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 describe('OkHCL metadata toggling', () => {
   test('can disable fill OkHCL metadata', () => {
     const graph = new SceneGraph()

@@ -11,10 +11,10 @@ import {
 } from 'reka-ui'
 import { computed, ref, type ComponentPublicInstance } from 'vue'
 
-import type { ComponentPropertyType } from '@open-pencil/scene-graph'
-import { useComponentPropertyAuthoring } from '@open-pencil/vue/controls/component-props'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useFlatReorderDrag } from '@open-pencil/vue/shared/drag'
+import type { ComponentPropertyType } from '@opencanvas/scene-graph'
+import { useComponentPropertyAuthoring } from '@opencanvas/vue/controls/component-props'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useFlatReorderDrag } from '@opencanvas/vue/shared/drag'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'

@@ -1,6 +1,6 @@
-import type { CanvasKit, Surface } from '@open-pencil/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, Surface } from '@opencanvas/canvaskit'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas'
 import { TiledSceneController, type TiledSceneFrameResult } from '#core/canvas/renderer/tiles'

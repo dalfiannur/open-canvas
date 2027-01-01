@@ -1,7 +1,7 @@
 //! The pixels of a paint Rune has none for: angular and diamond gradients, and images placed
 //! by their scale mode.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     bitmap::{Bitmap, Level, ScaleMode, straight},
     document::Affine,
     paint::{Fill, GradientKind, color_at},
@@ -147,7 +147,7 @@ fn bilinear(level: &Level, x: f64, y: f64, repeats: bool) -> [f32; 4] {
 mod tests {
     use std::sync::Arc;
 
-    use open_pencil_native_model::{
+    use opencanvas_native_model::{
         bitmap::ImagePaint,
         paint::{Rgba, Stop},
     };

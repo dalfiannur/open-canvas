@@ -123,8 +123,8 @@ jobs:
         working-directory: packages/scene-graph
         run: bun run check:rust
 
-      - name: Build the open-pencil crate
-        run: cargo clippy -p open-pencil --all-targets
+      - name: Build the opencanvas crate
+        run: cargo clippy -p opencanvas --all-targets
 
       - name: Build the HTML engine's WebAssembly module
         working-directory: packages/html-engine
@@ -169,7 +169,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends libvulkan1 mesa-vulkan-drivers
 
       - name: Check the document model's formatting, lints, and tests
-        run: cargo fmt -p open-pencil-native-model --check && cargo clippy -p open-pencil-native-model --all-targets -- -D warnings && cargo test -p open-pencil-native-model
+        run: cargo fmt -p opencanvas-native-model --check && cargo clippy -p opencanvas-native-model --all-targets -- -D warnings && cargo test -p opencanvas-native-model
 
       - name: Check the window's formatting, lints, tests, and build
         working-directory: native/rune

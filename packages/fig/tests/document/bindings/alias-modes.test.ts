@@ -4,8 +4,8 @@ import { framedAliasText, nestedAliasText } from '#fig-tests/helpers/bindings/al
 import { NESTED_SCALE_OUTER } from '#fig-tests/helpers/instance-overrides/nested-scale'
 import { materializeDocument } from '#fig/document/materialize'
 
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 test('a bound size takes the mode a frame selects for the collection its alias names', () => {
   const { graph, sources } = materializeDocument(framedAliasText())

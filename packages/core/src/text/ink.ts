@@ -1,10 +1,10 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   cubicPoint,
   GeometryCommand,
   readGeometryBlob,
   type VisualBounds
-} from '@open-pencil/scene-graph/geometry'
+} from '@opencanvas/scene-graph/geometry'
 
 import type { OutlineCommand } from '#core/text/font/glyphs'
 

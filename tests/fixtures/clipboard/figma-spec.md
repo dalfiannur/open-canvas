@@ -1,6 +1,6 @@
 # Checkout
 
-Pay the **total** now, *please*, with ~~cash~~ `card` or [a link](https://openpencil.dev).
+Pay the **total** now, *please*, with ~~cash~~ `card` or [a link](https://example.com).
 
 - First point
 - Second point

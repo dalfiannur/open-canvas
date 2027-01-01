@@ -61,7 +61,7 @@ Die Buttons unter **Größenänderung** im Bereich Layout legen fest, wie das Fe
 
 Klicke in Typografie auf den Schriftnamen und tippe dann, um zu suchen. Jede Schrift in der Liste erscheint in ihrer eigenen Schriftart, zusammen mit ihrer Herkunft.
 
-Welche Schriften du wählen kannst, hängt davon ab, wo du OpenPencil ausführst:
+Welche Schriften du wählen kannst, hängt davon ab, wo du Open Canvas ausführst:
 
 - **Desktop-App**: die Schriften auf deinem Computer sowie Schriften von Google Fonts, Fontsource, Bunny Fonts und Fontshare. Heruntergeladene Schriften werden fürs nächste Mal aufbewahrt.
 - **Browser**: Fontsource, Bunny Fonts und Fontshare. Chrome und Edge zeigen außerdem die Schriften auf deinem Computer, sobald du es erlaubst.
@@ -76,7 +76,7 @@ Eine variable Schrift wie Inter lässt sich in jeder Stärke, Breite oder andere
 
 ## Wenn eine Schrift fehlt
 
-Verwendet eine Datei eine Schrift, die OpenPencil nicht laden kann, erscheint über der Arbeitsfläche ein Hinweis. Öffne ihn, um zu sehen, welche Schriften fehlen und was stattdessen angezeigt wird.
+Verwendet eine Datei eine Schrift, die Open Canvas nicht laden kann, erscheint über der Arbeitsfläche ein Hinweis. Öffne ihn, um zu sehen, welche Schriften fehlen und was stattdessen angezeigt wird.
 
 - **Ebenen auswählen** wählt den Text aus, der sie verwendet.
 - **Schriften erneut laden** versucht es noch einmal, etwa nachdem du den Zugriff auf die Schriften deines Computers erlaubt oder eine weitere Quelle eingeschaltet hast.

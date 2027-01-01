@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Easing } from '@open-pencil/scene-graph'
-import type { MotionControl } from '@open-pencil/vue/controls/motion'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Easing } from '@opencanvas/scene-graph'
+import type { MotionControl } from '@opencanvas/vue/controls/motion'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import MotionFields from '@/components/inputs/MotionFields.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'

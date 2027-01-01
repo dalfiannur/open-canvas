@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { PenNode } from '@open-pencil/pen'
-import { hasInstanceOverride, syncInstance } from '@open-pencil/scene-graph/instances'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { PenNode } from '@opencanvas/pen'
+import { hasInstanceOverride, syncInstance } from '@opencanvas/scene-graph/instances'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { parseDocument } from '../helpers/document'
 import { copyOf } from '../helpers/instances'

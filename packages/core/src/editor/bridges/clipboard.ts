@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import type { createClipboardActions } from '#core/editor/clipboard'
 import type { CopyOptions } from '#core/editor/clipboard/copy'

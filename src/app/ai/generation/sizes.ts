@@ -1,4 +1,4 @@
-import type { AspectRatio } from '@open-pencil/core/tools'
+import type { AspectRatio } from '@opencanvas/core/tools'
 
 /** About a megapixel each, in sizes the common diffusion models are trained on. */
 export const DIFFUSION_SIZES: Partial<Record<AspectRatio, readonly [number, number]>> = {

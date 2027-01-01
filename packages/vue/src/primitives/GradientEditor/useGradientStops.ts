@@ -1,8 +1,8 @@
 import { computed, ref, type Ref } from 'vue'
 
-import type { Fill, GradientStop, GradientTransform } from '@open-pencil/scene-graph'
-import { DEFAULT_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, GradientStop, GradientTransform } from '@opencanvas/scene-graph'
+import { DEFAULT_GRADIENT_TRANSFORM } from '@opencanvas/scene-graph/gradient'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { linearGradientCSS, useColorSpaces } from '#vue/controls/color-model/space'
 import { useColorModel } from '#vue/controls/color-model/use'

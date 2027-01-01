@@ -1,6 +1,6 @@
-import { opacityFromBuffer, type Editor } from '@open-pencil/core'
-import { generatedFrameText } from '@open-pencil/scene-graph/generated'
-import { randomHex } from '@open-pencil/std/random'
+import { opacityFromBuffer, type Editor } from '@opencanvas/core'
+import { generatedFrameText } from '@opencanvas/scene-graph/generated'
+import { randomHex } from '@opencanvas/std/random'
 
 import type { useEditorCommands } from '#vue/editor/commands'
 

@@ -1,4 +1,4 @@
-import { createWasmModuleSource } from '@open-pencil/std/wasm'
+import { createWasmModuleSource } from '@opencanvas/std/wasm'
 
 import { HTMLEngine } from './engine'
 
@@ -11,7 +11,7 @@ export type HTMLEngineLocator = () => string
 
 const source = createWasmModuleSource({
   file: 'html-engine.wasm',
-  locate: () => import.meta.resolve('@open-pencil/html-engine/wasm/html-engine.wasm'),
+  locate: () => import.meta.resolve('@opencanvas/html-engine/wasm/html-engine.wasm'),
   build: 'bun run build in packages/html-engine'
 })
 

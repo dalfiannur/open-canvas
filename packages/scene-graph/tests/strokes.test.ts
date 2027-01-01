@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 
 import { omit } from 'es-toolkit'
 
-import { SceneGraph, type SceneNode, type Stroke } from '@open-pencil/scene-graph'
-import { instanceOverrideFields, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { changesMoreThanStrokeLines, strokeLineChanges } from '@open-pencil/scene-graph/strokes'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+import { SceneGraph, type SceneNode, type Stroke } from '@opencanvas/scene-graph'
+import { instanceOverrideFields, recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { changesMoreThanStrokeLines, strokeLineChanges } from '@opencanvas/scene-graph/strokes'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
 
 const BLUE = { r: 0, g: 0, b: 1, a: 1 }
 const RED = { r: 1, g: 0, b: 0, a: 1 }

@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { graphOf } from '#core/figma-api/graph'
 import { findPageId } from '#core/io/subgraph'

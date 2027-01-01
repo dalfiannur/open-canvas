@@ -1,6 +1,6 @@
 //! Copying, cutting, and pasting the selected layers within the window.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     clipboard::{Clip, in_order},
     view::corners,
 };

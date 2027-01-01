@@ -1,8 +1,8 @@
 import { useEventListener } from '@vueuse/core'
 
-import { gridNudge, resolveEditorProfile } from '@open-pencil/core'
-import type { Editor } from '@open-pencil/core'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { gridNudge, resolveEditorProfile } from '@opencanvas/core'
+import type { Editor } from '@opencanvas/core'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { OpenOverlays } from '#vue/lifecycle/overlays'
 

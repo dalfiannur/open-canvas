@@ -5,9 +5,9 @@ import {
   type ComponentLibraryRevision,
   type LibraryCatalog,
   type LibrarySummary
-} from '@open-pencil/core/library'
-import type { ComponentCatalog } from '@open-pencil/core/tools'
-import type { EnabledLibraryBinding, LibraryLocation } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import type { ComponentCatalog } from '@opencanvas/core/tools'
+import type { EnabledLibraryBinding, LibraryLocation } from '@opencanvas/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 import type { LibraryService } from '@/app/libraries/service'

@@ -1,5 +1,5 @@
-import type { DesignResource, DesignResourceFetch } from '@open-pencil/dom-css'
-import { parseDataURL } from '@open-pencil/scene-graph/images'
+import type { DesignResource, DesignResourceFetch } from '@opencanvas/dom-css'
+import { parseDataURL } from '@opencanvas/scene-graph/images'
 
 import { readBoundedBody } from './body'
 import { mediaType } from './file'

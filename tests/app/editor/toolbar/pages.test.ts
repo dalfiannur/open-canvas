@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { EditorToolDef } from '@open-pencil/core'
+import type { EditorToolDef } from '@opencanvas/core'
 
 import { phoneToolOrder, toolbarPages } from '@/app/editor/toolbar/pages'
 

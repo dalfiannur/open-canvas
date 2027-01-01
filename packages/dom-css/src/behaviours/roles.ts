@@ -1,4 +1,4 @@
-import type { ListingPart } from '@open-pencil/scene-graph/behaviours'
+import type { ListingPart } from '@opencanvas/scene-graph/behaviours'
 
 import type { ControlModel } from './controls'
 

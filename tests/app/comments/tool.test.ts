@@ -3,8 +3,8 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { reactive } from 'vue'
 
-import { readComments } from '@open-pencil/scene-graph/comments'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { readComments } from '@opencanvas/scene-graph/comments'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { useComments } from '@/app/comments/use'
 import { appPreferences } from '@/app/settings/preferences/store'

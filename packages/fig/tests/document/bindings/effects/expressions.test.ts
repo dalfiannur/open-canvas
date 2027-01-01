@@ -2,14 +2,14 @@ import { describe, expect, test } from 'bun:test'
 
 import { materializeDocument } from '#fig/document/materialize'
 
-import type { NodeChange, VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange, VariableDataEntry } from '@opencanvas/kiwi/fig/codec'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 import {
   floatVariableAlias,
   multipliedVariable
-} from '@open-pencil/test-support/fig/variable-expressions'
+} from '@opencanvas/test-support/fig/variable-expressions'
 
 const COLLECTION = 3
 const VARIABLE = 4

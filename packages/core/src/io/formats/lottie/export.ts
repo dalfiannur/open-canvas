@@ -1,15 +1,15 @@
 import { isEqual, omit, uniq } from 'es-toolkit'
 
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
+import type { Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getNodeLocalMatrix } from '@opencanvas/scene-graph/coordinate'
 import {
   drawsStroke,
   transformedRectBounds,
   unionVisualBounds,
   type VisualBounds
-} from '@open-pencil/scene-graph/geometry'
-import { paintOrder } from '@open-pencil/scene-graph/layout'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+} from '@opencanvas/scene-graph/geometry'
+import { paintOrder } from '@opencanvas/scene-graph/layout'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
 import {
   animatedLayer,
   type AnimatedLayer,
@@ -20,9 +20,9 @@ import {
   motionTarget,
   motionTimeline,
   timelineFrame
-} from '@open-pencil/scene-graph/motion'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/motion'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { followDrawnPath } from '#core/canvas/layer-motion'

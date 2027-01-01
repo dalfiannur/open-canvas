@@ -15,7 +15,7 @@ import {
 import type { FeedbackBindings, FeedbackServices } from '#feedback/env'
 import * as v from 'valibot'
 
-import { DAY_MS, DEADLINE_MS } from '@open-pencil/std/timing'
+import { DAY_MS, DEADLINE_MS } from '@opencanvas/std/timing'
 
 import { queryPostHog } from './posthog'
 
@@ -31,7 +31,7 @@ const captureAnswerSchema = v.object({ quota_limited: v.optional(v.array(v.strin
 /** The event the dashboard records triage with; the latest one for a report is where it stands. */
 export const REPORT_TRIAGED_EVENT = 'report_triaged'
 /** Who PostHog files triage under: the team, never a person's profile. */
-const TRIAGE_DISTINCT_ID = 'openpencil-team'
+const TRIAGE_DISTINCT_ID = 'opencanvas-team'
 
 /**
  * A property PostHog holds as a list, such as a report's files or steps. The query API returns
@@ -429,7 +429,7 @@ export async function saveReportTriage(
             status: triage.status,
             triage_note: note === null ? '' : note,
             handled_by: handledBy,
-            $lib: 'openpencil-feedback',
+            $lib: 'opencanvas-feedback',
             $process_person_profile: false,
             $geoip_disable: true
           }

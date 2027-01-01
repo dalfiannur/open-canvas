@@ -15,7 +15,7 @@ export default { title: 'shadcn/Radio Group', args: { checked: false, disabled: 
  */
 export const Radio = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       set: 'Radio',
       variants: { checked: 'Checked' },
       states: STATES,
@@ -35,7 +35,7 @@ export const Radio = {
 /** A group of radios, each an instance of the Radio set, checked as the group checks it. */
 export const Group = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       behaviour: {},
       reka: 'RadioGroup',
       instances: [

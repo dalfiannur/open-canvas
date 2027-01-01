@@ -3,9 +3,9 @@ import { uniq } from 'es-toolkit'
 import * as v from 'valibot'
 import { toRaw } from 'vue'
 
-import { DEFAULT_SNAPPING_PREFERENCES, type SnappingPreferences } from '@open-pencil/core'
-import { COMMENT_SORTS, type CommentSort } from '@open-pencil/scene-graph/comments'
-import { TOOLBAR_ALIGNS, TOOLBAR_SIDES } from '@open-pencil/vue/primitives/Toolbar'
+import { DEFAULT_SNAPPING_PREFERENCES, type SnappingPreferences } from '@opencanvas/core'
+import { COMMENT_SORTS, type CommentSort } from '@opencanvas/scene-graph/comments'
+import { TOOLBAR_ALIGNS, TOOLBAR_SIDES } from '@opencanvas/vue/primitives/Toolbar'
 
 import { DEFAULT_AGENT_STEPS, resolveAgentStepLimit } from '@/app/ai/reply/step-limit'
 import { WEB_PAGE_SIZES, type WebPageSize } from '@/app/document/io/url/viewport'
@@ -257,7 +257,7 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
   prompts: { review: null, title: null, summary: null, design: { mode: 'add', text: '' } }
 }
 
-const STORAGE_KEY = 'open-pencil:preferences:v1'
+const STORAGE_KEY = 'opencanvas:preferences:v1'
 
 /** An object whose fields each fall back to their default, and that is all defaults when absent. */
 function section<TEntries extends v.ObjectEntries>(entries: TEntries) {

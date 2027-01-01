@@ -1,9 +1,4 @@
-import type {
-  ColorProfile,
-  SceneNode,
-  Variable,
-  VariableCollection
-} from '@open-pencil/scene-graph'
+import type { ColorProfile, SceneNode, Variable, VariableCollection } from '@opencanvas/scene-graph'
 
 export interface PortableSceneGraphData {
   rootId: string

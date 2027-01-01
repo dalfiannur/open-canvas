@@ -1,7 +1,7 @@
 import { expect, userEvent, within } from 'storybook/test'
 import { computed, ref } from 'vue'
 
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@opencanvas/theme'
 
 import { BindingTrigger } from '@/components/ui/binding'
 

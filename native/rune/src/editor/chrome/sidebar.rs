@@ -158,7 +158,7 @@ impl Editor {
                 .filter_map(|key| editor.tree.get(key).map(|node| node.id))
                 .collect();
             let ids = editor.current_page().map_or_else(Vec::new, |page| {
-                open_pencil_native_model::view::outermost(page, &ids)
+                opencanvas_native_model::view::outermost(page, &ids)
             });
             editor.choose(ids);
         })

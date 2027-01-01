@@ -8,7 +8,7 @@ import type {
 } from '#dom-css/types'
 import { pickBy } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   presetEasing,
   staggerGrouping,
@@ -19,7 +19,7 @@ import {
   staggerSteps,
   type MotionTimeline,
   type StaggerPieceMotion
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 
 import { motionEase } from './script'
 

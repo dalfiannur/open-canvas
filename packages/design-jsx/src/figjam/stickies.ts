@@ -1,14 +1,14 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex8 } from '@open-pencil/scene-graph/color'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { colorToHex8 } from '@opencanvas/scene-graph/color'
 import {
   createSticky,
   isWideSticky,
   STICKY_COLORS,
   stickyScale,
   stickySublayers
-} from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/generated'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { readElementProps, stickyPropsSchema } from '../schema'
 import { textContentText } from '../text-content'

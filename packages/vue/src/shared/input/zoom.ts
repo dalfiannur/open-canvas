@@ -1,5 +1,5 @@
-import { NO_INSETS, type Editor } from '@open-pencil/core'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { NO_INSETS, type Editor } from '@opencanvas/core'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import { isPastPointerDragThreshold } from '#vue/shared/input/drag-threshold'
 import type { DragState } from '#vue/shared/input/types'

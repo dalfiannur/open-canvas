@@ -3,9 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import type { SessionUpdate, ToolCallUpdate } from '@agentclientprotocol/sdk/unstable'
 import { readUIMessageStream, type UIMessage, type UIMessageChunk } from 'ai'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { appendAll } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { ACPAgentDef } from '@opencanvas/core/constants'
+import { appendAll } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createUpdateMapper } from '@/app/ai/agents/acp/events'
 import { formatConnectionError } from '@/app/ai/agents/acp/session'

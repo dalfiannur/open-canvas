@@ -1,4 +1,4 @@
-import type { Path } from '@open-pencil/canvaskit'
+import type { Path } from '@opencanvas/canvaskit'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 

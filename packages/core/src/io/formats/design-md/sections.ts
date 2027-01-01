@@ -1,6 +1,6 @@
 import { isPlainObject } from 'es-toolkit/predicate'
 
-import type { VariableScope } from '@open-pencil/scene-graph'
+import type { VariableScope } from '@opencanvas/scene-graph'
 
 /**
  * DESIGN.md (https://github.com/google-labs-code/design.md): a design system as Markdown whose

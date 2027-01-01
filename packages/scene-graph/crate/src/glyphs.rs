@@ -3,8 +3,8 @@
 //! and the character it starts. The TypeScript stays the reference, and
 //! `packages/fig/tests/crate/layers/` compares the two.
 
-use open_pencil_fig::Document;
-use open_pencil_fig::model::{DerivedTextData, EmojiImageSet, NodeChange};
+use opencanvas_fig::Document;
+use opencanvas_fig::model::{DerivedTextData, EmojiImageSet, NodeChange};
 use serde::Serialize;
 
 use crate::vector::hex;
@@ -33,7 +33,7 @@ pub struct Glyph {
 
 /// Whether the glyphs are those Open Canvas wrote for text it had none for: one unwrapped line,
 /// with a character offset map one entry longer than the text, where Figma's has one entry per
-/// character (`isUnshapedOpenPencilText`).
+/// character (`isUnshapedOpenCanvasText`).
 fn is_unshaped(derived: &DerivedTextData, characters: &str) -> bool {
     let Some(map) = derived.logical_index_to_character_offset_map.as_ref() else {
         return false;

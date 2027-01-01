@@ -5,12 +5,12 @@ import {
   executeAtomicTool,
   ReadOnlyLibraryDefinitionError,
   type Editor
-} from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { computeLayout } from '@open-pencil/core/layout'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { computeLayout } from '@opencanvas/core/layout'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 let editor: Editor
 

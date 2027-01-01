@@ -92,7 +92,7 @@ Escribe `/` y el nombre de una variable o colección para insertar cualquiera de
 ## Compartir una especificación
 
 - **Copiar Markdown** en la sección Especificación, o **Copiar/Pegar como → Copiar como Markdown** en el menú del lienzo, copia el Markdown de la especificación.
-- En la sección **Exportar**, añade una exportación y elige **MD** para guardarla como archivo `.md`, o **Spec bundle** para guardar un archivo `.spec.json` que también contiene los valores de sus tokens e imágenes de sus instancias, que [`@open-pencil/comark`](https://www.npmjs.com/package/@open-pencil/comark) muestra en un sitio web hecho con VitePress, Nuxt Content o Vue.
+- En la sección **Exportar**, añade una exportación y elige **MD** para guardarla como archivo `.md`, o **Spec bundle** para guardar un archivo `.spec.json` que también contiene los valores de sus tokens e imágenes de sus instancias, que [`@opencanvas/comark`](https://www.npmjs.com/package/@opencanvas/comark) muestra en un sitio web hecho con VitePress, Nuxt Content o Vue.
 
 Los bloques copiados de una Spec de Figma se pegan en el lienzo como una especificación de su Markdown, y una especificación copiada con **Copiar como Markdown** se pega en una Spec de Figma como sus bloques.
 

@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { startServer } from '#mcp/server'
 import { mcpClientToken } from '#mcp/tool/client-token'
@@ -14,8 +14,8 @@ import { parseDiscoveryInfo } from '#mcp/transport/discovery'
 import { connectMockBrowser, openWs, readHealth } from '../helpers/server'
 
 const isUnix = process.platform !== 'win32'
-const SOCKET_DIR = join(tmpdir(), `openpencil-test-client-token-${process.pid}`)
-const ROOT = join(tmpdir(), `open-pencil-client-token-root-${process.pid}`)
+const SOCKET_DIR = join(tmpdir(), `opencanvas-test-client-token-${process.pid}`)
+const ROOT = join(tmpdir(), `opencanvas-client-token-root-${process.pid}`)
 const TEST_AUTH_TOKEN = 'test-auth-token'
 let testCounter = 0
 

@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Animation
-description: Animez les calques d’un cadre sur une timeline dans OpenPencil, recalez les images clés et les préréglages, et emportez l’animation dans Figma et dans le code exporté.
+description: Animez les calques d’un cadre sur une timeline dans Open Canvas, recalez les images clés et les préréglages, et emportez l’animation dans Figma et dans le code exporté.
 ---
 
 # Animation
@@ -60,7 +60,7 @@ La section **Animations** de l’onglet Animation liste les préréglages du cal
 ## Lire l’animation ailleurs
 
 - **Aperçu.** Appuyez sur <Keys mac="⌥ ⌘ ↩" other="Ctrl Alt Enter" /> ou cliquez sur ▶ à côté de **Partager**, et chaque frame de la page joue sa timeline comme sur une page web, en boucle là où elle se répète. Le bouton pause à côté d’**Aperçu** les arrête toutes où elles en sont et les relance ; **Réinitialiser** les rejoue depuis le début et lance aussi les timelines qui ne démarrent pas d’elles-mêmes.
-- **Figma.** L’enregistrement ou la copie conserve les images clés, les préréglages et la façon dont chaque timeline est jouée. Les préréglages que vous ajoutez ou modifiez dans OpenPencil sont joués dans Figma, avec leurs réglages dans son panneau Motion.
+- **Figma.** L’enregistrement ou la copie conserve les images clés, les préréglages et la façon dont chaque timeline est jouée. Les préréglages que vous ajoutez ou modifiez dans Open Canvas sont joués dans Figma, avec leurs réglages dans son panneau Motion.
 - **Présentations.** Présenter une diapositive joue sa timeline. Pour animer les diapositives d’une présentation étape par étape, utilisez l’[onglet Animer](./slides#animer-une-diapositive).
 - **Code.** Dans l’onglet **Code**, HTML et Tailwind jouent la timeline sous forme d’animations CSS, et les composants React et Vue la jouent avec la bibliothèque Motion : `motion/react` dans React et `motion-v` dans Vue. Les animations de remplissage et de contour des calques vectoriels, les rognages de tracé et les préréglages Texte et Tracé sont aussi exportés ; seuls les champs 3D ne le sont pas encore. Voir [Motion in exported code](/developers/cli/exporting#motion-in-exported-code).
 

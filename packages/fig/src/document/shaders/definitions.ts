@@ -1,7 +1,7 @@
 import { forEachOverrideRecord } from '#fig/instance-overrides/types'
 
-import type { AssetRef, CodeComponentId, NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { AssetRef, CodeComponentId, NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
 
 import { vectorStyleTable } from '../style-dependencies'
 

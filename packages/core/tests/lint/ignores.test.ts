@@ -1,13 +1,13 @@
 import { afterEach, beforeAll, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { createLinter, lintIgnoresOf } from '@open-pencil/core/lint'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { OPEN_PENCIL_PLUGIN_ID } from '@open-pencil/scene-graph/plugin-data'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { uint8ArrayToArrayBuffer } from '@open-pencil/test-support/paths'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { createLinter, lintIgnoresOf } from '@opencanvas/core/lint'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { OPEN_CANVAS_PLUGIN_ID } from '@opencanvas/scene-graph/plugin-data'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { uint8ArrayToArrayBuffer } from '@opencanvas/test-support/paths'
 
 const EMPTY_FRAME = 'no-empty-frames'
 
@@ -22,7 +22,7 @@ function twoEmptyFrames() {
 }
 
 function ignoresEntry(value: unknown) {
-  return [{ pluginId: OPEN_PENCIL_PLUGIN_ID, key: 'lintIgnores', value: JSON.stringify(value) }]
+  return [{ pluginId: OPEN_CANVAS_PLUGIN_ID, key: 'lintIgnores', value: JSON.stringify(value) }]
 }
 
 const recommended = () => createLinter({ preset: 'recommended' })

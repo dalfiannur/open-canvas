@@ -10,7 +10,7 @@ async function expectCanvas(name: string): Promise<void> {
 
 test('canvas labels use shaped Inter text, ellipsis, and fixed-size zoom presentation', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
     store.graph.createNode('FRAME', pageId, {
@@ -73,7 +73,7 @@ test('canvas labels use shaped Inter text, ellipsis, and fixed-size zoom present
   await expectCanvas('shaped-labels-zoom-125')
 
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.state.zoom = 2
     store.state.panX = -90

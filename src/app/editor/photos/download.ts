@@ -1,5 +1,5 @@
-import { getStockPhotoProvider, type StockPhotoResult } from '@open-pencil/core/tools'
-import { IMPORTABLE_RASTER_TYPES } from '@open-pencil/scene-graph/images'
+import { getStockPhotoProvider, type StockPhotoResult } from '@opencanvas/core/tools'
+import { IMPORTABLE_RASTER_TYPES } from '@opencanvas/scene-graph/images'
 
 import { PLACED_PHOTO_SIZE, type PhotoService } from './search'
 

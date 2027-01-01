@@ -1,4 +1,4 @@
-import type { Tool } from '@open-pencil/core'
+import type { Tool } from '@opencanvas/core'
 
 import { CANVAS_TOOLS, type CanvasToolContext, type CanvasToolPointer } from './registry'
 

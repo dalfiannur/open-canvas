@@ -1,7 +1,7 @@
 import { TooltipProvider } from 'reka-ui'
 import { expect, fn, userEvent, within } from 'storybook/test'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
+import type { CommentThread } from '@opencanvas/scene-graph'
 
 import preview from '#storybook/preview'
 

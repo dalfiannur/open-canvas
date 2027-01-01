@@ -2,9 +2,9 @@ import { onClickOutside, useEventListener } from '@vueuse/core'
 import { FocusScope } from 'reka-ui'
 import { defineComponent, h, mergeProps, nextTick, ref, type PropType, type VNode } from 'vue'
 
-import type { ControlModel, ControlRole, DesignElement } from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { findLayerByPath } from '@open-pencil/scene-graph/behaviours'
+import type { ControlModel, ControlRole, DesignElement } from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { findLayerByPath } from '@opencanvas/scene-graph/behaviours'
 
 import type { IslandRenderContext } from '#vue/canvas/islands/render'
 import type { ControlState } from '#vue/canvas/islands/state'

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { showView } from '#tests/helpers/canvas/page-scene'
 
@@ -27,7 +27,7 @@ export function stickyDriver(page: () => Page) {
     /** Setup: notes centred on page points, for specs whose subject is how notes look. */
     add(notes: StickyNoteSetup[]) {
       return page().evaluate((specs) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         for (const spec of specs) {
           const note = store.createStickyNote(store.state.currentPageId, spec)

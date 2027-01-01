@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { overrideDocumentChatTransports } from '@/app/ai/chat/document'
 import { chatDocumentId } from '@/app/ai/chat/history/document'

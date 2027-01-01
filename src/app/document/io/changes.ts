@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { HistoryChange } from '@open-pencil/scene-graph/undo'
+import type { Editor } from '@opencanvas/core'
+import type { HistoryChange } from '@opencanvas/scene-graph/undo'
 
 /**
  * Stands for the history of a save whose state was not captured, which history never returns

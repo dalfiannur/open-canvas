@@ -6,6 +6,6 @@ export const HEALTH_CAPABILITIES = {
   clientTokens: true,
   // It applies its file and session rules to the stdio bridge's sessions too.
   stdioSessionPolicy: true,
-  // `OPENPENCIL_MCP_ROOT` may list several folders, separated as in PATH.
+  // `OPENCANVAS_MCP_ROOT` may list several folders, separated as in PATH.
   rootList: true
 } as const

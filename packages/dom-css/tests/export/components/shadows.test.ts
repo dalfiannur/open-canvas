@@ -11,8 +11,8 @@ import { withBlendedShadow } from '#dom-css-tests/behaviours/fixtures/sets'
 import { generate, removeApp, render, typeErrors } from '#dom-css-tests/export/components/tsx'
 import { createElement } from 'react'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { fileText } from '@open-pencil/test-support/dom-css'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { fileText } from '@opencanvas/test-support/dom-css'
 
 afterAll(removeApp)
 

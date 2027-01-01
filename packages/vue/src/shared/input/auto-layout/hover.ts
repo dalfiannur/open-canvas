@@ -1,12 +1,12 @@
 import { invert } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   AUTO_LAYOUT_HOVER_GAP_REGION_TOLERANCE,
   AUTO_LAYOUT_HOVER_PADDING_REGION_TOLERANCE,
   AUTO_LAYOUT_HOVER_TICK_HIT_TOLERANCE
-} from '@open-pencil/core/constants'
-import { createSceneGeometry } from '@open-pencil/core/geometry'
+} from '@opencanvas/core/constants'
+import { createSceneGeometry } from '@opencanvas/core/geometry'
 import {
   flowGaps,
   gapTick,
@@ -14,11 +14,11 @@ import {
   paddingTick,
   type FlowGap,
   type PaddingSide
-} from '@open-pencil/core/layout'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { layoutIsArranged } from '@open-pencil/scene-graph/generated'
-import { flowChildren } from '@open-pencil/scene-graph/layout'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/core/layout'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { layoutIsArranged } from '@opencanvas/scene-graph/generated'
+import { flowChildren } from '@opencanvas/scene-graph/layout'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 type AutoLayoutHover = NonNullable<Editor['state']['autoLayoutHover']>
 

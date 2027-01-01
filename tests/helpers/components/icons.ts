@@ -1,4 +1,4 @@
-import { createIconifyProvider } from '@open-pencil/core/icons'
+import { createIconifyProvider } from '@opencanvas/core/icons'
 
 import { appIcons } from '@/app/editor/icons/provider'
 

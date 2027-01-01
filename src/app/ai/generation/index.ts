@@ -1,4 +1,4 @@
-import { setImageGenerator, type ImageGenerator } from '@open-pencil/core/tools'
+import { setImageGenerator, type ImageGenerator } from '@opencanvas/core/tools'
 
 import { modelConnectionCredentialStore } from '@/app/ai/models/runtime'
 import type { AIModelConnection } from '@/app/ai/models/types'

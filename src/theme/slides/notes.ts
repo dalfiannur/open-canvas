@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /** The strip under the canvas that holds the speaker notes of the slide being looked at. */
 const slideNotesTheme = {

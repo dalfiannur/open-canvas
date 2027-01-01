@@ -1,7 +1,7 @@
 import { getIconData, iconToHTML, iconToSVG, type IconifyIcon } from '@iconify/utils'
 import { chunk } from 'es-toolkit'
 
-import type { IconOptions } from '@open-pencil/scene-graph/icons'
+import type { IconOptions } from '@opencanvas/scene-graph/icons'
 
 import { createIconifyAPIClient } from './api'
 import { buildIconData } from './artwork'

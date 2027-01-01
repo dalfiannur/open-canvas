@@ -1,8 +1,8 @@
 import { defineComponent, h } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { PlayIslands } from '@open-pencil/vue/canvas'
-import { useEditorKeyboard } from '@open-pencil/vue/editor/keyboard'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { PlayIslands } from '@opencanvas/vue/canvas'
+import { useEditorKeyboard } from '@opencanvas/vue/editor/keyboard'
 
 import type { EditorStore } from '@/app/editor/session'
 

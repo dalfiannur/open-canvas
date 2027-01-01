@@ -1,14 +1,14 @@
 import type { ElementNode } from 'comark/core'
 import { compact } from 'es-toolkit'
 
-import type { CharacterStyleOverride, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readSpecBlock, type SpecBlock } from '@open-pencil/scene-graph/specs'
+import type { CharacterStyleOverride, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { readSpecBlock, type SpecBlock } from '@opencanvas/scene-graph/specs'
 import {
   paragraphCount,
   paragraphIndexAt,
   paragraphStyleAt,
   trimParagraphStyles
-} from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/text'
 
 import { HEADING_TAGS, markdownParagraphs } from '#core/text/markdown/read'
 import { isMarkdownElement, markdownChildren } from '#core/text/markdown/tree'

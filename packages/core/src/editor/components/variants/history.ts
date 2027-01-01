@@ -1,5 +1,5 @@
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { buildVariantName } from '@open-pencil/scene-graph/variant-name'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { buildVariantName } from '@opencanvas/scene-graph/variant-name'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import { recordFieldEdits } from '#core/editor/history/edit'

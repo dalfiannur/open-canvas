@@ -1,4 +1,4 @@
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
+import type { Effect, SceneNode } from '@opencanvas/scene-graph'
 import {
   createShaderEffect,
   createShaderPaint,
@@ -7,8 +7,8 @@ import {
   withShaderPaints,
   type ShaderPaint,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
-import { listBindingsAfterEdit } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/shaders'
+import { listBindingsAfterEdit } from '@opencanvas/scene-graph/variables'
 
 import { withStillPaintAt, type PaintList } from '#core/editor/paints/still'
 import type { EditorContext } from '#core/editor/types'

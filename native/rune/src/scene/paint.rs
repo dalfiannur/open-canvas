@@ -1,6 +1,6 @@
 //! Document paints as Rune colors and gradients, and as images where Rune has no paint.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Affine, Layer},
     paint::{Fill, GradientKind, Rgba},
     view::corners,

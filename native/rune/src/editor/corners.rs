@@ -1,6 +1,6 @@
 //! The radius of a rectangle's corners: one field for all four, and behind its button one for each.
 
-use open_pencil_native_model::{document::Layer, history::Property};
+use opencanvas_native_model::{document::Layer, history::Property};
 use rune::{El, col};
 use rune_kit_core::{NumberField, NumberFieldState};
 

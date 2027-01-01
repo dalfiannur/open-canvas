@@ -4,7 +4,7 @@ import type { DesignDocument, DesignNode, DesignStyleDeclaration } from '#dom-cs
 import { compact } from 'es-toolkit/array'
 import { omit } from 'es-toolkit/object'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import type { ExportHTMLFile } from '../bundle/files'
 import {
@@ -82,7 +82,7 @@ export interface ExportStorybookOptions {
   fonts?: WebFontFaceResolver
   /**
    * The folder a document's shared files go in, its fonts and design tokens, which must differ
-   * for each document exported into the same place; `openpencil/<document>` by default.
+   * for each document exported into the same place; `opencanvas/<document>` by default.
    */
   folder?: string
 }
@@ -335,7 +335,7 @@ function documentFolder(graph: SceneGraph, options: ExportStorybookOptions): str
   if (options.folder) return options.folder
   const page = options.pageId ? graph.getNode(options.pageId)?.name : undefined
   const named = compact([options.document ?? 'document', page]).map((name) => storyId(name))
-  return `openpencil/${named.join('-')}`
+  return `opencanvas/${named.join('-')}`
 }
 
 /**

@@ -1,11 +1,11 @@
 import { isEmptyObject, isEqual, omit, pickBy } from 'es-toolkit'
 import * as Y from 'yjs'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import { layerImageHashes } from '@open-pencil/scene-graph/transfer'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { instanceMainComponent } from '@opencanvas/scene-graph/instances'
+import { siblingOrderKeys } from '@opencanvas/scene-graph/order-keys'
+import { layerImageHashes } from '@opencanvas/scene-graph/transfer'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import type { CollabEditor } from './editor'
 import {

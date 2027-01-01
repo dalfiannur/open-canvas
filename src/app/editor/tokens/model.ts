@@ -8,7 +8,7 @@ import {
   tokenNumberToCSS,
   variableCSSNames,
   variableUnit
-} from '@open-pencil/dom-css/export'
+} from '@opencanvas/dom-css/export'
 import type {
   Easing,
   SceneGraph,
@@ -18,10 +18,10 @@ import type {
   VariableValue,
   VariableFormula,
   VariableLiteral
-} from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { parseCSSTime } from '@open-pencil/scene-graph/css'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { parseCSSTime } from '@opencanvas/scene-graph/css'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 import {
   easingText,
   formulaTypeOf,
@@ -30,8 +30,8 @@ import {
   tokenNumberInUnit,
   variableValueReferences,
   printFormula
-} from '@open-pencil/scene-graph/variables'
-import { fuzzyFilter } from '@open-pencil/vue/shared/search'
+} from '@opencanvas/scene-graph/variables'
+import { fuzzyFilter } from '@opencanvas/vue/shared/search'
 
 /** One mode's value as the stylesheet writes it, with what the panel previews beside it. */
 export interface TokenModeValue {

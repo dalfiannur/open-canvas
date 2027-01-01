@@ -2,8 +2,8 @@ import { invoke } from '@tauri-apps/api/core'
 import { useEventListener } from '@vueuse/core'
 import { ref, toRaw } from 'vue'
 
-import { RefusedEditError } from '@open-pencil/core'
-import { errorMessage } from '@open-pencil/std/errors'
+import { RefusedEditError } from '@opencanvas/core'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { recordRuntimeError } from '@/app/diagnostics'
 import { reportErrorAction } from '@/app/reports/state'

@@ -3,8 +3,8 @@ import { templateRef } from '@vueuse/core'
 import { MenubarContent, MenubarMenu, MenubarPortal, MenubarTrigger } from 'reka-ui'
 import { useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { vTestId } from '@opencanvas/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openSettingsDialog } from '@/app/settings/dialog'

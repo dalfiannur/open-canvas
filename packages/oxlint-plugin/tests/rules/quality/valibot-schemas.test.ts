@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
-const rule = '@open-pencil/data/valibot-schema-conventions'
+const rule = '@opencanvas/data/valibot-schema-conventions'
 const rules = { [rule]: 'error' }
 const valibot = "import * as v from 'valibot'\n"
 

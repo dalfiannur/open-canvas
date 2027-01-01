@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { computeAllLayouts, setTextMeasurer } from '@open-pencil/core/layout'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { shapeWithTextLabel } from '@open-pencil/scene-graph/generated'
-import { lineHeightPixels } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { computeAllLayouts, setTextMeasurer } from '@opencanvas/core/layout'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { shapeWithTextLabel } from '@opencanvas/scene-graph/generated'
+import { lineHeightPixels } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { generatedTextRename } from '#core/editor/text/name'
 

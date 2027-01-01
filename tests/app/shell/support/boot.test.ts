@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from 'bun:test'
 
 import { ErrorCodes, defineComponent, h, nextTick, onMounted } from 'vue'
 
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
+import { createTestRenderer, hostNode } from '@opencanvas/test-support/vue/renderer'
 
 import { isFatalBootErrorInfo, observeBootErrors } from '@/app/shell/support/boot'
 function mountApp(root: ReturnType<typeof defineComponent>) {

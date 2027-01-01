@@ -43,7 +43,7 @@ function isAppOrigin(origin: string): boolean {
 /**
  * The run's last segment, when the run ends the path of this app's own script or stylesheet:
  * the URL it ends is on an app origin and an extension follows it. The run may start inside
- * the host, since a dot ends a run, as `dev/assets/x` in `https://app.openpencil.dev/assets/x`.
+ * the host, since a dot ends a run, as `dev/assets/x` in `https://app.example.com/assets/x`.
  * A chunk-shaped name on any other host may be a key and stays redacted.
  */
 function appChunkSegment(run: string, offset: number, text: string): number {

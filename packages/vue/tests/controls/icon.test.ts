@@ -2,13 +2,13 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { defineComponent, h, reactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { tintedIconPath, type IconData, type IconProvider } from '@open-pencil/core/icons'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
-import { useIcon } from '@open-pencil/vue/controls/icon'
+import { createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
+import { tintedIconPath, type IconData, type IconProvider } from '@opencanvas/core/icons'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { readIcon } from '@opencanvas/scene-graph/icons'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
+import { createTestRenderer, hostNode } from '@opencanvas/test-support/vue/renderer'
+import { useIcon } from '@opencanvas/vue/controls/icon'
 
 import { provideEditor } from '#vue/editor/context'
 

@@ -14,8 +14,8 @@ import {
   withMeshPositionReset,
   type MeshGradient,
   type MeshPoint
-} from '@open-pencil/scene-graph/mesh'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/mesh'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 const BLACK: Color = { r: 0, g: 0, b: 0, a: 1 }
 const WHITE: Color = { r: 1, g: 1, b: 1, a: 1 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { isTauri } from '@/app/tauri/env'
 import SettingsLink from '@/components/settings/layout/SettingsLink.vue'

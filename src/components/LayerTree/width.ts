@@ -1,6 +1,6 @@
 import { sum } from 'es-toolkit'
 
-import type { LayerRow } from '@open-pencil/vue/primitives/LayerTree'
+import type { LayerRow } from '@opencanvas/vue/primitives/LayerTree'
 
 export interface LayerRowMetrics {
   /** The names' font and the variable mode badges' font, as canvas `font` strings. */

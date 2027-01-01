@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { domains } from '#lint/domains.ts'
 import * as v from 'valibot'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 const diagnosticSchema = v.object({
   code: v.optional(v.string()),
@@ -34,7 +34,7 @@ export async function lintFiles(
   rules: Record<string, string | readonly unknown[]>
 ): Promise<Diagnostic[]> {
   const root = await resolveWorkspaceRoot(import.meta.dir)
-  const directory = await mkdtemp(join(tmpdir(), 'open-pencil-lint-'))
+  const directory = await mkdtemp(join(tmpdir(), 'opencanvas-lint-'))
   try {
     const sourcePaths = await Promise.all(
       Object.entries(sources).map(async ([relativePath, source]) => {
@@ -83,7 +83,7 @@ export async function lintFiles(
   }
 }
 
-/** The diagnostics of one rule, by its full ID: Oxlint reports `@open-pencil/data/no-x` as `@open-pencil/data(no-x)`. */
+/** The diagnostics of one rule, by its full ID: Oxlint reports `@opencanvas/data/no-x` as `@opencanvas/data(no-x)`. */
 export function ruleDiagnostics(diagnostics: Diagnostic[], rule: string): Diagnostic[] {
   const at = rule.lastIndexOf('/')
   const code = `${rule.slice(0, at)}(${rule.slice(at + 1)})`

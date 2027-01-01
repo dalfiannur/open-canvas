@@ -1,6 +1,6 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
-import { nextFrame } from '@open-pencil/vue/shared/frame'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { errorMessage } from '@opencanvas/std/errors'
+import { nextFrame } from '@opencanvas/vue/shared/frame'
 
 import type { EditorStore } from '@/app/editor/session'
 import { notificationMessages } from '@/app/i18n/notifications'

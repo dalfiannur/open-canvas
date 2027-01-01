@@ -19,7 +19,7 @@ It exposes:
 ## Usage
 
 ```ts
-import { usePageList } from '@open-pencil/vue/primitives/PageList'
+import { usePageList } from '@opencanvas/vue/primitives/PageList'
 
 const pageList = usePageList()
 ```

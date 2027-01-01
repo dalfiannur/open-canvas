@@ -8,7 +8,7 @@ import { developersSidebar, docsSidebar, sectionMatch, USER_REFERENCE_PAGES } fr
 const DEVELOPERS_NAV = { reference: 'Reference', development: 'Contributing' }
 
 export const rootThemeConfig = (): DefaultTheme.Config => ({
-  logo: { light: '/brand/mark.svg', dark: '/brand/mark-dark.svg', alt: 'OpenPencil' },
+  logo: { light: '/brand/mark.svg', dark: '/brand/mark-dark.svg', alt: 'Open Canvas' },
   search: { provider: 'local' },
   i18nRouting: localeLink,
 
@@ -34,11 +34,11 @@ export const rootThemeConfig = (): DefaultTheme.Config => ({
   // From 1320px wide GitHub is a button of its own instead
   // (`theme/site/GitHubButton.vue`); narrower, the menus list it here.
   socialLinks: [
-    { icon: 'github', link: 'https://github.com/open-pencil/open-pencil', ariaLabel: 'GitHub' },
+    { icon: 'github', link: 'https://github.com/dalfiannur/open-canvas', ariaLabel: 'GitHub' },
     { icon: 'discord', link: 'https://discord.gg/4wXc9fuZfm', ariaLabel: 'Discord' }
   ],
 
   editLink: {
-    pattern: 'https://github.com/open-pencil/open-pencil/edit/master/packages/docs/:path'
+    pattern: 'https://github.com/dalfiannur/open-canvas/edit/master/packages/docs/:path'
   }
 })

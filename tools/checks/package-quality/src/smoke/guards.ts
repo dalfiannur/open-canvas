@@ -4,12 +4,9 @@ import { dirname, join } from 'node:path'
 
 import { isEqual } from 'es-toolkit'
 
-import { CommandError, parseNpmPack, runCommand } from '@open-pencil/package-artifacts-tools'
-import {
-  inspectTarball,
-  type TarballDiagnostic
-} from '@open-pencil/package-artifacts-tools/tarball'
-import { appendAll } from '@open-pencil/std/arrays'
+import { CommandError, parseNpmPack, runCommand } from '@opencanvas/package-artifacts-tools'
+import { inspectTarball, type TarballDiagnostic } from '@opencanvas/package-artifacts-tools/tarball'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { installPackedPackages } from './install'
 import { evaluateRuntime, type RuntimeName } from './runtime'
@@ -199,7 +196,7 @@ async function observeGuard(
 
 /** Prove the packaging checks catch broken manifests before trusting them on real packages. */
 export async function verifyPackagingGuards(guards = packagingGuards): Promise<void> {
-  const root = await mkdtemp(join(tmpdir(), 'open-pencil-packaging-guards-'))
+  const root = await mkdtemp(join(tmpdir(), 'opencanvas-packaging-guards-'))
   try {
     const mismatches: string[] = []
     for (const [index, guard] of guards.entries()) {

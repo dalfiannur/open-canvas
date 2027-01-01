@@ -2,7 +2,7 @@
 import { SelectRoot } from 'reka-ui'
 import { computed, ref } from 'vue'
 
-import { useOverlayOpen } from '@open-pencil/vue/lifecycle/overlays'
+import { useOverlayOpen } from '@opencanvas/vue/lifecycle/overlays'
 
 // Reka's select root, counted as an open overlay while its list is open. Like Reka's root, an
 // `open` the parent passes decides, and without one the select keeps its own, from

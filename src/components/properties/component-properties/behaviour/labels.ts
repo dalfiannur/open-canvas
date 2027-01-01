@@ -4,8 +4,8 @@ import type {
   BehaviourKind,
   InteractionState,
   ListingPart
-} from '@open-pencil/scene-graph/behaviours'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/scene-graph/behaviours'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 /** Translated names of behaviour kinds, values, parts, and interaction states. */
 export function useBehaviourLabels() {

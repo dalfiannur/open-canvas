@@ -6,8 +6,8 @@ import { menuSet, selectSet } from '#dom-css-tests/behaviours/fixtures/overlays'
 import { behaviourControls, booleanOf } from '#dom-css/behaviours/controls'
 import { controlRoles } from '#dom-css/behaviours/roles'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { emptyBehaviour, withBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { emptyBehaviour, withBehaviour } from '@opencanvas/scene-graph/behaviours'
 
 /** A Switch set (State) and a card frame holding an On instance named Wifi. */
 function switchCard() {

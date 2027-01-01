@@ -1,5 +1,5 @@
-import type { AttachModifiers, MovePlace, NodePreview, Tool } from '@open-pencil/core'
-import type { HandlePosition } from '@open-pencil/core/geometry'
+import type { AttachModifiers, MovePlace, NodePreview, Tool } from '@opencanvas/core'
+import type { HandlePosition } from '@opencanvas/core/geometry'
 import type {
   DerivedTextGlyph,
   GeometryPath,
@@ -8,11 +8,11 @@ import type {
   Stroke,
   TextPathData,
   VectorNetwork
-} from '@open-pencil/scene-graph'
-import type { SelectionPlacement } from '@open-pencil/scene-graph/coordinate'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import type { ResizeSnapshot } from '@open-pencil/scene-graph/resize'
-import type { ScaleSnapshot } from '@open-pencil/scene-graph/scaling'
+} from '@opencanvas/scene-graph'
+import type { SelectionPlacement } from '@opencanvas/scene-graph/coordinate'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import type { ResizeSnapshot } from '@opencanvas/scene-graph/resize'
+import type { ScaleSnapshot } from '@opencanvas/scene-graph/scaling'
 
 import type { FlowDrag } from '#vue/shared/input/flow-reorder'
 import type { LayerSizing } from '#vue/shared/input/resize/sizing'

@@ -1,6 +1,6 @@
 import { onScopeDispose, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import {
   claimFailureNotice,

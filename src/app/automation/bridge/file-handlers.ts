@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { DOCUMENT_EXTENSIONS, documentKindOfFile } from '@open-pencil/core/io'
-import { parseToolArgs } from '@open-pencil/core/tools'
-import { DOCUMENT_KINDS, type DocumentKind } from '@open-pencil/scene-graph'
+import { DOCUMENT_EXTENSIONS, documentKindOfFile } from '@opencanvas/core/io'
+import { parseToolArgs } from '@opencanvas/core/tools'
+import { DOCUMENT_KINDS, type DocumentKind } from '@opencanvas/scene-graph'
 
 import {
   resolveAutomationTarget,

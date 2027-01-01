@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { percentLength, pixelLength, textVerticalOffset } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { percentLength, pixelLength, textVerticalOffset } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { textInkBounds } from '#core/canvas/text/ink-bounds'
 import { buildParagraph } from '#core/canvas/text/layout/build'

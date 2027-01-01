@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { AgentModeKind } from '@/app/ai/agents/acp/modes'
 import { useChatChoices } from '@/app/ai/chat/document'

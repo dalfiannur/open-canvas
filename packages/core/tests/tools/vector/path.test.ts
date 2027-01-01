@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 const pathSet = ALL_TOOLS.find((tool) => tool.name === 'set_path')
 if (!pathSet) throw new Error('set_path tool missing')

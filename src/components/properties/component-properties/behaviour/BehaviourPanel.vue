@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useBehaviour, useListingRole } from '@open-pencil/vue/controls/behaviour'
+import { useBehaviour, useListingRole } from '@opencanvas/vue/controls/behaviour'
 
 import BehaviourListingSection from './BehaviourListingSection.vue'
 import BehaviourSection from './BehaviourSection.vue'

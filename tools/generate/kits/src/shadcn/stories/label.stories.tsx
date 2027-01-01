@@ -7,6 +7,6 @@ export default { title: 'shadcn/Label' }
 
 /** A label, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => <Label>Email</Label>
 }

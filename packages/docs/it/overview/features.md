@@ -2,9 +2,9 @@
 
 ## File Figma
 
-OpenPencil apre e salva direttamente i file `.fig`. Import ed export usano lo stesso codec binario Kiwi di Figma: 194 definizioni dello schema e circa 390 campi per ogni nodo. Salva con <kbd>⌘</kbd><kbd>S</kbd> e salva con nome con <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>.
+Open Canvas apre e salva direttamente i file `.fig`. Import ed export usano lo stesso codec binario Kiwi di Figma: 194 definizioni dello schema e circa 390 campi per ogni nodo. Salva con <kbd>⌘</kbd><kbd>S</kbd> e salva con nome con <kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>.
 
-**Copia e incolla con Figma:** seleziona gli oggetti in Figma, premi <kbd>⌘</kbd><kbd>C</kbd>, passa a OpenPencil e premi <kbd>⌘</kbd><kbd>V</kbd>. Riempimenti, contorni, disposizione automatica, testo, effetti, raggi degli angoli e reti vettoriali vengono conservati in entrambe le direzioni.
+**Copia e incolla con Figma:** seleziona gli oggetti in Figma, premi <kbd>⌘</kbd><kbd>C</kbd>, passa a Open Canvas e premi <kbd>⌘</kbd><kbd>V</kbd>. Riempimenti, contorni, disposizione automatica, testo, effetti, raggi degli angoli e reti vettoriali vengono conservati in entrambe le direzioni.
 
 ## Disegno e modifica
 
@@ -33,7 +33,7 @@ Le schede Design, Codice, AI e Verifica cambiano in base alla selezione.
 
 ## Rendering
 
-OpenPencil usa Skia tramite CanvasKit WASM, lo stesso motore grafico di Figma:
+Open Canvas usa Skia tramite CanvasKit WASM, lo stesso motore grafico di Figma:
 
 - gradienti lineari, radiali, angolari e a diamante;
 - riempimenti immagine con diverse modalità di scala e regolazioni (esposizione, contrasto, saturazione, temperatura, tinta, luci, ombre);
@@ -61,7 +61,7 @@ Le pagine possono essere create, eliminate e rinominate e conservano posizione e
 - **Copia come:** testo, SVG, PNG o JSX dal menu contestuale.
 
 ```sh
-openpencil export design.fig -f jsx --style tailwind
+opencanvas export design.fig -f jsx --style tailwind
 ```
 
 ## Chat AI
@@ -75,21 +75,21 @@ Le chiamate degli strumenti appaiono in una sequenza comprimibile. Per la verifi
 Claude Code, Cursor, Windsurf e altri client MCP si collegano all’app aperta per leggere e modificare il documento. Sono disponibili più di 100 strumenti e i trasporti stdio e HTTP. Per lavorare sui file `.fig` senza l’app, usa la [CLI](/it/developers/cli/inspecting).
 
 ```sh
-npm install -g @open-pencil/mcp
+npm install -g @opencanvas/mcp
 ```
 
 ## CLI
 
 ```sh
-openpencil tree design.fig              # Albero degli oggetti
-openpencil find design.fig --type TEXT  # Ricerca
-openpencil export design.fig -f png     # Esporta
-openpencil analyze colors design.fig    # Analisi colori
-openpencil analyze clusters design.fig  # Strutture ripetute
-openpencil eval design.fig -c "..."     # Figma Plugin API
+opencanvas tree design.fig              # Albero degli oggetti
+opencanvas find design.fig --type TEXT  # Ricerca
+opencanvas export design.fig -f png     # Esporta
+opencanvas analyze colors design.fig    # Analisi colori
+opencanvas analyze clusters design.fig  # Strutture ripetute
+opencanvas eval design.fig -c "..."     # Figma Plugin API
 ```
 
-Tutti i comandi supportano `--json`. Installazione: `npm install -g @open-pencil/cli` oppure `bun add -g @open-pencil/cli`.
+Tutti i comandi supportano `--json`. Installazione: `npm install -g @opencanvas/cli` oppure `bun add -g @opencanvas/cli`.
 
 ## Collaborazione in tempo reale
 
@@ -101,4 +101,4 @@ La connessione peer-to-peer WebRTC non richiede un server centrale. Condividi un
 
 ## Caricamento alternativo da Google Fonts
 
-Se un font non è disponibile localmente, OpenPencil lo scarica automaticamente da Google Fonts. Non è necessaria l’installazione manuale.
+Se un font non è disponibile localmente, Open Canvas lo scarica automaticamente da Google Fonts. Non è necessaria l’installazione manuale.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useChatEditor } from '@/components/chat/composer/useChatEditor'
 import { useComposerCompletions } from '@/components/chat/composer/useComposerCompletions'

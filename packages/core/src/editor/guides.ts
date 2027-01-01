@@ -1,6 +1,6 @@
 import { uniq } from 'es-toolkit/array'
 
-import { newGuideId, type CanvasGuide } from '@open-pencil/scene-graph/guides'
+import { newGuideId, type CanvasGuide } from '@opencanvas/scene-graph/guides'
 
 import { recordEdit } from './history/edit'
 import type { EditorContext } from './types'

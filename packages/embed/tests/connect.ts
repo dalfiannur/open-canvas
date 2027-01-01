@@ -1,7 +1,7 @@
 import { serveEmbedder } from '#embed/frame'
-import { connectOpenPencil } from '#embed/page'
+import { connectOpenCanvas } from '#embed/page'
 
-import { FakeWindow, pair } from '@open-pencil/test-support/embed/windows'
+import { FakeWindow, pair } from '@opencanvas/test-support/embed/windows'
 
 export const PAGE = 'https://host.example'
 export const FRAME = 'https://design.example'
@@ -36,7 +36,7 @@ export async function connectWith(options: { save: boolean; failOpen?: string })
       export: () => ({ file: new File(['exported'], 'design.fig') })
     }
   })
-  const page = await connectOpenPencil(element, {
+  const page = await connectOpenCanvas(element, {
     listener: pageWindow,
     save: options.save
       ? ({ file }) => {

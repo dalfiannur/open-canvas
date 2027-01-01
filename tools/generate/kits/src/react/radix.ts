@@ -24,7 +24,7 @@ export function markedRadixPlugin(): Plugin {
   const parts = rekaPartMarks()
   const marks = MARK_ATTRIBUTES
   return {
-    name: 'open-pencil:marked-radix',
+    name: 'opencanvas:marked-radix',
     enforce: 'pre',
     resolveId(id, importer) {
       return id === RADIX && importer !== MARKED ? MARKED : undefined

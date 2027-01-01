@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 
 import * as v from 'valibot'
 
-import type { RecordedWheelSample } from '@open-pencil/core/profiler'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type { RecordedWheelSample } from '@opencanvas/core/profiler'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { expect, test, useEditorSetup, withHeldClock } from '#tests/e2e/fixtures'
 
@@ -35,12 +35,12 @@ const reversal = v.parse(
 )
 
 async function waitForTiledSettlement() {
-  await editor.page.evaluate(() => window.openPencil?.test?.navigation?.waitForSettlement())
+  await editor.page.evaluate(() => window.openCanvas?.test?.navigation?.waitForSettlement())
 }
 
 async function setLargeBlurRadius(radius: number) {
   await editor.page.evaluate((nextRadius) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const node = [...store.graph.getAllNodes()].find(
       (candidate) =>
@@ -89,10 +89,10 @@ async function replayReversal() {
 test('large blur remains seamless after tiled mutation and zoom reversal', async () => {
   test.setTimeout(120_000)
   await editor.page.evaluate(() =>
-    window.openPencil?.openFile?.('/tests/fixtures/gold-preview.fig')
+    window.openCanvas?.openFile?.('/tests/fixtures/gold-preview.fig')
   )
   await editor.page.waitForFunction(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     return (
       store != null &&
       store.state.preparation === null &&
@@ -106,7 +106,7 @@ test('large blur remains seamless after tiled mutation and zoom reversal', async
     )
   })
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.zoomToFit()
   })

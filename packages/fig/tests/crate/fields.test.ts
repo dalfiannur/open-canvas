@@ -8,10 +8,10 @@ import { parseFigBuffer } from '#fig/archive/index'
 import { symbolDataOf, type SymbolOverride } from '#fig/instance-overrides/types'
 import { isEqual } from 'es-toolkit'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { readFixtureArrayBuffer, readFixtureBytes } from '@open-pencil/test-support/paths'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { readFixtureArrayBuffer, readFixtureBytes } from '@opencanvas/test-support/paths'
 
 const FIXTURES = [
   'gold-preview.fig',

@@ -3,7 +3,7 @@ import * as v from 'valibot'
 import { computed, ref, shallowRef, watch, type ComputedRef, type Ref } from 'vue'
 import type { Awareness } from 'y-protocols/awareness'
 
-import type { CollabRoomConnection } from '@open-pencil/collab'
+import type { CollabRoomConnection } from '@opencanvas/collab'
 
 import type { RemotePeer } from '@/app/collab/types'
 

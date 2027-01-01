@@ -8,14 +8,14 @@ import type {
   VariableModeMap,
   VariableType,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { tryParseColor } from '@open-pencil/scene-graph/color'
+} from '@opencanvas/scene-graph'
+import { tryParseColor } from '@opencanvas/scene-graph/color'
 import {
   getNodeVariableModeId,
   lookupCollection,
   lookupMode,
   resolveVariableInModes
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { isTreeNode, type TreeNode } from '../tree'
 import {

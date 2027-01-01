@@ -2,15 +2,15 @@ import { StorageSerializers, useLocalStorage } from '@vueuse/core'
 import * as v from 'valibot'
 import { computed, ref } from 'vue'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
-import { type MCPToolScope, type ToolDescriptor } from '@open-pencil/mcp/tools'
-import { createToolDescriptors } from '@open-pencil/mcp/tools'
+import { AUTOMATION_HTTP_PORT } from '@opencanvas/core/constants'
+import { type MCPToolScope, type ToolDescriptor } from '@opencanvas/mcp/tools'
+import { createToolDescriptors } from '@opencanvas/mcp/tools'
 
-const DISABLED_TOOLS_STORAGE_KEY = 'open-pencil:mcp:disabled-tools'
-const ROOT_DIRECTORY_STORAGE_KEY = 'open-pencil:mcp:root-directory'
-const AUTHENTICATION_ENABLED_STORAGE_KEY = 'open-pencil:mcp:authentication-enabled'
-const SELECTION_ONLY_STORAGE_KEY = 'open-pencil:mcp:selection-only'
-const PORT_STORAGE_KEY = 'open-pencil:mcp:port'
+const DISABLED_TOOLS_STORAGE_KEY = 'opencanvas:mcp:disabled-tools'
+const ROOT_DIRECTORY_STORAGE_KEY = 'opencanvas:mcp:root-directory'
+const AUTHENTICATION_ENABLED_STORAGE_KEY = 'opencanvas:mcp:authentication-enabled'
+const SELECTION_ONLY_STORAGE_KEY = 'opencanvas:mcp:selection-only'
+const PORT_STORAGE_KEY = 'opencanvas:mcp:port'
 
 function configurable(tools: ToolDescriptor[]): ToolDescriptor[] {
   return tools.filter((tool) => tool.availability !== 'eval')
@@ -32,7 +32,7 @@ const directorySchema = v.object({
 })
 export type MCPDirectory = v.InferOutput<typeof directorySchema>
 const directoriesSchema = v.pipe(v.string(), v.parseJson(), v.array(directorySchema))
-const storedDirectories = useLocalStorage<string | null>('open-pencil:mcp:directories', null, {
+const storedDirectories = useLocalStorage<string | null>('opencanvas:mcp:directories', null, {
   serializer: StorageSerializers.string,
   writeDefaults: false
 })
@@ -52,7 +52,7 @@ export const mcpDirectories = computed<MCPDirectory[] | null>({
   }
 })
 export const mcpAuthenticationEnabled = useLocalStorage(AUTHENTICATION_ENABLED_STORAGE_KEY, true)
-/** The port the desktop app starts the server on; `OPENPENCIL_MCP_PORT` overrides it. */
+/** The port the desktop app starts the server on; `OPENCANVAS_MCP_PORT` overrides it. */
 export const mcpPort = useLocalStorage(PORT_STORAGE_KEY, AUTOMATION_HTTP_PORT)
 
 /** Unprivileged ports, which any user can open; the desktop app refuses the rest. */

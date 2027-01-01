@@ -1,5 +1,5 @@
-import type { Canvas, Image, Paint, Shader } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas, Image, Paint, Shader } from '@opencanvas/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { ResourceCache } from '#core/cache/resource'
 import { documentImageInfo } from '#core/canvas/renderer/colors'

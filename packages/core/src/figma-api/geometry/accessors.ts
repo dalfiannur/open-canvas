@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { VectorPath } from '@open-pencil/scene-graph/vector-network'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { VectorPath } from '@opencanvas/scene-graph/vector-network'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { outlineStrokeLayer } from '#core/canvas/outline-stroke'

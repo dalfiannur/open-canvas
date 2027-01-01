@@ -1,5 +1,5 @@
-import type { TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { TypefaceFontProvider } from '@opencanvas/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import type { TextLayout } from '#core/canvas/text/layout'
 import type { ParagraphBuildOptions } from '#core/canvas/text/paint'

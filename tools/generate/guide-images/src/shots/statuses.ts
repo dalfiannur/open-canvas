@@ -22,7 +22,7 @@ async function buildCheckout(page: Page) {
   )
   await page.evaluate(
     async (source) => {
-      await window.openPencil?.test?.automation?.('tool', {
+      await window.openCanvas?.test?.automation?.('tool', {
         name: 'render',
         args: { jsx: source, x: 340, y: 30 }
       })
@@ -31,7 +31,7 @@ async function buildCheckout(page: Page) {
   )
   await settle(page)
   // The Design review preset, chosen in the dialog the page describes.
-  await page.evaluate(() => window.openPencil?.getStore?.()?.clearSelection())
+  await page.evaluate(() => window.openCanvas?.getStore?.()?.clearSelection())
   await settle(page)
   await page.getByTestId('statuses-section').getByRole('button').click()
   await page.getByRole('dialog').getByRole('combobox', { name: 'Preset' }).click()
@@ -40,8 +40,8 @@ async function buildCheckout(page: Page) {
   await page.keyboard.press('Escape')
   await settle(page)
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.openCanvas?.getStore?.()
+    if (!store) throw new Error('Open Canvas store not initialized')
     const [cart, payment] = store.graph.getChildren(store.state.currentPageId)
     store.setStatus([cart.id], 'in-review')
     store.setStatus([payment.id], 'ready-for-dev')

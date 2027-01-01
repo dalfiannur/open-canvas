@@ -8,8 +8,8 @@ import {
   materializeLibraryAsset,
   summarizeLibraryUpdate,
   type ComponentLibraryRevision
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 const LIBRARY = 'design-system'
 

@@ -9,13 +9,13 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, reactive, useId, watch } from 'vue'
 
-import { defaultModeAttributeName } from '@open-pencil/dom-css/export'
+import { defaultModeAttributeName } from '@opencanvas/dom-css/export'
 import {
   isLibraryCollection,
   isModeAttributeName,
   type VariableCollection
-} from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   changeConditionKind,

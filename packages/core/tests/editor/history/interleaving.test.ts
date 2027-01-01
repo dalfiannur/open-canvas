@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import fc from 'fast-check'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 
 /** Runs holders one at a time, as the app's document lock runs agents' edits. */
 function createLock() {

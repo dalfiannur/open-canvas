@@ -1,4 +1,4 @@
-import type { ACPAgentDef } from '@open-pencil/core/constants'
+import type { ACPAgentDef } from '@opencanvas/core/constants'
 
 import { APP_VERSION } from '@/app/runtime/version'
 

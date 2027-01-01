@@ -10,7 +10,7 @@ export async function showNumericPrefixDirection(page: Page) {
     '/tests/helpers/canvas/text-direction/scene.ts'
   ).build('createNumericPrefixDirectionScene')
   await page.evaluate(async (ids) => {
-    await window.openPencil?.getStore?.().loadFontsForNodes(ids)
+    await window.openCanvas?.getStore?.().loadFontsForNodes(ids)
   }, textIds)
   await waitForSettledScene(page)
 }

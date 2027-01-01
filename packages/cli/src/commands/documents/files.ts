@@ -2,7 +2,7 @@ import { resolve } from 'node:path'
 
 import { defineCommand } from 'citty'
 
-import { DOCUMENT_KINDS } from '@open-pencil/scene-graph'
+import { DOCUMENT_KINDS } from '@opencanvas/scene-graph'
 
 import { runAppCommand } from '#cli/app/command'
 import { appTargetOptions, appTargetRPCArgs } from '#cli/app/target'

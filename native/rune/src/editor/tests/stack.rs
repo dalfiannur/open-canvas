@@ -1,6 +1,6 @@
 //! Adding auto layout with `Shift+A` or the panel, and setting it there.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     autolayout::{Mode, mode_of},
     document::Layer,
     layout::Direction,

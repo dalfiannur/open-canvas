@@ -1,8 +1,8 @@
-import { COMMANDS } from '@open-pencil/cli/commands'
-import { ALL_TOOLS, isToolExposed } from '@open-pencil/core/tools'
+import { COMMANDS } from '@opencanvas/cli/commands'
+import { ALL_TOOLS, isToolExposed } from '@opencanvas/core/tools'
 
 export interface LandingStats {
-  /** Top-level `openpencil` commands, in alphabetical order. */
+  /** Top-level `opencanvas` commands, in alphabetical order. */
   cliCommands: string[]
   /** Tools the MCP server exposes. */
   mcpTools: number

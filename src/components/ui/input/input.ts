@@ -1,6 +1,6 @@
 import { tv } from 'tailwind-variants'
 
-import { inputTheme } from '@open-pencil/theme'
+import { inputTheme } from '@opencanvas/theme'
 
 export interface InputUI {
   base?: string

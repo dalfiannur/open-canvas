@@ -1,9 +1,9 @@
 import { parseFrontmatter, parseMarkdown } from 'comark'
 import { isPlainObject } from 'es-toolkit/predicate'
 
-import type { VariableScope } from '@open-pencil/scene-graph'
-import { dimension, parseCSSEasing, parseCSSTime } from '@open-pencil/scene-graph/css'
-import { easingBezier } from '@open-pencil/scene-graph/variables'
+import type { VariableScope } from '@opencanvas/scene-graph'
+import { dimension, parseCSSEasing, parseCSSTime } from '@opencanvas/scene-graph/css'
+import { easingBezier } from '@opencanvas/scene-graph/variables'
 
 import { referencePath } from '#core/io/formats/design-tokens/decode'
 import { fileSegment, tokenTree } from '#core/io/formats/design-tokens/paths'
@@ -13,7 +13,7 @@ import {
   type DesignTokenReadIssue,
   type DesignTokenSourceFile
 } from '#core/io/formats/design-tokens/read'
-import { OPENPENCIL_EXTENSION, type DesignTokenFile } from '#core/io/formats/design-tokens/types'
+import { OPENCANVAS_EXTENSION, type DesignTokenFile } from '#core/io/formats/design-tokens/types'
 import { codeText } from '#core/text/markdown/read'
 import { isMarkdownElement } from '#core/text/markdown/tree'
 
@@ -223,12 +223,12 @@ function sectionTokens(
             ? {
                 $type: 'number',
                 $value: value,
-                $extensions: { [OPENPENCIL_EXTENSION]: { unit: 'none' } }
+                $extensions: { [OPENCANVAS_EXTENSION]: { unit: 'none' } }
               }
             : {
                 $type: 'dimension',
                 $value: dimensionToken(value),
-                $extensions: { [OPENPENCIL_EXTENSION]: { scopes } }
+                $extensions: { [OPENCANVAS_EXTENSION]: { scopes } }
               }
         )
     )
@@ -293,7 +293,7 @@ export async function readDesignMarkdown(
     content: {
       ...tokenTree(emitted),
       $extensions: {
-        [OPENPENCIL_EXTENSION]: { collection, mode: DESIGN_MD_MODE, default: true }
+        [OPENCANVAS_EXTENSION]: { collection, mode: DESIGN_MD_MODE, default: true }
       }
     }
   }

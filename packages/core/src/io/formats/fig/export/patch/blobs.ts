@@ -1,5 +1,5 @@
-import type { FigRecordPatch } from '@open-pencil/fig'
-import { shareMappedBlobIndices } from '@open-pencil/fig/node-change'
+import type { FigRecordPatch } from '@opencanvas/fig'
+import { shareMappedBlobIndices } from '@opencanvas/fig/node-change'
 
 type PatchContent = Required<Pick<FigRecordPatch, 'records' | 'fields'>>
 

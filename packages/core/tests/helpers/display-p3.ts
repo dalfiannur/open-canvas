@@ -1,5 +1,5 @@
-import type { BlendMode, SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { BlendMode, SceneGraph } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 type RGB = Omit<Color, 'a'>
 

@@ -3,12 +3,8 @@ import { expect, test } from 'bun:test'
 import { readUIMessageStream, type UIMessage } from 'ai'
 import * as v from 'valibot'
 
-import type {
-  HarnessSidecarMessage,
-  HarnessTurnEvent,
-  HarnessTurnUsage
-} from '@open-pencil/harness'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { HarnessSidecarMessage, HarnessTurnEvent, HarnessTurnUsage } from '@opencanvas/harness'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   agentCompactionMessage,

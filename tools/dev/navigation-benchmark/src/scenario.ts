@@ -25,7 +25,7 @@ function specMarkdown(index: number): string {
   const sections = Array.from({ length: SPEC_SECTIONS }, (_, section) =>
     [
       `## Section ${index + 1}.${section + 1}`,
-      'Body text with **bold**, *italic*, `code`, and a [link](https://openpencil.dev) that wraps across the width of the page more than once.',
+      'Body text with **bold**, *italic*, `code`, and a [link](https://example.com) that wraps across the width of the page more than once.',
       '- First point\n- Second point\n  - Nested point',
       '- [ ] Open task\n- [x] Done task',
       '> A quoted note about the section.',
@@ -39,8 +39,8 @@ function specMarkdown(index: number): string {
 async function setupSpecs(page: Page): Promise<void> {
   const documents = Array.from({ length: SPEC_COUNT }, (_, index) => specMarkdown(index))
   await page.evaluate(async (markdowns) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not available')
+    const store = window.openCanvas?.getStore?.()
+    if (!store) throw new Error('Open Canvas store not available')
     const pageId = store.state.currentPageId
     for (const id of store.graph.getNode(pageId)?.childIds ?? []) store.graph.deleteNode(id)
     const columns = Math.ceil(Math.sqrt(markdowns.length))
@@ -61,8 +61,8 @@ export async function setupScenario(page: Page, scenario: NavigationScenario): P
     return
   }
   await page.evaluate((selectedScenario) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not available')
+    const store = window.openCanvas?.getStore?.()
+    if (!store) throw new Error('Open Canvas store not available')
     const pageId = store.state.currentPageId
     const existing = store.graph.getNode(pageId)?.childIds ?? []
     for (const id of existing) store.graph.deleteNode(id)

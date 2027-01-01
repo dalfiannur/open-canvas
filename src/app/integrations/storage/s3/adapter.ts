@@ -1,11 +1,11 @@
 import { sumBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { LibraryRevisionConflictError } from '@open-pencil/core/library'
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
-import { appendAll } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { LibraryRevisionConflictError } from '@opencanvas/core/library'
+import { extractFigThumbnailFromReader } from '@opencanvas/fig'
+import { appendAll } from '@opencanvas/std/arrays'
+import { errorMessage } from '@opencanvas/std/errors'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import { isTauri } from '@/app/tauri/env'
 

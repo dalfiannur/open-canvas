@@ -5,7 +5,7 @@
  */
 import { join } from 'node:path'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { keycapModule, keycapOutline } from './keycap'
 import { EMOJI_METRICS_ASSET, emojiMetricsFont } from './metrics'

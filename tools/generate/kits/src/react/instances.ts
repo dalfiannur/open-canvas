@@ -2,7 +2,7 @@ import { join } from 'node:path'
 
 import { normalizePath, type Plugin } from 'vite'
 
-import { es } from '@open-pencil/emit'
+import { es } from '@opencanvas/emit'
 
 import type { InstanceAttributes } from '../kit'
 import { KIT_MODULES_ID } from '../served/modules'
@@ -41,7 +41,7 @@ export function kitInstancesPlugin(options: {
     Object.entries(options.modules).map(([name, path]) => [normalizePath(path), name])
   )
   return {
-    name: 'open-pencil:kit-instances',
+    name: 'opencanvas:kit-instances',
     enforce: 'pre',
     async resolveId(id, importer, resolveOptions) {
       // The stories draw the components themselves, as the page does, so they get them as they are.

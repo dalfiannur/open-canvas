@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed, reactive } from 'vue'
 
-import type { InboxException, InboxFrame } from '@open-pencil/feedback/contract'
+import type { InboxException, InboxFrame } from '@opencanvas/feedback/contract'
 
 import AppCopyButton from '@/components/ui/button/AppCopyButton.vue'
 import { metricsExceptionTheme } from '@/theme/metrics/dashboard'

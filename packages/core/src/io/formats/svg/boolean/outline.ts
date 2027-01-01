@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import type { SVGExportContext } from '#core/io/formats/svg/defs'
 import { fillOutlines, type FillOutline } from '#core/io/formats/svg/regions'

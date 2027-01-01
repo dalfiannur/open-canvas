@@ -5,7 +5,7 @@ import { classifyAsset, latestStable, type Release, type Releases } from './rele
 declare const data: Releases
 export { data }
 
-const REPOSITORY_API = 'https://api.github.com/repos/open-pencil/open-pencil'
+const REPOSITORY_API = 'https://api.github.com/repos/dalfiannur/open-canvas'
 /** Enough to reach the latest stable release past the betas published after it. */
 const RELEASES_PATH = '/releases?per_page=30'
 /**

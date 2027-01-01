@@ -1,6 +1,6 @@
-import type { NodeType, SceneNode } from '@open-pencil/scene-graph'
-import { createShapeWithText } from '@open-pencil/scene-graph/generated'
-import { defaultNodeName } from '@open-pencil/scene-graph/node-defaults'
+import type { NodeType, SceneNode } from '@opencanvas/scene-graph'
+import { createShapeWithText } from '@opencanvas/scene-graph/generated'
+import { defaultNodeName } from '@opencanvas/scene-graph/node-defaults'
 
 import { prepareSlotEdits } from './components/slots'
 import { recordEdit } from './history/edit'

@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { gradientHandles } from '@open-pencil/core/geometry'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { gradientHandles } from '@opencanvas/core/geometry'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

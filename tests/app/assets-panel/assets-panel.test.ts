@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
@@ -250,7 +250,7 @@ test('assets panel supports Figma-style views and component actions', async () =
   const dragstart = new DragEvent('dragstart', { bubbles: true })
   Object.defineProperty(dragstart, 'dataTransfer', { value: transfer })
   asset.dispatchEvent(dragstart)
-  expect(transfer.getData('application/x-openpencil-component')).toBe(component.id)
+  expect(transfer.getData('application/x-opencanvas-component')).toBe(component.id)
   expect(transfer.effectAllowed).toBe('copy')
 
   expect(store.state.currentPageId).toBe(firstPageId)

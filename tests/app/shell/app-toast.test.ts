@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import { ToastProvider, ToastViewport } from 'reka-ui'
 import { computed, defineComponent, h, ref } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import AppToast from '@/components/ui/feedback/AppToast.vue'
 import type { ProgressAmount } from '@/components/ui/feedback/progress'

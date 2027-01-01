@@ -70,7 +70,7 @@ export const sectionMatch = (prefix: string) => ({
 })
 
 /**
- * The Docs section, grouped by what the reader wants to do: the guide, what OpenPencil is, and
+ * The Docs section, grouped by what the reader wants to do: the guide, what Open Canvas is, and
  * the reference for using the editor. Pages without a translation link to the English page.
  */
 export const docsSidebar = (

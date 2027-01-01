@@ -2,11 +2,11 @@ import { expect, test } from 'bun:test'
 
 import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 
-import { createFigDocumentSession, materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { appendAll } from '@open-pencil/std/arrays'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { createFigDocumentSession, materializeDocument } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { appendAll } from '@opencanvas/std/arrays'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('selected-page assembly excludes unrelated content but keeps cross-page components', () => {
   const changes: NodeChange[] = [

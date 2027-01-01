@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { reconcileVariableBindings, type BindingScope } from '@open-pencil/scene-graph/variables'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { reconcileVariableBindings, type BindingScope } from '@opencanvas/scene-graph/variables'
 
 import { computeAllLayouts, computeLayout, setTextMeasurer } from '#core/layout'
 import { reconcileVariableLayouts } from '#core/layout/variables'

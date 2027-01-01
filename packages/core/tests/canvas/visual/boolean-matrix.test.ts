@@ -4,9 +4,9 @@ import { join } from 'node:path'
 
 import { expectRgbaPixels } from '#core-tests/canvas/helpers'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 
-const MATRIX_PATH = '/tmp/open-pencil-boolean-matrix.png'
+const MATRIX_PATH = '/tmp/opencanvas-boolean-matrix.png'
 const CELL_W = 180
 const CELL_H = 150
 const MATRIX_COLUMNS = 4

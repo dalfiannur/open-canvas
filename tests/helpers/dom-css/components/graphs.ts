@@ -1,5 +1,5 @@
-import { SceneGraph, type ComponentPropertyReference } from '@open-pencil/scene-graph'
-import { emptyBehaviour, withBehaviour, type Behaviour } from '@open-pencil/scene-graph/behaviours'
+import { SceneGraph, type ComponentPropertyReference } from '@opencanvas/scene-graph'
+import { emptyBehaviour, withBehaviour, type Behaviour } from '@opencanvas/scene-graph/behaviours'
 
 const fill = (r: number, g: number, b: number) => [
   { type: 'SOLID' as const, color: { r, g, b, a: 1 }, opacity: 1, visible: true }

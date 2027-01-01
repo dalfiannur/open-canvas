@@ -2,8 +2,8 @@
 import { useResizeObserver } from '@vueuse/core'
 import { shallowRef, useTemplateRef, watch } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds } from '@opencanvas/scene-graph/coordinate'
 
 import { ensureGraphFonts } from '@/app/editor/fonts'
 import type { VariantMatrix } from '@/app/libraries'

@@ -1,6 +1,6 @@
-import type { AnimatedLayer } from '@open-pencil/scene-graph/motion'
-import type { Color, Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import type { SnapGuide } from '@open-pencil/scene-graph/snap'
+import type { AnimatedLayer } from '@opencanvas/scene-graph/motion'
+import type { Color, Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import type { SnapGuide } from '@opencanvas/scene-graph/snap'
 
 import type { GuideOverlayState } from '#core/canvas/guides/types'
 import type { DesignIssueOverlay } from '#core/canvas/issues/types'

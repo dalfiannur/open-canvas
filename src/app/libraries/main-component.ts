@@ -1,7 +1,7 @@
 import { watch } from 'vue'
 
-import type { LibraryLocation, SceneNode } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { LibraryLocation, SceneNode } from '@opencanvas/scene-graph'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'

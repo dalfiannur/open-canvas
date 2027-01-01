@@ -7,9 +7,9 @@ import { exportStorybook } from '#dom-css/index'
 import { SHADOW_CARRIER_ATTRIBUTE } from '#dom-css/shadow-carrier'
 import type { DesignStyleDeclaration } from '#dom-css/types'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { emptyBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { cssRules, fileText } from '@open-pencil/test-support/dom-css'
+import type { Effect } from '@opencanvas/scene-graph'
+import { emptyBehaviour } from '@opencanvas/scene-graph/behaviours'
+import { cssRules, fileText } from '@opencanvas/test-support/dom-css'
 
 function layer(
   name: string,

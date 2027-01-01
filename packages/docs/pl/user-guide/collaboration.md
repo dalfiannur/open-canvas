@@ -26,7 +26,7 @@ Dołączasz pod wymyśloną nazwą, na przykład *Teal Fox*. Możesz ją zmieni�
 
 Żaden serwer nie przechowuje pliku: jest on na komputerach osób, które były w pokoju. Dlatego pokój otwiera się tylko wtedy, gdy któraś z nich jest online. Do tego czasu karta pokazuje, że czeka, a plik otwiera się, gdy tylko dołączy ktoś, kto go ma. Pokój, w którym już byłeś, otwiera się od razu z twojej własnej kopii, a twoje zmiany synchronizują się, gdy inni wrócą.
 
-Zmiany różnych osób są scalane, także wtedy, gdy dwie osoby jednocześnie przesuwają warstwy lub zmieniają ich kolejność. Aby być w tym samym pokoju, wszyscy potrzebują aktualnej wersji OpenPencil.
+Zmiany różnych osób są scalane, także wtedy, gdy dwie osoby jednocześnie przesuwają warstwy lub zmieniają ich kolejność. Aby być w tym samym pokoju, wszyscy potrzebują aktualnej wersji Open Canvas.
 
 **Opuść pokój** w panelu udostępniania kończy twój udział w pokoju. Plik pozostaje otwarty jako kopia, którą możesz zapisać.
 

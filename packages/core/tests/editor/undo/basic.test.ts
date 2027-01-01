@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test'
 
-import { createValueHistory, emptyEntry, setValue } from '@open-pencil/test-support/undo'
+import { createValueHistory, emptyEntry, setValue } from '@opencanvas/test-support/undo'
 
 describe('UndoManager', () => {
   test('initial state', () => {

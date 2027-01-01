@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { sceneNodeToKiwi, FigBlobTable } from '@open-pencil/fig/node-change'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { sceneNodeToKiwi, FigBlobTable } from '@opencanvas/fig/node-change'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 describe('Figma paint schema field export', () => {
   test('exports pattern, noise, and custom fill metadata', () => {

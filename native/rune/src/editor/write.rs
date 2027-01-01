@@ -1,6 +1,6 @@
 //! Typing a text on the canvas: a field over the layer, set as its text is, in place of it.
 
-use open_pencil_native_model::{history::Property, text::Align as TextAlign, view::deeper};
+use opencanvas_native_model::{history::Property, text::Align as TextAlign, view::deeper};
 use rune::{Align, El, TextEdit, Tx, text_input};
 
 use super::{Editor, layers};

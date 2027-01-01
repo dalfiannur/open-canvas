@@ -1,4 +1,4 @@
-import { JSX_REFERENCE } from '@open-pencil/design-jsx'
+import { JSX_REFERENCE } from '@opencanvas/design-jsx'
 
 import { appPreferences, type PromptPreferences } from '@/app/settings/preferences/store'
 

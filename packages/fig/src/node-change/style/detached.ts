@@ -1,4 +1,4 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 /** The references the reader took off records whose styles Figma deleted, by record. */
 const detached = new WeakMap<NodeChange, Map<string, unknown>>()

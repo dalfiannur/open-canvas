@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { interpretInstance } from '#fig/instance-overrides/interpret'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('explicit swaps preserve references owned by the enclosing component', () => {
   const refs = [{ defID: guid(80), componentPropNodeField: 'VISIBLE' }]

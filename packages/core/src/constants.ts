@@ -1,6 +1,6 @@
-import type { Fill, Stroke } from '@open-pencil/scene-graph'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, Stroke } from '@opencanvas/scene-graph'
+import { WHITE } from '@opencanvas/scene-graph/constants'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import type { SelectionTheme } from '#core/canvas/renderer/types'
 
@@ -202,29 +202,29 @@ export const AUTOMATION_HTTP_PORT = 7650
  * Request header the app's own ACP and Pi harness chats send to the MCP server, so their sessions
  * show as those agents rather than as an outside MCP client.
  */
-export const MCP_AGENT_HEADER = 'x-openpencil-agent'
+export const MCP_AGENT_HEADER = 'x-opencanvas-agent'
 
 /** The name the app's chats give Open Canvas's MCP server in an agent's session. */
-export const OPEN_PENCIL_MCP_SERVER = 'open-canvas'
+export const OPEN_CANVAS_MCP_SERVER = 'open-canvas'
 
 /**
  * Request header naming the app chat whose agent opens an MCP session, so the app can tell that
  * this chat's agent reached its tools before it sends the prompt.
  */
-export const MCP_CHAT_HEADER = 'x-openpencil-chat'
+export const MCP_CHAT_HEADER = 'x-opencanvas-chat'
 
 /**
  * Request header a stdio bridge sends when it opens a session in place of one the server gave up,
  * naming that one, so the app keeps the document the client worked on.
  */
-export const MCP_RESUMES_HEADER = 'x-openpencil-resumes'
+export const MCP_RESUMES_HEADER = 'x-opencanvas-resumes'
 
 /**
  * Request header an app chat sends, set to `1`, for an agent that loads MCP tools only up to a
  * total schema size: the server keeps their schemas small and provides the `call_mcp_tool` the
  * agent calls the rest through.
  */
-export const MCP_DEFERS_TOOLS_HEADER = 'x-openpencil-defers-tools'
+export const MCP_DEFERS_TOOLS_HEADER = 'x-opencanvas-defers-tools'
 
 export const GOOGLE_FONTS_API_KEY = 'AIzaSyD1tYDR_dUEiV-Tw1vksEhZbUytgKW5pc8'
 

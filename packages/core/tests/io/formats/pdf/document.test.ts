@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { exportFigFile, parseFigFile } from '#core/io/formats/fig'
 import { readPDFPages } from '#core/io/formats/pdf/document'

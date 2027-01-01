@@ -1,7 +1,7 @@
 import { useDevicePixelRatio, useResizeObserver } from '@vueuse/core'
 import { watch, type Ref } from 'vue'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
+import type { CanvasKit } from '@opencanvas/canvaskit'
 
 type ResizeObserverOptions = {
   canvasRef: Ref<HTMLCanvasElement | null>

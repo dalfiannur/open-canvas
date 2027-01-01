@@ -9,8 +9,8 @@ import {
   type JoinCollabRoom,
   type RoomSavedCopy,
   type RoomStatus
-} from '@open-pencil/collab'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/collab'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { shareAgentPreviews } from '@/app/collab/agent-preview'
 import { buildRemotePeers } from '@/app/collab/awareness'

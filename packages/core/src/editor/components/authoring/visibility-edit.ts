@@ -1,14 +1,14 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   applyComponentPropertyValue,
   componentPropertyDefinitions,
   findComponentPropertyTargets,
   recordAssignmentOverride
-} from '@open-pencil/scene-graph/components'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { cloneInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/components'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
+import { cloneInstanceOverrideState } from '@opencanvas/scene-graph/instances/overrides'
 
 import { recordEdit } from '#core/editor/history/edit'
 import { refitGroupsAroundLayers } from '#core/editor/structure/group/bounds'

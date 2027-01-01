@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { getTool, setupToolTest } from '#core-tests/helpers/tools'
 
-import { setWebSearchProvider, WebSearchRefusedError } from '@open-pencil/core/tools'
+import { setWebSearchProvider, WebSearchRefusedError } from '@opencanvas/core/tools'
 
 const RESULT = {
   url: 'https://example.com/grids',

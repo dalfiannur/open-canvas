@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { instanceScaleFactors, rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { sharedStylePatch } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { liveScaledTexts } from '@open-pencil/test-support/scaling'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { createDefaultSourceMetadata } from '@opencanvas/scene-graph/node-defaults'
+import { instanceScaleFactors, rescaleNodeTree } from '@opencanvas/scene-graph/scaling'
+import { sharedStylePatch } from '@opencanvas/scene-graph/shared-styles'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { liveScaledTexts } from '@opencanvas/test-support/scaling'
 
 const LIVE_SCALES = [
   [1.1, 1.1],

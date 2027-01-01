@@ -1,15 +1,15 @@
 import { beforeAll, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { readFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { type SceneNode, SceneGraph } from '@open-pencil/scene-graph'
-import { appendAll } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { heavy, HEAVY_TEST_TIMEOUT_MS } from '@open-pencil/test-support/heavy'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@opencanvas/core/clipboard'
+import { readFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { type SceneNode, SceneGraph } from '@opencanvas/scene-graph'
+import { appendAll } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { heavy, HEAVY_TEST_TIMEOUT_MS } from '@opencanvas/test-support/heavy'
+import { repoPath } from '@opencanvas/test-support/paths'
 heavy('gold-preview.fig clipboard roundtrip', () => {
   let graph: SceneGraph
   let pageId: string

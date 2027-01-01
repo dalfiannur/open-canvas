@@ -1,13 +1,13 @@
 import { convertToHsb, convertToHsl, convertToRgb, getChannelRange, setChannelValue } from 'reka-ui'
 import type { Color as RekaColor, ColorChannel, ColorSpace as RekaColorSpace } from 'reka-ui'
 
-import { convertColor } from '@open-pencil/scene-graph/color'
+import { convertColor } from '@opencanvas/scene-graph/color'
 import {
   isSRGB,
   linearGradientCSS,
   rekaToSceneColor,
   type ColorSpaces
-} from '@open-pencil/vue/controls/color-model'
+} from '@opencanvas/vue/controls/color-model'
 
 /**
  * Backgrounds for the picker's area and slider tracks when colors are stored or shown in a

@@ -5,10 +5,10 @@ import react from '@vitejs/plugin-react'
 import vue from '@vitejs/plugin-vue'
 import { createServer, type PluginOption, type ViteDevServer } from 'vite'
 
-import { vectorElement } from '@open-pencil/core/io'
-import { exportStorybook } from '@open-pencil/dom-css'
-import { layerComponents } from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { vectorElement } from '@opencanvas/core/io'
+import { exportStorybook } from '@opencanvas/dom-css'
+import { layerComponents } from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 /** A framework the generated components are exported for. */
 export type Framework = 'vue' | 'react'

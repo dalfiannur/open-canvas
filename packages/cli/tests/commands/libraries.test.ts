@@ -16,7 +16,7 @@ const describedSchema = v.object({
 })
 
 async function libraryFile() {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-libraries-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'opencanvas-libraries-cli-'))
   const authored = join(dir, 'library.pen')
   const file = join(dir, 'library.fig')
   await Bun.write(

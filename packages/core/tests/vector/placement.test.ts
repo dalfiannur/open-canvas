@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { vectorChangesFromPagePath } from '@open-pencil/core/vector'
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { IDENTITY_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
+import { createEditor } from '@opencanvas/core'
+import { vectorChangesFromPagePath } from '@opencanvas/core/vector'
+import type { VectorNetwork } from '@opencanvas/scene-graph'
+import { IDENTITY_GRADIENT_TRANSFORM } from '@opencanvas/scene-graph/gradient'
 
 /** A closed path through `points`, in page coordinates. */
 function polygon(points: [number, number][]): VectorNetwork {

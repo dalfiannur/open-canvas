@@ -1,8 +1,8 @@
 import { expect, mock, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 test('graph replacement clears tiled state even when page IDs are reused', () => {
   const editor = createEditor()

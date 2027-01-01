@@ -3,8 +3,8 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { effect } from '#core-tests/canvas/blur/helpers'
 import { isEqual } from 'es-toolkit'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { type RenderChunk, RenderChunkIndex } from '#core/canvas/renderer/chunks'
 import {

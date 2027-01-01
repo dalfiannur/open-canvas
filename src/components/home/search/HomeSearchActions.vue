@@ -2,11 +2,11 @@
 import { templateRef } from '@vueuse/core'
 import { nextTick, ref, watch } from 'vue'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { focusStyles } from '@open-pencil/theme'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { DocumentKind } from '@opencanvas/scene-graph'
+import { focusStyles } from '@opencanvas/theme'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { vTestId } from '@opencanvas/vue/testing'
 
 import { openFileDialog } from '@/app/shell/menu/use'
 import { activeTab } from '@/app/tabs'

@@ -1,4 +1,4 @@
-import { AI_PROVIDERS, DEFAULT_AI_PROVIDER } from '@open-pencil/core/constants'
+import { AI_PROVIDERS, DEFAULT_AI_PROVIDER } from '@opencanvas/core/constants'
 
 import { profileModelID } from '@/app/ai/models/language-model'
 import type {

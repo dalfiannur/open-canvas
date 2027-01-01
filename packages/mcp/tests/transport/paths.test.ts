@@ -4,7 +4,7 @@ import { stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
+import { AUTOMATION_HTTP_PORT } from '@opencanvas/core/constants'
 
 import {
   getSocketDir,
@@ -23,24 +23,24 @@ describe('transport/paths', () => {
       expect(typeof dir).toBe('string')
     })
 
-    it('respects OPENPENCIL_MCP_SOCKET env override', async () => {
-      const originalSocket = process.env.OPENPENCIL_MCP_SOCKET
-      process.env.OPENPENCIL_MCP_SOCKET = join(tmpdir(), 'test-openpencil-socket', 'mcp.sock')
+    it('respects OPENCANVAS_MCP_SOCKET env override', async () => {
+      const originalSocket = process.env.OPENCANVAS_MCP_SOCKET
+      process.env.OPENCANVAS_MCP_SOCKET = join(tmpdir(), 'test-opencanvas-socket', 'mcp.sock')
       try {
         const dir = await getSocketDir()
-        expect(dir).toBe(join(tmpdir(), 'test-openpencil-socket'))
+        expect(dir).toBe(join(tmpdir(), 'test-opencanvas-socket'))
       } finally {
         if (originalSocket == null) {
-          delete process.env.OPENPENCIL_MCP_SOCKET
+          delete process.env.OPENCANVAS_MCP_SOCKET
         } else {
-          process.env.OPENPENCIL_MCP_SOCKET = originalSocket
+          process.env.OPENCANVAS_MCP_SOCKET = originalSocket
         }
       }
     })
 
     it('uses platform-appropriate default path', async () => {
-      const originalSocket = process.env.OPENPENCIL_MCP_SOCKET
-      delete process.env.OPENPENCIL_MCP_SOCKET
+      const originalSocket = process.env.OPENCANVAS_MCP_SOCKET
+      delete process.env.OPENCANVAS_MCP_SOCKET
       try {
         const dir = await getSocketDir()
         if (process.platform === 'darwin') {
@@ -62,17 +62,17 @@ describe('transport/paths', () => {
         }
       } finally {
         if (originalSocket == null) {
-          delete process.env.OPENPENCIL_MCP_SOCKET
+          delete process.env.OPENCANVAS_MCP_SOCKET
         } else {
-          process.env.OPENPENCIL_MCP_SOCKET = originalSocket
+          process.env.OPENCANVAS_MCP_SOCKET = originalSocket
         }
       }
     })
 
     it('creates the directory if it does not exist', async () => {
-      const testDir = join(tmpdir(), `openpencil-test-${Date.now()}`)
-      const originalSocket = process.env.OPENPENCIL_MCP_SOCKET
-      process.env.OPENPENCIL_MCP_SOCKET = `${testDir}/mcp.sock`
+      const testDir = join(tmpdir(), `opencanvas-test-${Date.now()}`)
+      const originalSocket = process.env.OPENCANVAS_MCP_SOCKET
+      process.env.OPENCANVAS_MCP_SOCKET = `${testDir}/mcp.sock`
       try {
         const dir = await getSocketDir()
         expect(dir).toBe(testDir)
@@ -81,9 +81,9 @@ describe('transport/paths', () => {
         expect(info?.isDirectory()).toBe(true)
       } finally {
         if (originalSocket == null) {
-          delete process.env.OPENPENCIL_MCP_SOCKET
+          delete process.env.OPENCANVAS_MCP_SOCKET
         } else {
-          process.env.OPENPENCIL_MCP_SOCKET = originalSocket
+          process.env.OPENCANVAS_MCP_SOCKET = originalSocket
         }
         const { rm } = await import('node:fs/promises')
         await rm(testDir, { recursive: true, force: true }).catch(() => null)
@@ -93,32 +93,32 @@ describe('transport/paths', () => {
 
   describe('getSocketPath', () => {
     it('returns a path ending in mcp.sock', async () => {
-      const originalSocket = process.env.OPENPENCIL_MCP_SOCKET
-      delete process.env.OPENPENCIL_MCP_SOCKET
+      const originalSocket = process.env.OPENCANVAS_MCP_SOCKET
+      delete process.env.OPENCANVAS_MCP_SOCKET
       try {
         const path = await getSocketPath()
         expect(path).toMatch(/mcp\.sock$/)
       } finally {
         if (originalSocket == null) {
-          delete process.env.OPENPENCIL_MCP_SOCKET
+          delete process.env.OPENCANVAS_MCP_SOCKET
         } else {
-          process.env.OPENPENCIL_MCP_SOCKET = originalSocket
+          process.env.OPENCANVAS_MCP_SOCKET = originalSocket
         }
       }
     })
 
-    it('respects OPENPENCIL_MCP_SOCKET override', async () => {
-      const originalSocket = process.env.OPENPENCIL_MCP_SOCKET
-      const overrideDir = join(tmpdir(), 'openpencil-test-override')
-      process.env.OPENPENCIL_MCP_SOCKET = join(overrideDir, 'mcp.sock')
+    it('respects OPENCANVAS_MCP_SOCKET override', async () => {
+      const originalSocket = process.env.OPENCANVAS_MCP_SOCKET
+      const overrideDir = join(tmpdir(), 'opencanvas-test-override')
+      process.env.OPENCANVAS_MCP_SOCKET = join(overrideDir, 'mcp.sock')
       try {
         const path = await getSocketPath()
         expect(path).toBe(join(overrideDir, 'mcp.sock'))
       } finally {
         if (originalSocket == null) {
-          delete process.env.OPENPENCIL_MCP_SOCKET
+          delete process.env.OPENCANVAS_MCP_SOCKET
         } else {
-          process.env.OPENPENCIL_MCP_SOCKET = originalSocket
+          process.env.OPENCANVAS_MCP_SOCKET = originalSocket
         }
         const { rm } = await import('node:fs/promises')
         await rm(overrideDir, { recursive: true, force: true }).catch(() => null)
@@ -128,62 +128,62 @@ describe('transport/paths', () => {
 
   describe('getDiscoveryPath', () => {
     // The test preload (tests/helpers/mcp/discovery-isolation.ts) sets
-    // OPENPENCIL_MCP_DISCOVERY_PATH to a per-process temp path. Each case
+    // OPENCANVAS_MCP_DISCOVERY_PATH to a per-process temp path. Each case
     // below saves/clears/restores both env vars so platform-default behavior
     // can be asserted independently of the preload.
     it('returns a path ending in mcp.json', async () => {
-      const originalSocket = process.env.OPENPENCIL_MCP_SOCKET
-      const originalDiscovery = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-      delete process.env.OPENPENCIL_MCP_SOCKET
-      delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+      const originalSocket = process.env.OPENCANVAS_MCP_SOCKET
+      const originalDiscovery = process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+      delete process.env.OPENCANVAS_MCP_SOCKET
+      delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
       try {
         const path = await getDiscoveryPath()
         expect(path).toMatch(/mcp\.json$/)
       } finally {
-        if (originalSocket == null) delete process.env.OPENPENCIL_MCP_SOCKET
-        else process.env.OPENPENCIL_MCP_SOCKET = originalSocket
-        if (originalDiscovery == null) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-        else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = originalDiscovery
+        if (originalSocket == null) delete process.env.OPENCANVAS_MCP_SOCKET
+        else process.env.OPENCANVAS_MCP_SOCKET = originalSocket
+        if (originalDiscovery == null) delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+        else process.env.OPENCANVAS_MCP_DISCOVERY_PATH = originalDiscovery
       }
     })
 
     it('keeps a server off the default port in files of its own', async () => {
       const original = {
-        socket: process.env.OPENPENCIL_MCP_SOCKET,
-        discovery: process.env.OPENPENCIL_MCP_DISCOVERY_PATH,
-        port: process.env.OPENPENCIL_MCP_PORT
+        socket: process.env.OPENCANVAS_MCP_SOCKET,
+        discovery: process.env.OPENCANVAS_MCP_DISCOVERY_PATH,
+        port: process.env.OPENCANVAS_MCP_PORT
       }
-      delete process.env.OPENPENCIL_MCP_SOCKET
-      delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-      delete process.env.OPENPENCIL_MCP_PORT
+      delete process.env.OPENCANVAS_MCP_SOCKET
+      delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+      delete process.env.OPENCANVAS_MCP_PORT
       try {
         expect(await getDiscoveryPath(AUTOMATION_HTTP_PORT)).toMatch(/[/\\]mcp\.json$/)
         expect(await getDiscoveryPath(7660)).toMatch(/[/\\]mcp-7660\.json$/)
         expect(await getSocketPath(7660)).toMatch(/[/\\]mcp-7660\.sock$/)
         // A server without TCP has no port of its own.
         expect(await getSocketPath(0)).toMatch(/[/\\]mcp\.sock$/)
-        // A client reaches the server its OPENPENCIL_MCP_PORT names.
+        // A client reaches the server its OPENCANVAS_MCP_PORT names.
         expect(mcpFilesPort()).toBe(AUTOMATION_HTTP_PORT)
-        process.env.OPENPENCIL_MCP_PORT = '7660'
+        process.env.OPENCANVAS_MCP_PORT = '7660'
         expect(await getDiscoveryPath()).toMatch(/[/\\]mcp-7660\.json$/)
-        process.env.OPENPENCIL_MCP_PORT = 'not-a-port'
+        process.env.OPENCANVAS_MCP_PORT = 'not-a-port'
         expect(mcpFilesPort()).toBe(AUTOMATION_HTTP_PORT)
       } finally {
-        if (original.socket == null) delete process.env.OPENPENCIL_MCP_SOCKET
-        else process.env.OPENPENCIL_MCP_SOCKET = original.socket
-        if (original.discovery == null) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-        else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = original.discovery
-        if (original.port == null) delete process.env.OPENPENCIL_MCP_PORT
-        else process.env.OPENPENCIL_MCP_PORT = original.port
+        if (original.socket == null) delete process.env.OPENCANVAS_MCP_SOCKET
+        else process.env.OPENCANVAS_MCP_SOCKET = original.socket
+        if (original.discovery == null) delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+        else process.env.OPENCANVAS_MCP_DISCOVERY_PATH = original.discovery
+        if (original.port == null) delete process.env.OPENCANVAS_MCP_PORT
+        else process.env.OPENCANVAS_MCP_PORT = original.port
       }
     })
 
-    it('ignores OPENPENCIL_MCP_SOCKET override (stays on platform path)', async () => {
-      const originalSocket = process.env.OPENPENCIL_MCP_SOCKET
-      const originalDiscovery = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-      const overrideDir = join(tmpdir(), 'openpencil-test-discovery-override')
-      process.env.OPENPENCIL_MCP_SOCKET = join(overrideDir, 'mcp.sock')
-      delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+    it('ignores OPENCANVAS_MCP_SOCKET override (stays on platform path)', async () => {
+      const originalSocket = process.env.OPENCANVAS_MCP_SOCKET
+      const originalDiscovery = process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+      const overrideDir = join(tmpdir(), 'opencanvas-test-discovery-override')
+      process.env.OPENCANVAS_MCP_SOCKET = join(overrideDir, 'mcp.sock')
+      delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
       try {
         const path = await getDiscoveryPath()
         // The discovery file must NOT be co-located with the override socket —
@@ -192,19 +192,19 @@ describe('transport/paths', () => {
         expect(path).not.toBe(join(overrideDir, 'mcp.json'))
         expect(path).toMatch(/mcp\.json$/)
       } finally {
-        if (originalSocket == null) delete process.env.OPENPENCIL_MCP_SOCKET
-        else process.env.OPENPENCIL_MCP_SOCKET = originalSocket
-        if (originalDiscovery == null) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-        else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = originalDiscovery
+        if (originalSocket == null) delete process.env.OPENCANVAS_MCP_SOCKET
+        else process.env.OPENCANVAS_MCP_SOCKET = originalSocket
+        if (originalDiscovery == null) delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+        else process.env.OPENCANVAS_MCP_DISCOVERY_PATH = originalDiscovery
       }
     })
 
-    it('respects OPENPENCIL_MCP_DISCOVERY_PATH override', async () => {
-      const originalSocket = process.env.OPENPENCIL_MCP_SOCKET
-      const originalDiscovery = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-      const overrideDir = join(tmpdir(), `openpencil-test-discovery-path-${randomUUID()}`)
+    it('respects OPENCANVAS_MCP_DISCOVERY_PATH override', async () => {
+      const originalSocket = process.env.OPENCANVAS_MCP_SOCKET
+      const originalDiscovery = process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+      const overrideDir = join(tmpdir(), `opencanvas-test-discovery-path-${randomUUID()}`)
       const overridePath = join(overrideDir, 'mcp.json')
-      process.env.OPENPENCIL_MCP_DISCOVERY_PATH = overridePath
+      process.env.OPENCANVAS_MCP_DISCOVERY_PATH = overridePath
       try {
         const path = await getDiscoveryPath()
         expect(path).toBe(overridePath)
@@ -214,10 +214,10 @@ describe('transport/paths', () => {
         expect(info).not.toBeNull()
         expect(info?.isDirectory()).toBe(true)
       } finally {
-        if (originalSocket == null) delete process.env.OPENPENCIL_MCP_SOCKET
-        else process.env.OPENPENCIL_MCP_SOCKET = originalSocket
-        if (originalDiscovery == null) delete process.env.OPENPENCIL_MCP_DISCOVERY_PATH
-        else process.env.OPENPENCIL_MCP_DISCOVERY_PATH = originalDiscovery
+        if (originalSocket == null) delete process.env.OPENCANVAS_MCP_SOCKET
+        else process.env.OPENCANVAS_MCP_SOCKET = originalSocket
+        if (originalDiscovery == null) delete process.env.OPENCANVAS_MCP_DISCOVERY_PATH
+        else process.env.OPENCANVAS_MCP_DISCOVERY_PATH = originalDiscovery
         const { rm } = await import('node:fs/promises')
         await rm(overrideDir, { recursive: true, force: true }).catch(() => null)
       }

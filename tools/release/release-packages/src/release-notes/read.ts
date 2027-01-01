@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import type { Root } from 'mdast'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { headingText, sectionEnd } from '../changelog/validate.ts'
 import { RELEASE_NOTES_LIMIT } from './limit.ts'

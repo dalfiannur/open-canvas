@@ -1,11 +1,11 @@
 import { unpremultipliedPixels } from '#core-tests/helpers/figma-rows'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import type { Effect, Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { renderNodesToImage } from '@opencanvas/core/io/formats/raster'
+import type { Effect, Fill, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 export const TILE = 10
 export const TARGET = 40

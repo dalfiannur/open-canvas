@@ -2,9 +2,9 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { SLIDE_ANIMATION } from '#core-tests/helpers/lottie'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { isLottieModified, readLottie } from '@open-pencil/scene-graph/lottie'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { isLottieModified, readLottie } from '@opencanvas/scene-graph/lottie'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { importLottie } from '#core/io/formats/lottie/import'
 

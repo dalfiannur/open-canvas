@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { readSpecMarkdown } from '@open-pencil/core/specs'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { readSpecMarkdown } from '@opencanvas/core/specs'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { readSpecBlock } from '@opencanvas/scene-graph/specs'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { withSyncedStores } from '#tests/helpers/collab/synced-stores'
 import { until } from '#tests/helpers/components/app/shell'

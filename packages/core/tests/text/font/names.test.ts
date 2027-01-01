@@ -1,7 +1,7 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { fontManager, faceForStyle, textStyleName } from '@open-pencil/core/text'
+import { createEditor } from '@opencanvas/core'
+import { fontManager, faceForStyle, textStyleName } from '@opencanvas/core/text'
 
 import { styleRunsWithPatch, textStyleChanges } from '#core/text/character/style'
 

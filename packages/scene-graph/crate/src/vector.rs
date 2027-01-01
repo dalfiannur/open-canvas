@@ -8,8 +8,8 @@
 use std::collections::HashMap;
 use std::fmt::Write;
 
-use open_pencil_fig::Document;
-use open_pencil_fig::model::{NodeChange, Path};
+use opencanvas_fig::Document;
+use opencanvas_fig::model::{NodeChange, Path};
 use serde::Serialize;
 
 use crate::paint::{Fill, convert_fills};

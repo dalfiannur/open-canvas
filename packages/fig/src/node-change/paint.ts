@@ -3,14 +3,14 @@ import { clamp } from 'es-toolkit/math'
 import { invert, mapValues, pickBy } from 'es-toolkit/object'
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { PaintFilter } from '@open-pencil/kiwi/fig'
+import type { PaintFilter } from '@opencanvas/kiwi/fig'
 import type {
   CodeComponentId,
   Effect as KiwiEffect,
   Paint,
   VariableAliasValue
-} from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
+} from '@opencanvas/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@opencanvas/kiwi/fig/guid'
 import type {
   Fill,
   Stroke,
@@ -26,11 +26,11 @@ import type {
   GradientTransform,
   StrokeCap,
   StrokeJoin
-} from '@open-pencil/scene-graph'
-import { normalizeColor } from '@open-pencil/scene-graph/color'
-import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import { isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
-import type { Color, Matrix, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import { normalizeColor } from '@opencanvas/scene-graph/color'
+import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@opencanvas/scene-graph/constants'
+import { isFigmaShaderPaint } from '@opencanvas/scene-graph/paints'
+import type { Color, Matrix, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { staticVariableData } from './variable/expression'
 

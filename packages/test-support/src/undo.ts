@@ -3,7 +3,7 @@ import {
   type UndoEntry,
   type UndoManagerOptions,
   type UndoSide
-} from '@open-pencil/scene-graph/undo'
+} from '@opencanvas/scene-graph/undo'
 
 /** A change of one number: `key` goes from `from` to `to`. Plain data, as every undo change is. */
 export interface ValueChange {

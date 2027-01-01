@@ -2,10 +2,10 @@ import { beforeAll, expect, test } from 'bun:test'
 
 import { encodeImage, imageFill, noiseImage } from '#core-tests/helpers/images'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas'
 import { renderPagesToPDF } from '#core/io/formats/pdf/export'

@@ -7,7 +7,7 @@ import {
   getSchemaBytes,
   initCodec,
   type NodeChange
-} from '@open-pencil/kiwi/fig/codec'
+} from '@opencanvas/kiwi/fig/codec'
 
 /** A `.fig` archive of `records` and the `blobs` they name by position, as a file read from disk gives it. */
 export async function figArchiveOf(

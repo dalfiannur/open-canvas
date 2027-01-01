@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import 'fake-indexeddb/auto'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { LibraryFileHandles } from '@/app/libraries/places/handles'
 

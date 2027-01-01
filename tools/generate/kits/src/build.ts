@@ -4,14 +4,14 @@ import { pathToFileURL } from 'node:url'
 import { compile } from '@tailwindcss/node'
 import { Scanner } from '@tailwindcss/oxide'
 
-import { setPageBackgrounds } from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { measureDocumentText, measureTextHeadlessly } from '@open-pencil/core/io/formats/raster'
-import { ensureLibraryAssetKeys } from '@open-pencil/core/library'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { setDocumentThumbnail } from '@open-pencil/scene-graph/thumbnail'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+import { setPageBackgrounds } from '@opencanvas/core/figma-api'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { readHTMLDocument } from '@opencanvas/core/io/formats/html/import'
+import { measureDocumentText, measureTextHeadlessly } from '@opencanvas/core/io/formats/raster'
+import { ensureLibraryAssetKeys } from '@opencanvas/core/library'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { setDocumentThumbnail } from '@opencanvas/scene-graph/thumbnail'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
 
 import {
   MODE_PREFIX,

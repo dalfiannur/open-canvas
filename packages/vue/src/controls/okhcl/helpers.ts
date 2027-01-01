@@ -1,8 +1,8 @@
 import type { Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { BLACK } from '@open-pencil/core/constants'
-import type { SceneNode, ColorProfile } from '@open-pencil/scene-graph'
+import type { Editor } from '@opencanvas/core'
+import { BLACK } from '@opencanvas/core/constants'
+import type { SceneNode, ColorProfile } from '@opencanvas/scene-graph'
 import {
   okhclInProfile,
   paintOkHCL,
@@ -11,7 +11,7 @@ import {
   setNodeFillOkHCL,
   setNodeStrokeOkHCL,
   type OkHCLColor
-} from '@open-pencil/scene-graph/color'
+} from '@opencanvas/scene-graph/color'
 
 import type { ColorFieldFormat } from '#vue/controls/color-model/types'
 

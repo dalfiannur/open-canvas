@@ -11,7 +11,7 @@ test('reflows text on a path with its kerning, ligatures, and marks', async () =
   // The new text is shaped in Inter as its text changes, so Inter loads first.
   await loadPageFont(editor.page, 'Inter')
   const reflowed = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     const box = { x: 40, y: 40, width: 400, height: 100 }
     const node = store.graph.createNode('TEXT', store.state.currentPageId, {

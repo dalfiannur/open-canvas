@@ -1,7 +1,7 @@
-import type { ShaderRasterizer } from '@open-pencil/core'
-import { imageMimeType } from '@open-pencil/scene-graph/images'
-import { stillFrameEncoding } from '@open-pencil/scene-graph/paints'
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
+import type { ShaderRasterizer } from '@opencanvas/core'
+import { imageMimeType } from '@opencanvas/scene-graph/images'
+import { stillFrameEncoding } from '@opencanvas/scene-graph/paints'
+import type { ShaderPreset } from '@opencanvas/scene-graph/shaders'
 
 /** Whether this browser can draw shaders, which need WebGPU. */
 export function canDrawShaders(): boolean {

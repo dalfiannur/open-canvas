@@ -1,5 +1,5 @@
-import type { RoomStatus } from '@open-pencil/collab'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { RoomStatus } from '@opencanvas/collab'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import type { AgentPresence, PersonPoint } from '@/app/presence/types'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { timelineUI } from '@/app/editor/motion/timeline'

@@ -1,6 +1,6 @@
-import type { Paragraph } from '@open-pencil/canvaskit'
-import type { CharacterStyleOverride, StyleRun } from '@open-pencil/scene-graph'
-import { rangeFontStyle } from '@open-pencil/scene-graph/shared-styles'
+import type { Paragraph } from '@opencanvas/canvaskit'
+import type { CharacterStyleOverride, StyleRun } from '@opencanvas/scene-graph'
+import { rangeFontStyle } from '@opencanvas/scene-graph/shared-styles'
 import {
   hasParagraphSpacing,
   hasTextList,
@@ -13,8 +13,8 @@ import {
   topLevelNumberDigits,
   type TextListItem,
   type TextParagraphRange
-} from '@open-pencil/scene-graph/text'
-import { resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+} from '@opencanvas/scene-graph/text'
+import { resolveNodeTextDirection } from '@opencanvas/scene-graph/text/direction'
 
 import {
   TextLayout,

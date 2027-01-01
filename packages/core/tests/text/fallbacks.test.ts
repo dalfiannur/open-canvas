@@ -1,10 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import {
-  collectGraphFontRequirements,
-  fontFallbackScriptForCharacter
-} from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { collectGraphFontRequirements, fontFallbackScriptForCharacter } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 describe('fallback scripts', () => {
   test('cover every character of the scripts they draw', () => {

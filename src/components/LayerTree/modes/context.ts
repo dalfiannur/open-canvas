@@ -1,6 +1,6 @@
 import { type InjectionKey, inject, provide } from 'vue'
 
-import type { AppliedVariableMode } from '@open-pencil/vue/controls/variable-modes'
+import type { AppliedVariableMode } from '@opencanvas/vue/controls/variable-modes'
 
 /** The variable modes a layer's own `variableModes` apply, labelled for its badge. */
 export type LayerModes = (

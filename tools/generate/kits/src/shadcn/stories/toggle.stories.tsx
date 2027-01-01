@@ -13,7 +13,7 @@ export default {
 /** A toggle in each variant, off and on, in every state, which behaves as Radix's. */
 export const Variants = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       variants: { variant: 'Variant', pressed: 'Pressed' },
       states: STATES,
       behaviour: binary('Pressed'),

@@ -2,9 +2,9 @@ import { expect, test } from 'bun:test'
 
 import { unzipSync, zipSync } from 'fflate'
 
-import { loadFigDataCompressor } from '@open-pencil/kiwi/fig/container'
-import { encodeBinarySchema, parseSchema } from '@open-pencil/kiwi/schema-runtime'
-import { readPixsoArchive, writePixsoArchive } from '@open-pencil/pixso'
+import { loadFigDataCompressor } from '@opencanvas/kiwi/fig/container'
+import { encodeBinarySchema, parseSchema } from '@opencanvas/kiwi/schema-runtime'
+import { readPixsoArchive, writePixsoArchive } from '@opencanvas/pixso'
 
 // Independent wire fixture: field tags 1=enum, 2=string, 3=byte array,
 // 4=nested message; nested field 1=enum. Values 7 and 99 are intentionally unknown.

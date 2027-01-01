@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, vi } from 'bun:test'
 
-import * as layoutModule from '@open-pencil/core/layout'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import * as layoutModule from '@opencanvas/core/layout'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
 import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'
@@ -16,7 +16,7 @@ function setupGlobals() {
       return 0
     },
     cancelAnimationFrame: vi.fn(),
-    openPencil: {},
+    openCanvas: {},
     location: { href: 'http://localhost/' } as Location,
     addEventListener: vi.fn(),
     removeEventListener: vi.fn()

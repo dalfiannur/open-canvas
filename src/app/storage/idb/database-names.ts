@@ -1,16 +1,16 @@
-/** Stable names for the app's independent IndexedDB databases. */
-export const APP_DATABASE_NAMES = {
-  chats: 'open-pencil-chats',
-  credentials: 'open-pencil-credentials',
-  libraries: 'open-pencil-libraries',
-  /** The library files a browser was given, by library, to read them again. */
-  libraryFiles: 'open-pencil-library-files',
-  localCanvas: 'open-pencil-cloud-local',
-  localCanvasCovers: 'open-pencil-cloud-local-covers',
-  outbox: 'open-pencil-cloud-outbox',
-  recovery: 'open-pencil-recovery',
-  diagnostics: 'open-pencil-diagnostics',
-  skills: 'open-pencil-skills',
-  /** Written and deleted once per page, to learn whether the engine stores Blobs. */
-  blobProbe: 'open-pencil-blob-probe'
-} as const
+import { mapValues } from 'es-toolkit'
+
+import { keptDatabases, OLD_DATABASES } from '@/app/storage/renamed/storage'
+
+import { DATABASES, type DatabaseID } from './names'
+
+const kept = keptDatabases()
+
+/**
+ * The name each database is opened by. One whose data could not be moved from its name before the
+ * app was renamed is still opened there, so nothing in it goes missing.
+ */
+export const APP_DATABASE_NAMES: Readonly<Record<DatabaseID, string>> = mapValues(
+  DATABASES,
+  (name, id) => (id in OLD_DATABASES && kept.includes(id) ? OLD_DATABASES[id] : name) ?? name
+)

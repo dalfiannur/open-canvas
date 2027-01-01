@@ -1,9 +1,9 @@
 import { parse, type CSSStyleRuleLike } from '@acemir/cssom'
 
-import type { DesignDocument, DesignElement, DesignNode } from '@open-pencil/dom-css'
-import { sceneGraphToDesignDocument } from '@open-pencil/dom-css/export'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToCSS } from '@open-pencil/scene-graph/color'
+import type { DesignDocument, DesignElement, DesignNode } from '@opencanvas/dom-css'
+import { sceneGraphToDesignDocument } from '@opencanvas/dom-css/export'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { colorToCSS } from '@opencanvas/scene-graph/color'
 
 export const DOM_CSS_COLORS = {
   white: colorToCSS({ r: 1, g: 1, b: 1, a: 1 }),
@@ -78,7 +78,7 @@ export const fixtureHTML = `
       <span class="brand">Open Canvas</span>
       <span class="badge">Beta</span>
     </nav>
-    <input class="input" value="https://openpencil.dev" />
+    <input class="input" value="https://example.com" />
   </section>
 `
 
@@ -286,7 +286,7 @@ export const fixtureMatrixHTML = `
     <dialog class="dialog" open>
       <h2 class="dialog-title">Import from web</h2>
       <p class="dialog-description">Convert HTML and CSS into editable design layers.</p>
-      <input class="input" value="https://openpencil.dev" />
+      <input class="input" value="https://example.com" />
       <button class="primary-button">Create design</button>
     </dialog>
   </section>

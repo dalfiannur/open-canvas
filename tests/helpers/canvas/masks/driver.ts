@@ -18,7 +18,7 @@ export function maskSceneDriver(page: () => Page) {
         '/tests/helpers/canvas/masks/scene.ts'
       )
       await sceneModule.evaluate(async (scenes, name) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         await scenes.MASK_SCENES[name](store.graph, store.state.currentPageId, (bytes) =>
           store.storeImage(bytes)

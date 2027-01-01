@@ -6,7 +6,7 @@ import { deflateSync } from 'fflate'
 import { Awareness } from 'y-protocols/awareness'
 import * as Y from 'yjs'
 
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { createMemoryRooms } from '@opencanvas/test-support/collab/memory-transport'
 
 const ROOM = 'dddddddddddddddddddddddddddddddd'
 

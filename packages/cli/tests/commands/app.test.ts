@@ -57,7 +57,7 @@ beforeAll(async () => {
   await new Promise<void>((done) => {
     server.listen(0, '127.0.0.1', done)
   })
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-cli-app-'))
+  const dir = await mkdtemp(join(tmpdir(), 'opencanvas-cli-app-'))
   discoveryPath = join(dir, 'discovery.json')
   await writeFile(
     discoveryPath,
@@ -83,7 +83,7 @@ beforeEach(() => {
 })
 
 const cli = (args: string[]) =>
-  runCLI(args, { env: { OPENPENCIL_MCP_DISCOVERY_PATH: discoveryPath } })
+  runCLI(args, { env: { OPENCANVAS_MCP_DISCOVERY_PATH: discoveryPath } })
 
 describe('documents CLI', () => {
   test('opens files by absolute path and reports the target document', async () => {

@@ -6,9 +6,10 @@ import IconImageDown from '~icons/lucide/image-down'
 import IconSave from '~icons/lucide/save'
 import IconZoomIn from '~icons/lucide/zoom-in'
 
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useEditorCommands } from '@opencanvas/vue/editor/commands'
+import { useMessages } from '@opencanvas/vue/i18n'
 
+import { getShareURL } from '@/app/collab/room/links'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
 import { saveWithFeedback } from '@/app/document/io/save/feedback'
 import { useActiveEditorStoreRef, useEditorStore } from '@/app/editor/active-store'
@@ -23,7 +24,6 @@ import { roomStatusText } from '@/components/collab-room/statusText'
 import { toolIcons } from '@/components/icons'
 import { presenceRows } from '@/components/presence/rows'
 import type { ToolbarActionItem } from '@/components/toolbar/types'
-import { getShareURL } from '@/constants'
 
 type MenuAction = ToolbarActionItem
 

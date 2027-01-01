@@ -1,9 +1,9 @@
 # Apart from the repository's workspace and its toolchain: the editor window drawn with Rune (the
 # `dalfiannur/rune` fork), which needs a newer Rust than the workspace is pinned to.
 [package]
-name = "open-pencil-native-rune"
+name = "opencanvas-native-rune"
 version = "0.0.0"
-description = "OpenPencil's editor window, drawn with Rune from the Rust .fig reader."
+description = "Open Canvas's editor window, drawn with Rune from the Rust .fig reader."
 edition = "2024"
 license = "MIT"
 publish = false
@@ -11,7 +11,7 @@ publish = false
 [dependencies]
 # Encodes exported PNGs; the model reads images with it too.
 image = { version = "0.25.10", default-features = false, features = ["png"] }
-open-pencil-native-model = { path = "../model" }
+opencanvas-native-model = { path = "../model" }
 # `native-file-dialog` for Open and Save as, which Rune leaves out by default.
 rune = { git = "https://github.com/dalfiannur/rune", rev = "200e58bb481d410e3f186b518b78338dcc37edfb", features = ["native-file-dialog"] }
 # The renderer off screen, for exports: the facade does not name these types.

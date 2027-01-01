@@ -1,6 +1,6 @@
 //! The record of a layer made from nothing, with what Figma gives a new one.
 
-use open_pencil_fig::{index::RecordId, kiwi::Malformed};
+use opencanvas_fig::{index::RecordId, kiwi::Malformed};
 
 use super::{
     SaveError,

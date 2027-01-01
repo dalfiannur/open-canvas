@@ -6,8 +6,8 @@ import {
   editedMesh,
   resolveEditorProfile,
   type Editor
-} from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+} from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { tryStartBlurRampDrag } from '#vue/shared/input/blur-ramp'
 import { tryStartConnectorEndDrag } from '#vue/shared/input/connector/end'

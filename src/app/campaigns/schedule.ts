@@ -7,8 +7,8 @@ import type {
   Campaign,
   CampaignContent,
   CampaignPlacement
-} from '@open-pencil/feedback/contract'
-import { DAY_MS } from '@open-pencil/std/timing'
+} from '@opencanvas/feedback/contract'
+import { DAY_MS } from '@opencanvas/std/timing'
 
 import type { CampaignRecordPreferences } from '@/app/settings/preferences/store'
 

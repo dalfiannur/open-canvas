@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test'
 import { instanceKey, pngSize, specBundle } from '#comark/index'
 import { parseMarkdown } from 'comark'
 
-import { imageDataURL } from '@open-pencil/scene-graph/images'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
 
 import { BUNDLE } from './bundle'
 

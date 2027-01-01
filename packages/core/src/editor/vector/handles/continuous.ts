@@ -1,5 +1,5 @@
-import type { VectorSegment, VectorVertex } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { VectorSegment, VectorVertex } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { HandleInfo, NodeEditState } from '#core/editor/vector/types'
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'bun:test'
 
-import { MCP_AGENT_HEADER, MCP_DEFERS_TOOLS_HEADER } from '@open-pencil/core/constants'
+import { MCP_AGENT_HEADER, MCP_DEFERS_TOOLS_HEADER } from '@opencanvas/core/constants'
 
 import {
   buildACPMCPServers,

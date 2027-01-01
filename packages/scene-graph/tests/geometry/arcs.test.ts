@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { isWholeArc } from '@open-pencil/scene-graph/geometry'
+import { isWholeArc } from '@opencanvas/scene-graph/geometry'
 
 // Figma desktop (2026-11-14), read from each ellipse's fillGeometry: a sweep less than 0.001 rad
 // short of a whole turn draws the whole ellipse, from any start; 0.001 short draws an arc.

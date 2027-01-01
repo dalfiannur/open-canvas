@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { errorMessage } from '@open-pencil/std/errors'
-import { isDeadline } from '@open-pencil/std/timing'
+import { createDeferred } from '@opencanvas/std/async'
+import { errorMessage } from '@opencanvas/std/errors'
+import { isDeadline } from '@opencanvas/std/timing'
 
 import { checkUpdateChannel } from '@/app/shell/updater/feed'
 

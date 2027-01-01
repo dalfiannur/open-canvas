@@ -1,8 +1,8 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds } from '@opencanvas/scene-graph/coordinate'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import { drawTextPill } from '#core/canvas/labels/pill'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

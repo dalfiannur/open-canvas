@@ -1,8 +1,8 @@
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
-import { OPEN_PENCIL_PLUGIN_DATA, readPluginData } from '@open-pencil/scene-graph/plugin-data'
-import { readShaderPaints, withShaderPaints } from '@open-pencil/scene-graph/shaders'
-import { withEffectBindingsShifted } from '@open-pencil/scene-graph/variables'
+import type { Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { TRANSPARENT } from '@opencanvas/scene-graph/constants'
+import { OPEN_CANVAS_PLUGIN_DATA, readPluginData } from '@opencanvas/scene-graph/plugin-data'
+import { readShaderPaints, withShaderPaints } from '@opencanvas/scene-graph/shaders'
+import { withEffectBindingsShifted } from '@opencanvas/scene-graph/variables'
 
 /** A Shader effect drawing its layer through the entry of `image`. */
 function shaderEffect(image: string, visible: boolean): Effect {
@@ -21,7 +21,7 @@ function shaderEffect(image: string, visible: boolean): Effect {
 function framesByImage(nodes: readonly SceneNode[]): Map<string, SceneNode> {
   const frames = new Map<string, SceneNode>()
   for (const node of nodes) {
-    if (readPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.shaderFrame) === undefined) continue
+    if (readPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.shaderFrame) === undefined) continue
     const image = node.fills.find((fill) => fill.type === 'IMAGE')?.imageHash
     if (image) frames.set(image, node)
   }

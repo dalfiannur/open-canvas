@@ -1,9 +1,9 @@
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '#dom-css/types'
 import { uniq } from 'es-toolkit'
 
-import type { ColorProfile, SceneNode } from '@open-pencil/scene-graph'
-import { hasMotion, trimsPath } from '@open-pencil/scene-graph/motion'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { ColorProfile, SceneNode } from '@opencanvas/scene-graph'
+import { hasMotion, trimsPath } from '@opencanvas/scene-graph/motion'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { cssColor } from '../css'
 import type { StyleOf } from './plan'

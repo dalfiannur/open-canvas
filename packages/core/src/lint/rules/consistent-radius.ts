@@ -1,4 +1,4 @@
-import { PILL_RADIUS } from '@open-pencil/scene-graph/corners'
+import { PILL_RADIUS } from '@opencanvas/scene-graph/corners'
 
 import { defineRule } from '#core/lint/rule'
 import { nearestValue } from '#core/lint/utils'

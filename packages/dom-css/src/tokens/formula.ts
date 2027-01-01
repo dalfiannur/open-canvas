@@ -1,13 +1,13 @@
 import valueParser, { type Node } from 'postcss-value-parser'
 
-import type { TokenUnit, Variable, VariableFormulaNode } from '@open-pencil/scene-graph'
-import { trimCSSWhitespace } from '@open-pencil/scene-graph/css'
+import type { TokenUnit, Variable, VariableFormulaNode } from '@opencanvas/scene-graph'
+import { trimCSSWhitespace } from '@opencanvas/scene-graph/css'
 import {
   foldFormula,
   MAX_FORMULA_DEPTH,
   MAX_FORMULA_LENGTH,
   tokenNumberFromUnit
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { parseCSSName } from './names'
 import { tokenNumberToCSS, variableUnit } from './values'

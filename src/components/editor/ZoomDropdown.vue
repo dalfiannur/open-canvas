@@ -8,9 +8,9 @@ import {
 } from 'reka-ui'
 import { computed, nextTick, ref, watch } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@opencanvas/core'
+import { useEditorCommands } from '@opencanvas/vue/editor/commands'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {

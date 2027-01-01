@@ -11,9 +11,9 @@ import {
   track
 } from '#core-tests/helpers/lottie'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 describe('timing', () => {
   test('a keyframe pair becomes a keyframe pair that eases as the track does', async () => {

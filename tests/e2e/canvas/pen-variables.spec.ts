@@ -5,11 +5,11 @@ const editor = useEditorSetup('/?test&no-chrome&no-rulers')
 // The imported fonts are checked by packages/core/tests/io/formats/pen/variables.test.ts.
 test('renders imported .pen variable colors and fonts like literal values', async () => {
   await editor.page.evaluate(() =>
-    window.openPencil?.openFile?.('/tests/fixtures/pen-variables.pen')
+    window.openCanvas?.openFile?.('/tests/fixtures/pen-variables.pen')
   )
   await editor.canvas.waitForInit()
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.state.zoom = 1
     store.state.panX = 0

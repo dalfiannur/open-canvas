@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { BehaviourTransition } from '@open-pencil/scene-graph/behaviours'
+import type { BehaviourTransition } from '@opencanvas/scene-graph/behaviours'
 
 import { expect } from '#tests/e2e/fixtures'
 import type * as IslandScenes from '#tests/helpers/components/island/scenes'
@@ -39,7 +39,7 @@ export async function addSwitchBehaviour(page: Page) {
 export async function createSwitch(page: Page, { nested = false } = {}) {
   const module = await scenes(page)
   return module.evaluate((scenes, nested) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return scenes.createSwitch(store, { nested })
   }, nested)
@@ -54,7 +54,7 @@ export async function setSwitchBehaviour(
   const module = await scenes(page)
   await module.evaluate(
     (scenes, { setId, options }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       scenes.setSwitchBehaviour(store, setId, options)
     },
@@ -66,7 +66,7 @@ export async function setSwitchBehaviour(
 export async function createPopover(page: Page) {
   const module = await scenes(page)
   return module.evaluate((scenes) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return scenes.createOverlay(store, 'popover')
   })

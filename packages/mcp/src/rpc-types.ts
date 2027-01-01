@@ -1,4 +1,4 @@
-import type { AutomationTurn } from '@open-pencil/collab/automation'
+import type { AutomationTurn } from '@opencanvas/collab/automation'
 
 export type PendingRequest = {
   resolve: (value: unknown) => void

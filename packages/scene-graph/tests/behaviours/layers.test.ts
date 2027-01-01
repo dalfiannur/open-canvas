@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { findLayerByPath, layerPath } from '@open-pencil/scene-graph/behaviours'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { findLayerByPath, layerPath } from '@opencanvas/scene-graph/behaviours'
 
 describe('layer paths', () => {
   test('round-trip names that contain the path separators', () => {

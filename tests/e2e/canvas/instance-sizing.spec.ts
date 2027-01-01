@@ -12,7 +12,7 @@ test('Fill instances wrap inside narrower parents after component synchronizatio
     '/tests/helpers/canvas/instance-sizing.ts'
   )
   await instanceSizingModule.evaluate(async ({ createInstanceSizingScene }) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const { boardId, componentId } = await createInstanceSizingScene(
       store.graph,

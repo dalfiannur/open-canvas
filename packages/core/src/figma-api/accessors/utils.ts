@@ -1,17 +1,17 @@
 import { isEqual } from 'es-toolkit/predicate'
 import type * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { connectorSublayers } from '@open-pencil/scene-graph/connectors'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { connectorSublayers } from '@opencanvas/scene-graph/connectors'
 import {
   fitEnclosingGroups,
   fitBooleansAroundLayers,
   type GroupFitOptions
-} from '@open-pencil/scene-graph/group-bounds'
-import { bindingOverrideFields, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { styleDetachmentChanges } from '@open-pencil/scene-graph/shared-styles'
-import { claimSlotContent, slotScope } from '@open-pencil/scene-graph/slots'
-import { regionFillChanges } from '@open-pencil/scene-graph/vector-network'
+} from '@opencanvas/scene-graph/group-bounds'
+import { bindingOverrideFields, recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { styleDetachmentChanges } from '@opencanvas/scene-graph/shared-styles'
+import { claimSlotContent, slotScope } from '@opencanvas/scene-graph/slots'
+import { regionFillChanges } from '@opencanvas/scene-graph/vector-network'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import { bindGraph, graphOf } from '#core/figma-api/graph'

@@ -1,6 +1,6 @@
 //! The stretches of a text set otherwise than its layer, as Rune's spans and lines.
 
-use open_pencil_native_model::text::{Case, Decoration, Segment, Text};
+use opencanvas_native_model::text::{Case, Decoration, Segment, Text};
 use rune::{Span, SpanStyle, TextDecoration};
 
 use super::{Builder, paint::color};

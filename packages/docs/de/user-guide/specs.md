@@ -92,7 +92,7 @@ Tippe `/` und den Namen einer Variablen oder Sammlung, um eins von beiden einzuf
 ## Eine Spec teilen
 
 - **Markdown kopieren** im Abschnitt Spec oder **Kopieren/Einfügen als → Als Markdown kopieren** im Kontextmenü der Arbeitsfläche kopiert das Markdown der Spec.
-- Füge im Abschnitt **Export** einen Export hinzu und wähle **MD**, um sie als `.md`-Datei zu speichern, oder **Spec bundle**, um eine `.spec.json`-Datei zu speichern, die außerdem die Werte ihrer Tokens und Bilder ihrer Instanzen enthält; [`@open-pencil/comark`](https://www.npmjs.com/package/@open-pencil/comark) stellt sie auf einer Website dar, die mit VitePress, Nuxt Content oder Vue gebaut ist.
+- Füge im Abschnitt **Export** einen Export hinzu und wähle **MD**, um sie als `.md`-Datei zu speichern, oder **Spec bundle**, um eine `.spec.json`-Datei zu speichern, die außerdem die Werte ihrer Tokens und Bilder ihrer Instanzen enthält; [`@opencanvas/comark`](https://www.npmjs.com/package/@opencanvas/comark) stellt sie auf einer Website dar, die mit VitePress, Nuxt Content oder Vue gebaut ist.
 
 Aus einer Figma-Spec kopierte Blöcke werden auf der Arbeitsfläche als Spec aus ihrem Markdown eingefügt, und eine mit **Als Markdown kopieren** kopierte Spec wird in einer Figma-Spec als deren Blöcke eingefügt.
 

@@ -1,10 +1,6 @@
-import type { CharacterStyleOverride, SceneNode } from '@open-pencil/scene-graph'
-import {
-  estimatedLineStep,
-  styleRunPieces,
-  type StyleRunPiece
-} from '@open-pencil/scene-graph/text'
-import { containsRTLText, resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+import type { CharacterStyleOverride, SceneNode } from '@opencanvas/scene-graph'
+import { estimatedLineStep, styleRunPieces, type StyleRunPiece } from '@opencanvas/scene-graph/text'
+import { containsRTLText, resolveNodeTextDirection } from '@opencanvas/scene-graph/text/direction'
 
 import { svg, type SVGNode } from '#core/io/formats/svg/node'
 import { round } from '#core/io/formats/svg/paths'

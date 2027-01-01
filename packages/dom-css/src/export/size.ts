@@ -1,9 +1,9 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   enforcedAspectRatio,
   heldHugAxes,
   layoutSizingInParent
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 
 import type { DesignStyleDeclaration } from '../types'
 import type { FieldCSS } from './paint-style'

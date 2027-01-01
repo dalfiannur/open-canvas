@@ -42,8 +42,8 @@ export function bindDocument(document: object | undefined): void {
   current = document
 }
 
-// oxlint-disable-next-line @open-pencil/runtime/no-reflect-delete-global-this-outside-tests -- A preload: the global exists only while Vue loads.
+// oxlint-disable-next-line @opencanvas/runtime/no-reflect-delete-global-this-outside-tests -- A preload: the global exists only while Vue loads.
 Object.defineProperty(globalThis, 'document', { configurable: true, writable: true, value: stand })
 await import('vue')
-// oxlint-disable-next-line @open-pencil/runtime/no-reflect-delete-global-this-outside-tests -- See above.
+// oxlint-disable-next-line @opencanvas/runtime/no-reflect-delete-global-this-outside-tests -- See above.
 Reflect.deleteProperty(globalThis, 'document')

@@ -16,10 +16,10 @@
     "paths": {
       "#vue/*": ["./src/*", "./src/*.vue"],
       "#core/*": ["../core/src/*"],
-      "@open-pencil/vue": ["./src/index.ts"],
-      "@open-pencil/vue/*": ["./src/*"],
-      "@open-pencil/core": ["../core/src/index.ts"],
-      "@open-pencil/core/*": ["../core/src/*"]
+      "@opencanvas/vue": ["./src/index.ts"],
+      "@opencanvas/vue/*": ["./src/*"],
+      "@opencanvas/core": ["../core/src/index.ts"],
+      "@opencanvas/core/*": ["../core/src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.d.ts", "../core/src/global.d.ts"],

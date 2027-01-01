@@ -4,8 +4,8 @@ import {
   isFigJamTypeface,
   type FigJamTextSize,
   type FigJamTypeface
-} from '@open-pencil/scene-graph/figjam'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/scene-graph/figjam'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 /** FigJam's text sizes and typefaces as select options, shared by sticky notes and shapes. */
 export function useFigJamTextOptions() {

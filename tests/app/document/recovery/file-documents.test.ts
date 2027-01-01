@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
 
 import { createMemoryRecoveryStore } from '@/app/document/recovery/memory'
 import { resetRecoveryStoreForTests } from '@/app/document/recovery/store'

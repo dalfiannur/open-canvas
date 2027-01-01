@@ -1,31 +1,31 @@
 import { XMLSerializer, type Element as XMLElement } from '@xmldom/xmldom'
 import { compact, isEqual, omit } from 'es-toolkit'
 
-import type { DesignDocument, DesignElement } from '@open-pencil/dom-css'
-import { serializeNode } from '@open-pencil/dom-css/export'
+import type { DesignDocument, DesignElement } from '@opencanvas/dom-css'
+import { serializeNode } from '@opencanvas/dom-css/export'
 import {
   elementSVG,
   pictureRect,
   type BackgroundArtwork,
   type ElementSVG
-} from '@open-pencil/dom-css/scene-graph'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { colorToCSS, tryParseColor } from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
+} from '@opencanvas/dom-css/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { colorToCSS, tryParseColor } from '@opencanvas/scene-graph/color'
+import { BLACK } from '@opencanvas/scene-graph/constants'
 import {
   parseCSSColor,
   parseCSSURLReferences,
   parseFragmentReference
-} from '@open-pencil/scene-graph/css'
-import { fitEnclosingGroups } from '@open-pencil/scene-graph/group-bounds'
+} from '@opencanvas/scene-graph/css'
+import { fitEnclosingGroups } from '@opencanvas/scene-graph/group-bounds'
 import {
   ICON_NAME,
   iconLayerName,
   readIconTint,
   type IconPaint
-} from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/icons'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { absoluteRenderBounds } from '#core/geometry/render-bounds'
 import { drawIcon, parseIconName } from '#core/icons'

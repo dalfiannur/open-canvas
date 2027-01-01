@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@opencanvas/std/records'
 
 /**
  * Reading what a Lottie file says, as files of every Bodymovin version write it: a property is

@@ -1,14 +1,14 @@
 import { useTimeoutFn } from '@vueuse/core'
 import { computed, effectScope, ref, shallowRef, watch } from 'vue'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import { isFigPagePending } from '@open-pencil/core/io/formats/fig'
+import { resolveEditorProfile, type Editor } from '@opencanvas/core'
+import { isFigPagePending } from '@opencanvas/core/io/formats/fig'
 import {
   createLinter,
   type LintConfig,
   type LintFixRequest,
   type LintTarget
-} from '@open-pencil/core/lint'
+} from '@opencanvas/core/lint'
 
 import type { AppEditorState, AppSwitchPage } from '@/app/editor/session/types'
 import { appPreferences, type DesignCheckPreset } from '@/app/settings/preferences/store'

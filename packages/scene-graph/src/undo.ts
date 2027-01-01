@@ -1,4 +1,4 @@
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@opencanvas/std/random'
 
 /** Which state of a recorded change: as it found the document, or as it left it. */
 export type UndoSide = 'before' | 'after'

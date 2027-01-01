@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import type { Editor } from '@open-pencil/core'
-import * as fig from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { Editor } from '@opencanvas/core'
+import * as fig from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import * as importedDocument from '@/app/document/io/imported-document'
 import { createReloadActions } from '@/app/document/io/read'

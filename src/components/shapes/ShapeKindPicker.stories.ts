@@ -1,7 +1,7 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { ref } from 'vue'
 
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
+import type { ShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
 
 import { SHAPE_KIND_ICONS } from '@/components/icons/shapes'
 

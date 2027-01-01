@@ -1,4 +1,4 @@
-import type { JoinCollabRoom } from '@open-pencil/collab'
+import type { JoinCollabRoom } from '@opencanvas/collab'
 
 /**
  * A network that can be cut: while it is, what peers send waits, and once it is mended it arrives

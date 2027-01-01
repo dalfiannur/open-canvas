@@ -1,4 +1,4 @@
-import type { Canvas, CanvasKit, Paint } from '@open-pencil/canvaskit'
+import type { Canvas, CanvasKit, Paint } from '@opencanvas/canvaskit'
 
 import { appendOutlineCommand } from '#core/canvas/text/outlines/commands'
 import { keycapFrame } from '#core/text/keycap'

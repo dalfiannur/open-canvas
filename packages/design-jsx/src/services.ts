@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import type { IconOptions } from '@open-pencil/scene-graph/icons'
-import type { Color, Rect, Size } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import type { IconOptions } from '@opencanvas/scene-graph/icons'
+import type { Color, Rect, Size } from '@opencanvas/scene-graph/primitives'
 
 import type { RenderResult } from './render/roots'
 import type { RenderOptions } from './render/types'

@@ -20,7 +20,7 @@ export function openPresenterWindow(presentationId: string, title: string): void
   if (!IS_TAURI) {
     window.open(
       url,
-      `openpencil-presenter-${presentationId}`,
+      `opencanvas-presenter-${presentationId}`,
       `popup,width=${PRESENTER_WIDTH},height=${PRESENTER_HEIGHT}`
     )
     return

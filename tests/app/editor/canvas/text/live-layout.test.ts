@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { pressInCanvasText, typeInCanvasText } from '#tests/helpers/components/canvas-view'
 import { installLibraryDom, until } from '#tests/helpers/components/libraries'

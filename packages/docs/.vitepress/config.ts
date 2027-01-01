@@ -9,9 +9,9 @@ import ts from 'typescript'
 import { defineConfig } from 'vitepress'
 import llmstxt from 'vitepress-plugin-llms'
 
-import { ensureBrandAssets } from '@open-pencil/brand-tools'
-import { landingPosterFingerprint } from '@open-pencil/landing-posters-tools/fingerprint'
-import { appSourceConfig } from '@open-pencil/vite-config/app-source'
+import { ensureBrandAssets } from '@opencanvas/brand-tools'
+import { landingPosterFingerprint } from '@opencanvas/landing-posters-tools/fingerprint'
+import { appSourceConfig } from '@opencanvas/vite-config/app-source'
 
 import { landingPreloads } from './landing-head.ts'
 import { docsLocales } from './locales/docs.ts'
@@ -29,11 +29,11 @@ const packagesRoot = dirname(docsRoot)
 const repoRoot = dirname(packagesRoot)
 // The landing page mounts the app's own components, compiled from source.
 const appSource = appSourceConfig()
-const fastBuild = process.env.OPENPENCIL_DOCS_FAST_BUILD === '1'
+const fastBuild = process.env.OPENCANVAS_DOCS_FAST_BUILD === '1'
 // Production builds show stills of the landing's stages until they are live. The build names
 // the stills by this fingerprint, and `tools/generate/landing-posters` captures them afterwards.
 const posterFingerprint =
-  process.env.OPENPENCIL_LANDING_POSTERS === '1' ? await landingPosterFingerprint(repoRoot) : null
+  process.env.OPENCANVAS_LANDING_POSTERS === '1' ? await landingPosterFingerprint(repoRoot) : null
 
 const llmsPlugin = llmstxt({
   domain: BASE,
@@ -43,16 +43,16 @@ const llmsPlugin = llmstxt({
   generateLLMFriendlyDocsForEachPage: !fastBuild,
   injectLLMHint: false,
   customTemplateVariables: {
-    title: 'OpenPencil',
+    title: 'Open Canvas',
     description:
       'Open-source, AI-native design editor and toolkit. Opens Figma .fig files, provides a programmable scene graph, CLI, MCP server, and Vue SDK for custom editor shells.',
     details:
-      'Use this file as the compact map for agents. For complete Markdown content, fetch https://openpencil.dev/llms-full.txt.'
+      'Use this file as the compact map for agents. For complete Markdown content, fetch https://dalfiannur.github.io/open-canvas/llms-full.txt.'
   }
 })
 
 export default defineConfig({
-  title: 'OpenPencil',
+  title: 'Open Canvas',
   description:
     'Open-source, AI-native design editor. Figma alternative built from scratch with full .fig file compatibility.',
   cleanUrls: true,
@@ -104,14 +104,14 @@ export default defineConfig({
           compilerOptions: {
             baseUrl: repoRoot,
             paths: {
-              '@open-pencil/vue': ['packages/vue/src/index.ts'],
-              '@open-pencil/vue/*': ['packages/vue/src/*'],
+              '@opencanvas/vue': ['packages/vue/src/index.ts'],
+              '@opencanvas/vue/*': ['packages/vue/src/*'],
               '#vue/*': ['packages/vue/src/*'],
-              '@open-pencil/std/*': ['packages/std/src/*'],
-              '@open-pencil/theme': ['packages/theme/src/index.ts'],
-              '@open-pencil/theme/*': ['packages/theme/src/*'],
-              '@open-pencil/scene-graph': ['packages/scene-graph/src/index.ts'],
-              '@open-pencil/scene-graph/*': ['packages/scene-graph/src/*'],
+              '@opencanvas/std/*': ['packages/std/src/*'],
+              '@opencanvas/theme': ['packages/theme/src/index.ts'],
+              '@opencanvas/theme/*': ['packages/theme/src/*'],
+              '@opencanvas/scene-graph': ['packages/scene-graph/src/index.ts'],
+              '@opencanvas/scene-graph/*': ['packages/scene-graph/src/*'],
               '#scene-graph/*': ['packages/scene-graph/src/*']
             }
           }

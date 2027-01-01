@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   FIGJAM_TYPEFACES,
   figJamTextSizeFields,
@@ -7,9 +7,9 @@ import {
   figJamTypefaceFaceFields,
   type FigJamTextSize,
   type FigJamTypeface
-} from '@open-pencil/scene-graph/figjam'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
-import { generatedFrameText } from '@open-pencil/scene-graph/generated'
+} from '@opencanvas/scene-graph/figjam'
+import { faceLoadKey } from '@opencanvas/scene-graph/font-style'
+import { generatedFrameText } from '@opencanvas/scene-graph/generated'
 
 import { recordSubtreeEdit } from '#core/editor/components/slots/history'
 import type { NodeActions } from '#core/editor/nodes/actions'

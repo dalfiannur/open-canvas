@@ -85,7 +85,7 @@ await github(
   ARTIFACT_TRANSFER_TIMEOUT_MS
 )
 
-const downloaded = await mkdtemp(join(tmpdir(), 'open-pencil-chromium-verify-'))
+const downloaded = await mkdtemp(join(tmpdir(), 'opencanvas-chromium-verify-'))
 
 try {
   await github(
@@ -114,4 +114,4 @@ try {
   await rm(downloaded, { recursive: true, force: true })
 }
 
-console.log(`Added OpenPencil Chromium ${version} to ${tag} with ${names.length} files`)
+console.log(`Added Open Canvas Chromium ${version} to ${tag} with ${names.length} files`)

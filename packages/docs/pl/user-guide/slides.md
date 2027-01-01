@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Slajdy
-description: Twórz prezentacje w OpenPencil, układaj slajdy, dodawaj notatki prelegenta i animacje, prezentuj, a także otwieraj i eksportuj pliki Figma Slides.
+description: Twórz prezentacje w Open Canvas, układaj slajdy, dodawaj notatki prelegenta i animacje, prezentuj, a także otwieraj i eksportuj pliki Figma Slides.
 ---
 
 # Slajdy
 
-Prezentacja to dokument złożony ze slajdów, zbudowanych z tych samych warstw, komponentów, zmiennych i bibliotek co twoje projekty. OpenPencil otwiera i zapisuje pliki Figma Slides (`.deck`) oraz eksportuje prezentacje do PDF i PowerPointa.
+Prezentacja to dokument złożony ze slajdów, zbudowanych z tych samych warstw, komponentów, zmiennych i bibliotek co twoje projekty. Open Canvas otwiera i zapisuje pliki Figma Slides (`.deck`) oraz eksportuje prezentacje do PDF i PowerPointa.
 
 <GuideImage name="slides/grid" alt="Prezentacja w widoku siatki: taśma slajdów po lewej pokazuje pięć slajdów w dwóch sekcjach, a płótno wyświetla je w wierszach" />
 

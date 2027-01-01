@@ -16,8 +16,8 @@ export function mcpServerSetupPrompt(failure: MCPFailure): string {
     Please do this for me:
 
     1. Install the version that matches my app: \`${MCP_INSTALL_COMMAND}\`. If Node.js or npm is missing, tell me how to install it. If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example \`npm config set prefix ~/.npm-global\` and add \`~/.npm-global/bin\` to my PATH) and install again; use sudo only if I agree.
-    2. Confirm that \`openpencil-mcp-http --version\` prints ${APP_VERSION}. If the command is not found, check that the global npm folder is on my PATH and tell me how to add it.
-    3. Stop the old server if it is still running, and start \`openpencil-mcp-http\`.
+    2. Confirm that \`opencanvas-mcp-http --version\` prints ${APP_VERSION}. If the command is not found, check that the global npm folder is on my PATH and tell me how to add it.
+    3. Stop the old server if it is still running, and start \`opencanvas-mcp-http\`.
 
     Then tell me what you did. I will press "Restart MCP server" in Open Canvas's Settings → MCP afterwards.
   `

@@ -1,7 +1,7 @@
 //! A document's variables, following `packages/scene-graph/src/variables/` and the types in
 //! `packages/scene-graph/src/types.ts`. A collection has modes, the first its default; a variable
 //! has one value per mode: a literal, an alias of another variable, a color composed from a color
-//! and an opacity, a formula, or an expression OpenPencil cannot evaluate, kept as unsupported.
+//! and an opacity, a formula, or an expression Open Canvas cannot evaluate, kept as unsupported.
 
 pub mod formula;
 mod import;
@@ -196,7 +196,7 @@ pub enum Value {
         ty: FormulaType,
         node: FormulaNode,
     },
-    /// An expression OpenPencil cannot evaluate, which resolves to nothing. `references` holds
+    /// An expression Open Canvas cannot evaluate, which resolves to nothing. `references` holds
     /// the variable each alias in it names, in the order the format walks them, or `None` where
     /// the document lacks it; `modes` the mode of each mode key, in the same order.
     Unsupported {

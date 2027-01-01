@@ -6,9 +6,9 @@ import {
   readSpecMarkdown,
   redrawSpecTokens,
   renderSpecMarkdown
-} from '@open-pencil/core/specs'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { withDesignSystem } from '@open-pencil/scene-graph/specs'
+} from '@opencanvas/core/specs'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { withDesignSystem } from '@opencanvas/scene-graph/specs'
 
 const MARKDOWN = 'Ink is {colors.primary}, accent {colors.Brand.Accent}, missing {colors.none}.\n'
 

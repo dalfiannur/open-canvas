@@ -5,8 +5,8 @@ import {
   type Editor,
   type PenPressEvent,
   type PenReleaseEvent
-} from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 let editor: Editor
 

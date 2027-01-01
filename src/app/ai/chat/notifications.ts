@@ -2,8 +2,8 @@ import type { UIMessage } from 'ai'
 import type { Node } from 'comark'
 import { partition } from 'es-toolkit'
 
-import { isMarkdownBlock, isMarkdownElement, markdownChildren } from '@open-pencil/core/text'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { isMarkdownBlock, isMarkdownElement, markdownChildren } from '@opencanvas/core/text'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { showChatPanel } from '@/app/ai/chat/panel'
 import type { EditorStore } from '@/app/editor/session'

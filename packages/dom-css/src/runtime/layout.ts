@@ -1,9 +1,9 @@
 import { sum } from 'es-toolkit'
 
-import { dimension, parseCSSNumber } from '@open-pencil/scene-graph/css'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+import { dimension, parseCSSNumber } from '@opencanvas/scene-graph/css'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { collapsibleEdges } from '../import/text/elements'
 import type { DesignElement, DesignLayout } from '../types'
@@ -105,7 +105,7 @@ interface LineMeasure {
  */
 function lineMeasure(host: Element, view: DocumentView): LineMeasure {
   const document = host.ownerDocument
-  const probe = document.createElement('openpencil-line-probe')
+  const probe = document.createElement('opencanvas-line-probe')
   probe.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;visibility:hidden'
   const root = probe.attachShadow({ mode: 'open' })
   host.append(probe)

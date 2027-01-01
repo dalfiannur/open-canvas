@@ -1,7 +1,7 @@
 import RBush from 'rbush'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { appendAll, maxOf, minOf } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { appendAll, maxOf, minOf } from '@opencanvas/std/arrays'
 
 import { backdropReach, type RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 

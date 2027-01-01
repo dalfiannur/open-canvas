@@ -1,5 +1,5 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { withBehaviour, type Behaviour } from '@open-pencil/scene-graph/behaviours'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { withBehaviour, type Behaviour } from '@opencanvas/scene-graph/behaviours'
 
 /** A visible, opaque solid fill in unit RGB. */
 export const solid = (r: number, g: number, b: number) => [

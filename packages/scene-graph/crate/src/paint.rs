@@ -6,7 +6,7 @@
 //! takes are applied afterwards, by `bindings`. The reader's hook for resolving one while
 //! converting (`setVariableColorResolver`) is set only by its tests, so the crate leaves it out.
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     AssetRef, Color, ColorStop, Effect, EffectType, Matrix, Paint, PaintFilterMessage, Vector,
 };
 use serde::Serialize;

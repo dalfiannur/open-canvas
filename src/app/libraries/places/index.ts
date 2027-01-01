@@ -1,5 +1,5 @@
-import type { LibraryCatalog, LibrarySummary } from '@open-pencil/core/library'
-import type { LibraryLocation } from '@open-pencil/scene-graph'
+import type { LibraryCatalog, LibrarySummary } from '@opencanvas/core/library'
+import type { LibraryLocation } from '@opencanvas/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 

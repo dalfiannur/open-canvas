@@ -1,9 +1,9 @@
 import { uniqBy } from 'es-toolkit/array'
 
-import type { CharacterStyleOverride, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { rangeFontStyle } from '@open-pencil/scene-graph/shared-styles'
-import { textLanguageAt, textListItems } from '@open-pencil/scene-graph/text'
+import type { CharacterStyleOverride, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { faceStyleKey } from '@opencanvas/scene-graph/font-style'
+import { rangeFontStyle } from '@opencanvas/scene-graph/shared-styles'
+import { textLanguageAt, textListItems } from '@opencanvas/scene-graph/text'
 
 import { DEFAULT_FONT_FAMILY } from '#core/constants'
 import { shownCharacters } from '#core/text/case'

@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { importMermaid } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { minOf } from '@open-pencil/std/arrays'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { importMermaid } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { minOf } from '@opencanvas/std/arrays'
 
 const importedSchema = v.object({
   ids: v.array(v.string()),

@@ -11,8 +11,8 @@
     "types": ["bun"],
     "paths": {
       "#scene-graph/*": ["./src/*"],
-      "@open-pencil/scene-graph": ["./src/index.ts"],
-      "@open-pencil/scene-graph/*": ["./src/*"]
+      "@opencanvas/scene-graph": ["./src/index.ts"],
+      "@opencanvas/scene-graph/*": ["./src/*"]
     }
   },
   "include": ["src"]

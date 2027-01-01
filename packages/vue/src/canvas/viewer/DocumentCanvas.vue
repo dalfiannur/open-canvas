@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onUnmounted, shallowRef, watch } from 'vue'
 
-import { anySignal } from '@open-pencil/std/timing'
+import { anySignal } from '@opencanvas/std/timing'
 
 import CanvasRoot from '#vue/canvas/CanvasRoot.vue'
 import CanvasSurface from '#vue/canvas/CanvasSurface.vue'
@@ -14,7 +14,7 @@ import { showDocument } from './show'
 /**
  * A document shown read-only on a live canvas, framed on one of its layers: for a page of
  * documentation or a design review that shows a design as it is, which its visitor can pan and
- * zoom. The host serves the engine's files, as `openPencil()` from `@open-pencil/core/node/vite`
+ * zoom. The host serves the engine's files, as `openCanvas()` from `@opencanvas/core/node/vite`
  * does.
  */
 const {

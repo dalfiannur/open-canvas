@@ -44,11 +44,11 @@ export const noHandRolledDataURLRule = defineRule({
     type: 'suggestion',
     docs: {
       description:
-        'Disallow building data URLs from encoded bytes or markup and matching their prefix; use the @open-pencil/scene-graph/images helpers.'
+        'Disallow building data URLs from encoded bytes or markup and matching their prefix; use the @opencanvas/scene-graph/images helpers.'
     },
     messages: {
       handRolled:
-        'Use imageDataURL or svgDataURL to build a data URL and parseDataURL to read one (@open-pencil/scene-graph/images).'
+        'Use imageDataURL or svgDataURL to build a data URL and parseDataURL to read one (@opencanvas/scene-graph/images).'
     }
   },
   createOnce(context) {

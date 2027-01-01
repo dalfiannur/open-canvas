@@ -1,11 +1,11 @@
-import type { ComponentPropertyDefinition, SceneNode } from '@open-pencil/scene-graph'
-import { propertyOwner } from '@open-pencil/scene-graph/components'
+import type { ComponentPropertyDefinition, SceneNode } from '@opencanvas/scene-graph'
+import { propertyOwner } from '@opencanvas/scene-graph/components'
 import {
   canCreateSlot,
   slotOwner,
   slotPropertyId,
   type SlotPropertyPatch
-} from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/slots'
 
 import { useEditor } from '#vue/editor/context'
 import { useLocale } from '#vue/i18n/use'

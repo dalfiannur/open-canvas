@@ -1,14 +1,14 @@
 import { inflateSync } from 'fflate'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 import {
   ByteBuffer,
   compileSchema,
   decodeBinarySchema,
   type CompiledDefinition,
   type RuntimeCodec
-} from '@open-pencil/kiwi/schema-runtime'
+} from '@opencanvas/kiwi/schema-runtime'
 
 import { readFigArchiveParts } from '../archive'
 import { guidKey, type RecordEntry } from './entry'

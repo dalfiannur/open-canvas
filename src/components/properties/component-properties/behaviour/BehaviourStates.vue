@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { InteractionState } from '@open-pencil/scene-graph/behaviours'
-import type { BehaviourStatesControl } from '@open-pencil/vue/controls/behaviour'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { InteractionState } from '@opencanvas/scene-graph/behaviours'
+import type { BehaviourStatesControl } from '@opencanvas/vue/controls/behaviour'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import AppPickerField from '@/components/ui/select/AppPickerField.vue'

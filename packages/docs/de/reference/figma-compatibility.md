@@ -1,6 +1,6 @@
 # Figma-Kompatibilität
 
-Vergleich der Funktionen von Figma Design mit dem aktuellen Stand von OpenPencil.
+Vergleich der Funktionen von Figma Design mit dem aktuellen Stand von Open Canvas.
 
 ::: tip Status
 ✅ Unterstützt — funktioniert vollständig · 🟡 Teilweise — Grundfunktion vorhanden, einzelne Teile fehlen · 🔲 Nicht umgesetzt

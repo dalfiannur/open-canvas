@@ -16,7 +16,7 @@ export function effectDriver(page: () => Page) {
       const themeModule = await pageModule<typeof ThemeModule>(page(), '/src/app/shell/theme.ts')
       id = await themeModule.evaluate(async (module) => {
         module.useAppTheme().setTheme('light')
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const rectangle = store.createShape('RECTANGLE', 100, 100, 180, 120)
         store.updateNode(rectangle, {
@@ -39,7 +39,7 @@ export function effectDriver(page: () => Page) {
     effect() {
       if (!id) throw new Error('Build the scene first')
       return page().evaluate(
-        (nodeId) => window.openPencil?.getStore?.().graph.getNode(nodeId)?.effects[0],
+        (nodeId) => window.openCanvas?.getStore?.().graph.getNode(nodeId)?.effects[0],
         id
       )
     }

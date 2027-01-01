@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, mock } from 'bun:test'
 import * as vueuseModule from '@vueuse/core'
 import { onMounted, shallowRef } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
@@ -87,10 +87,10 @@ function useElementSize(target: Parameters<typeof vueuse.useElementSize>[0]) {
  * function puts VueUse back, for `afterAll`.
  */
 export function sizeTokensPanel(): () => void {
-  // oxlint-disable-next-line @open-pencil/runtime/no-module-mocking -- Reports the tokens panel's width where VueUse has no window to observe it in; the returned function puts VueUse back.
+  // oxlint-disable-next-line @opencanvas/runtime/no-module-mocking -- Reports the tokens panel's width where VueUse has no window to observe it in; the returned function puts VueUse back.
   void mock.module('@vueuse/core', () => ({ ...vueuse, useElementSize }))
   return () => {
-    // oxlint-disable-next-line @open-pencil/runtime/no-module-mocking -- Undoes `sizeTokensPanel`.
+    // oxlint-disable-next-line @opencanvas/runtime/no-module-mocking -- Undoes `sizeTokensPanel`.
     void mock.module('@vueuse/core', () => vueuse)
   }
 }

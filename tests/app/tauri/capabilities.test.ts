@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 import * as v from 'valibot'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import {
   canRunHostProcesses,
@@ -15,7 +15,7 @@ import { clearTauriMocks, mockTauriIPC } from '#tests/helpers/tauri/mocks'
 
 afterEach(async () => {
   if ('window' in globalThis) {
-    Reflect.deleteProperty(globalThis.window, '__OPENPENCIL_DESKTOP_CAPABILITIES__')
+    Reflect.deleteProperty(globalThis.window, '__OPENCANVAS_DESKTOP_CAPABILITIES__')
   }
   await clearTauriMocks()
 })
@@ -61,7 +61,7 @@ describe('readDesktopCapabilities', () => {
 describe('desktop capabilities on window', () => {
   test('are read from the global the shell defines', async () => {
     await mockTauriIPC(() => null)
-    Object.defineProperty(window, '__OPENPENCIL_DESKTOP_CAPABILITIES__', {
+    Object.defineProperty(window, '__OPENCANVAS_DESKTOP_CAPABILITIES__', {
       value: Object.freeze({ selfUpdate: false, hostProcesses: true }),
       configurable: true
     })

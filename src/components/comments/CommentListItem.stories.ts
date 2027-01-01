@@ -1,4 +1,4 @@
-import type { CommentThread } from '@open-pencil/scene-graph'
+import type { CommentThread } from '@opencanvas/scene-graph'
 
 import preview from '#storybook/preview'
 

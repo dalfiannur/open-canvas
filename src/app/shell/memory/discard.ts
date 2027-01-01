@@ -11,7 +11,7 @@ import { IS_BROWSER } from '@/constants'
  */
 const frozenSession = IS_BROWSER
   ? // Written at once: a frozen page runs no later task, so a deferred write would never land.
-    useSessionStorage<string | null>('open-pencil:frozen-session', null, { flush: 'sync' })
+    useSessionStorage<string | null>('opencanvas:frozen-session', null, { flush: 'sync' })
   : ref<string | null>(null)
 
 /** The page froze in the back: if the browser discards it, the next load reopens its work. */

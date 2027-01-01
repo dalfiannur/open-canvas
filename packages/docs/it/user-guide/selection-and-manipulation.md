@@ -79,7 +79,7 @@ Il testo copiato da una pagina web viene incollato come un unico livello di test
 
 2. Fai clic sulla tela fuori da qualsiasi testo che stai modificando e premi <Keys mac="⌘ V" other="Ctrl V" />.
 
-OpenPencil trasforma i riquadri e le frecce in livelli modificabili, non in un’immagine piatta. Funziona con i diagrammi di flusso Mermaid, non con gli altri tipi di diagrammi Mermaid come i diagrammi di sequenza.
+Open Canvas trasforma i riquadri e le frecce in livelli modificabili, non in un’immagine piatta. Funziona con i diagrammi di flusso Mermaid, non con gli altri tipi di diagrammi Mermaid come i diagrammi di sequenza.
 
 ## Copiare l’aspetto di un livello
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 import { FigmaAPI } from '#core/figma-api'
 

@@ -1,11 +1,11 @@
 import { tryOnScopeDispose } from '@vueuse/core'
 import { computed, getCurrentInstance, onDeactivated, ref, watch } from 'vue'
 
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { MIN_RESCALE, scaleRoots, snapshotScale } from '@open-pencil/scene-graph/scaling'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { MIN_RESCALE, scaleRoots, snapshotScale } from '@opencanvas/scene-graph/scaling'
 
 import { useEditor } from '#vue/editor/context'
 import { useSelectedNodeState } from '#vue/editor/selection-state/nodes'

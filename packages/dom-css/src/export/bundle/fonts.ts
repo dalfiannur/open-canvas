@@ -1,7 +1,7 @@
 import type { DesignDocument, DesignNode } from '#dom-css/types'
 import type { CSSFontFaceRule } from '@acemir/cssom'
 
-import { normalizeFontFamily } from '@open-pencil/scene-graph/font-style'
+import { normalizeFontFamily } from '@opencanvas/scene-graph/font-style'
 
 /** A font face the exported text uses. */
 export interface WebFontFaceRequest {

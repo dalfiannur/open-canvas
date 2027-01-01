@@ -1,8 +1,8 @@
-import { createDocumentGraph } from '@open-pencil/core'
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { prepareGraphFonts } from '@open-pencil/core/text'
+import { createDocumentGraph } from '@opencanvas/core'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { prepareGraphFonts } from '@opencanvas/core/text'
 
 import { withMeasuredText, withMeasuringRenderer } from '../build'
 import { BOARD_SECTION } from './names'

@@ -6,7 +6,7 @@ description: Dokumente und Webseiten öffnen, Dateien platzieren und deine Arbei
 
 # Öffnen und speichern
 
-OpenPencil öffnet und speichert `.fig`-Dateien, dasselbe Format, das Figma verwendet. Außerdem öffnet es Webseiten, `.pen`-Dateien von pen.dev und Sketch-Dateien.
+Open Canvas öffnet und speichert `.fig`-Dateien, dasselbe Format, das Figma verwendet. Außerdem öffnet es Webseiten, `.pen`-Dateien von pen.dev und Sketch-Dateien.
 
 ## Ein Dokument öffnen
 
@@ -62,6 +62,6 @@ Kleinere Dateien brauchen länger zum Speichern. **Schnell** speichert so wie Fi
 
 ## Ungespeicherte Arbeit wiederherstellen
 
-OpenPencil bewahrt eine Kopie von Dokumenten auf, die du nie in eine Datei gespeichert hast, auch nachdem du ihre Tabs geschlossen hast. Die **Startseite** listet sie unter **Ungespeicherte Arbeit** auf: Öffne eine, um daran weiterzuarbeiten, oder wähle **Verwerfen**, um die Kopie zu löschen.
+Open Canvas bewahrt eine Kopie von Dokumenten auf, die du nie in eine Datei gespeichert hast, auch nachdem du ihre Tabs geschlossen hast. Die **Startseite** listet sie unter **Ungespeicherte Arbeit** auf: Öffne eine, um daran weiterzuarbeiten, oder wähle **Verwerfen**, um die Kopie zu löschen.
 
 Die Kopien bleiben auf diesem Computer, in diesem Browser oder dieser App, und ersetzen das Speichern nicht. Wenn du sie nicht mehr aufbewahren willst, schalte unter **Einstellungen → Allgemein → Wiederherstellung** die Option **Ungespeicherte Arbeit automatisch sichern** aus.

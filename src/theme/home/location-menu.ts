@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /**
  * The home tab's location picker in a narrow window, in place of the sidebar, as the title of the

@@ -3,9 +3,9 @@ import { afterEach, describe, expect, jest, test } from 'bun:test'
 import { until } from '@vueuse/core'
 import { nextTick } from 'vue'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred, type Deferred } from '@opencanvas/std/async'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { FileChangedOnDiskError } from '@/app/document/io/source/modified'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { isFetchingRoom, type PendingRoomStatus } from '@open-pencil/collab'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { isFetchingRoom, type PendingRoomStatus } from '@opencanvas/collab'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppCopyButton from '@/components/ui/button/AppCopyButton.vue'

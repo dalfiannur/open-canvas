@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { LayoutNode } from '@open-pencil/taffy'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { LayoutNode } from '@opencanvas/taffy'
 
 import { asFlatLeaf } from './axis-sizing'
 import { derivedGrowingLeafFitsParent } from './fills-parent'

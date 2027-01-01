@@ -2,8 +2,8 @@ import { describe, expect, mock, test } from 'bun:test'
 
 import { asCanvas } from '#core-tests/canvas/helpers'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
 
 import { renderShapeUncached } from '#core/canvas/scene'
 

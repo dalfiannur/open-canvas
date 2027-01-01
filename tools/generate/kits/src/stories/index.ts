@@ -1,6 +1,6 @@
 /**
  * A kit drawn from Storybook stories, in any renderer: each story that declares
- * `parameters.openpencil` is a set, its variants every combination of the options its `argTypes`
+ * `parameters.opencanvas` is a set, its variants every combination of the options its `argTypes`
  * give the args it names, drawn by the story's own render with the story's args, as Storybook
  * composes them, for CSF 4 stories and plain CSF 3 ones alike. A renderer draws a `StoryDrawing`
  * its own way; everything else is shared.
@@ -174,7 +174,7 @@ function moduleStories(exports: Readonly<Record<string, unknown>>): ParsedStory[
 }
 
 function storySet(story: ParsedStory): StorySet[] {
-  const declared = story.composed.parameters.openpencil
+  const declared = story.composed.parameters.opencanvas
   if (declared === undefined) return []
   const spec = v.parse(kitStorySchema, declared)
   const { annotations } = story
@@ -197,7 +197,7 @@ function storySet(story: ParsedStory): StorySet[] {
 
 /**
  * The kit's pages from its story modules, a page per module in their order, with a set per story
- * that declares `parameters.openpencil`, described by the meta's component description.
+ * that declares `parameters.opencanvas`, described by the meta's component description.
  */
 export function storyPages(modules: KitModules): StoryPage[] {
   return Object.entries(modules).flatMap(([module, exports]) => {

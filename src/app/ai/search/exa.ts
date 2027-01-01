@@ -5,7 +5,7 @@ import {
   type StockPhotoKeyCheck,
   type WebSearchProvider,
   type WebSearchResult
-} from '@open-pencil/core/tools'
+} from '@opencanvas/core/tools'
 
 import { tauriFetch } from '@/app/tauri/http'
 

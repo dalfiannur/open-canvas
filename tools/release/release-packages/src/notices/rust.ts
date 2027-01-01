@@ -32,7 +32,7 @@ function tomlStrings(values: readonly string[]): string {
  * artifact's targets compile, without those only its build runs.
  */
 export async function rustNotices(root: string, artifact: NoticedArtifact): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'open-pencil-notices-'))
+  const directory = await mkdtemp(join(tmpdir(), 'opencanvas-notices-'))
   try {
     const config = join(directory, 'about.toml')
     await writeFile(

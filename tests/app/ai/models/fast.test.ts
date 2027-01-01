@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
 import type { LanguageModel } from 'ai'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import type { ContextLimits } from '@/app/ai/chat/compaction/limits'
 import { summaryWriter } from '@/app/ai/chat/compaction/model'

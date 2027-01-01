@@ -1,8 +1,8 @@
 //! The menus and what their items do: the main menu behind the logo, and the drop-downs of the
 //! toolbar, the file's name, and the zoom.
 
-use open_pencil_native_model::styles::StyleSlot;
-use open_pencil_native_model::{
+use opencanvas_native_model::styles::StyleSlot;
+use opencanvas_native_model::{
     align::{Arrangement, Edge},
     autolayout::{Mode, mode_of},
     boolean::BooleanOp,

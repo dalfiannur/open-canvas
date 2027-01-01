@@ -1,6 +1,6 @@
 import { computed, shallowRef, toRaw } from 'vue'
 
-import type { Campaign, CampaignContent, CampaignPlacement } from '@open-pencil/feedback/contract'
+import type { Campaign, CampaignContent, CampaignPlacement } from '@opencanvas/feedback/contract'
 
 import { appPreferences, updateCampaignPreferences } from '@/app/settings/preferences/store'
 import { openExternalLink } from '@/app/shell/ui'

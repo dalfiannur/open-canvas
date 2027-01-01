@@ -21,8 +21,7 @@ const noLocalJsonObjectAliases = {
         if (!isRecordStringUnknownType(node.typeAnnotation)) return
         context.report({
           node,
-          message:
-            'Import JSONObject from @open-pencil/std/json instead of declaring a local alias.'
+          message: 'Import JSONObject from @opencanvas/std/json instead of declaring a local alias.'
         })
       }
     }
@@ -88,7 +87,7 @@ const noInlineNamedTypes = {
         if (namedType) {
           context.report({
             node,
-            message: `Use '${namedType}' instead of inline type literal. Import from '@open-pencil/core'.`
+            message: `Use '${namedType}' instead of inline type literal. Import from '@opencanvas/core'.`
           })
         }
       }

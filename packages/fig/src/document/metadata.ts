@@ -1,6 +1,6 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { OPEN_CANVAS_PLUGIN_DATA } from '@opencanvas/scene-graph/plugin-data'
 
 import { readNodeChangePluginData } from '../node-change/plugin-data'
 
@@ -20,6 +20,6 @@ export function applyDocumentMetadata(graph: SceneGraph, document: NodeChange | 
     strokeWeight: document.strokeWeight
   }
   graph.documentColorSpace = document.documentColorProfile === 'DISPLAY_P3' ? 'display-p3' : 'srgb'
-  const bindings = readNodeChangePluginData(document, OPEN_PENCIL_PLUGIN_DATA.enabledLibraries)
+  const bindings = readNodeChangePluginData(document, OPEN_CANVAS_PLUGIN_DATA.enabledLibraries)
   for (const binding of bindings ?? []) graph.enabledLibraries.set(binding.libraryId, binding)
 }

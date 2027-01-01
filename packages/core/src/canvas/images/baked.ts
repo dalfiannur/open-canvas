@@ -1,5 +1,5 @@
-import type { ColorSpace, Image, ImageInfo } from '@open-pencil/canvaskit'
-import type { ImageFilters } from '@open-pencil/scene-graph'
+import type { ColorSpace, Image, ImageInfo } from '@opencanvas/canvaskit'
+import type { ImageFilters } from '@opencanvas/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 

@@ -12,7 +12,7 @@ export const ALLOWED_ORIGINS = [
   'http://localhost:1420'
 ]
 
-export const allowOpenPencilOrigins = cors({
+export const allowOpenCanvasOrigins = cors({
   origin: ALLOWED_ORIGINS,
   allowMethods: ['POST', 'PUT'],
   // `Authorization` carries a report's upload token.

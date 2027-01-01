@@ -1,7 +1,7 @@
 //! Hiding paints and effects, a stroke's position, clipping, pages, framing a selection, and
 //! the hand tool.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::StrokeSide,
     history::{PaintList, effect_entries},
     paint::Rgba,

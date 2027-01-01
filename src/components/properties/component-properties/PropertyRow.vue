@@ -2,13 +2,13 @@
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 
-import type { ComponentPropertyType } from '@open-pencil/scene-graph'
+import type { ComponentPropertyType } from '@opencanvas/scene-graph'
 import type {
   ComponentBinding,
   ComponentBindingGroup
-} from '@open-pencil/vue/controls/component-props'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+} from '@opencanvas/vue/controls/component-props'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import { useInlineSide } from '@/components/ui/direction/inline-side'

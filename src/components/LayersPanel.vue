@@ -3,9 +3,9 @@ import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, ref } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { resolveEditorProfile } from '@opencanvas/core'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { vTestId } from '@opencanvas/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import AppMenu from '@/components/shell/AppMenu.vue'

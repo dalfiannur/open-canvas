@@ -1,6 +1,6 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 /** A fill that shows, so a shape takes clicks and hover as a drawn one does in Figma. */
 export const SOLID_FILL = {

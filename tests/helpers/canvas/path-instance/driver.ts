@@ -15,7 +15,7 @@ export function pathInstanceDriver(page: () => Page) {
       const scene = await scenes.build('createPathInstance')
       const copy = await page().evaluate(
         ({ mainId, copyId, thickStrokes, text }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           store.updateNodeWithUndo(copyId, { strokes: thickStrokes, strokeWeight: 4 })
           store.updateNodeWithUndo(mainId, { text })

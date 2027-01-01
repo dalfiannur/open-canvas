@@ -8,25 +8,25 @@ import type {
   DrawIOPage,
   DrawIOPoint,
   DrawIOStyle
-} from '@open-pencil/drawio'
-import type { ConnectorEndpoint, SceneGraph, SceneNode, StrokeCap } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
+} from '@opencanvas/drawio'
+import type { ConnectorEndpoint, SceneGraph, SceneNode, StrokeCap } from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
 import {
   connectorRoute,
   connectorRouteEnds,
   connectorSublayers,
   curveMidpoint
-} from '@open-pencil/scene-graph/connectors'
-import { getParentWorldMatrix, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
+} from '@opencanvas/scene-graph/connectors'
+import { getParentWorldMatrix, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
 import {
   isGeneratedFrame,
   shapeWithTextLabel,
   stickySublayers
-} from '@open-pencil/scene-graph/generated'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { styleRunPieces } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/generated'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { isDrawnPaint } from '@opencanvas/scene-graph/paints'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { styleRunPieces } from '@opencanvas/scene-graph/text'
 
 import { computeContentBounds } from '#core/io/formats/raster'
 import { renderNodesToSVG, type ExportEffectWarning } from '#core/io/formats/svg'

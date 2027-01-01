@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { defineComponent, h } from 'vue'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
 
 import AppActionRow from '@/components/ui/list/AppActionRow.vue'
 import FillSwatchTrigger from '@/components/ui/paint/FillSwatchTrigger.vue'

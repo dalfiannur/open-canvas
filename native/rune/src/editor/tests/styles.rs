@@ -2,7 +2,7 @@
 
 use std::fs;
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::Document,
     history::effect_entries,
     paint::{Effect, Fill, Rgba},

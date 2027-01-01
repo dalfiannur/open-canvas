@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { SceneGraph, type SceneNode, type Stroke } from '@open-pencil/scene-graph'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { SceneGraph, type SceneNode, type Stroke } from '@opencanvas/scene-graph'
 
 // Sizes measured in Figma: a hugging vertical auto layout frame with 10 px padding around one
 // 50×50 layer, its strokes included in layout or not.

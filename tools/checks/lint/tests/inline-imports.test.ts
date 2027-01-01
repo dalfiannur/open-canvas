@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-describe('@open-pencil/imports/no-inline-tauri', () => {
-  const rule = '@open-pencil/imports/no-inline-tauri'
+describe('@opencanvas/imports/no-inline-tauri', () => {
+  const rule = '@opencanvas/imports/no-inline-tauri'
   const rules = { [rule]: 'error' }
 
   test('rejects an inline Tauri import in app code, and allows it only in the support gate files', async () => {
@@ -37,7 +37,7 @@ describe('@open-pencil/imports/no-inline-tauri', () => {
 
 describe('import boundary rules', () => {
   test('see inline imports as well as static ones', async () => {
-    const rule = '@open-pencil/imports/no-core-framework'
+    const rule = '@opencanvas/imports/no-core-framework'
     const diagnostics = ruleDiagnostics(
       await lintFiles(
         {

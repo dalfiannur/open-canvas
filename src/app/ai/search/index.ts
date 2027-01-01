@@ -1,5 +1,5 @@
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { setWebSearchProvider, type WebSearchProvider } from '@open-pencil/core/tools'
+import { IS_TAURI } from '@opencanvas/core/constants'
+import { setWebSearchProvider, type WebSearchProvider } from '@opencanvas/core/tools'
 
 import { resolveExaKey } from '@/app/settings/credentials/media'
 

@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { figmaSchema as figSchema } from '@open-pencil/kiwi/fig'
+import { figmaSchema as figSchema } from '@opencanvas/kiwi/fig'
 import {
   decodeBinarySchema,
   encodeBinarySchema,
   expectEnumValue,
   expectFieldNumber,
   validateSchema
-} from '@open-pencil/kiwi/schema-runtime'
+} from '@opencanvas/kiwi/schema-runtime'
 
 import { ByteBuffer, compileSchema, parseSchema, prettyPrintSchema } from '../src/schema-runtime'
 import type { RuntimeMessage } from '../src/schema-runtime/interpreter'
@@ -128,11 +128,11 @@ describe('Kiwi schema runtime', () => {
     const encodeItem = codec.encodeItem as (value: RuntimeMessage) => Uint8Array
     const decodeItem = codec.decodeItem as (value: Uint8Array) => RuntimeMessage
 
-    const encoded = encodeItem({ id: 42, name: 'OpenPencil', kind: 'CARD', tags: ['kiwi'] })
+    const encoded = encodeItem({ id: 42, name: 'Open Canvas', kind: 'CARD', tags: ['kiwi'] })
     expect(encoded.length).toBeGreaterThan(0)
     expect(decodeItem(encoded)).toEqual({
       id: 42,
-      name: 'OpenPencil',
+      name: 'Open Canvas',
       kind: 'CARD',
       tags: ['kiwi']
     })

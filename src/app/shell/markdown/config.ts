@@ -5,7 +5,7 @@ import security from '@comark/vue/plugins/security'
 import taskList from '@comark/vue/plugins/task-list'
 import { autoCloseMarkdown, createSerializedMarkdownParser, type ComarkPlugin } from 'comark'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@opencanvas/core/constants'
 
 /** The origin rendered Markdown counts as the app's own. */
 export const MARKDOWN_ORIGIN = IS_BROWSER ? window.location.origin : 'http://localhost/'

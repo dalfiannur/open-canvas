@@ -1,13 +1,13 @@
 import type { ElementNode } from 'comark/core'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   isDesignSystemSpec,
   readSpecBlock,
   specBlockLayers,
   withSpecBlock,
   type SpecBlock
-} from '@open-pencil/scene-graph/specs'
+} from '@opencanvas/scene-graph/specs'
 
 import { designFrontmatterSource, specDesignFrontmatter } from '#core/io/formats/design-md/live'
 import { SPEC_PROSE_KINDS } from '#core/specs/blocks'

@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 
 import { fromUint8Array, toUint8Array } from 'js-base64'
 
-import type { IconData, IconProvider } from '@open-pencil/core/icons'
-import { IORegistry, penFormat } from '@open-pencil/core/io'
-import { readIcon, type IconOptions } from '@open-pencil/scene-graph/icons'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { IconData, IconProvider } from '@opencanvas/core/icons'
+import { IORegistry, penFormat } from '@opencanvas/core/io'
+import { readIcon, type IconOptions } from '@opencanvas/scene-graph/icons'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { tintedIconPath } from '#core/icons/artwork'
 

@@ -2,7 +2,7 @@
 import { useDevicePixelRatio } from '@vueuse/core'
 import { computed, nextTick, ref, watch } from 'vue'
 
-import { SECTION_TITLE_FONT_FAMILY } from '@open-pencil/core/constants'
+import { SECTION_TITLE_FONT_FAMILY } from '@opencanvas/core/constants'
 
 /** The label's text box in screen pixels, as the canvas draws it. */
 export interface InlineLabelMetrics {

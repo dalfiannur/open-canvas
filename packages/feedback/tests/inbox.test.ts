@@ -276,7 +276,7 @@ describe('report triage', () => {
     )
     expect(body.batch[0]).toMatchObject({
       event: 'report_triaged',
-      distinct_id: 'openpencil-team',
+      distinct_id: 'opencanvas-team',
       properties: {
         report_id: PROBLEM,
         status: 'closed',

@@ -2,7 +2,7 @@ import type { UIMessage } from 'ai'
 import { omit } from 'es-toolkit'
 import { computed, ref, shallowRef } from 'vue'
 
-import { createMutex } from '@open-pencil/std/async'
+import { createMutex } from '@opencanvas/std/async'
 
 import { chatDocumentId, resolveChatDocumentId, type ChatDocumentEditor } from './document'
 import { createConversationStore } from './idb'

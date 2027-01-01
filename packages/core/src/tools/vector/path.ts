@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import type { SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { cloneVectorNetwork } from '@open-pencil/scene-graph/copy'
+import type { SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import { cloneVectorNetwork } from '@opencanvas/scene-graph/copy'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'

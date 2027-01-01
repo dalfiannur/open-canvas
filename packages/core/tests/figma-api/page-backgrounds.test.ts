@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { setRawFields } from '#core-tests/helpers/fig/raw-fields'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 // Figma's plugin API takes a page background as a paint with an RGB colour and optional opacity
 // and visibility, as for fills.

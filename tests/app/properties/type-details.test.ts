@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import type { FontFeature } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { FontFeature } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import DesignPanel from '@/components/DesignPanel.vue'
@@ -123,10 +123,10 @@ test('the link field links the text, rejects what is not a link, and removes the
   expect(field().getAttribute('aria-invalid')).toBe('true')
   expect(text.node().styleRuns).toEqual([])
 
-  await enter('openpencil.dev')
-  const link = { type: 'URL', value: 'https://openpencil.dev' } as const
+  await enter('example.com')
+  const link = { type: 'URL', value: 'https://example.com' } as const
   expect(text.node().styleRuns).toEqual([{ start: 0, length: 16, style: { hyperlink: link } }])
-  expect(field().value).toBe('https://openpencil.dev')
+  expect(field().value).toBe('https://example.com')
 
   await press(text.panel, button(text.typography(), 'Remove link'))
   expect(field().value).toBe('')
@@ -150,11 +150,11 @@ test('Mod+K while editing links the selected characters', async () => {
   )
   await until(canvas.typing, () => document.activeElement === field, 'the link field to take focus')
   expect(document.querySelector('[role=dialog][aria-label="Command palette"]')).toBeNull()
-  typeIntoInput(field, 'openpencil.dev')
+  typeIntoInput(field, 'example.com')
   pressKey(field, 'Enter')
   await canvas.settle()
   expect(text.node().styleRuns).toEqual([
-    { start: 6, length: 5, style: { hyperlink: { type: 'URL', value: 'https://openpencil.dev' } } }
+    { start: 6, length: 5, style: { hyperlink: { type: 'URL', value: 'https://example.com' } } }
   ])
 })
 

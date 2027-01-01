@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises'
 
-import type * as FigNodeChange from '@open-pencil/fig/node-change'
-import type { Fill } from '@open-pencil/scene-graph'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type * as FigNodeChange from '@opencanvas/fig/node-change'
+import type { Fill } from '@opencanvas/scene-graph'
+import { stillContentKey } from '@opencanvas/scene-graph/paints'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 import type * as FigmaShaderScenes from '#tests/helpers/canvas/figma-shader-paints/scene'
@@ -25,7 +25,7 @@ test('FIT avatar preserves the full clipboard fixture image', async () => {
   const bytes = await readFile(repoPath('tests/fixtures/vectorize/pilot_avatar.png'))
   await editor.page.evaluate(
     (data) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       const hash = store.storeImage(new Uint8Array(data))
       store.graph.createNode('RECTANGLE', store.state.currentPageId, {
@@ -73,10 +73,10 @@ test('FIT avatar preserves the full clipboard fixture image', async () => {
 test('gradients and image fill modes', async () => {
   const nodeChangeModule = await pageModule<typeof FigNodeChange>(
     editor.page,
-    '@open-pencil/fig/node-change'
+    '@opencanvas/fig/node-change'
   )
   await nodeChangeModule.evaluate(async ({ convertFills, nodeChangeToProps }) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
 
@@ -329,7 +329,7 @@ test('a shader paint draws its saved frame, and its live frame while one plays',
   const presetKey = stillContentKey(preset)
   await editor.page.evaluate(
     ({ frame, preset, presetKey }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       const node = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
         name: 'Shader',
@@ -366,7 +366,7 @@ test('a shader paint draws its saved frame, and its live frame while one plays',
 
   const live = await square('#22d3ee')
   await editor.page.evaluate(async (frame) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const node = [...store.graph.getAllNodes()].find((item) => item.name === 'Shader')
     const hash = node?.fills[0]?.imageHash
@@ -379,7 +379,7 @@ test('a shader paint draws its saved frame, and its live frame while one plays',
   await expectCanvas('shader-live-frame')
 
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const node = [...store.graph.getAllNodes()].find((item) => item.name === 'Shader')
     const hash = node?.fills[0]?.imageHash

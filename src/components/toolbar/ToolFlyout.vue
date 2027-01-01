@@ -12,16 +12,16 @@ import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 import IconChevronDown from '~icons/lucide/chevron-down'
 
-import type { EditorToolDef, Tool } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { isToolbarToolActive, toolbarPopupSide } from '@open-pencil/vue/primitives/Toolbar'
-import type { ToolbarAlign, ToolbarSide } from '@open-pencil/vue/primitives/Toolbar'
+import type { EditorToolDef, Tool } from '@opencanvas/core'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { isToolbarToolActive, toolbarPopupSide } from '@opencanvas/vue/primitives/Toolbar'
+import type { ToolbarAlign, ToolbarSide } from '@opencanvas/vue/primitives/Toolbar'
 import {
   toolbarFlyoutItemTestId,
   toolbarFlyoutTestId,
   toolbarToolTestId,
   vTestId
-} from '@open-pencil/vue/testing'
+} from '@opencanvas/vue/testing'
 
 import { toolTip } from '@/app/editor/toolbar/shortcuts'
 import ToolButton from '@/components/toolbar/ToolButton.vue'

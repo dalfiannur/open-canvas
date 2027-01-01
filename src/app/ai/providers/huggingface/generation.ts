@@ -7,9 +7,9 @@ import {
   type AspectRatio,
   GenerationRefusedError,
   type ImageGenerator
-} from '@open-pencil/core/tools'
-import { imageSize } from '@open-pencil/scene-graph/images'
-import { MINUTE_MS, withDeadline } from '@open-pencil/std/timing'
+} from '@opencanvas/core/tools'
+import { imageSize } from '@opencanvas/scene-graph/images'
+import { MINUTE_MS, withDeadline } from '@opencanvas/std/timing'
 
 import { DIFFUSION_SIZES } from '@/app/ai/generation/sizes'
 import type { ModelCredentialStore } from '@/app/ai/providers/types'

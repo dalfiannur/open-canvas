@@ -1,8 +1,8 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-/** The PostHog release every OpenPencil build's chunks are associated with, by version. */
-export const POSTHOG_RELEASE_NAME = 'openpencil'
+/** The PostHog release every Open Canvas build's chunks are associated with, by version. */
+export const POSTHOG_RELEASE_NAME = 'opencanvas'
 
 /** Every `.map` file under `dist`, as paths relative to it, sorted. */
 export async function listSourceMaps(dist: string): Promise<string[]> {
@@ -22,7 +22,7 @@ const SOURCE_MAPPING_URL = /\/\/# sourceMappingURL=/
  */
 export async function assertInjectedChunks(dist: string, maps: string[]): Promise<void> {
   if (maps.length === 0) {
-    throw new Error(`No source maps in ${dist}; release builds need VITE_OPENPENCIL_FEEDBACK=on`)
+    throw new Error(`No source maps in ${dist}; release builds need VITE_OPENCANVAS_FEEDBACK=on`)
   }
   for (const map of maps) {
     const chunk = map.slice(0, -'.map'.length)

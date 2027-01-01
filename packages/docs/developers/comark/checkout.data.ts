@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 
 import { parseMarkdown } from 'comark'
 
-import { openPencil } from '@open-pencil/cli/comark'
+import { openCanvas } from '@opencanvas/cli/comark'
 
 const DOCUMENT = new URL('./checkout.fig', import.meta.url)
 
@@ -19,12 +19,12 @@ The primary button's fill is :token{doc="checkout" name="color/primary"}:
 ::
 `
 
-/** Parsed when the site builds, the document drawn with OpenPencil's engine in Node. */
+/** Parsed when the site builds, the document drawn with Open Canvas's engine in Node. */
 export default {
   watch: ['./checkout.fig'],
   async load() {
     const tree = await parseMarkdown(SOURCE, {
-      plugins: openPencil({
+      plugins: openCanvas({
         // The page serves the file itself for the live canvas; see Example.vue.
         documents: { checkout: { path: fileURLToPath(DOCUMENT), url: 'checkout.fig' } }
       })

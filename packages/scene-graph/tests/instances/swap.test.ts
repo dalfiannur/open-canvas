@@ -1,16 +1,16 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 import {
   applyComponentPropertyValue,
   recordAssignmentOverride
-} from '@open-pencil/scene-graph/components'
+} from '@opencanvas/scene-graph/components'
 import {
   hasInstanceOverride,
   instanceMainComponent,
   recordInstanceOverride
-} from '@open-pencil/scene-graph/instances'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 
 /** A set with two variants and an instance of the first, left with the variant's name. */
 function setWithInstance() {

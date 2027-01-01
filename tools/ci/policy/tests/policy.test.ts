@@ -26,8 +26,8 @@ const documentation = [
   'tools/AGENTS.md',
   'packages/docs/developers/sdk/api/components/bindable-value.md',
   'packages/docs/public/logo.svg',
-  'skills/open-pencil/SKILL.md',
-  'skills/open-pencil/references/design-authoring.md',
+  'skills/opencanvas/SKILL.md',
+  'skills/opencanvas/references/design-authoring.md',
   'openspec/proposal.md'
 ]
 const code = [
@@ -40,7 +40,7 @@ const code = [
   'packages/core/src/AGENTS.md.ts',
   'packages/docs/.vitepress/config.ts',
   'packages/docs/demo.vue',
-  'skills/open-pencil/scripts/create.ts',
+  'skills/opencanvas/scripts/create.ts',
   'changes/1095/notes.txt',
   'package.json',
   'bun.lock',

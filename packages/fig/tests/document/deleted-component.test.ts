@@ -6,10 +6,10 @@ import {
   createFigDocumentSession,
   figCheckpointNewLayers,
   figCheckpointRecords
-} from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import { layersUnder, namesUnder } from '@open-pencil/test-support/fig/traversal'
+} from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
+import { layersUnder, namesUnder } from '@opencanvas/test-support/fig/traversal'
 
 const records: NodeChange[] = [
   { guid: guid(0), type: 'DOCUMENT' },

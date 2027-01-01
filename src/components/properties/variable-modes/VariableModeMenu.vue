@@ -14,9 +14,9 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import type { VariableModeChoice } from '@open-pencil/vue/controls/variable-modes'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MIXED } from '@opencanvas/vue/controls/node-props'
+import type { VariableModeChoice } from '@opencanvas/vue/controls/variable-modes'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'

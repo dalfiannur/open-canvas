@@ -1,6 +1,6 @@
 //! A frame's auto layout: added by `Shift+A` or the `Layout` section, and set there.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::Layer,
     history::Property,
     layout::{Across, Direction, Justify, Stack},

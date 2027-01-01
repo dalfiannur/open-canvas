@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 /** Turns read from a file's transform carry float noise, such as 90.0000025 for a quarter. */
 const TURN_TOLERANCE_DEGREES = 0.01

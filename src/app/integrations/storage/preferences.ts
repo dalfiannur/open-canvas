@@ -7,7 +7,7 @@ import type { StorageFieldID, StorageProviderID } from './types'
 export type StoragePreferences = Record<StorageProviderID, Record<StorageFieldID, string>>
 
 const storedProviderID = useLocalStorage<StorageProviderID>(
-  'open-pencil:storage:provider',
+  'opencanvas:storage:provider',
   S3_STORAGE_PROVIDER.id
 )
 
@@ -22,7 +22,7 @@ export const activeStorageProviderID = computed<StorageProviderID>({
   }
 })
 
-const storedPreferences = useLocalStorage<StoragePreferences>('open-pencil:storage:preferences', {})
+const storedPreferences = useLocalStorage<StoragePreferences>('opencanvas:storage:preferences', {})
 
 export function readStoragePreferences(
   providerID: StorageProviderID

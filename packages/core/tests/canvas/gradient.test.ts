@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Fill, GradientTransform, SceneNode } from '@open-pencil/scene-graph'
-import { rgbaToOkHCL, setNodeFillOkHCL, setNodeStrokeOkHCL } from '@open-pencil/scene-graph/color'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Fill, GradientTransform, SceneNode } from '@opencanvas/scene-graph'
+import { rgbaToOkHCL, setNodeFillOkHCL, setNodeStrokeOkHCL } from '@opencanvas/scene-graph/color'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 const WIDTH = 200

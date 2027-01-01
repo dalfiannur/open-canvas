@@ -5,8 +5,8 @@ import { createRenderStreamModel, type RenderStreamScenario } from './model'
 
 /** Test-only browser entrypoint. Uses the existing transport override, not production test hooks. */
 export function installBrowserRenderStream(scenario: RenderStreamScenario) {
-  const store = window.openPencil?.getStore?.()
-  const setTransport = window.openPencil?.setChatTransport
+  const store = window.openCanvas?.getStore?.()
+  const setTransport = window.openCanvas?.setChatTransport
   if (!store || !setTransport) throw new Error('Editor/chat bridge unavailable')
   const { model, ...controls } = createRenderStreamModel(scenario)
   // Spec tools are off in the chat by default; turn the scenario's on, as Settings does.

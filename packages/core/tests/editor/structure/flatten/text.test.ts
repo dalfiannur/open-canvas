@@ -8,7 +8,7 @@ import {
   loadNotoSansSC
 } from '#core-tests/helpers/flatten'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 
 import { textNodeToOutlineLayout } from '#core/text/outlines'
 

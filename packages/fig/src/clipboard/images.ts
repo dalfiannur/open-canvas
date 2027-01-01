@@ -1,6 +1,6 @@
 import { bytesToHex } from '@noble/hashes/utils.js'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 import type { FigBlobTable } from '../node-change/blobs'
 import { forEachImageReference, nameImagesForFigma } from '../node-change/images'

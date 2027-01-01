@@ -1,6 +1,6 @@
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { IS_TAURI } from '@opencanvas/core/constants'
+import { createDeferred } from '@opencanvas/std/async'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import {
   callbackOutcome,
@@ -19,8 +19,8 @@ import {
 
 /** Served from `public/`; it relays the redirect to the editor over this channel. */
 export const OPENROUTER_CALLBACK_PATH = '/oauth/openrouter.html'
-export const OPENROUTER_CALLBACK_CHANNEL = 'open-pencil:openrouter-oauth'
-const POPUP_NAME = 'open-pencil-openrouter'
+export const OPENROUTER_CALLBACK_CHANNEL = 'opencanvas:openrouter-oauth'
+const POPUP_NAME = 'opencanvas-openrouter'
 const POPUP_FEATURES = 'popup,width=520,height=720'
 
 export type OpenRouterSignInFailure = SignInFailure | 'blocked'

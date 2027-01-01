@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { createEditor } from '@open-pencil/core'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import { createEditor } from '@opencanvas/core'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { createPageLayouts } from '#core/editor/pages/layouts'
 import {

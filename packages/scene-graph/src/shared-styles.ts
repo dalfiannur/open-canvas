@@ -1,6 +1,6 @@
 import { compact, isEqual, omit, pick } from 'es-toolkit'
 
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@opencanvas/std/random'
 
 import { BLACK } from './constants'
 import { copyEffects, copyFills, copyLayoutGrids } from './copy'

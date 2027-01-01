@@ -3,7 +3,7 @@
 
 mod define;
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Document, Layer},
     history::History,
     layout::Measure,

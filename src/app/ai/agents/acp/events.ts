@@ -3,9 +3,9 @@ import type { UIMessageChunk } from 'ai'
 import { isEmptyObject, omit } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { OPEN_PENCIL_MCP_SERVER } from '@open-pencil/core/constants'
-import { appendAll } from '@open-pencil/std/arrays'
-import type { JSONObject } from '@open-pencil/std/json'
+import { OPEN_CANVAS_MCP_SERVER } from '@opencanvas/core/constants'
+import { appendAll } from '@opencanvas/std/arrays'
+import type { JSONObject } from '@opencanvas/std/json'
 
 import { createReplyStream, type ReplyToolCall } from '@/app/ai/reply/stream'
 
@@ -25,9 +25,9 @@ interface ToolIdentity {
   input?: unknown
 }
 
-const OWN_PREFIX = `mcp__${OPEN_PENCIL_MCP_SERVER}__`
-const GROK_OWN_PREFIX = `${OPEN_PENCIL_MCP_SERVER}__`
-const ANTIGRAVITY_OWN_TITLE = `Run mcp_${OPEN_PENCIL_MCP_SERVER}_`
+const OWN_PREFIX = `mcp__${OPEN_CANVAS_MCP_SERVER}__`
+const GROK_OWN_PREFIX = `${OPEN_CANVAS_MCP_SERVER}__`
+const ANTIGRAVITY_OWN_TITLE = `Run mcp_${OPEN_CANVAS_MCP_SERVER}_`
 /** The tool Open Canvas's MCP server gives agents that defer tools; see `ACPAgentDef.defersMCPTools`. */
 const CALL_TOOL = 'call_mcp_tool'
 const callToolInputSchema = v.object({
@@ -87,7 +87,7 @@ function codexIdentity(update: ToolCallReport): ToolIdentity | null {
     return null
   }
   const { server, tool } = input.output
-  return server === OPEN_PENCIL_MCP_SERVER
+  return server === OPEN_CANVAS_MCP_SERVER
     ? { name: tool, kind: 'own', input: input.output.arguments ?? {} }
     : { name: `mcp__${server}__${tool}`, kind: 'mcp', input: input.output.arguments ?? {} }
 }
@@ -108,7 +108,7 @@ function cursorIdentity(update: ToolCallReport): ToolIdentity | null {
   const input = v.safeParse(cursorMCPInputSchema, update.rawInput)
   if (!input.success) return null
   const { providerIdentifier: server, toolName: tool, args } = input.output
-  return server === OPEN_PENCIL_MCP_SERVER
+  return server === OPEN_CANVAS_MCP_SERVER
     ? { name: tool, kind: 'own', input: args ?? {} }
     : { name: `mcp__${server}__${tool}`, kind: 'mcp', input: args ?? {} }
 }

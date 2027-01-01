@@ -1,5 +1,5 @@
-import type { ViewportTransform } from '@open-pencil/core/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { ViewportTransform } from '@opencanvas/core/geometry'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/session'
 

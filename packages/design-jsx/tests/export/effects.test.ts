@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { backgroundBlur, glass, noise, sceneNodeToJSX, texture } from '#design-jsx/index'
 
-import type { Effect } from '@open-pencil/scene-graph'
+import type { Effect } from '@opencanvas/scene-graph'
 
 import { makeGraph, pageId } from './helpers'
 

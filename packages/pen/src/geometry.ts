@@ -1,6 +1,6 @@
-import type { ArcData, VectorNetwork } from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
+import type { ArcData, VectorNetwork } from '@opencanvas/scene-graph'
+import { computeAccurateBounds } from '@opencanvas/scene-graph/geometry'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
 
 import type { PenNode } from './schema'
 import { resolveNumber, type VarContext } from './variables'

@@ -5,8 +5,8 @@ mod paint;
 mod position;
 mod widgets;
 
-use open_pencil_native_model::props::BindField;
-use open_pencil_native_model::{
+use opencanvas_native_model::props::BindField;
+use opencanvas_native_model::{
     compose::Blend,
     document::{Layer, Shape},
     history::{PaintList, PaintSlot, Property},

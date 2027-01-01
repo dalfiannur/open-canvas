@@ -3,10 +3,10 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import { buildDemoDeck } from '#demo/deck/build'
 import { DECK_SECTIONS, MOTION_VARIABLES } from '#demo/deck/names'
 
-import { slideIslandRoots } from '@open-pencil/core'
-import { populateAllFigPages, readFigFile } from '@open-pencil/core/io/formats/fig'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { slideBuild, slideRows, slideSettings } from '@open-pencil/scene-graph/slides'
+import { slideIslandRoots } from '@opencanvas/core'
+import { populateAllFigPages, readFigFile } from '@opencanvas/core/io/formats/fig'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { slideBuild, slideRows, slideSettings } from '@opencanvas/scene-graph/slides'
 
 let graph: SceneGraph
 let sections: SceneNode[][]

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type ArcData, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type ArcData, type SceneNode } from '@opencanvas/scene-graph'
 
 import {
   arcAtPoint,

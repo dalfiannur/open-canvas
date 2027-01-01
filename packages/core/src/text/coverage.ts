@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { styleRunAt } from '@open-pencil/scene-graph/text'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { styleRunAt } from '@opencanvas/scene-graph/text'
 
 import { DEFAULT_FONT_FAMILY } from '#core/constants'
 import {

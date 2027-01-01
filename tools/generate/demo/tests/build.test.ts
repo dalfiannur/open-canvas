@@ -9,13 +9,13 @@ import {
   RECORDED_TURN_RESULT
 } from '#demo/landing/recorded-turn'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, readFigFile, populateAllFigPages } from '@open-pencil/core/io/formats/fig'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { missingBindings, readBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { readShaderPaints } from '@open-pencil/scene-graph/shaders'
-import { instanceSlotFrames, ownsSlotContent } from '@open-pencil/scene-graph/slots'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { exportFigFile, readFigFile, populateAllFigPages } from '@opencanvas/core/io/formats/fig'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { missingBindings, readBehaviour } from '@opencanvas/scene-graph/behaviours'
+import { readShaderPaints } from '@opencanvas/scene-graph/shaders'
+import { instanceSlotFrames, ownsSlotContent } from '@opencanvas/scene-graph/slots'
 
 let graph: SceneGraph
 

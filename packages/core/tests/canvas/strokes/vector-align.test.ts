@@ -1,8 +1,8 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { SceneGraph, type Stroke, type VectorNetwork } from '@open-pencil/scene-graph'
-import { strokeOverflow } from '@open-pencil/scene-graph/geometry'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type Stroke, type VectorNetwork } from '@opencanvas/scene-graph'
+import { strokeOverflow } from '@opencanvas/scene-graph/geometry'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { getCanvasKit } from '#core/canvaskit'

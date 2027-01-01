@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Crear una tarjeta adaptable
-description: "Un primer proyecto en OpenPencil, paso a paso: una tarjeta de producto cuyo texto se ajusta y cuya altura sigue a su contenido en cualquier ancho."
+description: "Un primer proyecto en Open Canvas, paso a paso: una tarjeta de producto cuyo texto se ajusta y cuya altura sigue a su contenido en cualquier ancho."
 ---
 
 # Crear una tarjeta adaptable

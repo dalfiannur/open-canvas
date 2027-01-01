@@ -49,7 +49,7 @@ test('Markdown blocks unsafe links and cross-origin images', async () => {
   expect(assistant.querySelectorAll('img[alt="unapproved"]')).toHaveLength(0)
   expect(assistant.querySelectorAll('img[alt="insecure"]')).toHaveLength(0)
   const safe = [...assistant.querySelectorAll('a')].find((link) => link.textContent === 'safe')
-  expect(safe?.getAttribute('href')).toBe('https://openpencil.dev')
+  expect(safe?.getAttribute('href')).toBe('https://example.com')
 })
 
 test('tables read as part of the reply, with copy as their only action', async () => {

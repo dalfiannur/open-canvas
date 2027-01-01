@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Symbole
-description: Open-Source-Symbolsätze und SF Symbols durchsuchen, Symbole einfügen und sie in OpenPencil austauschen, umfärben oder anders gestalten.
+description: Open-Source-Symbolsätze und SF Symbols durchsuchen, Symbole einfügen und sie in Open Canvas austauschen, umfärben oder anders gestalten.
 ---
 
 # Symbole
 
-OpenPencil durchsucht die Open-Source-Symbolsätze, die über [Iconify](https://iconify.design) veröffentlicht werden, etwa Lucide, Material Symbols, Tabler und Phosphor, und in der App für Mac auch Apples SF Symbols. Ein platziertes Symbol weiß, welches Symbol es ist, sodass du es später gegen ein anderes austauschen oder seine Farbe ändern kannst, und Exporte schreiben es als dieses Symbol.
+Open Canvas durchsucht die Open-Source-Symbolsätze, die über [Iconify](https://iconify.design) veröffentlicht werden, etwa Lucide, Material Symbols, Tabler und Phosphor, und in der App für Mac auch Apples SF Symbols. Ein platziertes Symbol weiß, welches Symbol es ist, sodass du es später gegen ein anderes austauschen oder seine Farbe ändern kannst, und Exporte schreiben es als dieses Symbol.
 
 Zum Suchen und Platzieren von Symbolen aus den Open-Source-Sätzen brauchst du eine Netzwerkverbindung zur Iconify-API. Für SF Symbols nicht.
 
@@ -37,7 +37,7 @@ Wählst du ein platziertes Symbol aus, erscheint im Design-Panel der Bereich **S
 - **Symbol austauschen** öffnet die Auswahl und zeichnet das gewählte Symbol an die Stelle des aktuellen. Das Symbol behält Größe, Position und Farbe.
 - **Symbolfarbe** ändert die Farbe der eigenen Pfade des Symbols. Symbole in mehreren festen Farben, etwa Markenlogos, behalten diese Farben und zeigen dieses Feld nicht.
 
-- **Options** erscheinen bei Symbolen aus Material Symbols und SF Symbols, die OpenPencil selbst zeichnet; siehe unten. Änderst du eine Option, wird das Symbol neu gezeichnet.
+- **Options** erscheinen bei Symbolen aus Material Symbols und SF Symbols, die Open Canvas selbst zeichnet; siehe unten. Änderst du eine Option, wird das Symbol neu gezeichnet.
 
 Jeder Austausch und jede Farb- oder Optionsänderung ist ein Rückgängig-Schritt; Ziehen in der Farbauswahl wird als eine einzige Änderung rückgängig gemacht.
 
@@ -54,11 +54,11 @@ Material Symbols Outlined, Rounded und Sharp werden aus Googles variablen Schrif
 
 ## SF Symbols verwenden {#sf-symbols}
 
-SF Symbols sind Apples Symbole. Apple lizenziert sie nur für seine eigenen Plattformen, daher liefert OpenPencil sie nie mit: macOS zeichnet sie, und sie werden nur in der [OpenPencil-App für Mac](/de/download) unter **macOS 14 Sonoma oder neuer** angeboten. Im Browser, unter Windows und Linux und unter älteren macOS-Versionen listet die Symbolauswahl SF Symbols unter Apple auf und sagt, was sie brauchen, statt sie anzuzeigen.
+SF Symbols sind Apples Symbole. Apple lizenziert sie nur für seine eigenen Plattformen, daher liefert Open Canvas sie nie mit: macOS zeichnet sie, und sie werden nur in der [Open Canvas-App für Mac](/de/download) unter **macOS 14 Sonoma oder neuer** angeboten. Im Browser, unter Windows und Linux und unter älteren macOS-Versionen listet die Symbolauswahl SF Symbols unter Apple auf und sagt, was sie brauchen, statt sie anzuzeigen.
 
 So verwendest du sie:
 
-1. [Lade OpenPencil](/de/download) für macOS herunter und öffne es. Läuft auf deinem Mac ein älteres macOS, aktualisiere es zuerst unter **Systemeinstellungen → Allgemein → Softwareupdate**.
+1. [Lade Open Canvas](/de/download) für macOS herunter und öffne es. Läuft auf deinem Mac ein älteres macOS, aktualisiere es zuerst unter **Systemeinstellungen → Allgemein → Softwareupdate**.
 2. Öffne die Symbolauswahl, wähle im Satz-Menü **SF Symbols** und suche nach Name oder Stichwort, etwa `heart` oder `weather`.
 
 Der Bereich Symbol bietet dann:
@@ -91,10 +91,10 @@ Größe oder Farbe des Symbols zu ändern zählt nicht als Bearbeitung.
 
 Beim Import von HTML bleiben die Symbole, die eine Seite zeichnet, Symbole, mit den eigenen Pfaden und der Farbe der Seite:
 
-- Inline-SVG mit der Markierung `data-icon`, wie es der HTML-Export von OpenPencil schreibt, wird zu diesem Symbol.
+- Inline-SVG mit der Markierung `data-icon`, wie es der HTML-Export von Open Canvas schreibt, wird zu diesem Symbol.
 - Anderes Inline-SVG wird zu dem Symbol aus einem beliebten Iconify-Satz, das es zeichnet, wenn es ihm nahe genug kommt: Es wird mit den Symbolen verglichen, deren Formen am nächsten liegen und die auf dieselbe Weise gezeichnet sind.
 - Alles andere bleibt Grafik.
 
-Für den Abgleich wird ein Index der beliebten Sätze heruntergeladen, etwa 2 MB, und Iconify wird nach den Vergleichssymbolen per Namen gefragt; das SVG selbst wird nie gesendet. Ohne Verbindung bleibt Inline-SVG ohne `data-icon` Grafik. Schalte das mit **Icons in importiertem HTML benennen** unter **Einstellungen → Editor** aus oder mit `--no-icon-names` bei `openpencil import`.
+Für den Abgleich wird ein Index der beliebten Sätze heruntergeladen, etwa 2 MB, und Iconify wird nach den Vergleichssymbolen per Namen gefragt; das SVG selbst wird nie gesendet. Ohne Verbindung bleibt Inline-SVG ohne `data-icon` Grafik. Schalte das mit **Icons in importiertem HTML benennen** unter **Einstellungen → Editor** aus oder mit `--no-icon-names` bei `opencanvas import`.
 
 Symbole, die KI-Agenten, MCP-Clients und Design JSX platzieren, sind auf dieselbe Weise Symbole, daher funktioniert der Bereich Symbol auch bei ihnen.

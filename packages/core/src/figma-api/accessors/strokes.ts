@@ -1,11 +1,11 @@
 import * as v from 'valibot'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { newStrokeGeometry } from '@open-pencil/scene-graph/node-defaults'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { newStrokeGeometry } from '@opencanvas/scene-graph/node-defaults'
 import {
   STROKE_SIDE_WEIGHT_FIELDS,
   type StrokeSideWeightField
-} from '@open-pencil/scene-graph/strokes'
+} from '@opencanvas/scene-graph/strokes'
 
 import {
   assertProxyEditable,

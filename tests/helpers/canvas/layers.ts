@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type * as LayerModeScenes from './layer-modes/scene'
 import { pageScene } from './page-scene'
@@ -18,7 +18,7 @@ export function layerDriver(page: () => Page) {
   /** Adds a frame with rectangles inside to the current page; returns their ids. */
   function addFrame(setup: FrameSetup): Promise<{ frame: string; children: string[] }> {
     return page().evaluate(({ children, ...frameProps }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       const frame = store.graph.createNode('FRAME', store.state.currentPageId, frameProps)
       const ids = children.map((child) => store.graph.createNode('RECTANGLE', frame.id, child).id)
@@ -30,7 +30,7 @@ export function layerDriver(page: () => Page) {
   /** Selects layers by id, as a click on the canvas does, revealing them in the panel. */
   function select(ids: readonly string[]): Promise<void> {
     return page().evaluate((layerIds) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       store.select([...layerIds])
     }, ids)
@@ -39,7 +39,7 @@ export function layerDriver(page: () => Page) {
   /** The named layer on the current page, with the view it shows in. */
   function layerOnPage(name: string) {
     return page().evaluate((layerName) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       const layer = store.graph
         .getChildren(store.state.currentPageId)
@@ -60,7 +60,7 @@ export function layerDriver(page: () => Page) {
     /** Probe: the names of the current page's top-level layers, in order. */
     names(): Promise<string[]> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         return store.graph.getChildren(store.state.currentPageId).map((node) => node.name)
       })
@@ -82,7 +82,7 @@ export function layerDriver(page: () => Page) {
     renameCollection(id: string, name: string): Promise<void> {
       return page().evaluate(
         ({ collectionId, collectionName }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) {
             throw new Error('Open Canvas store not initialized')
           }
@@ -123,7 +123,7 @@ export function layerDriver(page: () => Page) {
     /** Driver: clears the selection, so a screenshot shows no handles. */
     clearSelection(): Promise<void> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.clearSelection()
       })

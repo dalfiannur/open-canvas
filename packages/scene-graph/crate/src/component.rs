@@ -7,7 +7,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     ComponentPropAssignment, ComponentPropDef, ComponentPropValue, GUID, NodeChange, SymbolLink,
     VariantPropSpec,
 };

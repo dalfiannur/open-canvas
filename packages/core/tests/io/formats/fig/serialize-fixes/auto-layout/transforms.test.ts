@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { ROOT_GUID, pageId } from '#core-tests/io/formats/fig/serialize-fixes/helpers'
 
-import { sceneNodeToKiwi, FigBlobTable } from '@open-pencil/fig/node-change'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { sceneNodeToKiwi, FigBlobTable } from '@opencanvas/fig/node-change'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 describe('Fix 1: auto-layout child transforms', () => {
   test('auto-layout child preserves its stored transform offsets', () => {

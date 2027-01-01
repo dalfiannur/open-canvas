@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import type { LineMetrics, ShapedLine } from '@open-pencil/canvaskit'
+import type { LineMetrics, ShapedLine } from '@opencanvas/canvaskit'
 
 import { shapedLinesByLine } from '#core/canvas/text/layout/lines'
 

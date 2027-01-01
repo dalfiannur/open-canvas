@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { connectorRouteEnds, connectorSublayers } from '@open-pencil/scene-graph/connectors'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { connectorRouteEnds, connectorSublayers } from '@opencanvas/scene-graph/connectors'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { renderJSX } from '#core/design-jsx'
 import { layoutAuthoredNodes, setTextMeasurer } from '#core/layout'

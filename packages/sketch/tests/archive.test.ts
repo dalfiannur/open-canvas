@@ -7,13 +7,13 @@ import {
   parseSketchFile,
   readSketchArchive,
   SketchFileError
-} from '@open-pencil/sketch'
+} from '@opencanvas/sketch'
 import {
   group,
   rawSketchArchive,
   rectangle,
   sketchArchive
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

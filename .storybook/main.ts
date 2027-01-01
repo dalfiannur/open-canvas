@@ -1,7 +1,7 @@
 import { defineMain } from '@storybook/vue3-vite/node'
 import type { PluginOption } from 'vite'
 
-import { ensureBrandAssets } from '@open-pencil/brand-tools'
+import { ensureBrandAssets } from '@opencanvas/brand-tools'
 
 function flattenPlugins(plugins: PluginOption[]): PluginOption[] {
   return plugins.flatMap((plugin) => (Array.isArray(plugin) ? flattenPlugins(plugin) : [plugin]))
@@ -23,7 +23,7 @@ export default defineMain({
     // Storybook's template plugin aliases `vue` as a prefix, which sends `vue/server-renderer`,
     // what email previews render with, to the compiling build too; the alias below replaces it.
     const excludedPluginPrefixes = [
-      'open-pencil-automation',
+      'opencanvas-automation',
       'vite-plugin-pwa',
       'storybook:vue-template-compilation'
     ]
@@ -46,7 +46,7 @@ export default defineMain({
     return config
   },
   // Design System follows the families under src/components/ui; App follows product areas. Every
-  // story sits under one of them (`@open-pencil/structure/story-titles`), which reads this list
+  // story sits under one of them (`@opencanvas/structure/story-titles`), which reads this list
   // without running the file, so it stays a literal here.
   storySorts: [
     {

@@ -1,16 +1,16 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
 import {
   createLibraryRevision,
   importLibraryAssets,
   materializeLibraryAsset,
   updateLibraryDefinitions
-} from '@open-pencil/core/library'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { isLibraryCollection, SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/library'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { isLibraryCollection, SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { getSharedStyles } from '@opencanvas/scene-graph/shared-styles'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const RED = { r: 1, g: 0, b: 0, a: 1 }
 const BLUE = { r: 0, g: 0, b: 1, a: 1 }

@@ -1,8 +1,8 @@
 import { watch } from 'vue'
 
-import { isAbortError } from '@open-pencil/std/errors'
-import { searchFold } from '@open-pencil/std/strings'
-import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
+import { isAbortError } from '@opencanvas/std/errors'
+import { searchFold } from '@opencanvas/std/strings'
+import { useDocumentWorkspace } from '@opencanvas/vue/document/workspace'
 
 import {
   createStorageAdapter,

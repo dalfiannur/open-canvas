@@ -8,7 +8,7 @@ import { ConfigProvider } from 'reka-ui'
 import { configure } from 'storybook/test'
 import { computed, watch, watchEffect } from 'vue'
 
-// Points Core at the engine files the openPencil() Vite plugin serves.
+// Points Core at the engine files the openCanvas() Vite plugin serves.
 import '@/app/editor/canvas/canvaskit'
 import { registerInterfaceFont } from '@/app/editor/fonts/interface'
 import { useAppTheme } from '@/app/shell/theme'

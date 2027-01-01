@@ -1,7 +1,7 @@
 //! The `Layout` section, `Auto layout` for a frame that stacks: the layer's size, how each side
 //! comes by it, between a least and a most, and what the frame clips.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     autolayout::{Mode, mode_of, modes},
     document::Layer,
     history::Property,

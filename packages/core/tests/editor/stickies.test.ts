@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { setTextMeasurer } from '@open-pencil/core/layout'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { STICKY_COLORS, stickySublayers } from '@open-pencil/scene-graph/generated'
-import { lineHeightPixels, percentLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { setTextMeasurer } from '@opencanvas/core/layout'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { STICKY_COLORS, stickySublayers } from '@opencanvas/scene-graph/generated'
+import { lineHeightPixels, percentLength } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { generatedTextRename } from '#core/editor/text/name'
 function setup() {

@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { behaviourSpecSchema } from '@open-pencil/scene-graph/behaviours'
+import { behaviourSpecSchema } from '@opencanvas/scene-graph/behaviours'
 
 import { kitVariantValueSchema } from '../schema'
 
@@ -15,7 +15,7 @@ const kitBehaviourSchema = v.object({
 })
 
 /**
- * What a story declares under `parameters.openpencil` to be drawn as a set of a kit: which of its
+ * What a story declares under `parameters.opencanvas` to be drawn as a set of a kit: which of its
  * args become variant properties and under what names, whether it draws interaction states, the
  * control it is, and where inside what it renders its marks go.
  */

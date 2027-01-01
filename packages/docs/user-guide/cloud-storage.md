@@ -6,7 +6,7 @@ description: Keep documents and component libraries in your own S3-compatible bu
 
 # Bucket Storage
 
-OpenPencil can keep documents in a bucket you own on any S3-compatible service: AWS S3, Backblaze B2, Cloudflare R2, MinIO, and others. There is no OpenPencil server in between; the editor talks to your bucket directly with your own access keys.
+Open Canvas can keep documents in a bucket you own on any S3-compatible service: AWS S3, Backblaze B2, Cloudflare R2, MinIO, and others. There is no Open Canvas server in between; the editor talks to your bucket directly with your own access keys.
 
 A bucket is file storage, not a server: every computer that uses it connects to it with its own keys, the last save of a document wins, and the bucket keeps no permissions or history of its own.
 
@@ -29,7 +29,7 @@ Endpoint examples:
 - Cloudflare R2: `https://<account-id>.r2.cloudflarestorage.com`
 - MinIO: `http://localhost:9000`, or wherever your server listens
 
-Select **Test connection** to check the endpoint, keys, and bucket before saving, then **Save**. OpenPencil adds the bucket to the endpoint itself, as `{endpoint}/{bucket}/{key}`, so leave the bucket name out of the endpoint.
+Select **Test connection** to check the endpoint, keys, and bucket before saving, then **Save**. Open Canvas adds the bucket to the endpoint itself, as `{endpoint}/{bucket}/{key}`, so leave the bucket name out of the endpoint.
 
 Access keys are kept in the system credential store in the desktop app. In the browser they are encrypted in browser storage, or kept only until you close the session when **Settings → General → Remember API keys on this device** is off.
 
@@ -37,7 +37,7 @@ Access keys are kept in the system credential store in the desktop app. In the b
 
 The desktop app sends its requests natively and needs no CORS rule. A build of the web app you serve yourself does: the browser can only reach a bucket that allows requests from the page's origin.
 
-Add a rule like this one, with the origins you open OpenPencil from:
+Add a rule like this one, with the origins you open Open Canvas from:
 
 ```json
 [
@@ -73,7 +73,7 @@ A document in the bucket can publish its components, styles, and variables as a 
 
 ## What's in the Bucket
 
-OpenPencil writes only under one prefix and leaves everything else in the bucket alone:
+Open Canvas writes only under one prefix and leaves everything else in the bucket alone:
 
 - `open_pencil_storage/canvases/` — each document as `<id>.fig`, with its name and modification time in `<id>.meta.json`.
 - `open_pencil_storage/libraries/` — for each library a document publishes, a small note naming that document.

@@ -1,9 +1,9 @@
 import { isValid, toUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { GenerationRefusedError } from '@open-pencil/core/tools'
-import { imageSize } from '@open-pencil/scene-graph/images'
-import { MINUTE_MS } from '@open-pencil/std/timing'
+import { GenerationRefusedError } from '@opencanvas/core/tools'
+import { imageSize } from '@opencanvas/scene-graph/images'
+import { MINUTE_MS } from '@opencanvas/std/timing'
 
 /**
  * How long one generation with a person's own key may take, from reading the key to the picture.

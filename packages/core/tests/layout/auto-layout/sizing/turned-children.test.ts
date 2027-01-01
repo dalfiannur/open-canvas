@@ -8,10 +8,10 @@ import {
   computeLayout,
   setTextMeasurer,
   type TextMeasurer
-} from '@open-pencil/core/layout'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { getNodeWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/layout'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { getNodeWorldBounds } from '@opencanvas/scene-graph/coordinate'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 function column(graph: SceneGraph, overrides: Partial<SceneNode> = {}): SceneNode {
   return autoFrame(graph, pageId(graph), {

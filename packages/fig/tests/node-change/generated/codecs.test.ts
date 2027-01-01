@@ -5,7 +5,7 @@ import {
   generatedFrameCodec
 } from '#fig/node-change/generated/codecs'
 
-import { GENERATED_FRAME_TYPES } from '@open-pencil/scene-graph/generated'
+import { GENERATED_FRAME_TYPES } from '@opencanvas/scene-graph/generated'
 
 test('every generated frame type is read and written through a codec, or as a plain frame', () => {
   for (const type of GENERATED_FRAME_TYPES) {

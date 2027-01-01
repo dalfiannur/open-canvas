@@ -1,12 +1,12 @@
 import { compact } from 'es-toolkit'
 
-import { jsx, type SyntaxNode } from '@open-pencil/emit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { jsx, type SyntaxNode } from '@opencanvas/emit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   isGeneratedFrame,
   shapeWithTextLabel,
   type GeneratedFrameType
-} from '@open-pencil/scene-graph/generated'
+} from '@opencanvas/scene-graph/generated'
 
 import { rekaExport, type RekaExport } from '../behaviours/export'
 import { elementNodeTypeByName, elementTag } from '../elements'

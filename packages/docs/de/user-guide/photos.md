@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Fotos
-description: Eine Ebene in OpenPencil mit einem kostenlosen Stockfoto von Unsplash oder Pexels füllen.
+description: Eine Ebene in Open Canvas mit einem kostenlosen Stockfoto von Unsplash oder Pexels füllen.
 ---
 
 # Fotos
 
-OpenPencil durchsucht die kostenlosen Fotobibliotheken von [Unsplash](https://unsplash.com) und [Pexels](https://www.pexels.com) direkt aus der Bildfüllung einer Ebene. Beide erlauben allen, ihre Fotos kostenlos zu verwenden, und beide verlangen für die Suche einen API-Schlüssel, der ebenfalls kostenlos ist. Der Schlüssel bleibt auf deinem Gerät.
+Open Canvas durchsucht die kostenlosen Fotobibliotheken von [Unsplash](https://unsplash.com) und [Pexels](https://www.pexels.com) direkt aus der Bildfüllung einer Ebene. Beide erlauben allen, ihre Fotos kostenlos zu verwenden, und beide verlangen für die Suche einen API-Schlüssel, der ebenfalls kostenlos ist. Der Schlüssel bleibt auf deinem Gerät.
 
 Zum Suchen und Verwenden von Fotos brauchst du eine Netzwerkverbindung zu dem Dienst, den du durchsuchst.
 
@@ -27,6 +27,6 @@ Pexels vergibt derzeit keine neuen API-Schlüssel. Hast du schon einen Pexels-Sc
 
 ## Urhebernennung und Schlüssel
 
-Unsplash und Pexels bitten darum, Fotos den Menschen zuzuschreiben, die sie aufgenommen haben; die Auswahl nennt bei jedem Foto die Fotografin oder den Fotografen. OpenPencil teilt Unsplash mit, wenn eines seiner Fotos verwendet wird, wie es die API-Bedingungen verlangen.
+Unsplash und Pexels bitten darum, Fotos den Menschen zuzuschreiben, die sie aufgenommen haben; die Auswahl nennt bei jedem Foto die Fotografin oder den Fotografen. Open Canvas teilt Unsplash mit, wenn eines seiner Fotos verwendet wird, wie es die API-Bedingungen verlangen.
 
 Ändere oder entferne die Schlüssel unter **Einstellungen → Medien**. Das Stockfoto-Werkzeug des KI-Chats verwendet dieselben Schlüssel.

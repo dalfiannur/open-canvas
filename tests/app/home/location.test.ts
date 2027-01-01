@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { homeLocation, type HomeLocation } from '@/app/home/location'
 

@@ -16,7 +16,7 @@
     "types": ["bun"],
     "paths": {
       "#pixso/*": ["./src/*"],
-      "@open-pencil/pixso": ["./src/index.ts"]
+      "@opencanvas/pixso": ["./src/index.ts"]
     }
   },
   "include": ["src/**/*.ts"],

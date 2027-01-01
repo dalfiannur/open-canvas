@@ -1,4 +1,4 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 export function createClipboardGraph(): { graph: SceneGraph; pageId: string } {
   const graph = new SceneGraph()

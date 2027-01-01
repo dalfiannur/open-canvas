@@ -1,7 +1,7 @@
-# open-pencil-native
+# opencanvas-native
 
-A native editor window for OpenPencil written in Rust: no webview, no JavaScript. It reads `.fig`
-files with the `open-pencil-fig` crate, keeps them as an owned layer tree, and saves edits back
+A native editor window for Open Canvas written in Rust: no webview, no JavaScript. It reads `.fig`
+files with the `opencanvas-fig` crate, keeps them as an owned layer tree, and saves edits back
 into them.
 
 ```sh

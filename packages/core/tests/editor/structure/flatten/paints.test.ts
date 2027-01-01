@@ -4,20 +4,20 @@ import { distinctPixels, encode } from '#core-tests/helpers/adjusted-images'
 import { createEditorWithRenderer, disposeFlattenEditors } from '#core-tests/helpers/flatten'
 import { mapValues } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import type {
   Fill,
   SceneGraph,
   SceneNode,
   VectorNetwork,
   VectorRegion
-} from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import { invertGradientTransform } from '@open-pencil/scene-graph/gradient'
-import { computeImageHash, imageFillMatrix } from '@open-pencil/scene-graph/images'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph'
+import { getNodeLocalMatrix } from '@opencanvas/scene-graph/coordinate'
+import { invertGradientTransform } from '@opencanvas/scene-graph/gradient'
+import { computeImageHash, imageFillMatrix } from '@opencanvas/scene-graph/images'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 afterEach(disposeFlattenEditors)
 

@@ -1,5 +1,5 @@
-import type { SkPicture } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SkPicture } from '@opencanvas/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { clearPatternTiles, invalidatePatternTargets } from '#core/canvas/patterns/tiles'
 import type { PageKey } from '#core/canvas/renderer/page-key'

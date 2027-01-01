@@ -1,23 +1,23 @@
 import { mapKeys } from 'es-toolkit/object'
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 import type {
   PluginDataEntry,
   Variable,
   VariableCollection,
   VariableValue
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
-  OPEN_PENCIL_PLUGIN_DATA,
+  OPEN_CANVAS_PLUGIN_DATA,
   pluginDataEntry,
   withoutPluginData
-} from '@open-pencil/scene-graph/plugin-data'
-import { sameAtFloat32 } from '@open-pencil/scene-graph/scaling'
+} from '@opencanvas/scene-graph/plugin-data'
+import { sameAtFloat32 } from '@opencanvas/scene-graph/scaling'
 
 import { readNodeChangePluginData } from '../plugin-data'
 
-const { token, modeConditions, modeAttribute, libraryModes } = OPEN_PENCIL_PLUGIN_DATA
+const { token, modeConditions, modeAttribute, libraryModes } = OPEN_CANVAS_PLUGIN_DATA
 
 type TokenFields = Pick<Variable, 'unit' | 'expressions'>
 

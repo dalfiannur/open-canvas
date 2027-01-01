@@ -1,15 +1,15 @@
 import 'fake-indexeddb/auto'
 import { afterEach, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { CommentThread } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import type { CommentThread } from '@opencanvas/scene-graph'
 import {
   COMMENT_SORTS,
   listCommentThreads,
   readComments,
   writeComments
-} from '@open-pencil/scene-graph/comments'
+} from '@opencanvas/scene-graph/comments'
 
 import { executeWithDocumentUndo } from '@/app/automation/execution/editor'
 import { useCollabIdentity } from '@/app/collab/identity'

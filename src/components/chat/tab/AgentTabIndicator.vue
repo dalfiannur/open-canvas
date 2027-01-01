@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { DocumentKind } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { AgentActivity } from '@/app/ai/chat/activity'
 import { DOCUMENT_KIND_ICONS } from '@/components/document/kinds'

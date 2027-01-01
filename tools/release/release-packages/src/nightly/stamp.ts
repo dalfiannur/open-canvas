@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { nightlyVersionSchema } from '#release/version'
 import * as v from 'valibot'
 
-import { discoverPublicPackages } from '@open-pencil/package-artifacts-tools'
+import { discoverPublicPackages } from '@opencanvas/package-artifacts-tools'
 
 /** Where a build reads its version: the editor from the root manifest, the bundles from Tauri's config. */
 const STAMPED_FILES = ['package.json', 'desktop/tauri.conf.json'] as const

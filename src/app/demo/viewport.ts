@@ -1,4 +1,4 @@
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 type DemoViewportEditor = Pick<Editor, 'graph' | 'state' | 'zoomToBounds'>
 

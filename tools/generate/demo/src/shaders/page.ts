@@ -5,8 +5,8 @@
  */
 import { createRendererFromJSON } from 'shaders/core'
 
-import { stillFrameEncoding } from '@open-pencil/scene-graph/paints'
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
+import { stillFrameEncoding } from '@opencanvas/scene-graph/paints'
+import type { ShaderPreset } from '@opencanvas/scene-graph/shaders'
 
 export interface ShaderStillPage {
   renderStill(preset: ShaderPreset, width: number, height: number): Promise<string>

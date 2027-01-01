@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { FontFeature } from '@open-pencil/scene-graph'
+import type { FontFeature } from '@opencanvas/scene-graph'
 
 import {
   featureEnabled,

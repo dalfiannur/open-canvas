@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX, selectionToJSXWithLayers } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { shapeWithTextLabel } from '@open-pencil/scene-graph/generated'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { sceneNodeToJSX, selectionToJSXWithLayers } from '@opencanvas/design-jsx'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { shapeWithTextLabel } from '@opencanvas/scene-graph/generated'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 const BOARD = `
   <Frame name="Board" w={900} h={400}>

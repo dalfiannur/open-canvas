@@ -1,6 +1,6 @@
 //! Setting a text's font, alignment, and spacing in the panel.
 
-use open_pencil_native_model::text::{Align, LineHeight, Spacing, Text, VerticalAlign};
+use opencanvas_native_model::text::{Align, LineHeight, Spacing, Text, VerticalAlign};
 
 use super::*;
 

@@ -1,6 +1,6 @@
-import { REKA_ELEMENTS, type RekaRole } from '@open-pencil/design-jsx'
-import { COMPONENT_ATTRIBUTES } from '@open-pencil/dom-css/scene-graph'
-import { isOverlayKind } from '@open-pencil/scene-graph/behaviours'
+import { REKA_ELEMENTS, type RekaRole } from '@opencanvas/design-jsx'
+import { COMPONENT_ATTRIBUTES } from '@opencanvas/dom-css/scene-graph'
+import { isOverlayKind } from '@opencanvas/scene-graph/behaviours'
 
 import { REVEALED } from '../kit'
 

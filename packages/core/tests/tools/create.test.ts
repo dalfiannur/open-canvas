@@ -3,8 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import { getTool, runTool, setupToolTest, type ToolResult } from '#core-tests/helpers/tools'
 import * as v from 'valibot'
 
-import { toolJSONSchema } from '@open-pencil/core/tools'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { toolJSONSchema } from '@opencanvas/core/tools'
+import { expectDefined } from '@opencanvas/test-support/assert'
 /** The `render` tool answers with the rendered root and its child IDs. */
 interface RenderToolResult extends ToolResult {
   children: string[]

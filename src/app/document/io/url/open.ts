@@ -1,14 +1,14 @@
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
 import {
   fetchRemoteFile,
   RefusedPageError,
   remoteFileTitle,
   type RemoteFile
-} from '@open-pencil/core/io/remote'
-import type { DesignViewport } from '@open-pencil/dom-css'
-import { imageMimeType } from '@open-pencil/scene-graph/images'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/io/remote'
+import type { DesignViewport } from '@opencanvas/dom-css'
+import { imageMimeType } from '@opencanvas/scene-graph/images'
+import { errorMessage } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { pastePoint } from '@/app/editor/clipboard/paste/content'
 import { closeTab, createDocumentTab, openFileInNewTab } from '@/app/tabs'

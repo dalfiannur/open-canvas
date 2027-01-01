@@ -8,16 +8,16 @@ import Icons from 'unplugin-icons/vite'
 import Components from 'unplugin-vue-components/vite'
 import { defineConfig, loadEnv } from 'vite'
 
-import { ensureBrandAssets } from '@open-pencil/brand-tools'
-import { openPencil } from '@open-pencil/core/node/vite'
+import { ensureBrandAssets } from '@opencanvas/brand-tools'
+import { openCanvas } from '@opencanvas/core/node/vite'
 
 import packageJson from './package.json'
 import { viteBuildTarget } from './src/app/shell/support/baseline'
-import { createOpenPencilAliases } from './vite/aliases'
+import { createOpenCanvasAliases } from './vite/aliases'
 import {
   localAutomationRoute,
   localAutomationToken,
-  openPencilAutomationPlugin
+  openCanvasAutomationPlugin
 } from './vite/automation'
 import { bootSplashPlugin } from './vite/boot-splash'
 import { browserTestPlugin } from './vite/e2e'
@@ -38,19 +38,19 @@ export default defineConfig(async ({ command, mode }) => {
   const { automation, outDir } = build
   const env = loadEnv(mode, __dirname, 'VITE_')
   // The development server the browser tests start for `*.dev-server.spec.ts`.
-  const browserTests = command === 'serve' && process.env.OPENPENCIL_BROWSER_TESTS === '1'
+  const browserTests = command === 'serve' && process.env.OPENCANVAS_BROWSER_TESTS === '1'
   await ensureBrandAssets(['web'])
   return {
     resolve: {
-      alias: createOpenPencilAliases(__dirname)
+      alias: createOpenCanvasAliases(__dirname)
     },
     define: {
-      __OPENPENCIL_APP_VERSION__: JSON.stringify(packageJson.version),
-      __OPENPENCIL_LOCAL_AUTOMATION_TOKEN__: JSON.stringify(
+      __OPENCANVAS_APP_VERSION__: JSON.stringify(packageJson.version),
+      __OPENCANVAS_LOCAL_AUTOMATION_TOKEN__: JSON.stringify(
         automation ? localAutomationToken(command, mode) : null
       ),
-      __OPENPENCIL_LOCAL_AUTOMATION_URL__: JSON.stringify(automationRoute.browserURL),
-      __OPENPENCIL_LOCAL_AUTOMATION_HTTP_URL__: JSON.stringify(
+      __OPENCANVAS_LOCAL_AUTOMATION_URL__: JSON.stringify(automationRoute.browserURL),
+      __OPENCANVAS_LOCAL_AUTOMATION_HTTP_URL__: JSON.stringify(
         automationRoute.browserURL.replace(/^ws/, 'http')
       )
     },
@@ -66,11 +66,11 @@ export default defineConfig(async ({ command, mode }) => {
       }),
       tailwindcss(),
       // Not added to the page: Core loads behind the support gate, so the app's canvas module,
-      // which `boot.ts` loads, imports @open-pencil/core/runtime-assets/install itself.
-      openPencil({ inject: false }),
+      // which `boot.ts` loads, imports @opencanvas/core/runtime-assets/install itself.
+      openCanvas({ inject: false }),
       Icons({ compiler: 'vue3', customCollections: { ai: aiIconCollection() } }),
       Components({ resolvers: [IconsResolver({ prefix: 'icon', customCollections: ['ai'] })] }),
-      automation ? openPencilAutomationPlugin(command, mode, host) : undefined,
+      automation ? openCanvasAutomationPlugin(command, mode, host) : undefined,
       // The browser tests' module registry; the e2e build adds it itself (`vite/modes.ts`).
       browserTests ? browserTestPlugin() : undefined,
       vue(),
@@ -88,7 +88,7 @@ export default defineConfig(async ({ command, mode }) => {
       manifest: true,
       // Official releases upload their maps to PostHog for error reports, then remove them
       // (`tools/release/release-packages/src/sourcemaps/publish.ts`); no chunk links one.
-      sourcemap: build.sourcemaps && env.VITE_OPENPENCIL_FEEDBACK === 'on' ? 'hidden' : false,
+      sourcemap: build.sourcemaps && env.VITE_OPENCANVAS_FEEDBACK === 'on' ? 'hidden' : false,
       outDir,
       rolldownOptions: {
         input: Object.fromEntries(

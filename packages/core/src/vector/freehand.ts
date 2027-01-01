@@ -1,5 +1,5 @@
-import type { VectorNetwork, VectorSegment, VectorVertex } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { VectorNetwork, VectorSegment, VectorVertex } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 const ZERO: Vector = { x: 0, y: 0 }
 

@@ -2,10 +2,10 @@ import { expect, spyOn, test } from 'bun:test'
 
 import { watch } from 'vue'
 
-import { IORegistry } from '@open-pencil/core/io'
-import * as figModule from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { untilAborted, withDeadline } from '@open-pencil/std/timing'
+import { IORegistry } from '@opencanvas/core/io'
+import * as figModule from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { untilAborted, withDeadline } from '@opencanvas/std/timing'
 
 import * as htmlImporter from '@/app/document/io/importer'
 import {

@@ -3,8 +3,8 @@ import { SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { ref } from 'vue'
 
-import type { Fill, ImageFilters } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Fill, ImageFilters } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import LeftToRight from '@/components/ui/direction/LeftToRight.vue'
 import fillPickerTheme from '@/theme/fill-picker'

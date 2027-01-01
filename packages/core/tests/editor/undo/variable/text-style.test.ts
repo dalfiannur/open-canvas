@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
+import { createEditor } from '@opencanvas/core'
+import { createDefaultSourceMetadata } from '@opencanvas/scene-graph/node-defaults'
 
 const percent = (value: number) => ({ value, unit: 'PERCENT' }) as const
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { openDemoDocument, openTour } from '@/app/demo/document'
 import { createEditorStore } from '@/app/editor/session'

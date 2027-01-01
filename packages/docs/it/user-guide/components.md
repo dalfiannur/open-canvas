@@ -45,7 +45,7 @@ Puoi anche fare clic destro su un componente sulla tela e scegliere **Crea istan
 
 Modifica il componente: le sue dimensioni, i colori, il testo, il layout o i livelli al suo interno. Ogni istanza segue, tranne dove hai modificato tu quell’istanza.
 
-Per trovare il componente da cui proviene un’istanza, fai clic destro sull’istanza e scegli **Vai al componente principale**. OpenPencil apre la sua pagina e lo seleziona.
+Per trovare il componente da cui proviene un’istanza, fai clic destro sull’istanza e scegli **Vai al componente principale**. Open Canvas apre la sua pagina e lo seleziona.
 
 ## Modificare una sola istanza
 

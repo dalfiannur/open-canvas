@@ -16,15 +16,15 @@ import IconVariables from '~icons/lucide/variable'
 import IconZoomIn from '~icons/lucide/zoom-in'
 import IconZoomOut from '~icons/lucide/zoom-out'
 
-import type { BuiltinIOFormatId } from '@open-pencil/core/io'
-import { formatShortcutKeys, useEditorCommands } from '@open-pencil/vue/editor/commands'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
+import type { BuiltinIOFormatId } from '@opencanvas/core/io'
+import { formatShortcutKeys, useEditorCommands } from '@opencanvas/vue/editor/commands'
+import type { MenuEntry } from '@opencanvas/vue/editor/menu-model'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
+import { useMessages, useLocale } from '@opencanvas/vue/i18n'
 import type {
   CommandPaletteGroup,
   CommandPaletteItem
-} from '@open-pencil/vue/primitives/CommandPalette'
+} from '@opencanvas/vue/primitives/CommandPalette'
 
 import { createPlaceMenuActions } from '@/app/document/io/place'
 import { useEditorStore } from '@/app/editor/active-store'

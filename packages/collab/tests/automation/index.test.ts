@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { automationMessageTextSchema, type AutomationMessage } from '@open-pencil/collab/automation'
+import { automationMessageTextSchema, type AutomationMessage } from '@opencanvas/collab/automation'
 
 describe('automation messages', () => {
   test('read each kind of message from its JSON unchanged', () => {

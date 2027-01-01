@@ -3,8 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 import { materializeDocument, materializeFigArchive } from '#fig/document/materialize'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 const guid = (localID: number) => ({ sessionID: 1, localID })
 const under = (parent: number, position = '!') => ({ guid: guid(parent), position })

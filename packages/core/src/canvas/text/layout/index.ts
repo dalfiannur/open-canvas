@@ -8,7 +8,7 @@ import type {
   RectWidthStyle,
   RectWithDirection,
   ShapedLine
-} from '@open-pencil/canvaskit'
+} from '@opencanvas/canvaskit'
 
 import { blockCaretRect } from '#core/canvas/text/layout/caret'
 import { type BlockDrawing, blockDrawing, drawBlock } from '#core/canvas/text/layout/drawing'

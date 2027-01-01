@@ -3,12 +3,12 @@ import { describe, expect, test } from 'bun:test'
 import { designJSXProp } from '#design-jsx/index'
 import { propsToOverrides, shapeOverrides } from '#design-jsx/overrides/index'
 
-import { DEFAULT_GRADIENT_TRANSFORM } from '@open-pencil/scene-graph/gradient'
+import { DEFAULT_GRADIENT_TRANSFORM } from '@opencanvas/scene-graph/gradient'
 import {
   MAX_GRID_TRACKS,
   MAX_LAYOUT_LENGTH,
   MAX_LAYOUT_SPACING
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 
 describe('property names', () => {
   test('reads the first name of a property that is set', () => {

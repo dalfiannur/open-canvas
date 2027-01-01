@@ -8,9 +8,9 @@ import {
   LibraryRevisionIntegrityError,
   MemoryLibraryCatalog,
   type LibraryCatalog
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

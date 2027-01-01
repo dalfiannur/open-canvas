@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from 'bun:test'
 
 import { asCanvas } from '#core-tests/canvas/helpers'
 
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
 
 import { renderEffects } from '#core/canvas/shadows/render'
 

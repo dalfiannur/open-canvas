@@ -1,10 +1,10 @@
 import { DEFAULT_SLOT_CONTENT, type ComponentPropAssignment } from '#fig/instance-overrides/types'
 
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { ComponentPropertyDefinition, SceneNode } from '@open-pencil/scene-graph'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { ownsSlotContent, slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { appendAll } from '@open-pencil/std/arrays'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { ComponentPropertyDefinition, SceneNode } from '@opencanvas/scene-graph'
+import type { GUID } from '@opencanvas/scene-graph/primitives'
+import { ownsSlotContent, slotPropertyId } from '@opencanvas/scene-graph/slots'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import type { KiwiNodeChange, SceneNodeToKiwiContext } from './context'
 

@@ -1,28 +1,28 @@
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { TRANSFORM_FIELDS as NODE_TRANSFORM_FIELDS } from '@open-pencil/scene-graph/fields'
-import { visualBoundsToRect } from '@open-pencil/scene-graph/geometry'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { TRANSFORM_FIELDS as NODE_TRANSFORM_FIELDS } from '@opencanvas/scene-graph/fields'
+import { visualBoundsToRect } from '@opencanvas/scene-graph/geometry'
 import {
   fitPlacedBooleans,
   graphFitOptions,
   type GroupFitOptions
-} from '@open-pencil/scene-graph/group-bounds'
-import { findInstanceAncestor, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { recapturedAspectRatio } from '@open-pencil/scene-graph/layout'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/group-bounds'
+import { findInstanceAncestor, recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { recapturedAspectRatio } from '@opencanvas/scene-graph/layout'
+import type { Mat3 } from '@opencanvas/scene-graph/matrix'
+import { FITTED_CONTAINER_TYPES } from '@opencanvas/scene-graph/node-defaults'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 import {
   computeConstrainedResizeChanges,
   createResizeSnapshot,
   resizedGeometryChanges,
   type ResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { renameChanges } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/resize'
+import { rescaleNodeTree } from '@opencanvas/scene-graph/scaling'
+import { slotPropertyId } from '@opencanvas/scene-graph/slots'
+import { renameChanges } from '@opencanvas/scene-graph/text'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import {

@@ -1,7 +1,7 @@
 import { computed, toValue, type ComputedRef, type MaybeRefOrGetter, type Ref } from 'vue'
 
-import { worldToScreen, type ViewportTransform } from '@open-pencil/core/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import { worldToScreen, type ViewportTransform } from '@opencanvas/core/geometry'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 type CanvasVirtualReference = {
   getBoundingClientRect: () => DOMRect

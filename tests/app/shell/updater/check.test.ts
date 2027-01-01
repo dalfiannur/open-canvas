@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { createDeferred } from '@opencanvas/std/async'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   appPreferences,
@@ -45,7 +45,7 @@ beforeEach(() => {
 afterEach(async () => {
   jest.useRealTimers()
   if ('window' in globalThis) {
-    Reflect.deleteProperty(globalThis.window, '__OPENPENCIL_DESKTOP_CAPABILITIES__')
+    Reflect.deleteProperty(globalThis.window, '__OPENCANVAS_DESKTOP_CAPABILITIES__')
   }
   await clearTauriMocks()
   clearToasts()
@@ -60,7 +60,7 @@ describe('checkForAppUpdate', () => {
       calls.push(cmd)
       return AVAILABLE_UPDATE
     })
-    Object.defineProperty(window, '__OPENPENCIL_DESKTOP_CAPABILITIES__', {
+    Object.defineProperty(window, '__OPENCANVAS_DESKTOP_CAPABILITIES__', {
       value: Object.freeze({ selfUpdate: false, hostProcesses: true }),
       configurable: true
     })

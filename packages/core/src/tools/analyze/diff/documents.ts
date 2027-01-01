@@ -1,7 +1,7 @@
 import { union } from 'es-toolkit'
 
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { formatOperations } from './format'
 import { deltaOperations } from './operations'

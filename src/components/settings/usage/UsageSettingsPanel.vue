@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useDiagnosticsSettings } from '@/app/diagnostics/settings'
 import { formatNumber } from '@/app/i18n/number'

@@ -6,7 +6,7 @@ import type { AIModelSettings } from '@/app/ai/models/types'
 
 import { freshInstallModelSettings } from '#tests/helpers/ai/settings'
 
-/** A connection and model as versions that offered OpenPencil's own provider saved them. */
+/** A connection and model as versions that offered Open Canvas's own provider saved them. */
 const removedConnection = {
   id: 'connection-removed',
   providerID: 'openpencil',
@@ -73,7 +73,7 @@ const allRemoved = {
   vision: 'model-removed'
 }
 
-describe('settings saved with the removed OpenPencil provider', () => {
+describe('settings saved with the removed Open Canvas provider', () => {
   test('load as a fresh install when nothing else was set up', () => {
     const parsed = parseAIModelSettings(stored({ connections: [], models: [] }, allRemoved))
     expect(parsed).toEqual(freshInstallModelSettings())

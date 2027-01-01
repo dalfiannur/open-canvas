@@ -1,4 +1,4 @@
-import { REPORT_STEPS_LIMIT, type ReportStep } from '@open-pencil/feedback/contract'
+import { REPORT_STEPS_LIMIT, type ReportStep } from '@opencanvas/feedback/contract'
 
 import type { DiagnosticEvent } from '@/app/diagnostics'
 

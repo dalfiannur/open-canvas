@@ -1,6 +1,6 @@
 import { decode, parseFilename } from 'ufo'
 
-import { anySignal, DEADLINE_MS } from '@open-pencil/std/timing'
+import { anySignal, DEADLINE_MS } from '@opencanvas/std/timing'
 
 /**
  * The document at `url`, named as its address names it. The download, its body included, may take

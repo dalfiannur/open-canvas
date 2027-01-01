@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     Color, Effect as FigEffect, EffectType, Image, ImageScaleMode, Paint, PaintType,
 };
 
@@ -140,7 +140,7 @@ pub enum Effect {
 }
 
 /// The Gaussian standard deviation that draws a Figma blur radius as Figma does, as
-/// `blurSigma` in `@open-pencil/scene-graph/blur` measured it.
+/// `blurSigma` in `@opencanvas/scene-graph/blur` measured it.
 #[must_use]
 pub fn blur_sigma(radius: f32) -> f32 {
     radius.max(0.0) * 0.43

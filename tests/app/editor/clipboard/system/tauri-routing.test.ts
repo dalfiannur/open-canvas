@@ -17,7 +17,7 @@ import {
   rectangle,
   symbolInstance,
   symbolMaster
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 import { clearInMemoryClipboardHTML } from '@/app/editor/clipboard/memory'
 import type { EditorStore } from '@/app/editor/session'

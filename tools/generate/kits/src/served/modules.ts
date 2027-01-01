@@ -1,6 +1,6 @@
 import type { Plugin } from 'vite'
 
-import { es } from '@open-pencil/emit'
+import { es } from '@opencanvas/emit'
 
 /** The module a kit's stories import its modules from. */
 export const KIT_MODULES = 'virtual:kit-modules'
@@ -17,7 +17,7 @@ const MODULES_EXPORT = es.parseModule('export const modules = $modules')
  */
 export function kitModulesPlugin(modules: Record<string, string>): Plugin {
   return {
-    name: 'open-pencil:kit-modules',
+    name: 'opencanvas:kit-modules',
     resolveId: (id) => (id === KIT_MODULES ? KIT_MODULES_ID : undefined),
     load(id) {
       if (id !== KIT_MODULES_ID) return undefined

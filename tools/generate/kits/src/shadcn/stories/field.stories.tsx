@@ -10,7 +10,7 @@ export default { title: 'shadcn/Field' }
 
 /** Field, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => (
     <Field className="w-80">
       <FieldLabel htmlFor="username">Username</FieldLabel>

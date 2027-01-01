@@ -7,16 +7,16 @@ import { isShadowCarrier } from '#dom-css/shadow-carrier'
 import type { DesignElement, DesignNode, DesignText } from '#dom-css/types'
 import { omit } from 'es-toolkit/object'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourOwner,
   layerPath,
   partBinding,
   readBehaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
-import { instanceSlotFrames, slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/behaviours'
+import { readIcon } from '@opencanvas/scene-graph/icons'
+import { instanceMainComponent } from '@opencanvas/scene-graph/instances'
+import { instanceSlotFrames, slotPropertyId } from '@opencanvas/scene-graph/slots'
 
 import type { StateElement } from './types'
 

@@ -1,13 +1,8 @@
-import type {
-  SceneNode,
-  VectorNetwork,
-  VectorSegment,
-  VectorVertex
-} from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { cloneVectorNetwork } from '@open-pencil/scene-graph/copy'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
+import type { SceneNode, VectorNetwork, VectorSegment, VectorVertex } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { cloneVectorNetwork } from '@opencanvas/scene-graph/copy'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { transformVectorNetwork } from '@opencanvas/scene-graph/vector-network'
 
 import type { EditorContext, EditorState, ResumedPath } from '#core/editor/types'
 import { editsHandlesOnly, pathEditable } from '#core/editor/vector/limits'

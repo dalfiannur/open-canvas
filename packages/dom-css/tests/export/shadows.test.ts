@@ -1,22 +1,22 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { DesignElement, DesignNode } from '@open-pencil/dom-css'
+import type { DesignElement, DesignNode } from '@opencanvas/dom-css'
 import {
   isShadowCarrier,
   sceneNodeToDesignDocument,
   SHADOW_CARRIER_ATTRIBUTE,
   type SceneGraphToDesignOptions
-} from '@open-pencil/dom-css/export'
-import { SceneGraph, type Effect, type SceneNode, type Stroke } from '@open-pencil/scene-graph'
-import { DEFAULT_MOTION_TIMELINE } from '@open-pencil/scene-graph/motion'
-import { createShaderPaint, withShaderPaints } from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/dom-css/export'
+import { SceneGraph, type Effect, type SceneNode, type Stroke } from '@opencanvas/scene-graph'
+import { DEFAULT_MOTION_TIMELINE } from '@opencanvas/scene-graph/motion'
+import { createShaderPaint, withShaderPaints } from '@opencanvas/scene-graph/shaders'
 import {
   createSlide,
   createSlideGrid,
   createSlideRow,
   defaultLayerAnimation
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 const SHADOW_COLOR = { r: 0, g: 0, b: 0, a: 0.5 }
 

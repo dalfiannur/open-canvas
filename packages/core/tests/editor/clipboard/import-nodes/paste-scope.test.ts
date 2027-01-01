@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 
-import { importClipboardNodes } from '@open-pencil/core/clipboard'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { importClipboardNodes } from '@opencanvas/core/clipboard'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 describe('importClipboardNodes: paste linkage scoping', () => {
   // This suite proves scoped paste linkage is load-bearing. Test 1 locks the

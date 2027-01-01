@@ -1,13 +1,13 @@
 import { pick } from 'es-toolkit'
 
-import type { RelativeSize, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { RelativeSize, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   parseCSSAlignItems,
   parseCSSFlexDirection,
   parseCSSJustifyContent,
   parseCSSNumber,
   splitCSSValue
-} from '@open-pencil/scene-graph/css'
+} from '@opencanvas/scene-graph/css'
 import {
   autoLayoutSizingFields,
   fillSizingFields,
@@ -15,7 +15,7 @@ import {
   layoutSizingUpdates,
   parseRelativeSize,
   textAutoResizeFor
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import { contentBoxExtras, paintsBox } from './box'

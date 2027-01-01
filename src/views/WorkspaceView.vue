@@ -6,9 +6,9 @@ import { whenever } from '@vueuse/core'
 import { onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { readEmbedderOrigin } from '@open-pencil/embed'
-import { errorMessage } from '@open-pencil/std/errors'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { readEmbedderOrigin } from '@opencanvas/embed'
+import { errorMessage } from '@opencanvas/std/errors'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   aiSetupDialogOpen,

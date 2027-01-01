@@ -1,10 +1,10 @@
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   emptyBehaviour,
   withListingPart,
   type BehaviourKind,
   type ListingPart
-} from '@open-pencil/scene-graph/behaviours'
+} from '@opencanvas/scene-graph/behaviours'
 
 import { COLORS, componentSet, slot, withTextProperty } from './sets'
 

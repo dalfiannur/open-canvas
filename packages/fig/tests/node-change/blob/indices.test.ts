@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { mapBlobIndices, shareMappedBlobIndices } from '@open-pencil/fig/node-change'
+import { mapBlobIndices, shareMappedBlobIndices } from '@opencanvas/fig/node-change'
 
 const bytes = new Uint8Array([1, 2])
 

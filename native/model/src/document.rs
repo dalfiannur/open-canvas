@@ -8,7 +8,7 @@ use std::{
     sync::Arc,
 };
 
-use open_pencil_fig::{
+use opencanvas_fig::{
     Document as FigDocument,
     expand::{OccurrenceFlags, OccurrenceId},
     model::{Matrix, NodeChange, NodeType, StrokeAlign, Vector},
@@ -490,7 +490,7 @@ impl Images {
     pub(crate) fn load(
         &mut self,
         fig: &FigDocument,
-        image: &open_pencil_fig::model::Image,
+        image: &opencanvas_fig::model::Image,
     ) -> Option<Arc<Bitmap>> {
         let hash = image.hash.as_deref()?;
         if let Some(known) = self.decoded.get(hash) {
@@ -499,7 +499,7 @@ impl Images {
         // A pasted image can live in the document's blobs rather than in the archive.
         let bitmap = match image.data_blob.and_then(|index| fig.blob(index)) {
             Some(bytes) => Bitmap::decode(hash.to_vec(), bytes),
-            None => open_pencil_fig::container::read_image(&self.file, hash)
+            None => opencanvas_fig::container::read_image(&self.file, hash)
                 .ok()
                 .flatten()
                 .and_then(|bytes| Bitmap::decode(hash.to_vec(), &bytes)),
@@ -512,7 +512,7 @@ impl Images {
 
 #[derive(Debug)]
 pub enum LoadError {
-    Fig(open_pencil_fig::Error),
+    Fig(opencanvas_fig::Error),
 }
 
 impl fmt::Display for LoadError {
@@ -525,8 +525,8 @@ impl fmt::Display for LoadError {
 
 impl std::error::Error for LoadError {}
 
-impl From<open_pencil_fig::Error> for LoadError {
-    fn from(error: open_pencil_fig::Error) -> Self {
+impl From<opencanvas_fig::Error> for LoadError {
+    fn from(error: opencanvas_fig::Error) -> Self {
         Self::Fig(error)
     }
 }
@@ -561,7 +561,7 @@ impl Document {
                     components: Vec::new(),
                 })
             })
-            .collect::<open_pencil_fig::Result<Vec<_>>>()?;
+            .collect::<opencanvas_fig::Result<Vec<_>>>()?;
         let mut pages = pages;
         let mut images = Images {
             file,
@@ -657,7 +657,7 @@ impl Document {
 pub(crate) struct LayerIds(HashMap<u64, u32>);
 
 /// The page's topmost layers: the page's own layer holds those shown on it.
-fn roots(expansion: &open_pencil_fig::Expansion<'_>) -> Vec<OccurrenceId> {
+fn roots(expansion: &opencanvas_fig::Expansion<'_>) -> Vec<OccurrenceId> {
     expansion
         .occurrences
         .keys()
@@ -678,7 +678,7 @@ pub(crate) fn read_layers(
     page: u64,
     ids: &mut LayerIds,
     next_id: &mut u32,
-) -> open_pencil_fig::Result<Option<(Vec<Layer>, Occurrences)>> {
+) -> opencanvas_fig::Result<Option<(Vec<Layer>, Occurrences)>> {
     let position = fig
         .index
         .pages
@@ -703,15 +703,15 @@ pub(crate) fn read_layers(
     let layers = roots(&expansion)
         .into_iter()
         .map(|at| reading.layer(at, false, 0, None))
-        .collect::<open_pencil_fig::Result<Vec<_>>>()?;
+        .collect::<opencanvas_fig::Result<Vec<_>>>()?;
     Ok(Some((layers, reading.occurrences)))
 }
 
 /// What reading one page's layers takes.
 struct Reading<'a, 'f> {
     fig: &'f FigDocument,
-    expansion: &'a open_pencil_fig::Expansion<'f>,
-    values: &'a open_pencil_fig::Properties<'f>,
+    expansion: &'a opencanvas_fig::Expansion<'f>,
+    values: &'a opencanvas_fig::Properties<'f>,
     keys: &'a Keys,
     images: &'a mut Images,
     ids: &'a mut LayerIds,
@@ -742,7 +742,7 @@ impl Reading<'_, '_> {
         in_instance: bool,
         parent_key: u64,
         scales: Option<&Arc<[f32]>>,
-    ) -> open_pencil_fig::Result<Layer> {
+    ) -> opencanvas_fig::Result<Layer> {
         let fields = self.values.of(at)?;
         let record = self.expansion.occurrences[at].record;
         // A layer outside instances is its record wherever it moves to; what an instance holds
@@ -777,14 +777,14 @@ impl Reading<'_, '_> {
             .collect::<Vec<_>>()
             .into_iter()
             .map(|child| self.layer(child, below_instance, key, held.as_ref()))
-            .collect::<open_pencil_fig::Result<Vec<_>>>()?;
+            .collect::<opencanvas_fig::Result<Vec<_>>>()?;
         let mut layer = read_layer(self.fig, &fields, id, children);
         layer.guid = self.fig.index.records[record].guid;
         layer.in_instance = in_instance;
         layer.scales = scales.cloned();
         let occurrence = &self.expansion.occurrences[at];
         layer.component = (occurrence.flags.contains(OccurrenceFlags::INSTANCE)
-            && occurrence.expands != open_pencil_fig::index::NO_GUID)
+            && occurrence.expands != opencanvas_fig::index::NO_GUID)
             .then_some(occurrence.expands);
         let (fig, images) = (self.fig, &mut *self.images);
         let named = |reference| self.keys.resolve(fig, reference);
@@ -798,7 +798,7 @@ impl Reading<'_, '_> {
             effect: named(fields.style_id_for_effect()),
             grid: named(fields.style_id_for_grid()),
         };
-        let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
+        let mut load = |image: &opencanvas_fig::model::Image| images.load(fig, image);
         for list in [PaintList::Fills, PaintList::Strokes] {
             let paints = match list {
                 PaintList::Fills => fields.fill_paints(),
@@ -824,7 +824,7 @@ fn whole(fields: &NodeChange) -> bool {
 /// The outlines of a layer's `fillGeometry` or `strokeGeometry`.
 fn outlines_of(
     fig: &FigDocument,
-    paths: Option<&Vec<open_pencil_fig::model::Path>>,
+    paths: Option<&Vec<opencanvas_fig::model::Path>>,
 ) -> Vec<Outline> {
     paths
         .into_iter()
@@ -835,7 +835,7 @@ fn outlines_of(
                 commands: decode_commands(blob),
                 even_odd: matches!(
                     path.winding_rule,
-                    Some(open_pencil_fig::model::WindingRule::Odd)
+                    Some(opencanvas_fig::model::WindingRule::Odd)
                 ),
             })
         })

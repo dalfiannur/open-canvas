@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { handleMoveMove, handleMoveUp } from '#vue/shared/input/move/drag'
 import { handleSelectDown, type HitTestFns } from '#vue/shared/input/select/press'

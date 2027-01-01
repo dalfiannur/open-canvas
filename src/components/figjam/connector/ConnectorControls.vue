@@ -2,9 +2,9 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { ConnectorLineType, StrokeCap } from '@open-pencil/scene-graph'
-import type { FigJamColorName } from '@open-pencil/scene-graph/figjam'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { ConnectorLineType, StrokeCap } from '@opencanvas/scene-graph'
+import type { FigJamColorName } from '@opencanvas/scene-graph/figjam'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useConnectorOptions } from '@/components/figjam/connector/options'
 import FigJamPalette from '@/components/figjam/FigJamPalette.vue'

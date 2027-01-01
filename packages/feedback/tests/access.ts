@@ -4,7 +4,7 @@ import { exportJWK, generateKeyPair, SignJWT, type CryptoKey } from 'jose'
 import type { TestService } from './harness'
 
 /** The Access team and application `tests/harness.ts` configures the service with. */
-export const ACCESS_TEAM = 'https://openpencil.cloudflareaccess.com'
+export const ACCESS_TEAM = 'https://opencanvas.cloudflareaccess.com'
 export const ACCESS_AUDIENCE = 'admin-audience'
 
 /**

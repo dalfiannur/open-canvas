@@ -1,7 +1,7 @@
 import type { ElementNode } from 'comark/core'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { joinSpecBlocks } from '@open-pencil/scene-graph/specs'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { joinSpecBlocks } from '@opencanvas/scene-graph/specs'
 
 import { specComponents } from '#core/specs/components'
 import { blockMarkdown, SPEC_INSTANCE_COMPONENT } from '#core/specs/parse'

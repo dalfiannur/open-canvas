@@ -169,7 +169,7 @@ export function specSyntax(): ComarkPlugin[] {
 }
 
 const specBundlePlugin = defineComarkPlugin((bundle?: SpecBundle) => ({
-  name: 'open-pencil-spec-bundle',
+  name: 'opencanvas-spec-bundle',
   post: (state) => {
     if (bundle) resolveSpecElements(state.tree, bundle)
   }

@@ -1,6 +1,6 @@
 //! The toolbar floating at the bottom of the canvas, its tools grouped as Figma's.
 
-use open_pencil_native_model::create::NewLayer;
+use opencanvas_native_model::create::NewLayer;
 use rune::{Color, El, Icon, el, icon, row};
 use rune_kit_core::Placement;
 

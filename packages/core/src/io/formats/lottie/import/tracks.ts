@@ -1,9 +1,9 @@
 import { uniq } from 'es-toolkit/array'
 
-import type { Easing } from '@open-pencil/scene-graph'
-import { segmentProgress } from '@open-pencil/scene-graph/motion'
-import type { Keyframe, KeyframeTrack, KeyframeValue } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import type { Easing } from '@opencanvas/scene-graph'
+import { segmentProgress } from '@opencanvas/scene-graph/motion'
+import type { Keyframe, KeyframeTrack, KeyframeValue } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 import type { Key, Property, Tangent } from './read'
 

@@ -1,6 +1,6 @@
 import { defineConfig } from 'tsdown'
 
-import { libraryConfig } from '@open-pencil/package-artifacts-tools/tsdown'
+import { libraryConfig } from '@opencanvas/package-artifacts-tools/tsdown'
 
 export default defineConfig(
   libraryConfig({
@@ -15,7 +15,7 @@ export default defineConfig(
     hash: true,
     chunks: 'default',
     // The MCP server ships inside the CLI; Core and CanvasKit are the CLI's dependencies.
-    alwaysBundle: ['@open-pencil/mcp', /^@open-pencil\/mcp\//],
-    neverBundle: ['@open-pencil/core', /^@open-pencil\/core\//, '@open-pencil/canvaskit']
+    alwaysBundle: ['@opencanvas/mcp', /^@opencanvas\/mcp\//],
+    neverBundle: ['@opencanvas/core', /^@opencanvas\/core\//, '@opencanvas/canvaskit']
   })
 )

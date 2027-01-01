@@ -40,8 +40,8 @@ import { exportStorybook } from '#dom-css/index'
 import { createSSRApp, h, type Component } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 
-import { emptyBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { cssRules, fileText } from '@open-pencil/test-support/dom-css'
+import { emptyBehaviour } from '@opencanvas/scene-graph/behaviours'
+import { cssRules, fileText } from '@opencanvas/test-support/dom-css'
 
 afterAll(removeApp)
 
@@ -590,7 +590,7 @@ describe('generated Vue stories', () => {
   test('tag every state after Default, so Storybook can show one story per component', async () => {
     const { stories } = await generate(switchSet())
     const tags = (name: string) => (stories[name] as { tags?: string[] } | undefined)?.tags
-    expect((stories.default as { tags: string[] }).tags).toContain('openpencil')
+    expect((stories.default as { tags: string[] }).tags).toContain('opencanvas')
     expect(tags('Default')).toBeUndefined()
     expect(tags('Checked')).toEqual(['variant'])
     expect(tags('Disabled')).toEqual(['variant'])

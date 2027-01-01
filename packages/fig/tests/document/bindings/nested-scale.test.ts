@@ -9,11 +9,11 @@ import {
 } from '#fig-tests/helpers/instance-overrides/nested-scale'
 import { materializeDocument } from '#fig/document/materialize'
 
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { scaledAtFloat32, scaledThroughFloat32 } from '@open-pencil/scene-graph/scaling'
-import { bindingScaleFactors, reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { scaledAtFloat32, scaledThroughFloat32 } from '@opencanvas/scene-graph/scaling'
+import { bindingScaleFactors, reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const INNER = Math.fround(1.2)
 const OUTER = Math.fround(1.3)

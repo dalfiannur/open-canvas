@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Document, Page},
     history::{PaintList, effect_entries},
 };

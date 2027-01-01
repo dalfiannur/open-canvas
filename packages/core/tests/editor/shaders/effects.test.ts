@@ -1,16 +1,16 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type Effect, type Fill } from '@open-pencil/scene-graph'
-import { copyEffects } from '@open-pencil/scene-graph/copy'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type Effect, type Fill } from '@opencanvas/scene-graph'
+import { copyEffects } from '@opencanvas/scene-graph/copy'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 import {
   shaderEffectFrame,
   shaderOfEffect,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/shaders'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { clipShaderEffectFrame, renderShaderEffectInput } from '#core/editor/shaders/input'

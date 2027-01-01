@@ -6,10 +6,10 @@ import { checkpointComponent, restoreComponentCheckpoint } from '#fig/document/c
 import { interpretComponent } from '#fig/instance-overrides/interpret'
 import { materializeInstance } from '#fig/instance-overrides/materialize-instance'
 
-import { createFigDocumentSession } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { createFigDocumentSession } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('checkpoint recovery keeps the effective fill of a swapped instance on a lazy page', async () => {
   const paint = (r: number): NonNullable<NodeChange['fillPaints']> => [

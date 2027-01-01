@@ -2,8 +2,8 @@ import { expect, spyOn, test } from 'bun:test'
 
 import { effect } from '#core-tests/canvas/blur/helpers'
 
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas'
 import { getCanvasKit } from '#core/canvaskit'

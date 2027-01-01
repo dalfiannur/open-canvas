@@ -1,15 +1,15 @@
 import { compact, isEmptyObject, isEqual, pick, pickBy } from 'es-toolkit'
 import { toRaw } from 'vue'
 
-import { getNodeEditCapability, type Editor } from '@open-pencil/core'
-import { ROTATION_SNAP_DEGREES } from '@open-pencil/core/constants'
-import { createSceneGeometry } from '@open-pencil/core/geometry'
-import { computeLayoutsAround } from '@open-pencil/core/layout'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { selectionPlacement, type SelectionPlacement } from '@open-pencil/scene-graph/coordinate'
-import { REPARENTED_SHAPE_FIELDS } from '@open-pencil/scene-graph/fields'
-import { layerRotates } from '@open-pencil/scene-graph/generated'
-import { drawsSquare, rotatedAboutChanges } from '@open-pencil/scene-graph/stretch'
+import { getNodeEditCapability, type Editor } from '@opencanvas/core'
+import { ROTATION_SNAP_DEGREES } from '@opencanvas/core/constants'
+import { createSceneGeometry } from '@opencanvas/core/geometry'
+import { computeLayoutsAround } from '@opencanvas/core/layout'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { selectionPlacement, type SelectionPlacement } from '@opencanvas/scene-graph/coordinate'
+import { REPARENTED_SHAPE_FIELDS } from '@opencanvas/scene-graph/fields'
+import { layerRotates } from '@opencanvas/scene-graph/generated'
+import { drawsSquare, rotatedAboutChanges } from '@opencanvas/scene-graph/stretch'
 
 import {
   hitTestBoxRotation,

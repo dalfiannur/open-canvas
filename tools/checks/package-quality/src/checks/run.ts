@@ -1,7 +1,7 @@
 import { compact, mapAsync } from 'es-toolkit'
 
-import { CommandError, runCommand, type CommandRequest } from '@open-pencil/package-artifacts-tools'
-import { toError } from '@open-pencil/std/errors'
+import { CommandError, runCommand, type CommandRequest } from '@opencanvas/package-artifacts-tools'
+import { toError } from '@opencanvas/std/errors'
 
 /** Drain every check before reporting failures, so callers can safely remove shared fixtures. */
 export async function runPackageChecks(

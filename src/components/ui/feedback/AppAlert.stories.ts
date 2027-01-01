@@ -1,4 +1,4 @@
-import { alertTheme } from '@open-pencil/theme'
+import { alertTheme } from '@opencanvas/theme'
 
 import preview from '#storybook/preview'
 
@@ -42,13 +42,13 @@ export const Error = meta.story({
   }
 })
 
-/** An alert in each tone, as Open Canvas's own UI kit draws it (`parameters.openpencil`). */
+/** An alert in each tone, as Open Canvas's own UI kit draws it (`parameters.opencanvas`). */
 export const Variants = meta.story({
   args: {
     heading: 'Fonts are missing',
     description: 'Two families fall back to Inter until they load.'
   },
-  parameters: { openpencil: { variants: { tone: 'Tone' }, cell: { width: 360, height: 96 } } },
+  parameters: { opencanvas: { variants: { tone: 'Tone' }, cell: { width: 360, height: 96 } } },
   render: (args) => ({
     components: { AppAlert },
     setup: () => ({ args }),

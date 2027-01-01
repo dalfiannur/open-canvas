@@ -1,5 +1,5 @@
-import { motionTarget, type MotionPreset } from '@open-pencil/scene-graph/motion'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { motionTarget, type MotionPreset } from '@opencanvas/scene-graph/motion'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 const MOTION_FIELDS = {
   translationX: 'positionX',

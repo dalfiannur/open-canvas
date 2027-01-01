@@ -1,14 +1,14 @@
 # Bun configuration.
 # Preload discovery-file isolation for every `bun test` run so engine tests
 # never clobber the real ~/Library/Application Support/OpenCanvas/mcp.json
-# (which would break a running OpenPencil desktop app). See
+# (which would break a running Open Canvas desktop app). See
 # tests/helpers/mcp/discovery-isolation.ts for the rationale. Web font
 # providers start off, so no test reaches the network (tests/helpers/fonts/offline.ts).
 [test]
 preload = [
-  "@open-pencil/test-support/vue/document",
-  "@open-pencil/test-support/vue/sfc",
-  "@open-pencil/test-support/vue/icons",
+  "@opencanvas/test-support/vue/document",
+  "@opencanvas/test-support/vue/sfc",
+  "@opencanvas/test-support/vue/icons",
   "./tests/helpers/mcp/discovery-isolation.ts",
   "./tests/helpers/fonts/offline.ts"
 ]

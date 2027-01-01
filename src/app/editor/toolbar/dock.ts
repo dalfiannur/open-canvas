@@ -1,12 +1,12 @@
 import { onScopeDispose, toValue, watch, watchEffect, type MaybeRefOrGetter } from 'vue'
 
-import type { ViewportInsets } from '@open-pencil/core'
+import type { ViewportInsets } from '@opencanvas/core'
 import {
   TOOLBAR_ALIGNS,
   TOOLBAR_SIDES,
   type ToolbarAlign,
   type ToolbarSide
-} from '@open-pencil/vue/primitives/Toolbar'
+} from '@opencanvas/vue/primitives/Toolbar'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

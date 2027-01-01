@@ -4,7 +4,7 @@
 
 use std::{fmt::Write as _, path::Path};
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::Document,
     paint::{Effect, Fill, Rgba},
     styles::{StyleKind, StyleSlot},

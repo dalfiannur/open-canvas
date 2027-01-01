@@ -3,8 +3,8 @@ import { afterEach, describe, test } from 'bun:test'
 import { createEditorWithRenderer, disposeFlattenEditors } from '#core-tests/helpers/flatten'
 import { expectStorableEdit } from '#core-tests/helpers/history/storable'
 
-import { STATUS_WORKFLOW_PRESETS, writeStatusWorkflow } from '@open-pencil/scene-graph/statuses'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { STATUS_WORKFLOW_PRESETS, writeStatusWorkflow } from '@opencanvas/scene-graph/statuses'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditor, type Editor } from '#core/editor'
 

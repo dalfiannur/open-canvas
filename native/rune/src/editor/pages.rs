@@ -1,7 +1,7 @@
 //! The pages: their list in the sidebar, one added, renamed, or deleted, and the shown one's
 //! color.
 
-use open_pencil_native_model::{history::Property, paint::Rgba};
+use opencanvas_native_model::{history::Property, paint::Rgba};
 use rune::{
     DragPayload, El, Key, PayloadHover, PayloadHoverPhase, ScrollSpec, TextEdit, Tx, col, el, row,
     text_input,

@@ -1,12 +1,12 @@
 import { afterEach, beforeAll, describe, expect, spyOn, test } from 'bun:test'
 
-import { createEditor, EDIT_VIEW, NO_HOST_RESTRICTIONS } from '@open-pencil/core'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { BOARD_GRID } from '@open-pencil/core/constants'
-import { renderThumbnail } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { setDocumentThumbnail } from '@open-pencil/scene-graph/thumbnail'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, EDIT_VIEW, NO_HOST_RESTRICTIONS } from '@opencanvas/core'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { BOARD_GRID } from '@opencanvas/core/constants'
+import { renderThumbnail } from '@opencanvas/core/io/formats/raster'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { setDocumentThumbnail } from '@opencanvas/scene-graph/thumbnail'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { drawHomeCardCover, homeCardCoverFromTiles } from '@/app/recent-files/thumbnails'
 import {

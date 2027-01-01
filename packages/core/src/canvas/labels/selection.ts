@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode, SceneGraph } from '@open-pencil/scene-graph'
-import { rectToVisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneNode, SceneGraph } from '@opencanvas/scene-graph'
+import { rectToVisualBounds } from '@opencanvas/scene-graph/geometry'
 
 import type { SkiaRenderer, RenderOverlays } from '#core/canvas/renderer/skia'
 import {

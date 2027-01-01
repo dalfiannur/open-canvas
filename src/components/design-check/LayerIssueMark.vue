@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { LayerIssueMark } from '@/app/editor/design-check/layers'
 import SeverityIcon from '@/components/ui/feedback/SeverityIcon.vue'

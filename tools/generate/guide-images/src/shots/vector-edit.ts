@@ -46,7 +46,7 @@ export const SHOTS: Record<string, Shot> = {
         ZOOM
       )
       await page.evaluate((operations) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('No store')
         const board = store.graph.getChildren(store.state.currentPageId)[0]
         for (const [index, { operation }] of operations.entries()) {

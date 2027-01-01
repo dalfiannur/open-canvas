@@ -1,15 +1,15 @@
 import { isEqual, uniq, uniqWith } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { Easing } from '@open-pencil/scene-graph'
+import type { Easing } from '@opencanvas/scene-graph'
 import {
   MOTION_SAMPLES_PER_SECOND,
   segmentProgress,
   simplifiedSamples
-} from '@open-pencil/scene-graph/motion'
-import { easingBezier, easingSpring } from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
-import { isRecord } from '@open-pencil/std/records'
+} from '@opencanvas/scene-graph/motion'
+import { easingBezier, easingSpring } from '@opencanvas/scene-graph/variables'
+import { appendAll } from '@opencanvas/std/arrays'
+import { isRecord } from '@opencanvas/std/records'
 
 import type { LottieBezier, LottieKeyframe, LottieTangent, LottieValue } from './model'
 

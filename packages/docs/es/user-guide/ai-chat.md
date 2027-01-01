@@ -104,14 +104,14 @@ La pestaña **Local MCP** define las herramientas para los [agentes de programac
 
 ::: v-pre
 
-**Ajustes → Prompts** contiene lo que OpenPencil le dice a la IA:
+**Ajustes → Prompts** contiene lo que Open Canvas le dice a la IA:
 
-- **Agente de diseño**: tus instrucciones para el chat, añadidas después de las de OpenPencil. **Replace OpenPencil's** usa las tuyas en su lugar; sin las de OpenPencil, la IA puede usar mal sus herramientas.
+- **Agente de diseño**: tus instrucciones para el chat, añadidas después de las de Open Canvas. **Replace Open Canvas's** usa las tuyas en su lugar; sin las de Open Canvas, la IA puede usar mal sus herramientas.
 - **Revisión**, **Títulos de chats** y **Resúmenes de compactación**: los prompts de esas tareas. Son plantillas de [Knap](https://knap.md), donde `{{ focus }}` inserta un valor. El editor marca los errores y muestra una vista previa del resultado.
 
 :::
 
-**Restablecer valores predeterminados** recupera las de OpenPencil.
+**Restablecer valores predeterminados** recupera las de Open Canvas.
 
 ## Conectar otras herramientas {#external-mcp-connections}
 
@@ -121,4 +121,4 @@ Con un modelo de API, el chat pregunta antes de cada llamada a las herramientas 
 
 ## Recibir notificaciones
 
-Cuando la IA pide permiso y no respondes en unos segundos, OpenPencil envía una notificación, para que puedas trabajar mientras tanto en otra app. **Ajustes → Notificaciones** también puede avisarte cuando termina una respuesta. En el navegador, haz clic primero ahí en **Permitir notificaciones**.
+Cuando la IA pide permiso y no respondes en unos segundos, Open Canvas envía una notificación, para que puedas trabajar mientras tanto en otra app. **Ajustes → Notificaciones** también puede avisarte cuando termina una respuesta. En el navegador, haz clic primero ahí en **Permitir notificaciones**.

@@ -1,8 +1,8 @@
 import { useDocumentVisibility, useEventListener, useIntervalFn, whenever } from '@vueuse/core'
 import { watch } from 'vue'
 
-import { messageStores } from '@open-pencil/vue/i18n'
-import { useOpenOverlays } from '@open-pencil/vue/lifecycle/overlays'
+import { messageStores } from '@opencanvas/vue/i18n'
+import { useOpenOverlays } from '@opencanvas/vue/lifecycle/overlays'
 
 import { confirmAppExit } from '@/app/document/close/exit'
 import { toast } from '@/app/shell/ui'

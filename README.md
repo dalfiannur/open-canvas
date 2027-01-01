@@ -42,6 +42,12 @@ Use a coding agent you already have, such as Claude Code, Codex, or Gemini CLI, 
 
 Open **Settings → Models → Run guided setup** and choose the agent. Guided setup installs its connector, signs it in, and confirms it reaches the canvas tools.
 
+To teach an agent the CLI and the MCP tools, install the skill in this repository:
+
+```sh
+npx skills add dalfiannur/open-canvas
+```
+
 ### MCP server
 
 The app carries its own MCP server, so Claude Code, Cursor, or any other MCP client can inspect, modify, and export the open document. It listens only on your machine, at `http://127.0.0.1:7650/mcp`; **Settings → MCP** shows the address and whether it runs.
@@ -63,19 +69,19 @@ The token changes each time the server starts. On a machine only you use, you ca
 The CLI works on design files without opening the editor. It has no published package yet, so run it from a [checkout](#contributing) of this repository:
 
 ```sh
-bun packages/cli/src/index.ts tree design.fig                            # Print the layers
-bun packages/cli/src/index.ts query design.fig "//FRAME[@width < 300]"   # Find layers with XPath
-bun packages/cli/src/index.ts export design.fig -f tailwind-jsx          # Also PNG, SVG, PDF, and more
-bun packages/cli/src/index.ts convert design.pen -o design.fig           # Between document formats
-bun packages/cli/src/index.ts import card.html --css card.css            # HTML/CSS → editable .fig
-bun packages/cli/src/index.ts lint design.fig --preset strict            # Naming, layout, accessibility
-bun packages/cli/src/index.ts analyze colors design.fig                  # Also typography, spacing, clusters
+bun opencanvas tree design.fig                            # Print the layers
+bun opencanvas query design.fig "//FRAME[@width < 300]"   # Find layers with XPath
+bun opencanvas export design.fig -f tailwind-jsx          # Also PNG, SVG, PDF, and more
+bun opencanvas convert design.pen -o design.fig           # Between document formats
+bun opencanvas import card.html --css card.css            # HTML/CSS → editable .fig
+bun opencanvas lint design.fig --preset strict            # Naming, layout, accessibility
+bun opencanvas analyze colors design.fig                  # Also typography, spacing, clusters
 ```
 
 `eval` runs JavaScript against the document with Figma's Plugin API; `-w` writes the result back:
 
 ```sh
-bun packages/cli/src/index.ts eval design.fig -c "figma.currentPage.children.forEach(n => n.opacity = 0.5)" -w
+bun opencanvas eval design.fig -c "figma.currentPage.children.forEach(n => n.opacity = 0.5)" -w
 ```
 
 Run it with `--help` for all commands.
@@ -125,4 +131,4 @@ bun run dev           # The editor alone, at http://localhost:1420
 
 ## License
 
-[MIT](LICENSE), except the Cloud server and its pages, which are under the [Apache License 2.0](LICENSES/Apache-2.0.txt). [`REUSE.toml`](REUSE.toml) lists the exact paths.
+[MIT](LICENSE), except one build file under the [Apache License 2.0](LICENSES/Apache-2.0.txt). [`REUSE.toml`](REUSE.toml) names it.

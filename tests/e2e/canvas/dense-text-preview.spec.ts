@@ -5,7 +5,7 @@ const editor = useEditorSetupWithClear('/?test&no-rulers&navigation-benchmark')
 
 test('dense text keeps exact pixels without reshaping unchanged labels during previews', async () => {
   const previewId = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     const page = store.state.currentPageId
     const group = store.graph.createNode('FRAME', page, {
@@ -41,15 +41,15 @@ test('dense text keeps exact pixels without reshaping unchanged labels during pr
     return marker.id
   })
   // Tiles settle only outside an interactive edit, which holds their invalidations until it ends.
-  await editor.page.evaluate(() => window.openPencil?.test?.navigation?.waitForSettlement())
+  await editor.page.evaluate(() => window.openCanvas?.test?.navigation?.waitForSettlement())
   const interaction = await editor.page.evaluateHandle(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     return store.beginInteractiveEdit()
   })
   try {
     await editor.page.evaluate((id) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store?.renderer) throw new Error('Renderer unavailable')
       store.renderer.textPreparationCache.clear()
       store.graph.updateNodePreview(id, { x: -10004 })
@@ -62,7 +62,7 @@ test('dense text keeps exact pixels without reshaping unchanged labels during pr
     // One additional pass lets drawing paragraphs occupy the cache after coverage
     // observations have been memoized. Subsequent preview frames must not shape text.
     await editor.page.evaluate((id) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       store?.graph.updateNodePreview(id, { x: -10003 })
       store?.requestRepaint()
     }, previewId)
@@ -72,7 +72,7 @@ test('dense text keeps exact pixels without reshaping unchanged labels during pr
       for (const x of [-10002, -10001, -10000]) {
         await editor.page.evaluate(
           ({ id, x }) => {
-            const store = window.openPencil?.getStore?.()
+            const store = window.openCanvas?.getStore?.()
             store?.graph.updateNodePreview(id, { x })
             store?.requestRepaint()
           },

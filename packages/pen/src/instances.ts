@@ -1,7 +1,7 @@
 import { pick } from 'es-toolkit/object'
 import { isEqual } from 'es-toolkit/predicate'
 
-import { generateId, type SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { generateId, type SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 import {
   detachInstance,
   INSTANCE_OVERRIDE_FIELDS,
@@ -9,8 +9,8 @@ import {
   recordInstanceOverride,
   resolveCopyPath,
   swapInstanceComponent
-} from '@open-pencil/scene-graph/instances'
-import { isNumericVariableBindingField } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/instances'
+import { isNumericVariableBindingField } from '@opencanvas/scene-graph/variables'
 
 import {
   applyPenProperties,

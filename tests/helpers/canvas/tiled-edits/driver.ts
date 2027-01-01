@@ -21,7 +21,7 @@ export function tiledEditsDriver(page: () => Page) {
     async tilesRenderedBy(act: () => Promise<unknown>) {
       const count = () =>
         page().evaluate(() => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           const renderer = store?.canvasRenderers.find((r) => r.tracksSceneSettlement)
           if (!renderer) throw new Error('Scene renderer unavailable')
           return renderer.tiledScene.visibleTilesRendered
@@ -34,7 +34,7 @@ export function tiledEditsDriver(page: () => Page) {
 
     startEditing: (id: string) =>
       page().evaluate((nodeId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.select([nodeId])
         store.startTextEditing(nodeId)
@@ -47,7 +47,7 @@ export function tiledEditsDriver(page: () => Page) {
     moveBy: (id: string, dx: number, dy: number) =>
       page().evaluate(
         ({ nodeId, x, y }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           const node = store?.graph.getNode(nodeId)
           if (!store || !node) throw new Error('Layer not found')
           store.updateNodeWithUndo(nodeId, { x: node.x + x, y: node.y + y }, 'Move')
@@ -57,7 +57,7 @@ export function tiledEditsDriver(page: () => Page) {
 
     recolour: (id: string) =>
       page().evaluate((nodeId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.updateNodeWithUndo(
           nodeId,
@@ -72,7 +72,7 @@ export function tiledEditsDriver(page: () => Page) {
 
     undo: () =>
       page().evaluate(() => {
-        window.openPencil?.getStore?.().undoAction()
+        window.openCanvas?.getStore?.().undoAction()
       }),
 
     /** The canvas as the tiles show it, then as the scene draws from nothing. */
@@ -80,7 +80,7 @@ export function tiledEditsDriver(page: () => Page) {
       await waitForSettledScene(page())
       const tiled = await canvas().screenshot()
       await page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const renderer = store?.canvasRenderers.find((r) => r.tracksSceneSettlement)
         if (!store || !renderer) throw new Error('Scene renderer unavailable')
         renderer.invalidateAllPictures()

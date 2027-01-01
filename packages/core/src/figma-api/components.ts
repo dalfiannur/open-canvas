@@ -6,7 +6,7 @@ import type {
   ComponentPropertyType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   applyComponentPropertyValue,
   recordAssignmentOverride,
@@ -17,8 +17,8 @@ import {
   instanceExposureIssue,
   resolveComponentPropertyValue,
   resolvedVariantDefinition
-} from '@open-pencil/scene-graph/components'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
+} from '@opencanvas/scene-graph/components'
+import { cloneNodeProps } from '@opencanvas/scene-graph/copy'
 
 import { becomesComponent, componentWrapProps } from '#core/editor/components/create'
 import { measurePropertyText } from '#core/editor/components/properties'

@@ -7,7 +7,7 @@ import type {
 } from '@figma/plugin-typings/plugin-api-standalone'
 import * as v from 'valibot'
 
-import { generateId, type SceneNode } from '@open-pencil/scene-graph'
+import { generateId, type SceneNode } from '@opencanvas/scene-graph'
 import {
   MOTION_PRESET_KINDS,
   MOTION_PRESET_STYLE_IDS,
@@ -16,8 +16,8 @@ import {
   type MotionPresetKind,
   type MotionPresetSetting,
   type MotionPresetSettingSpec
-} from '@open-pencil/scene-graph/motion'
-import { isEasing, springBounce } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/motion'
+import { isEasing, springBounce } from '@opencanvas/scene-graph/variables'
 
 import {
   prepareFollowedFieldEdit,

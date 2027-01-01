@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { solid, svgOf } from '#core-tests/io/formats/svg/export/helpers'
 
-import type { Fill, SceneGraph } from '@open-pencil/scene-graph'
+import type { Fill, SceneGraph } from '@opencanvas/scene-graph'
 
 const BLACK = solid(0, 0, 0, 1, 1)
 

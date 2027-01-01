@@ -1,6 +1,6 @@
-import { parseFigBuffer } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { parseFigBuffer } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 export function savedRecord(bytes: Uint8Array, name: string): NodeChange {
   const { nodeChanges } = parseFigBuffer(bytes.slice().buffer)

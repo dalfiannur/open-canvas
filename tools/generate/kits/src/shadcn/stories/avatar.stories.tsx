@@ -13,7 +13,7 @@ export default {
 
 /** An avatar in each size. */
 export const Variants = {
-  parameters: { openpencil: { variants: { size: 'Size' } } },
+  parameters: { opencanvas: { variants: { size: 'Size' } } },
   render: (args: Args) => (
     <Avatar size={args.size}>
       <AvatarFallback>CN</AvatarFallback>

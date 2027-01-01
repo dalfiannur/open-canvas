@@ -1,6 +1,6 @@
 //! The built items as Rune elements.
 
-use open_pencil_native_model::text::Align as TextAlign;
+use opencanvas_native_model::text::Align as TextAlign;
 use rune::{Align, BlendMode, El, LineHeightMode, canvas, el, text};
 
 use super::{Item, blend::blended_el, cull::Viewport};

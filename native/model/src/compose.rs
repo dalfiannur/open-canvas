@@ -1,6 +1,6 @@
 //! How layers combine with what is under them: blend modes, and the masks among siblings.
 
-use open_pencil_fig::model::{BlendMode, MaskType};
+use opencanvas_fig::model::{BlendMode, MaskType};
 
 use crate::document::Layer;
 

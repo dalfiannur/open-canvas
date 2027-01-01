@@ -1,4 +1,4 @@
-import type { LibraryAssetIdentity, SceneGraph } from '@open-pencil/scene-graph'
+import type { LibraryAssetIdentity, SceneGraph } from '@opencanvas/scene-graph'
 
 import { findLibraryDefinition } from '#core/library/definitions'
 import type { ComponentLibraryRevision, LibraryAssetDescriptor } from '#core/library/types'

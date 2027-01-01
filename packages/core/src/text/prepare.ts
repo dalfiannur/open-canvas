@@ -1,8 +1,8 @@
 import { uniq, uniqBy } from 'es-toolkit'
 import { limitAsync } from 'es-toolkit/promise'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { faceLoadKey } from '@opencanvas/scene-graph/font-style'
 
 import { DEFAULT_FONT_FAMILY } from '#core/constants'
 import {

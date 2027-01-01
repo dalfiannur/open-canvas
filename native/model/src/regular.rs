@@ -5,7 +5,7 @@ use std::{f64::consts, ops::RangeInclusive};
 use crate::document::{Layer, Outline, PathCommand};
 
 /// The sides of a polygon and the points of a star, as `POINT_COUNT_RANGE` in
-/// `@open-pencil/scene-graph/polygon` has them.
+/// `@opencanvas/scene-graph/polygon` has them.
 pub const POINTS: RangeInclusive<u32> = 3..=60;
 /// The inner radius of a new star, as a share of its outer one: that of a regular pentagram.
 pub const STAR_INNER: f32 = 0.381_966;
@@ -26,7 +26,7 @@ pub enum Regular {
 
 impl Regular {
     /// The outline at this size: the corners on the oval the box holds, the first at its top,
-    /// as `polygonVertices` in `@open-pencil/scene-graph/geometry` puts them.
+    /// as `polygonVertices` in `@opencanvas/scene-graph/geometry` puts them.
     #[must_use]
     #[expect(
         clippy::cast_possible_truncation,

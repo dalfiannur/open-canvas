@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import type { HarnessCompactionEvent } from '@open-pencil/harness'
+import type { HarnessCompactionEvent } from '@opencanvas/harness'
 
 import { spawnHarnessProcess } from '@/app/ai/agents/pi/process'
 

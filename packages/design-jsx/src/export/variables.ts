@@ -1,13 +1,13 @@
 import { camelCase, compact, groupBy, isEqual, mapValues, sortBy } from 'es-toolkit'
 
-import { jsx } from '@open-pencil/emit'
+import { jsx } from '@opencanvas/emit'
 import type {
   SceneGraph,
   Variable,
   VariableCollection,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { modesDefaultFirst } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { modesDefaultFirst } from '@opencanvas/scene-graph/variables'
 
 import { DESIGN_JSX_ELEMENTS } from '../elements'
 import { layersUnder } from '../figjam/connectors'

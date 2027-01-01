@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'bu
 
 import { defineComponent, h } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { openURLDialogOpen } from '@/app/document/io/url/dialog'
 import * as remoteFetchModule from '@/app/document/io/url/fetch'

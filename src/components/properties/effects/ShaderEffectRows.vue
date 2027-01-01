@@ -5,17 +5,17 @@ import {
   loadShaderCatalog,
   shaderEffectLabel,
   type ShaderDefinition
-} from '@open-pencil/core/shaders'
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
-import { shaderOfEffect, type ShaderPreset } from '@open-pencil/scene-graph/shaders'
-import { canDrawShaders } from '@open-pencil/vue/canvas/surface'
+} from '@opencanvas/core/shaders'
+import type { Effect, SceneNode } from '@opencanvas/scene-graph'
+import { shaderOfEffect, type ShaderPreset } from '@opencanvas/scene-graph/shaders'
+import { canDrawShaders } from '@opencanvas/vue/canvas/surface'
 import {
   parseShaderPreset,
   setShaderEffectProp,
   setShaderEffectType,
   shaderPresetJSON
-} from '@open-pencil/vue/controls/shader'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/controls/shader'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { useShaderEditing } from '@/components/fill-picker/shader/shader-edit'

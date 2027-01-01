@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 /** The raw exports `packages/scene-graph/crate/src/wasm.rs` gives a host. */
 interface SceneGraphCrateExports {

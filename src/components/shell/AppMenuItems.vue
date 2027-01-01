@@ -11,7 +11,7 @@ import {
 } from 'reka-ui'
 import IconChevronRight from '~icons/lucide/chevron-right'
 
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@opencanvas/vue/editor/menu-model'
 
 import {
   hasMenuSubItems,

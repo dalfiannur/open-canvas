@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { parseJSXAttributes, sceneNodeAttributes, sceneNodeToJSX } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import { parseJSXAttributes, sceneNodeAttributes, sceneNodeToJSX } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { graphOf } from '#core/figma-api/graph'
 import {

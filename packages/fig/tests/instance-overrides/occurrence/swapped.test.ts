@@ -28,7 +28,7 @@ import {
 import { interpretInstance } from '#fig/instance-overrides/interpret'
 import { variableModeLayer } from '#fig/node-change/variable/maps'
 
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 function swappedLayer(swap: Swap, bindings?: Partial<SwappedLayerBindings>) {
   return interpretInstance(swappedLayerRecords(swap, bindings), OUTER_INSTANCE_ID).children[0]

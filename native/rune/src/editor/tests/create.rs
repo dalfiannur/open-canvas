@@ -1,6 +1,6 @@
 //! Making layers with the tools: drawn or clicked, where they go, and undoing them.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     layout::{Direction, flow_of},
     view::frame_at,
 };

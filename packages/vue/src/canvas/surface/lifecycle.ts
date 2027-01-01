@@ -2,10 +2,10 @@ import { useDocumentVisibility } from '@vueuse/core'
 import { onActivated, onDeactivated, onScopeDispose, watch } from 'vue'
 import type { Ref } from 'vue'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { Editor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { Editor } from '@opencanvas/core'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import type { ColorProfile } from '@opencanvas/scene-graph'
 
 import { supportsWideGamutPresentation } from '#vue/canvas/surface/color-space'
 import {

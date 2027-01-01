@@ -13,7 +13,7 @@ export const pl: LandingMessages = {
     figma: {
       title: 'Otwórz to, co już masz',
       detail:
-        'OpenPencil czyta pliki .fig bezpośrednio: strony, komponenty, instancje, zmienne i auto layout trafiają jako edytowalne warstwy, a zapisać możesz znowu do .fig. Otwierają się też pliki Sketch, z symbolami i wspólnymi stylami. Wklej SVG albo otwórz HTML i CSS, a one też stają się warstwami, ułożonymi tak, jak układa je przeglądarka.',
+        'Open Canvas czyta pliki .fig bezpośrednio: strony, komponenty, instancje, zmienne i auto layout trafiają jako edytowalne warstwy, a zapisać możesz znowu do .fig. Otwierają się też pliki Sketch, z symbolami i wspólnymi stylami. Wklej SVG albo otwórz HTML i CSS, a one też stają się warstwami, ułożonymi tak, jak układa je przeglądarka.',
       hint: 'To przewodnik samej aplikacji, prawdziwy plik .fig. Otwórz rozdział w warstwach i poklikaj.'
     },
     design: {
@@ -55,7 +55,7 @@ export const pl: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil sprawdza projekt w trakcie pracy: kontrast, zbyt mały tekst, domyślne nazwy, ukryte i puste warstwy, zbędne grupy. Problemy są oznaczane na obszarze roboczym, wiele z nich naprawisz jednym kliknięciem, a te same reguły działają w CLI i dla agentów.',
+        'Open Canvas sprawdza projekt w trakcie pracy: kontrast, zbyt mały tekst, domyślne nazwy, ukryte i puste warstwy, zbędne grupy. Problemy są oznaczane na obszarze roboczym, wiele z nich naprawisz jednym kliknięciem, a te same reguły działają w CLI i dla agentów.',
       hint: 'Kliknij znacznik na obszarze roboczym albo zastosuj poprawkę z listy.'
     },
     ai: {
@@ -79,13 +79,13 @@ export const pl: LandingMessages = {
     script: {
       title: 'Wszystko da się oskryptować',
       detail:
-        'CLI openpencil pracuje na pliku bez uruchomionej aplikacji albo steruje otwartą aplikacją. Przejrzyj dokument, odpytaj go przez XPath, sprawdź linterem, wyeksportuj albo uruchom na nim kod wtyczek Figmy przez eval. Serwer MCP daje agentom te same możliwości przez stdio lub HTTP.',
+        'CLI opencanvas pracuje na pliku bez uruchomionej aplikacji albo steruje otwartą aplikacją. Przejrzyj dokument, odpytaj go przez XPath, sprawdź linterem, wyeksportuj albo uruchom na nim kod wtyczek Figmy przez eval. Serwer MCP daje agentom te same możliwości przez stdio lub HTTP.',
       hint: 'Uruchom polecenie i obserwuj obszar roboczy.'
     },
     sdk: {
       title: 'Wbuduj go we własny produkt',
       detail:
-        'OpenPencil to nie tylko aplikacja, ale też zestaw narzędzi: silnik niezależny od frameworka, SDK Vue bez interfejsu oraz osobne pakiety dla grafu sceny i formatów plików. Osadź obszar roboczy w swoim produkcie, renderuj i sprawdzaj projekty w CI albo zbuduj inny edytor na tym samym silniku. Każdy obszar roboczy na tej stronie to właśnie to SDK działające w witrynie z dokumentacją.',
+        'Open Canvas to nie tylko aplikacja, ale też zestaw narzędzi: silnik niezależny od frameworka, SDK Vue bez interfejsu oraz osobne pakiety dla grafu sceny i formatów plików. Osadź obszar roboczy w swoim produkcie, renderuj i sprawdzaj projekty w CI albo zbuduj inny edytor na tym samym silniku. Każdy obszar roboczy na tej stronie to właśnie to SDK działające w witrynie z dokumentacją.',
       hint: 'Kod obok obszaru roboczego wystarczy, żeby go zamontować.'
     }
   },
@@ -217,7 +217,7 @@ export const pl: LandingMessages = {
       {
         question: 'Czy potrzebuję klucza API albo kredytów AI?',
         answer:
-          'Nie, jeśli już płacisz za agenta. Claude Code, Codex, Cursor i inne klienty MCP sterują OpenPencil w ramach Twojej subskrypcji, a OpenPencil nic nie nalicza. Wbudowany czat korzysta z Twojego klucza od dowolnego dostawcy.',
+          'Nie, jeśli już płacisz za agenta. Claude Code, Codex, Cursor i inne klienty MCP sterują Open Canvas w ramach Twojej subskrypcji, a Open Canvas nic nie nalicza. Wbudowany czat korzysta z Twojego klucza od dowolnego dostawcy.',
         more: 'Modele i dostawcy'
       },
       {
@@ -253,7 +253,7 @@ export const pl: LandingMessages = {
   },
   closing: {
     title: 'Zabierz swoje projekty ze sobą.',
-    download: 'Pobierz OpenPencil',
+    download: 'Pobierz Open Canvas',
     docs: 'Czytaj dokumentację'
   },
   clipboard: {
@@ -290,7 +290,7 @@ export const pl: LandingMessages = {
     }
   },
   download: {
-    title: 'Pobierz OpenPencil',
+    title: 'Pobierz Open Canvas',
     lede: 'Aplikacja desktopowa na macOS, Windows i Linux. Darmowa i otwartoźródłowa, bez rejestracji.',
     version: 'Wersja {version}, wydana {date}',
     forPlatform: 'Pobierz na {platform}',
@@ -319,11 +319,6 @@ export const pl: LandingMessages = {
       'Nie udało się wczytać listy plików. Wszystkie pliki są na stronie wydań na GitHubie.',
     others: {
       title: 'Inne sposoby',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'Podpisana aplikacja na macOS z oficjalnego casku. Homebrew sprawdza każdą aktualizację, więc może trafić tam nieco później niż tutaj.'
-      },
       cli: {
         title: 'Wiersz poleceń',
         detail: 'Przeglądaj, eksportuj, sprawdzaj i skryptuj pliki .fig bez otwierania aplikacji.'

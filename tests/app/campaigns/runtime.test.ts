@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import * as v from 'valibot'
 import { toRaw } from 'vue'
 
-import { campaignSchema, type Campaign } from '@open-pencil/feedback/contract'
+import { campaignSchema, type Campaign } from '@opencanvas/feedback/contract'
 
 import {
   actOnCampaign,

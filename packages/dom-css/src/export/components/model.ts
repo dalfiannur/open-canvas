@@ -13,13 +13,13 @@ import type { StateElement, StateStyles } from '#dom-css/behaviours/states/types
 import type { LayerMotion } from '#dom-css/types'
 import { camelCase } from 'es-toolkit/string'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourProperties,
   booleanBinding,
   readBehaviour,
   type Behaviour
-} from '@open-pencil/scene-graph/behaviours'
+} from '@opencanvas/scene-graph/behaviours'
 
 import type { ProjectionServices } from '../projection'
 import { claimName, identifierName } from '../storybook/names'

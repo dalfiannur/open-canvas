@@ -19,10 +19,10 @@ export function bindVueUseWindow(): () => void {
       ? listen(window, ...args)
       : listen(...args)
   }
-  // oxlint-disable-next-line @open-pencil/runtime/no-module-mocking -- Binds the one window VueUse fixes when it loads, so target-less listeners hear the test window; the returned function puts VueUse back.
+  // oxlint-disable-next-line @opencanvas/runtime/no-module-mocking -- Binds the one window VueUse fixes when it loads, so target-less listeners hear the test window; the returned function puts VueUse back.
   void mock.module('@vueuse/core', () => ({ ...original, useEventListener }))
   return () => {
-    // oxlint-disable-next-line @open-pencil/runtime/no-module-mocking -- Undoes `bindVueUseWindow`.
+    // oxlint-disable-next-line @opencanvas/runtime/no-module-mocking -- Undoes `bindVueUseWindow`.
     void mock.module('@vueuse/core', () => original)
   }
 }

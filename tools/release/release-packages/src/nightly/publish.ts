@@ -5,7 +5,7 @@ import { NIGHTLY_TAG } from '#release/version'
 import { isEqual } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { CommandError } from '@open-pencil/package-artifacts-tools'
+import { CommandError } from '@opencanvas/package-artifacts-tools'
 
 import { ARTIFACT_TRANSFER_TIMEOUT_MS, releaseCommands } from '../native/commands.ts'
 import { createReleaseContext, isNightly } from '../native/context.ts'

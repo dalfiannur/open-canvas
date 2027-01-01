@@ -4,8 +4,8 @@
 
 use std::collections::HashMap;
 
-use open_pencil_fig::Document;
-use open_pencil_fig::model::{
+use opencanvas_fig::Document;
+use opencanvas_fig::model::{
     self, EasingData, EasingType, ExpressionFunction, NodeChange, SpringType, VariableData,
     VariableDataType, VariableResolvedDataType,
 };
@@ -26,9 +26,9 @@ use super::{
 pub enum Diagnostic {
     /// A collection or variable the reader cannot read, such as one whose collection is missing.
     Unsupported { record: Id, reason: String },
-    /// A variable of a type OpenPencil does not model, such as PAINT.
+    /// A variable of a type Open Canvas does not model, such as PAINT.
     UnsupportedType { record: Id },
-    /// A value whose expression OpenPencil cannot evaluate, kept as [`Value::Unsupported`].
+    /// A value whose expression Open Canvas cannot evaluate, kept as [`Value::Unsupported`].
     UnsupportedExpression {
         record: Id,
         mode: Id,
@@ -40,13 +40,13 @@ pub enum Diagnostic {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ReadError {
     /// A record the message does not decode.
-    Fig(open_pencil_fig::Error),
+    Fig(opencanvas_fig::Error),
     /// Two records publish one library key and version, so references to it are ambiguous.
     AmbiguousResource { key: String, version: String },
 }
 
-impl From<open_pencil_fig::Error> for ReadError {
-    fn from(error: open_pencil_fig::Error) -> Self {
+impl From<opencanvas_fig::Error> for ReadError {
+    fn from(error: opencanvas_fig::Error) -> Self {
         Self::Fig(error)
     }
 }
@@ -468,7 +468,7 @@ fn formula_type_of(ty: VariableType) -> Option<FormulaType> {
     }
 }
 
-/// The variable types OpenPencil models; one it does not, such as PAINT, is not read.
+/// The variable types Open Canvas models; one it does not, such as PAINT, is not read.
 fn variable_type(resource: &NodeChange) -> Option<VariableType> {
     Some(match resource.variable_resolved_type()? {
         VariableResolvedDataType::Color => VariableType::Color,

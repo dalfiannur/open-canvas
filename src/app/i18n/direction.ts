@@ -1,7 +1,7 @@
 import { getQuery } from 'ufo'
 import { computed } from 'vue'
 
-import { RIGHT_TO_LEFT_LOCALES, type Locale, useLocale } from '@open-pencil/vue/i18n'
+import { RIGHT_TO_LEFT_LOCALES, type Locale, useLocale } from '@opencanvas/vue/i18n'
 
 import { appPreferences, updateMirrorInterface } from '@/app/settings/preferences/store'
 

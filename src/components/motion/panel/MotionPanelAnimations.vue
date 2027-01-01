@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { timelineUI } from '@/app/editor/motion/timeline'

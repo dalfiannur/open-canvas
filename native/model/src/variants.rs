@@ -4,7 +4,7 @@
 
 mod authoring;
 
-use open_pencil_fig::index::{RecordFlags, RecordId};
+use opencanvas_fig::index::{RecordFlags, RecordId};
 
 use crate::{
     document::{Document, Layer, Page},
@@ -170,7 +170,7 @@ impl Document {
                 let parent = def
                     .parent_prop_def_id
                     .as_ref()
-                    .map(open_pencil_fig::model::GUID::packed);
+                    .map(opencanvas_fig::model::GUID::packed);
                 match parent.and_then(|parent| set.defs.iter().find(|held| held.id == parent)) {
                     Some(held) => Some(PropDef {
                         id,

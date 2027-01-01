@@ -7,12 +7,12 @@ import {
   type SpecBundle,
   type SpecBundleTable,
   type SpecBundleValue
-} from '@open-pencil/comark'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex8 } from '@open-pencil/scene-graph/color'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import { joinSpecBlocks, specBlockLayers } from '@open-pencil/scene-graph/specs'
-import { lookupVariable, resolveVariableForNode } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/comark'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { colorToHex8 } from '@opencanvas/scene-graph/color'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
+import { joinSpecBlocks, specBlockLayers } from '@opencanvas/scene-graph/specs'
+import { lookupVariable, resolveVariableForNode } from '@opencanvas/scene-graph/variables'
 
 import { isMarkdownElement, markdownAttribute, markdownChildren } from '#core/text/markdown/tree'
 
@@ -67,7 +67,7 @@ function namedReferences(graph: SceneGraph, node: ElementNode): ElementNode {
 }
 
 /**
- * `spec` as a page outside the editor renders it with `@open-pencil/comark`: its Markdown, the
+ * `spec` as a page outside the editor renders it with `@opencanvas/comark`: its Markdown, the
  * values its tokens show in the spec's mode, its token tables, and each instance block drawn by
  * `image`, as a `data:` URL.
  */

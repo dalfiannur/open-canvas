@@ -1,7 +1,7 @@
-import type { ColorProfile, Effect, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
-import { parseCSSShadows } from '@open-pencil/scene-graph/css'
-import type { ShaderPaint } from '@open-pencil/scene-graph/shaders'
+import type { ColorProfile, Effect, SceneNode } from '@opencanvas/scene-graph'
+import { TRANSPARENT } from '@opencanvas/scene-graph/constants'
+import { parseCSSShadows } from '@opencanvas/scene-graph/css'
+import type { ShaderPaint } from '@opencanvas/scene-graph/shaders'
 
 import { isShaderEffectValue } from '../helpers/effects'
 import { withLayerShaders } from './shaders'

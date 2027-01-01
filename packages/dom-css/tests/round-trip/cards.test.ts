@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 
-import { sceneGraphToDesignDocument } from '@open-pencil/dom-css/export'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
+import { sceneGraphToDesignDocument } from '@opencanvas/dom-css/export'
+import { designDocumentToSceneGraph } from '@opencanvas/dom-css/scene-graph'
 import {
   computedCardDocument,
   expectElement,
   findTextElement
-} from '@open-pencil/test-support/dom-css'
+} from '@opencanvas/test-support/dom-css'
 
-describe('@open-pencil/dom-css conversion', () => {
+describe('@opencanvas/dom-css conversion', () => {
   it('projects a DesignDOM card into a scene graph', () => {
     const graph = designDocumentToSceneGraph(computedCardDocument)
     const page = graph.getPages()[0]

@@ -1,7 +1,7 @@
 import { fileTypeFromBuffer } from 'file-type'
 
-import type { DesignDocument, DesignResourceFetch } from '@open-pencil/dom-css'
-import { cssFontFamilyName, parseCSSFontFamilies } from '@open-pencil/scene-graph/css'
+import type { DesignDocument, DesignResourceFetch } from '@opencanvas/dom-css'
+import { cssFontFamilyName, parseCSSFontFamilies } from '@opencanvas/scene-graph/css'
 
 import { fontManager } from '#core/text/font/manager'
 import { faceStyleName } from '#core/text/font/names'

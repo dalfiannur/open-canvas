@@ -1,4 +1,4 @@
-import type { VectorNetwork } from '@open-pencil/scene-graph'
+import type { VectorNetwork } from '@opencanvas/scene-graph'
 
 const zero = { x: 0, y: 0 }
 export const straightSegment = (start: number, end: number) => ({

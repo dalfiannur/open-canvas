@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import type { EasingDataValue } from '@open-pencil/kiwi/fig'
-import type { Easing } from '@open-pencil/scene-graph'
-import { easingSchema } from '@open-pencil/scene-graph/variables'
+import type { EasingDataValue } from '@opencanvas/kiwi/fig'
+import type { Easing } from '@opencanvas/scene-graph'
+import { easingSchema } from '@opencanvas/scene-graph/variables'
 
 /** The mass of every spring Figma writes; a record that leaves it out has this one. */
 const SPRING_MASS = 1

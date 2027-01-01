@@ -3,12 +3,12 @@ import { RadioGroupItem, RadioGroupRoot } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef } from 'vue'
 
-import { colorToHex, contrastRatio } from '@open-pencil/scene-graph/color'
-import { BLACK, WHITE } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { provideColorSpace } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
-import type { PickerCancelCause } from '@open-pencil/vue/primitives/ColorPicker'
+import { colorToHex, contrastRatio } from '@opencanvas/scene-graph/color'
+import { BLACK, WHITE } from '@opencanvas/scene-graph/constants'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { provideColorSpace } from '@opencanvas/vue/controls/color-model'
+import { useMessages } from '@opencanvas/vue/i18n'
+import type { PickerCancelCause } from '@opencanvas/vue/primitives/ColorPicker'
 
 import { accentPreference } from '@/app/shell/accent'
 import {

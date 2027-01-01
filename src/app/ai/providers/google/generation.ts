@@ -10,8 +10,8 @@ import {
   type AspectRatio,
   GenerationRefusedError,
   type ImageGenerator
-} from '@open-pencil/core/tools'
-import { imageMimeType } from '@open-pencil/scene-graph/images'
+} from '@opencanvas/core/tools'
+import { imageMimeType } from '@opencanvas/scene-graph/images'
 
 import {
   type ImageGeneratorOptions,

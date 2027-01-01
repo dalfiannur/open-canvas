@@ -1,4 +1,4 @@
-import { screenCenterInWorld } from '@open-pencil/core/geometry'
+import { screenCenterInWorld } from '@opencanvas/core/geometry'
 
 import type { EditorStore } from '@/app/editor/session'
 

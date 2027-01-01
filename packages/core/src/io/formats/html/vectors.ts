@@ -1,8 +1,8 @@
-import type { DesignElement, DesignNode, VectorElementRenderer } from '@open-pencil/dom-css/export'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { isIconModified, readIcon, readIconTint } from '@open-pencil/scene-graph/icons'
-import { trimsPath } from '@open-pencil/scene-graph/motion'
+import type { DesignElement, DesignNode, VectorElementRenderer } from '@opencanvas/dom-css/export'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { isIconModified, readIcon, readIconTint } from '@opencanvas/scene-graph/icons'
+import { trimsPath } from '@opencanvas/scene-graph/motion'
 
 import { iconColor } from '#core/icons/render'
 import type { SVGBooleanOutlines } from '#core/io/formats/svg/boolean/outline'

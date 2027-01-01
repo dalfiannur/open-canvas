@@ -1,8 +1,8 @@
 import type { ElkExtendedEdge, ElkNode, ElkPort } from 'elkjs/lib/elk-api'
 import { groupBy } from 'es-toolkit'
 
-import type { ConnectorSide } from '@open-pencil/scene-graph/connectors'
-import type { Rect, Size, Vector } from '@open-pencil/scene-graph/primitives'
+import type { ConnectorSide } from '@opencanvas/scene-graph/connectors'
+import type { Rect, Size, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { layoutWithElk } from './elk'
 

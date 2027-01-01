@@ -14,7 +14,7 @@ export default {
 
 /** An alert in each variant. */
 export const Variants = {
-  parameters: { openpencil: { variants: { variant: 'Variant' } } },
+  parameters: { opencanvas: { variants: { variant: 'Variant' } } },
   render: (args: Args) => (
     <Alert variant={args.variant} className="w-96">
       <AlertTitle>Heads up!</AlertTitle>

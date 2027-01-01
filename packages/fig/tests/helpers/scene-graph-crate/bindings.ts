@@ -6,9 +6,9 @@ import { materializeFigArchive } from '#fig/document/materialize'
 import { isEqual, uniq } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { isGeneratedFrame } from '@opencanvas/scene-graph/generated'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { difference, readWithCrate } from './crate'
 

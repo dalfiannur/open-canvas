@@ -1,5 +1,5 @@
-import type { Effect, ProgressiveBlur, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Effect, ProgressiveBlur, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { BlurRampEdit } from '#core/editor/types'
 import { createSceneGeometry, type RotationPreview, type ViewportTransform } from '#core/geometry'

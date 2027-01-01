@@ -1,6 +1,6 @@
 import { computed, ref, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
-import type { Tool, EditorToolDef } from '@open-pencil/core'
+import type { Tool, EditorToolDef } from '@opencanvas/core'
 
 const CATEGORY_COUNT = 3
 

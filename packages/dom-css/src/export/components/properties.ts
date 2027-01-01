@@ -7,8 +7,8 @@ import type {
   ComponentPropertyReferenceField,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { behaviourProperties, findLayerByPath } from '@open-pencil/scene-graph/behaviours'
+} from '@opencanvas/scene-graph'
+import { behaviourProperties, findLayerByPath } from '@opencanvas/scene-graph/behaviours'
 
 import { claimName, identifierName } from '../storybook/names'
 

@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { flowChildren } from '@open-pencil/scene-graph/layout'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { flowChildren } from '@opencanvas/scene-graph/layout'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 /**
  * Where Figma marks an auto layout frame's paddings and gaps when it is hovered, in the frame's

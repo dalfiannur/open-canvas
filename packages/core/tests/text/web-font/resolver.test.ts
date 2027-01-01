@@ -3,8 +3,8 @@ import { join } from 'node:path'
 
 import { fakeGoogleFonts, type GoogleFontFile } from '#core-tests/helpers/google-fonts'
 
-import { isVariableFont, isWOFF2, WebFontResolver, type WebFontStore } from '@open-pencil/core/text'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { isVariableFont, isWOFF2, WebFontResolver, type WebFontStore } from '@opencanvas/core/text'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 const FONT_URL = 'https://fonts.gstatic.com/s/test/faces.woff2'
 

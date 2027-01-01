@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { componentPropertyDefinitions } from '@open-pencil/scene-graph/components'
-import { instanceSlotFrames, slotPropertyId, type SlotScope } from '@open-pencil/scene-graph/slots'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { componentPropertyDefinitions } from '@opencanvas/scene-graph/components'
+import { instanceSlotFrames, slotPropertyId, type SlotScope } from '@opencanvas/scene-graph/slots'
 
 import { elementProps } from '../elements'
 import { FRAGMENT, isTreeNode, slotElements, type TreeNode } from '../tree'

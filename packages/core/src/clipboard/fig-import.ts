@@ -1,12 +1,12 @@
-import { materializeFigFragment } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { materializeFigFragment } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   captureTransferredState,
   removeGraphTransfer,
   applyGraphTransfer,
   prepareGraphTransfer
-} from '@open-pencil/scene-graph/transfer'
+} from '@opencanvas/scene-graph/transfer'
 
 import { readerSessionOptions, type FigReaderDiagnostic } from '#core/kiwi/fig/session/options'
 import { heldShaderAssets, shaderAssetKey } from '#core/shaders/figma'

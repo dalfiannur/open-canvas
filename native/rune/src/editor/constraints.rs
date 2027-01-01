@@ -2,7 +2,7 @@
 //! beside its position opens them as a diagram and a menu for each axis, and the canvas draws
 //! what they hold it to.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Affine, Layer},
     history::Property,
     layout::{Constraint, constrained},

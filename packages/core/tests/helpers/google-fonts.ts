@@ -1,4 +1,4 @@
-import { fontManager, type FontManager, type WebFontFetch } from '@open-pencil/core/text'
+import { fontManager, type FontManager, type WebFontFetch } from '@opencanvas/core/text'
 
 /** A file a fake Google Fonts family serves, as one `@font-face` rule of its stylesheet. */
 export interface GoogleFontFile {

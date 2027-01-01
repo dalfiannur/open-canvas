@@ -1,21 +1,21 @@
 import { clamp, omitBy } from 'es-toolkit'
 
-import { guidToString, isUnsetGuid } from '@open-pencil/kiwi/fig/guid'
+import { guidToString, isUnsetGuid } from '@opencanvas/kiwi/fig/guid'
 import {
   DEFAULT_FONT_FAMILY,
   DEFAULT_STROKE_MITER_LIMIT,
   DEFAULT_STROKE_WEIGHT,
   TRANSPARENT
-} from '@open-pencil/scene-graph/constants'
-import { localTransformFromWorld } from '@open-pencil/scene-graph/coordinate'
-import { enforcedAspectRatio, hasLayoutGridAlignment } from '@open-pencil/scene-graph/layout'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
-import { POINT_COUNT_RANGE } from '@open-pencil/scene-graph/polygon'
-import { isShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { parseVariantName } from '@open-pencil/scene-graph/variant-name'
+} from '@opencanvas/scene-graph/constants'
+import { localTransformFromWorld } from '@opencanvas/scene-graph/coordinate'
+import { enforcedAspectRatio, hasLayoutGridAlignment } from '@opencanvas/scene-graph/layout'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { createDefaultSourceMetadata } from '@opencanvas/scene-graph/node-defaults'
+import { OPEN_CANVAS_PLUGIN_DATA } from '@opencanvas/scene-graph/plugin-data'
+import { POINT_COUNT_RANGE } from '@opencanvas/scene-graph/polygon'
+import { isShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { parseVariantName } from '@opencanvas/scene-graph/variant-name'
 /* eslint-disable max-lines -- kiwi↔scene conversion helpers are tightly coupled */
 
 import { importCanvasGuides } from './canvas-guides'
@@ -67,7 +67,7 @@ export {
 } from './text/values'
 export { resolveGeometryPaths } from './vector/geometry'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 import type {
   SceneNode,
   TextLength,
@@ -95,13 +95,13 @@ import type {
   SymbolLink,
   VariantPropSpec,
   VariableModeMap
-} from '@open-pencil/scene-graph'
-import type { Vector, GUID } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import type { Vector, GUID } from '@opencanvas/scene-graph/primitives'
 
 import { savedFace } from './font/style'
 import { numericVariableAssignmentScales, sourceVariableBindingScales } from './variable/bindings'
 export { VARIABLE_BINDING_FIELDS, VARIABLE_BINDING_FIELDS_INVERSE } from './variable/bindings'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import type { FigVariableModeMap } from './variable/maps'
 
@@ -495,7 +495,7 @@ function convertTextProps(nc: NodeChange, blobs: Uint8Array[]): TextProps {
     opticalSizeFromFontSize: nc.detachOpticalSizeFromFontSize !== true,
     fontFeatures: convertFontFeatures(nc),
     textTruncation: (nc.textTruncation as string) === 'ENDING' ? 'ENDING' : 'DISABLED',
-    textDirection: readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.textDirection) ?? 'AUTO',
+    textDirection: readNodeChangePluginData(nc, OPEN_CANVAS_PLUGIN_DATA.textDirection) ?? 'AUTO',
     ...convertDerivedText(nc, blobs)
   }
 }
@@ -662,7 +662,7 @@ function convertLayoutProps(
     strokesIncludedInLayout: nc.bordersTakeSpace ?? false,
     shrinksPastPadding: shrinksPastPaddingAt(nc.stackLayoutVersion, layoutMode),
     layoutDirection:
-      readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.layoutDirection) ?? 'AUTO',
+      readNodeChangePluginData(nc, OPEN_CANVAS_PLUGIN_DATA.layoutDirection) ?? 'AUTO',
     ...(derivedLayout ? { derivedLayout } : {})
   }
 }
@@ -758,14 +758,14 @@ function resolveNodeType(nc: NodeChange): NodeType | 'DOCUMENT' | 'VARIABLE' {
   const nodeType = mapNodeType(nc.type)
   if (
     (nodeType === 'FRAME' && isComponentSetRecord(nc)) ||
-    readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.nodeType) === 'COMPONENT_SET'
+    readNodeChangePluginData(nc, OPEN_CANVAS_PLUGIN_DATA.nodeType) === 'COMPONENT_SET'
   ) {
     return 'COMPONENT_SET'
   }
   // A spec is written as a frame marked as one, its blocks as the frame's children.
   if (
     nodeType === 'FRAME' &&
-    readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.nodeType) === 'SPEC'
+    readNodeChangePluginData(nc, OPEN_CANVAS_PLUGIN_DATA.nodeType) === 'SPEC'
   )
     return 'SPEC'
   if (isFrameStoredGroup(nc)) {
@@ -1180,7 +1180,7 @@ export function isComponentSetRecord(nc: NodeChange): boolean {
   const defs = nc.componentPropDefs as Array<{ type?: string }> | undefined
   return (
     !!defs?.some((d) => d.type === 'VARIANT') ||
-    readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.nodeType) === 'COMPONENT_SET'
+    readNodeChangePluginData(nc, OPEN_CANVAS_PLUGIN_DATA.nodeType) === 'COMPONENT_SET'
   )
 }
 

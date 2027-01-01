@@ -9,21 +9,21 @@ import type {
   Stroke,
   StrokeCap,
   StrokeJoin
-} from '@open-pencil/scene-graph'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
+} from '@opencanvas/scene-graph'
+import { TRANSPARENT } from '@opencanvas/scene-graph/constants'
 import {
   ellipticalGradientTransform,
   linearGradientTransformFromAxes
-} from '@open-pencil/scene-graph/gradient'
+} from '@opencanvas/scene-graph/gradient'
 import {
   createMeshPaint,
   meshGradientSchema,
   type MeshPoint,
   type MeshSide
-} from '@open-pencil/scene-graph/mesh'
-import { solidPaintColor } from '@open-pencil/scene-graph/paints'
-import { OPEN_PENCIL_PLUGIN_DATA, pluginDataEntry } from '@open-pencil/scene-graph/plugin-data'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/mesh'
+import { solidPaintColor } from '@opencanvas/scene-graph/paints'
+import { OPEN_CANVAS_PLUGIN_DATA, pluginDataEntry } from '@opencanvas/scene-graph/plugin-data'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { imagePaint, type PenImages } from './images'
 import { meshGradientPaintSchema } from './schema'
@@ -160,7 +160,7 @@ function meshGradientPaint(
   })
   if (!parsed.success) return null
   const { paint: fill, mesh } = createMeshPaint(parsed.output)
-  node.pluginData = [...node.pluginData, pluginDataEntry(OPEN_PENCIL_PLUGIN_DATA.mesh, mesh)]
+  node.pluginData = [...node.pluginData, pluginDataEntry(OPEN_CANVAS_PLUGIN_DATA.mesh, mesh)]
   return {
     ...fill,
     opacity: resolveNumber(paint.opacity, ctx, 1),

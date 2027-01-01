@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { layOutPreparedText, setTextMeasurer } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { layOutPreparedText, setTextMeasurer } from '@opencanvas/core/layout'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 afterEach(() => setTextMeasurer(null))
 

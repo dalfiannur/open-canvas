@@ -1,7 +1,7 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { motionAddress, type KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { isRecord } from '@open-pencil/std/records'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { motionAddress, type KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { isRecord } from '@opencanvas/std/records'
 
 import {
   childrenBounds,

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { ConstraintType } from '@open-pencil/scene-graph'
+import type { ConstraintType } from '@opencanvas/scene-graph'
 
 import type * as ConstraintScene from '#tests/helpers/canvas/constraint-indicators/scene'
 import { pageScene, showView } from '#tests/helpers/canvas/page-scene'
@@ -18,7 +18,7 @@ export function constraintIndicatorDriver(page: () => Page) {
         page,
         '/tests/helpers/canvas/constraint-indicators/scene.ts'
       ).build('createConstrainedLayerScene', horizontal, vertical, rotation)
-      await page().evaluate((id) => window.openPencil?.getStore?.().select([id]), ids.rectangle)
+      await page().evaluate((id) => window.openCanvas?.getStore?.().select([id]), ids.rectangle)
     },
 
     /** Builds a frame holding a group and selects the group or the first layer in it. */
@@ -28,7 +28,7 @@ export function constraintIndicatorDriver(page: () => Page) {
         page,
         '/tests/helpers/canvas/constraint-indicators/scene.ts'
       ).build('createConstrainedGroupScene', second)
-      await page().evaluate((id) => window.openPencil?.getStore?.().select([id]), ids[select])
+      await page().evaluate((id) => window.openCanvas?.getStore?.().select([id]), ids[select])
     }
   }
 }

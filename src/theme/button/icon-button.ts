@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 export default {
   // A button that opens a menu or popover reads as open while it is (`aria-expanded`); its

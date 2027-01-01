@@ -3,7 +3,7 @@ import { bytesToHex } from '@noble/hashes/utils.js'
 import * as v from 'valibot'
 import type * as Y from 'yjs'
 
-import type { DerivedTextGlyph } from '@open-pencil/scene-graph'
+import type { DerivedTextGlyph } from '@opencanvas/scene-graph'
 
 /**
  * The glyph outlines a room's text draws, by key. Text a file shaped keeps every glyph's outline,

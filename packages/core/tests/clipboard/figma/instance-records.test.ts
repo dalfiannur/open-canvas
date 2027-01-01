@@ -1,13 +1,13 @@
 import { beforeAll, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { buildFigmaClipboardHTML } from '@open-pencil/core/clipboard'
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { createEditor } from '@opencanvas/core'
+import { buildFigmaClipboardHTML } from '@opencanvas/core/clipboard'
+import { parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { symbolOverridesOf } from '@opencanvas/fig/instance-overrides'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { readFixtureArrayBuffer } from '@opencanvas/test-support/paths'
 
 setDefaultTimeout(120_000)
 

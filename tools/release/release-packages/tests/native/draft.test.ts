@@ -41,12 +41,12 @@ test('refuses to silently delete unexpected draft assets', () => {
   )
 })
 
-test('keeps the OpenPencil Chromium files added to the release', () => {
+test('keeps the Open Canvas Chromium files added to the release', () => {
   const chromium = {
     ...draft,
     assets: [
       ...draft.assets,
-      { name: 'OpenPencil-Chromium_0.15.0_aarch64.dmg' },
+      { name: 'Open Canvas-Chromium_0.15.0_aarch64.dmg' },
       { name: 'latest-chromium.json' }
     ]
   }

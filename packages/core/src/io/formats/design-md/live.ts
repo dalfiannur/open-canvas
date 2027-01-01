@@ -3,8 +3,8 @@ import { renderFrontmatter } from 'comark/render'
 import { isEqual, pick } from 'es-toolkit'
 import { isPlainObject } from 'es-toolkit/predicate'
 
-import type { SceneGraph, SceneNode, Variable, VariableCollection } from '@open-pencil/scene-graph'
-import { isDesignSystemSpec, joinSpecBlocks, specBlockLayers } from '@open-pencil/scene-graph/specs'
+import type { SceneGraph, SceneNode, Variable, VariableCollection } from '@opencanvas/scene-graph'
+import { isDesignSystemSpec, joinSpecBlocks, specBlockLayers } from '@opencanvas/scene-graph/specs'
 
 import { tokenTree } from '#core/io/formats/design-tokens/paths'
 import {
@@ -19,7 +19,7 @@ import {
   type ReadCollection,
   type ReadToken
 } from '#core/io/formats/design-tokens/read'
-import { OPENPENCIL_EXTENSION } from '#core/io/formats/design-tokens/types'
+import { OPENCANVAS_EXTENSION } from '#core/io/formats/design-tokens/types'
 import { parseSpecBlocks } from '#core/specs/parse'
 
 import { readDesignMarkdown } from './read'
@@ -76,8 +76,8 @@ export async function designFrontmatterSource(
  * otherwise reset.
  */
 function asVariable(token: ReadToken, variable: Variable): ReadToken {
-  const own = isPlainObject(token.extensions[OPENPENCIL_EXTENSION])
-    ? token.extensions[OPENPENCIL_EXTENSION]
+  const own = isPlainObject(token.extensions[OPENCANVAS_EXTENSION])
+    ? token.extensions[OPENCANVAS_EXTENSION]
     : {}
   const fields: Record<string, unknown> = {
     ...own,
@@ -89,7 +89,7 @@ function asVariable(token: ReadToken, variable: Variable): ReadToken {
   return {
     ...token,
     name: variable.name,
-    extensions: { ...token.extensions, [OPENPENCIL_EXTENSION]: fields }
+    extensions: { ...token.extensions, [OPENCANVAS_EXTENSION]: fields }
   }
 }
 

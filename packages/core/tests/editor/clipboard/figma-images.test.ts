@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { createEditor, type ClipboardImageResolution } from '@open-pencil/core'
-import { buildFigmaClipboardHTML } from '@open-pencil/core/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, type ClipboardImageResolution } from '@opencanvas/core'
+import { buildFigmaClipboardHTML } from '@opencanvas/core/clipboard'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const IMAGE_HASH_A = '1111111111111111111111111111111111111111'
 const IMAGE_HASH_B = '2222222222222222222222222222222222222222'

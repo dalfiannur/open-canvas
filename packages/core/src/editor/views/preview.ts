@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readLottie } from '@open-pencil/scene-graph/lottie'
-import { motionLayerIds, motionTimeline } from '@open-pencil/scene-graph/motion'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { readLottie } from '@opencanvas/scene-graph/lottie'
+import { motionLayerIds, motionTimeline } from '@opencanvas/scene-graph/motion'
 
 import { playIslandRoots } from '#core/editor/play/islands'
 import type { EditorState } from '#core/editor/types'

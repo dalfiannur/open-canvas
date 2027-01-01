@@ -1,6 +1,6 @@
-import type { SkPicture } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { SkPicture } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
 
 import { recordSamplingDetail } from '#core/canvas/images/sampling'
 import {

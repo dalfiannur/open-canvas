@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { HarnessSidecarMessage, JSONValue } from '@open-pencil/harness'
+import type { HarnessSidecarMessage, JSONValue } from '@opencanvas/harness'
 
 import { spawnAgentProcess, type AgentChild } from '@/app/ai/agents/process'
 import { tokenUsageSchema } from '@/app/diagnostics/events/schema'

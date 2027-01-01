@@ -2,8 +2,8 @@ import { invoke } from '@tauri-apps/api/core'
 import { useLocalStorage } from '@vueuse/core'
 import * as v from 'valibot'
 
-import { REPORT_ERROR_SOURCES, type ReportException } from '@open-pencil/feedback/contract'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { REPORT_ERROR_SOURCES, type ReportException } from '@opencanvas/feedback/contract'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { diagnostics, type DiagnosticEvent } from '@/app/diagnostics'
 import { scrubDiagnosticText } from '@/app/diagnostics/scrub'
@@ -29,7 +29,7 @@ const crashedAtLaunch = recoverySessionStates()
  * Crashed sessions already offered, so each crash is offered once whatever is chosen. Only those
  * still in the registry are kept, as no other can be offered again.
  */
-const offeredSessions = useLocalStorage<string[]>('open-pencil:reports:offered-crashes', [])
+const offeredSessions = useLocalStorage<string[]>('opencanvas:reports:offered-crashes', [])
 
 const panicSchema = v.object({
   message: v.string(),

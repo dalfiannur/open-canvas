@@ -1,6 +1,6 @@
 import type { SceneGraph } from '../graph'
 import { readPluginData, withPluginData } from '../plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import { slotPropertyId } from '../slots/frames'
 import type { SceneNode } from '../types'
 import { listingPart, type BehaviourKind, type ListingPart } from './kinds'
@@ -10,7 +10,7 @@ import type { Behaviour } from './schema'
 
 /** What a child of a menu's or a select's listing is marked as, or undefined for an item. */
 export function readListingPart(node: Pick<SceneNode, 'pluginData'>): ListingPart | undefined {
-  return readPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.listingPart)
+  return readPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.listingPart)
 }
 
 /** The layer's plugin data marking it as a listing part, or as an item again when undefined. */
@@ -18,7 +18,7 @@ export function withListingPart(
   node: Pick<SceneNode, 'pluginData'>,
   part: ListingPart | undefined
 ): SceneNode['pluginData'] {
-  return withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.listingPart, part)
+  return withPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.listingPart, part)
 }
 
 /** A layer of a listing: an item, or a group, label, or separator, and the group it is in. */

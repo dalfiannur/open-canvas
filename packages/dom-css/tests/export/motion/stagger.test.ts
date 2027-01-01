@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { sceneNodeToDesignDocument } from '@open-pencil/dom-css/export'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { DEFAULT_MOTION_TIMELINE } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import { sceneNodeToDesignDocument } from '@opencanvas/dom-css/export'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { DEFAULT_MOTION_TIMELINE } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 test('a piece the timeline ends on mid-move is where the stagger has it then', () => {
   const graph = new SceneGraph()

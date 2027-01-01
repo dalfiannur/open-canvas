@@ -2,15 +2,15 @@ import { describe, expect, test } from 'bun:test'
 
 import { pick } from 'es-toolkit/object'
 
-import { SceneGraph, type Fill, type TextPathData } from '@open-pencil/scene-graph'
-import { SHAPE_ADDRESS } from '@open-pencil/scene-graph/motion'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
+import { SceneGraph, type Fill, type TextPathData } from '@opencanvas/scene-graph'
+import { SHAPE_ADDRESS } from '@opencanvas/scene-graph/motion'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
 import {
   scaleNodeChanges,
   scaledAtFloat32,
   scaledThroughFloat32
-} from '@open-pencil/scene-graph/scaling'
-import { pixelLength, sharedParagraphSpacing } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/scaling'
+import { pixelLength, sharedParagraphSpacing } from '@opencanvas/scene-graph/text'
 
 const pattern: Fill = {
   type: 'PATTERN',

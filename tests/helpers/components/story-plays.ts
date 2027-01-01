@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { Glob, plugin } from 'bun'
 import { reactive } from 'vue'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
 

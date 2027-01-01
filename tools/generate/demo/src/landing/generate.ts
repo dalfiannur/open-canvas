@@ -5,7 +5,7 @@ import { buildDemoBoard } from '#demo/board/build'
 import { buildDemoDocument } from '#demo/build'
 import { buildDemoDeck } from '#demo/deck/build'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { LANDING_DOCUMENTS, type LandingDocument } from './documents'
 

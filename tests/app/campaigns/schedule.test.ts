@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { campaignSchema, type Campaign } from '@open-pencil/feedback/contract'
+import { campaignSchema, type Campaign } from '@opencanvas/feedback/contract'
 
 import {
   campaignActionURL,

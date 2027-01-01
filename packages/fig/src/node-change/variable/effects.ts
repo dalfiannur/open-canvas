@@ -1,12 +1,12 @@
 import { mapValues, omit, pickBy } from 'es-toolkit/object'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
+import type { GUID } from '@opencanvas/kiwi/fig'
 import type {
   Effect as KiwiEffect,
   VariableAliasValue,
   VariableDataEntry
-} from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+} from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
 import {
   EFFECT_BINDING_PROPERTIES,
   effectBindableProperties,
@@ -14,7 +14,7 @@ import {
   effectBindingTarget,
   effectBindingVariableType,
   type EffectBindingProperty
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { modeledEffectIndexes, modeledEffectType } from '../paint'
 import {

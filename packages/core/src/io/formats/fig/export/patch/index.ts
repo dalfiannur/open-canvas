@@ -4,28 +4,28 @@ import {
   type FigArchiveRecordInfo,
   type FigRecordPatch,
   type FigUnreadVariable
-} from '@open-pencil/fig'
+} from '@opencanvas/fig'
 import {
   FigBlobTable,
   nameImagesForFigma,
   type FigNodeChangeExportRuntime,
   sceneNodeToKiwi
-} from '@open-pencil/fig/node-change'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { repairDoubledCopies } from '@open-pencil/scene-graph/instances'
-import { hasMotion } from '@open-pencil/scene-graph/motion'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/fig/node-change'
+import { guidToString, stringToGuid } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import { repairDoubledCopies } from '@opencanvas/scene-graph/instances'
+import { hasMotion } from '@opencanvas/scene-graph/motion'
+import { siblingOrderKeys } from '@opencanvas/scene-graph/order-keys'
+import type { GUID } from '@opencanvas/scene-graph/primitives'
+import { ownsSlotContent } from '@opencanvas/scene-graph/slots'
 import {
   collectionsBoundIn,
   getNodeVariableModeId,
   layersResolvingCollections,
   layersUsingVariables
-} from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/variables'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { figCompressionLevel } from '#core/io/formats/fig/compression'
 import {

@@ -1,7 +1,7 @@
 import { omit } from 'es-toolkit'
 
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
-import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
+import type { FigmaAPI } from '@opencanvas/core/figma-api'
+import { isRecord, type UnknownRecord } from '@opencanvas/std/records'
 
 import { agentChatStore } from '@/app/ai/reply/run'
 import { agentSessionOpened, endAgentSession, readAgentSession } from '@/app/automation/agents'

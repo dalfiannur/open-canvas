@@ -6,10 +6,10 @@ import {
   bindLibraryRevision,
   createLibraryRevision,
   materializeLibraryAsset
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
+} from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { setActiveEditorStore, useActiveEditorStoreRef } from '@/app/editor/active-store'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

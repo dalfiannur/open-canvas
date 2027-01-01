@@ -1,8 +1,8 @@
 import { useResizeObserver } from '@vueuse/core'
 import { nextTick, onScopeDispose, shallowReactive, shallowRef, watch, type Ref } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { ensureGraphFonts, loadFont } from '@/app/editor/fonts'
 

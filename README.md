@@ -9,8 +9,6 @@
   <a href="https://github.com/dalfiannur/open-canvas/releases">Download</a>
 </p>
 
-Open Canvas is an independent fork of [OpenPencil](https://github.com/open-pencil/open-pencil) by Danila Poyarkov, under the same [MIT license](LICENSE). It installs beside OpenPencil: its own application ID, data folders, `opencanvas://` links, and MCP port (7650). The `@open-pencil/*` npm packages and the guides at [openpencil.dev](https://openpencil.dev) are OpenPencil's.
-
 ![Open Canvas](site/screenshot.png)
 
 ## Installation
@@ -21,172 +19,73 @@ Official builds send no pings, usage stats, or error reports.
 
 ## What it does
 
-- **Opens `.fig`, `.pen`, and `.sketch` files** — read and write native Figma files, open supported pen.dev and Sketch documents from the app or OS file browser, copy & paste nodes between apps, including from Sketch in the macOS app
+- **Opens `.fig`, `.pen`, and `.sketch` files** — read and write native Figma files, open supported pen.dev and Sketch documents from the app or OS file browser, copy & paste nodes between apps
 - **AI builds designs** — describe what you want in chat, 100+ tools create and modify nodes. Bring your own key for the major providers or any compatible endpoint
-- **Fully programmable** — headless CLI, XPath queries, Figma Plugin API plus an `openpencil` API via `eval`, MCP server for AI agents, and desktop agent integrations for Claude Code, Codex, Antigravity CLI, Gemini CLI, Cursor, Grok Build, and Pi
+- **Fully programmable** — XPath queries, the Figma Plugin API via `eval`, an MCP server for AI agents, a headless CLI, and desktop agent integrations for Claude Code, Codex, Antigravity CLI, Gemini CLI, Cursor, Grok Build, and Pi
 - **Lint, convert, and extract tokens** — inspect documents, lint naming/layout/accessibility, convert between supported formats, analyze colors/typography/spacing/clusters, and extract design tokens
 - **Components and variants** — create reusable components, group variants into component sets, insert local assets as instances, and switch variants from the inspector
 - **Working controls** — give a component a Reka UI behaviour (switch, slider, tabs, text field, …) and preview it live over the canvas, with real inputs, focus, and keyboard
 - **Image vectorization** — convert image layers into editable vector layers with Recraft or fal.ai
 - **Design-to-code export** — export selections as JSX/Tailwind, generate token outputs, and map designs into component-oriented code workflows
-- **Vue SDK for custom editors** — headless components and composables for embedding OpenPencil into other apps or building workflow-specific editing surfaces. [Read the SDK docs →](https://openpencil.dev/programmable/sdk/)
-- **Real-time collaboration** — share a peer-to-peer room over WebRTC with no server or account, or edit Cloud documents together. Cursors, presence, follow mode, voice calls
-- **Optional Cloud** — keep documents on your team's own [OpenPencil Cloud](https://openpencil.dev/cloud/) server or on the [hosted service](https://cloud.openpencil.dev), and share them by invitation
+- **Real-time collaboration** — share a peer-to-peer room over WebRTC with no account. Cursors, presence, follow mode, voice calls
 - **Auto layout & CSS Grid** — flex and grid layout via Taffy WASM, with gap, padding, alignment, track sizing
-- **~20 MB desktop installers** — Tauri v2 for macOS, Windows, Linux. Also runs in the browser as a PWA
-
-## CLI
-
-```sh
-npm install -g @open-pencil/cli
-# or: bun add -g @open-pencil/cli
-```
-
-### Inspect design files
-
-Browse node trees, search by name or type, dig into properties — all without opening the editor:
-
-```sh
-openpencil tree design.fig
-openpencil find design.pen --type TEXT
-openpencil node design.fig --id 1:23
-openpencil info design.fig
-```
-
-```
-[0] [page] "Getting started" (0:46566)
-  [0] [section] "" (0:46567)
-    [0] [frame] "Body" (0:46568)
-      [0] [frame] "Introduction" (0:46569)
-        [0] [frame] "Introduction Card" (0:46570)
-          [0] [frame] "Guidance" (0:46571)
-```
-
-### Query with XPath
-
-Find nodes by type, attributes, and structure:
-
-```sh
-openpencil query design.fig "//FRAME[@width < 300]"  # Frames under 300px
-openpencil query design.fig "//SECTION//TEXT"        # Text inside sections
-```
-
-### Export, convert, and import
-
-Render to PNG, JPG, WEBP, SVG, PDF, PPTX, HTML, JSX, Storybook stories, or `.fig`, convert between document formats, and turn HTML/CSS into editable layers:
-
-```sh
-openpencil export design.fig                  # PNG
-openpencil export design.fig -f jpg -s 2      # JPG at 2x
-openpencil export design.fig -f tailwind-jsx  # Tailwind JSX
-openpencil export design.fig -f storybook     # Storybook stories per component
-openpencil convert design.pen design.fig      # Between document formats
-openpencil import card.html --css card.css    # HTML/CSS → editable .fig
-openpencil import https://example.com         # A web page → editable .fig
-```
-
-### Lint and analyze
-
-Catch naming, layout, and accessibility issues, and audit a design system's real palette, type scale, spacing, and repeated components:
-
-```sh
-openpencil lint design.fig --preset strict  # Naming, layout, accessibility
-openpencil analyze colors design.fig        # Also typography, spacing, clusters
-openpencil variables design.fig             # Variables and collections
-```
-
-```
-#1d1b20  ██████████████████████████████ 17155×
-#49454f  ██████████████████████████████ 9814×
-#ffffff  ██████████████████████████████ 8620×
-#6750a4  ██████████████████████████████ 3967×
-```
-
-### Script with the Figma Plugin API
-
-`eval` runs JavaScript against the document with Figma's Plugin API; `-w` writes the result back:
-
-```sh
-openpencil eval design.fig -c "figma.currentPage.selection.forEach(n => n.opacity = 0.5)" -w
-```
-
-### Control the running app
-
-Omit the file argument and the CLI works on the document open in the editor:
-
-```sh
-openpencil tree                                 # Inspect the live document
-openpencil documents list                       # Also open, new, save, close, activate
-openpencil tool call get_selection              # Run any MCP tool
-openpencil undo                                 # Undo the newest automation change
-openpencil settings set appearance.theme light  # Change editor settings
-```
-
-Every command supports `--json`. See the [CLI reference](https://openpencil.dev/reference/cli) for all commands and options.
 
 ## AI & MCP
 
 ### Built-in chat
 
-Press <kbd>⌘</kbd><kbd>J</kbd> (<kbd>Ctrl</kbd><kbd>J</kbd> on Windows and Linux) to open the AI assistant. It has 100+ tools that can create shapes, set fills and strokes, manage auto-layout, work with components and variables, run boolean operations, analyze design tokens, and export assets. Bring your own API key for OpenRouter, Anthropic, OpenAI, Google AI, DeepSeek, Z.ai, MiniMax, OpenCode Go, or compatible endpoints. No backend, no account.
+Press <kbd>Ctrl</kbd><kbd>J</kbd> to open the AI assistant. It has 100+ tools that can create shapes, set fills and strokes, manage auto-layout, work with components and variables, run boolean operations, analyze design tokens, and export assets. Bring your own API key for OpenRouter, Anthropic, OpenAI, Google AI, DeepSeek, Z.ai, MiniMax, OpenCode Go, or compatible endpoints. No backend, no account.
 
-Not every provider works in the browser, and not every model streams tool calls correctly. See [BYOK provider & model compatibility](https://openpencil.dev/programmable/byok-provider-compatibility) for measured results — contributions welcome.
+### Coding agents
 
-### Coding agents (desktop)
+Use a coding agent you already have, such as Claude Code, Codex, or Gemini CLI, as the design agent in the chat panel. It runs with your own subscription and reaches the canvas through the app's built-in MCP server.
 
-Use Claude Code, Codex, Gemini CLI, or Pi as the design agent in the chat panel. It runs with your own subscription and reaches the canvas through the editor's MCP server. Requires the desktop app.
-
-Install the agent's ACP program and `@open-pencil/mcp`, then open **Settings → Models → Run guided setup**. It checks that both are installed, signs the agent in, and confirms a session reaches OpenPencil's tools. Pi runs through the `@open-pencil/harness` companion, which guided setup installs with one click. See [Coding agents](https://openpencil.dev/programmable/coding-agents) for each agent's install command.
+Open **Settings → Models → Run guided setup** and choose the agent. Guided setup installs its connector, signs it in, and confirms it reaches the canvas tools.
 
 ### MCP server
 
-Connect Claude Code, Cursor, Windsurf, or any MCP client to the running app to inspect, modify, and export the open document; the [CLI](#cli) works on files without the app. The server is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `dev.openpencil/mcp`. [Full docs →](https://openpencil.dev/developers/mcp-server)
+The app carries its own MCP server, so Claude Code, Cursor, or any other MCP client can inspect, modify, and export the open document. It listens only on your machine, at `http://127.0.0.1:7650/mcp`; **Settings → MCP** shows the address and whether it runs.
 
-**Stdio** (Claude Code, Cursor, Windsurf):
+Clients connect with a bearer token, the `clientToken` in the file the server writes when it starts:
 
-```sh
-npm install -g @open-pencil/mcp
-claude mcp add --scope user open-pencil -- openpencil-mcp
-```
-
-For other MCP clients:
-
-```json
-{
-  "mcpServers": {
-    "open-pencil": {
-      "command": "openpencil-mcp"
-    }
-  }
-}
-```
-
-**HTTP** (scripts, CI):
+- Linux: `$XDG_RUNTIME_DIR/open-canvas/mcp.json`
+- Windows: `%LOCALAPPDATA%\OpenCanvas\mcp.json`
 
 ```sh
-openpencil-mcp-http   # Unix socket on macOS/Linux + http://127.0.0.1:7600/mcp
+claude mcp add --transport http open-canvas http://127.0.0.1:7650/mcp \
+  --header "Authorization: Bearer <clientToken>"
 ```
 
-Set `OPENPENCIL_MCP_ROOT` to limit file access to one directory; it defaults to the current working directory.
+The token changes each time the server starts. On a machine only you use, you can turn **Authentication** off in **Settings → MCP**, restart the server, and leave the header out.
 
-### [AI agent skill](skills/open-pencil/SKILL.md)
+## CLI
 
-Teach your AI coding agent to use OpenPencil — inspect designs, export assets, analyze tokens, modify .fig files:
+The CLI works on design files without opening the editor. It has no published package yet, so run it from a [checkout](#contributing) of this repository:
 
 ```sh
-npx skills add open-pencil/open-pencil
+bun packages/cli/src/index.ts tree design.fig                            # Print the layers
+bun packages/cli/src/index.ts query design.fig "//FRAME[@width < 300]"   # Find layers with XPath
+bun packages/cli/src/index.ts export design.fig -f tailwind-jsx          # Also PNG, SVG, PDF, and more
+bun packages/cli/src/index.ts convert design.pen -o design.fig           # Between document formats
+bun packages/cli/src/index.ts import card.html --css card.css            # HTML/CSS → editable .fig
+bun packages/cli/src/index.ts lint design.fig --preset strict            # Naming, layout, accessibility
+bun packages/cli/src/index.ts analyze colors design.fig                  # Also typography, spacing, clusters
 ```
 
-Works with Claude Code, Cursor, Windsurf, Codex, and any agent that supports [skills](https://skills.sh).
+`eval` runs JavaScript against the document with Figma's Plugin API; `-w` writes the result back:
 
-For documentation-aware agents, the docs site publishes [llms.txt](https://openpencil.dev/llms.txt), [llms-full.txt](https://openpencil.dev/llms-full.txt), and per-page Markdown files generated from the VitePress docs.
+```sh
+bun packages/cli/src/index.ts eval design.fig -c "figma.currentPage.children.forEach(n => n.opacity = 0.5)" -w
+```
+
+Run it with `--help` for all commands.
 
 ## Collaboration
 
-Share a link to co-edit in real time. No server, no account — peers connect directly via WebRTC.
+Share a link to co-edit in real time. No account — peers connect directly via WebRTC.
 
 1. Click the share button in the top-right panel
-2. Share the generated link (`cloud.openpencil.dev/rooms/<room-id>`)
+2. Share the generated link
 3. Collaborators see your cursor, selection, and edits in real time
 4. Click a peer's avatar to follow their viewport
 5. Click the headphones beside the avatars to start or join the room's voice call
@@ -195,42 +94,35 @@ Share a link to co-edit in real time. No server, no account — peers connect di
 
 Figma is a closed platform that resists programmatic access: its MCP server is read-only, and automation outside the Plugin API breaks when it ships a point release. Your design files are in a proprietary binary format that only its software can fully read.
 
-Open Canvas is the alternative: open source (MIT), local-first, reads .fig files natively, and every operation is scriptable.
+Open Canvas is the alternative: open source, local-first, reads .fig files natively, and every operation is scriptable.
 
-See the [roadmap](https://openpencil.dev/development/roadmap) for product direction and current Figma compatibility gaps.
+See the [roadmap](packages/docs/development/roadmap.md) for product direction and current Figma compatibility gaps.
 
 ## Contributing
 
 ```sh
+git clone https://github.com/dalfiannur/open-canvas.git
+cd open-canvas
 bun install
-bun run dev:portless  # Web editor at https://open-pencil.localhost
+bun run build:packages
 bun run tauri dev     # Desktop app (requires Rust)
+bun run dev           # The editor alone, at http://localhost:1420
 ```
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, quality gates, pull requests, and commits. [AGENTS.md](AGENTS.md) maps the repository and links the guide inside each package. Desktop builds need [Rust](https://rustup.rs/) and the [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/); run `bun run tauri build`.
 
 ### Tech stack
 
-| Layer         | Tech                                                                              |
-| ------------- | --------------------------------------------------------------------------------- |
-| Rendering     | Skia (CanvasKit WASM)                                                             |
-| Layout        | [Taffy](https://github.com/DioxusLabs/taffy) WASM (flex + grid)                   |
-| UI            | Vue 3, Reka UI, Tailwind CSS 4                                                    |
-| File format   | Kiwi binary + Zstd + ZIP                                                          |
-| Collaboration | Trystero (WebRTC P2P) + Yjs (CRDT)                                                |
-| Desktop       | Tauri v2                                                                          |
-| AI/MCP        | Vercel AI SDK (multi-provider BYOK), MCP SDK, Hono                                |
-
-## Acknowledgments
-
-Thanks to [@sld0Ant](https://github.com/sld0Ant) (Anton Soldatov), who pushed for OpenPencil to be published, has backed and promoted it since, and built the first version of the [documentation site](https://openpencil.dev).
-
-Thanks to everyone who has [contributed](https://github.com/open-pencil/open-pencil/graphs/contributors) code, translations, bug reports, and feedback.
-
-Thanks to [Anthropic](https://www.anthropic.com) for supporting the project through its open source program, and to [CodeRabbit](https://www.coderabbit.ai) for reviewing every pull request for free.
+| Layer         | Tech                                                            |
+| ------------- | --------------------------------------------------------------- |
+| Rendering     | Skia (CanvasKit WASM)                                           |
+| Layout        | [Taffy](https://github.com/DioxusLabs/taffy) WASM (flex + grid) |
+| UI            | Vue 3, Reka UI, Tailwind CSS 4                                  |
+| File format   | Kiwi binary + Zstd + ZIP                                        |
+| Collaboration | Trystero (WebRTC P2P) + Yjs (CRDT)                              |
+| Desktop       | Tauri v2                                                        |
+| AI/MCP        | Vercel AI SDK (multi-provider BYOK), MCP SDK, Hono              |
 
 ## License
 
-OpenPencil is licensed under the [MIT License](./LICENSE), except OpenPencil Cloud, which is licensed under the [Apache License 2.0](./LICENSES/Apache-2.0.txt). [`REUSE.toml`](./REUSE.toml) lists the exact paths.
-
-Copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
+[MIT](LICENSE), except the Cloud server and its pages, which are under the [Apache License 2.0](LICENSES/Apache-2.0.txt). [`REUSE.toml`](REUSE.toml) lists the exact paths.

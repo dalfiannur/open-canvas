@@ -7,8 +7,8 @@ import {
   widenSchema,
   type RuntimeMessage,
   type Schema
-} from '@open-pencil/kiwi/schema-runtime'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/kiwi/schema-runtime'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const older = parseSchema(`
 enum Kind { CARD = 1; }

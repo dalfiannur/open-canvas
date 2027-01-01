@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import type { BlendMode } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { BlendMode } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { AppSelectGroup } from '@/components/ui/select/select'
 

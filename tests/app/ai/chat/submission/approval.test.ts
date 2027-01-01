@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test'
 import type { DynamicToolUIPart, UIMessage } from 'ai'
 import { ref, shallowRef } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { undoOf } from '@/app/ai/chat/metadata'
 import type { ChatInstance } from '@/app/ai/chat/submission/types'

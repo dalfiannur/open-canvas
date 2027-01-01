@@ -2,9 +2,9 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { parseFigBuffer } from '@open-pencil/fig'
-import type { FigPageManifestEntry } from '@open-pencil/kiwi/fig'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { parseFigBuffer } from '@opencanvas/fig'
+import type { FigPageManifestEntry } from '@opencanvas/kiwi/fig'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 const fixturePath = join(FIXTURES, 'gold-preview.fig')
 
 test('reports FIG pages before materializing NodeChange objects', () => {

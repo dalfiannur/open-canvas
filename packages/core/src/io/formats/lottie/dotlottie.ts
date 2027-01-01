@@ -1,7 +1,7 @@
 import { strToU8, zipSync, type Zippable } from 'fflate'
 
-import { imageMimeType, parseDataURL, type ImageMimeType } from '@open-pencil/scene-graph/images'
-import { isRecord } from '@open-pencil/std/records'
+import { imageMimeType, parseDataURL, type ImageMimeType } from '@opencanvas/scene-graph/images'
+import { isRecord } from '@opencanvas/std/records'
 
 /** What writing an animation into an archive reads of it: its assets, with the rest as it is. */
 interface LottieFile {

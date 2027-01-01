@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, normalizeClass, useAttrs } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { OkHCLControls } from '@open-pencil/vue/controls/color-model'
-import { ColorInputRoot } from '@open-pencil/vue/primitives/ColorPicker'
-import { inputValue } from '@open-pencil/vue/shared/dom-events'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import type { OkHCLControls } from '@opencanvas/vue/controls/color-model'
+import { ColorInputRoot } from '@opencanvas/vue/primitives/ColorPicker'
+import { inputValue } from '@opencanvas/vue/shared/dom-events'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import PaintField from '@/components/inputs/PaintField.vue'

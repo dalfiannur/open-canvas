@@ -6,20 +6,20 @@ import { effectBindingScales } from '#fig/node-change/variable/effects'
 import { sortBy } from 'es-toolkit/array'
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { fitPlacedBooleans } from '@open-pencil/scene-graph/group-bounds'
-import { forEachInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { fitPlacedBooleans } from '@opencanvas/scene-graph/group-bounds'
+import { forEachInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges,
   type KeptSizes
-} from '@open-pencil/scene-graph/resize'
+} from '@opencanvas/scene-graph/resize'
 import {
   boundNumberAtScale,
   isSizeField,
   sizeFollowingLockedRatio,
   type SizeField
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 const SIZE_FIELD_NAMES: readonly SizeField[] = ['width', 'height']
 const FLOAT32_SIZE_NOISE = 1e-3

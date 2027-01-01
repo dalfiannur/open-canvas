@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { LayoutDirection } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import type { LayoutDirection } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useLayoutControlsContext } from '@opencanvas/vue/primitives/LayoutControls'
 
 import AppSelect from '@/components/ui/select/AppSelect.vue'
 

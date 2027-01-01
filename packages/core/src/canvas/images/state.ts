@@ -1,6 +1,6 @@
-import type { Canvas, Image, Surface } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
+import type { Canvas, Image, Surface } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { Mat3 } from '@opencanvas/scene-graph/matrix'
 
 import type { ResourceCache } from '#core/cache/resource'
 

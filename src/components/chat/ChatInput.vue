@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue'
 
-import { providerKind } from '@open-pencil/core/constants'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { providerKind } from '@opencanvas/core/constants'
+import { useSelectionState } from '@opencanvas/vue/editor/selection-state'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { agentModeCategories } from '@/app/ai/agents/acp/options'
 import { revokeImagePreviewURL } from '@/app/ai/attachment/image/prepare'

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, setDefaultTimeout, setSystemTime, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 setDefaultTimeout(60_000)
 

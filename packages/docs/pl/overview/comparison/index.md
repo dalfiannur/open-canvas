@@ -1,6 +1,6 @@
 ---
 title: Porównanie alternatyw dla Figmy
-description: Otwarte i darmowe alternatywy dla Figmy obok siebie — OpenPencil, Penpot, Lunacy, Grida, Graphite, Quant-UX, pen.dev i Paper — pod względem licencji, platform, obsługi plików Figma, pracy offline, własnego hostingu i AI.
+description: Otwarte i darmowe alternatywy dla Figmy obok siebie — Open Canvas, Penpot, Lunacy, Grida, Graphite, Quant-UX, pen.dev i Paper — pod względem licencji, platform, obsługi plików Figma, pracy offline, własnego hostingu i AI.
 ---
 
 # Porównanie alternatyw dla Figmy
@@ -9,7 +9,7 @@ Zespoły odchodzą od Figmy z różnych powodów: by mieć własne pliki, pracow
 
 |                                  | Licencja        | Platformy                           | Pliki Figma                      | Offline                   | Własny hosting  | AI i agenci                                 |
 | -------------------------------- | --------------- | ----------------------------------- | -------------------------------- | ------------------------- | --------------- | ------------------------------------------- |
-| **OpenPencil**                   | MIT, Apache 2.0 | macOS, Windows, Linux, web          | Otwiera i zapisuje `.fig`        | Tak                       | Tak             | Wbudowany asystent, serwer MCP, CLI         |
+| **Open Canvas**                   | MIT             | macOS, Windows, Linux               | Otwiera i zapisuje `.fig`        | Tak                       | —               | Wbudowany asystent, serwer MCP, CLI         |
 | [Penpot](./penpot)               | MPL 2.0         | Web                                 | Przez wtyczkę uruchamianą w Figmie | Nie                     | Tak             | Serwer MCP                                  |
 | [Lunacy](./lunacy)               | Zamknięta       | macOS, Windows, Linux, web          | Otwiera `.fig`                   | Tak                       | Płatna licencja | Czat AI, serwer MCP                         |
 | [Grida](https://grida.co)        | Apache 2.0      | macOS, Windows, Linux, web          | Importuje `.fig`                 | —                         | —               | AI z kredytami lub własnym kluczem; MCP w wersjach testowych |
@@ -23,7 +23,7 @@ Myślnik oznacza, że dokumentacja produktu tego nie podaje.
 
 ## Do czego służy każde z nich
 
-- **OpenPencil** to edytor projektów, który nadal pracuje z plikami Figma: otwiera i zapisuje `.fig`, działa offline na każdej platformie desktopowej i jest zbudowany tak, by sterowały nim AI i skrypty. Cloud jest opcjonalny i można go hostować samodzielnie.
+- **Open Canvas** to edytor projektów, który nadal pracuje z plikami Figma: otwiera i zapisuje `.fig`, działa offline na każdej platformie desktopowej i jest zbudowany tak, by sterowały nim AI i skrypty.
 - **[Penpot](./penpot)** to najbardziej ugruntowana otwarta platforma projektowa: webowa, z własnym formatem, prototypowaniem i serwerem, który można hostować samodzielnie.
 - **[Lunacy](./lunacy)** to darmowy edytor desktopowy o zamkniętym kodzie od Icons8 z dużą wbudowaną biblioteką grafik.
 - **[Grida](https://grida.co)** to otwarty obszar roboczy do projektów, obrazów i slajdów, na wczesnym etapie rozwoju.

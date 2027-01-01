@@ -7,8 +7,8 @@
  */
 import { describe, test, expect } from 'bun:test'
 
-import TransformMatrix from '@open-pencil/scene-graph/matrix'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import TransformMatrix from '@opencanvas/scene-graph/matrix'
+import { expectDefined } from '@opencanvas/test-support/assert'
 describe('TransformMatrix.identity', () => {
   test('produces a 3x3 identity matrix', () => {
     const id = TransformMatrix.identity()

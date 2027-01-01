@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createLinter, type LintMessage } from '@open-pencil/core/lint'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { internalCanvas, newSharedStyleId } from '@open-pencil/scene-graph/shared-styles'
+import { createLinter, type LintMessage } from '@opencanvas/core/lint'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { internalCanvas, newSharedStyleId } from '@opencanvas/scene-graph/shared-styles'
 
 function dropShadow(visible = true): SceneNode['effects'][number] {
   return {

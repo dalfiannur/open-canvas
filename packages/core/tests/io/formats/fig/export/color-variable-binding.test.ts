@@ -2,13 +2,13 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { inflateSync, unzipSync } from 'fflate'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { parseFigKiwiContainer } from '@open-pencil/kiwi/fig/parse'
-import { ByteBuffer, compileSchema, decodeBinarySchema } from '@open-pencil/kiwi/schema-runtime'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color, GUID } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { parseFigKiwiContainer } from '@opencanvas/kiwi/fig/parse'
+import { ByteBuffer, compileSchema, decodeBinarySchema } from '@opencanvas/kiwi/schema-runtime'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Color, GUID } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 interface DecodedPaint {
   color?: Color

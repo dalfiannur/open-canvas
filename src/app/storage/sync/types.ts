@@ -1,4 +1,4 @@
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@opencanvas/std/random'
 
 export type OutboxJobType = 'putCanvas' | 'deleteCanvas'
 
@@ -16,8 +16,8 @@ export type OutboxJob = {
 export type SyncUIState = 'idle' | 'syncing' | 'offline' | 'error'
 
 /**
- * When a job that waits for the person, such as a conflict or storage that refuses it, would run
- * next: never, until something resets it.
+ * When a job that waits for the person, such as one storage refuses, would run next: never, until
+ * something resets it.
  */
 export const PARKED_ATTEMPT_AT = Number.MAX_SAFE_INTEGER
 

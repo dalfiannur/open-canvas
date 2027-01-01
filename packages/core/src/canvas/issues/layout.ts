@@ -1,9 +1,9 @@
 import { sumBy } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { transformedRectBounds, visualBoundsToRect } from '@open-pencil/scene-graph/geometry'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { transformedRectBounds, visualBoundsToRect } from '@opencanvas/scene-graph/geometry'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { groupMarks, marksOverlap } from '#core/canvas/marks/group'
 import {

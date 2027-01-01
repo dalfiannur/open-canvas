@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 export type MCPContent =
   | { type: 'text'; text: string }

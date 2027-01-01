@@ -1,7 +1,7 @@
 import { clamp } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@opencanvas/core/constants'
 
 import { remToPx } from './root-font-size'
 
@@ -9,12 +9,12 @@ import { remToPx } from './root-font-size'
  * Left panel, canvas, and right panel, in percent, as every release has kept them; the stable
  * release reads it, so it stays as it was (`src/AGENTS.md`).
  */
-const EDITOR_LAYOUT_KEY = 'open-pencil:editor-layout'
+const EDITOR_LAYOUT_KEY = 'opencanvas:editor-layout'
 /**
  * Which sidebars a person resized and to what, each null while it follows the default, with the
  * layout last written beside them under `EDITOR_LAYOUT_KEY`.
  */
-const SIDEBAR_WIDTHS_KEY = 'open-pencil:editor-sidebar-widths'
+const SIDEBAR_WIDTHS_KEY = 'opencanvas:editor-sidebar-widths'
 /**
  * The left panel's share of the window, in percent, when the editor first opens at the default
  * interface size; a larger interface widens it by the same factor.

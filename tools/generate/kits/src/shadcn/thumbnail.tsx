@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 /**
  * The kit's thumbnail: its name and license beside a sign-in card in light and a few controls in
- * dark, drawn with the kit's own components, at the 2:1 shape a link preview and the gallery show.
+ * dark, drawn with the kit's own components, at a 2:1 shape.
  */
 import type { ReactElement } from 'react'
 

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { sceneNodeToKiwi, FigBlobTable } from '#fig/node-change/index'
 
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
 
 const shadow: Effect = {
   type: 'DROP_SHADOW',

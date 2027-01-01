@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 
 // Recorded in Figma desktop 126 with ⌘⇧G (scratch/pr-oracle/grouping): Ungroup takes apart
 // groups, frames, booleans, and sections, keeps every child where it is on the canvas, and drops

@@ -9,7 +9,7 @@ import {
   ContextMenuSubTrigger
 } from 'reka-ui'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import AppContextMenuRoot from '@/components/ui/menu/AppContextMenuRoot.vue'
 import AppContextMenuTrigger from '@/components/ui/menu/AppContextMenuTrigger.vue'

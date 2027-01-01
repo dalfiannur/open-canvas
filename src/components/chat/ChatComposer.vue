@@ -4,8 +4,8 @@ import type { ChatStatus } from 'ai'
 import { TooltipProvider } from 'reka-ui'
 import { computed, useTemplateRef } from 'vue'
 
-import { formatShortcut } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { formatShortcut } from '@opencanvas/vue/editor/commands'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { CHAT_COMPOSER_KEYS } from '@/components/chat/composer/keys'
 import { useChatEditor } from '@/components/chat/composer/useChatEditor'

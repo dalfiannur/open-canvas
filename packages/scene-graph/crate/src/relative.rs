@@ -3,7 +3,7 @@
 //! Canvas's plugin data keeps the share beside the size it laid out at. The TypeScript stays the
 //! reference, and `packages/fig/tests/crate/layers/` compares the two.
 
-use open_pencil_fig::model::NodeChange;
+use opencanvas_fig::model::NodeChange;
 use serde::Serialize;
 use serde_json::Value;
 

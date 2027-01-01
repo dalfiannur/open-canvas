@@ -10,9 +10,9 @@ import ModelProviders from '#docs/theme/components/ModelProviders.vue'
 
 # Modelos y proveedores
 
-El [chat de IA](./ai-chat) usa un modelo que tú conectas: un [agente de programación](./coding-agents) que ya tengas, una clave de API de un proveedor, tu cuenta de [OpenPencil Cloud](/cloud/ai) o tu propio servidor. Con una clave de API o tu propio servidor, las peticiones van directamente de la app al proveedor, y un agente de programación usa su propia conexión. La IA de OpenPencil Cloud pasa por el servicio propio de Cloud, que reenvía cada petición al proveedor del modelo que usa.
+El [chat de IA](./ai-chat) usa un modelo que tú conectas: un [agente de programación](./coding-agents) que ya tengas, una clave de API de un proveedor o tu propio servidor. Con una clave de API o tu propio servidor, las peticiones van directamente de la app al proveedor, y un agente de programación usa su propia conexión.
 
-Añade un modelo desde **Ajustes → Modelos**, o deja que lo haga la configuración guiada. En una instalación nueva, al iniciar sesión en OpenPencil Cloud con un plan que incluye IA, esta se configura sola; un modelo que ya hayas configurado se queda como está.
+Añade un modelo desde **Ajustes → Modelos**, o deja que lo haga la configuración guiada.
 
 La configuración guiada también asigna a cada tipo de trabajo el modelo que recomienda el proveedor para él, salvo que lo que ya tengas asignado siga funcionando: **Agente de diseño** ejecuta el chat, **Revisión** critica diseños a partir de capturas de pantalla, **Tareas rápidas** hace trabajos rápidos como poner nombre a los chats y **Visión** lee imágenes. La visión solo se configura cuando dices que quieres trabajar con imágenes. Un agente de programación que indica que lee imágenes, como Claude Code o Codex, las lee él mismo cuando es el Agente de diseño. Un proveedor cuyo modelo principal no lee imágenes, como DeepSeek o Z.ai, revisa los diseños, y lee imágenes cuando se lo pides, con uno de sus modelos que sí lo haga, si tiene alguno. Puedes cambiar cualquiera de ellos en **Asignaciones**, dentro de **Ajustes → Modelos**.
 

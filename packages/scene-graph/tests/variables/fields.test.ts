@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { effectBindingTarget, paintBindingTarget } from '@open-pencil/scene-graph/variables'
+import { effectBindingTarget, paintBindingTarget } from '@opencanvas/scene-graph/variables'
 
 describe('paint binding fields', () => {
   test('name the fill or stroke whose colour they bind', () => {

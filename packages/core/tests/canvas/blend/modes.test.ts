@@ -1,10 +1,10 @@
 import { afterAll, describe, expect, test, mock } from 'bun:test'
 
-import type { Canvas } from '@open-pencil/canvaskit'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type BlendMode, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Canvas } from '@opencanvas/canvaskit'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type BlendMode, type Fill, type SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { figmaBlendModeToSkia, saveBlendedLayer } from '#core/canvas/blend/modes'
 import { recordPicture, recordWorldPicture } from '#core/canvas/renderer/picture'

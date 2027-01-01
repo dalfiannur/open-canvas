@@ -3,11 +3,11 @@ import { expect, setDefaultTimeout, test } from 'bun:test'
 import { open } from '#core-tests/helpers/fig/archive'
 import { fixtureBytes, layerNamed, recordsOf } from '#core-tests/helpers/fig/patch'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { getSharedStyles } from '@opencanvas/scene-graph/shared-styles'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { hasPendingReaderPages } from '#core/kiwi/fig/session/document-state'
 

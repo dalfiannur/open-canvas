@@ -1,4 +1,4 @@
-import type { DesignViewport } from '@open-pencil/dom-css'
+import type { DesignViewport } from '@opencanvas/dom-css'
 
 /** The window sizes a web page can be opened at, as the devices that show it. */
 export const WEB_PAGE_SIZES = ['desktop', 'tablet', 'mobile'] as const

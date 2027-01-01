@@ -1,9 +1,9 @@
-# @open-pencil/pixso
+# @opencanvas/pixso
 
 Private workspace package for normalized Pixso `.pix` archives with embedded Kiwi schemas (v10.01 and v10.04).
 
 ```ts
-import { readPixsoArchive, writePixsoArchive } from '@open-pencil/pixso'
+import { readPixsoArchive, writePixsoArchive } from '@opencanvas/pixso'
 
 const archive = await readPixsoArchive(bytes)
 const output = await writePixsoArchive(archive)

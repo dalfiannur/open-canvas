@@ -2,7 +2,7 @@ import { normalizedFilename } from '#lint/support/context.ts'
 import type { RuleDefinition } from '#lint/support/types.ts'
 import type { TSESTree } from '@typescript-eslint/utils'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 function isNumericLiteral(node: TSESTree.Node | undefined, value: number): boolean {
   return node?.type === 'Literal' && node.value === value

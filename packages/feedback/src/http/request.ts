@@ -4,7 +4,7 @@ import { validator } from 'hono/validator'
 import * as v from 'valibot'
 
 /**
- * The JSON body parsed with `schema`, as Cloud validates its routes; a body that is not JSON or
+ * The JSON body parsed with `schema`; a body that is not JSON or
  * has the wrong shape gets a 400 before the handler runs.
  */
 export function validatedJSON<TSchema extends v.GenericSchema>(schema: TSchema) {

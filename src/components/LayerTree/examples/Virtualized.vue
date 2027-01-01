@@ -2,8 +2,8 @@
 import { TreeItem, TreeRoot, TreeVirtualizer } from 'reka-ui'
 import { reactive, ref } from 'vue'
 
-import { useInlineRename } from '@open-pencil/vue/editor/inline-rename'
-import type { LayerNode } from '@open-pencil/vue/primitives/LayerTree'
+import { useInlineRename } from '@opencanvas/vue/editor/inline-rename'
+import type { LayerNode } from '@opencanvas/vue/primitives/LayerTree'
 
 import { useLayerTreeGeometry } from '@/components/LayerTree/geometry'
 import LayerTreeNodeRow from '@/components/LayerTree/LayerTreeNodeRow.vue'

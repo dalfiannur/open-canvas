@@ -1,6 +1,6 @@
-import type { Canvas, Surface } from '@open-pencil/canvaskit'
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import type { Canvas, Surface } from '@opencanvas/canvaskit'
+import type { Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
 
 import { TRANSPARENT } from '#core/constants'
 

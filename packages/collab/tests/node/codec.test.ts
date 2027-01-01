@@ -3,8 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import { decodeNodeFromYjs, syncEncodedNodeToYMap } from '#collab/node/codec'
 import * as Y from 'yjs'
 
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import type { Fill, SceneNode } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
 
 /** Writes `nodes` into a room and returns a peer's copy of it. */
 function share(room: Y.Doc, nodes: readonly SceneNode[]): Y.Doc {

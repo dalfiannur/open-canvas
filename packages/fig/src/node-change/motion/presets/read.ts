@@ -3,13 +3,13 @@ import { guidSchema } from '#fig/node-change/slides/schema'
 import { easingFromKiwi } from '#fig/node-change/variable/easing'
 import * as v from 'valibot'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
 import {
   MOTION_PRESET_KINDS,
   type MotionPreset,
   type MotionPresetSetting
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 
 const appliedPresetsSchema = v.looseObject({
   presets: v.array(

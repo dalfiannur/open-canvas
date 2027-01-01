@@ -1,4 +1,4 @@
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'
@@ -15,7 +15,6 @@ import { getTabForStore, switchTab } from '@/app/tabs/state'
 async function noticeLibraryUpdates(editor: EditorStore): Promise<void> {
   if (![...editor.graph.enabledLibraries.values()].some((binding) => binding.enabled)) return
   const service = useLibraryService()
-  // A Cloud document reads its own workspace's libraries.
   service.bindEditor(editor)
   let current: boolean
   try {

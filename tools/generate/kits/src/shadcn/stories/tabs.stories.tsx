@@ -21,7 +21,7 @@ export default { title: 'shadcn/Tabs', args: { selected: false, disabled: false 
  */
 export const Tab = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       set: 'Tab',
       variants: { selected: 'Selected' },
       states: STATES,
@@ -45,7 +45,7 @@ export const Tab = {
 /** Tabs with their panels, each trigger an instance of the Tab set, chosen as the tabs choose it. */
 export const Group = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       behaviour: {},
       reka: 'Tabs',
       instances: [

@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { parseIconName, type IconProvider } from '@open-pencil/core/icons'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { isIconModified, readIcon, type IconOptions } from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { parseIconName, type IconProvider } from '@opencanvas/core/icons'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { isIconModified, readIcon, type IconOptions } from '@opencanvas/scene-graph/icons'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { buildIconData } from '#core/icons/artwork'
 const RED: Color = { r: 1, g: 0, b: 0, a: 1 }

@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { isStackLayout } from '@open-pencil/scene-graph/layout'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { isStackLayout } from '@opencanvas/scene-graph/layout'
 
 // The `stackLayoutVersion` from which a frame is never smaller than its padding. Figma wrote no
 // version before it, so a frame saved without one follows the older rule.

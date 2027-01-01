@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { getNodeEditCapability, ReadOnlyLibraryDefinitionError } from '#core/editor/capabilities'
 import { slotInsertionRefusal } from '#core/figma-api/slots'

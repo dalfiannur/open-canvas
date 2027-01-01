@@ -2,12 +2,12 @@ import { expect, setDefaultTimeout, test } from 'bun:test'
 
 import { open } from '#core-tests/helpers/fig/archive'
 
-import { exportFigFile, populateAllFigPages } from '@open-pencil/core/io/formats/fig'
-import { readSpecMarkdown } from '@open-pencil/core/specs'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportFigFile, populateAllFigPages } from '@opencanvas/core/io/formats/fig'
+import { readSpecMarkdown } from '@opencanvas/core/specs'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
-import { createSpec, writeSpecMarkdown } from '#core/openpencil-api/specs'
+import { createSpec, writeSpecMarkdown } from '#core/opencanvas-api/specs'
 
 setDefaultTimeout(60_000)
 

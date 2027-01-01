@@ -1,6 +1,6 @@
 import { tv, twMerge } from 'tailwind-variants'
 
-import { buttonTheme } from '@open-pencil/theme'
+import { buttonTheme } from '@opencanvas/theme'
 
 const button = tv({
   base: 'inline-flex items-center justify-center transition-colors select-none',

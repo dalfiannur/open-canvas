@@ -1,8 +1,8 @@
 import { onScopeDispose, shallowRef } from 'vue'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
 
 import preview from '#storybook/preview'
 

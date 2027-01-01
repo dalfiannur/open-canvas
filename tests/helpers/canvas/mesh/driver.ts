@@ -15,7 +15,7 @@ export function meshDriver(page: () => Page) {
     /** Shows the mesh's points and the centre point's handles, without the picker. */
     edit(nodeId: string) {
       return page().evaluate((nodeId) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.state.meshEdit = { nodeId, paint: 'fills', index: 0, point: 4, mirror: true }
         store.requestRender()

@@ -1,7 +1,7 @@
-import { layerCode, type CodeFile } from '@open-pencil/core/io'
-import { selectionToJSXWithLayers } from '@open-pencil/design-jsx'
-import type { ComponentStyling } from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { layerCode, type CodeFile } from '@opencanvas/core/io'
+import { selectionToJSXWithLayers } from '@opencanvas/design-jsx'
+import type { ComponentStyling } from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { starterSourceFor, type CodeSource } from '@/app/code/templates'
 

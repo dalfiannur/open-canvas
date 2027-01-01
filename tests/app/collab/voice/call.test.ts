@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { effectScope } from 'vue'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { createMemoryRooms } from '@opencanvas/test-support/collab/memory-transport'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { openRoomSession } from '@/app/collab/session'
 import { createVoiceCall } from '@/app/collab/voice/call'

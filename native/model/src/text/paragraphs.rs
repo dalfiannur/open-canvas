@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use open_pencil_fig::model::{LineType, NodeChange, TextData};
+use opencanvas_fig::model::{LineType, NodeChange, TextData};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ListType {

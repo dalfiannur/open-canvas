@@ -1,11 +1,11 @@
 import { expect } from 'bun:test'
 
-import type { CanvasKit, Image } from '@open-pencil/canvaskit'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { maxOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { CanvasKit, Image } from '@opencanvas/canvaskit'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { renderNodesToImage } from '@opencanvas/core/io/formats/raster'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { maxOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 export function unpremultipliedPixels(ck: CanvasKit, image: Image) {
   return expectDefined(
     image.readPixels(0, 0, {

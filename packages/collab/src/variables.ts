@@ -2,12 +2,12 @@ import { isEqual } from 'es-toolkit/predicate'
 import * as v from 'valibot'
 import type * as Y from 'yjs'
 
-import type { Variable, VariableCollection } from '@open-pencil/scene-graph'
+import type { Variable, VariableCollection } from '@opencanvas/scene-graph'
 import {
   everyVariableIdOf,
   variableCollectionSchema,
   variableSchema
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import type { CollabEditor } from './editor'
 import { changedIds, writeChanges, type YRecords } from './records'

@@ -1,6 +1,6 @@
 import { compact, uniq } from 'es-toolkit/array'
 
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import type { SceneGraph } from '../graph'
 import type { ComponentPropertyDefinition, SceneNode } from '../types'

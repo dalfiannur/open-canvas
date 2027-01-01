@@ -1,5 +1,5 @@
-import type { ImageInfo, Surface } from '@open-pencil/canvaskit'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import type { ImageInfo, Surface } from '@opencanvas/canvaskit'
+import type { ColorProfile } from '@opencanvas/scene-graph'
 
 import { documentImageInfo } from '#core/canvas/renderer/colors'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

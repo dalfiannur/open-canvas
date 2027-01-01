@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { UndoEntry, UndoManager } from '@open-pencil/scene-graph/undo'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { UndoEntry, UndoManager } from '@opencanvas/scene-graph/undo'
 
 import type { DecidedMove, MovePolicyActions } from '#core/editor/move-policy'
 import type { EditorContext, Tool } from '#core/editor/types'

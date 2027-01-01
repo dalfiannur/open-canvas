@@ -1,5 +1,5 @@
-import type { CanvasKit, SkPicture } from '@open-pencil/canvaskit'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { CanvasKit, SkPicture } from '@opencanvas/canvaskit'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
 
 import { withOffscreenRenderer } from '#core/canvas/renderer/offscreen'
 import { recordWorldPicture } from '#core/canvas/renderer/picture'

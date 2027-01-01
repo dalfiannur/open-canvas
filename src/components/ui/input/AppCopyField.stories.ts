@@ -4,15 +4,15 @@ import AppCopyField from './AppCopyField.vue'
 
 interface Args {
   value: string
-  copyLabel?: string
-  copiedLabel?: string
-  look?: 'command' | 'plain' | 'code'
+  copyLabel: string
+  copiedLabel: string
+  look?: 'command' | 'plain'
 }
 
 const meta = preview.type<{ args: Args }>().meta({
   title: 'Design System/Inputs/Copy Field',
   args: {
-    value: 'npm i -g @open-pencil/mcp@0.15.1',
+    value: 'npm i -g @opencanvas/mcp@0.15.1',
     copyLabel: 'Copy',
     copiedLabel: 'Copied'
   },
@@ -26,11 +26,4 @@ const meta = preview.type<{ args: Args }>().meta({
 export const Command = meta.story()
 export const Plain = meta.story({
   args: { value: 'http://127.0.0.1:7650/mcp', look: 'plain' }
-})
-export const Code = meta.story({
-  args: { value: 'WDJB-MJHT', look: 'code' }
-})
-/** A code shown only to compare, as on Cloud's desktop sign-in approval. */
-export const CodeWithoutCopy = meta.story({
-  args: { value: 'WDJB-MJHT', look: 'code', copyLabel: undefined, copiedLabel: undefined }
 })

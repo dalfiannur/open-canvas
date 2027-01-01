@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { collectAllNodes } from '@open-pencil/test-support/fig/traversal'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { collectAllNodes } from '@opencanvas/test-support/fig/traversal'
 
 setDefaultTimeout(60_000)
 

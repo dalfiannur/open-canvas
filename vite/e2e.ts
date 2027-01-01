@@ -46,7 +46,7 @@ async function sendTestFile(path: string, response: ServerResponse, next: () => 
  */
 export function browserTestPlugin(): Plugin {
   return {
-    name: 'open-pencil-browser-tests',
+    name: 'opencanvas-browser-tests',
     transformIndexHtml: {
       order: 'pre',
       handler(html, { path }) {

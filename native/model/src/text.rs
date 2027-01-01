@@ -13,7 +13,7 @@ use fit::{cap_height_of, truncation_of};
 pub use look::{AUTO, Finish, Look, Spacing, TextStyle, style_name, weights};
 pub use paragraphs::{Item, Items, ListType, Paragraph, Paragraphs};
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     LeadingTrim, NodeChange, Number, NumberUnits, TextAlignHorizontal, TextAlignVertical,
     TextAutoResize, TextCase, TextData, TextDecoration,
 };

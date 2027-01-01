@@ -1,12 +1,12 @@
 import type { ElementNode } from 'comark/core'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   SPEC_FONT_FAMILY,
   SPEC_FONT_WEIGHT,
   specHeadingFields
-} from '@open-pencil/scene-graph/generated'
-import type { SpecBlockKind } from '@open-pencil/scene-graph/specs'
+} from '@opencanvas/scene-graph/generated'
+import type { SpecBlockKind } from '@opencanvas/scene-graph/specs'
 
 import { HEADING_TAGS } from '#core/text/markdown/read'
 

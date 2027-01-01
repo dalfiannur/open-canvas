@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
 
 import { graphOf } from '#core/figma-api/graph'
 import { defineTool, nodeNotFound } from '#core/tools/schema'

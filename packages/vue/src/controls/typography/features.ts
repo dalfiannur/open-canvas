@@ -1,5 +1,5 @@
-import type { FontFeatureInfo } from '@open-pencil/core/text'
-import type { FontFeature } from '@open-pencil/scene-graph'
+import type { FontFeatureInfo } from '@opencanvas/core/text'
+import type { FontFeature } from '@opencanvas/scene-graph'
 
 /** Features a font applies unless they are turned off; every other feature is off until on. */
 const DEFAULT_ON = new Set(['LIGA', 'CLIG', 'CALT', 'KERN', 'RLIG', 'CCMP', 'LOCL', 'MARK', 'MKMK'])

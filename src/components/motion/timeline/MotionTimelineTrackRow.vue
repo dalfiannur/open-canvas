@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { panelNumber } from '@open-pencil/core/geometry'
+import { panelNumber } from '@opencanvas/core/geometry'
 import {
   keyableFieldOf,
   keyableValueAt,
@@ -9,7 +9,7 @@ import {
   trackValueAt,
   type MotionOutlineLayer,
   type MotionOutlineTrack
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 

@@ -1,4 +1,4 @@
-import type { Canvas, FilterMode } from '@open-pencil/canvaskit'
+import type { Canvas, FilterMode } from '@opencanvas/canvaskit'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 

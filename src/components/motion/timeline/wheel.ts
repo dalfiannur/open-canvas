@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import type { Ref } from 'vue'
 
-import { createWheelSteps, PINCH_SCALE_EXPONENT } from '@open-pencil/vue/shared/input'
+import { createWheelSteps, PINCH_SCALE_EXPONENT } from '@opencanvas/vue/shared/input'
 
 import type { useTimelineScale } from './scale'
 

@@ -10,8 +10,8 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import { commentThreadNumbers, listCommentThreads } from '@open-pencil/scene-graph/comments'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { commentThreadNumbers, listCommentThreads } from '@opencanvas/scene-graph/comments'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import { useEditorStore } from '@/app/editor/active-store'
@@ -132,7 +132,6 @@ function setSort(value: unknown) {
             :number="numbers.get(thread.id) ?? 0"
             :page-name="pageName(thread.pageId, thread.pageName)"
             :active="comments.activeThreadId.value === thread.id"
-            :unread="comments.isUnread(thread.id)"
             @select="comments.focusThread(thread.id)"
           >
             <template #actions>

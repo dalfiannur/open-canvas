@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderJSX, stageSpecPreview } from '@open-pencil/core/design-jsx'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { streamingSpecMarkdown } from '@open-pencil/core/specs'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+import { renderJSX, stageSpecPreview } from '@opencanvas/core/design-jsx'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { streamingSpecMarkdown } from '@opencanvas/core/specs'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { readSpecBlock } from '@opencanvas/scene-graph/specs'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 
 function tool(name: string) {
   return expectDefined(

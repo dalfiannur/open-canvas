@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { documentFontStatus, FontManager, fontTableView, sfntFont } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { documentFontStatus, FontManager, fontTableView, sfntFont } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { FONT_STAND_INS, standInFont } from '#core/text/font/stand-in'
 

@@ -1,4 +1,4 @@
-import type { ACPAgentID } from '@open-pencil/core/constants'
+import type { ACPAgentID } from '@opencanvas/core/constants'
 
 import { spawnAgentProcess, type AgentChild } from '@/app/ai/agents/process'
 import type { PermissionNotice } from '@/app/tauri/host'

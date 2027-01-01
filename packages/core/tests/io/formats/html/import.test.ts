@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { readIcon } from '@open-pencil/scene-graph/icons'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { readIcon } from '@opencanvas/scene-graph/icons'
+import { layoutSizing } from '@opencanvas/scene-graph/layout'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { iconColor } from '#core/icons'
 import { readHTMLDocument } from '#core/io/formats/html/import'

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { rustInputs } from '#ci/rust-inputs'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 test('Rust inputs follow the Cargo workspace and the packages that build its crates', async () => {
   const inputs = await rustInputs(await resolveWorkspaceRoot(import.meta.dir))

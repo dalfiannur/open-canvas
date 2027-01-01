@@ -35,7 +35,7 @@ test('draws the streamed JSX on the canvas as it is written', async ({ configure
       'jsx-streaming-complete-preview.png'
     )
     await chat.page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Editor unavailable')
       store.state.panX = 30
       store.state.panY = 20

@@ -3,9 +3,9 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { createHistoryFrame } from '#core-tests/helpers/editor-history'
 import { expectStorableEdit, rebuildGraph } from '#core-tests/helpers/history/storable'
 
-import { createResizeSnapshot } from '@open-pencil/scene-graph/resize'
-import { slideRows } from '@open-pencil/scene-graph/slides'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createResizeSnapshot } from '@opencanvas/scene-graph/resize'
+import { slideRows } from '@opencanvas/scene-graph/slides'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { createEditor, type Editor } from '#core/editor'
 import { createDocumentGraph } from '#core/editor/document-settings'

@@ -1,6 +1,6 @@
-import { readFigFile } from '@open-pencil/core/io/formats/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { isUnsupportedVariableValue } from '@open-pencil/scene-graph/variables'
+import { readFigFile } from '@opencanvas/core/io/formats/fig'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { isUnsupportedVariableValue } from '@opencanvas/scene-graph/variables'
 
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'

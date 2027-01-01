@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Stroke, type VectorNetwork } from '@open-pencil/scene-graph'
-import { geometryBlobBounds, pointBounds } from '@open-pencil/scene-graph/geometry'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { polygonBlob } from '@open-pencil/test-support/geometry'
+import { SceneGraph, type Stroke, type VectorNetwork } from '@opencanvas/scene-graph'
+import { geometryBlobBounds, pointBounds } from '@opencanvas/scene-graph/geometry'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { polygonBlob } from '@opencanvas/test-support/geometry'
 
 function diagonalNetwork(size: number): VectorNetwork {
   return {

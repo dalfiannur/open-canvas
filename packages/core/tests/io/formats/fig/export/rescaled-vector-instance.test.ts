@@ -1,14 +1,14 @@
 import { expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { materializeDocument, parseFigBuffer } from '@open-pencil/fig'
-import { derivedSymbolDataOf } from '@open-pencil/fig/instance-overrides'
-import { encodePathCommandsBlob } from '@open-pencil/fig/node-change'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { renderNodesToSVG } from '@opencanvas/core/io/formats/svg'
+import { materializeDocument, parseFigBuffer } from '@opencanvas/fig'
+import { derivedSymbolDataOf } from '@opencanvas/fig/instance-overrides'
+import { encodePathCommandsBlob } from '@opencanvas/fig/node-change'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditor } from '#core/editor'
 

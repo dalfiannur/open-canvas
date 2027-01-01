@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsdown'
 import raw from 'unplugin-raw/rolldown'
 
-import { libraryConfig } from '@open-pencil/package-artifacts-tools/tsdown'
+import { libraryConfig } from '@opencanvas/package-artifacts-tools/tsdown'
 
 export default defineConfig(
   libraryConfig({

@@ -8,7 +8,7 @@
 import { readFile } from 'node:fs/promises'
 import { relative } from 'node:path'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { multiLineRuns } from './steps'
 

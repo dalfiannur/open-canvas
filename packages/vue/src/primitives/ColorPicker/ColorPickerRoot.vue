@@ -3,7 +3,7 @@ import { unrefElement } from '@vueuse/core'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger, useDirection } from 'reka-ui'
 import { computed, shallowRef, useTemplateRef } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { useColorCSS } from '#vue/controls/color-model/space'
 import { useRetainedPopup } from '#vue/lifecycle/retention/popup'

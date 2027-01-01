@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { createValueHistory } from '@open-pencil/test-support/undo'
+import { createValueHistory } from '@opencanvas/test-support/undo'
 
 test('an open edit records until it is ended, once', () => {
   const { undo } = createValueHistory()

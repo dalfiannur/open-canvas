@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 
-import { sceneNodeToDesignDocument } from '@open-pencil/dom-css/export'
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
+import { sceneNodeToDesignDocument } from '@opencanvas/dom-css/export'
+import { SceneGraph, type ColorProfile } from '@opencanvas/scene-graph'
 
 /** The CSS a box with a solid fill, a gradient stroke, and a shadow projects to. */
 function style(profile: ColorProfile) {

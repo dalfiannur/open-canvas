@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { createEditorStore } from '@/app/editor/session'
 import {

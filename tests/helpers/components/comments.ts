@@ -1,5 +1,5 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { useComments } from '@/app/comments/use'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
@@ -134,7 +134,6 @@ export async function placeComment(
   typeIntoInput(composer, text)
   await workspace.settle()
   pressKey(composer, 'Enter')
-  // Sending reads the mentions first, so the thread opens a moment later.
   await until(() => thread() !== null)
   await workspace.settle()
 }

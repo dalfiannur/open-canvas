@@ -7,12 +7,12 @@ import {
 } from '#fig/node-change/variable/bindings'
 import { linearVariableExpression } from '#fig/node-change/variable/expression'
 
-import type { NodeChange, VariableConsumptionEntry } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { NodeChange, VariableConsumptionEntry } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   bindingOverrideField,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances/overrides'
 
 import type { InstanceOccurrence } from '../occurrence/types'
 import { uniformScaleOf } from '../types'

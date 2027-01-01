@@ -1,7 +1,7 @@
 import { test, expect } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { pngHeader } from '@open-pencil/test-support/png'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { pngHeader } from '@opencanvas/test-support/png'
 
 import { createImageCache } from '#core/canvas/images/cache'
 import {

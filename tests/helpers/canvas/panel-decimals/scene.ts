@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 /**
  * Layers with the fractional values Figma desktop was probed with: a box at x 100.375 sized

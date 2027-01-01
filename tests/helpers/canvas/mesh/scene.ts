@@ -1,11 +1,11 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createMeshPaint,
   uniformMesh,
   withMeshHandle,
   withMeshPointAt,
   withMeshPaints
-} from '@open-pencil/scene-graph/mesh'
+} from '@opencanvas/scene-graph/mesh'
 
 const WARM = { r: 0.98, g: 0.56, b: 0.45, a: 1 }
 const VIOLET = { r: 0.61, g: 0.36, b: 0.9, a: 1 }

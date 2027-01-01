@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { IS_TAURI, type AIProviderID } from '@open-pencil/core/constants'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { IS_TAURI, type AIProviderID } from '@opencanvas/core/constants'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { aiModelSettings, modelConnection } from '@/app/ai/models'
 import { modelProviderName } from '@/app/ai/models/provider-name'
@@ -14,8 +14,6 @@ import {
   ONBOARDING_SUBSCRIPTIONS,
   isDesktopOnlyProvider
 } from '@/app/ai/models/settings/onboarding/plan'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
-import { cloudAIAvailable } from '@/app/cloud/integration'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import AgentsUnavailableNotice from '@/components/settings/ai-setup/AgentsUnavailableNotice.vue'
 import SettingsSection from '@/components/settings/layout/SettingsSection.vue'
@@ -25,7 +23,7 @@ import AppActionRow from '@/components/ui/list/AppActionRow.vue'
 
 /**
  * What a new model runs on, chosen before its form, in guided setup's groups: coding agents and
- * subscriptions on the desktop, API accounts, servers, and Cloud's models while it offers them.
+ * subscriptions on the desktop, API accounts, and servers.
  */
 const emit = defineEmits<{ choose: [providerID: AIProviderID] }>()
 const ai = useMessages('ai')
@@ -86,13 +84,6 @@ const groups = computed(() => {
       ]
     }
   )
-  if (cloudAIAvailable.value) {
-    groups.push({
-      key: 'cloud',
-      title: modelProviderName(OPENPENCIL_AI_PROVIDER),
-      choices: [{ id: OPENPENCIL_AI_PROVIDER }]
-    })
-  }
   return groups
 })
 </script>

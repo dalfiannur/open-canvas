@@ -1,8 +1,8 @@
 import { expectDefined } from '#test-support/assert'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { rescaleNodeTree } from '@opencanvas/scene-graph/scaling'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
 
 const PLACED = 'Placed'
 

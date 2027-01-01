@@ -1,7 +1,7 @@
 import type { DesignStyleDeclaration } from '#dom-css/types'
 import { isEqual, uniq } from 'es-toolkit'
 
-import type { Easing, SceneNode } from '@open-pencil/scene-graph'
+import type { Easing, SceneNode } from '@opencanvas/scene-graph'
 import {
   animatedLayer,
   layerTracks,
@@ -15,8 +15,8 @@ import {
   type MotionField,
   type MotionTarget,
   type AnimatedLayer
-} from '@open-pencil/scene-graph/motion'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/motion'
+import { appendAll } from '@opencanvas/std/arrays'
 
 /** A layer's projected style with some of its fields changed, for one moment of its motion. */
 export type StyleOf = (node: SceneNode) => DesignStyleDeclaration

@@ -1,8 +1,8 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { MotionTransform } from '@open-pencil/scene-graph/motion'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getNodeLocalMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { MotionTransform } from '@opencanvas/scene-graph/motion'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { LottieTransform } from './model'
 

@@ -1,4 +1,4 @@
-import type { Canvas, Color, Font } from '@open-pencil/canvaskit'
+import type { Canvas, Color, Font } from '@opencanvas/canvaskit'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 

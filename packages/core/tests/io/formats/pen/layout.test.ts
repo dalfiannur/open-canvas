@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 
-import { IORegistry, penFormat } from '@open-pencil/core/io'
-import { layoutAuthoredNodes } from '@open-pencil/core/layout'
-import { parsePenFile, type PenDocument, type PenIconSource, type PenNode } from '@open-pencil/pen'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { maxOf } from '@open-pencil/std/arrays'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { IORegistry, penFormat } from '@opencanvas/core/io'
+import { layoutAuthoredNodes } from '@opencanvas/core/layout'
+import { parsePenFile, type PenDocument, type PenIconSource, type PenNode } from '@opencanvas/pen'
+import { getNodeLocalMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { maxOf } from '@opencanvas/std/arrays'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 function parseLayoutDocument(
   children: PenNode[],

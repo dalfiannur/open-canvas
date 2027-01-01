@@ -2,12 +2,12 @@ import { createEventHook } from '@vueuse/core'
 import { isEqual } from 'es-toolkit'
 import { watch } from 'vue'
 
-import type { Editor, EditorState } from '@open-pencil/core'
+import type { Editor, EditorState } from '@opencanvas/core'
 import {
   exportFigFile,
   exportFigFileStream,
   madeDuplicateResourcesLocal
-} from '@open-pencil/core/io/formats/fig'
+} from '@opencanvas/core/io/formats/fig'
 
 import { createAutosave } from '@/app/document/autosave'
 import { autosaveFilesEnabled, setAutosaveFilesEnabled } from '@/app/document/autosave/preferences'
@@ -27,7 +27,6 @@ import { createDocumentRecovery, type RecoverySource } from '@/app/document/reco
 import { createRecoveryCover } from '@/app/document/recovery/cover'
 import { recoveryEnabled } from '@/app/document/recovery/preferences'
 import { storageLocationOf } from '@/app/integrations/storage/location'
-import { storageKeepsComments } from '@/app/integrations/storage/providers'
 import type { StorageDocumentBinding, StorageLocation } from '@/app/integrations/storage/types'
 import {
   libraryFileLocations,
@@ -42,7 +41,6 @@ import { trackDocumentFormat } from '@/app/telemetry'
 type DocumentSourceState = EditorState & {
   documentName: string
   autosaveEnabled: boolean
-  roomKeepsEdits: boolean
 }
 
 export { createDocumentSourceState }
@@ -138,13 +136,9 @@ export function createDocumentSourceActions({
     }
   }
 
-  /**
-   * The document as its next save writes it. Storage that keeps comments itself, as Cloud does,
-   * gets the file without them; every other target, a download included, keeps them.
-   */
+  /** The document as its next save writes it. */
   function buildFigStream() {
-    const withoutComments = storageKeepsComments(getStorageBinding()?.providerId)
-    return exportFigFileStream(editor.graph, { ...figExportOptions(), withoutComments })
+    return exportFigFileStream(editor.graph, figExportOptions())
   }
 
   /**
@@ -221,10 +215,6 @@ export function createDocumentSourceActions({
     setSourceIdentity,
     setSavedVersion,
     setLastWriteTime,
-    buildCover: (draw) => {
-      const renderer = getRenderer()
-      return renderer ? draw(editor.graph, renderer, state.currentPageId) : null
-    },
     startWatchingFile: () => {
       void startWatchingFile()
     },
@@ -549,7 +539,6 @@ export function createDocumentSourceActions({
     /** Notes the file's time the document was read at: `modified` when it was read beforehand. */
     noteSourceRead: (modified?: number | null) => void noteSourceModified(modified),
     markDocumentChanged: changes.markChanged,
-    adoptChanges: changes.adopt,
     getStorageBinding,
     getRecoveryId: () => recovery.getRecoveryId(),
     adoptRecoverySnapshot: (id: string) => {

@@ -2,9 +2,9 @@ import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
 
 import { fakeGoogleFonts, withGoogleFonts } from '#core-tests/helpers/google-fonts'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { facesFromStyles, fontManager, type WebFontProviderId } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { facesFromStyles, fontManager, type WebFontProviderId } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 let providers: WebFontProviderId[] = []
 

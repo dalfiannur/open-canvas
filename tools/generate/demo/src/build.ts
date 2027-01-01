@@ -1,12 +1,12 @@
-import { createOffscreenRenderer, type SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { setPageBackgrounds } from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts, installTextMeasurer } from '@open-pencil/core/layout'
-import { fontManager, prepareGraphFonts } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { setDocumentThumbnail } from '@open-pencil/scene-graph/thumbnail'
+import { createOffscreenRenderer, type SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { setPageBackgrounds } from '@opencanvas/core/figma-api'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { computeAllLayouts, installTextMeasurer } from '@opencanvas/core/layout'
+import { fontManager, prepareGraphFonts } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import { setDocumentThumbnail } from '@opencanvas/scene-graph/thumbnail'
 
 import { createTipComponent } from './document/callout'
 import { arrangeChapters, type ChapterContext } from './document/chapters/chapter'
@@ -102,7 +102,7 @@ export function buildDemoGraph(renderer: SkiaRenderer): Promise<SceneGraph> {
   })
 }
 
-/** The demo document as `.fig` bytes, as `/demo` opens it. */
+/** The demo document as `.fig` bytes, as the docs landing opens it. */
 export async function buildDemoDocument(): Promise<Uint8Array> {
   return withMeasuringRenderer(async (renderer) => {
     const graph = await buildDemoGraph(renderer)

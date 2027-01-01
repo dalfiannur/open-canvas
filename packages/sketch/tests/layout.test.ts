@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   font,
   frame,
@@ -10,7 +10,7 @@ import {
   symbolInstance,
   symbolMaster,
   text
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

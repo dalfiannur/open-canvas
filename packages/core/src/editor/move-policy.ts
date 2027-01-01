@@ -1,6 +1,6 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import type { UndoManager } from '@open-pencil/scene-graph/undo'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import type { UndoManager } from '@opencanvas/scene-graph/undo'
 
 /** A move the person is about to make: a layer's new position, live while they drag, or as it lands. */
 export interface MoveChange {

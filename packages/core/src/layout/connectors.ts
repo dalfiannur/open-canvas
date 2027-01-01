@@ -1,9 +1,9 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   connectorRoute,
   connectorSublayers,
   layoutConnector
-} from '@open-pencil/scene-graph/connectors'
+} from '@opencanvas/scene-graph/connectors'
 
 import { sizeAutoResizingText } from './text/auto-resize'
 

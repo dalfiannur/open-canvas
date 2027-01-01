@@ -1,6 +1,6 @@
 import type { FunctionalComponent } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
+import type { Easing } from '@opencanvas/scene-graph'
 
 import { maskIcon } from '@/components/icons/mask'
 

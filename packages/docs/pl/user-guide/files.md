@@ -6,7 +6,7 @@ description: Otwieraj dokumenty i strony internetowe, umieszczaj pliki w projekc
 
 # Otwieranie i zapisywanie
 
-OpenPencil otwiera i zapisuje pliki `.fig`, czyli w tym samym formacie, którego używa Figma. Otwiera też strony internetowe, pliki `.pen` z pen.dev oraz pliki Sketcha.
+Open Canvas otwiera i zapisuje pliki `.fig`, czyli w tym samym formacie, którego używa Figma. Otwiera też strony internetowe, pliki `.pen` z pen.dev oraz pliki Sketcha.
 
 ## Otwieranie dokumentu
 
@@ -62,6 +62,6 @@ Mniejsze pliki zapisują się dłużej. Opcja **Szybka** zapisuje plik tak jak F
 
 ## Odzyskiwanie niezapisanej pracy
 
-OpenPencil przechowuje kopię dokumentów, których nigdy nie zapisano do pliku, nawet po zamknięciu ich kart. Strona główna pokazuje je w sekcji **Niezapisana praca**: otwórz jedną, aby dalej nad nią pracować, albo wybierz **Odrzuć**, aby usunąć kopię.
+Open Canvas przechowuje kopię dokumentów, których nigdy nie zapisano do pliku, nawet po zamknięciu ich kart. Strona główna pokazuje je w sekcji **Niezapisana praca**: otwórz jedną, aby dalej nad nią pracować, albo wybierz **Odrzuć**, aby usunąć kopię.
 
 Kopie pozostają na tym komputerze, w tej przeglądarce lub aplikacji, i nie zastępują zapisywania. Aby przestać je przechowywać, wyłącz **Automatycznie zachowuj niezapisaną pracę** w **Ustawienia → Ogólne → Odzyskiwanie**.

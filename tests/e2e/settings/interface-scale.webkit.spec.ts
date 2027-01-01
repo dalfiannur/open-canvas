@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
@@ -26,8 +26,8 @@ async function savedLayout(page: Page) {
   return (
     state.origins
       .find((entry) => entry.origin === new URL(page.url()).origin)
-      // eslint-disable-next-line @open-pencil/runtime/no-direct-storage-access -- Playwright storage snapshot, not browser storage access.
-      ?.localStorage.find((entry) => entry.name === 'open-pencil:editor-layout')?.value
+      // eslint-disable-next-line @opencanvas/runtime/no-direct-storage-access -- Playwright storage snapshot, not browser storage access.
+      ?.localStorage.find((entry) => entry.name === 'opencanvas:editor-layout')?.value
   )
 }
 
@@ -68,13 +68,13 @@ test('a layout the stable release saved over this one wins over its record of re
   await canvas.waitForInit()
   const store = (layout: number[]) =>
     page.evaluate((layout) => {
-      // eslint-disable-next-line @open-pencil/runtime/no-direct-storage-access -- seeds what a release saved.
+      // eslint-disable-next-line @opencanvas/runtime/no-direct-storage-access -- seeds what a release saved.
       localStorage.setItem(
-        'open-pencil:editor-sidebar-widths',
+        'opencanvas:editor-sidebar-widths',
         JSON.stringify({ widths: [22, null], layout: [22, 58, 20] })
       )
-      // eslint-disable-next-line @open-pencil/runtime/no-direct-storage-access -- seeds what a release saved.
-      localStorage.setItem('open-pencil:editor-layout', JSON.stringify(layout))
+      // eslint-disable-next-line @opencanvas/runtime/no-direct-storage-access -- seeds what a release saved.
+      localStorage.setItem('opencanvas:editor-layout', JSON.stringify(layout))
     }, layout)
   const width = (percent: number) => (1280 * percent) / 100
 

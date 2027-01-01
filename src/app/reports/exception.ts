@@ -18,7 +18,7 @@ import {
   type ReportErrorSource,
   type ReportException,
   type ReportFrame
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 import { diagnosticErrorDetails, mayQuoteContent } from '@/app/diagnostics'
 import { scrubDiagnosticText } from '@/app/diagnostics/scrub'

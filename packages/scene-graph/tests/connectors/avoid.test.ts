@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type ConnectorMagnet } from '@open-pencil/scene-graph'
+import { SceneGraph, type ConnectorMagnet } from '@opencanvas/scene-graph'
 import {
   boundEndpoint,
   connectorRoute,
@@ -10,8 +10,8 @@ import {
   routeConnector,
   type ConnectorPiece,
   type ConnectorRouteEnd
-} from '@open-pencil/scene-graph/connectors'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/connectors'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 type Box = [number, number, number, number]
 

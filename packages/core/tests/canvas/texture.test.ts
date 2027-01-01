@@ -1,11 +1,11 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { texture } from '@open-pencil/design-jsx'
-import { SceneGraph, type ColorProfile, type Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { renderNodesToImage } from '@opencanvas/core/io/formats/raster'
+import { texture } from '@opencanvas/design-jsx'
+import { SceneGraph, type ColorProfile, type Fill } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { withLeafTexture } from '#core/canvas/texture/render'
 

@@ -5,7 +5,7 @@ import {
   setPexelsAPIKey,
   setUnsplashAccessKey,
   type StockPhotoKeyCheck
-} from '@open-pencil/core/tools'
+} from '@opencanvas/core/tools'
 
 import { checkExaKey } from '@/app/ai/search/exa'
 
@@ -30,7 +30,7 @@ async function resolveMediaCredential(reference: CredentialRef): Promise<string 
 }
 export const pexelsKeyStatus = ref<CredentialStatus>('missing')
 export const unsplashKeyStatus = ref<CredentialStatus>('missing')
-/** The person's own Exa key for web search, used instead of Cloud credits when saved. */
+/** The person's own Exa key for web search. */
 export const exaKeyStatus = ref<CredentialStatus>('missing')
 export async function refreshMediaCredentials(): Promise<void> {
   const [pexelsStatus, unsplashStatus, exaStatus] = await Promise.all([

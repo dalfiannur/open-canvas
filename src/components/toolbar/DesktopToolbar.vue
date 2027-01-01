@@ -3,16 +3,16 @@ import { ToolbarRoot } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { EditorToolDef, Tool } from '@open-pencil/core'
+import type { EditorToolDef, Tool } from '@opencanvas/core'
 import {
   getToolbarToolSelection,
   isToolbarToolActive,
   toolbarOrientation,
   toolbarPopupSide,
   ToolbarItem
-} from '@open-pencil/vue/primitives/Toolbar'
-import type { ToolbarAlign, ToolbarSide } from '@open-pencil/vue/primitives/Toolbar'
-import { toolbarToolTestId } from '@open-pencil/vue/testing'
+} from '@opencanvas/vue/primitives/Toolbar'
+import type { ToolbarAlign, ToolbarSide } from '@opencanvas/vue/primitives/Toolbar'
+import { toolbarToolTestId } from '@opencanvas/vue/testing'
 
 import type { ToolbarAction, ToolbarItem as ToolbarLayoutItem } from '@/app/editor/toolbar/layout'
 import { toolTip } from '@/app/editor/toolbar/shortcuts'

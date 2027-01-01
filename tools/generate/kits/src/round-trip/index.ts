@@ -4,15 +4,15 @@ import { pathToFileURL } from 'node:url'
 
 import { mapKeys, omit } from 'es-toolkit'
 
-import { exportStorybook, variantStories, type VariantStory } from '@open-pencil/dom-css'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isOverlayKind, readBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { exportStorybook, variantStories, type VariantStory } from '@opencanvas/dom-css'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { isOverlayKind, readBehaviour } from '@opencanvas/scene-graph/behaviours'
 /**
  * Design to code and back: exports a kit's components to React, draws every variant from the
  * generated code as a story would, imports what it draws, and compares each variant with the one
  * the kit drew from the kit's own source.
  */
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import { compileKitStylesheet, readMeasuredHTML, renderKitPage } from '../build'
 import type { KitDefinition, KitSources } from '../kit'

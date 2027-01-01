@@ -1,20 +1,20 @@
-import type { Effect, Fill, GradientTransform, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
+import type { Effect, Fill, GradientTransform, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import { UNSET_GLASS, UNSET_NOISE, UNSET_TEXTURE } from '@opencanvas/scene-graph/constants'
 import {
   gradientTransformRows,
   isIdentityGradientTransform
-} from '@open-pencil/scene-graph/gradient'
+} from '@opencanvas/scene-graph/gradient'
 import {
   MESH_SIDES,
   meshOfPaint,
   uniformMesh,
   type MeshGradient
-} from '@open-pencil/scene-graph/mesh'
-import { isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { shaderOfEffect, shaderOfPaint } from '@open-pencil/scene-graph/shaders'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/mesh'
+import { isFigmaShaderPaint } from '@opencanvas/scene-graph/paints'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { shaderOfEffect, shaderOfPaint } from '@opencanvas/scene-graph/shaders'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { STROKE_ALIGN, STROKE_CAP, STROKE_JOIN } from '../enums'
 import type { MeshInput, MeshVector } from '../helpers/paints'

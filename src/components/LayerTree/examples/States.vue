@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { noop } from 'es-toolkit'
 
-import type { NodeType, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import type { LayerNode, LayerOutline } from '@open-pencil/vue/primitives/LayerTree'
+import type { NodeType, SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import type { LayerNode, LayerOutline } from '@opencanvas/vue/primitives/LayerTree'
 
 import type { LayerIssueMark } from '@/app/editor/design-check/layers'
 import LayerTreeNodeRow from '@/components/LayerTree/LayerTreeNodeRow.vue'

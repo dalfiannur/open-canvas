@@ -1,12 +1,11 @@
 import * as v from 'valibot'
 
 /**
- * How a server has an editor run its commands, such as a design tool an MCP client called: the
- * local MCP server over its socket, and a Cloud relay over a room's `agent-tools` channel. The
- * editor registers to run them, takes requests, and answers each with a response of the same id;
- * a request the server stopped waiting for is cancelled, so one still waiting for its turn never
- * runs. The app also tells its local MCP server when an edit queues for its turn and when the turn
- * comes, so the wait does not count as the edit's run; a Cloud relay is told neither.
+ * How a server has an editor run its commands, such as a design tool an MCP client called, as the
+ * local MCP server does over its socket. The editor registers to run them, takes requests, and
+ * answers each with a response of the same id; a request the server stopped waiting for is
+ * cancelled, so one still waiting for its turn never runs. The app also tells the server when an
+ * edit queues for its turn and when the turn comes, so the wait does not count as the edit's run.
  */
 
 const idSchema = v.pipe(v.string(), v.nonEmpty())

@@ -1,7 +1,7 @@
-import type { Editor } from '@open-pencil/core'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import type { Editor } from '@opencanvas/core'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 export const STATES = ['Default', 'Hover', 'Pressed', 'Disabled']
 export const KINDS = ['Star', 'Heart', 'Dot']

@@ -1,6 +1,6 @@
 import { computed, type Ref } from 'vue'
 
-import { AT_PLAYHEAD, type Keyframe } from '@open-pencil/scene-graph/motion'
+import { AT_PLAYHEAD, type Keyframe } from '@opencanvas/scene-graph/motion'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

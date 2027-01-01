@@ -2,13 +2,13 @@ import { afterEach, describe, expect, setDefaultTimeout, test } from 'bun:test'
 
 import { parseFrontmatter } from 'comark'
 
-import { createEditor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { readSpecMarkdown, redrawSpecTokens } from '@open-pencil/core/specs'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { isDesignSystemSpec } from '@open-pencil/scene-graph/specs'
+import { createEditor } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { readSpecMarkdown, redrawSpecTokens } from '@opencanvas/core/specs'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { isDesignSystemSpec } from '@opencanvas/scene-graph/specs'
 
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
 
 setDefaultTimeout(30_000)
 
@@ -46,7 +46,7 @@ async function frontMatter(graph: SceneGraph, spec: SceneNode) {
 describe('a DESIGN.md spec without an editor', () => {
   async function designSpec(markdown = DESIGN, designSystem = true) {
     const graph = new SceneGraph()
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const proxy = await api.createSpec(markdown, { designSystem })
     const spec = graph.getNode(proxy.id)
     if (!spec) throw new Error('No spec')
@@ -78,7 +78,7 @@ describe('a DESIGN.md spec without an editor', () => {
     const brand = graph.createCollection('Brand')
     graph.renameMode(brand.id, brand.defaultModeId, 'Light')
     graph.createVariable('Accent', 'COLOR', brand.id, { r: 1, g: 0, b: 0, a: 1 })
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const front = '---\nname: Heritage\ncolors:\n  Accent: "#0000FF"\n---\n\n# Brand\n'
     await api.createSpec(front, { designSystem: true })
     expect(graph.getLiveCollections().map((collection) => collection.name)).toEqual(['Brand'])
@@ -87,7 +87,7 @@ describe('a DESIGN.md spec without an editor', () => {
 
   test('a variable change is written into its front matter, which keeps its other keys', async () => {
     const graph = new SceneGraph()
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const markdown = DESIGN.replace('name: Heritage', 'name: Heritage\ncomponents:\n  card: {}')
     const proxy = await api.createSpec(markdown, { designSystem: true })
     const spec = graph.getNode(proxy.id)
@@ -143,7 +143,7 @@ describe('a DESIGN.md spec without an editor', () => {
 describe('a DESIGN.md spec’s front matter imported back', () => {
   test('a reference in the prose draws its value once the front matter makes its variable', async () => {
     const graph = new SceneGraph()
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const markdown = '---\ncolors:\n  primary: "#000000"\n---\n\nInk is {colors.primary}.\n'
     const proxy = await api.createSpec(markdown, { designSystem: true })
     const [, text] = graph.getChildren(proxy.id)
@@ -152,7 +152,7 @@ describe('a DESIGN.md spec’s front matter imported back', () => {
 
   test('an edit keeps the other variables’ code syntax and publishing', async () => {
     const graph = new SceneGraph()
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const proxy = await api.createSpec(DESIGN, { designSystem: true })
     const primary = variable(graph, 'colors/primary')
     primary.codeSyntax = { WEB: 'var(--ink)' }
@@ -170,7 +170,7 @@ describe('a DESIGN.md spec’s front matter imported back', () => {
     graph.createVariable('Accent', 'COLOR', first.id, { r: 1, g: 0, b: 0, a: 1 })
     const second = graph.createCollection('Brand')
     const gap = graph.createVariable('Gap', 'FLOAT', second.id, 8)
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const proxy = await api.createSpec('', { designSystem: true })
     await api.editSpecMarkdown(proxy.id, 'Gap: 8px', 'Gap: 12px')
     expect(gap.valuesByMode[second.defaultModeId]).toBe(12)
@@ -179,7 +179,7 @@ describe('a DESIGN.md spec’s front matter imported back', () => {
 
   test('a text style the edit leaves alone keeps its exact fields', async () => {
     const graph = new SceneGraph()
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const markdown = DESIGN.replace(
       'rounded:',
       'typography:\n  body:\n    fontFamily: Inter\n    fontSize: 16px\nrounded:'
@@ -197,7 +197,7 @@ describe('a DESIGN.md spec’s front matter imported back', () => {
 describe('a DESIGN.md spec’s entries the document cannot hold', () => {
   test('an easing the import skips stays in the front matter as the tokens are written', async () => {
     const graph = new SceneGraph()
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const markdown = DESIGN.replace(
       'rounded:',
       'motion:\n  fast:\n    duration: 150ms\n    timingFunction: steps(4, end)\nrounded:'
@@ -216,7 +216,7 @@ describe('a DESIGN.md spec’s entries the document cannot hold', () => {
 
   test('a token whose variable was deleted leaves the front matter', async () => {
     const graph = new SceneGraph()
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const proxy = await api.createSpec(DESIGN, { designSystem: true })
     const spec = graph.getNode(proxy.id)
     if (!spec) throw new Error('No spec')
@@ -235,7 +235,7 @@ describe('a DESIGN.md spec’s entries the document cannot hold', () => {
       b: 0,
       a: 1
     })
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const proxy = await api.createSpec('', { designSystem: true })
     await api.editSpecMarkdown(proxy.id, "Accent: '#FF0000'", "Accent: '{colors.Ink}'")
     expect(accent.valuesByMode[collection.defaultModeId]).toEqual({ aliasId: ink.id })
@@ -248,7 +248,7 @@ describe('a DESIGN.md spec’s entries the document cannot hold', () => {
     graph.createVariable('Accent', 'COLOR', first.id, { r: 1, g: 0, b: 0, a: 1 })
     const second = graph.createCollection('Brand')
     graph.createVariable('Ink', 'COLOR', second.id, { r: 0, g: 0, b: 1, a: 1 })
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const proxy = await api.createSpec('', { designSystem: true })
     const spec = graph.getNode(proxy.id)
     if (!spec) throw new Error('No spec')
@@ -266,7 +266,7 @@ describe('a DESIGN.md spec’s entries the document cannot hold', () => {
     const second = graph.createCollection('Brand')
     const shown = graph.createVariable('Ink', 'COLOR', second.id, { r: 0, g: 0, b: 1, a: 1 })
     graph.removeVariable(gone.id)
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const proxy = await api.createSpec('', { designSystem: true })
     const spec = graph.getNode(proxy.id)
     if (!spec) throw new Error('No spec')
@@ -278,7 +278,7 @@ describe('a DESIGN.md spec’s entries the document cannot hold', () => {
 
   test('a formula the edit leaves alone stays a formula', async () => {
     const graph = new SceneGraph()
-    const api = new OpenPencilAPI(new FigmaAPI(graph))
+    const api = new OpenCanvasAPI(new FigmaAPI(graph))
     const proxy = await api.createSpec(DESIGN.replace('  sm: 4px', '  sm: 4px\n  md: 8px'), {
       designSystem: true
     })

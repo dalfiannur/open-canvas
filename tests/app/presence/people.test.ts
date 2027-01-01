@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import type { Component } from 'vue'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { FollowTarget } from '@/app/presence/types'
 import ChatRunLocation from '@/components/chat/ChatRunLocation.vue'

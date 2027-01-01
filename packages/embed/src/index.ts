@@ -22,9 +22,9 @@ export {
   type ServeEmbedderOptions
 } from './frame'
 export {
-  connectOpenPencil,
-  embedOpenPencil,
+  connectOpenCanvas,
+  embedOpenCanvas,
   type ConnectOptions,
-  type OpenPencilEditor,
-  type OpenPencilFrameElement
+  type OpenCanvasEditor,
+  type OpenCanvasFrameElement
 } from './page'

@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
 
-import { buildFigmaClipboardHTML } from '@open-pencil/core/clipboard'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { buildFigmaClipboardHTML } from '@opencanvas/core/clipboard'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 // Valid PNG: Figma validates the embedded bytes against the SHA-1 image reference.
 const bytes = new Uint8Array(

@@ -1,9 +1,9 @@
 import { clamp } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
-import { createSceneGeometry, type HeldMotion } from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@opencanvas/core'
+import { createSceneGeometry, type HeldMotion } from '@opencanvas/core/geometry'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 /** Where a canvas point falls on a layer as the open Motion timeline draws it, and that box. */
 function onDrawnLayer(editor: Editor, node: SceneNode, point: Vector) {

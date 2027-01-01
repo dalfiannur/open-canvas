@@ -1,5 +1,5 @@
-import type { HTMLEngine } from '@open-pencil/html-engine'
-import { createHTMLEngine } from '@open-pencil/html-engine/styles'
+import type { HTMLEngine } from '@opencanvas/html-engine'
+import { createHTMLEngine } from '@opencanvas/html-engine/styles'
 
 import { hasStylesheet, withStylesheetStyles } from './sheets'
 

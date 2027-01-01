@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Stroke } from '@open-pencil/scene-graph'
-import { useStrokeControls } from '@open-pencil/vue/controls/stroke'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Stroke } from '@opencanvas/scene-graph'
+import { useStrokeControls } from '@opencanvas/vue/controls/stroke'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'

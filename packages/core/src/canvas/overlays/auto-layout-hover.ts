@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Color, Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { Color, Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { drawTextPill } from '#core/canvas/labels/pill'
 import { strokeLayoutChildren } from '#core/canvas/overlays/layout-outlines'

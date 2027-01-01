@@ -5,13 +5,13 @@ import { join } from 'node:path'
 
 import * as v from 'valibot'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 const temporaryDirectories: string[] = []
 const repositoryRoot = await resolveWorkspaceRoot(import.meta.dir)
 const oxlint = join(repositoryRoot, 'node_modules/.bin/oxlint')
 const plugin = join(repositoryRoot, 'lint/structure.js')
-const RULE = '@open-pencil/structure/no-mixed-case-acronym-identifiers'
+const RULE = '@opencanvas/structure/no-mixed-case-acronym-identifiers'
 /** The rule as oxlint.json configures it, with the upstream names this repository accepts. */
 const ruleConfig = v.parse(
   v.pipe(v.string(), v.parseJson(), v.object({ rules: v.object({ [RULE]: v.unknown() }) })),
@@ -19,7 +19,7 @@ const ruleConfig = v.parse(
 ).rules[RULE]
 
 function lint(source: string): ReturnType<typeof Bun.spawnSync> {
-  const directory = mkdtempSync(join(tmpdir(), 'open-pencil-acronym-lint-'))
+  const directory = mkdtempSync(join(tmpdir(), 'opencanvas-acronym-lint-'))
   temporaryDirectories.push(directory)
   const config = join(directory, 'oxlint.json')
   const file = join(directory, 'fixture.ts')
@@ -46,16 +46,16 @@ afterEach(() => {
 describe('acronym identifier casing', () => {
   test('rejects mixed-case first-party acronym identifiers', () => {
     const result = lint(
-      'export class CloudCorsError {}\nexport function sendRpc() {}\nexport type FontPickerUi = {}'
+      'export class StorageCorsError {}\nexport function sendRpc() {}\nexport type FontPickerUi = {}'
     )
     expect(result.exitCode).toBe(1)
-    expect(String(result.stdout)).toContain('CloudCorsError')
+    expect(String(result.stdout)).toContain('StorageCorsError')
     expect(String(result.stdout)).toContain('sendRpc')
     expect(String(result.stdout)).toContain('FontPickerUi')
   })
 
   test('accepts canonical first-party acronym identifiers', () => {
-    const result = lint('export class CloudCORSError {}\nexport function sendRPC() {}')
+    const result = lint('export class StorageCORSError {}\nexport function sendRPC() {}')
     expect(result.exitCode).toBe(0)
   })
 

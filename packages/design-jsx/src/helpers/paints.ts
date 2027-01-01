@@ -6,13 +6,13 @@ import type {
   FillType,
   GradientStop,
   GradientTransform
-} from '@open-pencil/scene-graph'
-import { colorToFill, parseColor } from '@open-pencil/scene-graph/color'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
+} from '@opencanvas/scene-graph'
+import { colorToFill, parseColor } from '@opencanvas/scene-graph/color'
+import { TRANSPARENT } from '@opencanvas/scene-graph/constants'
 import {
   IDENTITY_GRADIENT_TRANSFORM,
   type GradientTransformRows
-} from '@open-pencil/scene-graph/gradient'
+} from '@opencanvas/scene-graph/gradient'
 import {
   createMeshPaint,
   meshGradientSchema,
@@ -20,15 +20,15 @@ import {
   MESH_GRID_MIN,
   uniformMesh,
   type MeshPoint
-} from '@open-pencil/scene-graph/mesh'
-import { paintTransformSchema } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/mesh'
+import { paintTransformSchema } from '@opencanvas/scene-graph/paints'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 import {
   createShaderPaint,
   shaderPresetSchema,
   type ShaderComponent,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import { type MeshFill, type ShaderFill } from '../overrides/fills'
 import { parseScriptInput } from '../schema'

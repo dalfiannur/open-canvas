@@ -1,13 +1,13 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { buildFigmaClipboardHTML } from '@open-pencil/core/clipboard'
-import { materializeFigFragment } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { CommittedGraphEventError } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { readFixture } from '@open-pencil/test-support/fig/fixtures'
-import { capturedFigRecordsSchema } from '@open-pencil/test-support/fig/schema'
+import { createEditor } from '@opencanvas/core'
+import { buildFigmaClipboardHTML } from '@opencanvas/core/clipboard'
+import { materializeFigFragment } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { CommittedGraphEventError } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { readFixture } from '@opencanvas/test-support/fig/fixtures'
+import { capturedFigRecordsSchema } from '@opencanvas/test-support/fig/schema'
 
 const fixture = readFixture('nested-binding-ownership-records.json', capturedFigRecordsSchema)
 

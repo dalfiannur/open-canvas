@@ -1,6 +1,6 @@
 //! A text layer's own style as the window sets it: its font, its alignment, and its spacing.
 
-use open_pencil_fig::properties::scaled_length;
+use opencanvas_fig::properties::scaled_length;
 
 use super::{Align, CapTrim, Case, Decoration, Font, LineHeight, Text, VerticalAlign};
 

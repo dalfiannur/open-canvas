@@ -12,9 +12,9 @@ import {
   type ImportSkipReason,
   type ModeTarget,
   type TokenImportOptions
-} from '@open-pencil/core/io/formats/design-tokens'
-import { isLibraryCollection } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/io/formats/design-tokens'
+import { isLibraryCollection } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { notificationMessages } from '@/app/i18n/notifications'

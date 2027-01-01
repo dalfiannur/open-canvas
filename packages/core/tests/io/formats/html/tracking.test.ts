@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { applyFontTracking } from '#core/io/formats/html/tracking'
 import { fontManager } from '#core/text/font/manager'

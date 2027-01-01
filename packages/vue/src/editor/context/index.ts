@@ -1,8 +1,8 @@
 import { inject, provide } from 'vue'
 import type { InjectionKey, MaybeRefOrGetter } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import type { Editor } from '@opencanvas/core'
+import type { ColorProfile } from '@opencanvas/scene-graph'
 
 import {
   isolateCanvasPresentation,
@@ -16,7 +16,7 @@ import {
  * Most SDK consumers should use {@link provideEditor} and {@link useEditor}
  * instead of interacting with this symbol directly.
  */
-export const EDITOR_KEY: InjectionKey<Editor> = Symbol('open-pencil-editor')
+export const EDITOR_KEY: InjectionKey<Editor> = Symbol('opencanvas-editor')
 
 export interface ProvideEditorOptions {
   /**
@@ -54,7 +54,7 @@ export function useEditor(): Editor {
   const editor = inject(EDITOR_KEY)
   if (!editor) {
     throw new Error(
-      '[open-pencil] useEditor() called without an injected editor. ' +
+      '[opencanvas] useEditor() called without an injected editor. ' +
         'Call provideEditor(editor) near the top of your Vue subtree first.'
     )
   }

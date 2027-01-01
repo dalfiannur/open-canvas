@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useSelectionLayout } from '@open-pencil/vue/controls/selection-layout'
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { PositionControlsRoot } from '@open-pencil/vue/primitives/PositionControls'
+import { useSelectionLayout } from '@opencanvas/vue/controls/selection-layout'
+import { useEditorCommands } from '@opencanvas/vue/editor/commands'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { PositionControlsRoot } from '@opencanvas/vue/primitives/PositionControls'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import ClipContentControl from '@/components/properties/layout/ClipContentControl.vue'

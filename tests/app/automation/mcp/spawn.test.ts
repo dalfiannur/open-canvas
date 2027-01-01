@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@opencanvas/test-support/fetch'
 
 import { getMCPClientToken } from '@/app/automation/mcp/client-token'
 import { automationWebSocketURL, getAutomationHealthFailure } from '@/app/automation/mcp/health'
@@ -35,7 +35,7 @@ function installDesktop(platform: string, userAgent = platform) {
 
 /** A desktop package that may not start host programs, so it only finds a server the user runs. */
 function forbidHostProcesses() {
-  Object.defineProperty(globalThis.window, '__OPENPENCIL_DESKTOP_CAPABILITIES__', {
+  Object.defineProperty(globalThis.window, '__OPENCANVAS_DESKTOP_CAPABILITIES__', {
     configurable: true,
     value: { selfUpdate: false, hostProcesses: false }
   })
@@ -68,7 +68,7 @@ function bearer(init: RequestInit | undefined): string | null {
 
 afterEach(async () => {
   if ('window' in globalThis) {
-    Reflect.deleteProperty(globalThis.window, '__OPENPENCIL_DESKTOP_CAPABILITIES__')
+    Reflect.deleteProperty(globalThis.window, '__OPENCANVAS_DESKTOP_CAPABILITIES__')
   }
   await clearTauriMocks()
   vi.restoreAllMocks()
@@ -160,7 +160,7 @@ describe('Tauri MCP spawning', () => {
         Response.json({
           status: 'ok',
           version: '0.15.1',
-          installCommand: 'npm i -g @open-pencil/mcp@0.15.1'
+          installCommand: 'npm i -g @opencanvas/mcp@0.15.1'
         })
       )
     )
@@ -175,8 +175,8 @@ describe('Tauri MCP spawning', () => {
     // The old server names its own version; the fix must name this app's.
     const error = await getAutomationAuthToken().catch((reason: unknown) => reason)
     expect(error).toBeInstanceOf(Error)
-    expect(String(error)).toContain('npm i -g @open-pencil/mcp@0.0.0-test')
-    expect(String(error)).not.toContain('@open-pencil/mcp@0.15.1')
+    expect(String(error)).toContain('npm i -g @opencanvas/mcp@0.0.0-test')
+    expect(String(error)).not.toContain('@opencanvas/mcp@0.15.1')
   })
 
   test('reports a server of the same minor without client tokens as outdated', async () => {
@@ -195,7 +195,7 @@ describe('Tauri MCP spawning', () => {
     expect(await spawnMCPIfNeeded()).toBeNull()
     expect(getAutomationStartupFailure()).toEqual({ code: 'outdated', detail: '0.0.0-beta.1' })
     const error = await getAutomationAuthToken().catch((reason: unknown) => reason)
-    expect(String(error)).toContain('npm i -g @open-pencil/mcp@0.0.0-test')
+    expect(String(error)).toContain('npm i -g @opencanvas/mcp@0.0.0-test')
   })
 
   test('starts the MCP server through the desktop app and uses the tokens it hands over', async () => {
@@ -384,7 +384,7 @@ describe('Tauri MCP spawning', () => {
         return healthyResponse()
       })
     )
-    // `OPENPENCIL_MCP_PORT` chose another port than Settings names.
+    // `OPENCANVAS_MCP_PORT` chose another port than Settings names.
     await mockHost({ otherwise: desktopLaunch({ ...DESKTOP_TOKENS, port: 7700 }) })
 
     const handle = await spawnMCPIfNeeded({ earlyExitMs: 5, healthPollMs: 5 })

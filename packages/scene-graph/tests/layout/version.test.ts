@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 function legacyRow() {
   const graph = new SceneGraph()

@@ -2,9 +2,9 @@ import { afterAll, beforeAll, expect, test } from 'bun:test'
 
 import { defineComponent, h, ref } from 'vue'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { useCanvasDrop } from '@open-pencil/vue/canvas/drop'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { useCanvasDrop } from '@opencanvas/vue/canvas/drop'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

@@ -1,7 +1,7 @@
 import { compact } from 'es-toolkit'
 import { round } from 'es-toolkit/math'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import type { DesignStyleDeclaration } from '../types'
 import { alignToCSS } from './flex'

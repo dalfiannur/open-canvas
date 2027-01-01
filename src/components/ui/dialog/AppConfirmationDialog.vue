@@ -2,7 +2,7 @@
 import { AlertDialogCancel, AlertDialogDescription, AlertDialogTitle } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 

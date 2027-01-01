@@ -1,13 +1,13 @@
 import { afterAll, beforeAll, describe, expect, test, vi } from 'bun:test'
 
-import type { Surface } from '@open-pencil/canvaskit'
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { FigmaAPI, type FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Surface } from '@opencanvas/canvaskit'
+import { createEditor } from '@opencanvas/core'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { FigmaAPI, type FigmaNodeProxy } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { makeBooleanOperationPath } from '#core/canvas/boolean'
 

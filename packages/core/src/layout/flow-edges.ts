@@ -1,7 +1,7 @@
-import type { LayoutSizing, SceneNode } from '@open-pencil/scene-graph'
-import { layoutSizingInParent } from '@open-pencil/scene-graph/layout'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import type { AlignContent, Edges, LayoutNode } from '@open-pencil/taffy'
+import type { LayoutSizing, SceneNode } from '@opencanvas/scene-graph'
+import { layoutSizingInParent } from '@opencanvas/scene-graph/layout'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import type { AlignContent, Edges, LayoutNode } from '@opencanvas/taffy'
 
 import { counterAxisGap, primaryAxisGap, siblingOverlap } from './item-spacing'
 import { createLayoutNode, layoutPadding, mapAlign, mapJustify } from './node'

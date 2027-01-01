@@ -5,7 +5,7 @@ import type {
   InboxFrame,
   InboxReport,
   ReportStatus
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 export const REPORT_STATUS_LABELS: Record<
   ReportStatus,

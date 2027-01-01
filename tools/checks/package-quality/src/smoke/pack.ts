@@ -8,12 +8,9 @@ import {
   parseNpmPack,
   runCommand,
   type WorkspacePackage
-} from '@open-pencil/package-artifacts-tools'
-import {
-  inspectTarball,
-  type TarballInspection
-} from '@open-pencil/package-artifacts-tools/tarball'
-import { toError } from '@open-pencil/std/errors'
+} from '@opencanvas/package-artifacts-tools'
+import { inspectTarball, type TarballInspection } from '@opencanvas/package-artifacts-tools/tarball'
+import { toError } from '@opencanvas/std/errors'
 
 export interface PackedPackageSet {
   inspections: TarballInspection[]

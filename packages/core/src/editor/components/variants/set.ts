@@ -1,11 +1,11 @@
-import type { SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
 import {
   createComponentPropertyId,
   moveVariantPropertiesToSet
-} from '@open-pencil/scene-graph/components'
-import { getAxisAlignedBoundsInParent } from '@open-pencil/scene-graph/coordinate'
-import { copyStrokes } from '@open-pencil/scene-graph/copy'
-import { deriveVariantProperties } from '@open-pencil/scene-graph/variant-properties'
+} from '@opencanvas/scene-graph/components'
+import { getAxisAlignedBoundsInParent } from '@opencanvas/scene-graph/coordinate'
+import { copyStrokes } from '@opencanvas/scene-graph/copy'
+import { deriveVariantProperties } from '@opencanvas/scene-graph/variant-properties'
 
 /**
  * How a new component set looks. Figma's Combine as variants command (`canvas`) pads the variants

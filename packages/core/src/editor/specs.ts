@@ -1,8 +1,8 @@
 import { isEqual } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { isDesignSystemSpec, readSpecBlock, withDesignSystem } from '@open-pencil/scene-graph/specs'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { isDesignSystemSpec, readSpecBlock, withDesignSystem } from '@opencanvas/scene-graph/specs'
 
 import { layerEditRefusal } from '#core/editor/read-only'
 import type { EditorContext } from '#core/editor/types'

@@ -1,8 +1,8 @@
 import { compact } from 'es-toolkit/array'
 
-import type { ColorProfile, Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
+import type { ColorProfile, Fill, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { CSS_BLEND_MODE } from '@opencanvas/scene-graph/css'
+import { shaderOfPaint } from '@opencanvas/scene-graph/shaders'
 
 import type { DesignStyleDeclaration } from '../types'
 import {

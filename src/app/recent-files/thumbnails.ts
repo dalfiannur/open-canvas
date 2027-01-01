@@ -4,10 +4,10 @@ import { stat, open, SeekMode } from '@tauri-apps/plugin-fs'
 import { isEqual } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { Editor, EditorState } from '@open-pencil/core'
-import { documentThumbnailSubject } from '@open-pencil/core/io/formats/fig'
-import { renderCachedThumbnail, renderThumbnail } from '@open-pencil/core/io/formats/raster'
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
+import type { Editor, EditorState } from '@opencanvas/core'
+import { documentThumbnailSubject } from '@opencanvas/core/io/formats/fig'
+import { renderCachedThumbnail, renderThumbnail } from '@opencanvas/core/io/formats/raster'
+import { extractFigThumbnailFromReader } from '@opencanvas/fig'
 
 import {
   readCacheBytes,

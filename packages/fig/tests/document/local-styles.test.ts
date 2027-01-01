@@ -2,11 +2,11 @@ import { expect, test } from 'bun:test'
 
 import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 
-import { createFigDocumentSession } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { createFigDocumentSession } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { getSharedStyles } from '@opencanvas/scene-graph/shared-styles'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const RED: NonNullable<NodeChange['fillPaints']> = [
   { type: 'SOLID', color: { r: 1, g: 0, b: 0, a: 1 }, visible: true, opacity: 1 }

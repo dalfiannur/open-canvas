@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { makeSceneGraph, firstPageId } from '@open-pencil/test-support/scene'
+import { makeSceneGraph, firstPageId } from '@opencanvas/test-support/scene'
 
 import { tw } from './helpers'
 

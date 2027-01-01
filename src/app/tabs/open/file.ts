@@ -1,10 +1,10 @@
 import { filename } from 'pathe/utils'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import type { DesignViewport } from '@open-pencil/dom-css'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { untilAborted } from '@open-pencil/std/timing'
-import { nextFrame } from '@open-pencil/vue/shared/frame'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
+import type { DesignViewport } from '@opencanvas/dom-css'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { untilAborted } from '@opencanvas/std/timing'
+import { nextFrame } from '@opencanvas/vue/shared/frame'
 
 import { documentAssetReader } from '@/app/document/io/assets'
 import { readFigDocument } from '@/app/document/io/fig'

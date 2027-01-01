@@ -8,7 +8,7 @@ import { ConfigProvider } from 'reka-ui'
 import { configure } from 'storybook/test'
 import { computed, watch, watchEffect } from 'vue'
 
-// Points Core at the engine files the openPencil() Vite plugin serves.
+// Points Core at the engine files the openCanvas() Vite plugin serves.
 import '@/app/editor/canvas/canvaskit'
 import { registerInterfaceFont } from '@/app/editor/fonts/interface'
 import { useAppTheme } from '@/app/shell/theme'
@@ -19,7 +19,7 @@ registerInterfaceFont()
 // As playwright.config.ts does: test IDs are `data-test-id` throughout the app.
 configure({ testIdAttribute: 'data-test-id' })
 
-// As src/boot.ts does: pages such as the Cloud portal's set their title through useHead.
+// As src/boot.ts does: views set their title through useHead.
 setup((app) => {
   app.use(createHead())
 })

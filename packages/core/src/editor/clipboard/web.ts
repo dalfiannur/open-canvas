@@ -1,5 +1,5 @@
-import type { DesignDocument } from '@open-pencil/dom-css'
-import type { StyleRun } from '@open-pencil/scene-graph'
+import type { DesignDocument } from '@opencanvas/dom-css'
+import type { StyleRun } from '@opencanvas/scene-graph'
 
 import { parentLocalPoint, resolvePasteTarget } from '#core/editor/clipboard/paste/target'
 import { layerTheme, newLayerDefaults } from '#core/editor/shapes/defaults'

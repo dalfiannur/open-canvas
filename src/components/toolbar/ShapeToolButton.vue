@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
-import { useShapeWithText } from '@open-pencil/vue/controls/shape-with-text'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { toolbarPopupSide } from '@open-pencil/vue/primitives/Toolbar'
-import type { ToolbarAlign, ToolbarSide } from '@open-pencil/vue/primitives/Toolbar'
-import { toolbarToolTestId } from '@open-pencil/vue/testing'
+import type { ShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
+import { useShapeWithText } from '@opencanvas/vue/controls/shape-with-text'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { toolbarPopupSide } from '@opencanvas/vue/primitives/Toolbar'
+import type { ToolbarAlign, ToolbarSide } from '@opencanvas/vue/primitives/Toolbar'
+import { toolbarToolTestId } from '@opencanvas/vue/testing'
 
 import { SHAPE_KIND_ICONS } from '@/components/icons/shapes'
 import ShapeKindPicker from '@/components/shapes/ShapeKindPicker.vue'

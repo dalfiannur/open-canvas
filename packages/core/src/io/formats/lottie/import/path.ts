@@ -1,5 +1,5 @@
-import { cubicPoint } from '@open-pencil/scene-graph/geometry'
-import { segmentProgress } from '@open-pencil/scene-graph/motion'
+import { cubicPoint } from '@opencanvas/scene-graph/geometry'
+import { segmentProgress } from '@opencanvas/scene-graph/motion'
 
 import { asNumbers, type Key, type Property } from './read'
 import { stretchEasing } from './tracks'

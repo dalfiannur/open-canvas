@@ -7,7 +7,7 @@ export type KeyPlatform = 'mac' | 'other'
 
 /** The keyboard the reader chose for shortcuts; empty follows their system. */
 export function useKeyPlatformChoice() {
-  return useLocalStorage<KeyPlatform | ''>('open-pencil-docs:keys', '', { initOnMounted: true })
+  return useLocalStorage<KeyPlatform | ''>('opencanvas-docs:keys', '', { initOnMounted: true })
 }
 
 /** The keyboard whose shortcuts pages show: the reader's choice, or else their system's. */

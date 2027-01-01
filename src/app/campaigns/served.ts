@@ -2,11 +2,11 @@ import { StorageSerializers, useLocalStorage } from '@vueuse/core'
 import * as v from 'valibot'
 import { computed, ref } from 'vue'
 
-import { pingAnswerSchema, readCampaigns, type Campaign } from '@open-pencil/feedback/contract'
+import { pingAnswerSchema, readCampaigns, type Campaign } from '@opencanvas/feedback/contract'
 
 import { IS_BROWSER } from '@/constants'
 
-const SERVED_CAMPAIGNS_KEY = 'open-pencil:campaigns'
+const SERVED_CAMPAIGNS_KEY = 'opencanvas:campaigns'
 
 /** The campaigns the last ping answered with, kept for launches that send no ping. */
 const stored = !IS_BROWSER

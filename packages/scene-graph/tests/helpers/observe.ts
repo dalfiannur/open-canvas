@@ -1,9 +1,9 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { cloneInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { cloneInstanceOverrideState } from '@opencanvas/scene-graph/instances/overrides'
 import {
   createSceneMutationImpact,
   recordSceneMutations
-} from '@open-pencil/scene-graph/mutation-impact'
+} from '@opencanvas/scene-graph/mutation-impact'
 
 /** What a recorder keeps in `before()`: the first copy of each reported node, plus the touched set. */
 export function observeWrites(graph: SceneGraph) {

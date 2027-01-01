@@ -10,9 +10,9 @@ import ModelProviders from '#docs/theme/components/ModelProviders.vue'
 
 # Modèles et fournisseurs
 
-Le [chat IA](./ai-chat) utilise un modèle que vous connectez : un [agent de code](./coding-agents) que vous avez déjà, une clé d’API d’un fournisseur, votre compte [OpenPencil Cloud](/cloud/ai) ou votre propre serveur. Avec une clé d’API ou votre propre serveur, les requêtes vont directement de l’app au fournisseur, et un agent de code utilise sa propre connexion. L’IA d’OpenPencil Cloud passe par le service de Cloud, qui transmet chaque requête au fournisseur de modèles qu’il utilise.
+Le [chat IA](./ai-chat) utilise un modèle que vous connectez : un [agent de code](./coding-agents) que vous avez déjà, une clé d’API d’un fournisseur ou votre propre serveur. Avec une clé d’API ou votre propre serveur, les requêtes vont directement de l’app au fournisseur, et un agent de code utilise sa propre connexion.
 
-Ajoutez un modèle depuis **Paramètres → Modèles**, ou laissez la configuration guidée s’en charger. Sur une nouvelle installation, se connecter à OpenPencil Cloud avec un abonnement qui inclut l’IA la configure automatiquement ; un modèle que vous avez déjà configuré reste tel quel.
+Ajoutez un modèle depuis **Paramètres → Modèles**, ou laissez la configuration guidée s’en charger.
 
 La configuration guidée attribue aussi à chaque type de travail le modèle que le fournisseur recommande, sauf si ce que vous avez déjà attribué fonctionne encore : l’**Agent de design** fait tourner le chat, **Révision** critique les designs à partir de captures d’écran, **Tâches rapides** s’occupe des petites tâches comme nommer les discussions, et **Vision** lit les images. Vision n’est configuré que si vous indiquez vouloir travailler avec des images. Un agent de code qui indique lire les images, comme Claude Code ou Codex, les lit lui-même lorsqu’il est l’Agent de design. Un fournisseur dont le modèle principal ne lit pas les images, comme DeepSeek ou Z.ai, révise les designs, et lit les images quand vous le demandez, avec l’un de ses modèles qui en est capable, s’il en a un. Vous pouvez tous les changer dans **Affectations**, sous **Paramètres → Modèles**.
 

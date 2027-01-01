@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { appPreferences, DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'
 import { DEFAULT_THEME } from '@/app/settings/theme'

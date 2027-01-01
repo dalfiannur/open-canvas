@@ -62,7 +62,7 @@ A share of the parent leaves out its padding when the parent's auto layout place
 
 For a list row, try **Fill** for the width and **Hug** for the height. The same menu adds minimum and maximum sizes.
 
-Dragging a handle or typing a size in pixels makes a relative side fixed again. A `.fig` file keeps relative sizes for OpenPencil and opens in Figma at the size they last laid out at.
+Dragging a handle or typing a size in pixels makes a relative side fixed again. A `.fig` file keeps relative sizes for Open Canvas and opens in Figma at the size they last laid out at.
 
 ## Reorder Layers
 

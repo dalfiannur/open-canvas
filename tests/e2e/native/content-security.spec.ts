@@ -6,7 +6,7 @@ const ERROR_DEADLINE_MS = 5_000
 describe('editor content security policy', () => {
   it('starts the editor with its scripts, WebAssembly, and eval allowed', async () => {
     await browser.waitUntil(
-      async () => browser.execute(() => Boolean(window.openPencil?.getStore?.())),
+      async () => browser.execute(() => Boolean(window.openCanvas?.getStore?.())),
       { timeout: 30_000, timeoutMsg: 'Open Canvas store did not initialize' }
     )
     const evaluated = await browser.execute(() => {

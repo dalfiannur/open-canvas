@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createDeferred, createKeyedMutex, createMutex } from '@open-pencil/std/async'
+import { createDeferred, createKeyedMutex, createMutex } from '@opencanvas/std/async'
 
 describe('createDeferred', () => {
   test('settles from outside the promise', async () => {

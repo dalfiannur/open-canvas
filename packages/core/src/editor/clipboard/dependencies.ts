@@ -1,4 +1,4 @@
-import { matchLibraryResources } from '@open-pencil/scene-graph/transfer'
+import { matchLibraryResources } from '@opencanvas/scene-graph/transfer'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

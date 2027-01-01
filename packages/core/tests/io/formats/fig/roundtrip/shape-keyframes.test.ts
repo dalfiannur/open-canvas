@@ -1,14 +1,14 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type VectorNetwork } from '@open-pencil/scene-graph'
-import { SHAPE_ADDRESS, type KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import { OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type VectorNetwork } from '@opencanvas/scene-graph'
+import { SHAPE_ADDRESS, type KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
+import { OPEN_CANVAS_PLUGIN_DATA } from '@opencanvas/scene-graph/plugin-data'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 beforeAll(initCodec)
 
@@ -100,7 +100,7 @@ describe('shape keyframes in .fig files', () => {
     expect(nodeChanges.some((record) => record.type === 'KEYFRAME_TRACK')).toBe(false)
     const morph = expectDefined(nodeChanges.find((record) => record.name === 'Morph'))
     expect(morph.pluginData?.map((entry) => entry.key)).toContain(
-      OPEN_PENCIL_PLUGIN_DATA.shapeTrack.key
+      OPEN_CANVAS_PLUGIN_DATA.shapeTrack.key
     )
   })
 })

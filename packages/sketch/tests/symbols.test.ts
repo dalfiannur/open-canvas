@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 import {
   color,
   fill,
@@ -15,7 +15,7 @@ import {
   symbolMaster,
   text,
   textStyle
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

@@ -1,6 +1,6 @@
 import valueParser from 'postcss-value-parser'
 
-import { formatListNumber, type ListNumberFormat } from '@open-pencil/scene-graph/text'
+import { formatListNumber, type ListNumberFormat } from '@opencanvas/scene-graph/text'
 
 /** One counter's instance: its value, and the element whose children see it, null at the root. */
 interface CounterInstance {

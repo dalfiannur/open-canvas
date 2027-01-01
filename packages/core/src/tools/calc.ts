@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { CALC_FUNCTIONS, evaluateExpression } from './calc/expression'
 import { defineTool } from './schema'

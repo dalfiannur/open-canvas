@@ -2,8 +2,8 @@ import { whenever } from '@vueuse/core'
 import { onScopeDispose } from 'vue'
 import type { Ref } from 'vue'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 
 import { nextFrame } from '#vue/shared/frame'
 

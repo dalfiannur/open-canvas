@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { type RenderChunkIndex, RenderChunkPictureCache } from '#core/canvas/renderer/chunks'
 import { rendererNow } from '#core/canvas/renderer/clock'

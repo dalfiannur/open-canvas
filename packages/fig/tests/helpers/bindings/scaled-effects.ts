@@ -1,9 +1,9 @@
-import type { NodeChange, VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange, VariableDataEntry } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 import {
   floatVariableAlias,
   multipliedVariable
-} from '@open-pencil/test-support/fig/variable-expressions'
+} from '@opencanvas/test-support/fig/variable-expressions'
 
 import { COLLECTION, documentRecords, MODES, PAGE } from './locked-ratio'
 

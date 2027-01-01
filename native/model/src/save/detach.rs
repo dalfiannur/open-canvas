@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use open_pencil_fig::{index::RecordId, kiwi::Result as Parsed};
+use opencanvas_fig::{index::RecordId, kiwi::Result as Parsed};
 
 use super::{
     SaveError,

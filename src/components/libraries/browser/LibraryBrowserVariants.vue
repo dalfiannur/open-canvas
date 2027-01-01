@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { focusStyles } from '@open-pencil/theme'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { focusStyles } from '@opencanvas/theme'
 
 import type { VariantMatrix } from '@/app/libraries'
 

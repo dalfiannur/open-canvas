@@ -1,11 +1,11 @@
 import { basename, extname } from 'pathe'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { htmlImportPageName } from '@open-pencil/core/io/formats/html/naming'
-import type { DesignViewport } from '@open-pencil/dom-css'
-import { errorMessage } from '@open-pencil/std/errors'
-import { untilAborted } from '@open-pencil/std/timing'
-import { nextFrame } from '@open-pencil/vue/shared/frame'
+import { resolveEditorProfile } from '@opencanvas/core'
+import { htmlImportPageName } from '@opencanvas/core/io/formats/html/naming'
+import type { DesignViewport } from '@opencanvas/dom-css'
+import { errorMessage } from '@opencanvas/std/errors'
+import { untilAborted } from '@opencanvas/std/timing'
+import { nextFrame } from '@opencanvas/vue/shared/frame'
 
 import { describeDiagnosticError, recordDocumentFailure } from '@/app/diagnostics'
 import { applyImportedDocument } from '@/app/document/io/imported-document'

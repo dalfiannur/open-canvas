@@ -9,16 +9,7 @@ import {
 } from '@playwright/test'
 
 import { CanvasHelper } from '#tests/helpers/canvas'
-import { fetchTour } from '#tests/helpers/demo'
 import { blockedRequests, keepOffline } from '#tests/helpers/network/offline'
-
-/** Downloading the tour has its own budget: it runs once per worker, not inside one test. */
-const TOUR_DOWNLOAD_TIMEOUT_MS = 60_000
-
-type WorkerFixtures = {
-  /** The Cloud gallery's tour, fetched once per worker; open it with `openTour`. */
-  tour: number[]
-}
 
 type TestFixtures = {
   /** Fails a test whose request to a service outside the tests could not be answered (`keepOffline`). */
@@ -28,7 +19,7 @@ type TestFixtures = {
 /** How many refused requests earlier tests already reported, in this worker. */
 let reportedRequests = 0
 
-const test = base.extend<TestFixtures, WorkerFixtures>({
+const test = base.extend<TestFixtures>({
   context: async ({ context }, use, testInfo) => {
     // A real-LLM spec checks the provider itself, so it must reach it rather than a cached answer.
     if (!testInfo.tags.includes('@real-llm')) await keepOffline(context)
@@ -44,16 +35,6 @@ const test = base.extend<TestFixtures, WorkerFixtures>({
       expect(refused, 'Requests to services outside the tests that failed').toEqual([])
     },
     { auto: true }
-  ],
-  tour: [
-    async ({ browser }, use) => {
-      const page = await openPage(browser)
-      await page.goto('/?test')
-      const tour = await fetchTour(page)
-      await page.close()
-      await use(tour)
-    },
-    { scope: 'worker', timeout: TOUR_DOWNLOAD_TIMEOUT_MS }
   ]
 })
 

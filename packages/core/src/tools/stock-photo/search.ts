@@ -1,4 +1,4 @@
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { rememberPhoto } from './found'
 import type { StockPhotoOrientation, StockPhotoProvider } from './providers'

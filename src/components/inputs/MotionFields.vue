@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
-import { isEasing } from '@open-pencil/scene-graph/variables'
-import type { MotionControl, MotionVariable } from '@open-pencil/vue/controls/motion'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Easing } from '@opencanvas/scene-graph'
+import { isEasing } from '@opencanvas/scene-graph/variables'
+import type { MotionControl, MotionVariable } from '@opencanvas/vue/controls/motion'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import PaintField from '@/components/inputs/PaintField.vue'

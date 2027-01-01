@@ -19,18 +19,18 @@ function pkg(name: string, dependencies: Record<string, string> = {}): Workspace
 test('finds the public packages of manifests read from anywhere, such as a commit', async () => {
   const files: Record<string, string> = {
     'package.json': JSON.stringify({ workspaces: ['packages/mcp', 'packages/internal'] }),
-    'packages/mcp/package.json': JSON.stringify({ name: '@open-pencil/mcp', version: '1.0.0' }),
+    'packages/mcp/package.json': JSON.stringify({ name: '@opencanvas/mcp', version: '1.0.0' }),
     'packages/internal/package.json': JSON.stringify({ private: true })
   }
   const read = async (path: string) => files[path] ?? ''
   expect(await readPublicPackages(read)).toEqual([
-    { directory: 'packages/mcp', manifest: { name: '@open-pencil/mcp', version: '1.0.0' } }
+    { directory: 'packages/mcp', manifest: { name: '@opencanvas/mcp', version: '1.0.0' } }
   ])
 })
 
 describe('discoverPublicPackages', () => {
   test('discovers public workspaces and excludes private tooling', async () => {
-    const root = join(tmpdir(), `open-pencil-package-catalog-${crypto.randomUUID()}`)
+    const root = join(tmpdir(), `opencanvas-package-catalog-${crypto.randomUUID()}`)
     await mkdir(join(root, 'packages/public'), { recursive: true })
     await mkdir(join(root, 'tools/private'), { recursive: true })
     await writeFile(

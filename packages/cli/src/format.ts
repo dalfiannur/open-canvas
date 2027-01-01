@@ -19,9 +19,9 @@ import {
 import type { TreeNode, ListItem, NodeData } from 'agentfmt'
 import { isEmptyObject } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { errorMessage } from '@opencanvas/std/errors'
 
 export {
   ok,

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type SceneNode, type Stroke } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderNodesToSVG } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph, type SceneNode, type Stroke } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const blackStroke = (stroke: Partial<Stroke>): Stroke => ({
   type: 'SOLID',

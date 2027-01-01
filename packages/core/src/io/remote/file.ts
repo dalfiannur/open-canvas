@@ -3,8 +3,8 @@ import { basename, extname } from 'pathe'
 import { decode } from 'ufo'
 import { MIMEType } from 'whatwg-mimetype'
 
-import { IMPORTABLE_RASTER_TYPES } from '@open-pencil/scene-graph/images'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { IMPORTABLE_RASTER_TYPES } from '@opencanvas/scene-graph/images'
+import { DEADLINE_MS } from '@opencanvas/std/timing'
 
 import type { IORegistry } from '#core/io/registry'
 

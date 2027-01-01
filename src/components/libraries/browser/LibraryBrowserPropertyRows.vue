@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useEditor } from '@open-pencil/vue'
-import { useComponentProperties } from '@open-pencil/vue/controls/component-props'
-import { useSlotProperties } from '@open-pencil/vue/controls/slots'
+import { useEditor } from '@opencanvas/vue'
+import { useComponentProperties } from '@opencanvas/vue/controls/component-props'
+import { useSlotProperties } from '@opencanvas/vue/controls/slots'
 
 import ComponentPropertyControl from '@/components/component-props/ComponentPropertyControl.vue'
 import ComponentPropertyRow from '@/components/component-props/ComponentPropertyRow.vue'

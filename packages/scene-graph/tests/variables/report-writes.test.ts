@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 import {
   bindingOverrideField,
   hasInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
-import { bindVariable, unbindVariable } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/instances/overrides'
+import { bindVariable, unbindVariable } from '@opencanvas/scene-graph/variables'
 
 import { observeWrites } from '../helpers/observe'
 

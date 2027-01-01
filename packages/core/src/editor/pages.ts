@@ -1,10 +1,10 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   instanceMainComponent,
   keepUsedMainComponents,
   repairDoubledCopies
-} from '@open-pencil/scene-graph/instances'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/instances'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import {
   getPageColor,

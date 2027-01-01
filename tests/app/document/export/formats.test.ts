@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createDocumentExportActions } from '@/app/document/export/create'
 import * as capability from '@/app/document/io/capability'

@@ -5,9 +5,9 @@ import type {
   HarnessSidecarMessage,
   HarnessTurnEvent,
   HarnessTurnUsage
-} from '@open-pencil/harness'
-import { toError } from '@open-pencil/std/errors'
-import { randomHex } from '@open-pencil/std/random'
+} from '@opencanvas/harness'
+import { toError } from '@opencanvas/std/errors'
+import { randomHex } from '@opencanvas/std/random'
 
 import {
   spawnHarnessProcess,

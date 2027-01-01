@@ -17,11 +17,8 @@ import { createMemoryOutbox, getOutbox, resetOutboxForTests } from '@/app/storag
 import { PARKED_ATTEMPT_AT } from '@/app/storage/sync/types'
 
 const bucket: SaveDestination = {
-  key: 's3-compatible/default/',
   location: { providerId: 's3-compatible' },
-  label: 'studio-designs',
-  kind: 'bucket',
-  place: null
+  label: 'studio-designs'
 }
 
 let canvases: LocalCanvasStore
@@ -68,9 +65,8 @@ function editorSaving(upload: 'uploaded' | 'waiting' | 'parked' | 'throws') {
 function startSession(store: ReturnType<typeof createEditorStore>, name = 'Poster') {
   const session: SaveToSession = reactive({
     store: markRaw(store),
-    destinations: [bucket],
+    destination: bucket,
     name,
-    chosen: bucket.key,
     state: { kind: 'ready' },
     open: true,
     following: markRaw(new AbortController())

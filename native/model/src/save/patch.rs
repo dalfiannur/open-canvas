@@ -6,7 +6,7 @@ use std::{
     collections::{HashMap, HashSet},
 };
 
-use open_pencil_fig::{
+use opencanvas_fig::{
     Document as FigDocument, Expansion, Properties,
     expand::{FieldFilter, OccurrenceFlags, OccurrenceId, Source, Step},
     index::{NO_GUID, RecordId},

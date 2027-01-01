@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { DEFAULT_SNAPPING_PREFERENCES, createEditor, type Editor } from '@open-pencil/core'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { DEFAULT_SNAPPING_PREFERENCES, createEditor, type Editor } from '@opencanvas/core'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { DragEditNode } from '#vue/shared/input/types'
 import { applyNodeEditSnap } from '#vue/shared/input/vector/snap'

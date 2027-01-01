@@ -1,7 +1,7 @@
 import type { LayerMotion } from '#dom-css/types'
 import { camelCase } from 'es-toolkit/string'
 
-import { es } from '@open-pencil/emit'
+import { es } from '@opencanvas/emit'
 
 import { claimName } from '../storybook/names'
 

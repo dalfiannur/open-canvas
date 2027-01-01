@@ -1,7 +1,7 @@
 //! Boolean operations: combining the selected layers, changing which operation one is, their
 //! keys, and the button of the panel's header.
 
-use open_pencil_native_model::{boolean::BooleanOp, history::Property};
+use opencanvas_native_model::{boolean::BooleanOp, history::Property};
 use rune::{El, Icon, Key, KeyEvent, Tx};
 use rune_kit_core::{MenuItem, Placement};
 

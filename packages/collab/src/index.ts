@@ -3,7 +3,6 @@ export { bindDocumentSync, roomDocumentData, type YDocumentData } from './docume
 export { bindCollabGraphEvents, createYjsGraphSync, registerYjsObservers } from './graph-sync'
 export { decodeNodeFromYjs, syncEncodedNodeToYMap } from './node/codec'
 export type { YRecords } from './records'
-export { trackRoomSaves, type EditCounts, type RoomSaves } from './saves'
 export {
   claimRoot,
   readPage,
@@ -20,19 +19,10 @@ export {
   type CollabRoomConnection
 } from './room/connection'
 export {
-  bindRoomImages,
-  imageRetryDelayMs,
-  type RoomImages,
-  type RoomImageStore,
-  type YImageRefs
-} from './room/images'
-export {
   COLLAB_ACTIONS,
   decodeRoomUpdate,
   encodeSyncReply,
-  encodeSyncReplyFromUpdate,
-  MAX_COLLAB_MESSAGE_BYTES,
-  RELAY_SERVER_PEER
+  MAX_COLLAB_MESSAGE_BYTES
 } from './room/protocol'
 export {
   followRoomPages,

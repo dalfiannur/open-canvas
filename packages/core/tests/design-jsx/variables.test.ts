@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { pick } from 'es-toolkit'
 
-import { renderJSX, renderTree } from '@open-pencil/core/design-jsx'
+import { renderJSX, renderTree } from '@opencanvas/core/design-jsx'
 import {
   defineMode,
   defineVars,
@@ -10,9 +10,9 @@ import {
   Rectangle,
   sceneNodeToJSX,
   selectionToJSXWithLayers
-} from '@open-pencil/design-jsx'
-import { SceneGraph, type VariableCollection } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/design-jsx'
+import { SceneGraph, type VariableCollection } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const THEME = `
 const palette = defineVars('Palette', { 'Gray/900': '#111111', 'Gray/50': '#FAFAFA' })

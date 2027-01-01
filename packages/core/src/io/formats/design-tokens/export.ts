@@ -9,14 +9,14 @@ import {
   type VariableCollection,
   type VariableCollectionMode,
   type VariableFormulaNode
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   formulaTypeOf,
   isEasing,
   printFormula,
   variableValueReferences
-} from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/variables'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { fileNameKey } from '#core/io/file-names'
 
@@ -31,7 +31,7 @@ import {
 } from './paths'
 import { styleTokens, withOriginalName, type TokenReferences } from './styles'
 import {
-  OPENPENCIL_EXTENSION,
+  OPENCANVAS_EXTENSION,
   RESOLVER_VERSION,
   type DesignToken,
   type DesignTokenFile,
@@ -127,7 +127,7 @@ function printedFormula(
 }
 
 /** Open Canvas's own token fields, which DTCG has no place for. */
-function openPencilFields(variable: Variable, modeId: string, formula?: PrintedFormula) {
+function openCanvasFields(variable: Variable, modeId: string, formula?: PrintedFormula) {
   const fields = omitBy(
     {
       unit: variable.unit,
@@ -140,7 +140,7 @@ function openPencilFields(variable: Variable, modeId: string, formula?: PrintedF
     },
     (value) => value === undefined
   )
-  return isEmptyObject(fields) ? {} : { [OPENPENCIL_EXTENSION]: fields }
+  return isEmptyObject(fields) ? {} : { [OPENCANVAS_EXTENSION]: fields }
 }
 
 /**
@@ -255,7 +255,7 @@ function variableToken(
     }
   }
   if (variable.type === 'BOOLEAN') figma['com.figma.type'] = 'boolean'
-  const $extensions = { ...figma, ...openPencilFields(variable, mode.modeId, formula) }
+  const $extensions = { ...figma, ...openCanvasFields(variable, mode.modeId, formula) }
   const token: DesignToken = { $type: variableTokenType(variable), $value }
   if (variable.description) token.$description = variable.description
   if (!isEmptyObject($extensions)) token.$extensions = $extensions
@@ -265,7 +265,7 @@ function variableToken(
 /** What a mode file says about its collection and mode, for Open Canvas to read back. */
 function modeExtension(collection: VariableCollection, mode: VariableCollectionMode) {
   return {
-    [OPENPENCIL_EXTENSION]: omitBy(
+    [OPENCANVAS_EXTENSION]: omitBy(
       {
         collection: collection.name,
         mode: mode.name,

@@ -1,6 +1,6 @@
 import type { Transform } from '@figma/plugin-typings/plugin-api-standalone'
 
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import type { ColorProfile } from '@opencanvas/scene-graph'
 
 import type { RasterExportFormat } from '#core/io/formats/raster'
 

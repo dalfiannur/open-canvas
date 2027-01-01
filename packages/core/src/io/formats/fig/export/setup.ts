@@ -1,6 +1,6 @@
 import { partition } from 'es-toolkit'
 
-import { figArchiveMetaJSON, type FigUnreadVariable } from '@open-pencil/fig'
+import { figArchiveMetaJSON, type FigUnreadVariable } from '@opencanvas/fig'
 import {
   applyVariableModes,
   buildComponentPropIndex,
@@ -14,21 +14,21 @@ import {
   makeCanvasNodeChange,
   makeDocumentNodeChange,
   savedPropertyCopyIds
-} from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { PluginDataEntry, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+} from '@opencanvas/fig/node-change'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString, stringToGuid } from '@opencanvas/kiwi/fig/guid'
+import type { PluginDataEntry, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   mapTransitionVariables,
   readBehaviour,
   renameBehaviourProperties,
   withBehaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { hasMotion } from '@open-pencil/scene-graph/motion'
-import { orderKeyBetween, siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/behaviours'
+import { hasMotion } from '@opencanvas/scene-graph/motion'
+import { orderKeyBetween, siblingOrderKeys } from '@opencanvas/scene-graph/order-keys'
+import type { GUID } from '@opencanvas/scene-graph/primitives'
+import { ownsSlotContent } from '@opencanvas/scene-graph/slots'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { CANVAS_BG_COLOR } from '#core/constants'
 import { getPageColor } from '#core/figma-api/page-backgrounds'
@@ -359,8 +359,6 @@ export interface FigExportSetupOptions {
   archiveResourceIds?: ReadonlySet<string>
   /** Records the document never read, which the write keeps, so nothing new takes their GUIDs. */
   unreadVariables?: readonly FigUnreadVariable[]
-  /** Leaves the document's comments out of its record. */
-  withoutComments?: boolean
 }
 
 /**
@@ -379,7 +377,7 @@ export async function prepareFigExport(
   const documentNc = makeDocumentNodeChange(docGuid, graph.documentColorSpace)
   const rootNode = graph.getNode(graph.rootId)
   if (rootNode) Object.assign(documentNc, rootNode.source.fig.rawNodeFields)
-  applyDocumentPluginData(documentNc, graph, { withoutComments: options.withoutComments })
+  applyDocumentPluginData(documentNc, graph)
 
   const pages = graph.getPages(true)
   const nodeIdToGuid = new Map<string, GUID>()
@@ -516,11 +514,6 @@ export interface FigFileExtrasOptions extends FigThumbnailOptions {
   pageId?: string
   /** The name `meta.json` records for the file. */
   documentName?: string
-  /**
-   * Leaves the document's comments out of the file, for a server that keeps them itself, as
-   * Cloud does; the file is then never the opened archive as it was.
-   */
-  withoutComments?: boolean
 }
 
 /**

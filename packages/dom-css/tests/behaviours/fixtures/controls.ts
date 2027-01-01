@@ -1,6 +1,6 @@
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { emptyBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { withIcon } from '@open-pencil/scene-graph/icons'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { emptyBehaviour } from '@opencanvas/scene-graph/behaviours'
+import { withIcon } from '@opencanvas/scene-graph/icons'
 
 import { COLORS, componentSet, slot, withTextProperty } from './sets'
 

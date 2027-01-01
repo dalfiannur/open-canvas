@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test
 
 import { defineComponent, h, type Component } from 'vue'
 
-import type { Tool } from '@open-pencil/core'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Tool } from '@opencanvas/core'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

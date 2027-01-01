@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { pressKey, settleFully, wait } from '#tests/helpers/components/interact'
 import { installDom, uninstallDom, type MountedComponent } from '#tests/helpers/components/mount'

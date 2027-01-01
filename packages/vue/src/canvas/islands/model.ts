@@ -1,7 +1,7 @@
-import { resolvePlayState, type InstanceState } from '@open-pencil/core'
-import { behaviourControls, openedControls, type ControlModel } from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { isOverlayKind } from '@open-pencil/scene-graph/behaviours'
+import { resolvePlayState, type InstanceState } from '@opencanvas/core'
+import { behaviourControls, openedControls, type ControlModel } from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { isOverlayKind } from '@opencanvas/scene-graph/behaviours'
 
 import { openState } from './state'
 

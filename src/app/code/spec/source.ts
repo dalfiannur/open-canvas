@@ -6,10 +6,10 @@ import {
   rebaseEdit,
   specBlockLines,
   specComponents
-} from '@open-pencil/core/specs'
-import { specBlockLayers } from '@open-pencil/scene-graph/specs'
-import { lookupVariable } from '@open-pencil/scene-graph/variables'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@opencanvas/core/specs'
+import { specBlockLayers } from '@opencanvas/scene-graph/specs'
+import { lookupVariable } from '@opencanvas/scene-graph/variables'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, isEmptyDocumentChange, type DocumentChange } from '@open-pencil/core'
-import { DEFAULT_HISTORY_LIMIT } from '@open-pencil/scene-graph/undo'
-import { heldInstances } from '@open-pencil/test-support/heap'
-import { HEAVY_TEST_TIMEOUT_MS } from '@open-pencil/test-support/heavy'
+import { createEditor, isEmptyDocumentChange, type DocumentChange } from '@opencanvas/core'
+import { DEFAULT_HISTORY_LIMIT } from '@opencanvas/scene-graph/undo'
+import { heldInstances } from '@opencanvas/test-support/heap'
+import { HEAVY_TEST_TIMEOUT_MS } from '@opencanvas/test-support/heavy'
 
 function setup() {
   const editor = createEditor()

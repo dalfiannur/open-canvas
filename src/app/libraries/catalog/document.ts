@@ -5,9 +5,9 @@ import {
   type ComponentLibraryRevision,
   type LibraryCatalog,
   type LibrarySummary
-} from '@open-pencil/core/library'
-import type { ComponentCatalog } from '@open-pencil/core/tools'
-import type { EnabledLibraryBinding, LibraryLocation } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import type { ComponentCatalog } from '@opencanvas/core/tools'
+import type { EnabledLibraryBinding, LibraryLocation } from '@opencanvas/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 import type { LibraryService } from '@/app/libraries/service'
@@ -20,7 +20,7 @@ import { LibraryAccessError, LibraryFileMissingError } from './library-document'
 /**
  * Why a document can't read a library it uses: the app may not read its file yet, the file is not
  * where the document says, the document can't reach that kind of place (a file from a bucket
- * document, another workspace, a bucket not set up here), or the place can't be read now.
+ * document, a bucket not set up here), or the place can't be read now.
  */
 export type LibraryProblem = 'access' | 'missing' | 'elsewhere' | 'unavailable'
 

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { createRect, firstPageId } from '@open-pencil/test-support/scene'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { createRect, firstPageId } from '@opencanvas/test-support/scene'
 
 describe('flip', () => {
   test('flipX defaults to false', () => {
@@ -40,9 +40,9 @@ describe('flip', () => {
 
 describe('flip roundtrip via kiwi', () => {
   async function roundtrip(graph: SceneGraph) {
-    const { initCodec } = await import('@open-pencil/kiwi/fig/codec')
-    const { parseFigFile } = await import('@open-pencil/core/io/formats/fig')
-    const { exportFigFile } = await import('@open-pencil/core/io/formats/fig')
+    const { initCodec } = await import('@opencanvas/kiwi/fig/codec')
+    const { parseFigFile } = await import('@opencanvas/core/io/formats/fig')
+    const { exportFigFile } = await import('@opencanvas/core/io/formats/fig')
     await initCodec()
     const buf = await exportFigFile(graph)
     return parseFigFile(buf.slice().buffer)

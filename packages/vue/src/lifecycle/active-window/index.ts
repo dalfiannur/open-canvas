@@ -1,6 +1,6 @@
 import { getCurrentInstance, onActivated, onDeactivated, shallowRef, type ShallowRef } from 'vue'
 
-import { IS_BROWSER } from '@open-pencil/core/constants'
+import { IS_BROWSER } from '@opencanvas/core/constants'
 
 /**
  * `window` while the component calling this is shown, and null while a `KeepAlive` keeps it

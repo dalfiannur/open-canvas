@@ -1,14 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import {
-  type EffectChange,
-  grainSizeChange,
-  textureChange
-} from '@open-pencil/vue/controls/effects'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Effect } from '@opencanvas/scene-graph'
+import { UNSET_TEXTURE } from '@opencanvas/scene-graph/constants'
+import { type EffectChange, grainSizeChange, textureChange } from '@opencanvas/vue/controls/effects'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'

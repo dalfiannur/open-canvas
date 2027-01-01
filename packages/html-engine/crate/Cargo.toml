@@ -1,5 +1,5 @@
 [package]
-name = "open-pencil-html-engine"
+name = "opencanvas-html-engine"
 version = "0.0.0"
 description = "Lays HTML out with Blitz and captures every node's box, computed styles, and text lines."
 edition.workspace = true

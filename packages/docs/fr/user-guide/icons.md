@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Icônes
-description: Cherchez dans des jeux d’icônes open source et dans les SF Symbols, insérez des icônes, puis changez-les, recolorez-les ou modifiez leur style dans OpenPencil.
+description: Cherchez dans des jeux d’icônes open source et dans les SF Symbols, insérez des icônes, puis changez-les, recolorez-les ou modifiez leur style dans Open Canvas.
 ---
 
 # Icônes
 
-OpenPencil cherche dans les jeux d’icônes open source publiés via [Iconify](https://iconify.design), comme Lucide, Material Symbols, Tabler et Phosphor, et, dans l’application pour Mac, dans les SF Symbols d’Apple. Une icône placée se souvient de l’icône qu’elle est : vous pouvez donc la remplacer par une autre ou changer sa couleur plus tard, et les exports l’écrivent en tant que cette icône.
+Open Canvas cherche dans les jeux d’icônes open source publiés via [Iconify](https://iconify.design), comme Lucide, Material Symbols, Tabler et Phosphor, et, dans l’application pour Mac, dans les SF Symbols d’Apple. Une icône placée se souvient de l’icône qu’elle est : vous pouvez donc la remplacer par une autre ou changer sa couleur plus tard, et les exports l’écrivent en tant que cette icône.
 
 Chercher et placer des icônes des jeux open source nécessite une connexion réseau à l’API d’Iconify. Ce n’est pas le cas des SF Symbols.
 
@@ -37,7 +37,7 @@ Sélectionner une icône placée ajoute une section **Icône** au panneau **Desi
 - **Changer d'icône** ouvre le sélecteur et dessine l’icône choisie à la place de l’icône actuelle. L’icône garde sa taille, sa position et sa couleur.
 - **Couleur de l'icône** change la couleur des tracés propres à l’icône. Les icônes dessinées en plusieurs couleurs fixes, comme les logos de marque, gardent ces couleurs et n’affichent pas ce champ.
 
-- Des **Options** apparaissent pour les icônes de Material Symbols et des SF Symbols, qu’OpenPencil dessine lui-même ; voir ci-dessous. En changer une redessine l’icône.
+- Des **Options** apparaissent pour les icônes de Material Symbols et des SF Symbols, qu’Open Canvas dessine lui-même ; voir ci-dessous. En changer une redessine l’icône.
 
 Chaque remplacement, changement de couleur ou d’option est une seule étape d’annulation ; un glissement dans le sélecteur de couleur s’annule comme un seul changement.
 
@@ -54,11 +54,11 @@ Les Material Symbols Outlined, Rounded et Sharp sont dessinés à partir des pol
 
 ## Utiliser les SF Symbols {#sf-symbols}
 
-Les SF Symbols sont les icônes d’Apple. Apple n’en autorise l’usage que sur ses propres plateformes : OpenPencil ne les fournit donc jamais. C’est macOS qui les dessine, et ils ne sont proposés que dans l’[application OpenPencil pour Mac](/fr/download) sous **macOS 14 Sonoma ou version ultérieure**. Dans le navigateur, sous Windows et Linux, et sur les versions plus anciennes de macOS, le sélecteur d’icônes liste les SF Symbols sous Apple et indique ce qu’il leur faut au lieu de les afficher.
+Les SF Symbols sont les icônes d’Apple. Apple n’en autorise l’usage que sur ses propres plateformes : Open Canvas ne les fournit donc jamais. C’est macOS qui les dessine, et ils ne sont proposés que dans l’[application Open Canvas pour Mac](/fr/download) sous **macOS 14 Sonoma ou version ultérieure**. Dans le navigateur, sous Windows et Linux, et sur les versions plus anciennes de macOS, le sélecteur d’icônes liste les SF Symbols sous Apple et indique ce qu’il leur faut au lieu de les afficher.
 
 Pour les utiliser :
 
-1. [Téléchargez OpenPencil](/fr/download) pour macOS et ouvrez-le. Si votre Mac utilise une version plus ancienne de macOS, mettez-le d’abord à jour dans **Réglages Système → Général → Mise à jour de logiciels**.
+1. [Téléchargez Open Canvas](/fr/download) pour macOS et ouvrez-le. Si votre Mac utilise une version plus ancienne de macOS, mettez-le d’abord à jour dans **Réglages Système → Général → Mise à jour de logiciels**.
 2. Ouvrez le sélecteur d’icônes, choisissez **SF Symbols** dans le menu des jeux, et cherchez par nom ou par mot-clé, comme `heart` ou `weather`.
 
 La section **Icône** propose alors :
@@ -91,10 +91,10 @@ Redimensionner l’icône ou changer sa couleur ne compte pas comme une modifica
 
 L’import de HTML conserve en tant qu’icônes les icônes qu’une page dessine, avec les tracés et la couleur propres à la page :
 
-- Le SVG intégré marqué avec `data-icon`, tel que l’écrit l’export HTML d’OpenPencil, devient cette icône.
+- Le SVG intégré marqué avec `data-icon`, tel que l’écrit l’export HTML d’Open Canvas, devient cette icône.
 - Un autre SVG intégré devient l’icône d’un jeu Iconify populaire qu’il dessine, s’il la dessine de façon suffisamment fidèle : il est comparé aux icônes dont les formes s’en rapprochent le plus, dessinées de la même manière.
 - Tout le reste reste une illustration.
 
-La correspondance télécharge un index des jeux populaires, d’environ 2 Mo, et demande à Iconify les icônes à comparer par leur nom ; le SVG lui-même n’est jamais envoyé. Sans connexion, un SVG intégré sans `data-icon` reste une illustration. Désactivez-la avec **Nommer les icônes du HTML importé** dans **Paramètres → Éditeur**, ou avec `--no-icon-names` dans `openpencil import`.
+La correspondance télécharge un index des jeux populaires, d’environ 2 Mo, et demande à Iconify les icônes à comparer par leur nom ; le SVG lui-même n’est jamais envoyé. Sans connexion, un SVG intégré sans `data-icon` reste une illustration. Désactivez-la avec **Nommer les icônes du HTML importé** dans **Paramètres → Éditeur**, ou avec `--no-icon-names` dans `opencanvas import`.
 
 Les icônes placées par des agents IA, des clients MCP et le design JSX sont des icônes de la même façon : la section **Icône** fonctionne aussi sur elles.

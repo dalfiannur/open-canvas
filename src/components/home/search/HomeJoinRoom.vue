@@ -2,7 +2,7 @@
 import { PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { ref } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useJoinRoom } from '@/app/collab/join'
 import AppButton from '@/components/ui/button/AppButton.vue'

@@ -5,8 +5,8 @@ import {
   librarySummarySchema,
   type ComponentLibraryRevision,
   type LibrarySummary
-} from '@open-pencil/core/library'
-import type { LibraryLocation } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import type { LibraryLocation } from '@opencanvas/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 import { storageLocationOf } from '@/app/integrations/storage/location'

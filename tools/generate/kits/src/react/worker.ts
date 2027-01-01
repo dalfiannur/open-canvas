@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import type { ReactElement } from 'react'
 import { createServer, type Plugin } from 'vite'
 
-import { COMPONENT_ATTRIBUTES } from '@open-pencil/dom-css/scene-graph'
+import { COMPONENT_ATTRIBUTES } from '@opencanvas/dom-css/scene-graph'
 
 import { installBrowserGlobals } from '../dom/globals'
 import {
@@ -82,7 +82,7 @@ const STAND_IN = '\0kit-stand-in:'
 /** Serves each module the kit stands in for from its source, where an import names it. */
 function standInsPlugin(standIns: Record<string, string>): Plugin {
   return {
-    name: 'open-pencil:kit-stand-ins',
+    name: 'opencanvas:kit-stand-ins',
     enforce: 'pre',
     resolveId: (id) => (Object.hasOwn(standIns, id) ? `${STAND_IN}${id}` : undefined),
     load: (id) => (id.startsWith(STAND_IN) ? standIns[id.slice(STAND_IN.length)] : undefined)

@@ -1,13 +1,13 @@
 import { isPlainObject, mapValues, omit, omitBy, pick, pickBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   applyComponentPropertyValue,
   componentPropertyDefinitions,
   exposedInstances
-} from '@open-pencil/scene-graph/components'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
+} from '@opencanvas/scene-graph/components'
+import { instanceMainComponent } from '@opencanvas/scene-graph/instances'
 
 import { elementProps } from '../elements'
 import { isLayerRef, type LayerRef } from '../refs'

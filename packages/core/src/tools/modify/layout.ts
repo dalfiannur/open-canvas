@@ -1,18 +1,18 @@
 import * as v from 'valibot'
 
-import type { RelativeSize, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { RelativeSize, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   axisSizingUpdates,
   parseRelativeSize,
   relativeSizeError,
   relativeSizeUpdates,
   type LayoutSizingAxis
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import { applyLayerChanges } from '#core/figma-api/accessors/utils'
 import { graphOf } from '#core/figma-api/graph'
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
 import {
   layoutFactor,
   layoutSpacing,
@@ -78,7 +78,7 @@ export const setLayout = defineTool({
     if (args.align !== undefined) node.primaryAxisAlignItems = args.align
     if (args.counter_align !== undefined) node.counterAxisAlignItems = args.counter_align
     if (args.flow_direction !== undefined)
-      new OpenPencilAPI(figma).setLayoutDirection(node, args.flow_direction)
+      new OpenCanvasAPI(figma).setLayoutDirection(node, args.flow_direction)
 
     if (args.padding !== undefined) {
       node.paddingTop = args.padding

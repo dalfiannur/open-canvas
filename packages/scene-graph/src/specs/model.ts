@@ -1,6 +1,6 @@
 import type { SceneGraph } from '../graph'
 import { readPluginData, withPluginData, withoutPluginData } from '../plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import type { SceneNode } from '../types'
 import type { SpecBlock } from './schema'
 
@@ -8,24 +8,24 @@ type WithPluginData = Pick<SceneNode, 'pluginData'>
 
 /** Whether a spec is a DESIGN.md, whose front matter keeps the document's tokens in step. */
 export function isDesignSystemSpec(node: WithPluginData): boolean {
-  return readPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.designSystem) === true
+  return readPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.designSystem) === true
 }
 
 /** The spec's plugin data marked as a DESIGN.md, or no longer one. */
 export function withDesignSystem(node: WithPluginData, on: boolean): SceneNode['pluginData'] {
   return on
-    ? withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.designSystem, true)
-    : withoutPluginData(node.pluginData, [OPEN_PENCIL_PLUGIN_DATA.designSystem])
+    ? withPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.designSystem, true)
+    : withoutPluginData(node.pluginData, [OPEN_CANVAS_PLUGIN_DATA.designSystem])
 }
 
 /** The block a spec's sublayer draws, or null for any other layer. */
 export function readSpecBlock(node: WithPluginData): SpecBlock | null {
-  return readPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.specBlock) ?? null
+  return readPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.specBlock) ?? null
 }
 
 /** The sublayer's plugin data with the block it draws set. */
 export function withSpecBlock(node: WithPluginData, block: SpecBlock): SceneNode['pluginData'] {
-  return withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.specBlock, block)
+  return withPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.specBlock, block)
 }
 
 /** A spec's sublayers with the blocks they draw, in order; a sublayer without one is left out. */

@@ -8,7 +8,7 @@ import type { ChatTransport, UIMessage, UIMessageChunk } from 'ai'
 import { isEmptyObject } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
+import type { ACPAgentDef } from '@opencanvas/core/constants'
 
 import { setAgentCommands } from '@/app/ai/agents/acp/commands'
 import {

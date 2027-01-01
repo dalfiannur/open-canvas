@@ -1,5 +1,5 @@
-import { componentNamesIn, SPEC_ELEMENT, type TreeNode } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { componentNamesIn, SPEC_ELEMENT, type TreeNode } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 /** The `<Instance>` elements each `<Spec>` in `tree` draws its instance blocks as. */
 async function specInstances(

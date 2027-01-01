@@ -30,8 +30,8 @@ export default {
 /** A sheet from each side, closed and open: a dialog that slides in from a side of the screen. */
 export const Variants = {
   parameters: (() => {
-    const { openpencil } = overlaySet('Dialog', { width: 520, height: 360 })
-    return { openpencil: { ...openpencil, variants: { side: 'Side', open: 'Open' } } }
+    const { opencanvas } = overlaySet('Dialog', { width: 520, height: 360 })
+    return { opencanvas: { ...opencanvas, variants: { side: 'Side', open: 'Open' } } }
   })(),
   render: (args: Args) => (
     <Overlay

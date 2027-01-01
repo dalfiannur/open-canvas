@@ -3,9 +3,9 @@ import { uniq } from 'es-toolkit'
 import * as v from 'valibot'
 import { toRaw } from 'vue'
 
-import { DEFAULT_SNAPPING_PREFERENCES, type SnappingPreferences } from '@open-pencil/core'
-import { COMMENT_SORTS, type CommentSort } from '@open-pencil/scene-graph/comments'
-import { TOOLBAR_ALIGNS, TOOLBAR_SIDES } from '@open-pencil/vue/primitives/Toolbar'
+import { DEFAULT_SNAPPING_PREFERENCES, type SnappingPreferences } from '@opencanvas/core'
+import { COMMENT_SORTS, type CommentSort } from '@opencanvas/scene-graph/comments'
+import { TOOLBAR_ALIGNS, TOOLBAR_SIDES } from '@opencanvas/vue/primitives/Toolbar'
 
 import { DEFAULT_AGENT_STEPS, resolveAgentStepLimit } from '@/app/ai/reply/step-limit'
 import { WEB_PAGE_SIZES, type WebPageSize } from '@/app/document/io/url/viewport'
@@ -114,16 +114,8 @@ export interface NotificationPreferences {
   agentFinished: boolean
   /** An AI reply ended with an error. */
   agentFailed: boolean
-  /** Someone names the person in a comment on a Cloud document. */
-  commentMention: boolean
-  /** Someone replies in a Cloud comment thread the person wrote in. */
-  commentReply: boolean
   /** An automatic save of an open document failed. */
   saveFailed: boolean
-  /** An open Cloud document was changed in two places and waits for a choice. */
-  cloudConflict: boolean
-  /** An open Cloud document became view only because its owner's storage is full. */
-  cloudStorageFull: boolean
 }
 
 /** How the person's Design instructions meet Open Canvas's: added after them, or in their place. */
@@ -259,17 +251,13 @@ export const DEFAULT_APP_PREFERENCES: Readonly<AppPreferences> = {
     agentNeedsInput: true,
     agentFinished: false,
     agentFailed: false,
-    commentMention: true,
-    commentReply: false,
-    saveFailed: true,
-    cloudConflict: true,
-    cloudStorageFull: true
+    saveFailed: true
   },
   updates: { checkOnStartup: true, channel: 'build' },
   prompts: { review: null, title: null, summary: null, design: { mode: 'add', text: '' } }
 }
 
-const STORAGE_KEY = 'open-pencil:preferences:v1'
+const STORAGE_KEY = 'opencanvas:preferences:v1'
 
 /** An object whose fields each fall back to their default, and that is all defaults when absent. */
 function section<TEntries extends v.ObjectEntries>(entries: TEntries) {
@@ -387,11 +375,7 @@ const appPreferencesSchema = section({
     agentNeedsInput: v.fallback(v.boolean(), defaults.notifications.agentNeedsInput),
     agentFinished: v.fallback(v.boolean(), defaults.notifications.agentFinished),
     agentFailed: v.fallback(v.boolean(), defaults.notifications.agentFailed),
-    commentMention: v.fallback(v.boolean(), defaults.notifications.commentMention),
-    commentReply: v.fallback(v.boolean(), defaults.notifications.commentReply),
-    saveFailed: v.fallback(v.boolean(), defaults.notifications.saveFailed),
-    cloudConflict: v.fallback(v.boolean(), defaults.notifications.cloudConflict),
-    cloudStorageFull: v.fallback(v.boolean(), defaults.notifications.cloudStorageFull)
+    saveFailed: v.fallback(v.boolean(), defaults.notifications.saveFailed)
   }),
   updates: section({
     checkOnStartup: v.fallback(v.boolean(), defaults.updates.checkOnStartup),

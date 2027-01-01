@@ -1,11 +1,11 @@
 import * as v from 'valibot'
 
-import { effectiveFigmaRawNodeFields } from '@open-pencil/fig'
-import { variableAlias } from '@open-pencil/fig/node-change'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { effectiveFigmaRawNodeFields } from '@opencanvas/fig'
+import { variableAlias } from '@opencanvas/fig/node-change'
+import { guidToString, stringToGuid } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { parseFigmaAt } from '#core/figma-api/validation'
 

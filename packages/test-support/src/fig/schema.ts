@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 /** The Kiwi codec validates a node change; a fixture only checks that the record is an object. */
 export const figNodeChangeFixtureSchema = v.custom<NodeChange>(

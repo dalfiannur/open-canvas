@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 
 import { pick } from 'es-toolkit/object'
 
-import { createEditor, isEmptyDocumentChange } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, isEmptyDocumentChange } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { captureDocumentChange } from '#core/editor/history/document-change'
 import { CROWDED_PAGE_LAYERS } from '#core/tools/create/render'

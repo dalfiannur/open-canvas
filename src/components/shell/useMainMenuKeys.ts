@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import type { Ref } from 'vue'
 
-import { useOpenOverlays } from '@open-pencil/vue/lifecycle/overlays'
+import { useOpenOverlays } from '@opencanvas/vue/lifecycle/overlays'
 
 import { createAltTap, mainMenuKey } from '@/app/shell/title-bar/keys'
 

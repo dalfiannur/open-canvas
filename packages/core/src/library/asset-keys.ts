@@ -3,8 +3,8 @@ import {
   type SceneGraph,
   type SceneNode,
   type VariableCollection
-} from '@open-pencil/scene-graph'
-import { collectionAssetKey, styleAssetKey } from '@open-pencil/scene-graph/asset-keys'
+} from '@opencanvas/scene-graph'
+import { collectionAssetKey, styleAssetKey } from '@opencanvas/scene-graph/asset-keys'
 
 import { assertLibraryAssetKey, isValidLibraryAssetKey } from './identity'
 import type { LibraryAssetDescriptor, LibraryAssetType, LibraryComponentAssetType } from './types'

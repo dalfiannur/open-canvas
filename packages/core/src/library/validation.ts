@@ -1,4 +1,4 @@
-import type { SceneNode, VariableCollection } from '@open-pencil/scene-graph'
+import type { SceneNode, VariableCollection } from '@opencanvas/scene-graph'
 
 import { libraryRevisionId } from './revision'
 import { encodeStoredLibraryRevision } from './serialization'

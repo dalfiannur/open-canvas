@@ -1,9 +1,9 @@
 import { XMLSerializer, type Element, type Node } from '@xmldom/xmldom'
 import { pick } from 'es-toolkit'
 
-import type { DesignElement, DesignNode } from '@open-pencil/dom-css'
-import type { HTMLEngine } from '@open-pencil/html-engine'
-import { computeStylesSync } from '@open-pencil/html-engine/styles'
+import type { DesignElement, DesignNode } from '@opencanvas/dom-css'
+import type { HTMLEngine } from '@opencanvas/html-engine'
+import { computeStylesSync } from '@opencanvas/html-engine/styles'
 
 import { inlineStyles, isElement } from '#core/icons/svg/presentation'
 import { parseSVGDocument } from '#core/io/formats/svg/document'

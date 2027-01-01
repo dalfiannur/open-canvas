@@ -5,7 +5,7 @@ import {
   type ACPAgentDef,
   type ACPAgentID,
   providerKind
-} from '@open-pencil/core/constants'
+} from '@opencanvas/core/constants'
 
 import { readPiAccount } from '@/app/ai/agents/pi/settings'
 

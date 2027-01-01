@@ -1,4 +1,4 @@
-import { readSpecMarkdown } from '@open-pencil/core/specs'
+import { readSpecMarkdown } from '@opencanvas/core/specs'
 
 import { appendPlanContext } from '@/app/ai/chat/context'
 import { referenceLink } from '@/app/ai/chat/references/link'

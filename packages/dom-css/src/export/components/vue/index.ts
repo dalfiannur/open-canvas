@@ -7,8 +7,8 @@ import { compact, partition } from 'es-toolkit/array'
 import { omit } from 'es-toolkit/object'
 import { camelCase, kebabCase, upperFirst } from 'es-toolkit/string'
 
-import { es, vue } from '@open-pencil/emit'
-import type { ShaderComponent } from '@open-pencil/scene-graph/shaders'
+import { es, vue } from '@opencanvas/emit'
+import type { ShaderComponent } from '@opencanvas/scene-graph/shaders'
 
 import { progressWidth } from '../fields'
 import { isAccordionHeader, needsOwnHeader } from '../groups'

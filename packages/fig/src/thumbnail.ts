@@ -1,6 +1,6 @@
 import { inflateSync } from 'fflate'
 
-import { imageHeader } from '@open-pencil/scene-graph/images'
+import { imageHeader } from '@opencanvas/scene-graph/images'
 
 import {
   LOCAL_HEADER_BYTES,

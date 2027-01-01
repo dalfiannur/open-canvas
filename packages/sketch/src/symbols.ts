@@ -1,13 +1,13 @@
 import { isEqual, sortBy } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   createInstance,
   INSTANCE_OVERRIDE_FIELDS,
   recordInstanceOverride,
   findCopy,
   swapInstanceComponent
-} from '@open-pencil/scene-graph/instances'
+} from '@opencanvas/scene-graph/instances'
 
 import { styleLinks } from './assets'
 import { addSource, count, mask, placement, styled, type Build } from './fields'

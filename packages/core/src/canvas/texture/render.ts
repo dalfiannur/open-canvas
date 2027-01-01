@@ -1,8 +1,8 @@
-import type { Canvas, ImageFilter, Shader } from '@open-pencil/canvaskit'
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
-import { linearSRGBMatrix } from '@open-pencil/scene-graph/color'
-import { UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
+import type { Canvas, ImageFilter, Shader } from '@opencanvas/canvaskit'
+import type { Effect, SceneNode } from '@opencanvas/scene-graph'
+import { linearSRGBMatrix } from '@opencanvas/scene-graph/color'
+import { UNSET_TEXTURE } from '@opencanvas/scene-graph/constants'
+import { isLayerContainer } from '@opencanvas/scene-graph/node-defaults'
 
 import { resetEffectLayerPaint } from '#core/canvas/renderer/paints'
 import { compiledProgram } from '#core/canvas/renderer/shaders'

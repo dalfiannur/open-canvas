@@ -6,8 +6,8 @@ import {
   motionOutline,
   motionTimeline,
   type MotionOutlineLayer
-} from '@open-pencil/scene-graph/motion'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+} from '@opencanvas/scene-graph/motion'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { timelineFrameOf, timelineUI, type TimelinePick } from '@/app/editor/motion/timeline'

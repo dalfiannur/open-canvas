@@ -1,4 +1,4 @@
-import type { PathBuilder } from '@open-pencil/canvaskit'
+import type { PathBuilder } from '@opencanvas/canvaskit'
 
 import type { OutlineCommand } from '#core/text/font/glyphs'
 

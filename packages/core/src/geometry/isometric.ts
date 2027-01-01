@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { layerRotates } from '@open-pencil/scene-graph/generated'
-import { slotScope } from '@open-pencil/scene-graph/slots'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { layerRotates } from '@opencanvas/scene-graph/generated'
+import { slotScope } from '@opencanvas/scene-graph/slots'
 
 export type IsometricFace = 'top' | 'left' | 'right'
 

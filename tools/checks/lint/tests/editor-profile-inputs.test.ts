@@ -4,12 +4,12 @@ import dedent from 'dedent'
 
 import { lint, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/editor/no-profile-inputs'
+const rule = '@opencanvas/editor/no-profile-inputs'
 const rules = { [rule]: 'error' }
 const check = "export const previewing = editor.state.canvasView.id === 'play'"
 const path = 'packages/vue/src/canvas/useCanvasInput.ts'
 
-describe('@open-pencil/editor/no-profile-inputs', () => {
+describe('@opencanvas/editor/no-profile-inputs', () => {
   test.each([
     'packages/vue/src/canvas/useCanvasInput.ts',
     'packages/core/src/canvas/renderer/pipeline.ts',

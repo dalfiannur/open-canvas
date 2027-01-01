@@ -1,6 +1,6 @@
 //! The window's keys, as Figma's.
 
-use open_pencil_native_model::{history::History, turn::Turn};
+use opencanvas_native_model::{history::History, turn::Turn};
 use rune::{Key, KeyEvent, Tx};
 
 use super::{Editor, ZOOM_STEP, create};

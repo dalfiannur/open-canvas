@@ -9,14 +9,14 @@ import {
   resolveToTree,
   sceneNodeAttributes,
   type JSXAttributeSource
-} from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { TRANSFORM_FIELDS } from '@open-pencil/scene-graph/fields'
-import { fitEnclosingGroups } from '@open-pencil/scene-graph/group-bounds'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { slotScope } from '@open-pencil/scene-graph/slots'
-import { appendAll, insertAll } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@opencanvas/design-jsx'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { TRANSFORM_FIELDS } from '@opencanvas/scene-graph/fields'
+import { fitEnclosingGroups } from '@opencanvas/scene-graph/group-bounds'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { slotScope } from '@opencanvas/scene-graph/slots'
+import { appendAll, insertAll } from '@opencanvas/std/arrays'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import type { FigmaAPI } from '#core/figma-api'

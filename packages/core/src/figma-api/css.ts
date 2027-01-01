@@ -1,4 +1,4 @@
-import { sceneNodeToDesignDocument } from '@open-pencil/dom-css/export'
+import { sceneNodeToDesignDocument } from '@opencanvas/dom-css/export'
 
 import { raw, type NodeProxyInternals, type ProxyThis } from '#core/figma-api/accessors/utils'
 import { graphOf } from '#core/figma-api/graph'

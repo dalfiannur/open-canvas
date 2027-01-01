@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { campaignSchema, type Campaign } from '@open-pencil/feedback/contract'
+import { campaignSchema, type Campaign } from '@opencanvas/feedback/contract'
 
 import {
   campaignActionURL,
@@ -16,10 +16,10 @@ const INSTALLED = Date.UTC(2026, 10, 1)
 
 function campaign(fields: Partial<v.InferInput<typeof campaignSchema>> = {}): Campaign {
   return v.parse(campaignSchema, {
-    id: 'try-cloud',
-    kind: 'cloud',
+    id: 'donate',
+    kind: 'donation',
     placement: 'prompt',
-    content: { en: { title: 'Try Cloud', body: 'Sync your designs.' } },
+    content: { en: { title: 'Donate', body: 'Keep it free.' } },
     timing: { repeatAfterDays: 30, afterActionDays: null },
     ...fields
   })
@@ -30,7 +30,6 @@ function context(fields: Partial<CampaignContext> = {}): CampaignContext {
     now: INSTALLED + 10 * DAY,
     installedAt: INSTALLED,
     build: { version: '0.17.0', platform: 'macos', app: 'desktop' },
-    cloud: 'signed-out',
     records: {},
     lastPromptAt: null,
     promptedThisLaunch: false,
@@ -56,7 +55,7 @@ describe('campaign schedule', () => {
   test('comes back after Not now only when it repeats, and never after its action unless asked', () => {
     const offer = campaign()
     const now = INSTALLED + 40 * DAY
-    const dismissed = { 'try-cloud': { dismissedAt: now - 10 * DAY } }
+    const dismissed = { donate: { dismissedAt: now - 10 * DAY } }
     expect(dueCampaign([offer], 'prompt', context({ now, records: dismissed }))).toBeNull()
     expect(
       dueCampaign([offer], 'prompt', context({ now: now + 20 * DAY, records: dismissed }))
@@ -65,7 +64,7 @@ describe('campaign schedule', () => {
     expect(
       dueCampaign([once], 'prompt', context({ now: now + 400 * DAY, records: dismissed }))
     ).toBeNull()
-    const acted = { 'try-cloud': { actedAt: now } }
+    const acted = { donate: { actedAt: now } }
     expect(
       dueCampaign([offer], 'prompt', context({ now: now + 400 * DAY, records: acted }))
     ).toBeNull()
@@ -73,10 +72,9 @@ describe('campaign schedule', () => {
 
   test('keeps to its audience', () => {
     const offer = campaign({
-      audience: { apps: ['desktop'], minVersion: '0.17.0', cloud: 'signed-out' }
+      audience: { apps: ['desktop'], minVersion: '0.17.0' }
     })
     expect(dueCampaign([offer], 'prompt', context())).toBe(offer)
-    expect(dueCampaign([offer], 'prompt', context({ cloud: 'signed-in' }))).toBeNull()
     const web = context({ build: { version: '0.17.0', platform: 'macos', app: 'web' } })
     expect(dueCampaign([offer], 'prompt', web)).toBeNull()
     const older = context({ build: { version: '0.16.9', platform: 'macos', app: 'desktop' } })
@@ -117,8 +115,8 @@ describe('campaign schedule', () => {
   test('speaks the install language, or English', () => {
     const offer = campaign({
       content: {
-        en: { title: 'Try Cloud', body: 'Sync.' },
-        de: { title: 'Cloud testen', body: 'Synchronisieren.' }
+        en: { title: 'Donate', body: 'Keep it free.' },
+        de: { title: 'Spenden', body: 'Bleibt frei.' }
       }
     })
     const { en, de } = offer.content
@@ -131,9 +129,9 @@ describe('campaign schedule', () => {
     const offer = campaign({
       content: {
         en: {
-          title: 'Try Cloud',
-          body: 'Sync.',
-          action: { label: 'Try', url: 'https://openpencil.dev/pricing?plan=pro' }
+          title: 'Donate',
+          body: 'Keep it free.',
+          action: { label: 'Give', url: 'https://openpencil.dev/donate?plan=pro' }
         }
       }
     })
@@ -142,6 +140,6 @@ describe('campaign schedule', () => {
     const url = new URL(campaignActionURL(offer, en) ?? '')
     expect(url.searchParams.get('from')).toBe(offer.id)
     expect(url.searchParams.get('plan')).toBe('pro')
-    expect(campaignActionURL(campaign(), { title: 'Try Cloud', body: 'Sync.' })).toBeNull()
+    expect(campaignActionURL(campaign(), { title: 'Donate', body: 'Keep it free.' })).toBeNull()
   })
 })

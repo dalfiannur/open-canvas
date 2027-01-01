@@ -1,13 +1,13 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { KeyframeTrack, MotionTimeline } from '@open-pencil/scene-graph/motion'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { KeyframeTrack, MotionTimeline } from '@opencanvas/scene-graph/motion'
 import {
   animationSlide,
   layerAnimationTracks,
   timedBuild,
   type TimedLayer,
   type TimedStep
-} from '@open-pencil/scene-graph/slides'
-import { resolveMotion } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { resolveMotion } from '@opencanvas/scene-graph/variables'
 
 import { inlineScript, playBuilds } from '../scripts'
 

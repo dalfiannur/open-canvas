@@ -4,15 +4,15 @@ import {
   exportBounds,
   renderNodesToPixels,
   withHeadlessExport
-} from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type StrokeCap, type VectorNetwork } from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
+} from '@opencanvas/core/io/formats/raster'
+import { SceneGraph, type StrokeCap, type VectorNetwork } from '@opencanvas/scene-graph'
+import { computeAccurateBounds } from '@opencanvas/scene-graph/geometry'
 import {
   splitTriangle,
   straightSegment,
   teardrop,
   triangleAroundASplitEdge
-} from '@open-pencil/test-support/junction-networks'
+} from '@opencanvas/test-support/junction-networks'
 
 interface Extent {
   minX: number

@@ -6,11 +6,11 @@ import { join } from 'node:path'
 import { requireBuiltWorkspacePackages } from '#cli-tests/helpers/paths'
 import { parseMarkdown } from 'comark'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { createSpecNode, renderSpecMarkdown } from '@open-pencil/core/specs'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { createSpecNode, renderSpecMarkdown } from '@opencanvas/core/specs'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
-import { openPencil } from '#cli/comark/index'
+import { openCanvas } from '#cli/comark/index'
 requireBuiltWorkspacePackages()
 
 setDefaultTimeout(60_000)
@@ -54,7 +54,7 @@ test('Markdown draws what it names from a document: tokens, tables, instances, a
   ].join('\n')
   const path = await documentFile()
   const tree = await parseMarkdown(markdown, {
-    plugins: openPencil({ documents: { design: { path, url: '/designs/design.fig' } } })
+    plugins: openCanvas({ documents: { design: { path, url: '/designs/design.fig' } } })
   })
   const nodes = JSON.stringify(tree.nodes)
   expect(nodes).not.toMatch(/\["(token|tokens|instance|spec|canvas)"/)
@@ -65,22 +65,22 @@ test('Markdown draws what it names from a document: tokens, tables, instances, a
   expect(nodes).toContain('"data-spec":"Notes"')
   expect(nodes).toContain('Release notes')
   expect(nodes).toContain(
-    '["open-pencil-canvas",{"class":"op-spec-canvas","src":"/designs/design.fig","node":"Badge","style":"height:240px"}]'
+    '["opencanvas-canvas",{"class":"op-spec-canvas","src":"/designs/design.fig","node":"Badge","style":"height:240px"}]'
   )
 })
 
 test('a document the Markdown names but the options do not is an error', async () => {
   const parsing = parseMarkdown(':token{doc="other" name="x"}\n', {
-    plugins: openPencil({ documents: {} })
+    plugins: openCanvas({ documents: {} })
   })
   expect(parsing).rejects.toThrow('No document is named "other"')
 })
 
 test('a ::canvas with no layer or a height that is not a number frames the page at the default height', async () => {
   const tree = await parseMarkdown('::canvas{doc="design" height="tall"}\n::\n', {
-    plugins: openPencil({ documents: { design: { path: 'design.fig', url: '/design.fig' } } })
+    plugins: openCanvas({ documents: { design: { path: 'design.fig', url: '/design.fig' } } })
   })
   expect(tree.nodes).toEqual([
-    ['open-pencil-canvas', { class: 'op-spec-canvas', src: '/design.fig', style: 'height:400px' }]
+    ['opencanvas-canvas', { class: 'op-spec-canvas', src: '/design.fig', style: 'height:400px' }]
   ])
 })

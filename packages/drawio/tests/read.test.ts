@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test'
 import { deflateSync } from 'fflate'
 import { fromUint8Array } from 'js-base64'
 
-import { loadDrawIO, MAX_INFLATED_BYTES } from '@open-pencil/drawio'
+import { loadDrawIO, MAX_INFLATED_BYTES } from '@opencanvas/drawio'
 
 const drawio = await loadDrawIO()
 

@@ -6,7 +6,7 @@ export function shaderEffectsDriver(page: () => Page) {
     /** Has every frame the editor draws come out solid `color`, a CSS colour. */
     drawSolidFrames(color: string) {
       return page().evaluate((fill) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.setShaderRasterizer({
           render: async (_preset, size) => {
@@ -24,7 +24,7 @@ export function shaderEffectsDriver(page: () => Page) {
     /** Waits until the editor has drawn every frame it has to. */
     settle() {
       return page().evaluate(async () => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         await store.settleShaderFrames()
       })

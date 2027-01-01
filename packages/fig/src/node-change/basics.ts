@@ -1,6 +1,6 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix } from '@open-pencil/scene-graph/coordinate'
-import type { Matrix } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getNodeLocalMatrix } from '@opencanvas/scene-graph/coordinate'
+import type { Matrix } from '@opencanvas/scene-graph/primitives'
 
 /** The record types Figma names otherwise than the Scene Graph, or keeps as a plain frame. */
 const FIGMA_TYPES: Readonly<Partial<Record<SceneNode['type'], string>>> = {

@@ -2,7 +2,7 @@ import { computed, ref } from 'vue'
 import IconSearch from '~icons/lucide/search'
 import IconX from '~icons/lucide/x'
 
-import { inputTheme } from '@open-pencil/theme'
+import { inputTheme } from '@opencanvas/theme'
 
 import preview from '#storybook/preview'
 
@@ -64,7 +64,7 @@ export const Default = meta.story()
 /**
  * One field in each size, empty and filled, as Open Canvas's own UI kit draws it: a set with every
  * interaction state that behaves as a text field, its text one Value property drawn as the
- * placeholder while empty (`parameters.openpencil`).
+ * placeholder while empty (`parameters.opencanvas`).
  */
 export const Variants = meta
   .type<{
@@ -74,7 +74,7 @@ export const Variants = meta
     args: { size: 'sm', filled: true, disabled: false },
     argTypes: { size: { control: 'select', options: Object.keys(inputTheme.variants.size) } },
     parameters: {
-      openpencil: {
+      opencanvas: {
         variants: { size: 'Size', filled: 'Filled' },
         states: true,
         behaviour: {

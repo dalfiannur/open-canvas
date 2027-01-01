@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import type { Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import { SIDE_STROKE_TYPES } from '@open-pencil/scene-graph/node-defaults'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useColorBindingProvider } from '@open-pencil/vue/controls/binding-provider'
-import { applySolidStrokeColor, applyStrokePaint } from '@open-pencil/vue/controls/color-model'
-import { MIXED, useNodeProps } from '@open-pencil/vue/controls/node-props'
-import { useOkHCL } from '@open-pencil/vue/controls/okhcl'
-import { useStrokeControls } from '@open-pencil/vue/controls/stroke'
+import type { Fill, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { colorToHexRaw } from '@opencanvas/scene-graph/color'
+import { SIDE_STROKE_TYPES } from '@opencanvas/scene-graph/node-defaults'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { useColorBindingProvider } from '@opencanvas/vue/controls/binding-provider'
+import { applySolidStrokeColor, applyStrokePaint } from '@opencanvas/vue/controls/color-model'
+import { MIXED, useNodeProps } from '@opencanvas/vue/controls/node-props'
+import { useOkHCL } from '@opencanvas/vue/controls/okhcl'
+import { useStrokeControls } from '@opencanvas/vue/controls/stroke'
 import {
   BindableValueRoot,
   type BindableValueActions
-} from '@open-pencil/vue/primitives/BindableValue'
+} from '@opencanvas/vue/primitives/BindableValue'
 
 import FillPicker from '@/components/fill-picker/FillPicker.vue'
 import NumberField from '@/components/inputs/NumberField.vue'
@@ -44,7 +44,7 @@ const {
   update: updateStyle
 } = useSharedStylePicker('stroke')
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import StrokeSettingsPopover from './StrokeSettingsPopover.vue'
 

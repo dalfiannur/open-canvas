@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   createSlide,
   createSlideGrid,
@@ -7,7 +7,7 @@ import {
   renumberSlides,
   slideSettings,
   type SlidePlacement
-} from '@open-pencil/scene-graph/slides'
+} from '@opencanvas/scene-graph/slides'
 
 import { isEmptyDocumentChange, type DocumentChange } from '#core/editor/history/document-change'
 import { recordEdit } from '#core/editor/history/edit'

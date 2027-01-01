@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import type { AppliedAnimationStyle } from '@figma/plugin-typings/plugin-api-standalone'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'

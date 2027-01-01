@@ -1,5 +1,5 @@
-import { SceneGraph, type Fill, type SceneNode, type Stroke } from '@open-pencil/scene-graph'
-import { hitsShape } from '@open-pencil/scene-graph/outline'
+import { SceneGraph, type Fill, type SceneNode, type Stroke } from '@opencanvas/scene-graph'
+import { hitsShape } from '@opencanvas/scene-graph/outline'
 
 // Measured in Figma 126.6.12 with real clicks (scratch/pr-oracle/stroke-hit*.ts): a click selects a
 // shape inside the area a showing fill covers or on the band a showing stroke draws, either grown

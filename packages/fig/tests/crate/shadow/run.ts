@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { groupBy } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import type { ShadowResult } from './preload'
 

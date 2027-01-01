@@ -5,23 +5,23 @@ import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 import IconGrid from '~icons/lucide/grid-3x3'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
 import {
   defaultMeshGradient,
   type MeshGradient,
   type MeshPaint
-} from '@open-pencil/scene-graph/mesh'
-import type { ShaderPaint, ShaderPreset } from '@open-pencil/scene-graph/shaders'
-import { applySolidFillColor, type OkHCLControls } from '@open-pencil/vue/controls/color-model'
-import { DEFAULT_SHADER_PRESET } from '@open-pencil/vue/controls/shader'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+} from '@opencanvas/scene-graph/mesh'
+import type { ShaderPaint, ShaderPreset } from '@opencanvas/scene-graph/shaders'
+import { applySolidFillColor, type OkHCLControls } from '@opencanvas/vue/controls/color-model'
+import { DEFAULT_SHADER_PRESET } from '@opencanvas/vue/controls/shader'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 import {
   pickerOutsideHandlers,
   usePickerGesture,
   type PickerKeepOpen
-} from '@open-pencil/vue/primitives/ColorPicker'
-import { FillRoot } from '@open-pencil/vue/primitives/Fill'
+} from '@opencanvas/vue/primitives/ColorPicker'
+import { FillRoot } from '@opencanvas/vue/primitives/Fill'
 
 import ColorPickerPanel from '@/components/color-picker-panel/ColorPickerPanel.vue'
 import { useEyedropperKeepOpen } from '@/components/color-picker-panel/eyedropper'

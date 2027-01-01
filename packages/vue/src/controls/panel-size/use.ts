@@ -1,9 +1,9 @@
 import { tryOnScopeDispose } from '@vueuse/core'
 
-import { getNodeEditCapability, type Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { layerResizes } from '@open-pencil/scene-graph/generated'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { getNodeEditCapability, type Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { layerResizes } from '@opencanvas/scene-graph/generated'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import {
   applyResizedRect,

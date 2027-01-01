@@ -1,7 +1,7 @@
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { createMemoryRooms } from '@opencanvas/test-support/collab/memory-transport'
 
 import { openRoomSession, type RoomSession } from '@/app/collab/session'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'

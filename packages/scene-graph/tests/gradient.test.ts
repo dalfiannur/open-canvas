@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { GradientTransform } from '@open-pencil/scene-graph'
+import type { GradientTransform } from '@opencanvas/scene-graph'
 import {
   DEFAULT_GRADIENT_TRANSFORM,
   IDENTITY_GRADIENT_TRANSFORM,
@@ -9,7 +9,7 @@ import {
   gradientPoint,
   invertGradientTransform,
   linearGradientTransform
-} from '@open-pencil/scene-graph/gradient'
+} from '@opencanvas/scene-graph/gradient'
 
 function values(t: GradientTransform) {
   return [t.m00, t.m01, t.m02, t.m10, t.m11, t.m12].map((v) => +v.toFixed(6) + 0)

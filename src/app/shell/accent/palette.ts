@@ -1,17 +1,17 @@
 import { maxBy } from 'es-toolkit'
 
-import type { SelectionTheme } from '@open-pencil/core/canvas'
-import { SELECTION_COLOR } from '@open-pencil/core/constants'
+import type { SelectionTheme } from '@opencanvas/core/canvas'
+import { SELECTION_COLOR } from '@opencanvas/core/constants'
 import {
   colorToHex,
   contrastRatio,
   okhclToRGBA,
   parseColor,
   rgbaToOkHCL
-} from '@open-pencil/scene-graph/color'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/color'
+import { WHITE } from '@opencanvas/scene-graph/constants'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { minOf } from '@opencanvas/std/arrays'
 
 import type { AccentPreference, AccentPreset } from './schema'
 

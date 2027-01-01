@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Creare una scheda adattiva
-description: "Un primo progetto in OpenPencil, passo dopo passo: una scheda prodotto il cui testo va a capo e la cui altezza segue il contenuto a qualsiasi larghezza."
+description: "Un primo progetto in Open Canvas, passo dopo passo: una scheda prodotto il cui testo va a capo e la cui altezza segue il contenuto a qualsiasi larghezza."
 ---
 
 # Creare una scheda adattiva

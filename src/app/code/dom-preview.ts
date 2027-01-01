@@ -1,7 +1,7 @@
-import type { EditorUndoEntry } from '@open-pencil/core'
-import type { ComponentStyling } from '@open-pencil/dom-css/export'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { EditorUndoEntry } from '@opencanvas/core'
+import type { ComponentStyling } from '@opencanvas/dom-css/export'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { loadHTMLImporter } from '@/app/document/io/importer'
 import type { EditorStore } from '@/app/editor/active-store'

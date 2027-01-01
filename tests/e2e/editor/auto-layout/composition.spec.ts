@@ -11,7 +11,7 @@ for (const theme of ['light', 'dark'] as const) {
     const themeModule = await pageModule<typeof ThemeModule>(page, '/src/app/shell/theme.ts')
     const id = await themeModule.evaluate(async (module, colorMode) => {
       module.useAppTheme().setTheme(colorMode)
-      const editor = window.openPencil?.getStore?.()
+      const editor = window.openCanvas?.getStore?.()
       if (!editor) throw new Error('Editor unavailable')
       const id = editor.createShape('FRAME', 100, 100, 320, 240)
       editor.updateNode(id, {
@@ -28,7 +28,7 @@ for (const theme of ['light', 'dark'] as const) {
     const section = page.getByRole('region', { name: 'Auto layout', exact: true })
     await page.evaluate(
       (id) =>
-        window.openPencil?.getStore?.().updateNode(id, {
+        window.openCanvas?.getStore?.().updateNode(id, {
           primaryAxisAlign: 'SPACE_BETWEEN',
           paddingTop: 12,
           paddingRight: 16,
@@ -39,7 +39,7 @@ for (const theme of ['light', 'dark'] as const) {
     )
     await page.evaluate(
       (id) =>
-        window.openPencil?.getStore?.().updateNode(id, {
+        window.openCanvas?.getStore?.().updateNode(id, {
           layoutMode: 'HORIZONTAL',
           layoutWrap: 'WRAP',
           primaryAxisAlign: 'MIN',

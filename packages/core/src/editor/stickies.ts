@@ -1,9 +1,9 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   figJamTextSizeFields,
   figJamTypeface,
   type FigJamTextSize
-} from '@open-pencil/scene-graph/figjam'
+} from '@opencanvas/scene-graph/figjam'
 import {
   createSticky,
   DEFAULT_STICKY_COLOR,
@@ -11,9 +11,9 @@ import {
   stickyWidth,
   STICKY_SIZE,
   stickySublayers
-} from '@open-pencil/scene-graph/generated'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
-import { rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
+} from '@opencanvas/scene-graph/generated'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
+import { rescaleNodeTree } from '@opencanvas/scene-graph/scaling'
 
 import { recordSubtreeEdit } from '#core/editor/components/slots/history'
 import type { EditorContext } from '#core/editor/types'

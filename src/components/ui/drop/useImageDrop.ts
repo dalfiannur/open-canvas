@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 import { shallowRef, toValue, type MaybeRefOrGetter, type Ref } from 'vue'
 
-import { useActiveWindow } from '@open-pencil/vue/lifecycle/active-window'
+import { useActiveWindow } from '@opencanvas/vue/lifecycle/active-window'
 
 /**
  * Takes images dropped anywhere on `target`, keeping the files `accepts` takes. A drag carrying no

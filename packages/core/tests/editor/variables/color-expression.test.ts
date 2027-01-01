@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { layerDependencies } from '@open-pencil/scene-graph/transfer'
+import { createEditor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { layerDependencies } from '@opencanvas/scene-graph/transfer'
 
 import { drawnColor } from '#core/canvas/renderer/colors'
 import {

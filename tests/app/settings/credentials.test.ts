@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { toRaw } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { AIModelSettings } from '@/app/ai/models'
 import { aiModelSettings } from '@/app/ai/models/store'

@@ -1,15 +1,15 @@
 import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { decompressFigKiwiDataAsync } from '@open-pencil/kiwi/fig/container'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { JSONObject } from '@open-pencil/std/json'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { parseFixture } from '@open-pencil/test-support/fig/fixtures'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
-import { runsHeavyTests } from '@open-pencil/test-support/heavy'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { decompressFigKiwiDataAsync } from '@opencanvas/kiwi/fig/container'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { JSONObject } from '@opencanvas/std/json'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { parseFixture } from '@opencanvas/test-support/fig/fixtures'
+import { registerTestFont } from '@opencanvas/test-support/fonts/bundled'
+import { runsHeavyTests } from '@opencanvas/test-support/heavy'
 setDefaultTimeout(60_000)
 
 describe('text node export', () => {
@@ -136,8 +136,8 @@ describe('text node export', () => {
 
     const { unzipSync, inflateSync } = await import('fflate')
     const { decodeBinarySchema, compileSchema, ByteBuffer } =
-      await import('@open-pencil/kiwi/schema-runtime')
-    const { parseFigKiwiChunks } = await import('@open-pencil/kiwi/fig/container')
+      await import('@opencanvas/kiwi/schema-runtime')
+    const { parseFigKiwiChunks } = await import('@opencanvas/kiwi/fig/container')
 
     const graph = new SceneGraph()
     const page = graph.getPages()[0]
@@ -204,8 +204,8 @@ describe('text node export', () => {
 
     const { unzipSync, inflateSync } = await import('fflate')
     const { decodeBinarySchema, compileSchema, ByteBuffer } =
-      await import('@open-pencil/kiwi/schema-runtime')
-    const { parseFigKiwiChunks } = await import('@open-pencil/kiwi/fig/container')
+      await import('@opencanvas/kiwi/schema-runtime')
+    const { parseFigKiwiChunks } = await import('@opencanvas/kiwi/fig/container')
 
     const graph = new SceneGraph()
     const page = graph.getPages()[0]
@@ -250,8 +250,8 @@ describe('text node export', () => {
 
     const { unzipSync, inflateSync } = await import('fflate')
     const { decodeBinarySchema, compileSchema, ByteBuffer } =
-      await import('@open-pencil/kiwi/schema-runtime')
-    const { parseFigKiwiChunks } = await import('@open-pencil/kiwi/fig/container')
+      await import('@opencanvas/kiwi/schema-runtime')
+    const { parseFigKiwiChunks } = await import('@opencanvas/kiwi/fig/container')
 
     const graph = new SceneGraph()
     const page = graph.getPages()[0]
@@ -327,8 +327,8 @@ describe('text node export', () => {
 
     const { unzipSync, inflateSync } = await import('fflate')
     const { decodeBinarySchema, compileSchema, ByteBuffer } =
-      await import('@open-pencil/kiwi/schema-runtime')
-    const { parseFigKiwiChunks } = await import('@open-pencil/kiwi/fig/container')
+      await import('@opencanvas/kiwi/schema-runtime')
+    const { parseFigKiwiChunks } = await import('@opencanvas/kiwi/fig/container')
 
     const graph = new SceneGraph()
     const page = graph.getPages()[0]

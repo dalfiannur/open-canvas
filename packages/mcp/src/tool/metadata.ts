@@ -1,8 +1,8 @@
 import type { ToolAnnotations } from '@modelcontextprotocol/server'
 import * as v from 'valibot'
 
-import type { ToolCapability } from '@open-pencil/core/tools'
-import { DOCUMENT_KINDS } from '@open-pencil/scene-graph'
+import type { ToolCapability } from '@opencanvas/core/tools'
+import { DOCUMENT_KINDS } from '@opencanvas/scene-graph'
 
 import type { MCPToolScope } from '#mcp/tool/scope'
 

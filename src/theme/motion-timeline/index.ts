@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /**
  * The Motion timeline under the canvas: a toolbar beside the ruler, then a row per animated layer,

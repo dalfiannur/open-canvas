@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { formatBytes, formatCompact, formatCountry, formatDay } from '@/app/metrics/format'
+import { formatCompact, formatCountry, formatDay } from '@/app/metrics/format'
 import { presetRange } from '@/app/metrics/range'
 
 describe('metrics labels', () => {
@@ -20,14 +20,6 @@ describe('metrics labels', () => {
     expect(formatCompact(950)).toBe('950')
     expect(formatCompact(1500)).toBe('1.5K')
     expect(formatCompact(10_000)).toBe('10K')
-  })
-
-  test('sizes storage in decimal units', () => {
-    expect(formatBytes(0)).toBe('0 B')
-    expect(formatBytes(999)).toBe('999 B')
-    expect(formatBytes(1500)).toBe('1.5 kB')
-    expect(formatBytes(1_843_000_000)).toBe('1.8 GB')
-    expect(formatBytes(2_500_000_000_000)).toBe('2.5 TB')
   })
 })
 

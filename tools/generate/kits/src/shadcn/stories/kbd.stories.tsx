@@ -7,6 +7,6 @@ export default { title: 'shadcn/Kbd' }
 
 /** Kbd, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => <Kbd>⌘K</Kbd>
 }

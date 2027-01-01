@@ -149,8 +149,8 @@ function validateRedirects(docsRoot: string, redirectsPath: string): string[] {
     if (!REDIRECT_STATUSES.has(status)) {
       errors.push(`Redirect '${redirect.from}' has unsupported status '${status}'.`)
     }
-    // A page that moved to another site, such as Cloud's pricing to its billing service, goes
-    // there by its HTTPS address; there is no page here to check it against.
+    // A page that moved to another site goes there by its HTTPS address; there is no page here
+    // to check it against.
     const elsewhere = URL.canParse(redirect.to) && new URL(redirect.to).protocol === 'https:'
     if (!redirect.from.startsWith('/') || (!redirect.to.startsWith('/') && !elsewhere)) {
       errors.push(`Redirect '${redirect.from}' must use root-relative paths.`)

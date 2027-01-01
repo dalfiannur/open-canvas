@@ -1,6 +1,6 @@
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { installBooleanMeasurer } from '@open-pencil/scene-graph/group-bounds'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { installBooleanMeasurer } from '@opencanvas/scene-graph/group-bounds'
 
 import { measureBooleanResult } from '#core/canvas/boolean'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

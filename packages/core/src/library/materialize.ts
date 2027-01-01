@@ -1,6 +1,6 @@
-import type { LibraryAssetSource, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { remapCopiedReferences } from '@open-pencil/scene-graph/transfer'
+import type { LibraryAssetSource, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { cloneNodeProps } from '@opencanvas/scene-graph/copy'
+import { remapCopiedReferences } from '@opencanvas/scene-graph/transfer'
 
 import { isLibraryComponentAsset } from './asset-keys'
 import { findLibraryDefinition } from './definitions'

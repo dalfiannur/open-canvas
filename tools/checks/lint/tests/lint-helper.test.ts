@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/runtime/no-module-mocking'
+const rule = '@opencanvas/runtime/no-module-mocking'
 const rules = { [rule]: 'error' }
 
 test('rejects parser failures instead of treating them as valid examples', async () => {
@@ -11,7 +11,7 @@ test('rejects parser failures instead of treating them as valid examples', async
 
 test('rejects invalid rule configuration', async () => {
   await expect(
-    lint('export const value = 1', { 'open-pencil/missing-rule': 'error' })
+    lint('export const value = 1', { 'opencanvas/missing-rule': 'error' })
   ).rejects.toThrow()
 })
 

@@ -1,6 +1,6 @@
 //! Layout guides added and set from the panel, hidden from the keys, and followed from a style.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     grids::{ADDED_GRID, GridAlign, GridPattern},
     styles::StyleKind,
 };

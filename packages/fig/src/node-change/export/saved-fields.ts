@@ -1,8 +1,8 @@
 import type { ComponentPropDef } from '#fig/instance-overrides/types'
 import { effectiveFigmaRawNodeFields, effectiveFigmaSourcePayload } from '#fig/source-metadata'
 
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { materializeFigmaPayload, WHOLE_FIGMA_PAYLOAD } from '../payload'
 import {

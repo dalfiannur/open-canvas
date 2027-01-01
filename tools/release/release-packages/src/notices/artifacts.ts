@@ -48,7 +48,7 @@ export const NOTICED_ARTIFACTS: readonly NoticedArtifact[] = [
     notices: 'wasm/THIRD-PARTY-NOTICES.md'
   },
   {
-    name: 'OpenPencil desktop app',
+    name: 'Open Canvas desktop app',
     manifest: 'desktop/Cargo.toml',
     deny: 'desktop/deny.toml',
     targets: desktopTargets,

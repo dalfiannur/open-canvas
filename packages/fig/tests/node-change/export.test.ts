@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { mapToFigmaType, sceneNodeToKiwi, FigBlobTable } from '#fig/node-change/index'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { fractionalPosition } from '@open-pencil/scene-graph/order-keys'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { fractionalPosition } from '@opencanvas/scene-graph/order-keys'
 
-describe('@open-pencil/fig SceneGraph export policy', () => {
+describe('@opencanvas/fig SceneGraph export policy', () => {
   test('maps node types deterministically', () => {
     expect(mapToFigmaType('COMPONENT')).toBe('SYMBOL')
   })

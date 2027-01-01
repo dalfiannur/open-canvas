@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 // Measured in FigJam: Wrap in new section leaves 48 units around the layers and numbers the section.
 describe('wrapping layers in a new section', () => {

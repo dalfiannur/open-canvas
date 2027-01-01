@@ -7,18 +7,18 @@ import {
   finishBehaviour,
   rekaRole,
   type RekaScope
-} from '@open-pencil/design-jsx'
-import type { DesignElement } from '@open-pencil/dom-css'
-import { COMPONENT_ATTRIBUTES, type LayerSources } from '@open-pencil/dom-css/scene-graph'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+} from '@opencanvas/design-jsx'
+import type { DesignElement } from '@opencanvas/dom-css'
+import { COMPONENT_ATTRIBUTES, type LayerSources } from '@opencanvas/dom-css/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourContract,
   behaviourOwner,
   behaviourSpecSchema,
   readListingPart,
   withListingPart
-} from '@open-pencil/scene-graph/behaviours'
-import { slotOwner } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/behaviours'
+import { slotOwner } from '@opencanvas/scene-graph/slots'
 
 /** `data-op-behaviour`: a behaviour spec without its kind, which the root's mark gives. */
 const markedSpecSchema = v.pipe(v.string(), v.parseJson(), v.omit(behaviourSpecSchema, ['kind']))

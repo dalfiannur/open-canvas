@@ -6,8 +6,8 @@ import { join } from 'node:path'
 
 import { WebSocket } from 'ws'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
+import { createDeferred } from '@opencanvas/std/async'
+import { DEADLINE_MS, withDeadline } from '@opencanvas/std/timing'
 
 import { startServer } from '#mcp/server'
 
@@ -16,7 +16,7 @@ const AUTH_TOKEN = 'test-auth-token'
 const SOCKET_PATH =
   process.platform === 'win32'
     ? null
-    : join(tmpdir(), `openpencil-test-disconnect-${process.pid}.sock`)
+    : join(tmpdir(), `opencanvas-test-disconnect-${process.pid}.sock`)
 
 test('an edit sent over /rpc is cancelled in the app when its client disconnects', async () => {
   const server = await startServer({

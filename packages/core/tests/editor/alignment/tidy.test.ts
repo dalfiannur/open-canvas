@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { packPositions, tidyPositions, type PlacedBox } from '#core/editor/alignment/tidy'
 

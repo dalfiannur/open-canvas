@@ -2,10 +2,10 @@ import { describe, expect, test, vi } from 'bun:test'
 
 import * as tauriFs from '@tauri-apps/plugin-fs'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import type { StorageAdapter } from '@/app/integrations/storage/types'
 import {
@@ -144,7 +144,7 @@ describe('a library a bucket document holds', () => {
       getDocumentRevision: async () => (stored.bytes ? '"etag-1"' : null),
       getDocument: async () => {
         if (!stored.bytes) throw new Error('Document not found')
-        return { bytes: stored.bytes, metadata: { name: 'Kit', updatedAt: '' } }
+        return stored.bytes
       }
     })
     const catalog = new LibraryDocumentCatalog(bucketLibraryDocument(adapter, 'kit-document'))

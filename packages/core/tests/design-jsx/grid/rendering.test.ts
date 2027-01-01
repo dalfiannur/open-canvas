@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderTree, renderJSX } from '@open-pencil/core/design-jsx'
-import { computeLayout, computeAllLayouts } from '@open-pencil/core/layout'
-import { Frame, Rectangle } from '@open-pencil/design-jsx'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+import { renderTree, renderJSX } from '@opencanvas/core/design-jsx'
+import { computeLayout, computeAllLayouts } from '@opencanvas/core/layout'
+import { Frame, Rectangle } from '@opencanvas/design-jsx'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 describe('grid layout rendering', () => {
   it('creates grid frame with template columns', async () => {
     const g = makeSceneGraph()

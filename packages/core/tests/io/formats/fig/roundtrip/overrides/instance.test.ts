@@ -1,13 +1,13 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { hasInstanceOverride, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { hasInstanceOverride, recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { registerTestFont } from '@opencanvas/test-support/fonts/bundled'
 
 beforeAll(async () => {
   await initCodec()

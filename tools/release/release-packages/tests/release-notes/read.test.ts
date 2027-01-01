@@ -31,7 +31,7 @@ const changelog = `# Changelog
 `
 
 async function changelogPath(contents = changelog) {
-  const directory = join(tmpdir(), `open-pencil-release-notes-${crypto.randomUUID()}`)
+  const directory = join(tmpdir(), `opencanvas-release-notes-${crypto.randomUUID()}`)
   await mkdir(directory, { recursive: true })
   const path = join(directory, 'CHANGELOG.md')
   await writeFile(path, contents)
@@ -59,7 +59,7 @@ describe('readReleaseNotes', () => {
 
 ### Changed
 
-- Paste no longer reads the \`<!--(openpencil)-->\` HTML format.
+- Paste no longer reads the \`<!--(opencanvas)-->\` HTML format.
 <!-- A note for maintainers. -->
 
 ## 1.9.0 — 2026-11-01
@@ -70,7 +70,7 @@ describe('readReleaseNotes', () => {
 `)
     expect(await readReleaseNotes(path, '2.0.0')).toBe(`### Changed
 
-- Paste no longer reads the \`<!--(openpencil)-->\` HTML format.
+- Paste no longer reads the \`<!--(opencanvas)-->\` HTML format.
 <!-- A note for maintainers. -->
 `)
   })

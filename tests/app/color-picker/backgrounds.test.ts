@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { convertColor } from '@open-pencil/scene-graph/color'
+import { convertColor } from '@opencanvas/scene-graph/color'
 
 import {
   saturationBrightnessPixels,

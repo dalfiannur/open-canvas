@@ -4,7 +4,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import * as v from 'valibot'
 import { computed, defineComponent, h, ref } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createChatQueue } from '@/app/ai/chat/queue'
 import { createChatSessionManager } from '@/app/ai/chat/session'

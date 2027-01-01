@@ -12,7 +12,7 @@ import { type CalendarDate, minDate, parseDate, toZoned } from '@internationaliz
 import { countBy, groupBy, maxBy, omit, partition, sumBy } from 'es-toolkit'
 import type { Kysely } from 'kysely'
 
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import { installs } from './installs'
 import { npmDownloads } from './npm'
@@ -208,7 +208,7 @@ async function site(
   range: MetricsQuery,
   days: string[]
 ) {
-  const [website, app, cloud] = env.SITE_HOSTS.split(',').map((host) => host.trim())
+  const [website, app] = env.SITE_HOSTS.split(',').map((host) => host.trim())
   const [visits, pages, countries] = await Promise.all([
     db
       .selectFrom('siteVisits')
@@ -241,8 +241,7 @@ async function site(
     visits: days.map((day) => ({
       day,
       site: visitsOn(day, website),
-      app: visitsOn(day, app),
-      cloud: visitsOn(day, cloud)
+      app: visitsOn(day, app)
     })),
     website: { pages: ranking(pages), countries: ranking(countries) }
   }
@@ -480,47 +479,6 @@ async function activity(db: Kysely<FeedbackDatabase>, range: MetricsQuery, days:
   }
 }
 
-/**
- * Cloud's counts for each finished day of the range, and its totals as of the last day in the
- * range that has them; `null` until the first snapshot recorded any.
- */
-async function cloudUsage(db: Kysely<FeedbackDatabase>, range: MetricsQuery, days: string[]) {
-  const [rows, recorded] = await Promise.all([
-    db
-      .selectFrom('cloudUsage')
-      .selectAll()
-      .where('day', '>=', range.start)
-      .where('day', '<=', range.end)
-      .orderBy('day')
-      .execute(),
-    db.selectFrom('cloudUsage').select('day').limit(1).executeTakeFirst()
-  ])
-  if (!recorded) return null
-  const byDay = new Map(rows.map((row) => [row.day, row]))
-  const withTotals = rows.findLast((row) => row.accounts !== null)
-  return {
-    days: days.map((day) => {
-      const row = byDay.get(day)
-      return {
-        day,
-        signUps: row?.signUps ?? 0,
-        activeAccounts: row?.activeAccounts ?? 0,
-        documentsCreated: row?.documentsCreated ?? 0,
-        revisions: row?.revisions ?? 0
-      }
-    }),
-    totals: withTotals
-      ? {
-          day: withTotals.day,
-          accounts: withTotals.accounts ?? 0,
-          documents: withTotals.documents ?? 0,
-          workspaces: withTotals.workspaces ?? 0,
-          storageBytes: withTotals.storageBytes ?? 0
-        }
-      : null
-  }
-}
-
 /** The first day anything was recorded: visits are backfilled, so they can predate the first ping. */
 async function firstDay(db: Kysely<FeedbackDatabase>): Promise<string | null> {
   const [pinged, visited] = await Promise.all([
@@ -538,8 +496,8 @@ async function firstDay(db: Kysely<FeedbackDatabase>): Promise<string | null> {
 }
 
 /**
- * The dashboard's data for a range of UTC days: pings and snapshots, Cloud's included, from D1,
- * and usage from PostHog. PostHog failing leaves `usage` empty rather than failing the whole page.
+ * The dashboard's data for a range of UTC days: pings and snapshots from D1, and
+ * usage from PostHog. PostHog failing leaves `usage` empty rather than failing the whole page.
  */
 export async function buildSnapshot(
   env: FeedbackBindings,
@@ -554,13 +512,12 @@ export async function buildSnapshot(
   // Visits and the issue mirror are recorded once a day has ended, so today never has any.
   const finished = days.filter((day) => parseDate(day).compare(today) < 0)
   const db = createFeedbackDatabase(env.DB)
-  const [earliest, pinged, byNetwork, visited, repository, cloud, npm, usage] = await Promise.all([
+  const [earliest, pinged, byNetwork, visited, repository, npm, usage] = await Promise.all([
     firstDay(db),
     pings(db, range, days, end),
     networks(db, range),
     site(db, env, range, finished),
     github(db, range, days, finished),
-    cloudUsage(db, range, finished),
     npmDownloads(db, range, finished),
     fetchUsage(env, services, range, today.subtract({ days: 1 })).catch((error: unknown) => {
       console.warn('PostHog usage unavailable', { error: String(error) })
@@ -576,7 +533,6 @@ export async function buildSnapshot(
     networks: byNetwork,
     ...visited,
     github: repository,
-    cloud,
     npm,
     usage
   }

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
-import { OPEN_PENCIL_PLUGIN_DATA, pluginDataEntry } from '@open-pencil/scene-graph/plugin-data'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
+import { stillContentKey } from '@opencanvas/scene-graph/paints'
+import { OPEN_CANVAS_PLUGIN_DATA, pluginDataEntry } from '@opencanvas/scene-graph/plugin-data'
 import {
   AROUND_SHADER_FRAME,
   createShaderPaint,
@@ -12,7 +12,7 @@ import {
   shaderOfPaint,
   withShaderPaints,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 const AURORA: ShaderPreset = {
   components: [{ type: 'Aurora', props: { colorA: '#7c3aed' } }]
@@ -74,7 +74,7 @@ describe('shader paints', () => {
   })
 
   test('ignores an entry that is not a shader', () => {
-    const entry = pluginDataEntry(OPEN_PENCIL_PLUGIN_DATA.shader, {
+    const entry = pluginDataEntry(OPEN_CANVAS_PLUGIN_DATA.shader, {
       image: 'abc',
       preset: AURORA
     })

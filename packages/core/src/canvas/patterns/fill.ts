@@ -1,6 +1,6 @@
-import type { Canvas, Paint, Shader } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { patternTileLayout, type PatternTileLayout } from '@open-pencil/scene-graph/paints'
+import type { Canvas, Paint, Shader } from '@opencanvas/canvaskit'
+import type { Fill, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { patternTileLayout, type PatternTileLayout } from '@opencanvas/scene-graph/paints'
 
 import { grainCellsPerUnit } from '#core/canvas/dither/render'
 import { markShaded } from '#core/canvas/fills/shaded'

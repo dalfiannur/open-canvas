@@ -2,20 +2,20 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test
 
 import { defineComponent, h, reactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { collectionsBoundIn } from '@open-pencil/scene-graph/variables'
-import { createDeferred } from '@open-pencil/std/async'
-import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
-import { MIXED } from '@open-pencil/vue/controls/node-props'
+import { createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { collectionsBoundIn } from '@opencanvas/scene-graph/variables'
+import { createDeferred } from '@opencanvas/std/async'
+import { DEADLINE_MS, withDeadline } from '@opencanvas/std/timing'
+import { createTestRenderer, hostNode } from '@opencanvas/test-support/vue/renderer'
+import { MIXED } from '@opencanvas/vue/controls/node-props'
 import {
   appliedVariableModes,
   collectionLabels,
   setVariableMode,
   useVariableModes,
   variableModeChoices
-} from '@open-pencil/vue/controls/variable-modes'
+} from '@opencanvas/vue/controls/variable-modes'
 
 import { provideEditor } from '#vue/editor/context'
 import { setLocale } from '#vue/i18n/locale'

@@ -1,23 +1,23 @@
 ---
 pageClass: guide
 title: Coming from Figma
-description: Bring your Figma files and layers to OpenPencil, and find what works the same and what works differently.
+description: Bring your Figma files and layers to Open Canvas, and find what works the same and what works differently.
 ---
 
 # Coming from Figma
 
-OpenPencil reads and writes Figma's own `.fig` files and uses Figma's names and shortcuts, so most of what you know works here. Your files stay yours: they open in Figma again whenever you need it.
+Open Canvas reads and writes Figma's own `.fig` files and uses Figma's names and shortcuts, so most of what you know works here. Your files stay yours: they open in Figma again whenever you need it.
 
 ## Bring Your Files
 
 1. In Figma, open the file and choose **File → Save local copy…**.
-2. In OpenPencil, open the `.fig` file, or drag it onto the window. See [Opening and Saving](./files).
+2. In Open Canvas, open the `.fig` file, or drag it onto the window. See [Opening and Saving](./files).
 
-Saving in OpenPencil writes a `.fig` file that opens in Figma too.
+Saving in Open Canvas writes a `.fig` file that opens in Figma too.
 
 ## Copy Layers Between the Two
 
-Select layers in Figma, press <Keys mac="⌘ C" other="Ctrl C" />, and paste them in OpenPencil with <Keys mac="⌘ V" other="Ctrl V" />. It works the other way too. Fills, strokes, effects, text, auto layout, corner radii, and vector paths come along.
+Select layers in Figma, press <Keys mac="⌘ C" other="Ctrl C" />, and paste them in Open Canvas with <Keys mac="⌘ V" other="Ctrl V" />. It works the other way too. Fills, strokes, effects, text, auto layout, corner radii, and vector paths come along.
 
 Images in pasted layers are fetched from Figma, so the Figma file they come from has to be one you can open. <Keys mac="⌥ ⌘ C" other="Ctrl Alt C" /> and <Keys mac="⌥ ⌘ V" other="Ctrl Alt V" /> copy and paste only the look of a layer, to and from Figma as well.
 
@@ -31,13 +31,13 @@ Images in pasted layers are fetched from Figma, so the Figma file they come from
 
 ## What Works Differently
 
-- **Libraries.** Figma's team libraries don't connect to OpenPencil. To share components between files here, [publish an OpenPencil library](./component-libraries).
+- **Libraries.** Figma's team libraries don't connect to Open Canvas. To share components between files here, [publish an Open Canvas library](./component-libraries).
 - **Styles.** You can apply and detach styles, but not yet create or edit them. Use [variables](./variables) for new colors and sizes.
 - **Fonts.** The desktop app uses the fonts on your computer. In the browser, Chrome and Edge can use them too once you allow it. See [Choose a Font](./text-editing#choose-a-font).
 - **Prototyping** isn't here yet. Components can [work like controls](./components#make-a-component-work-like-a-control) in preview, such as a switch that flips.
-- **Version history** is for files on [OpenPencil Cloud](/cloud/).
+- **Version history** isn't here yet. Save a copy of the file to keep an earlier state.
 
-The [Figma Feature Matrix](/reference/figma-compatibility) lists every Figma feature and how far OpenPencil supports it.
+The [Figma Feature Matrix](/reference/figma-compatibility) lists every Figma feature and how far Open Canvas supports it.
 
 ## Instead of Plugins and Dev Mode
 

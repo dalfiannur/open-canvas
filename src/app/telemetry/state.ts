@@ -2,7 +2,7 @@ import { invoke } from '@tauri-apps/api/core'
 import { useLocalStorage } from '@vueuse/core'
 import * as v from 'valibot'
 
-import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
+import { DEADLINE_MS, withDeadline } from '@opencanvas/std/timing'
 
 import { IS_TAURI } from '@/constants'
 
@@ -24,7 +24,7 @@ const sharingStateSchema = v.object({
 })
 
 export const sharingState = useLocalStorage<SharingState>(
-  'open-pencil:sharing:v1',
+  'opencanvas:sharing:v1',
   { installId: null, lastPingDay: null, pingDays: 0 },
   {
     mergeDefaults: (stored) =>
@@ -48,7 +48,7 @@ function readDesktopEnvironment(): Promise<boolean> {
 }
 
 /**
- * `OPENPENCIL_TELEMETRY=0` or `DO_NOT_TRACK` in the desktop app's environment turns sharing off.
+ * `OPENCANVAS_TELEMETRY=0` or `DO_NOT_TRACK` in the desktop app's environment turns sharing off.
  * A check that fails or does not answer counts as off, so nothing is sent against the person's wish.
  */
 export function sharingDisabledByEnvironment(): Promise<boolean> {

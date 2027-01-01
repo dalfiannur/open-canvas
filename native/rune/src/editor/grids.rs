@@ -2,7 +2,7 @@
 //! and set in a popover beside the panel. The popover of a guide style edits its guides the same
 //! way.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::Layer,
     grids::{ADDED_GRID, GridAlign, GridPattern, LayoutGrid, can_grid},
     history::Property,

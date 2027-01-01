@@ -1,8 +1,8 @@
-import { shaderEffectLabel } from '@open-pencil/core/shaders'
-import type { Fill, Variable } from '@open-pencil/scene-graph'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import type { MeshPaint } from '@open-pencil/scene-graph/mesh'
-import type { ShaderPaint } from '@open-pencil/scene-graph/shaders'
+import { shaderEffectLabel } from '@opencanvas/core/shaders'
+import type { Fill, Variable } from '@opencanvas/scene-graph'
+import { colorToHexRaw } from '@opencanvas/scene-graph/color'
+import type { MeshPaint } from '@opencanvas/scene-graph/mesh'
+import type { ShaderPaint } from '@opencanvas/scene-graph/shaders'
 
 export function fillLabel(
   fill: Fill,

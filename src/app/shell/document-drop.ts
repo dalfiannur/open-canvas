@@ -1,6 +1,6 @@
 import { useEventListener } from '@vueuse/core'
 
-import { filterCanvasFiles } from '@open-pencil/vue/canvas/drop'
+import { filterCanvasFiles } from '@opencanvas/vue/canvas/drop'
 
 import { placeFiles } from '@/app/document/io/place'
 import { getActiveEditorStoreOrNull } from '@/app/editor/active-store'

@@ -1,10 +1,10 @@
-import type { TextListType, TextParagraphStyle } from '@open-pencil/scene-graph'
+import type { TextListType, TextParagraphStyle } from '@opencanvas/scene-graph'
 import {
   paragraphIndexAt,
   paragraphStylesAfterEdit,
   paragraphStylesInRange,
   withListType
-} from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/text'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

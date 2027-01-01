@@ -5,9 +5,9 @@ import {
   DEFAULT_WEB_FONT_PROVIDER_SETTINGS,
   WEB_FONT_PROVIDER_IDS,
   WEB_FONT_PROVIDER_LABELS
-} from '@open-pencil/core/text'
-import type { WebFontProviderId } from '@open-pencil/core/text'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/text'
+import type { WebFontProviderId } from '@opencanvas/core/text'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { DEFAULT_ONLINE_FONTS } from '@/app/editor/fonts'
 import { keepsDownloadedFonts } from '@/app/editor/fonts/cache'

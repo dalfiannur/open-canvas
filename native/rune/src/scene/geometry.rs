@@ -1,6 +1,6 @@
 //! Layers' own geometry, placed in the coordinates of the run that draws them.
 
-use open_pencil_native_model::document::{
+use opencanvas_native_model::document::{
     Affine, Layer, Outline, PathCommand, Shape as Body, StrokeSide,
 };
 use rune::{FillRule, Path};

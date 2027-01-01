@@ -1,5 +1,5 @@
-import type { AutomationDocumentSummary } from '@open-pencil/core/tools'
-import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
+import type { AutomationDocumentSummary } from '@opencanvas/core/tools'
+import { isRecord, type UnknownRecord } from '@opencanvas/std/records'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import {

@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 import {
   reconcileVariableBindings,
   resolvedEffectBindings
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 const SHADOW: Effect = {
   type: 'DROP_SHADOW',

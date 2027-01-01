@@ -1,5 +1,5 @@
-import type { CanvasKit, LineMetrics, Paragraph, ShapedLine } from '@open-pencil/canvaskit'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { CanvasKit, LineMetrics, Paragraph, ShapedLine } from '@opencanvas/canvaskit'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 /** A stretch of a paragraph's characters set at one line height, `null` for auto. */
 export interface LineHeightRun {

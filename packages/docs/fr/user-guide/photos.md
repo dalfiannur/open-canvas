@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Photos
-description: Remplissez un calque avec une photo de stock gratuite d’Unsplash ou de Pexels dans OpenPencil.
+description: Remplissez un calque avec une photo de stock gratuite d’Unsplash ou de Pexels dans Open Canvas.
 ---
 
 # Photos
 
-OpenPencil cherche dans les photothèques gratuites d’[Unsplash](https://unsplash.com) et de [Pexels](https://www.pexels.com) depuis le remplissage image d’un calque. Les deux permettent à chacun d’utiliser leurs photos gratuitement, et les deux demandent une clé API, gratuite elle aussi, pour y faire des recherches. La clé reste sur votre appareil.
+Open Canvas cherche dans les photothèques gratuites d’[Unsplash](https://unsplash.com) et de [Pexels](https://www.pexels.com) depuis le remplissage image d’un calque. Les deux permettent à chacun d’utiliser leurs photos gratuitement, et les deux demandent une clé API, gratuite elle aussi, pour y faire des recherches. La clé reste sur votre appareil.
 
 Chercher et utiliser des photos nécessite une connexion réseau au service dans lequel vous cherchez.
 
@@ -27,6 +27,6 @@ Pexels a suspendu la délivrance de nouvelles clés API. Si vous avez déjà une
 
 ## Crédits et clés
 
-Unsplash et Pexels demandent que les photos soient créditées à leurs auteurs ; le sélecteur indique le photographe de chaque photo. OpenPencil prévient Unsplash quand l’une de ses photos est utilisée, comme l’exigent les conditions de son API.
+Unsplash et Pexels demandent que les photos soient créditées à leurs auteurs ; le sélecteur indique le photographe de chaque photo. Open Canvas prévient Unsplash quand l’une de ses photos est utilisée, comme l’exigent les conditions de son API.
 
 Modifiez ou supprimez les clés dans **Paramètres → Médias**. L’outil de photos de stock du chat IA utilise les mêmes clés.

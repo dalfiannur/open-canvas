@@ -1,6 +1,6 @@
 //! The arrow keys over a selection.
 
-use open_pencil_native_model::layout::Direction;
+use opencanvas_native_model::layout::Direction;
 use rune::{PhysicalInput, PhysicalKeyCode};
 
 use super::*;

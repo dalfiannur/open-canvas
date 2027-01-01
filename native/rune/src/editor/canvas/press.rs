@@ -1,6 +1,6 @@
 //! What a press on the canvas takes hold of, and what it selects.
 
-use open_pencil_native_model::view::{click_target, drags_selection, hit_near, marquee, outermost};
+use opencanvas_native_model::view::{click_target, drags_selection, hit_near, marquee, outermost};
 use rune::{Mods, Tx};
 
 use super::{Click, Held};

@@ -5,10 +5,10 @@ import {
   computeContentBounds,
   createCanvasKitRasterCodec,
   renderRegionToImage
-} from '@open-pencil/core/io/formats/raster'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/core/io/formats/raster'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import { boundedImageScale } from '@/app/ai/tools/vision/render'
 import type { EditorStore } from '@/app/editor/active-store'

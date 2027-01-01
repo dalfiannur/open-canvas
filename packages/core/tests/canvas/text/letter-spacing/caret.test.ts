@@ -14,11 +14,11 @@ import {
   type Props
 } from '#core-tests/helpers/text/letter-spacing'
 
-import { TextEditor } from '@open-pencil/core/text'
-import type { SceneNode, TextLength } from '@open-pencil/scene-graph'
-import { minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { TextEditor } from '@opencanvas/core/text'
+import type { SceneNode, TextLength } from '@opencanvas/scene-graph'
+import { minOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import type { TextLayout } from '#core/canvas/text/layout'
 import { buildParagraph } from '#core/canvas/text/layout/build'

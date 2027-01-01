@@ -7,8 +7,8 @@ import { registerRawImports } from './tests/helpers/runner/raw-imports'
 // Specs that import workspace source in Node meet `?raw` imports, which only bundlers read.
 registerRawImports()
 
-const appPort = process.env.OPENPENCIL_TEST_PORT ?? '1420'
-const mcpPort = process.env.OPENPENCIL_TEST_MCP_PORT ?? '7600'
+const appPort = process.env.OPENCANVAS_TEST_PORT ?? '1420'
+const mcpPort = process.env.OPENCANVAS_TEST_MCP_PORT ?? '7600'
 for (const port of [appPort, mcpPort]) {
   if (!/^\d+$/.test(port) || Number(port) < 1024 || Number(port) > 65535) {
     throw new Error('Browser test ports must be integers between 1024 and 65535')
@@ -16,9 +16,9 @@ for (const port of [appPort, mcpPort]) {
 }
 if (Number(appPort) === Number(mcpPort)) throw new Error('App and MCP test ports must differ')
 const origin = `http://localhost:${appPort}`
-const reuse = process.env.OPENPENCIL_TEST_REUSE_SERVER
+const reuse = process.env.OPENCANVAS_TEST_REUSE_SERVER
 if (reuse !== undefined && reuse !== '0' && reuse !== '1') {
-  throw new Error('OPENPENCIL_TEST_REUSE_SERVER must be 0 or 1')
+  throw new Error('OPENCANVAS_TEST_REUSE_SERVER must be 0 or 1')
 }
 
 const appDefaults = {
@@ -42,7 +42,7 @@ const appDefaults = {
           origin,
           localStorage: [
             {
-              name: 'open-pencil:preferences:v1',
+              name: 'opencanvas:preferences:v1',
               value: JSON.stringify({ version: 1, onboarding: { aiSetup: 'done' } })
             }
           ]
@@ -65,7 +65,7 @@ export default defineConfig({
   projects: [
     {
       ...appDefaults,
-      name: 'openpencil',
+      name: 'opencanvas',
       testDir: './tests/e2e',
       testIgnore: ['**/native/**', '**/perf/**'],
       fullyParallel: false
@@ -73,12 +73,12 @@ export default defineConfig({
     {
       ...appDefaults,
       // Benchmarks measure time, so they run alone (`bun run test:perf`), not in the suite.
-      name: 'openpencil-perf',
+      name: 'opencanvas-perf',
       testDir: './tests/e2e/perf'
     },
     {
       ...appDefaults,
-      name: 'openpencil-webkit',
+      name: 'opencanvas-webkit',
       testDir: './tests/e2e',
       testIgnore: ['**/native/**'],
       testMatch: [
@@ -108,10 +108,10 @@ export default defineConfig({
     url: origin,
     timeout: 180_000,
     env: {
-      OPENPENCIL_DEV_ORIGIN: origin,
-      OPENPENCIL_DEV_MCP_PORT: mcpPort,
+      OPENCANVAS_DEV_ORIGIN: origin,
+      OPENCANVAS_DEV_MCP_PORT: mcpPort,
       // The build embeds the automation token the preview's automation server checks.
-      OPENPENCIL_DEV_TOKEN: randomUUID(),
+      OPENCANVAS_DEV_TOKEN: randomUUID(),
       PORTLESS_URL: ''
     },
     reuseExistingServer: !process.env.CI && reuse === '1'

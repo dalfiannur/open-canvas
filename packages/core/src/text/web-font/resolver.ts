@@ -1,9 +1,9 @@
 import { uniq } from 'es-toolkit'
 import type { FontFaceData, RemoteFontSource, ResolveFontResult } from 'unifont'
 
-import { parseFontStyle } from '@open-pencil/scene-graph/font-style'
-import { minOf } from '@open-pencil/std/arrays'
-import { toError } from '@open-pencil/std/errors'
+import { parseFontStyle } from '@opencanvas/scene-graph/font-style'
+import { minOf } from '@opencanvas/std/arrays'
+import { toError } from '@opencanvas/std/errors'
 
 import { IS_BROWSER } from '#core/constants'
 import {

@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { OpenPencilAPI } from '@open-pencil/core/openpencil-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { OpenCanvasAPI } from '@opencanvas/core/opencanvas-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { nodeProxyToJSON } from '#core/figma-api/serialization'
 
@@ -554,7 +554,7 @@ test('Figma API edits reconcile existing scaled bindings without an editor', () 
   expect(frame.paddingLeft).toBe(5)
   expect(frame.width).toBe(10)
   expect(child.x).toBe(5)
-  new OpenPencilAPI(api).unbindVariable(frame.id, 'paddingLeft')
+  new OpenCanvasAPI(api).unbindVariable(frame.id, 'paddingLeft')
   first.setValueForMode(collection.defaultModeId, 80)
   expect(frame.paddingLeft).toBe(5)
 })

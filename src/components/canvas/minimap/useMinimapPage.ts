@@ -1,13 +1,13 @@
 import { useTimeoutFn } from '@vueuse/core'
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 
-import type { EditorState } from '@open-pencil/core'
+import type { EditorState } from '@opencanvas/core'
 import {
   computeContentBounds,
   readCachedThumbnail,
   tilesCanHoldPage
-} from '@open-pencil/core/io/formats/raster'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/core/io/formats/raster'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { paintThumbnail } from '@/app/editor/thumbnails/paint'

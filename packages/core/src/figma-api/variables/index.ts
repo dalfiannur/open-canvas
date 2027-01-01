@@ -8,13 +8,13 @@ import {
   isLibraryVariable,
   type Effect,
   type SceneGraph
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   EFFECT_BINDING_PROPERTIES,
   effectBindableProperties,
   effectBindingVariableType,
   type EffectBindingProperty
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { boundEffectCopy, type FigmaEffect } from '#core/figma-api/effects'
 import type { FigmaRectangleNode } from '#core/figma-api/node-types'

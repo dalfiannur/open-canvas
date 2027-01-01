@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
+import { resolveEditorProfile } from '@opencanvas/core'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import {

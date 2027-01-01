@@ -38,8 +38,8 @@ Przed zastosowaniem okno pokazuje, ile warstw przeszłoby z jednego statusu do i
 
 ## Praca z plikami Figmy
 
-**Ready for dev** i **Completed** otwierają się i zapisują jako statusy samej Figmy, więc widać je w Figmie i w Dev Mode. Pozostają statusami Figmy także po zmianie nazwy, więc **Done** i **Shipped** z szablonów zapisują się jako Completed; okno oznacza te statusy. Pozostałe statusy zostają w pliku dla OpenPencil, a status zmieniony w Figmie wygrywa po ponownym otwarciu pliku.
+**Ready for dev** i **Completed** otwierają się i zapisują jako statusy samej Figmy, więc widać je w Figmie i w Dev Mode. Pozostają statusami Figmy także po zmianie nazwy, więc **Done** i **Shipped** z szablonów zapisują się jako Completed; okno oznacza te statusy. Pozostałe statusy zostają w pliku dla Open Canvas, a status zmieniony w Figmie wygrywa po ponownym otwarciu pliku.
 
 ## Statusy dla agentów
 
-Czat AI i agenci programistyczni mogą wypisać warstwy z każdym statusem i nadawać statusy, na przykład aby znaleźć wszystko, co wciąż czeka na przegląd. Skrypty używają `openpencil.statuses` i `openpencil.setStatus`; zobacz [Skrypty](/pl/developers/cli/scripting) i [narzędzia serwera MCP](/developers/mcp-server#statuses).
+Czat AI i agenci programistyczni mogą wypisać warstwy z każdym statusem i nadawać statusy, na przykład aby znaleźć wszystko, co wciąż czeka na przegląd. Skrypty używają `opencanvas.statuses` i `opencanvas.setStatus`; zobacz [Skrypty](/pl/developers/cli/scripting) i [narzędzia serwera MCP](/developers/mcp-server#statuses).

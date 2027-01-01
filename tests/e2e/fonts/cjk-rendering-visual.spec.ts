@@ -16,7 +16,7 @@ async function openEditor(page: Page): Promise<CanvasHelper> {
   const canvas = new CanvasHelper(page)
   await canvas.waitForInit()
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageNode = store.graph.getNode(store.state.currentPageId)
     const childIds = pageNode?.childIds.slice() ?? []
@@ -56,7 +56,7 @@ test('international text is correct on its first visible paint', async ({ page }
     fontManager: FontManager
   }>(page, '/packages/core/src/text/font/manager.ts')
   const result = await managerModule.evaluate(async ({ fontManager }) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store?.renderer) throw new Error('Open Canvas renderer not initialized')
     const pageId = store.state.currentPageId
     const samples = [
@@ -202,7 +202,7 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
     fontManager: FontManager
   }>(page, '/packages/core/src/text/font/manager.ts')
   const ids = await managerModule.evaluate(async ({ fontManager }) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
 
@@ -264,7 +264,7 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
 
   await page.locator('textarea[aria-hidden="true"]').fill('Open Canvas · 你好 · مرحبا')
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store?.renderer) throw new Error('Open Canvas renderer not initialized')
     store.renderer.invalidateAllPictures()
     store.renderer.renderFromEditorState(
@@ -279,7 +279,7 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
   })
   await canvas.waitForRender()
   const pending = await managerModule.evaluate(async ({ fontManager }, nodeIds) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not found')
     return nodeIds.every((id) => fontManager.isNodeBlocked(store.graph, id))
   }, ids.nodeIds)
@@ -288,7 +288,7 @@ test('typed and tool-created text repaint with the same resolved fallbacks', asy
 
   const resolved = await managerModule.evaluate(
     async ({ fontManager }, { nodeIds, toolId, typedId }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store?.renderer) throw new Error('Open Canvas renderer not initialized')
       const [cjk, arabic] = await Promise.all([
         fetch('/tests/fixtures/fonts/NotoSansCJK-Test.otf').then((response) =>
@@ -358,7 +358,7 @@ test('substituted fonts still request fallbacks for CJK text', async ({ page }) 
     fontManager: FontManager
   }>(page, '/packages/core/src/text/font/manager.ts')
   const result = await managerModule.evaluate(async ({ fontManager }) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store?.renderer) throw new Error('Open Canvas renderer not initialized')
     const cjk = await fetch('/tests/fixtures/fonts/NotoSansCJK-Test.otf').then((response) =>
       response.arrayBuffer()

@@ -4,16 +4,6 @@ import ai from './ai.json'
 import aiPlan from './ai/plan.json'
 import aiSuggestions from './ai/suggestions.json'
 import automation from './automation.json'
-import cloudEditor from './cloud/editor.json'
-import cloudEmbed from './cloud/embed.json'
-import cloudPortal from './cloud/portal.json'
-import cloudPortalApps from './cloud/portal/apps.json'
-import cloudPortalCommunity from './cloud/portal/community.json'
-import cloudPortalPerson from './cloud/portal/person.json'
-import cloudPortalPlan from './cloud/portal/plan.json'
-import cloudPortalRequests from './cloud/portal/requests.json'
-import cloudPortalTokens from './cloud/portal/tokens.json'
-import cloudWidget from './cloud/widget.json'
 import code from './code.json'
 import collaboration from './collaboration.json'
 import commands from './commands.json'
@@ -27,6 +17,7 @@ import figjam from './figjam.json'
 import files from './files.json'
 import find from './find.json'
 import fonts from './fonts.json'
+import home from './home.json'
 import media from './media.json'
 import menu from './menu.json'
 import pages from './pages.json'
@@ -40,6 +31,7 @@ import panelsTypography from './panels/typography.json'
 import permission from './permission.json'
 import recovery from './recovery.json'
 import rename from './rename.json'
+import saveTo from './save-to.json'
 import settings from './settings.json'
 import shapes from './shapes.json'
 import slides from './slides.json'
@@ -56,16 +48,6 @@ export default {
   'ai/plan': aiPlan,
   'ai/suggestions': aiSuggestions,
   automation,
-  'cloud/editor': cloudEditor,
-  'cloud/embed': cloudEmbed,
-  'cloud/portal': cloudPortal,
-  'cloud/portal/apps': cloudPortalApps,
-  'cloud/portal/community': cloudPortalCommunity,
-  'cloud/portal/person': cloudPortalPerson,
-  'cloud/portal/plan': cloudPortalPlan,
-  'cloud/portal/requests': cloudPortalRequests,
-  'cloud/portal/tokens': cloudPortalTokens,
-  'cloud/widget': cloudWidget,
   code,
   collaboration,
   commands,
@@ -79,6 +61,7 @@ export default {
   files,
   find,
   fonts,
+  home,
   media,
   menu,
   pages,
@@ -92,6 +75,7 @@ export default {
   permission,
   recovery,
   rename,
+  'save-to': saveTo,
   settings,
   shapes,
   slides,

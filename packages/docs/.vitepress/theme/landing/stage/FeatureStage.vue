@@ -4,7 +4,7 @@ import { MotionConfig } from 'motion-v'
 import { TooltipProvider } from 'reka-ui'
 import { ref, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { lazy, STAGES } from './definitions'
 import { prepareEngine } from './engine-assets'

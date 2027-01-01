@@ -1,4 +1,4 @@
-import type { CommentThread } from '@open-pencil/scene-graph'
+import type { CommentThread } from '@opencanvas/scene-graph'
 
 import preview from '#storybook/preview'
 
@@ -11,7 +11,6 @@ type Args = {
   number: number
   pageName: string
   active: boolean
-  unread?: boolean
 }
 
 const meta = preview.type<{ args: Args }>().meta({
@@ -31,14 +30,11 @@ export const Discussed = meta.story()
 
 export const Active = meta.story({ args: { active: true } })
 
-/** Something in the thread the account has not read yet. */
-export const Unread = meta.story({ args: { unread: true } })
-
 export const Resolved = meta.story({ args: { thread: resolved, number: 2 } })
 
 export const LongText = meta.story({ args: { thread: long, number: 7 } })
 
-/** Pins as they sit on the canvas: an author's avatar, open, resolved, unread, and one being written. */
+/** Pins as they sit on the canvas: an author's avatar, open, resolved, and one being written. */
 export const Pins = meta.story({
   render: () => ({
     components: { CommentPin },
@@ -48,8 +44,7 @@ export const Pins = meta.story({
         <CommentPin :author="discussed.author" :color="discussed.authorColor" aria-label="Dana Scully" class="top-16 left-6" />
         <CommentPin :author="discussed.author" :color="discussed.authorColor" active aria-label="Dana Scully, open" class="top-16 left-24" />
         <CommentPin :author="discussed.author" :color="discussed.authorColor" resolved aria-label="Dana Scully, resolved" class="top-16 left-42" />
-        <CommentPin :author="discussed.author" :color="discussed.authorColor" unread aria-label="Unread, Dana Scully" class="top-16 left-60" />
-        <CommentPin draft aria-hidden="true" tabindex="-1" class="top-16 left-78" />
+        <CommentPin draft aria-hidden="true" tabindex="-1" class="top-16 left-60" />
       </div>
     `
   })

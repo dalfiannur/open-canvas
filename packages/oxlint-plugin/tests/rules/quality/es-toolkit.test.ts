@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
-const rule = '@open-pencil/data/prefer-es-toolkit'
+const rule = '@opencanvas/data/prefer-es-toolkit'
 const rules = { [rule]: 'error' }
 
-describe('@open-pencil/data/prefer-es-toolkit', () => {
+describe('@opencanvas/data/prefer-es-toolkit', () => {
   test.each([
     '[...new Set(items.map((item) => item.id))]',
     '[...new Set([...items, extra])]',

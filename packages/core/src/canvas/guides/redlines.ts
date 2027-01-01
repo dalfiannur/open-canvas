@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds } from '@opencanvas/scene-graph/coordinate'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import type { GuideRedline } from './types'
 

@@ -79,7 +79,7 @@ El texto copiado de una página web se pega como una sola capa de texto. Cuando 
 
 2. Haz clic en el lienzo fuera de cualquier texto que estés editando y pulsa <Keys mac="⌘ V" other="Ctrl V" />.
 
-OpenPencil convierte los recuadros y las flechas en capas editables, no en una imagen plana. Funciona con diagramas de flujo de Mermaid, no con otros tipos de diagramas de Mermaid, como los diagramas de secuencia.
+Open Canvas convierte los recuadros y las flechas en capas editables, no en una imagen plana. Funciona con diagramas de flujo de Mermaid, no con otros tipos de diagramas de Mermaid, como los diagramas de secuencia.
 
 ## Copiar el aspecto de una capa
 

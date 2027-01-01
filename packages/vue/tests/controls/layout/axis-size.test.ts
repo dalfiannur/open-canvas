@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { effectScope } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { MAX_LAYOUT_LENGTH } from '@open-pencil/scene-graph/layout'
+import { createEditor } from '@opencanvas/core'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { MAX_LAYOUT_LENGTH } from '@opencanvas/scene-graph/layout'
 
 import { createLayoutActions } from '#vue/controls/layout/helpers'
 import { createSelectedNodeState } from '#vue/editor/selection-state/nodes'

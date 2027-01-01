@@ -1,4 +1,4 @@
-import { captureTouchedCheckpoint } from '@open-pencil/scene-graph/checkpoint'
+import { captureTouchedCheckpoint } from '@opencanvas/scene-graph/checkpoint'
 
 import type { Editor } from '#core/editor/create'
 import { layerEditRefusal } from '#core/editor/read-only'

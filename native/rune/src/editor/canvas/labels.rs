@@ -1,7 +1,7 @@
 //! The words over the canvas: the name above each frame of the page, and the size under the
 //! selection.
 
-use open_pencil_native_model::view::corners;
+use opencanvas_native_model::view::corners;
 use rune::{Color, El, row};
 
 use super::{SELECTION, boxed};

@@ -1,7 +1,7 @@
-import type { IconMatcher } from '@open-pencil/core/icons/match'
-import type { DesignViewport } from '@open-pencil/dom-css'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { untilAborted } from '@open-pencil/std/timing'
+import type { IconMatcher } from '@opencanvas/core/icons/match'
+import type { DesignViewport } from '@opencanvas/dom-css'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { untilAborted } from '@opencanvas/std/timing'
 
 import { countedFetch, pageFetch } from '@/app/document/io/url/fetch'
 import { appliesFontTracking, genericFontFamily } from '@/app/editor/fonts'
@@ -14,8 +14,8 @@ import type { EditorPreparationUpdate } from '@/app/editor/preparation/types'
  */
 export async function loadHTMLImporter() {
   const [layers, browser] = await Promise.all([
-    import('@open-pencil/core/io/formats/html/layers'),
-    import('@open-pencil/dom-css/browser')
+    import('@opencanvas/core/io/formats/html/layers'),
+    import('@opencanvas/dom-css/browser')
   ])
   return {
     HTML_IMPORT_VIEWPORT: layers.HTML_IMPORT_VIEWPORT,

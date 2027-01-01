@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { summarizeDiagnosticEvent } from '@/app/diagnostics'
 import type { DiagnosticEvent } from '@/app/diagnostics/types'

@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph, type NodeType } from '@open-pencil/scene-graph'
-import { copyFills } from '@open-pencil/scene-graph/copy'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph, type NodeType } from '@opencanvas/scene-graph'
+import { copyFills } from '@opencanvas/scene-graph/copy'
 
 import { forgetFoundPhotos } from '#core/tools/stock-photo/found'
 import { placePhotos } from '#core/tools/stock-photo/place'

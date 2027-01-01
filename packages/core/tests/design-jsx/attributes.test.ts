@@ -3,12 +3,12 @@ import { describe, expect, it, test } from 'bun:test'
 import { findByName, PROPERTY_CASES } from '#core-tests/helpers/property-cases'
 import { pick } from 'es-toolkit'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { meshOfPaint } from '@open-pencil/scene-graph/mesh'
-import { shaderOfPaint } from '@open-pencil/scene-graph/shaders'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { meshOfPaint } from '@opencanvas/scene-graph/mesh'
+import { shaderOfPaint } from '@opencanvas/scene-graph/shaders'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 describe('attribute string round-trip', () => {
   it.each([

@@ -1,6 +1,6 @@
 import { expect, fn, userEvent, within } from 'storybook/test'
 
-import type { PendingRoomStatus } from '@open-pencil/collab'
+import type { PendingRoomStatus } from '@opencanvas/collab'
 
 import preview from '#storybook/preview'
 
@@ -27,7 +27,7 @@ const meta = preview.type<{ args: Args }>().meta({
     sender: null,
     othersWaiting: [],
     name: 'Teal Fox',
-    link: 'https://app.openpencil.dev/room/abcdefghijklmnopqrstuvwxyz012345',
+    link: 'opencanvas://join?room=abcdefghijklmnopqrstuvwxyz012345',
     desktopLink: null,
     downloadURL: null,
     onLeave: fn(),
@@ -65,7 +65,7 @@ export const Waiting = meta.story()
 export const WaitingInDesktopBrowser = meta.story({
   args: {
     desktopLink: 'opencanvas://join?room=abcdefghijklmnopqrstuvwxyz012345',
-    downloadURL: 'https://github.com/open-pencil/open-pencil/releases/latest'
+    downloadURL: 'https://github.com/dalfiannur/open-canvas/releases/latest'
   }
 })
 

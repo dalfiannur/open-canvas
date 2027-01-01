@@ -12,11 +12,11 @@ import {
   loadInstalledFace,
   readInstalledFaces as readFileFaces,
   type SfntFace
-} from '@open-pencil/core/text'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/core/text'
+import { appendAll } from '@opencanvas/std/arrays'
 
 /** Replaces the platform's font folders with these, separated as `PATH` is; empty for none. */
-export const FONT_DIRS_ENV = 'OPENPENCIL_FONT_DIRS'
+export const FONT_DIRS_ENV = 'OPENCANVAS_FONT_DIRS'
 
 const FONT_EXTENSIONS = new Set(['.ttf', '.otf', '.ttc', '.otc'])
 /** Font files read at once while listing, below any system's open-file limit. */
@@ -50,7 +50,7 @@ function homeFolder(): string | null {
   }
 }
 
-/** The folders a platform installs fonts in, or the ones `OPENPENCIL_FONT_DIRS` names. */
+/** The folders a platform installs fonts in, or the ones `OPENCANVAS_FONT_DIRS` names. */
 export async function systemFontDirectories(
   env: NodeJS.ProcessEnv = process.env,
   platform: NodeJS.Platform = process.platform,

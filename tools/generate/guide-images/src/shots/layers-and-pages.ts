@@ -11,7 +11,7 @@ export const SHOTS: Record<string, Shot> = {
     async take(page) {
       await buildScene(page, playlist())
       await page.evaluate((names) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('No store')
         const first = store.graph.getPages()[0]
         store.graph.updateNode(first.id, { name: names[0] })

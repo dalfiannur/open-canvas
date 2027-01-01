@@ -2,11 +2,11 @@
 import { templateRef } from '@vueuse/core'
 import { nextTick, ref, watch } from 'vue'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
-import { focusStyles } from '@open-pencil/theme'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import type { DocumentKind } from '@opencanvas/scene-graph'
+import { focusStyles } from '@opencanvas/theme'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { vTestId } from '@opencanvas/vue/testing'
 
 import { openFileDialog } from '@/app/shell/menu/use'
 import { activeTab } from '@/app/tabs'
@@ -18,11 +18,9 @@ import Tip from '@/components/ui/overlay/Tip.vue'
 
 import HomeJoinRoom from './HomeJoinRoom.vue'
 
-const { destination = null, creatingDisabled = false } = defineProps<{
+const { destination = null } = defineProps<{
   /** The place a new design is created in, when it is not a local file. */
   destination?: string | null
-  /** Home does not know yet where a new design would go, as while Cloud checks the session. */
-  creatingDisabled?: boolean
 }>()
 const emit = defineEmits<{ 'new-document': [kind: DocumentKind] }>()
 
@@ -121,11 +119,10 @@ watch(
         :key="choice.kind"
         type="button"
         :class="[
-          'flex flex-col items-center gap-2 rounded-xl border border-border bg-panel px-2 py-4 text-xs font-medium text-surface transition-colors hover:bg-hover disabled:opacity-50',
+          'flex flex-col items-center gap-2 rounded-xl border border-border bg-panel px-2 py-4 text-xs font-medium text-surface transition-colors hover:bg-hover',
           focusStyles.ring
         ]"
         v-test-id="`home-new-${choice.kind}`"
-        :disabled="creatingDisabled"
         @click="emit('new-document', choice.kind)"
       >
         <component :is="choice.icon" class="size-5 text-muted" />
@@ -173,7 +170,6 @@ watch(
           :size="isTouch ? 'lg' : 'md'"
           variant="outline"
           :data-test-id="`home-new-${choice.kind}`"
-          :disabled="creatingDisabled"
           @click="emit('new-document', choice.kind)"
         >
           <template #leading><component :is="choice.icon" class="size-3.5" /></template>

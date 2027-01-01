@@ -5,7 +5,7 @@ description: Build property panels with control composables and headless list pr
 
 # Property Panels
 
-Property panels in `@open-pencil/vue` are intentionally composable-first.
+Property panels in `@opencanvas/vue` are intentionally composable-first.
 
 If a panel mostly needs selection-derived values and update actions, prefer composables.
 If a panel needs reusable array/list structure, use a headless primitive like `PropertyListRoot`.
@@ -40,7 +40,7 @@ non-destructive:
 - Put explicit detach actions in the picker rather than on a destructive one-click field icon.
 - Keep binding replacement, detach-on-edit, and multi-target changes in one provider batch.
 
-OpenPencil's app skin uses a violet variable-name pill at rest and reveals the resolved numeric
+Open Canvas's app skin uses a violet variable-name pill at rest and reveals the resolved numeric
 value when NumberField enters editing mode. Custom editor shells can present the same headless
 state differently.
 
@@ -48,8 +48,8 @@ state differently.
 
 ```vue
 <script setup lang="ts">
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { usePosition } from '@open-pencil/vue/controls/position'
+import { MIXED } from '@opencanvas/vue/controls/node-props'
+import { usePosition } from '@opencanvas/vue/controls/position'
 
 const { panelProp, updateProp, commitProp } = usePosition()
 const x = panelProp('x')
@@ -80,9 +80,9 @@ function set(key: 'x' | 'y' | 'width' | 'height', event: Event) {
 
 ```vue
 <script setup lang="ts">
-import { PropertyListRoot } from '@open-pencil/vue/primitives/PropertyList'
-import { useEditorPropertyList } from '@open-pencil/vue/controls/property-list'
-import { useFillControls } from '@open-pencil/vue/controls/fill'
+import { PropertyListRoot } from '@opencanvas/vue/primitives/PropertyList'
+import { useEditorPropertyList } from '@opencanvas/vue/controls/property-list'
+import { useFillControls } from '@opencanvas/vue/controls/fill'
 
 const fillControls = useFillControls()
 const fills = useEditorPropertyList('fills')

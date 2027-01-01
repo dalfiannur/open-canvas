@@ -9,21 +9,21 @@ import { data as formats } from './formats.data'
 
 # Convert Design Files
 
-The `openpencil` CLI converts design files on your own computer. It opens Figma `.fig`, Sketch, pen.dev `.pen`, draw.io, Mermaid, and HTML files, and web pages, and writes PDF, SVG, PNG, PowerPoint, Lottie, HTML, React and Vue code, or another editable document. You need no account and no design app, and your files are never uploaded.
+The `opencanvas` CLI converts design files on your own computer. It opens Figma `.fig`, Sketch, pen.dev `.pen`, draw.io, Mermaid, and HTML files, and web pages, and writes PDF, SVG, PNG, PowerPoint, Lottie, HTML, React and Vue code, or another editable document. You need no account and no design app, and your files are never uploaded.
 
 ## Install
 
 ```sh
-npm install -g @open-pencil/cli
+npm install -g @opencanvas/cli
 ```
 
 Or run it once without installing. The first run downloads the CLI and its rendering engine, which takes a few minutes.
 
 ```sh
-npx @open-pencil/cli convert design.sketch
+npx @opencanvas/cli convert design.sketch
 ```
 
-The guides write every command as `openpencil`; without the global install, put `npx @open-pencil/cli` in its place.
+The guides write every command as `opencanvas`; without the global install, put `npx @opencanvas/cli` in its place.
 
 ## Pick a conversion
 
@@ -43,16 +43,16 @@ The guides write every command as `openpencil`; without the global install, put 
 
 Three commands cover every conversion, and what you start from and want decides which one to use.
 
-- `openpencil convert` writes a whole document that you can keep editing: a `.fig` file or a draw.io diagram.
-- `openpencil export` writes a picture, a PDF, a slide deck, an animation, or code. Pictures, PDFs, and HTML hold one page, the first unless you pass `--page`; PowerPoint and `.fig` hold the whole document, and Lottie the one layer `--node` names.
-- `openpencil import` turns HTML, from a file or a web address, into a `.fig` file, with options for CSS, Tailwind, variables, and components.
+- `opencanvas convert` writes a whole document that you can keep editing: a `.fig` file or a draw.io diagram.
+- `opencanvas export` writes a picture, a PDF, a slide deck, an animation, or code. Pictures, PDFs, and HTML hold one page, the first unless you pass `--page`; PowerPoint and `.fig` hold the whole document, and Lottie the one layer `--node` names.
+- `opencanvas import` turns HTML, from a file or a web address, into a `.fig` file, with options for CSS, Tailwind, variables, and components.
 
 ```sh
-openpencil convert design.sketch                 # design.fig
-openpencil convert flow.mmd -f drawio            # flow.drawio
-openpencil export design.fig -f pdf              # design.pdf
-openpencil export design.fig -f pptx             # design.pptx, every page
-openpencil import https://example.com            # example.com.fig
+opencanvas convert design.sketch                 # design.fig
+opencanvas convert flow.mmd -f drawio            # flow.drawio
+opencanvas export design.fig -f pdf              # design.pdf
+opencanvas export design.fig -f pptx             # design.pptx, every page
+opencanvas import https://example.com            # example.com.fig
 ```
 
 ## Supported formats
@@ -72,11 +72,11 @@ openpencil import https://example.com            # example.com.fig
   </tbody>
 </table>
 
-`openpencil formats` prints the same list for the version you have installed.
+`opencanvas formats` prints the same list for the version you have installed.
 
 ## Missing fonts
 
-A file names its fonts but does not always carry them. When a font is not installed, the CLI can download it from Google Fonts or Fontsource, asking for it by name. Your file is never sent, but when Google's language files do not cover some characters the text uses, such as rare symbols, the request names those characters so Google can send a font cut to them. When no provider has the font, the CLI draws the text in a substitute and tells you which faces it replaced. For PNG, JPG, WEBP, PDF, and Lottie exports and for `convert`, pass `--font-policy strict` to stop instead, and run `openpencil fonts design.fig` first to see what a file needs. See [Font Substitution Policy](../exporting#font-substitution-policy).
+A file names its fonts but does not always carry them. When a font is not installed, the CLI can download it from Google Fonts or Fontsource, asking for it by name. Your file is never sent, but when Google's language files do not cover some characters the text uses, such as rare symbols, the request names those characters so Google can send a font cut to them. When no provider has the font, the CLI draws the text in a substitute and tells you which faces it replaced. For PNG, JPG, WEBP, PDF, and Lottie exports and for `convert`, pass `--font-policy strict` to stop instead, and run `opencanvas fonts design.fig` first to see what a file needs. See [Font Substitution Policy](../exporting#font-substitution-policy).
 
 ## More export options
 

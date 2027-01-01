@@ -1,4 +1,4 @@
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import { recoveryRecord } from '@/app/document/recovery/record'
 import type {

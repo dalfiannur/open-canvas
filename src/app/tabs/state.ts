@@ -1,11 +1,11 @@
 import { computed, shallowRef, triggerRef } from 'vue'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import type { DocumentKind, SceneGraph } from '@open-pencil/scene-graph'
+import { createDocumentGraph } from '@opencanvas/core'
+import type { DocumentKind, SceneGraph } from '@opencanvas/scene-graph'
 
-import { setOpenPencilStore } from '@/app/browser-bridge'
+import { setOpenCanvasStore } from '@/app/browser-bridge'
 import { confirmAllDocuments } from '@/app/document/close/all'
-import { confirmDocumentClose, holdsUnkeptEdits } from '@/app/document/close/controller'
+import { confirmDocumentClose } from '@/app/document/close/controller'
 import { requestDocumentClose } from '@/app/document/close/prompt'
 import { fitPageToViewport } from '@/app/document/io/browser'
 import { setActiveEditorStore } from '@/app/editor/active-store'
@@ -45,7 +45,7 @@ export const allTabs = computed(() =>
     name: t.store.state.documentName,
     isHome: t.kind === 'home',
     isNewFile: t.kind === 'new-file',
-    isDirty: t.kind === 'document' && holdsUnkeptEdits(t.store),
+    isDirty: t.kind === 'document' && t.store.hasUnsavedChanges(),
     // What kind of file the tab holds, for its icon, as Home marks its files.
     fileKind: t.kind === 'document' ? t.store.state.documentKind : undefined,
     isPreparing: t.store.state.preparation !== null,
@@ -85,7 +85,7 @@ export function createTab(store?: EditorStore, initialGraph?: SceneGraph): Tab {
 }
 
 /** An empty document of this kind, its page in the interface's current theme. */
-export function emptyDocumentGraph(kind: DocumentKind): SceneGraph {
+function emptyDocumentGraph(kind: DocumentKind): SceneGraph {
   return createDocumentGraph(kind, resolvedAppTheme.value)
 }
 
@@ -210,7 +210,7 @@ function activateTab(tab: Tab) {
   activeTabId.value = tab.id
   setActiveEditorStore(tab.store)
   triggerRef(tabsRef)
-  setOpenPencilStore(tab.store)
+  setOpenCanvasStore(tab.store)
 }
 
 /** Activates the tab. False when no tab carries that id, so callers can tell a no-op apart. */
@@ -260,7 +260,7 @@ export async function closeTab(tabId: string, unsaved?: 'save' | 'discard'): Pro
   if (choice === 'discard') await closingTab.store.discardRecovery()
   else await closingTab.store.persistRecoveryNow()
   if (!tabsRef.value.includes(closingTab)) return
-  if (choice !== 'discard' && holdsUnkeptEdits(closingTab.store)) return
+  if (choice !== 'discard' && closingTab.store.hasUnsavedChanges()) return
   rememberDocumentView(closingTab.store)
   removeTab(closingTab)
 }

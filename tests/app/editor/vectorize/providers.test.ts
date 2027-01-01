@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@opencanvas/test-support/fetch'
 
 import {
   extractVectorizedSVGURL,

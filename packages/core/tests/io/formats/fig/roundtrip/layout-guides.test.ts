@@ -1,11 +1,11 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { FigmaAPI, type FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import { FigmaAPI, type FigmaNodeProxy } from '@opencanvas/core/figma-api'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 beforeAll(async () => {
   await initCodec()

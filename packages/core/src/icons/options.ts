@@ -1,5 +1,5 @@
-import { colorToHex, tryParseColor } from '@open-pencil/scene-graph/color'
-import type { IconOptions } from '@open-pencil/scene-graph/icons'
+import { colorToHex, tryParseColor } from '@opencanvas/scene-graph/color'
+import type { IconOptions } from '@opencanvas/scene-graph/icons'
 
 import type { IconOption } from './types'
 

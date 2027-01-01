@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { animatedLayer, motionBaseValue, type KeyframeValue } from '@open-pencil/scene-graph/motion'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import type { Effect } from '@opencanvas/scene-graph'
+import { animatedLayer, motionBaseValue, type KeyframeValue } from '@opencanvas/scene-graph/motion'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
 
 const float = (value: number): KeyframeValue => ({ type: 'FLOAT', value })
 

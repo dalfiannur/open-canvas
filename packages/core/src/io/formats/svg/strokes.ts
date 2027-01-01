@@ -1,4 +1,4 @@
-import type { SceneNode, Stroke } from '@open-pencil/scene-graph'
+import type { SceneNode, Stroke } from '@opencanvas/scene-graph'
 
 import { booleanOutlines } from './boolean/outline'
 import { nextDefId, strokeReach, svgStrokeAttrs } from './defs'

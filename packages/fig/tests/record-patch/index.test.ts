@@ -11,7 +11,7 @@ import {
 } from '#fig/record-patch/index'
 import { deflateSync } from 'fflate'
 
-import { figmaSchema } from '@open-pencil/kiwi/fig'
+import { figmaSchema } from '@opencanvas/kiwi/fig'
 import {
   createNodeChangesMessage,
   encodeMessage,
@@ -19,8 +19,8 @@ import {
   getSchemaBytes,
   initCodec,
   type NodeChange
-} from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+} from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const record = (localID: number, parent: number | null, extra: Partial<NodeChange> = {}) =>
   ({

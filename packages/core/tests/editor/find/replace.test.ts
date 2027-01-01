@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import type { SceneNode, StyleRun } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { SceneNode, StyleRun } from '@opencanvas/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { createEditor, findOnPage, textSearchPattern } from '#core/editor'
 

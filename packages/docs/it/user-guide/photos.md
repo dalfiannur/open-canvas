@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Foto
-description: Riempi un livello con una foto stock gratuita di Unsplash o Pexels in OpenPencil.
+description: Riempi un livello con una foto stock gratuita di Unsplash o Pexels in Open Canvas.
 ---
 
 # Foto
 
-OpenPencil cerca nelle librerie di foto gratuite di [Unsplash](https://unsplash.com) e [Pexels](https://www.pexels.com) a partire dal riempimento immagine di un livello. Entrambe permettono a chiunque di usare le loro foto gratuitamente, ed entrambe richiedono una chiave API per la ricerca, anch’essa gratuita. La chiave resta sul tuo dispositivo.
+Open Canvas cerca nelle librerie di foto gratuite di [Unsplash](https://unsplash.com) e [Pexels](https://www.pexels.com) a partire dal riempimento immagine di un livello. Entrambe permettono a chiunque di usare le loro foto gratuitamente, ed entrambe richiedono una chiave API per la ricerca, anch’essa gratuita. La chiave resta sul tuo dispositivo.
 
 Per cercare e usare le foto serve una connessione di rete al servizio in cui cerchi.
 
@@ -27,6 +27,6 @@ Pexels ha sospeso il rilascio di nuove chiavi API. Se hai già una chiave Pexels
 
 ## Crediti e chiavi
 
-Unsplash e Pexels chiedono che le foto siano attribuite a chi le ha scattate; il selettore indica il fotografo di ogni foto. OpenPencil comunica a Unsplash quando viene usata una delle sue foto, come richiedono i termini della sua API.
+Unsplash e Pexels chiedono che le foto siano attribuite a chi le ha scattate; il selettore indica il fotografo di ogni foto. Open Canvas comunica a Unsplash quando viene usata una delle sue foto, come richiedono i termini della sua API.
 
 Cambia o rimuovi le chiavi in **Impostazioni → Media**. Lo strumento per le foto stock della chat IA usa le stesse chiavi.

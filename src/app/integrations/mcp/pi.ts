@@ -1,8 +1,8 @@
 import {
   MCP_AGENT_HEADER,
   MCP_CHAT_HEADER,
-  OPEN_PENCIL_MCP_SERVER
-} from '@open-pencil/core/constants'
+  OPEN_CANVAS_MCP_SERVER
+} from '@opencanvas/core/constants'
 
 import { getMCPClientToken } from '@/app/automation/mcp/client-token'
 import { getMCPServerURL } from '@/app/automation/mcp/spawn'
@@ -46,6 +46,6 @@ export async function buildPiMCPServers(options?: {
   if (authorizationToken) headers.Authorization = `Bearer ${authorizationToken}`
   return {
     ...Object.fromEntries(entries),
-    [OPEN_PENCIL_MCP_SERVER]: { url: getMCPServerURL(), headers, auth: false }
+    [OPEN_CANVAS_MCP_SERVER]: { url: getMCPServerURL(), headers, auth: false }
   }
 }

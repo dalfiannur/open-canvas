@@ -3,7 +3,7 @@ import { ColorSliderRoot, ColorSliderThumb, ColorSliderTrack } from 'reka-ui'
 import type { Color as RekaColor, ColorChannel, ColorSpace } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useColorSpaces } from '@open-pencil/vue/controls/color-model'
+import { useColorSpaces } from '@opencanvas/vue/controls/color-model'
 
 import { sliderTrackBackground } from '@/components/color-picker-panel/backgrounds'
 import { useColorSliderUI } from '@/components/color-picker-panel/ui'

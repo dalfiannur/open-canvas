@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
-import { canvasLabelForeground } from '@open-pencil/core/canvas'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { canvasLabelForeground } from '@opencanvas/core/canvas'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   figJamColor,
   figJamSectionColorFields,
   figJamSectionTitleColors
-} from '@open-pencil/scene-graph/figjam'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/figjam'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 describe('section title colours', () => {
   // A board titles a section in the outline it draws, which a variable sets per mode and which

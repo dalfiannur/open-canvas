@@ -9,9 +9,9 @@ import {
 } from '#core-tests/io/formats/lottie/import/cases/helpers'
 import pixelmatch from 'pixelmatch'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { readLottie } from '@open-pencil/scene-graph/lottie'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { readLottie } from '@opencanvas/scene-graph/lottie'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createDefaultEditorState } from '#core/editor/state'
 import { previewPage } from '#core/editor/views/preview'

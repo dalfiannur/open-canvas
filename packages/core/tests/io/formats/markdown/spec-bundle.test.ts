@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { readSpecBundle } from '@open-pencil/comark'
-import { createSpecNode, renderSpecMarkdown } from '@open-pencil/core/specs'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { readSpecBundle } from '@opencanvas/comark'
+import { createSpecNode, renderSpecMarkdown } from '@opencanvas/core/specs'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 

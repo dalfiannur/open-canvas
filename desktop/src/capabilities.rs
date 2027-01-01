@@ -1,16 +1,16 @@
 //! Features a package switches off in its launcher environment, so the app never asks which
 //! package it came from: a Snap or Flatpak sets both to `0`, an AUR or Nix package only
-//! `OPENPENCIL_SELF_UPDATE`. Unset keeps a feature on, as in the GitHub release builds.
+//! `OPENCANVAS_SELF_UPDATE`. Unset keeps a feature on, as in the GitHub release builds.
 
 use std::ffi::OsStr;
 
 use serde::Serialize;
 
 /// The built-in updater: its plugin, the startup check, and the macOS menu item.
-const SELF_UPDATE_ENV: &str = "OPENPENCIL_SELF_UPDATE";
+const SELF_UPDATE_ENV: &str = "OPENCANVAS_SELF_UPDATE";
 /// Starting host programs: ACP agents, `npm` installs, the MCP server, and the Pi harness
 /// (`crate::host`).
-const HOST_PROCESSES_ENV: &str = "OPENPENCIL_HOST_PROCESSES";
+const HOST_PROCESSES_ENV: &str = "OPENCANVAS_HOST_PROCESSES";
 
 /// The main window's capability, for tests that check what it allows.
 #[cfg(test)]
@@ -38,7 +38,7 @@ impl DesktopCapabilities {
     )]
     pub fn init_script(&self) -> String {
         let json = serde_json::to_string(self).expect("two booleans serialize");
-        format!("window.__OPENPENCIL_DESKTOP_CAPABILITIES__ = Object.freeze({json});")
+        format!("window.__OPENCANVAS_DESKTOP_CAPABILITIES__ = Object.freeze({json});")
     }
 }
 
@@ -101,7 +101,7 @@ mod tests {
         };
         assert_eq!(
             capabilities.init_script(),
-            r#"window.__OPENPENCIL_DESKTOP_CAPABILITIES__ = Object.freeze({"selfUpdate":false,"hostProcesses":true});"#
+            r#"window.__OPENCANVAS_DESKTOP_CAPABILITIES__ = Object.freeze({"selfUpdate":false,"hostProcesses":true});"#
         );
     }
 }

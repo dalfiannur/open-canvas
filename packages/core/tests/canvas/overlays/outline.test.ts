@@ -1,8 +1,8 @@
 import { afterAll, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { dashEffect, withScreenStroke } from '#core/canvas/overlays/outline'
 

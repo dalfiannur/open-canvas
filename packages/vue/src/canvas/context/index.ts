@@ -1,6 +1,6 @@
 import { type ComputedRef, type InjectionKey, type Ref, inject, provide } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 export interface CanvasContext {
   canvasRef: Ref<HTMLCanvasElement | null>
@@ -21,6 +21,6 @@ export function provideCanvas(ctx: CanvasContext) {
 
 export function useCanvasContext(): CanvasContext {
   const ctx = inject(CANVAS_KEY)
-  if (!ctx) throw new Error('[open-pencil] useCanvasContext() called outside <CanvasRoot>')
+  if (!ctx) throw new Error('[opencanvas] useCanvasContext() called outside <CanvasRoot>')
   return ctx
 }

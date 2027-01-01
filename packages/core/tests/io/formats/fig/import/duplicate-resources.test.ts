@@ -5,12 +5,12 @@ import {
   madeDuplicateResourcesLocal,
   parseFigFile,
   populateAllFigPages
-} from '@open-pencil/core/io/formats/fig'
-import { figArchiveRecordInfo, parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { LIBRARY_RED, libraryResourcesPastedTwice } from '@open-pencil/test-support/library'
+} from '@opencanvas/core/io/formats/fig'
+import { figArchiveRecordInfo, parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { LIBRARY_RED, libraryResourcesPastedTwice } from '@opencanvas/test-support/library'
 
 beforeAll(initCodec)
 

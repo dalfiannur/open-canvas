@@ -1,4 +1,4 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 const editor = useEditorSetupWithClear('/?test')
@@ -6,7 +6,7 @@ const editor = useEditorSetupWithClear('/?test')
 async function rightClickSelected(): Promise<void> {
   const box = expectDefined(await editor.canvas.canvas.boundingBox(), 'canvas bounds')
   const point = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store || store.state.selectedIds.size !== 1) return null
     const node = store.graph.getNode([...store.state.selectedIds][0])
     if (!node) return null
@@ -23,7 +23,7 @@ async function rightClickSelected(): Promise<void> {
 
 async function createImageNode(): Promise<string> {
   return editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
 
     const imageCanvas = document.createElement('canvas')

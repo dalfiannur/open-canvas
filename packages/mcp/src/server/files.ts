@@ -1,8 +1,8 @@
 import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 
-import { MAX_REMOTE_FILE_BYTES } from '@open-pencil/core/io/remote'
-import { errorMessage } from '@open-pencil/std/errors'
+import { MAX_REMOTE_FILE_BYTES } from '@opencanvas/core/io/remote'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import type { MCPRoots } from '#mcp/root'
 import { readInsideRoot, writeInsideRoot } from '#mcp/tool/output'

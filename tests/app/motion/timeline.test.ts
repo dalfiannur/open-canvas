@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createSecondFrame } from '#tests/helpers/canvas/motion/scene'
 import { closeCanvases, installCanvasDom } from '#tests/helpers/components/canvas-input'

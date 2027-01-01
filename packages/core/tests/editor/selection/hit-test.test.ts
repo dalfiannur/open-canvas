@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Font } from '@open-pencil/canvaskit'
-import { createEditor } from '@open-pencil/core'
+import type { Font } from '@opencanvas/canvaskit'
+import { createEditor } from '@opencanvas/core'
 
 import {
   hitTestComponentLabel,

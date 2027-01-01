@@ -1,9 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import {
-  keyframeTracksToSpec,
-  presetsToSpec,
-  timelineToSpec
-} from '@open-pencil/scene-graph/motion'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { keyframeTracksToSpec, presetsToSpec, timelineToSpec } from '@opencanvas/scene-graph/motion'
 
 import type { JSXProp, JSXValue } from './value'
 

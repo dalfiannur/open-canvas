@@ -1,4 +1,4 @@
-import type { MetricsSnapshot } from '@open-pencil/feedback/contract'
+import type { MetricsSnapshot } from '@opencanvas/feedback/contract'
 
 /** The rows the dashboard's charts and lists take, named after the API's own shape. */
 export type DailyActiveDay = MetricsSnapshot['dailyActive'][number]
@@ -13,7 +13,6 @@ export type StepEntries = MetricsSnapshot['stepEntries']
 export type PlatformCount = MetricsSnapshot['platforms'][number]
 export type Release = MetricsSnapshot['releases'][number]
 export type DailyContributors = MetricsSnapshot['github']['activity']['contributors'][number]
-export type DailyCloud = NonNullable<MetricsSnapshot['cloud']>['days'][number]
 export type DailySharing = MetricsSnapshot['sharing'][number]
 export type DailyNpm = MetricsSnapshot['npm']['daily'][number]
 export type CampaignCount = NonNullable<MetricsSnapshot['usage']>['campaigns'][number]

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Editor } from '@open-pencil/core'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { EditorCommandId } from '@open-pencil/vue/editor/commands'
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { Editor } from '@opencanvas/core'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import type { EditorCommandId } from '@opencanvas/vue/editor/commands'
+import type { MenuEntry } from '@opencanvas/vue/editor/menu-model'
 
 import {
   buildCanvasMenu,

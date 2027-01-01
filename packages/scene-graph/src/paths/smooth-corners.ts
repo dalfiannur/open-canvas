@@ -1,4 +1,4 @@
-import { minOf } from '@open-pencil/std/arrays'
+import { minOf } from '@opencanvas/std/arrays'
 
 import type { SceneNode } from '../types'
 import type { PathSink } from './sink'

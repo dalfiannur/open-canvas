@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { hitTestMeshHandles, meshHandleLayout } from '@open-pencil/core/geometry'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { copyFills } from '@open-pencil/scene-graph/copy'
-import { imageHeader } from '@open-pencil/scene-graph/images'
-import { meshOfPaint, uniformMesh } from '@open-pencil/scene-graph/mesh'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { hitTestMeshHandles, meshHandleLayout } from '@opencanvas/core/geometry'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { copyFills } from '@opencanvas/scene-graph/copy'
+import { imageHeader } from '@opencanvas/scene-graph/images'
+import { meshOfPaint, uniformMesh } from '@opencanvas/scene-graph/mesh'
+import { stillContentKey } from '@opencanvas/scene-graph/paints'
 
 const RED = { r: 1, g: 0, b: 0, a: 1 }
 const BLUE = { r: 0, g: 0, b: 1, a: 1 }

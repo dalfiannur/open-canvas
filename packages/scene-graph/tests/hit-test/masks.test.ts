@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { maskRuns } from '@open-pencil/scene-graph/masks'
-import { SOLID_FILL } from '@open-pencil/test-support/scene'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { maskRuns } from '@opencanvas/scene-graph/masks'
+import { SOLID_FILL } from '@opencanvas/test-support/scene'
 
 describe('mask runs', () => {
   const runsOf = (layers: string) => maskRuns(layers.split(''), (layer) => layer === 'M')

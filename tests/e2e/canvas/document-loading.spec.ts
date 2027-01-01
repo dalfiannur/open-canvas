@@ -8,7 +8,7 @@ const editor = useEditorSetup('/?test&no-chrome&no-rulers')
 // The overlay's stages, progress and texts are checked in tests/app/editor/preparation.
 test('draws the loading brand mark in both appearances', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.preparationController.begin({
       kind: 'document-open',
@@ -31,7 +31,7 @@ test('draws the loading brand mark in both appearances', async () => {
   }
 
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) return
     store.preparationController.dispose()
   })

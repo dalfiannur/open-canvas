@@ -1,6 +1,6 @@
 import { pickBy } from 'es-toolkit'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 import { BOARD_GRID } from '#core/constants'
 import {

@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { buildParagraph, nodeFontReadiness } from '#core/canvas/text'
 import { TextLayout } from '#core/canvas/text/layout'

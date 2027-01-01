@@ -12,7 +12,7 @@ const sets = (page: () => Page) =>
 
 test('layers inside a component and an instance outline in component purple', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const graph = store.graph
     const pageId = store.state.currentPageId

@@ -1,8 +1,8 @@
 import { mapValues } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { tryParseColor } from '@open-pencil/scene-graph/color'
-import { STICKY_COLORS } from '@open-pencil/scene-graph/generated'
+import { tryParseColor } from '@opencanvas/scene-graph/color'
+import { STICKY_COLORS } from '@opencanvas/scene-graph/generated'
 import {
   clampLayoutLength,
   MAX_GRID_LINE,
@@ -10,9 +10,9 @@ import {
   MAX_GRID_TRACKS,
   MAX_LAYOUT_LENGTH,
   MAX_SKEW
-} from '@open-pencil/scene-graph/layout'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { MAX_SPEC_SOURCE_LENGTH } from '@open-pencil/scene-graph/specs'
+} from '@opencanvas/scene-graph/layout'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { MAX_SPEC_SOURCE_LENGTH } from '@opencanvas/scene-graph/specs'
 
 import {
   CONNECTOR_LINE,

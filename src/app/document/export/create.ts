@@ -1,9 +1,9 @@
 import { uniq } from 'es-toolkit'
 
-import type { Editor, EditorState } from '@open-pencil/core'
-import type { BuiltinIOFormatId, ExportRequest, IORegistry } from '@open-pencil/core/io'
-import { fileName } from '@open-pencil/core/io/file-names'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { Editor, EditorState } from '@opencanvas/core'
+import type { BuiltinIOFormatId, ExportRequest, IORegistry } from '@opencanvas/core/io'
+import { fileName } from '@opencanvas/core/io/file-names'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import {
   createExportTargetActions,

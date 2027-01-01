@@ -2,16 +2,11 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { effectScope, shallowReactive } from 'vue'
 
-import {
-  canvasRootId,
-  createDefaultEditorState,
-  createEditor,
-  type Editor
-} from '@open-pencil/core'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { captureTouchedCheckpoint } from '@open-pencil/scene-graph/checkpoint'
-import { colorToFill } from '@open-pencil/scene-graph/color'
-import { withWebPage } from '@open-pencil/scene-graph/web-page'
+import { canvasRootId, createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { captureTouchedCheckpoint } from '@opencanvas/scene-graph/checkpoint'
+import { colorToFill } from '@opencanvas/scene-graph/color'
+import { withWebPage } from '@opencanvas/scene-graph/web-page'
 
 import type { LayerRow } from '#vue/primitives/LayerTree/context'
 import { buildLayerTreeModel, visibleLayerRows } from '#vue/primitives/LayerTree/model'

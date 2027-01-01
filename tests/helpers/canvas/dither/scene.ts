@@ -1,7 +1,7 @@
 import { range } from 'es-toolkit'
 
-import type { Effect, SceneGraph } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Effect, SceneGraph } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { linearGradient, solid } from '../paints'
 

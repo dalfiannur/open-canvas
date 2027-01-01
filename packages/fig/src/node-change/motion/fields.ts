@@ -4,7 +4,7 @@ import {
   type EffectMotionField,
   type MotionField,
   type PaintMotionField
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 
 import { VARIABLE_BINDING_FIELDS } from '../variable/bindings'
 

@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { SELECTION_COLOR } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SELECTION_COLOR } from '@opencanvas/core/constants'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditorStore } from '@/app/editor/session/create'
 import { appPreferences, DEFAULT_APP_PREFERENCES } from '@/app/settings/preferences/store'

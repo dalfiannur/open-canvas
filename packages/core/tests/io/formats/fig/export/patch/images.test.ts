@@ -3,19 +3,19 @@ import { expect, setDefaultTimeout, test } from 'bun:test'
 import { encodeArchive, open } from '#core-tests/helpers/fig/archive'
 import { fixtureBytes, layerNamed, recordsOf } from '#core-tests/helpers/fig/patch'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
 import {
   createMeshPaint,
   meshOfPaint,
   uniformMesh,
   withMeshPaints
-} from '@open-pencil/scene-graph/mesh'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/mesh'
+import { stillContentKey } from '@opencanvas/scene-graph/paints'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 setDefaultTimeout(60_000)
 

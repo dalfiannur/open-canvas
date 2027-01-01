@@ -1,5 +1,5 @@
-import { DEADLINE_MS, sleep } from '@open-pencil/std/timing'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { DEADLINE_MS, sleep } from '@opencanvas/std/timing'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 /**
  * An MCP client talking to the stdio bridge (`packages/mcp/src/stdio.ts`) in a child process, once
@@ -11,22 +11,22 @@ export async function createStdioClient(socketPath: string, authToken: string | 
   const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio')
   const env: Record<string, string> = {}
   for (const [key, value] of Object.entries(process.env)) {
-    if (!key.startsWith('OPENPENCIL_MCP_') && value !== undefined) {
+    if (!key.startsWith('OPENCANVAS_MCP_') && value !== undefined) {
       env[key] = value
     }
   }
-  if (process.env.OPENPENCIL_MCP_DISCOVERY_PATH) {
-    env.OPENPENCIL_MCP_DISCOVERY_PATH = process.env.OPENPENCIL_MCP_DISCOVERY_PATH
+  if (process.env.OPENCANVAS_MCP_DISCOVERY_PATH) {
+    env.OPENCANVAS_MCP_DISCOVERY_PATH = process.env.OPENCANVAS_MCP_DISCOVERY_PATH
   }
   env.PATH = process.env.PATH ?? ''
-  // Only set OPENPENCIL_MCP_SOCKET when a socket path exists.
+  // Only set OPENCANVAS_MCP_SOCKET when a socket path exists.
   // An empty string on Windows would break the stdio bridge's transport
   // discovery (it would try to connect to an empty socket path).
   if (socketPath) {
-    env.OPENPENCIL_MCP_SOCKET = socketPath
+    env.OPENCANVAS_MCP_SOCKET = socketPath
   }
   if (authToken) {
-    env.OPENPENCIL_MCP_AUTH_TOKEN = authToken
+    env.OPENCANVAS_MCP_AUTH_TOKEN = authToken
   }
   const transport = new StdioClientTransport({
     command: process.execPath,

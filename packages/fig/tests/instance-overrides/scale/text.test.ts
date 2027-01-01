@@ -7,8 +7,8 @@ import {
 import { materializeDocument } from '#fig/document/materialize'
 import { pick } from 'es-toolkit/object'
 
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 // Figma's values, read through its Plugin API: it multiplies at float32 at each instance level,
 // innermost first, which rounding the whole product once misses for the letter spacing.

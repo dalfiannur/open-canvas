@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { GridTrack } from '@open-pencil/scene-graph'
-import { parseCSSGridTracks } from '@open-pencil/scene-graph/css'
-import { MAX_GRID_TRACKS } from '@open-pencil/scene-graph/layout'
+import type { GridTrack } from '@opencanvas/scene-graph'
+import { parseCSSGridTracks } from '@opencanvas/scene-graph/css'
+import { MAX_GRID_TRACKS } from '@opencanvas/scene-graph/layout'
 
 const fr = (value: number): GridTrack => ({ sizing: 'FR', value })
 const fixed = (value: number): GridTrack => ({ sizing: 'FIXED', value })

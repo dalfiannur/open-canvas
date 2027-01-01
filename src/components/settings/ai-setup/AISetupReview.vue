@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { OnboardingPlan } from '@/app/ai/models/settings/onboarding/plan'
 import { AI_MODEL_ROLES, isModelRoleInUse } from '@/app/ai/models/types'

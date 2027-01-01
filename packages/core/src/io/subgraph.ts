@@ -1,14 +1,11 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { copyImages } from '@open-pencil/scene-graph/images'
-import {
-  createPatternSourceLookup,
-  resolvedPatternSourceIds
-} from '@open-pencil/scene-graph/paints'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { copyImages } from '@opencanvas/scene-graph/images'
+import { createPatternSourceLookup, resolvedPatternSourceIds } from '@opencanvas/scene-graph/paints'
 import {
   copyVariableTables,
   layerDependencies,
   type LayerDependencies
-} from '@open-pencil/scene-graph/transfer'
+} from '@opencanvas/scene-graph/transfer'
 
 import type { ExportTarget } from './types'
 

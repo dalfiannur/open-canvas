@@ -1,7 +1,7 @@
 import { pick } from 'es-toolkit/object'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { AnimatedLayer, MotionTransform } from '@open-pencil/scene-graph/motion'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { AnimatedLayer, MotionTransform } from '@opencanvas/scene-graph/motion'
 
 import { extractExportGraph } from '#core/io/subgraph'
 import { layOutScopesOnce } from '#core/layout'

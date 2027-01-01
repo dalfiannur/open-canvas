@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { slideRows } from '@open-pencil/scene-graph/slides'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { slideRows } from '@opencanvas/scene-graph/slides'
 
 import { findPageId } from './subgraph'
 import type { ExportRequest } from './types'

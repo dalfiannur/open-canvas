@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { FONT_FIXTURES } from '@open-pencil/test-support/fonts/files'
+import { faceStyleKey } from '@opencanvas/scene-graph/font-style'
+import { FONT_FIXTURES } from '@opencanvas/test-support/fonts/files'
 
 import {
   chooseInstalledFace,

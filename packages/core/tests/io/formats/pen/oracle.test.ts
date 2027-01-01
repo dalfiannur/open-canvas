@@ -5,24 +5,24 @@ import { join } from 'node:path'
 import { once, pick } from 'es-toolkit'
 import * as v from 'valibot'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 import {
   createIconifyProvider,
   createIconSetsProvider,
   createMaterialSymbolsProvider,
   MATERIAL_SYMBOLS_PREFIXES
-} from '@open-pencil/core/icons'
-import { IORegistry, penFormat } from '@open-pencil/core/io'
+} from '@opencanvas/core/icons'
+import { IORegistry, penFormat } from '@opencanvas/core/io'
 import {
   comparePNGs,
   createCanvasKitRasterCodec,
   headlessRenderNodes
-} from '@open-pencil/core/io/formats/raster'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { fontManager, prepareGraphFonts, WEB_FONT_PROVIDER_IDS } from '@open-pencil/core/text'
-import { parsePenDocument, penPages } from '@open-pencil/pen'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+} from '@opencanvas/core/io/formats/raster'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { fontManager, prepareGraphFonts, WEB_FONT_PROVIDER_IDS } from '@opencanvas/core/text'
+import { parsePenDocument, penPages } from '@opencanvas/pen'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { iconSetSchema } from '#core/icons/schema'
 

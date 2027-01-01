@@ -13,9 +13,9 @@ let stubbed = false
 export function stubScriptImports(): void {
   if (stubbed) return
   stubbed = true
-  const NAMESPACE = 'open-pencil-script-import'
+  const NAMESPACE = 'opencanvas-script-import'
   Bun.plugin({
-    name: 'open-pencil-script-import',
+    name: 'opencanvas-script-import',
     setup(build) {
       build.onResolve({ filter: /\?script(-file)?$/ }, ({ path }) => ({
         path,

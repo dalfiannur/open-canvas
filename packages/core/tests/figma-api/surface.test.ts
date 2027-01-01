@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 import ts from 'typescript'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { FigmaAPI } from '#core/figma-api/index'
 import { FIGMA_API_HOST_MEMBERS, SERIALIZATION_MEMBERS } from '#core/figma-api/surface'
@@ -117,13 +117,13 @@ describe('the scripting surface is Figma’s Plugin API', () => {
     expect(beyondFigma(figma, figmaMembers('PluginAPI'), FIGMA_API_HOST_MEMBERS)).toEqual([])
   })
 
-  test('a script reaches no scene graph or raw layer from figma, openpencil, or a node', async () => {
+  test('a script reaches no scene graph or raw layer from figma, opencanvas, or a node', async () => {
     const component = figma.createComponent()
     const style = figma.createPaintStyle()
     const collection = figma.variables.createVariableCollection('Tokens')
     const roots = await compileScript(`return {
       figma,
-      openpencil,
+      opencanvas,
       page: figma.currentPage,
       root: figma.root,
       frame: figma.createFrame(),

@@ -2,13 +2,13 @@ import { expect } from 'bun:test'
 
 import { unpremultipliedPixels } from '#core-tests/helpers/figma-rows'
 
-import type { Image } from '@open-pencil/canvaskit'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { maxOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Image } from '@opencanvas/canvaskit'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { renderNodesToImage } from '@opencanvas/core/io/formats/raster'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
+import { maxOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const ck = await getCanvasKit()
 

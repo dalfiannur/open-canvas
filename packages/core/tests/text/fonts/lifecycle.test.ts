@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import { FontManager, fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import type { CanvasKit, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import { FontManager, fontManager } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { isTextPictureCurrent } from '#core/canvas/renderer/fonts'
 import { nodeFontReadiness } from '#core/canvas/text'

@@ -1,7 +1,7 @@
 import { unzipSync } from 'fflate'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { installNativeFigArchives } from '@/app/document/io/native-fig'
 

@@ -3,19 +3,19 @@ import { readFileSync } from 'node:fs'
 
 import { decode } from 'js-base64'
 
-import { loadDrawIO } from '@open-pencil/drawio'
-import { SceneGraph, type Effect, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex, convertColor } from '@open-pencil/scene-graph/color'
+import { loadDrawIO } from '@opencanvas/drawio'
+import { SceneGraph, type Effect, type Fill, type SceneNode } from '@opencanvas/scene-graph'
+import { colorToHex, convertColor } from '@opencanvas/scene-graph/color'
 import {
   boundEndpoint,
   connectorSublayers,
   createConnector,
   freeEndpoint
-} from '@open-pencil/scene-graph/connectors'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { createShapeWithText } from '@open-pencil/scene-graph/generated'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/connectors'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { createShapeWithText } from '@opencanvas/scene-graph/generated'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 import type { ExportTarget } from '#core/io'

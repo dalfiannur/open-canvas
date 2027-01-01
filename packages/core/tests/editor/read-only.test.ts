@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, executeAtomicTool, ReadOnlyDocumentError } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor, executeAtomicTool, ReadOnlyDocumentError } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { READ_ONLY_ACTIONS } from '#core/editor/read-only/actions'
 

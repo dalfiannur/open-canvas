@@ -77,7 +77,7 @@
   "sharingUsageStatsDescription": "개인을 식별하지 않는 무작위 ID로 사용한 기능과 파일 형식을 전송합니다. 동의하지 않으면 꺼져 있습니다.",
   "sharingDetails": "전송되는 항목",
   "sharingUnofficialBuild": "이 빌드는 아무것도 전송하지 않습니다. 핑과 사용 통계는 공식 Open Canvas 릴리스에서만 전송됩니다.",
-  "sharingDisabledByEnvironment": "환경 변수 OPENPENCIL_TELEMETRY 또는 DO_NOT_TRACK 설정으로 꺼져 있습니다.",
+  "sharingDisabledByEnvironment": "환경 변수 OPENCANVAS_TELEMETRY 또는 DO_NOT_TRACK 설정으로 꺼져 있습니다.",
   "sharingQuestionTitle": "Open Canvas 개선에 참여하시겠습니까?",
   "sharingQuestionDescription": "익명 사용 통계(앱 실행, 파일 형식, 사용 기능)를 공유합니다. 디자인, 파일 이름, 프롬프트는 절대 전송되지 않습니다. 이 정보는 다음 개발 방향을 정하고 Open Canvas의 사용 현황을 보여 주어 프로젝트 지원을 이어가는 데 도움이 됩니다.",
   "sharingQuestionDecline": "공유 안 함",

@@ -7,7 +7,7 @@ const URL_SCHEME = Object.fromEntries(
 )
 
 /**
- * Sections that moved to pages of their own when OpenPencil Cloud got its own section. The server
+ * Sections that moved to another page or were renamed. The server
  * redirects the old pages (`public/_redirects`) and the browser keeps the `#section`, which the
  * new page doesn't have, so the first load sends it on to where that section lives now.
  */
@@ -149,60 +149,6 @@ const MOVED_SECTIONS: Record<string, Record<string, string>> = {
     'follow-mode': '/user-guide/collaboration#follow-someone',
     'how-it-works': '/user-guide/collaboration#where-the-file-lives',
     tips: '/user-guide/collaboration#share-a-file'
-  },
-  // Was /user-guide/openpencil-cloud.
-  '/cloud/': {
-    'connect-a-server': '/cloud/connect',
-    'your-account': '/cloud/account',
-    'find-documents-on-home': '/cloud/documents#find-documents-on-home',
-    'restore-a-deleted-document': '/cloud/documents#restore-a-deleted-document',
-    'save-a-document-to-cloud': '/cloud/documents#save-a-document-to-cloud',
-    'where-a-document-stands': '/cloud/documents#when-a-document-needs-you',
-    'when-a-document-changed-in-two-places':
-      '/cloud/documents#choose-a-version-after-changes-in-two-places',
-    'version-history': '/cloud/documents#go-back-to-an-earlier-version',
-    'document-links': '/cloud/documents#share-a-document-s-address',
-    'work-in-a-team-workspace': '/cloud/sharing#make-a-team-workspace',
-    'share-a-document': '/cloud/sharing#share-a-document',
-    'open-an-invitation': '/cloud/sharing#open-an-invitation',
-    'edit-together': '/cloud/sharing#edit-together',
-    'ai-on-cloud': '/cloud/ai'
-  },
-  // The Cloud pages' sections were renamed by the task each one answers.
-  '/cloud/documents/': {
-    'where-a-document-stands': '/cloud/documents#when-a-document-needs-you',
-    'when-a-document-changed-in-two-places':
-      '/cloud/documents#choose-a-version-after-changes-in-two-places',
-    'version-history': '/cloud/documents#go-back-to-an-earlier-version',
-    'document-links': '/cloud/documents#share-a-document-s-address'
-  },
-  '/cloud/sharing/': {
-    'work-in-a-team-workspace': '/cloud/sharing#make-a-team-workspace'
-  },
-  '/cloud/support/': {
-    'the-hosted-service': '/cloud/support#get-help-with-the-hosted-service',
-    'problems-with-the-editor': '/cloud/support#report-a-problem-with-the-editor',
-    'a-server-your-team-runs': '/cloud/support#get-help-on-your-team-s-server'
-  },
-  // Was /reference/self-hosting-cloud.
-  '/cloud/self-hosting/': {
-    'cloudflare-workers': '/cloud/self-hosting/cloudflare',
-    services: '/cloud/self-hosting/ai-services',
-    email: '/cloud/self-hosting/storage-and-email#email',
-    storage: '/cloud/self-hosting/storage-and-email#storage',
-    'operator-commands': '/cloud/self-hosting/operations#operator-commands',
-    'error-tracking': '/cloud/self-hosting/operations#error-tracking',
-    'backups-and-upgrades': '/cloud/self-hosting/operations#backups-and-upgrades',
-    hardening: '/cloud/self-hosting/operations#hardening',
-    // Settings for access and features became a page of their own.
-    'the-editor-address': '/cloud/self-hosting/features#the-editor-address',
-    'embedding-in-other-sites': '/cloud/self-hosting/features#embedding-in-other-sites',
-    'your-name-on-the-server-s-pages':
-      '/cloud/self-hosting/features#your-name-on-the-server-s-pages',
-    'editor-versions': '/cloud/self-hosting/features#editor-versions',
-    'terms-and-privacy': '/cloud/self-hosting/features#terms-and-privacy',
-    'connected-apps': '/cloud/self-hosting/features#connected-apps',
-    'community-gallery': '/cloud/self-hosting/features#community-gallery'
   }
 }
 

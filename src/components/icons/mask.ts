@@ -1,6 +1,6 @@
 import { h, type FunctionalComponent } from 'vue'
 
-import { svgDataURL } from '@open-pencil/scene-graph/images'
+import { svgDataURL } from '@opencanvas/scene-graph/images'
 
 /**
  * An icon drawn from `svg` in the text color through a mask, so the markup never runs in the

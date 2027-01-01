@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { openExternalLink } from '@/app/shell/ui'
 import { nodeIcon } from '@/components/icons'

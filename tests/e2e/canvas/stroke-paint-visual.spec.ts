@@ -1,4 +1,4 @@
-import type { StrokeCap } from '@open-pencil/scene-graph'
+import type { StrokeCap } from '@opencanvas/scene-graph'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 import { strokeSceneDriver } from '#tests/helpers/canvas/strokes/driver'
@@ -13,7 +13,7 @@ const gradientLines = strokeSceneDriver(() => editor.page, 'createGradientLinesS
  */
 test('gradient strokes', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
     const stops = [

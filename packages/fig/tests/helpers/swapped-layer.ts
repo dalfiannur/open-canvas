@@ -1,12 +1,12 @@
 import { propertyBinding } from '#fig-tests/helpers/component-props'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
+import type { GUID } from '@opencanvas/kiwi/fig'
 import type {
   NodeChange,
   VariableAliasValue,
   VariableConsumptionEntry
-} from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+} from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 export const NARROW_WIDTH = guid(50)
 export const WIDE_WIDTH = guid(51)

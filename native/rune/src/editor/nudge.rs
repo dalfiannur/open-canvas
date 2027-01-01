@@ -1,7 +1,7 @@
 //! The arrow keys: they move the selected layers by a unit of the page, or ten with `Shift`, and
 //! one that auto layout places by a turn or a cell.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     history::Property,
     layout::{Direction, flow_of, step_cell, step_index},
 };

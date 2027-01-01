@@ -1,8 +1,8 @@
 import { createEventHook } from '@vueuse/core'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage, isAbortError } from '@open-pencil/std/errors'
-import { nextShownFrame } from '@open-pencil/vue/shared/frame'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { errorMessage, isAbortError } from '@opencanvas/std/errors'
+import { nextShownFrame } from '@opencanvas/vue/shared/frame'
 
 import { applyImportedDocument } from '@/app/document/io/imported-document'
 import type { EditorPreparationHandle as DocumentLoadSession } from '@/app/editor/preparation/types'
@@ -21,9 +21,8 @@ import {
 
 /**
  * A tab a document opens in: a new one, or an untouched empty design in front; never Home. A
- * restored copy is not untouched, though it has no history or source, and may still be on its way
- * to a server. `from` is the tab in front when the open began, which comes back to the front if
- * the open fails.
+ * restored copy is not untouched, though it has no history or source. `from` is the tab in front
+ * when the open began, which comes back to the front if the open fails.
  */
 export type OpeningTab = { store: EditorStore; created: boolean; from: Tab | undefined }
 
@@ -75,14 +74,6 @@ async function discardFailedRecovery(store: EditorStore): Promise<void> {
   })
 }
 
-const documentReplaced = createEventHook<EditorStore>()
-
-/**
- * Hears a tab's store take another document, as when opening a file reuses an untouched tab,
- * so whatever was kept about the document it showed can be dropped.
- */
-export const onTabDocumentReplaced = documentReplaced.on
-
 const documentShown = createEventHook<EditorStore>()
 
 /**
@@ -106,7 +97,6 @@ export async function showImportedGraph(
   // The page this tab will show is prepared by switchPage below. Preparing the first page in a
   // staging editor would load its fonts twice, and an inactive Cover page stays lazy until used.
   await applyImportedDocument(store, graph, load, { prepare: false, beforeReplace })
-  void documentReplaced.trigger(store)
   load?.signal.throwIfAborted()
   await prepare?.()
   try {

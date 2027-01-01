@@ -3,7 +3,7 @@ import {
   documentThumbnail,
   documentThumbnailId,
   setDocumentThumbnail
-} from '@open-pencil/scene-graph/thumbnail'
+} from '@opencanvas/scene-graph/thumbnail'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

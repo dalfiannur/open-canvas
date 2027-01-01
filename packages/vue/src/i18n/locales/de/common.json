@@ -44,8 +44,6 @@
   "clear": "Löschen",
   "dismiss": "Schließen",
   "browserSupport": "Browser-Unterstützung prüfen",
-  "showPassword": "Passwort anzeigen",
-  "hidePassword": "Passwort verbergen",
   "selected": "Ausgewählt",
   "typeToConfirm": "Gib zur Bestätigung „{text}“ ein."
 }

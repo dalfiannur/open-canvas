@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { lineStepPixels, paragraphSpacingAt } from '@open-pencil/scene-graph/text'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { faceStyleKey } from '@opencanvas/scene-graph/font-style'
+import { lineStepPixels, paragraphSpacingAt } from '@opencanvas/scene-graph/text'
 
 import { rangeCapHeight } from '#core/text/character/face'
 import { measureTextWithFont, wrappedLines, type MeasuredTextLines } from '#core/text/font/glyphs'

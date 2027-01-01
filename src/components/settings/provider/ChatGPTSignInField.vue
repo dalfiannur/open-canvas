@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { ProfileSignInStatus } from '@/app/ai/models/settings/profile-editor/sign-in'
 import AppButton from '@/components/ui/button/AppButton.vue'

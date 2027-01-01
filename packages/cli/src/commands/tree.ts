@@ -1,7 +1,7 @@
 import type { TreeNode } from 'agentfmt'
 import { defineCommand } from 'citty'
 
-import type { PageTreeResult, TreeEntry } from '@open-pencil/core/tools'
+import type { PageTreeResult, TreeEntry } from '@opencanvas/core/tools'
 
 import { pageOptions } from '#cli/app/target'
 import { fmtTree, entity, formatType } from '#cli/format'

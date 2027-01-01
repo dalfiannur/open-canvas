@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { createValueHistory, emptyEntry, setValue } from '@open-pencil/test-support/undo'
+import { createValueHistory, emptyEntry, setValue } from '@opencanvas/test-support/undo'
 
 test('discarding nested batches preserves committed undo/redo without replay or notifications', () => {
   let changes = 0

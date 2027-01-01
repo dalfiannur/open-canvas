@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 /** Where a top-level layer's preview island puts one of its layers, without the canvas zoom. */
 export function previewBox(page: Page, islandId: string, name: string): Promise<Rect> {

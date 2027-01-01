@@ -1,13 +1,13 @@
-# @open-pencil/embed
+# @opencanvas/embed
 
-The messages between an OpenPencil frame and the page around it, for the self-hosted web app and Cloud embeds alike. It depends only on [Valibot](https://valibot.dev), [ufo](https://github.com/unjs/ufo), and `@open-pencil/std`.
+The messages between an Open Canvas frame and the page around it, for the self-hosted web app. It depends only on [Valibot](https://valibot.dev), [ufo](https://github.com/unjs/ufo), and `@opencanvas/std`.
 
-`embedOpenPencil` puts an OpenPencil frame in place of an element, names your page as its `embedder`, and resolves once the frame answers:
+`embedOpenCanvas` puts an Open Canvas frame in place of an element, names your page as its `embedder`, and resolves once the frame answers:
 
 ```ts
-import { embedOpenPencil } from '@open-pencil/embed'
+import { embedOpenCanvas } from '@opencanvas/embed'
 
-const editor = await embedOpenPencil('#editor', 'https://design.example.com/', {
+const editor = await embedOpenCanvas('#editor', 'https://design.example.com/', {
   // Called when the document is saved in the frame: from the menu, the keyboard, autosave, or
   // before a tab closes. The frame counts it saved once this returns, so throw when it is not.
   save: async ({ file }) => {
@@ -22,7 +22,7 @@ editor.on('edited', ({ edited }) => showUnsavedBadge(edited))
 const copy = await editor.export()
 ```
 
-For a frame your page already has, `connectOpenPencil(iframe, { save })` connects to it; its `src` must name your page's origin as `embedder`. Either way the connection works whether the frame loaded before or after, and `signal` stops waiting for a frame that never answers.
+For a frame your page already has, `connectOpenCanvas(iframe, { save })` connects to it; its `src` must name your page's origin as `embedder`. Either way the connection works whether the frame loaded before or after, and `signal` stops waiting for a frame that never answers.
 
 | Message | Direction | What it does |
 | --- | --- | --- |
@@ -32,6 +32,6 @@ For a frame your page already has, `connectOpenPencil(iframe, { save })` connect
 | `opened({ name })` | frame event | The frame shows a document. |
 | `edited({ edited })` | frame event | The document's edits are, or are no longer, unsaved. |
 
-A request that fails rejects with `EmbedRequestError` and the other side's reason. Cloud embeds, which only show a document, connect and say `opened`, and refuse `open` and `export`.
+A request that fails rejects with `EmbedRequestError` and the other side's reason.
 
 Each side reads only messages from the window it talks to and from the origin it was given, and posts only to that origin. Files cross as `File` objects, so nothing your page holds is detached.

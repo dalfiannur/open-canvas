@@ -3,7 +3,7 @@ import security from '@comark/vue/plugins/security'
 import { createSerializedMarkdownParser, type MarkdownDocument } from 'comark'
 import { defineComponent } from 'vue'
 
-import { isCampaignLink } from '@open-pencil/feedback/contract'
+import { isCampaignLink } from '@opencanvas/feedback/contract'
 
 /**
  * Markdown as a campaign's body may use it: emphasis, lists, and links, nothing else. The text

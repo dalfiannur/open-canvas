@@ -1,13 +1,12 @@
 import * as awarenessProtocol from 'y-protocols/awareness'
 import * as Y from 'yjs'
 
-import { isAbortError } from '@open-pencil/std/errors'
+import { isAbortError } from '@opencanvas/std/errors'
 
 import { bindDocumentSync, roomDocumentData } from '../document/sync'
 import type { CollabEditor } from '../editor'
 import { bindCollabGraphEvents, createYjsGraphSync, registerYjsObservers } from '../graph-sync'
 import type { YRecords } from '../records'
-import { trackRoomSaves, type RoomSaves } from '../saves'
 import {
   readRoomName,
   readRoot,
@@ -17,16 +16,13 @@ import {
 } from '../shared-tree/fields'
 import { bindVariableSync } from '../variables'
 import { connectCollabRoom, type CollabRoomConnection } from './connection'
-import { bindRoomImages, type RoomImageStore } from './images'
 import type { JoinCollabRoom } from './transport'
 
 /**
  * What a room needs of the editor that shows its document, beyond what keeps the graph in step:
- * the page it shows, the document's name, and a way to take the room's changes as no edit.
+ * the page it shows and the document's name.
  */
 export interface RoomEditor extends CollabEditor {
-  /** Applies changes the document already has elsewhere, such as the room's, as no edit. */
-  adoptChanges(apply: () => void): void
   /** The page the editor shows now. */
   readonly currentPageId: string
   switchPage(pageId: string): Promise<void>
@@ -50,21 +46,6 @@ export interface CollabRoomOptions {
   joinRoom: JoinCollabRoom
   /** This device's saved copy of the room; without one, the room has only what peers send. */
   openSavedCopy?: (roomId: string, ydoc: Y.Doc) => RoomSavedCopy
-  /**
-   * The editor already shows the room's document, as a stored document opened before its room
-   * was: it counts as having the document until the room says it holds another, and what it
-   * takes from the room is no edit of its own, since the room says what is unsaved.
-   */
-  holdsDocument?: boolean
-  /** Where the room keeps its images instead of in its document, as a Cloud room does. */
-  images?: { store: RoomImageStore; owner: object }
-  /** Whether the document's server keeps its comments, as Cloud does, so the room leaves them out. */
-  commentsOnServer?: boolean
-  /**
-   * Whether this peer is present to the others. Off, it publishes no presence at all, as a
-   * document shown inside another site's page watches the room without joining the people in it.
-   */
-  presence?: boolean
   /** Where failures the room recovers from are reported; the console by default. */
   report?: (message: string, error: unknown) => void
 }
@@ -79,8 +60,6 @@ export interface CollabRoom {
   readonly ydoc: Y.Doc
   readonly awareness: awarenessProtocol.Awareness
   readonly connection: CollabRoomConnection
-  /** What of the room's document its stored revisions hold. */
-  readonly saves: RoomSaves
   /** Whether the room's document has reached the editor, from a peer or the saved copy. */
   hasDocument(): boolean
   /** Whether this device's saved copy of the room has loaded; true at once without one. */
@@ -91,8 +70,6 @@ export interface CollabRoom {
   onPresenceChange(handler: () => void): () => void
   /** Writes the editor's whole document into the room and makes its root the room's. */
   shareDocument(): void
-  /** Whether the room holds a document yet, from any peer. */
-  roomHasDocument(): boolean
   /** Leaves the room and releases its connection, presence, and saved-copy handle. */
   dispose(): void
 }
@@ -131,51 +108,18 @@ export function openCollabRoom({
   editor,
   joinRoom,
   openSavedCopy,
-  holdsDocument = false,
-  images,
-  commentsOnServer = false,
-  presence = true,
   report = (message, error) => console.error(`[Collab] ${message}:`, error)
 }: CollabRoomOptions): CollabRoom {
   const ydoc = new Y.Doc()
   const awareness = new awarenessProtocol.Awareness(ydoc)
   const ynodes: YNodes = ydoc.getMap('nodes')
   const yimages = ydoc.getMap<Uint8Array>('images')
-  const roomImages = images
-    ? bindRoomImages({
-        ydoc,
-        yimages,
-        yrefs: ydoc.getMap<string>('imageRefs'),
-        editor,
-        owner: images.owner,
-        images: images.store,
-        report
-      })
-    : null
   const meta = ydoc.getMap<unknown>('meta')
   const yvariables: YRecords = ydoc.getMap('variables')
   const ycollections: YRecords = ydoc.getMap('collections')
   const documentData = roomDocumentData(ydoc)
   const persistence = openSavedCopy?.(roomId, ydoc) ?? NO_SAVED_COPY
-  const saves = trackRoomSaves(ydoc, [
-    meta,
-    ynodes,
-    yimages,
-    yvariables,
-    ycollections,
-    documentData.entries,
-    documentData.threads,
-    documentData.libraries,
-    documentData.settings
-  ])
-  const documentSync = bindDocumentSync({
-    editor,
-    ydoc,
-    data: documentData,
-    meta,
-    comments: !commentsOnServer
-  })
-  const adopt = (apply: () => void) => (holdsDocument ? editor.adoptChanges(apply) : apply())
+  const documentSync = bindDocumentSync({ editor, ydoc, data: documentData, meta })
 
   const changeHandlers = new Set<() => void>()
   const presenceHandlers = new Set<() => void>()
@@ -186,13 +130,10 @@ export function openCollabRoom({
     for (const handler of presenceHandlers) handler()
   }
 
-  // An editor that holds the document shows it from the start; the room's would replace it.
-  let hasDocument = holdsDocument
+  let hasDocument = false
   let savedCopyLoaded = openSavedCopy === undefined
   let suppressYjsEvents = false
   let suppressGraphSync = false
-  /** Whether an editor that holds a stored document has given way to the room's copy of it. */
-  let followsRoom = false
   let disposed = false
 
   const sync = createYjsGraphSync({
@@ -200,7 +141,6 @@ export function openCollabRoom({
     getYdoc: () => (disposed ? null : ydoc),
     getYnodes: () => (disposed ? null : ynodes),
     getYimages: () => (disposed ? null : yimages),
-    shareImage: roomImages ? (name, bytes) => roomImages.share(name, bytes) : undefined,
     setSuppressYjsEvents: (value) => {
       suppressYjsEvents = value
     },
@@ -211,22 +151,10 @@ export function openCollabRoom({
     if (disposed) return
     const rootId = readRoot(meta)
     const had = hasDocument
-    hasDocument = rootId === undefined ? holdsDocument : editor.graph.rootId === rootId
-    // The room's document is what a stored document's editor shows once the room holds it.
-    if (holdsDocument && hasDocument && rootId !== undefined && !followsRoom) {
-      followsRoom = true
-      suppressGraphSync = true
-      try {
-        // What the person drew while the room loaded is theirs; the rest is the file's copy.
-        sync.syncHeldBackEdits()
-        adopt(sync.dropLayersOutsideRoom)
-      } finally {
-        suppressGraphSync = false
-      }
-    }
+    hasDocument = rootId !== undefined && editor.graph.rootId === rootId
     if (hasDocument) documentSync.follow()
     // Newcomers wait for someone who has the file, so peers say whether they do.
-    if (presence && awareness.getLocalState()?.hasFile !== hasDocument) {
+    if (awareness.getLocalState()?.hasFile !== hasDocument) {
       awareness.setLocalStateField('hasFile', hasDocument)
     }
     const name = readRoomName(meta)
@@ -238,13 +166,12 @@ export function openCollabRoom({
     editor,
     ynodes,
     yimages,
-    hasImageRef: roomImages ? (name) => roomImages.hasRef(name) : undefined,
     getSuppressYjsEvents: () => suppressYjsEvents,
     setSuppressGraphSync: (value) => {
       suppressGraphSync = value
     },
     applyYjsToGraph: (events) => {
-      adopt(() => sync.applyYjsToGraph(events))
+      sync.applyYjsToGraph(events)
       refreshDocument()
     }
   })
@@ -265,8 +192,7 @@ export function openCollabRoom({
     updatePeersList: presenceChanged,
     joinRoom
   })
-  if (presence) awareness.setLocalStateField('treeFormat', TREE_FORMAT)
-  else awareness.setLocalState(null)
+  awareness.setLocalStateField('treeFormat', TREE_FORMAT)
 
   void persistence.whenSynced.then(() => {
     if (disposed) return undefined
@@ -288,11 +214,9 @@ export function openCollabRoom({
       suppressGraphSync = true
       try {
         // The room's copy is no edit in progress here, such as an agent's that awaits a call.
-        editor.graph.applyPeerChangesDuring(() =>
-          adopt(() => {
-            settled.outcome = sync.settleLoad(load)
-          })
-        )
+        editor.graph.applyPeerChangesDuring(() => {
+          settled.outcome = sync.settleLoad(load)
+        })
       } finally {
         suppressGraphSync = false
       }
@@ -308,7 +232,6 @@ export function openCollabRoom({
     ydoc,
     awareness,
     connection,
-    saves,
     hasDocument: () => hasDocument,
     savedCopyLoaded: () => savedCopyLoaded,
     onChange(handler) {
@@ -327,7 +250,6 @@ export function openCollabRoom({
       writeRoomName(meta, editor.documentName)
       refreshDocument()
     },
-    roomHasDocument: () => readRoot(meta) !== undefined,
     dispose() {
       if (disposed) return
       stopName()
@@ -335,11 +257,9 @@ export function openCollabRoom({
       unbindGraphEvents()
       variableSync.dispose()
       documentSync.dispose()
-      roomImages?.dispose()
       disposed = true
       meta.unobserve(refreshDocument)
       unregisterYjsObservers()
-      saves.dispose()
       // Destroying the awareness can emit a last change; nothing here should react to it.
       awareness.off('change', presenceChanged)
       changeHandlers.clear()

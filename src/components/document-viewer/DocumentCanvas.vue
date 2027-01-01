@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { useCanvasInput } from '@open-pencil/vue/canvas'
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { toolCursor } from '@open-pencil/vue/editor/tool-cursor'
+import { useCanvasInput } from '@opencanvas/vue/canvas'
+import { useCanvas } from '@opencanvas/vue/canvas/surface'
+import { toolCursor } from '@opencanvas/vue/editor/tool-cursor'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import PreparationOverlay from '@/components/preparation/canvas/PreparationOverlay.vue'

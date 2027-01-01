@@ -24,7 +24,6 @@ const TABLES = [
   'sitePages',
   'siteCountries',
   'repoItems',
-  'cloudUsage',
   'npmDownloads'
 ] as const
 
@@ -402,10 +401,10 @@ describe('metrics snapshot API', () => {
         .insertInto('npmDownloads')
         .values({ day, package: name, downloads: count })
         .execute()
-    await downloads('2026-10-13', '@open-pencil/core', 900)
-    await downloads('2026-10-15', '@open-pencil/core', 120)
-    await downloads('2026-10-15', '@open-pencil/vue', 30)
-    await downloads('2026-10-16', '@open-pencil/vue', 45)
+    await downloads('2026-10-13', '@opencanvas/core', 900)
+    await downloads('2026-10-15', '@opencanvas/core', 120)
+    await downloads('2026-10-15', '@opencanvas/vue', 30)
+    await downloads('2026-10-16', '@opencanvas/vue', 45)
     const { npm } = await snapshot('2026-10-15', '2026-10-17')
     expect(npm).toEqual({
       daily: [
@@ -414,8 +413,8 @@ describe('metrics snapshot API', () => {
         { day: '2026-10-17', downloads: 0 }
       ],
       packages: [
-        { name: '@open-pencil/core', value: 120 },
-        { name: '@open-pencil/vue', value: 75 }
+        { name: '@opencanvas/core', value: 120 },
+        { name: '@opencanvas/vue', value: 75 }
       ]
     })
     expect((await snapshot('2026-10-17', '2026-10-17')).npm).toEqual({ daily: [], packages: [] })
@@ -426,8 +425,7 @@ describe('metrics snapshot API', () => {
       .insertInto('siteVisits')
       .values([
         { day: '2026-10-14', host: 'openpencil.dev', visits: 3884 },
-        { day: '2026-10-14', host: 'app.openpencil.dev', visits: 729 },
-        { day: '2026-10-14', host: 'cloud.openpencil.dev', visits: 310 }
+        { day: '2026-10-14', host: 'app.openpencil.dev', visits: 729 }
       ])
       .execute()
     await database()
@@ -447,8 +445,8 @@ describe('metrics snapshot API', () => {
       .execute()
     const result = await snapshot('2026-10-14', '2026-10-15')
     expect(result.visits).toEqual([
-      { day: '2026-10-14', site: 3884, app: 729, cloud: 310 },
-      { day: '2026-10-15', site: 0, app: 0, cloud: 0 }
+      { day: '2026-10-14', site: 3884, app: 729 },
+      { day: '2026-10-15', site: 0, app: 0 }
     ])
     expect(result.website).toEqual({
       pages: [
@@ -459,52 +457,6 @@ describe('metrics snapshot API', () => {
         { name: 'US', value: 800 },
         { name: 'CN', value: 200 }
       ]
-    })
-  })
-
-  test('Cloud usage covers every finished day, with the totals of the last snapshot', async () => {
-    expect((await snapshot()).cloud).toBeNull()
-    const quiet = { accounts: null, documents: null, workspaces: null, storageBytes: null }
-    await database()
-      .insertInto('cloudUsage')
-      .values([
-        {
-          day: '2026-10-15',
-          signUps: 4,
-          activeAccounts: 6,
-          documentsCreated: 2,
-          revisions: 8,
-          ...quiet
-        },
-        {
-          day: '2026-10-17',
-          signUps: 1,
-          activeAccounts: 3,
-          documentsCreated: 0,
-          revisions: 5,
-          accounts: 20,
-          documents: 31,
-          workspaces: 22,
-          storageBytes: 4096
-        }
-      ])
-      .execute()
-    const { cloud } = await snapshot('2026-10-14', '2026-10-20')
-    const zero = { signUps: 0, activeAccounts: 0, documentsCreated: 0, revisions: 0 }
-    expect(cloud?.days).toEqual([
-      { day: '2026-10-14', ...zero },
-      { day: '2026-10-15', signUps: 4, activeAccounts: 6, documentsCreated: 2, revisions: 8 },
-      { day: '2026-10-16', ...zero },
-      { day: '2026-10-17', signUps: 1, activeAccounts: 3, documentsCreated: 0, revisions: 5 },
-      { day: '2026-10-18', ...zero },
-      { day: '2026-10-19', ...zero }
-    ])
-    expect(cloud?.totals).toEqual({
-      day: '2026-10-17',
-      accounts: 20,
-      documents: 31,
-      workspaces: 22,
-      storageBytes: 4096
     })
   })
 

@@ -14,11 +14,11 @@ import {
   track
 } from '#core-tests/helpers/lottie'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { IORegistry, BUILTIN_IO_FORMATS } from '#core/io'
 import { exportLottieDocument } from '#core/io/formats/lottie'

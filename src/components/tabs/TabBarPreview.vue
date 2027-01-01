@@ -3,7 +3,7 @@ import { autoUpdate, offset, shift, useFloating } from '@floating-ui/vue'
 import { tv } from 'tailwind-variants'
 import { computed, shallowRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { useDateFormat } from '@/app/i18n/date'

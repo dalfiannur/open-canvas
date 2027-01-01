@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { corePackagePath } from '#core-tests/helpers/paths'
 
-import { browserFaceDescriptors, facesFromStyles, nearestFamilyFace } from '@open-pencil/core/text'
+import { browserFaceDescriptors, facesFromStyles, nearestFamilyFace } from '@opencanvas/core/text'
 
 // Lora's faces as Figma desktop 126 lists them.
 const lora = facesFromStyles([

@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   getAxisAlignedBoundsInParent,
   getAxisAlignedWorldBounds,
@@ -6,9 +6,9 @@ import {
   getNodeRotationOrigin,
   getWorldHandles,
   getWorldMatrix
-} from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Vector, Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Vector, Rect } from '@opencanvas/scene-graph/primitives'
 
 import { motionProjectedNode, type MotionView } from './motion'
 import type { RotationPreview, ViewportTransform } from './types'

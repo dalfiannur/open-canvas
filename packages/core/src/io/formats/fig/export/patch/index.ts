@@ -4,28 +4,28 @@ import {
   type FigArchiveRecordInfo,
   type FigRecordPatch,
   type FigUnreadVariable
-} from '@open-pencil/fig'
+} from '@opencanvas/fig'
 import {
   FigBlobTable,
   nameImagesForFigma,
   type FigNodeChangeExportRuntime,
   sceneNodeToKiwi
-} from '@open-pencil/fig/node-change'
-import { guidToString, stringToGuid } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { repairDoubledCopies } from '@open-pencil/scene-graph/instances'
-import { hasMotion } from '@open-pencil/scene-graph/motion'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/fig/node-change'
+import { guidToString, stringToGuid } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import { repairDoubledCopies } from '@opencanvas/scene-graph/instances'
+import { hasMotion } from '@opencanvas/scene-graph/motion'
+import { siblingOrderKeys } from '@opencanvas/scene-graph/order-keys'
+import type { GUID } from '@opencanvas/scene-graph/primitives'
+import { ownsSlotContent } from '@opencanvas/scene-graph/slots'
 import {
   collectionsBoundIn,
   getNodeVariableModeId,
   layersResolvingCollections,
   layersUsingVariables
-} from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/variables'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { figCompressionLevel } from '#core/io/formats/fig/compression'
 import {
@@ -451,8 +451,7 @@ async function buildPatch(
   runtime: FigNodeChangeExportRuntime,
   info: FigArchiveRecordInfo,
   changes: ArchiveChangeSummary,
-  archived: ArchiveRecords,
-  withoutComments = false
+  archived: ArchiveRecords
 ): Promise<{
   patch: FigRecordPatch
   graph: SceneGraph
@@ -470,14 +469,12 @@ async function buildPatch(
     recordOwners: archived.byGuid,
     archiveRecordIds: info.recordIds,
     archiveResourceIds: changes.resourceIds,
-    unreadVariables: info.unreadVariables,
-    withoutComments
+    unreadVariables: info.unreadVariables
   })
   const records = writeRecords(setup, plan, new Set(info.recordIds))
   if (!records) return null
-  // The document's own fields, its plugin data among them, are written on the document record,
-  // and so is leaving out comments the archive may hold.
-  if (changes.documentChanged || changes.touched.has(graph.rootId) || withoutComments)
+  // The document's own fields, its plugin data among them, are written on the document record.
+  if (changes.documentChanged || changes.touched.has(graph.rootId))
     records.unshift(documentRecord(setup, info))
   if (plan.replaceVariables) {
     const internalPage = graph.getPages(true).find((page) => page.internalOnly)
@@ -565,7 +562,7 @@ export async function writePatchedFigFile(
   })
   const archived = { ...records, keptUsedUnloaded }
   const info = await archive.info()
-  const built = await buildPatch(source, runtime, info, changes, archived, options.withoutComments)
+  const built = await buildPatch(source, runtime, info, changes, archived)
   if (!built) return null
   const extras = await figFileExtras(built.graph, built.images, built.imageNames, options)
   const archivedImages = new Set(info.imageHashes.map((hash) => `images/${hash}`))

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 import * as v from 'valibot'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 const lintsSchema = v.record(v.string(), v.unknown())
 const workspaceSchema = v.object({ workspace: v.object({ lints: lintsSchema }) })

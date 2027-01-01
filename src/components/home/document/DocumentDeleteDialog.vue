@@ -1,20 +1,17 @@
 <script setup lang="ts">
 import { ref, shallowRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { StorageDocument, StorageLocation } from '@/app/integrations/storage'
 import { toast } from '@/app/shell/ui'
 import { deleteStoredDocument } from '@/app/storage/workspace/delete'
 import { AppConfirmationDialog } from '@/components/ui/dialog'
 
-/**
- * Asks before a stored document is deleted for everyone who can open it. `description` says what
- * deleting does where the place keeps a Trash; without one it is gone for good.
- */
-const { location, description } = defineProps<{
+/** Asks before a stored document is deleted for everyone who can open it. */
+const { location } = defineProps<{
+  /** Where the documents listed are stored, but for one that names a location of its own. */
   location: StorageLocation
-  description?: string
 }>()
 /** The document to ask about; set it to ask, and it is cleared once the dialog closes. */
 const document = defineModel<StorageDocument | null>('document', { default: null })
@@ -40,7 +37,7 @@ watch(open, (value) => {
 function confirm() {
   const deleting = target.value
   if (!deleting) return
-  void deleteStoredDocument(deleting, location).catch((error: unknown) => {
+  void deleteStoredDocument(deleting, deleting.location ?? location).catch((error: unknown) => {
     console.error('[Storage] Deleting a document failed:', error)
     toast.error(files.value.deleteDocumentFailed({ name: deleting.name }))
   })
@@ -51,7 +48,7 @@ function confirm() {
   <AppConfirmationDialog
     v-model:open="open"
     :heading="files.deleteDocumentConfirmation({ name: target?.name ?? '' })"
-    :description="description ?? files.deleteDocumentDescription"
+    :description="files.deleteDocumentDescription"
     :confirm-label="files.deleteDocument"
     tone="danger"
     @confirm="confirm"

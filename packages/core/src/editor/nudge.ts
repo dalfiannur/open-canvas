@@ -1,9 +1,9 @@
 import { isEqual } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { DECK_TYPES } from '@open-pencil/scene-graph/generated'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { randomHex } from '@open-pencil/std/random'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { DECK_TYPES } from '@opencanvas/scene-graph/generated'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { randomHex } from '@opencanvas/std/random'
 
 import { recordFieldEdits, recordLayerStates } from './history/edit'
 import { fitEnclosingGroupsWithUndo } from './structure/group/bounds'

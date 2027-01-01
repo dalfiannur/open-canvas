@@ -21,7 +21,7 @@ A library shares a file's components, styles, and variables with your other file
 
 A library always carries every style and variable collection in the file. Changes you leave unticked wait for the next time.
 
-Publish from a saved file: a file on your computer, a document in your [bucket](./cloud-storage), or a document in a Cloud workspace. A file not saved yet keeps the version and saves it the next time you save. In a bucket, other documents see the new version once the document has finished uploading.
+Publish from a saved file: a file on your computer, or a document in your [bucket](./cloud-storage). A file not saved yet keeps the version and saves it the next time you save. In a bucket, other documents see the new version once the document has finished uploading.
 
 ## Use a Library
 
@@ -29,7 +29,7 @@ Publish from a saved file: a file on your computer, a document in your [bucket](
 2. Turn the library on in **Browse libraries**, or, for a library file on your computer, click **Add library file…** and pick it.
 3. Place its components from **Assets** as you place your own.
 
-**Browse libraries** lists the libraries kept the way the file is: the library files this computer has opened or published, for a file on your computer; the libraries of its bucket, for a document in a bucket; the workspace's, for a Cloud document; and the community gallery's, for any file. Under each library it says where it is.
+**Browse libraries** lists the libraries kept the way the file is: the library files this computer has opened or published, for a file on your computer, and the libraries of its bucket, for a document in a bucket. Under each library it says where it is.
 
 A library's styles and variables can also be used on their own. The style pickers for fills, strokes, effects, text, and layout grids list them under the library's name, after the file's own, and the variable pickers list its variables under the library and collection. Choosing one brings it into the file.
 
@@ -41,7 +41,7 @@ A component brings the styles and variables it uses. A library's styles and vari
 
 Pick a component to see it in the **Playground**, with its description, documentation links, and property controls, slots included. Changing a property changes only the preview, never the file. A component set also has a **Variants** view that lays every variant out by its properties; click one to try it in the playground. **Insert instance** places the component as you set it up in the middle of the view, and **Go to main component** shows this file's own component on its page.
 
-**Go to main component** on an instance of a library's component opens the library's own file at that component, where you change it and publish again. A community library has no file to open, so its instances offer **View library in Community** instead, which shows the library in the component browser.
+**Go to main component** on an instance of a library's component opens the library's own file at that component, where you change it and publish again.
 
 ## Update to a New Version
 
@@ -60,8 +60,6 @@ A file that uses a library saves where the library is, so it finds it again on a
 
 - **A library file** on your computer is found by its path from the folder of the file that uses it, so the two can move together, or to another computer, as long as they stay side by side. Saving the file somewhere else keeps pointing at the same library file. In a browser, which knows no paths, Chromium-based browsers remember the library file you picked; other browsers ask for it each session.
 - **A document in a bucket** uses the libraries of its own bucket. Another computer finds them once it connects to the same bucket.
-- **A Cloud document** uses its workspace's libraries.
-- **A community library** works in any file.
 
 A file uses only libraries kept the way it is kept, so everyone who opens it can reach them.
 
@@ -73,19 +71,6 @@ A file keeps a copy of every component it uses from a library, and the versions 
 - **Locate…** finds a library file that moved, for a file on your computer: pick it, and the file remembers where it is now, a change it saves like any other. A file that publishes another library is refused.
 - **Retry** reads a library that couldn't be reached, such as one in a bucket while you were offline.
 
-### Workspace Libraries
-
-On Cloud, a library is a file of the workspace. Publishing it saves the file, adds a named version to its history, and publishes that version, so the library's versions are the file's.
-
-- Anyone in the workspace can use its libraries. Only people who can edit a library's file can publish it.
-- Each library ID belongs to one file of the workspace, the first published under it, and stays its own while the file is in Trash. A copy of a library's file publishes as a library of its own: **Publish library** asks it for a new ID.
-- Moving the file to Trash takes the library out of the workspace's list. Files that use it keep the versions they have.
-- Versions a library was published at stay in the file's history, also on plans that keep 30 days of it, since files that use the library may still need them.
-
-### Community Libraries
-
-Libraries published by the OpenPencil Cloud gallery, such as **shadcn/ui**, show under **Community** in **Browse libraries**, without signing in. Any file can turn them on, place their components, and take their updates as the gallery publishes new versions. They can't be published from your files. Each library shows its license beside its asset count, and its gallery page credits the projects it is made from; shadcn/ui comes under the MIT License, and its file's cover credits shadcn/ui, Radix Primitives, Lucide, and Geist.
-
 Versions you've used are kept on your computer, so their components still show and can be placed while you're offline. A file keeps the library versions it uses when you save it, and opens the same way even when the library can't be reached.
 
 ## From the Command Line
@@ -93,11 +78,11 @@ Versions you've used are kept on your computer, so their components still show a
 The CLI publishes a `.fig` file as a library the way the app does, keeping the version in the file:
 
 ```sh
-open-pencil libraries publish design-system.fig --id design-system --name "Design System"
+opencanvas libraries publish design-system.fig --id design-system --name "Design System"
 ```
 
-`open-pencil libraries list` shows the library a file publishes and the libraries it uses, with where it finds each:
+`opencanvas libraries list` shows the library a file publishes and the libraries it uses, with where it finds each:
 
 ```sh
-open-pencil libraries list screens.fig
+opencanvas libraries list screens.fig
 ```

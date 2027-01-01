@@ -13,17 +13,17 @@ import {
   type VariableCollection,
   type VariableScope,
   type VariableValue
-} from '@open-pencil/scene-graph'
-import { copyEffects } from '@open-pencil/scene-graph/copy'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
+} from '@opencanvas/scene-graph'
+import { copyEffects } from '@opencanvas/scene-graph/copy'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
+import { createDefaultSourceMetadata } from '@opencanvas/scene-graph/node-defaults'
 import {
   effectBindingTarget,
   formulaTokens,
   parseVariableFormula,
   VariableFormulaError
-} from '@open-pencil/scene-graph/variables'
-import { randomHex } from '@open-pencil/std/random'
+} from '@opencanvas/scene-graph/variables'
+import { randomHex } from '@opencanvas/std/random'
 
 import { tokenCSSValue } from '#core/editor/variables/css'
 import { reconcileVariableLayouts } from '#core/layout/variables'

@@ -1,7 +1,7 @@
 import { claimName } from '#dom-css/export/storybook/names'
 import { compact } from 'es-toolkit/array'
 
-import { es, vue } from '@open-pencil/emit'
+import { es, vue } from '@opencanvas/emit'
 
 import type { ComponentGeneratorOptions, ComponentModel } from '../model'
 import { componentClasses } from '../styling'

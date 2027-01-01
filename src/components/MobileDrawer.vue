@@ -5,8 +5,8 @@ import type { PanInfo } from 'motion-v'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile } from '@opencanvas/core'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { useMotionTransition } from '@/app/shell/motion/transitions'

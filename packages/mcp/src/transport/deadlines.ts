@@ -1,6 +1,6 @@
-import { ALL_TOOLS, toolDeadline } from '@open-pencil/core/tools'
-import { isRecord } from '@open-pencil/std/records'
-import { MINUTE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { ALL_TOOLS, toolDeadline } from '@opencanvas/core/tools'
+import { isRecord } from '@opencanvas/std/records'
+import { MINUTE_MS, SECOND_MS } from '@opencanvas/std/timing'
 
 import { asksAboutFiles } from '#mcp/consent'
 

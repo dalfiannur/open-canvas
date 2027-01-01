@@ -1,8 +1,8 @@
 import { pick } from 'es-toolkit'
 
-import { SceneGraph, type Effect, type SceneNode } from '@open-pencil/scene-graph'
-import { parseCSSAlignSelf, parseCSSNumber } from '@open-pencil/scene-graph/css'
-import { maxOf } from '@open-pencil/std/arrays'
+import { SceneGraph, type Effect, type SceneNode } from '@opencanvas/scene-graph'
+import { parseCSSAlignSelf, parseCSSNumber } from '@opencanvas/scene-graph/css'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import type { DesignDocument, DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import { COMPONENT_ATTRIBUTES, isMarked, isRekaPart } from './attributes/component'

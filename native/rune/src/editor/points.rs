@@ -1,7 +1,7 @@
 //! The numbers of a polygon or a star, set in the properties panel: its sides or points, and how
 //! deep a star is cut.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::Layer,
     history::Property,
     regular::{POINTS, Regular},

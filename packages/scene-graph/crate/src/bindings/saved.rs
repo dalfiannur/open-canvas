@@ -7,7 +7,7 @@
 
 use std::collections::BTreeMap;
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     ExpressionFunction, NodeChange, StyleType, VariableData, VariableDataMapEntry,
     VariableDataType, VariableField, VariableResolvedDataType,
 };

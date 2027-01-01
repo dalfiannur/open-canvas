@@ -1,8 +1,8 @@
 import { defineCommand } from 'citty'
 
-import type { GetNodeResult } from '@open-pencil/core/tools'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { isRecord } from '@open-pencil/std/records'
+import type { GetNodeResult } from '@opencanvas/core/tools'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { isRecord } from '@opencanvas/std/records'
 
 import { appTargetOptions } from '#cli/app/target'
 import { fmtNode, formatType } from '#cli/format'

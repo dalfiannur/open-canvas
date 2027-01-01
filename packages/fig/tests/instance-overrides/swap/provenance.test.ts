@@ -3,8 +3,8 @@ import { expect, test } from 'bun:test'
 import { expectPathError } from '#fig-tests/helpers/errors'
 import { interpretInstance, resolveOccurrencePath } from '#fig/instance-overrides/interpret'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('a saved swap keeps its root claim and takes its assignment over its own child claim', () => {
   const property = guid(90)

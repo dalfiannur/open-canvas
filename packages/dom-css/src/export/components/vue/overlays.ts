@@ -1,4 +1,4 @@
-import { es, vue } from '@open-pencil/emit'
+import { es, vue } from '@opencanvas/emit'
 
 import type { ComponentElement, ComponentModel, ComponentNode } from '../model'
 import {

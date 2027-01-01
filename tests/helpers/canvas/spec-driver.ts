@@ -7,7 +7,7 @@ export function specDriver(page: () => Page) {
     add(markdown: string, x: number, y: number) {
       return page().evaluate(
         async ({ markdown, x, y }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           await store.placeSpecMarkdown(store.state.currentPageId, { x, y }, markdown)
           store.clearSelection()
@@ -19,7 +19,7 @@ export function specDriver(page: () => Page) {
     /** Probe: the type and rounded height of each block of the page's first spec; null for none. */
     blockSizes(): Promise<[string, number][] | null> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const spec = store.graph
           .getChildren(store.state.currentPageId)
@@ -34,7 +34,7 @@ export function specDriver(page: () => Page) {
     /** Probe: whether every text's faces are ready on the canvas, so its layout has settled. */
     fontsReady(): Promise<boolean> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const renderer = store?.renderer
         if (!store || !renderer) return false
         const texts = [...store.graph.getAllNodes()].filter((node) => node.type === 'TEXT')

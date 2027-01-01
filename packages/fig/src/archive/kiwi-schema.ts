@@ -1,13 +1,13 @@
 import { deflateSync, inflateSync } from 'fflate'
 
-import { figmaSchema } from '@open-pencil/kiwi/fig'
+import { figmaSchema } from '@opencanvas/kiwi/fig'
 import {
   ByteBuffer,
   decodeBinarySchema,
   encodeBinarySchema,
   widenSchema,
   type Schema
-} from '@open-pencil/kiwi/schema-runtime'
+} from '@opencanvas/kiwi/schema-runtime'
 
 /**
  * The schema a write into a `.fig` file encodes with and embeds, decoded and deflated. A file's

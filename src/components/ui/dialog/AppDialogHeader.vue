@@ -2,7 +2,7 @@
 import { DialogClose, DialogDescription, DialogTitle } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useDialogUI, type DialogUI } from '@/components/ui/dialog/ui'
 

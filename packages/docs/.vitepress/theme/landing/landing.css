@@ -9,7 +9,7 @@
  * registers, so panels look the same on every platform, and so do the stills captured of them.
  */
 .op-app {
-  font-family: 'OpenPencil Interface', Inter, system-ui, -apple-system, sans-serif;
+  font-family: 'Open Canvas Interface', Inter, system-ui, -apple-system, sans-serif;
 }
 
 .landing {

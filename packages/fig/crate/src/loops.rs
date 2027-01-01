@@ -231,7 +231,7 @@ impl Repair<'_> {
 }
 
 /// The instances a document's repair leaves out of their definitions because their component
-/// would contain itself. A document without loops, as Figma and `OpenPencil` write them, has
+/// would contain itself. A document without loops, as Figma and `Open Canvas` write them, has
 /// none, and finding that walks no definition.
 pub fn left_out(index: &Index) -> GuidSet {
     let references = References::of(index);

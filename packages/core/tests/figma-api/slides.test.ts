@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { defaultSlideTransition, slideSettings } from '@open-pencil/scene-graph/slides'
+import { defaultSlideTransition, slideSettings } from '@opencanvas/scene-graph/slides'
 
 import { createDocumentGraph } from '#core/editor/document-settings'
 import { FigmaAPI } from '#core/figma-api'

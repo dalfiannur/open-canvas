@@ -1,7 +1,7 @@
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { createLibraryRevision, writePublishedLibraryRevision } from '@open-pencil/core/library'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { createLibraryRevision, writePublishedLibraryRevision } from '@opencanvas/core/library'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 /** What a published library file holds: its library, and the width of its one component. */
 export interface PublishedFileOptions {

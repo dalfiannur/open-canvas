@@ -1,8 +1,8 @@
 import { strFromU8, unzipSync, type UnzipFileInfo } from 'fflate'
 import * as v from 'valibot'
 
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import { isRecord } from '@open-pencil/std/records'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
+import { isRecord } from '@opencanvas/std/records'
 
 /** A Lottie file read: the animation, with its pictures in it, and the file as it came. */
 export interface LottieSource {

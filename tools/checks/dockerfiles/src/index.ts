@@ -10,7 +10,7 @@ import { join, relative } from 'node:path'
 
 import { compact } from 'es-toolkit'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { dockerfileFindings, rustToolchainArgument } from './rules'
 

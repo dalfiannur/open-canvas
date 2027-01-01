@@ -2,10 +2,10 @@
 import { ContextMenuContent, ContextMenuItem, ContextMenuPortal } from 'reka-ui'
 import { computed, onMounted, ref } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { focusStyles } from '@open-pencil/theme'
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import { focusStyles } from '@opencanvas/theme'
+import { useLocale, useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { instancePlacement, openLibraryBrowser, useLibraryService } from '@/app/libraries'
@@ -231,7 +231,7 @@ async function insertAsset(asset: LocalAsset) {
 
 function onDragStart(event: DragEvent, asset: LocalAsset) {
   if (!event.dataTransfer || !asset.componentId) return
-  event.dataTransfer.setData('application/x-openpencil-component', asset.componentId)
+  event.dataTransfer.setData('application/x-opencanvas-component', asset.componentId)
   event.dataTransfer.effectAllowed = 'copy'
 }
 

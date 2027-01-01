@@ -12,9 +12,9 @@ import {
 } from '@agentclientprotocol/sdk/unstable'
 import type { UIMessage, UIMessageChunk } from 'ai'
 
-import { ACP_AGENTS, type ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS, type ACPAgentDef } from '@opencanvas/core/constants'
+import { createDeferred } from '@opencanvas/std/async'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { AgentChoices, AgentModelChoices } from '@/app/ai/agents/acp/options'
 import { ACPChatTransport, type ACPStartup } from '@/app/ai/transports/acp'

@@ -19,23 +19,23 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && git lfs install --system \
     && install -d -o bun -g bun \
-        /workspace/open-pencil/node_modules \
-        /workspace/open-pencil/packages/scene-graph/node_modules \
-        /workspace/open-pencil/packages/std/node_modules \
-        /workspace/open-pencil/packages/theme/node_modules \
-        /workspace/open-pencil/packages/pen/node_modules \
-        /workspace/open-pencil/packages/collab/node_modules \
-        /workspace/open-pencil/packages/embed/node_modules \
-        /workspace/open-pencil/packages/kiwi/node_modules \
-        /workspace/open-pencil/packages/fig/node_modules \
-        /workspace/open-pencil/packages/core/node_modules \
-        /workspace/open-pencil/packages/dom-css/node_modules \
-        /workspace/open-pencil/packages/design-jsx/node_modules \
-        /workspace/open-pencil/packages/emit/node_modules \
-        /workspace/open-pencil/packages/vue/node_modules \
-        /workspace/open-pencil/packages/cli/node_modules \
-        /workspace/open-pencil/packages/mcp/node_modules \
-        /workspace/open-pencil/packages/docs/node_modules \
-        /workspace/open-pencil/tools/docs/node_modules
+        /workspace/opencanvas/node_modules \
+        /workspace/opencanvas/packages/scene-graph/node_modules \
+        /workspace/opencanvas/packages/std/node_modules \
+        /workspace/opencanvas/packages/theme/node_modules \
+        /workspace/opencanvas/packages/pen/node_modules \
+        /workspace/opencanvas/packages/collab/node_modules \
+        /workspace/opencanvas/packages/embed/node_modules \
+        /workspace/opencanvas/packages/kiwi/node_modules \
+        /workspace/opencanvas/packages/fig/node_modules \
+        /workspace/opencanvas/packages/core/node_modules \
+        /workspace/opencanvas/packages/dom-css/node_modules \
+        /workspace/opencanvas/packages/design-jsx/node_modules \
+        /workspace/opencanvas/packages/emit/node_modules \
+        /workspace/opencanvas/packages/vue/node_modules \
+        /workspace/opencanvas/packages/cli/node_modules \
+        /workspace/opencanvas/packages/mcp/node_modules \
+        /workspace/opencanvas/packages/docs/node_modules \
+        /workspace/opencanvas/tools/docs/node_modules
 
 USER bun

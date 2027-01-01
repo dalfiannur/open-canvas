@@ -4,22 +4,16 @@ export const en: LandingMessages = {
   hero: {
     title: 'Design without the lock‑in.',
     lede: 'An open-source design editor that opens your Figma files, runs on your machine, and lets you or your AI agent drive every layer.',
-    open: 'Take the tour',
     download: 'Download',
     github: 'GitHub',
     productHunt: '#4 Product of the Day on Product Hunt'
-  },
-  connect: {
-    title: 'Design from Claude, ChatGPT, or your coding agent',
-    detail: 'Add this address as a connector, then ask for a design. Free, with no account.',
-    guide: 'Setup guide'
   },
   loading: 'Loading editor',
   features: {
     figma: {
       title: 'Open what you already have',
       detail:
-        'OpenPencil reads .fig files directly: pages, components, instances, variables, and auto layout arrive as editable layers, and you can save back to .fig. Sketch files open too, with their symbols and shared styles. Paste SVG or open HTML and CSS, and they become layers too, laid out as a browser lays them out.',
+        'Open Canvas reads .fig files directly: pages, components, instances, variables, and auto layout arrive as editable layers, and you can save back to .fig. Sketch files open too, with their symbols and shared styles. Paste SVG or open HTML and CSS, and they become layers too, laid out as a browser lays them out.',
       hint: 'This is the app’s own tour, a real .fig file. Open a chapter in the layers and click around.'
     },
     design: {
@@ -61,7 +55,7 @@ export const en: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil checks the design as you work: contrast, text too small to read, default names, hidden and empty layers, stray groups. Problems are marked on the canvas, many come with a fix you apply in one click, and the same rules run in the CLI and for agents.',
+        'Open Canvas checks the design as you work: contrast, text too small to read, default names, hidden and empty layers, stray groups. Problems are marked on the canvas, many come with a fix you apply in one click, and the same rules run in the CLI and for agents.',
       hint: 'Click a marker on the canvas, or apply a fix from the list.'
     },
     ai: {
@@ -85,13 +79,13 @@ export const en: LandingMessages = {
     script: {
       title: 'Script everything',
       detail:
-        'The openpencil CLI works on a file with no app running, or drives the app you have open. Inspect a document, query it with XPath, lint it, export it, or run Figma plugin code against it with eval. The MCP server gives agents the same reach over stdio or HTTP.',
+        'The opencanvas CLI works on a file with no app running, or drives the app you have open. Inspect a document, query it with XPath, lint it, export it, or run Figma plugin code against it with eval. The MCP server gives agents the same reach over stdio or HTTP.',
       hint: 'Run a command and watch the canvas.'
     },
     sdk: {
       title: 'Build it into your own product',
       detail:
-        'OpenPencil is a toolkit as much as an app: a framework-neutral engine, a headless Vue SDK, and separate packages for the scene graph and file formats. Embed a canvas in your product, render and check designs in CI, or build a different editor on the same engine. Every canvas on this page is that SDK running inside a documentation site.',
+        'Open Canvas is a toolkit as much as an app: a framework-neutral engine, a headless Vue SDK, and separate packages for the scene graph and file formats. Embed a canvas in your product, render and check designs in CI, or build a different editor on the same engine. Every canvas on this page is that SDK running inside a documentation site.',
       hint: 'The code beside the canvas is all it takes to mount one.'
     }
   },
@@ -133,7 +127,6 @@ export const en: LandingMessages = {
     shipped: {
       label: 'Shipped',
       entries: [
-        { title: 'OpenPencil Cloud, also self-hosted' },
         { title: 'FigJam-style boards' },
         { title: 'Web pages from a URL as layers' },
         { title: 'Agent Skills and subagents' },
@@ -152,9 +145,7 @@ export const en: LandingMessages = {
         { title: 'Sketch files' },
         { title: 'Display P3 color' },
         { title: 'Mesh gradients and shader effects' },
-        { title: 'Libraries on Cloud and from the community' },
-        { title: 'ChatGPT, Claude, and Grok connected to Cloud' },
-        { title: 'The editor and shared documents, embedded in your site' },
+        { title: 'The editor, embedded in your site' },
         { title: 'A canvas minimap' }
       ]
     },
@@ -163,7 +154,7 @@ export const en: LandingMessages = {
       entries: [
         {
           title: 'Image and SVG generation',
-          detail: 'Pictures and icons, generated with Cloud credits.'
+          detail: 'Pictures and icons, drawn from a prompt.'
         },
         {
           title: 'Figma fidelity',
@@ -171,7 +162,7 @@ export const en: LandingMessages = {
         },
         {
           title: 'Presentation templates',
-          detail: 'Templates and themes for decks, and presenting live in a Cloud room.'
+          detail: 'Templates and themes for decks.'
         },
         {
           title: 'Website import',
@@ -186,14 +177,6 @@ export const en: LandingMessages = {
         {
           title: 'Agents that work like designers',
           detail: 'Collect references, draft alternatives side by side, compare, and refine.'
-        },
-        {
-          title: 'Single sign-on',
-          detail: 'OIDC and SSO for teams, with service accounts and webhooks.'
-        },
-        {
-          title: 'Projects and folders',
-          detail: 'Organize Cloud workspaces, with templates and search.'
         }
       ]
     },
@@ -212,37 +195,6 @@ export const en: LandingMessages = {
       ]
     }
   },
-  cloud: {
-    badge: 'Now open',
-    title: 'OpenPencil Cloud',
-    lede: 'Your team’s design workspace, hosted for you. Everyone edits the same files live, shares them with a link, and designs with AI paid from the plan’s credits, with nothing to install or run. Start free with 300 MB, and export your files as .fig whenever you like.',
-    signUp: 'Try OpenPencil Cloud',
-    plans: 'See plans',
-    community: 'Browse community files',
-    features: [
-      {
-        title: 'Real-time team sync',
-        detail: 'Every change reaches every teammate as it happens, on any device.'
-      },
-      {
-        title: 'Share links and comments',
-        detail: 'Send a link to review a design and discuss it right on the canvas.'
-      },
-      {
-        title: 'Version history',
-        detail: 'Named versions and autosaves to look at, restore, or copy.'
-      },
-      {
-        title: 'AI from your plan',
-        detail:
-          'Agents that design with you, paid from your plan’s credits, with no API keys to manage.'
-      },
-      {
-        title: 'Self-host it',
-        detail: 'Run the same server on your own infrastructure, under the Apache License 2.0.'
-      }
-    ]
-  },
   faq: {
     title: 'Questions',
     items: [
@@ -255,31 +207,24 @@ export const en: LandingMessages = {
       {
         question: 'Is it free?',
         answer:
-          'The app is free and open source under the MIT license, with no account and no trial. OpenPencil Cloud is optional: it starts free with 300 MB, and paid plans add storage and AI credits.',
-        more: 'See plans'
+          'The app is free and open source under the MIT license, with no account and no trial.'
       },
       {
         question: 'Do I need an API key or AI credits?',
         answer:
-          'Not if you already pay for an agent. Claude Code, Codex, Cursor, and other MCP clients drive OpenPencil on the subscription you have, and OpenPencil meters nothing. The built-in chat takes your own key from any provider, or credits from a Cloud plan.',
+          'Not if you already pay for an agent. Claude Code, Codex, Cursor, and other MCP clients drive Open Canvas on the subscription you have, and Open Canvas meters nothing. The built-in chat takes your own key from any provider.',
         more: 'Models and providers'
-      },
-      {
-        question: 'Can I use it with Claude or ChatGPT instead of their own design tools?',
-        answer:
-          'Yes. Add the Cloud address as a connector and the assistant designs on a real canvas: what it makes are editable layers you can change by hand, keep as a file, and export to .fig, code, or PDF.',
-        more: 'Connect an agent'
       },
       {
         question: 'Where do my files go?',
         answer:
-          'Nowhere, unless you choose. Documents are files on your disk. An agent paired without an account edits the document open in your browser, and the server keeps no design. Files reach Cloud only when you save them there, and you can host that server yourself.',
+          'Nowhere, unless you choose. Documents are files on your disk, or in a storage bucket of your own. An agent edits the document open in the app on your computer.',
         more: 'Privacy'
       },
       {
         question: 'Which agents does it work with?',
         answer:
-          'Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and any other MCP client, plus ChatGPT, Claude, and Grok through a connector. They get the same tools as the built-in agent.',
+          'Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and any other MCP client. They get the same tools as the built-in agent.',
         more: 'Coding agents'
       },
       {
@@ -290,8 +235,7 @@ export const en: LandingMessages = {
       },
       {
         question: 'Where does it run?',
-        answer:
-          'As a desktop app on macOS, Windows, and Linux, and in any current browser with nothing to install.',
+        answer: 'As a desktop app on macOS, Windows, and Linux.',
         more: 'Download'
       },
       {
@@ -304,9 +248,8 @@ export const en: LandingMessages = {
   },
   closing: {
     title: 'Take your designs with you.',
-    download: 'Download OpenPencil',
-    docs: 'Read the docs',
-    cloud: 'Try OpenPencil Cloud'
+    download: 'Download Open Canvas',
+    docs: 'Read the docs'
   },
   clipboard: {
     copy: 'Copy',
@@ -342,7 +285,7 @@ export const en: LandingMessages = {
     }
   },
   download: {
-    title: 'Download OpenPencil',
+    title: 'Download Open Canvas',
     lede: 'The desktop app for macOS, Windows, and Linux. Free and open source, with nothing to sign up for.',
     version: 'Version {version}, released {date}',
     forPlatform: 'Download for {platform}',
@@ -371,16 +314,6 @@ export const en: LandingMessages = {
       'The list of downloads could not be loaded. Every file is on the releases page on GitHub.',
     others: {
       title: 'Other ways to get it',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'The signed macOS app from the official cask. Homebrew reviews each update, so it can arrive a little later than here.'
-      },
-      web: {
-        title: 'In the browser',
-        detail: 'The same editor at cloud.openpencil.dev, with nothing to install.',
-        action: 'Open the web app'
-      },
       cli: {
         title: 'Command line',
         detail: 'Inspect, export, lint, and script .fig files without opening the app.'

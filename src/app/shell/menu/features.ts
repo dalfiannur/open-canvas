@@ -1,9 +1,8 @@
 import { invoke } from '@tauri-apps/api/core'
 import { computed, watch } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
+import { resolveEditorProfile } from '@opencanvas/core'
 
-import { isCloudBinding } from '@/app/cloud/integration'
 import { useEditorStore } from '@/app/editor/active-store'
 import { showsDocument } from '@/app/tabs'
 import { canSelfUpdate } from '@/app/tauri/capabilities'
@@ -16,10 +15,8 @@ const store = useEditorStore()
 const available: Record<AppMenuFeature, () => boolean> = {
   // Home and a New tab hold no document, so they leave out what edits or shows one.
   document: () => showsDocument(),
-  // Cloud and storage documents always save; auto-save is a choice only for a file on disk.
+  // Storage documents always save; auto-save is a choice only for a file on disk.
   'local-file': () => store.hasWritableSource() && !store.getStorageBinding(),
-  // Version history lives on the Cloud server that keeps the document.
-  'cloud-document': () => isCloudBinding(store.getStorageBinding()),
   // The browser and packages a store or package manager updates have no updater to open.
   'self-update': () => canSelfUpdate(),
   // A deck moves slide by slide from its filmstrip, so it has no minimap to show or hide.

@@ -8,8 +8,8 @@ import {
   extractLibrarySnapshot,
   MemoryLibraryCatalog,
   serializeLibraryRevision
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 function setupLibraryGraph() {
   const graph = new SceneGraph()

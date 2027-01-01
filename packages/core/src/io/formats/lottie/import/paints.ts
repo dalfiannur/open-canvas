@@ -1,14 +1,14 @@
 import { uniq } from 'es-toolkit/array'
 
-import type { Fill, Stroke, StrokeCap, StrokeJoin, WindingRule } from '@open-pencil/scene-graph'
+import type { Fill, Stroke, StrokeCap, StrokeJoin, WindingRule } from '@opencanvas/scene-graph'
 import {
   ellipticalGradientTransform,
   linearGradientTransform
-} from '@open-pencil/scene-graph/gradient'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { motionAddress, type KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import type { Color, Vector, Rect } from '@open-pencil/scene-graph/primitives'
-import { isRecord } from '@open-pencil/std/records'
+} from '@opencanvas/scene-graph/gradient'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { motionAddress, type KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import type { Color, Vector, Rect } from '@opencanvas/scene-graph/primitives'
+import { isRecord } from '@opencanvas/std/records'
 
 import { BLACK } from '#core/constants'
 

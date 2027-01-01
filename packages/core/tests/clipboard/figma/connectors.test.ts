@@ -3,20 +3,20 @@ import { join } from 'node:path'
 
 import * as v from 'valibot'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@opencanvas/core/clipboard'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 import {
   boundEndpoint,
   connectorSublayers,
   createConnector,
   freeEndpoint,
   layoutConnector
-} from '@open-pencil/scene-graph/connectors'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+} from '@opencanvas/scene-graph/connectors'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 /** Two FigJam stickies joined by four connectors, as FigJam copies them. */
 const FIXTURE = join(FIXTURES, 'clipboard/figjam-connectors.html')

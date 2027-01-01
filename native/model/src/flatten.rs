@@ -1,7 +1,7 @@
 //! Flattening: the one vector the selected layers become, drawing what each of them drew.
 
 use kurbo::{Affine as Matrix, BezPath, Shape as _};
-use open_pencil_fig::model::NodeChange;
+use opencanvas_fig::model::NodeChange;
 
 use crate::{
     boolean,

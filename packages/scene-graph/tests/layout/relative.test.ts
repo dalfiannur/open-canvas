@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   axisSizing,
   axisSizingUpdates,
@@ -11,12 +11,12 @@ import {
   relativeSizeError,
   relativeSizeUpdates,
   resolveRelativeSize
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges
-} from '@open-pencil/scene-graph/resize'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/resize'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
 
 function tree() {
   const graph = new SceneGraph()

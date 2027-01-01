@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { MOTION_DIRECTIONS, type MotionDirection } from '@open-pencil/scene-graph/slides'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { MOTION_DIRECTIONS, type MotionDirection } from '@opencanvas/scene-graph/slides'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import LeftToRight from '@/components/ui/direction/LeftToRight.vue'
 import SegmentedControl from '@/components/ui/select/SegmentedControl.vue'

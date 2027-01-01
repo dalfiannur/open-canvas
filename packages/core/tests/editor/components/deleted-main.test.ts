@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { boundEndpoint } from '@open-pencil/scene-graph/connectors'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { boundEndpoint } from '@opencanvas/scene-graph/connectors'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 /** A Button component with a label on the first page, and an instance of it on a second. */
 function buttonAndInstance() {

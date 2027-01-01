@@ -1,10 +1,10 @@
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { newStrokeGeometry } from '@open-pencil/scene-graph/node-defaults'
-import { readShaderPaints, withShaderPaints } from '@open-pencil/scene-graph/shaders'
-import { independentCornerChanges } from '@open-pencil/scene-graph/variables'
-import { regionFillsDiffer } from '@open-pencil/scene-graph/vector-network'
+import type { SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { newStrokeGeometry } from '@opencanvas/scene-graph/node-defaults'
+import { readShaderPaints, withShaderPaints } from '@opencanvas/scene-graph/shaders'
+import { independentCornerChanges } from '@opencanvas/scene-graph/variables'
+import { regionFillsDiffer } from '@opencanvas/scene-graph/vector-network'
 
 import {
   fieldAccessor,

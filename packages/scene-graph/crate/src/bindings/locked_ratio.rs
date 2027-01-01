@@ -1,5 +1,5 @@
-use open_pencil_fig::expand::OccurrenceId;
-use open_pencil_fig::model::{
+use opencanvas_fig::expand::OccurrenceId;
+use opencanvas_fig::model::{
     NodeChange, StackAlign, StackCounterAlign, StackMode, StackPositioning, StackSize,
     TextAutoResize,
 };

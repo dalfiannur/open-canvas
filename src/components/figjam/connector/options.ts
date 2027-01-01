@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import type { ConnectorLineType, StrokeCap } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { ConnectorLineType, StrokeCap } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 /** A connector's line types and the caps FigJam offers at its ends, as menu options. */
 export function useConnectorOptions() {

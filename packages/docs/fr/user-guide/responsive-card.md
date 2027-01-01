@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Créer une carte adaptative
-description: "Un premier projet dans OpenPencil, pas à pas : une fiche produit dont le texte passe à la ligne et dont la hauteur suit le contenu, quelle que soit la largeur."
+description: "Un premier projet dans Open Canvas, pas à pas : une fiche produit dont le texte passe à la ligne et dont la hauteur suit le contenu, quelle que soit la largeur."
 ---
 
 # Créer une carte adaptative

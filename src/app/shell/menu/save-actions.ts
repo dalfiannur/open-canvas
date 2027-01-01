@@ -1,6 +1,5 @@
-import { isCanvasTextInput } from '@open-pencil/vue/canvas/text-edit'
+import { isCanvasTextInput } from '@opencanvas/vue/canvas/text-edit'
 
-import { openVersionDialog, openVersionHistory, saveDocument } from '@/app/cloud/integration'
 import { saveWithFeedback } from '@/app/document/io/save/feedback'
 import { getActiveEditorStore, type EditorStore } from '@/app/editor/active-store'
 import { whenDocumentOpened } from '@/app/editor/preparation/opened'
@@ -44,7 +43,7 @@ async function saveOnceOpened(store: EditorStore, run: (store: EditorStore) => v
 export function createSaveMenuActions() {
   return {
     save: onDocument((store) => {
-      void saveWithFeedback(() => saveDocument(store), {
+      void saveWithFeedback(() => store.saveFigFile(), {
         key: store,
         isOpen: () => getTabForStore(store) !== undefined,
         hasUnsavedChanges: () => store.hasUnsavedChanges()
@@ -57,8 +56,6 @@ export function createSaveMenuActions() {
         hasUnsavedChanges: () => store.hasUnsavedChanges()
       })
     }),
-    'save-to': onDocument((store) => void openSaveTo(store)),
-    'save-version': onDocument((store) => openVersionDialog(store)),
-    'version-history': onDocument((store) => openVersionHistory(store))
+    'save-to': onDocument((store) => void openSaveTo(store))
   }
 }

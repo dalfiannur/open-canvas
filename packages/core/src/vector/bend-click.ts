@@ -1,6 +1,6 @@
-import type { HandleMirroring, VectorNetwork } from '@open-pencil/scene-graph'
-import { KAPPA } from '@open-pencil/scene-graph/geometry'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { HandleMirroring, VectorNetwork } from '@opencanvas/scene-graph'
+import { KAPPA } from '@opencanvas/scene-graph/geometry'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { findAllHandles, mirrorHandle } from './bezier'
 

@@ -1,14 +1,14 @@
 import { computed } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   figJamTextSize,
   figJamTypeface,
   type FigJamTextSize,
   type FigJamTypeface
-} from '@open-pencil/scene-graph/figjam'
-import { stickySublayers } from '@open-pencil/scene-graph/generated'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/figjam'
+import { stickySublayers } from '@opencanvas/scene-graph/generated'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { useEditor } from '#vue/editor/context'
 import { useSelectionState } from '#vue/editor/selection-state/use'

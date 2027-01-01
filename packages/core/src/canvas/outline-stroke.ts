@@ -1,10 +1,10 @@
 import { omit, pick } from 'es-toolkit/object'
 
-import type { Path } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix, localTransformFromWorld } from '@open-pencil/scene-graph/coordinate'
-import { copyFills } from '@open-pencil/scene-graph/copy'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Path } from '@opencanvas/canvaskit'
+import type { Fill, SceneGraph, SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import { getNodeLocalMatrix, localTransformFromWorld } from '@opencanvas/scene-graph/coordinate'
+import { copyFills } from '@opencanvas/scene-graph/copy'
+import Matrix from '@opencanvas/scene-graph/matrix'
 
 import {
   baseShapePath,

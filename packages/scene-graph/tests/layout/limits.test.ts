@@ -9,7 +9,7 @@ import {
   MAX_GRID_TRACKS,
   MAX_LAYOUT_LENGTH,
   MAX_LAYOUT_SPACING
-} from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph/layout'
 
 describe('clampLayoutLength', () => {
   test('keeps a length inside its bounds and drops a non-finite one', () => {

@@ -5,7 +5,7 @@ description: Tworzenie paneli właściwości za pomocą composables i komponent�
 
 # Panele właściwości
 
-Panele właściwości w `@open-pencil/vue` są budowane przede wszystkim za pomocą composables.
+Panele właściwości w `@opencanvas/vue` są budowane przede wszystkim za pomocą composables.
 
 Jeśli panel potrzebuje wartości obliczonych z zaznaczenia i działań do ich zmiany, użyj composable. Jeśli ważna jest wielokrotnego użytku struktura tablicy lub listy, wybierz komponent bez narzuconego wyglądu, na przykład `PropertyListRoot`.
 
@@ -35,14 +35,14 @@ Jeśli wartość pola można powiązać ze zmienną albo zewnętrznym tokenem pr
 - Osobne działanie usunięcia powiązania lepiej umieścić w oknie wyboru niż w łatwej do przypadkowego użycia ikonie obok pola.
 - Zmianę powiązania, jego usunięcie podczas edycji i zmianę wielu obiektów wykonuj w jednej operacji zbiorczej dostawcy.
 
-Aplikacja OpenPencil pokazuje nazwę zmiennej na fioletowym tle, gdy pole nie jest edytowane. Po rozpoczęciu edycji `NumberField` pokazuje obliczoną wartość liczbową. Własny interfejs może przedstawić ten sam stan inaczej.
+Aplikacja Open Canvas pokazuje nazwę zmiennej na fioletowym tle, gdy pole nie jest edytowane. Po rozpoczęciu edycji `NumberField` pokazuje obliczoną wartość liczbową. Własny interfejs może przedstawić ten sam stan inaczej.
 
 ## Przykład: położenie i rozmiar
 
 ```vue
 <script setup lang="ts">
-import { MIXED } from '@open-pencil/vue/controls/node-props'
-import { usePosition } from '@open-pencil/vue/controls/position'
+import { MIXED } from '@opencanvas/vue/controls/node-props'
+import { usePosition } from '@opencanvas/vue/controls/position'
 
 const { panelProp, updateProp, commitProp } = usePosition()
 const x = panelProp('x')
@@ -73,9 +73,9 @@ function set(key: 'x' | 'y' | 'width' | 'height', event: Event) {
 
 ```vue
 <script setup lang="ts">
-import { PropertyListRoot } from '@open-pencil/vue/primitives/PropertyList'
-import { useEditorPropertyList } from '@open-pencil/vue/controls/property-list'
-import { useFillControls } from '@open-pencil/vue/controls/fill'
+import { PropertyListRoot } from '@opencanvas/vue/primitives/PropertyList'
+import { useEditorPropertyList } from '@opencanvas/vue/controls/property-list'
+import { useFillControls } from '@opencanvas/vue/controls/fill'
 
 const fillControls = useFillControls()
 const fills = useEditorPropertyList('fills')

@@ -1,9 +1,9 @@
 import { isEqual } from 'es-toolkit/predicate'
 import type * as Y from 'yjs'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { siblingOrderKeys } from '@open-pencil/scene-graph/order-keys'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { siblingOrderKeys } from '@opencanvas/scene-graph/order-keys'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { LayerTree, type TreeMove } from '../tree/layer-tree'
 import {
@@ -41,13 +41,6 @@ export function createLocalEdit(): LocalEdit {
     reordered: new Set(),
     previousParents: new Set(),
     deleted: new Set()
-  }
-}
-
-/** Adds what `edit` changed to `into`. */
-export function mergeLocalEdit(into: LocalEdit, edit: LocalEdit): void {
-  for (const key of Object.keys(into) as (keyof LocalEdit)[]) {
-    for (const id of edit[key]) into[key].add(id)
   }
 }
 

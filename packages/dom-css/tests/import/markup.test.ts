@@ -6,7 +6,7 @@ import type { DesignNode } from '#dom-css/types'
 describe('parseHTMLDocument', () => {
   it('parses HTML with inline styles', () => {
     const document = parseHTMLDocument(
-      '<section class="card" style="width: 320px; color: rgb(17, 24, 39)">OpenPencil</section>'
+      '<section class="card" style="width: 320px; color: rgb(17, 24, 39)">Open Canvas</section>'
     )
     const section = document.children[0]
 
@@ -16,12 +16,12 @@ describe('parseHTMLDocument', () => {
     expect(section.attrs.class).toBe('card')
     expect(section.inlineStyle?.width).toBe('320px')
     expect(section.inlineStyle?.color).toBe('rgb(17, 24, 39)')
-    expect(section.children[0]).toEqual({ type: 'text', text: 'OpenPencil' })
+    expect(section.children[0]).toEqual({ type: 'text', text: 'Open Canvas' })
   })
 
   it('parses inline style values with embedded semicolons', () => {
     const document = parseHTMLDocument(
-      '<section style="background-image: url(\'data:image/svg+xml;utf8,<svg></svg>\'); width: 320px">OpenPencil</section>'
+      '<section style="background-image: url(\'data:image/svg+xml;utf8,<svg></svg>\'); width: 320px">Open Canvas</section>'
     )
     const section = document.children[0]
 

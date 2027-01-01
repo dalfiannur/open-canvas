@@ -7,12 +7,12 @@ import {
   type Editor,
   type EditorProfileInputs,
   type EditorState
-} from '@open-pencil/core'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { worldRectToScreen } from '@open-pencil/core/geometry'
-import type { Rect, Size } from '@open-pencil/scene-graph/primitives'
-import type { ShaderPreset } from '@open-pencil/scene-graph/shaders'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/core'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { worldRectToScreen } from '@opencanvas/core/geometry'
+import type { Rect, Size } from '@opencanvas/scene-graph/primitives'
+import type { ShaderPreset } from '@opencanvas/scene-graph/shaders'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import {
   advanceShaderClock,

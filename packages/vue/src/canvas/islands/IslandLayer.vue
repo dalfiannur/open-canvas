@@ -6,8 +6,8 @@ import {
   resolveEditorProfile,
   type EditorProfileInputs,
   type EditorState
-} from '@open-pencil/core'
-import type { ViewportTransform } from '@open-pencil/core/geometry'
+} from '@opencanvas/core'
+import type { ViewportTransform } from '@opencanvas/core/geometry'
 
 import { useEditor } from '#vue/editor/context'
 

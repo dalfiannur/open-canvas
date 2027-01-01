@@ -3,10 +3,6 @@ import { SHOTS as autoLayout } from './auto-layout.ts'
 import { SHOTS as behaviours } from './behaviours.ts'
 import { SHOTS as canvasNavigation } from './canvas-navigation.ts'
 import { SHOTS as checkingDesigns } from './checking-designs.ts'
-import { SHOTS as cloudAccount } from './cloud/account.ts'
-import { SHOTS as cloudConnect } from './cloud/connect.ts'
-import { SHOTS as cloudDocuments } from './cloud/documents.ts'
-import { SHOTS as cloudSharing } from './cloud/sharing.ts'
 import { SHOTS as components } from './components/index.ts'
 import { SHOTS as componentLibraries } from './components/libraries.ts'
 import { SHOTS as drawingShapes } from './drawing-shapes.ts'
@@ -36,10 +32,6 @@ const PAGES: Record<string, Record<string, Shot>> = {
   behaviours,
   'canvas-navigation': canvasNavigation,
   'checking-designs': checkingDesigns,
-  'cloud/account': cloudAccount,
-  'cloud/connect': cloudConnect,
-  'cloud/documents': cloudDocuments,
-  'cloud/sharing': cloudSharing,
   'component-libraries': componentLibraries,
   components,
   'drawing-shapes': drawingShapes,

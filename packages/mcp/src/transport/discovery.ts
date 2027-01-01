@@ -3,9 +3,9 @@ import { Socket } from 'node:net'
 
 import * as v from 'valibot'
 
-import { writeFileAtomic } from '@open-pencil/core/node/fs'
-import { errorMessage } from '@open-pencil/std/errors'
-import { DEADLINE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { writeFileAtomic } from '@opencanvas/core/node/fs'
+import { errorMessage } from '@opencanvas/std/errors'
+import { DEADLINE_MS, SECOND_MS } from '@opencanvas/std/timing'
 
 import { MCP_TOOL_SCOPES, type MCPToolScope } from '#mcp/tool/scope'
 import {
@@ -244,7 +244,7 @@ export async function removeStaleSocket(
   if (!exists) return
 
   // Verify the path is actually a socket before unlinking it.
-  // A misconfigured OPENPENCIL_MCP_SOCKET could point at a regular file;
+  // A misconfigured OPENCANVAS_MCP_SOCKET could point at a regular file;
   // we must never delete non-socket paths.
   const stat = await lstat(socketPath).catch((e) => {
     if (isEnoent(e)) return null

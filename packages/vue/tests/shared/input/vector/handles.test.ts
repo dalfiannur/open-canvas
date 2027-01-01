@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { shownHandles } from '@open-pencil/core/vector'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { shownHandles } from '@opencanvas/core/vector'
 
 import { hitTestEditHandle } from '#vue/shared/input/vector'
 

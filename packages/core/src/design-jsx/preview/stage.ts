@@ -1,5 +1,5 @@
-import type { TreeNode } from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { TreeNode } from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import {
   finishRenderPlacement,

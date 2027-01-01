@@ -1,0 +1,13 @@
+{
+  "heading": "保存到存储",
+  "description": "将此设计保存在你的存储桶中，并在你的设备间同步。",
+  "where": "位置",
+  "action": "保存",
+  "name": "名称",
+  "offlineHeading": "你已离线",
+  "offlineDescription": "请连接互联网以保存到你的存储桶。此设备上的内容没有任何更改。",
+  "failedHeading": "无法保存",
+  "failedDescription": "你的存储未接受该文件。请稍后重试。",
+  "uploading": "正在上传… {sent} / {total}",
+  "note": "保存的副本会在此标签页中打开，并在你工作时自动保存。此设备上的文件保持不变。"
+}

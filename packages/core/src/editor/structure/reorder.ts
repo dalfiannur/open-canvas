@@ -1,4 +1,4 @@
-import { createsComponentCycle } from '@open-pencil/scene-graph/instances'
+import { createsComponentCycle } from '@opencanvas/scene-graph/instances'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import { prepareSlotEdits } from '#core/editor/components/slots'

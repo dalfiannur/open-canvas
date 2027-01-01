@@ -22,6 +22,10 @@ export class StorageProviderRegistry {
     return [...this.#registrations.values()]
   }
 
+  has(id: StorageProviderID): boolean {
+    return this.#registrations.has(id)
+  }
+
   get(id: StorageProviderID): StorageProviderRegistration {
     const registration = this.#registrations.get(id)
     if (!registration) throw new Error(`Unknown storage provider: ${id}`)
@@ -41,8 +45,7 @@ export class StorageProviderRegistry {
         }
         return context.credentials.resolve(credentialRef(id, field, profileId))
       },
-      profileId,
-      containerId: context.containerId
+      profileId
     })
   }
 }

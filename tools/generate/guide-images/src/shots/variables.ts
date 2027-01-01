@@ -20,7 +20,7 @@ export const SHOTS: Record<string, Shot> = {
     window: { width: 1180, height: 760 },
     async take(page) {
       await buildScene(page, themedCard())
-      await page.evaluate(() => window.openPencil?.getStore?.()?.clearSelection())
+      await page.evaluate(() => window.openCanvas?.getStore?.()?.clearSelection())
       await page.getByTestId('menubar-view').click()
       await page.getByRole('menuitem', { name: 'Variables…' }).click()
       await page.mouse.move(5, 5)

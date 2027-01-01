@@ -1,5 +1,5 @@
-import type { FindMatch } from '@open-pencil/core'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { FindMatch } from '@opencanvas/core'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 /** How much of the text before a match its row shows, so the match itself stays in view. */
 const CONTEXT_BEFORE = 24

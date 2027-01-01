@@ -6,14 +6,14 @@ import type {
   Variable,
   VariableFormulaOperation,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 import {
   evaluateVariableFormula,
   printFormula,
   VariableFormulaError
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { anyCSSColor } from '../css-values'
 import { expressionLabel, propertyName, referencedProperty } from './expression'

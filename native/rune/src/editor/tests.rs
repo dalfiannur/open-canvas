@@ -2,7 +2,7 @@
 
 use std::{fs, path::PathBuf};
 
-use open_pencil_native_model::{document::Layer, view::hit_test};
+use opencanvas_native_model::{document::Layer, view::hit_test};
 use rune::PhysicalInput;
 use rune::{
     CloseResponse, Env, Key, KeyEvent, Mods, QuitReason, QuitResponse, Runtime, Shell, WheelEvent,

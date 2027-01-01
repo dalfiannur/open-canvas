@@ -12,7 +12,7 @@ export function chunkFileNames({ moduleIds }: { moduleIds: string[] }) {
  * The web app's manifest and service worker. `disable` builds neither but keeps the plugin's
  * modules, which the app imports, as the development server does.
  */
-export function openPencilPwaPlugin({ disable = false }: { disable?: boolean } = {}) {
+export function openCanvasPwaPlugin({ disable = false }: { disable?: boolean } = {}) {
   return VitePWA({
     disable,
     // A new version waits until the person reloads (`src/app/shell/updater/web.ts`): the page
@@ -35,8 +35,8 @@ export function openPencilPwaPlugin({ disable = false }: { disable?: boolean } =
       globIgnores: ['assets/shiki/**']
     },
     manifest: {
-      name: 'OpenPencil',
-      short_name: 'OpenPencil',
+      name: 'Open Canvas',
+      short_name: 'Open Canvas',
       description: 'Open-source design editor',
       display: 'standalone',
       orientation: 'any',

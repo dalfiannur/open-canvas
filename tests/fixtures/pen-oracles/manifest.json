@@ -40,7 +40,7 @@
       "node": "P Text",
       "penNodeId": "or6x9",
       "maximumDifferentPercent": 2,
-      "note": "pen.dev lets fixed-size text overflow its box; OpenPencil clips it. pen.dev also draws 16 px Inter a pixel below the baseline Figma and OpenPencil draw on 15."
+      "note": "pen.dev lets fixed-size text overflow its box; Open Canvas clips it. pen.dev also draws 16 px Inter a pixel below the baseline Figma and Open Canvas draw on 15."
     },
     {
       "node": "P Layout",
@@ -112,7 +112,7 @@
       "node": "P Mesh",
       "penNodeId": "jCkMQ",
       "maximumDifferentPercent": 0.05,
-      "note": "Mesh gradients (#2492): Coons cells, smoothstep blending, automatic handles. Two probes hold no points or colours, which pen.dev and OpenPencil both drop."
+      "note": "Mesh gradients (#2492): Coons cells, smoothstep blending, automatic handles. Two probes hold no points or colours, which pen.dev and Open Canvas both drop."
     },
     {
       "node": "P Ref components",

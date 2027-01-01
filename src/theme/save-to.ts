@@ -1,19 +1,10 @@
-import { focusStyles } from '@open-pencil/theme'
-
-/** Choosing where a document from this device goes: a Cloud workspace or the storage bucket. */
+/** The progress and place of a document being saved to the storage bucket. */
 export default {
   slots: {
-    server: 'mt-1 text-2xs font-medium text-muted',
-    choices: 'flex flex-col gap-1.5',
-    choice: [
-      'group flex w-full items-center gap-3 rounded-lg border border-border bg-panel-field px-3 py-2 text-start hover:bg-panel-field-hover disabled:cursor-default disabled:opacity-50 disabled:hover:bg-panel-field data-[state=checked]:border-panel-focus data-[state=checked]:bg-panel-selected-muted',
-      focusStyles.ring
-    ],
-    choiceIcon: 'size-3.5 shrink-0 text-muted group-data-[state=checked]:text-primary',
-    choiceLabel: 'min-w-0 flex-1 truncate text-xs text-surface',
-    choiceRole: 'shrink-0 text-2xs text-muted',
-    choiceMark:
-      'size-3.5 shrink-0 rounded-full border border-border group-data-[state=checked]:border-4 group-data-[state=checked]:border-accent',
+    place:
+      'flex w-full items-center gap-3 rounded-lg border border-border bg-panel-field px-3 py-2 text-start',
+    placeIcon: 'size-3.5 shrink-0 text-muted',
+    placeLabel: 'min-w-0 flex-1 truncate text-xs text-surface',
     stack: 'flex flex-col gap-4',
     note: 'text-2xs leading-relaxed text-muted',
     progress: 'flex flex-col gap-1.5',

@@ -3,8 +3,8 @@ import { test } from 'bun:test'
 import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 import { expectCrateConvertsAsReader, page } from '#fig-tests/helpers/scene-graph-crate/records'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('the scene graph crate reads text settings and faces as the reader does', async () => {
   const text = (characters: string, fields: Record<string, unknown> = {}) => ({

@@ -18,7 +18,8 @@ export interface SupportLink {
   readonly url: string
 }
 
-export const SYSTEM_REQUIREMENTS_URL = 'https://openpencil.dev/getting-started#system-requirements'
+export const SYSTEM_REQUIREMENTS_URL =
+  'https://github.com/dalfiannur/open-canvas/blob/master/packages/docs/getting-started.md#system-requirements'
 export const WEBVIEW2_DOWNLOAD_URL = 'https://developer.microsoft.com/microsoft-edge/webview2/'
 const ISSUE_URL = 'https://github.com/dalfiannur/open-canvas/issues/new'
 
@@ -67,11 +68,11 @@ const DESKTOP_ISSUE_PLATFORMS: Partial<Record<SupportEnvironment['os'], string>>
   linux: 'Linux (Tauri)'
 }
 
-/** The form's option for a browser that loaded the editor elsewhere than the web app. */
-const SELF_HOSTED_WEB_PLATFORM = 'Web (self-hosted or other address)'
+/** The form's option for the editor in a browser. */
+const WEB_PLATFORM = 'Web (self-hosted or other address)'
 
 function issuePlatform(env: SupportEnvironment): string {
-  if (env.host === 'browser') return 'Web (app.openpencil.dev)'
+  if (env.host === 'browser') return WEB_PLATFORM
   return DESKTOP_ISSUE_PLATFORMS[env.os] ?? 'Not sure'
 }
 
@@ -86,7 +87,7 @@ function issueLink(
     title,
     platform,
     'affected-area': 'App UI',
-    version: typeof __OPENPENCIL_APP_VERSION__ === 'string' ? __OPENPENCIL_APP_VERSION__ : '',
+    version: typeof __OPENCANVAS_APP_VERSION__ === 'string' ? __OPENCANVAS_APP_VERSION__ : '',
     browser: env.userAgent,
     logs: details.join('\n')
   })
@@ -94,28 +95,11 @@ function issueLink(
 }
 
 /**
- * Where a browser loaded the editor: the official web app, a Cloud server's own address, or
- * somewhere else, such as a build from source.
- */
-export type EditorSite = 'web-app' | 'cloud' | 'other'
-
-const EDITOR_SITE_DETAILS: Record<Exclude<EditorSite, 'web-app'>, string> = {
-  cloud: 'Editor: served by a Cloud server',
-  other: 'Editor: another address'
-}
-
-/**
  * A new GitHub issue on the bug report form, filled in with the app's version and platform: where
- * a build that sends no reports of their own, such as a self-hosted Cloud's editor, points people.
- * A browser elsewhere than the web app is named as such, never by its address, which the public
- * issue would show.
+ * a build that sends no reports of its own, such as one from source, points people.
  */
-export function problemReportIssueURL(env: SupportEnvironment, site: EditorSite): string {
-  const elsewhere = env.host === 'browser' && site !== 'web-app'
-  const details = elsewhere
-    ? [EDITOR_SITE_DETAILS[site], ...environmentDetails(env)]
-    : environmentDetails(env)
-  return issueLink(env, 'bug: ', details, elsewhere ? SELF_HOSTED_WEB_PLATFORM : undefined).url
+export function problemReportIssueURL(env: SupportEnvironment): string {
+  return issueLink(env, 'bug: ', environmentDetails(env)).url
 }
 
 function requirementsLink(): SupportLink {

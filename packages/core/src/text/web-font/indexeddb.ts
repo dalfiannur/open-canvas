@@ -19,7 +19,7 @@ const FILES = 'fonts:files:'
  * A {@link WebFontStore} in the page's IndexedDB, in a database of its own, `name`. For a browser
  * host to pass to `fontManager.setWebFontStore`; throws where IndexedDB is missing.
  */
-export function createIndexedDBFontStore(name = 'open-pencil-fonts'): IndexedDBFontStore {
+export function createIndexedDBFontStore(name = 'opencanvas-fonts'): IndexedDBFontStore {
   if (typeof indexedDB === 'undefined') throw new Error('IndexedDB is unavailable here')
   let database: Promise<IDBPDatabase> | null = null
   const open = () => {

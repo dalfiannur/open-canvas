@@ -35,7 +35,7 @@ const slotProps = computed(() => ({
     :data-fill-type="fill.type"
     :data-fill-category="category"
     :data-transparent="transparent ? '' : undefined"
-    :style="{ '--open-pencil-fill-swatch-background': background }"
+    :style="{ '--opencanvas-fill-swatch-background': background }"
     data-slot="swatch"
   >
     <slot v-bind="slotProps" />

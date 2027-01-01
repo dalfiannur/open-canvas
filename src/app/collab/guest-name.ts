@@ -1,4 +1,4 @@
-import { randomIndex } from '@open-pencil/std/random'
+import { randomIndex } from '@opencanvas/std/random'
 
 /** Friendly words for a guest who has not set a name: "Teal Fox". */
 const GUEST_COLORS = [

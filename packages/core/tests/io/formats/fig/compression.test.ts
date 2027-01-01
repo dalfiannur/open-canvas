@@ -2,12 +2,12 @@ import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 
 import { unzipSync } from 'fflate'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { parseFigKiwiChunks } from '@open-pencil/kiwi/fig/container'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { FigCompression } from '@open-pencil/scene-graph/fig-compression'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { parseFigKiwiChunks } from '@opencanvas/kiwi/fig/container'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { FigCompression } from '@opencanvas/scene-graph/fig-compression'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
 
 import { figCompressionOf } from '#core/io/formats/fig/compression'
 import { hasPendingReaderPages } from '#core/kiwi/fig/session/document-state'
@@ -35,7 +35,7 @@ function setCompression(graph: SceneGraph, compression: FigCompression) {
   const root = graph.getNode(graph.rootId)
   if (!root) throw new Error('Missing document node')
   graph.updateNode(graph.rootId, {
-    pluginData: withPluginData(root.pluginData, OPEN_PENCIL_PLUGIN_DATA.figCompression, compression)
+    pluginData: withPluginData(root.pluginData, OPEN_CANVAS_PLUGIN_DATA.figCompression, compression)
   })
 }
 

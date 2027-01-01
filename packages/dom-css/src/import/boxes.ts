@@ -1,4 +1,4 @@
-import { dimension, splitCSSValue } from '@open-pencil/scene-graph/css'
+import { dimension, splitCSSValue } from '@opencanvas/scene-graph/css'
 
 import type { DesignDocument, DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import { hasBorder } from './box'

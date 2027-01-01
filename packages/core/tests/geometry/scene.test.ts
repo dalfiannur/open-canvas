@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { applyFixtureTransform, nestedGeometryFixture } from '@open-pencil/test-support/geometry'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { applyFixtureTransform, nestedGeometryFixture } from '@opencanvas/test-support/geometry'
 
 import { createSceneGeometry, nodeOrientationMatrix } from '#core/geometry'
 for (const flipX of [false, true]) {

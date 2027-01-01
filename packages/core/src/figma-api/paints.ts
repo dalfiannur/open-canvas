@@ -9,14 +9,14 @@ import type {
   ImageFilters as SceneImageFilters,
   ImageScaleMode,
   SceneGraph
-} from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
+} from '@opencanvas/scene-graph'
+import { BLACK } from '@opencanvas/scene-graph/constants'
 import {
   gradientTransformRows,
   IDENTITY_GRADIENT_TRANSFORM
-} from '@open-pencil/scene-graph/gradient'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
-import { regionFills } from '@open-pencil/scene-graph/vector-network'
+} from '@opencanvas/scene-graph/gradient'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
+import { regionFills } from '@opencanvas/scene-graph/vector-network'
 
 import { invalid, parseFigma } from '#core/figma-api/validation'
 
@@ -173,7 +173,7 @@ type MediaFields = PaintBase & {
 }
 
 /** A paint Open Canvas models that Figma's plugin API has no type for, read as the model holds it. */
-export type OpenPencilPaint = Omit<Fill, 'type' | 'gradientTransform' | 'imageTransform'> & {
+export type OpenCanvasPaint = Omit<Fill, 'type' | 'gradientTransform' | 'imageTransform'> & {
   readonly type: 'NOISE' | 'CUSTOM'
   readonly gradientTransform?: FigmaTransform
   readonly imageTransform?: FigmaTransform
@@ -183,7 +183,7 @@ export type OpenPencilPaint = Omit<Fill, 'type' | 'gradientTransform' | 'imageTr
  * A paint as Figma's plugin API gives and takes it (`Paint` in `@figma/plugin-typings`): a solid
  * colour is RGB with its alpha in the opacity, transforms are two rows of three, and an image or
  * video names its scale mode, rotation, and tile scaling as Figma does. Like Figma, the setters
- * refuse a pattern; Open Canvas's own paints read as {@link OpenPencilPaint}.
+ * refuse a pattern; Open Canvas's own paints read as {@link OpenCanvasPaint}.
  */
 export type FigmaPaint =
   | FigmaShaderPaint
@@ -217,7 +217,7 @@ export type FigmaPaint =
       readonly spacing: Vector
       readonly horizontalAlignment: NonNullable<Fill['horizontalAlignment']>
     })
-  | OpenPencilPaint
+  | OpenCanvasPaint
 
 type ReadBase = Required<PaintBase>
 
@@ -456,7 +456,7 @@ function figmaPatternPaint(paint: Fill, base: ReadBase): FigmaPaint {
   }
 }
 
-function openPencilPaint(paint: Fill, type: OpenPencilPaint['type']): OpenPencilPaint {
+function openCanvasPaint(paint: Fill, type: OpenCanvasPaint['type']): OpenCanvasPaint {
   const { gradientTransform, imageTransform, ...rest } = paint
   return {
     ...structuredClone(rest),
@@ -489,7 +489,7 @@ export function toFigmaPaint(paint: Fill, variableId?: string): FigmaPaint {
   // with their properties (`figmaFills`).
   if (type === 'CUSTOM' && paint.customEffectAssetRef)
     return { type: 'SHADER', ...base, id: heldShaderId(paint.customEffectAssetRef) }
-  if (type === 'NOISE' || type === 'CUSTOM') return openPencilPaint(paint, type)
+  if (type === 'NOISE' || type === 'CUSTOM') return openCanvasPaint(paint, type)
   return {
     type,
     ...base,

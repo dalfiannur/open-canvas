@@ -9,8 +9,8 @@ import {
   readSketchClipboard,
   SketchFileError,
   sketchFontNames
-} from '@open-pencil/sketch'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/sketch'
+import { expectDefined } from '@opencanvas/test-support/assert'
 import {
   bitmap,
   color,
@@ -25,7 +25,7 @@ import {
   text,
   textStyle,
   font
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 /** What Sketch puts under its pasteboard type: the copied layers' JSON, gzip-compressed. */
 const pasteboard = (payload: Record<string, unknown>) =>

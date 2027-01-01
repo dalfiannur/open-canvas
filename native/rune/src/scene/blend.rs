@@ -3,7 +3,7 @@
 
 use std::sync::LazyLock;
 
-use open_pencil_native_model::compose::Blend;
+use opencanvas_native_model::compose::Blend;
 use rune::{BlendMode, El, ElementShader, ShaderSpec, ShaderUniforms, el};
 
 use super::cull::Bounds;

@@ -1,6 +1,6 @@
 import { isEqual, keyBy } from 'es-toolkit'
 
-import type { Definition, Field, Schema } from '@open-pencil/kiwi/schema-runtime'
+import type { Definition, Field, Schema } from '@opencanvas/kiwi/schema-runtime'
 
 /**
  * How `next` would break files `current` reads and writes, one message per change. Additions are

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Effect } from '@open-pencil/scene-graph'
-import { parseCSSShadows } from '@open-pencil/scene-graph/css'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Effect } from '@opencanvas/scene-graph'
+import { parseCSSShadows } from '@opencanvas/scene-graph/css'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 const RED: Color = { r: 1, g: 0, b: 0, a: 1 }
 

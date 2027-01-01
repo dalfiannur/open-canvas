@@ -1,14 +1,14 @@
 import { clamp, round } from 'es-toolkit'
 
-import type { CubicBezier, Easing, Spring } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { CubicBezier, Easing, Spring } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 import {
   easingBezier,
   easingSpring,
   springPeak,
   springPosition,
   springSettleTime
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 /** A point in the graph's 100 × 100 box, y down. */
 export type GraphPoint = Vector

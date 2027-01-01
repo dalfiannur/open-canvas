@@ -1,8 +1,8 @@
 import { tryOnScopeDispose, useEventListener } from '@vueuse/core'
 import { shallowRef } from 'vue'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { TIMELINE_FPS } from '@open-pencil/scene-graph/motion'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { TIMELINE_FPS } from '@opencanvas/scene-graph/motion'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

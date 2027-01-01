@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { createComponentPropertyId } from '@opencanvas/scene-graph/components'
 
 import type { PenNode, PenOverride, PenVariant } from './schema'
 

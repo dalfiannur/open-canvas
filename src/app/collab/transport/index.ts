@@ -1,4 +1,4 @@
-import type { JoinCollabRoom } from '@open-pencil/collab'
+import type { JoinCollabRoom } from '@opencanvas/collab'
 
 import { appRuntimeConfig } from '@/app/runtime/config'
 

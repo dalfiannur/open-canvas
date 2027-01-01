@@ -2,13 +2,13 @@ import { extname, resolve } from 'node:path'
 
 import { defineCommand } from 'citty'
 
-import { fittedLayerRenderer, headlessRenderNodes } from '@open-pencil/core/io/formats/raster'
+import { fittedLayerRenderer, headlessRenderNodes } from '@opencanvas/core/io/formats/raster'
 import {
   LIBRARY_THUMBNAIL_SIZE,
   publishLibraryInDocument,
   readPublishedLibraryRevision
-} from '@open-pencil/core/library'
-import type { LibraryLocation } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import type { LibraryLocation } from '@opencanvas/scene-graph'
 
 import { bold, dim, fmtList, ok, printError } from '#cli/format'
 import { loadDocument, populateWholeDocument, writeFigDocument } from '#cli/headless'

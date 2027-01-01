@@ -1,6 +1,6 @@
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { stillContentKey, stillFramePixels } from '@open-pencil/scene-graph/paints'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { Fill, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { stillContentKey, stillFramePixels } from '@opencanvas/scene-graph/paints'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 import {
   hasShaderEffect,
   isShaderFrameCurrent,
@@ -10,8 +10,8 @@ import {
   withShaderPaints,
   type ShaderPaint,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
-import { randomHex } from '@open-pencil/std/random'
+} from '@opencanvas/scene-graph/shaders'
+import { randomHex } from '@opencanvas/std/random'
 
 import type { EditorContext, EditorOptions } from '#core/editor/types'
 

@@ -6,9 +6,9 @@ description: Keep documents and component libraries in your own S3-compatible bu
 
 # Bucket Storage
 
-OpenPencil can keep documents in a bucket you own on any S3-compatible service: AWS S3, Backblaze B2, Cloudflare R2, MinIO, and others. There is no OpenPencil server in between; the editor talks to your bucket directly with your own access keys.
+Open Canvas can keep documents in a bucket you own on any S3-compatible service: AWS S3, Backblaze B2, Cloudflare R2, MinIO, and others. There is no Open Canvas server in between; the editor talks to your bucket directly with your own access keys.
 
-A bucket is file storage, not a server: every computer that uses it connects to it with its own keys, the last save of a document wins, and the bucket keeps no permissions or history of its own. To host OpenPencil for a team, with sharing and version history, run [OpenPencil Cloud](../development/cloud) on your own servers.
+A bucket is file storage, not a server: every computer that uses it connects to it with its own keys, the last save of a document wins, and the bucket keeps no permissions or history of its own.
 
 ## Connect a Bucket
 
@@ -29,33 +29,33 @@ Endpoint examples:
 - Cloudflare R2: `https://<account-id>.r2.cloudflarestorage.com`
 - MinIO: `http://localhost:9000`, or wherever your server listens
 
-Select **Test connection** to check the endpoint, keys, and bucket before saving, then **Save**. OpenPencil adds the bucket to the endpoint itself, as `{endpoint}/{bucket}/{key}`, so leave the bucket name out of the endpoint.
+Select **Test connection** to check the endpoint, keys, and bucket before saving, then **Save**. Open Canvas adds the bucket to the endpoint itself, as `{endpoint}/{bucket}/{key}`, so leave the bucket name out of the endpoint.
 
 Access keys are kept in the system credential store in the desktop app. In the browser they are encrypted in browser storage, or kept only until you close the session when **Settings → General → Remember API keys on this device** is off.
 
 ## Allow the Web App in CORS
 
-The browser can only reach a bucket that allows requests from the page's origin, so the web app needs a CORS rule on the bucket. The desktop app sends its requests natively and needs none.
+The desktop app sends its requests natively and needs no CORS rule. A build of the web app you serve yourself does: the browser can only reach a bucket that allows requests from the page's origin.
 
-Add a rule like this one, with the origins you open OpenPencil from:
+Add a rule like this one, with the origins you open Open Canvas from:
 
 ```json
 [
   {
     "AllowedHeaders": ["*"],
     "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
-    "AllowedOrigins": ["https://cloud.openpencil.dev"],
+    "AllowedOrigins": ["https://design.example.com"],
     "ExposeHeaders": ["ETag", "Content-Range", "x-amz-request-id", "x-amz-id-2", "x-amz-version-id"],
     "MaxAgeSeconds": 3600
   }
 ]
 ```
 
-The web app is moving from app.openpencil.dev to cloud.openpencil.dev: a rule set up for the old address needs the new one added. Set it in the AWS console under the bucket's **Permissions → Cross-origin resource sharing**, in the Cloudflare dashboard under the R2 bucket's **Settings → CORS policy**, or with your provider's CLI. When the rule is missing, **Test connection** says the browser could not reach the bucket from the current site.
+Set it in the AWS console under the bucket's **Permissions → Cross-origin resource sharing**, in the Cloudflare dashboard under the R2 bucket's **Settings → CORS policy**, or with your provider's CLI. When the rule is missing, **Test connection** says the browser could not reach the bucket from the current site.
 
 ## Save a Document to Storage
 
-Open or create a document, then choose **File → Save to…**. With no Cloud workspace to choose from, the document is saved straight into the bucket; otherwise pick the bucket from the list. The tab stays bound to it: **Save** and auto-save now write to storage instead of a local file. A local `.fig` you had open keeps its last saved contents.
+Open or create a document, then choose **File → Save to…**. The document is saved straight into the bucket. The tab stays bound to it: **Save** and auto-save now write to storage instead of a local file. A local `.fig` you had open keeps its last saved contents.
 
 To open stored documents, select your bucket in Home's sidebar. **New design** with the bucket selected creates a document in it. Home lists every document in the bucket with a preview read from the document itself, so listing a large file downloads only its embedded thumbnail.
 
@@ -73,7 +73,7 @@ A document in the bucket can publish its components, styles, and variables as a 
 
 ## What's in the Bucket
 
-OpenPencil writes only under one prefix and leaves everything else in the bucket alone:
+Open Canvas writes only under one prefix and leaves everything else in the bucket alone:
 
 - `open_pencil_storage/canvases/` — each document as `<id>.fig`, with its name and modification time in `<id>.meta.json`.
 - `open_pencil_storage/libraries/` — for each library a document publishes, a small note naming that document.

@@ -3,7 +3,7 @@ import { Prec, type Extension } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
 import { matchesKeyboardEvent } from '@tanstack/hotkeys'
 
-import { editorCommandShortcuts } from '@open-pencil/vue/editor/commands'
+import { editorCommandShortcuts } from '@opencanvas/vue/editor/commands'
 
 /**
  * Undo and redo in a CodeMirror field on the app's own shortcuts for them, ahead of everything

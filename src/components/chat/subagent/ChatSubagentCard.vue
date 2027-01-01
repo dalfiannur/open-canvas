@@ -2,7 +2,7 @@
 import { isTextUIPart, isToolUIPart } from 'ai'
 import { computed, inject } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { subagentTranscript } from '@/app/ai/chat/subagents'
 import { toolDisplayName, type ChatMessagePart } from '@/app/ai/chat/tool-calls/display'

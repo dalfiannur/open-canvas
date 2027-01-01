@@ -1,8 +1,8 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   SHAPE_WITH_TEXT_LINE_GAP,
   shapeWithTextCutsFill
-} from '@open-pencil/scene-graph/shape-with-text'
+} from '@opencanvas/scene-graph/shape-with-text'
 
 import { nextDefId, type SVGExportContext } from '#core/io/formats/svg/defs'
 import { svg, type SVGNode } from '#core/io/formats/svg/node'

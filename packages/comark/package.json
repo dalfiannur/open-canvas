@@ -1,11 +1,11 @@
 {
-  "name": "@open-pencil/comark",
+  "name": "@opencanvas/comark",
   "version": "0.19.0-beta.1",
-  "description": "Render OpenPencil specs outside the editor: their Markdown with its tokens, token tables, and component instances, through Comark's Vue renderer.",
+  "description": "Render Open Canvas specs outside the editor: their Markdown with its tokens, token tables, and component instances, through Comark's Vue renderer.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/open-pencil/open-pencil.git",
+    "url": "git+https://github.com/dalfiannur/open-canvas.git",
     "directory": "packages/comark"
   },
   "funding": "https://ko-fi.com/dannote",
@@ -64,8 +64,8 @@
     }
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
+    "@opencanvas/package-artifacts-tools": "workspace:*",
+    "@opencanvas/scene-graph": "workspace:*",
     "@types/bun": "^1.4.5",
     "tsdown": "^0.23.8",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@opencanvas/std/records'
 
 test('isRecord accepts objects, not null, arrays, or primitives', () => {
   expect(isRecord({})).toBe(true)

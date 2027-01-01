@@ -1,4 +1,4 @@
-import type { Fill, SceneGraph, TextDecoration } from '@open-pencil/scene-graph'
+import type { Fill, SceneGraph, TextDecoration } from '@opencanvas/scene-graph'
 
 import { linearGradient, solid } from '../paints'
 

@@ -3,15 +3,15 @@ import { createFetch, FetchError, type FetchResponse } from 'ofetch'
 import { joinURL } from 'ufo'
 import * as v from 'valibot'
 
-import { MAX_IMAGE_FETCH_BYTES } from '@open-pencil/core/figma-api'
+import { MAX_IMAGE_FETCH_BYTES } from '@opencanvas/core/figma-api'
 import {
   type AspectRatio,
   GenerationRefusedError,
   type ImageGenerationRequest,
   type ImageGenerator
-} from '@open-pencil/core/tools'
-import { imageDataURL, imageMimeType, imageSize } from '@open-pencil/scene-graph/images'
-import { MINUTE_MS, withDeadline } from '@open-pencil/std/timing'
+} from '@opencanvas/core/tools'
+import { imageDataURL, imageMimeType, imageSize } from '@opencanvas/scene-graph/images'
+import { MINUTE_MS, withDeadline } from '@opencanvas/std/timing'
 
 import type { ImageGeneratorOptions } from '@/app/ai/generation/key'
 import type { ModelCredentialStore } from '@/app/ai/providers/types'

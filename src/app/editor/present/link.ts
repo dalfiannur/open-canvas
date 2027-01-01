@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 import { onScopeDispose, watch } from 'vue'
 
-import { slideSettings } from '@open-pencil/scene-graph/slides'
+import { slideSettings } from '@opencanvas/scene-graph/slides'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { useSlideThumbnails } from '@/app/editor/slides/thumbnails'

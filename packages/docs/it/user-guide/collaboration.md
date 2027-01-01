@@ -8,8 +8,6 @@ description: Modifica un file insieme ad altri in tempo reale, parla in una chia
 
 Condividi un file, e chiunque abbia il link lo modifica con te nello stesso momento. Vedete i cursori e le selezioni gli uni degli altri, e gli agenti IA che ciascuno di voi esegue. Le persone si collegano direttamente tra loro, senza un account.
 
-Per i file che si trovano su un server, con accesso, condivisione e cronologia delle versioni, usa [OpenPencil Cloud](/cloud/).
-
 ## Condividere un file
 
 1. Fai clic su **Condividi** in alto a destra.
@@ -28,7 +26,7 @@ Entri con un nome inventato, come *Teal Fox*. Cambialo nel pannello Condividi o 
 
 Non c’è un server che conserva il file: si trova sui computer delle persone che sono state nella stanza. Quindi una stanza si apre solo mentre una di loro è online. Fino ad allora, la scheda indica che è in attesa, e il file si apre appena entra qualcuno che lo possiede. Una stanza in cui sei già stato si apre subito dalla tua copia, e le tue modifiche si sincronizzano quando gli altri tornano.
 
-Le modifiche di persone diverse si uniscono, anche quando due persone spostano o riordinano livelli nello stesso momento. Per stare nella stessa stanza, tutti devono avere una versione recente di OpenPencil.
+Le modifiche di persone diverse si uniscono, anche quando due persone spostano o riordinano livelli nello stesso momento. Per stare nella stessa stanza, tutti devono avere una versione recente di Open Canvas.
 
 **Esci dalla stanza**, nel pannello Condividi, termina la tua partecipazione alla stanza. Il file resta aperto come una copia che puoi salvare.
 

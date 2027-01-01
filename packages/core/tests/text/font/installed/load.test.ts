@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 
-import { FONT_FIXTURES, fontCollection } from '@open-pencil/test-support/fonts/files'
+import { FONT_FIXTURES, fontCollection } from '@opencanvas/test-support/fonts/files'
 
 import { describeInstalledFace, type InstalledFace } from '#core/text/font/installed/faces'
 import { loadInstalledFace, readInstalledFaces } from '#core/text/font/installed/load'

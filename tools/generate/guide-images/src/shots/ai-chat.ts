@@ -41,7 +41,7 @@ async function scriptReply(page: Page, jsx: string, answer: string) {
     async ({ jsx, answer }) => {
       const transportsPath = '/src/app/ai/transports/tool-loop.ts'
       const { createToolLoopTransport } = await import(transportsPath)
-      const api = window.openPencil
+      const api = window.openCanvas
       const store = api?.getStore?.()
       if (!api?.setChatTransport || !store) throw new Error('Chat transport override not available')
       const usage = {
@@ -116,7 +116,7 @@ export const SHOTS: Record<string, Shot> = {
       await input.press('Enter')
       await page.getByTestId('chat-message-assistant').last().getByText('photo').waitFor()
       await page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const card = store?.graph.getChildren(store.state.currentPageId).at(0)
         if (!store || !card) throw new Error('The reply made no card')
         store.centerOn(card.x + card.width / 2, card.y + card.height / 2, 1.2)

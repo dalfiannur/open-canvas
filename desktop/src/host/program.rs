@@ -85,7 +85,7 @@ pub enum Package {
     Harness { version: String },
 }
 
-/// The MCP server's tool scope, as `OPENPENCIL_MCP_SCOPE` reads it.
+/// The MCP server's tool scope, as `OPENCANVAS_MCP_SCOPE` reads it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum McpScope {
@@ -117,7 +117,7 @@ pub enum ProgramRequest {
     },
     /// Open Canvas's MCP server, with tokens the app makes (`super::mcp`).
     McpServer {
-        /// Where it listens, from Settings › MCP; `OPENPENCIL_MCP_PORT` overrides it.
+        /// Where it listens, from Settings › MCP; `OPENCANVAS_MCP_PORT` overrides it.
         port: u16,
         /// MCP clients may connect without a token, with the client token's reach.
         tokenless_clients: bool,
@@ -168,7 +168,7 @@ pub struct LaunchContext<'a> {
     pub workspace: &'a Path,
     /// The editor's origin, which the MCP server lets call it.
     pub origin: &'a str,
-    /// The MCP port the app was started with, `OPENPENCIL_MCP_PORT`, over the editor's.
+    /// The MCP port the app was started with, `OPENCANVAS_MCP_PORT`, over the editor's.
     pub mcp_port: Option<u16>,
 }
 
@@ -274,26 +274,26 @@ impl ProgramRequest {
                     ("PORT", port.to_string()),
                     // The server asks over its standard streams before a tool reads or writes
                     // a file it was given; only the app holds those streams.
-                    ("OPENPENCIL_MCP_CONSENT", "stdio".to_owned()),
-                    ("OPENPENCIL_MCP_CORS_ORIGIN", context.origin.to_owned()),
-                    ("OPENPENCIL_MCP_TCP", "1".to_owned()),
-                    ("OPENPENCIL_MCP_ROOT", root_list),
+                    ("OPENCANVAS_MCP_CONSENT", "stdio".to_owned()),
+                    ("OPENCANVAS_MCP_CORS_ORIGIN", context.origin.to_owned()),
+                    ("OPENCANVAS_MCP_TCP", "1".to_owned()),
+                    ("OPENCANVAS_MCP_ROOT", root_list),
                     (
-                        "OPENPENCIL_MCP_APP_TIMEOUT_MS",
+                        "OPENCANVAS_MCP_APP_TIMEOUT_MS",
                         MCP_APP_TIMEOUT_MS.to_string(),
                     ),
                     // A server the app could not stop, as when it crashes, exits when its
                     // standard input closes with the app's end of the pipe.
-                    ("OPENPENCIL_MCP_EXIT_ON_STDIN_CLOSE", "1".to_owned()),
-                    ("OPENPENCIL_MCP_DISABLED_TOOLS", disabled_tools.join(",")),
+                    ("OPENCANVAS_MCP_EXIT_ON_STDIN_CLOSE", "1".to_owned()),
+                    ("OPENCANVAS_MCP_DISABLED_TOOLS", disabled_tools.join(",")),
                 ]);
                 // Set either way, so a value the app was started with never reaches the server.
                 env.insert(
-                    "OPENPENCIL_MCP_TOKENLESS_CLIENTS",
+                    "OPENCANVAS_MCP_TOKENLESS_CLIENTS",
                     if *tokenless_clients { "1" } else { "0" }.to_owned(),
                 );
                 env.insert(
-                    "OPENPENCIL_MCP_SCOPE",
+                    "OPENCANVAS_MCP_SCOPE",
                     match scope {
                         McpScope::Document => "document",
                         McpScope::Selection => "selection",
@@ -303,16 +303,16 @@ impl ProgramRequest {
                 Ok(Launch {
                     env,
                     protocol: Protocol::Mcp(port, roots),
-                    ..plain("openpencil-mcp-http", Vec::new())
+                    ..plain("opencanvas-mcp-http", Vec::new())
                 })
             }
             Self::Harness { api_key, agent_dir } => {
                 let env = match (api_key, agent_dir) {
                     (Some(key), None) => {
-                        BTreeMap::from([("OPENPENCIL_HARNESS_API_KEY", key.clone())])
+                        BTreeMap::from([("OPENCANVAS_HARNESS_API_KEY", key.clone())])
                     }
                     (None, Some(dir)) if dir.is_absolute() => BTreeMap::from([(
-                        "OPENPENCIL_HARNESS_AGENT_DIR",
+                        "OPENCANVAS_HARNESS_AGENT_DIR",
                         dir.to_string_lossy().into_owned(),
                     )]),
                     (None, None) => BTreeMap::new(),
@@ -326,7 +326,7 @@ impl ProgramRequest {
                 Ok(Launch {
                     env,
                     protocol: Protocol::Harness,
-                    ..plain("openpencil-harness", Vec::new())
+                    ..plain("opencanvas-harness", Vec::new())
                 })
             }
         }
@@ -353,7 +353,7 @@ fn package_name(package: &Package) -> Result<String, String> {
             .adapter_package()
             .map(str::to_owned)
             .ok_or_else(|| format!("{} needs no adapter.", agent.name())),
-        Package::Harness { version } => companion("@open-pencil/harness", version),
+        Package::Harness { version } => companion("@opencanvas/harness", version),
     }
 }
 
@@ -472,7 +472,7 @@ mod tests {
             [
                 "add",
                 "--global",
-                "@open-pencil/harness@0.16.0-beta.2",
+                "@opencanvas/harness@0.16.0-beta.2",
                 PUBLIC_REGISTRY
             ]
         );
@@ -535,18 +535,18 @@ mod tests {
             .launch(&context(Path::new("/w")))
             .is_err());
         assert_eq!(
-            launch.env["OPENPENCIL_MCP_CORS_ORIGIN"],
+            launch.env["OPENCANVAS_MCP_CORS_ORIGIN"],
             "tauri://localhost"
         );
         assert_eq!(
-            launch.env["OPENPENCIL_MCP_DISABLED_TOOLS"],
+            launch.env["OPENCANVAS_MCP_DISABLED_TOOLS"],
             "eval,export_image"
         );
-        assert_eq!(launch.env["OPENPENCIL_MCP_SCOPE"], "selection");
-        assert_eq!(launch.env["OPENPENCIL_MCP_CONSENT"], "stdio");
-        assert_eq!(launch.env["OPENPENCIL_MCP_TOKENLESS_CLIENTS"], "0");
+        assert_eq!(launch.env["OPENCANVAS_MCP_SCOPE"], "selection");
+        assert_eq!(launch.env["OPENCANVAS_MCP_CONSENT"], "stdio");
+        assert_eq!(launch.env["OPENCANVAS_MCP_TOKENLESS_CLIENTS"], "0");
         assert_eq!(
-            server(true, &[]).unwrap().env["OPENPENCIL_MCP_TOKENLESS_CLIENTS"],
+            server(true, &[]).unwrap().env["OPENCANVAS_MCP_TOKENLESS_CLIENTS"],
             "1"
         );
         assert!(server(false, &["a,b"]).is_err());
@@ -564,7 +564,7 @@ mod tests {
             "tokenlessClients": false, "root": base, "disabledTools": [], "scope": "document"});
         let fallback = request(spec.clone()).launch(&context(base)).unwrap();
         assert_eq!(
-            Path::new(&fallback.env["OPENPENCIL_MCP_ROOT"]),
+            Path::new(&fallback.env["OPENCANVAS_MCP_ROOT"]),
             base.canonicalize().unwrap()
         );
         assert!(
@@ -573,7 +573,7 @@ mod tests {
         spec["directories"] = serde_json::json!([{ "path": first, "trusted": true }, { "path": second, "trusted": false }]);
         let launch = request(spec.clone()).launch(&context(base)).unwrap();
         let paths: Vec<PathBuf> =
-            std::env::split_paths(&launch.env["OPENPENCIL_MCP_ROOT"]).collect();
+            std::env::split_paths(&launch.env["OPENCANVAS_MCP_ROOT"]).collect();
         assert_eq!(
             paths,
             [
@@ -612,7 +612,7 @@ mod tests {
         };
         assert_eq!(
             harness(serde_json::json!({ "apiKey": "k" })).unwrap().env
-                ["OPENPENCIL_HARNESS_API_KEY"],
+                ["OPENCANVAS_HARNESS_API_KEY"],
             "k"
         );
         assert!(harness(serde_json::json!({ "agentDir": "relative" })).is_err());

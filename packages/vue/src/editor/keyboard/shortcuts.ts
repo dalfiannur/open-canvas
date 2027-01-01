@@ -6,7 +6,7 @@ import {
   resolveEditorProfile,
   TOOL_SHORTCUTS,
   type Editor
-} from '@open-pencil/core'
+} from '@opencanvas/core'
 
 import {
   editorCommandShortcuts,

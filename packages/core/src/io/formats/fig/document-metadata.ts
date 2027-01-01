@@ -1,25 +1,20 @@
-import { mergePluginData, type KiwiNodeChange } from '@open-pencil/fig/node-change'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { mergePluginData, type KiwiNodeChange } from '@opencanvas/fig/node-change'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   isPluginDataEntry,
-  OPEN_PENCIL_PLUGIN_DATA,
+  OPEN_CANVAS_PLUGIN_DATA,
   withoutPluginData,
   withPluginData
-} from '@open-pencil/scene-graph/plugin-data'
+} from '@opencanvas/scene-graph/plugin-data'
 
-const { comments, documentId, enabledLibraries } = OPEN_PENCIL_PLUGIN_DATA
+const { documentId, enabledLibraries } = OPEN_CANVAS_PLUGIN_DATA
 
-/**
- * The DOCUMENT record's plugin data: the root's own, the libraries it enables, and its id. With
- * `withoutComments` the root's comments stay out, for a server that keeps them itself.
- */
+/** The DOCUMENT record's plugin data: the root's own, the libraries it enables, and its id. */
 export function applyDocumentPluginData(
   documentNodeChange: KiwiNodeChange,
-  graph: SceneGraph,
-  options: { withoutComments?: boolean } = {}
+  graph: SceneGraph
 ): void {
-  const own = graph.getNode(graph.rootId)?.pluginData ?? []
-  const rootPluginData = options.withoutComments ? withoutPluginData(own, [comments]) : own
+  const rootPluginData = graph.getNode(graph.rootId)?.pluginData ?? []
   const bindings = [...graph.enabledLibraries.values()]
   // With no libraries enabled, the entry the document was opened with is kept as it was.
   const opened = rootPluginData.find((entry) => isPluginDataEntry(entry, enabledLibraries))

@@ -1,10 +1,10 @@
 import { useFileDialog } from '@vueuse/core'
 
-import type { Editor } from '@open-pencil/core'
-import { IMPORTABLE_RASTER_TYPES } from '@open-pencil/scene-graph/images'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { errorMessage } from '@open-pencil/std/errors'
-import { filterCanvasFiles } from '@open-pencil/vue/canvas/drop'
+import type { Editor } from '@opencanvas/core'
+import { IMPORTABLE_RASTER_TYPES } from '@opencanvas/scene-graph/images'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { errorMessage } from '@opencanvas/std/errors'
+import { filterCanvasFiles } from '@opencanvas/vue/canvas/drop'
 
 import { getActiveEditorStore } from '@/app/editor/active-store'
 import { pastePoint } from '@/app/editor/clipboard/paste/content'

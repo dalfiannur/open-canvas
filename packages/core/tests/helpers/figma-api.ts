@@ -5,11 +5,11 @@ import type {
   TextNode
 } from '@figma/plugin-typings/plugin-api-standalone'
 
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { FigmaAPI, type FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { headlessRenderer } from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { FigmaAPI, type FigmaNodeProxy } from '@opencanvas/core/figma-api'
+import { headlessRenderer } from '@opencanvas/core/io/formats/raster'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 export function createAPI(): FigmaAPI {
   return new FigmaAPI(new SceneGraph())
@@ -78,7 +78,7 @@ export function createStackHost() {
 }
 
 /**
- * Attaches the process's headless renderer to `api`, as the app and `open-pencil eval` do, so
+ * Attaches the process's headless renderer to `api`, as the app and `opencanvas eval` do, so
  * geometry, booleans, and flatten measure real paths. One renderer serves every test, as each new
  * one would keep its own copy of every font loaded after it; the paths it keeps by layer id are
  * cleared, since another document's layers share those ids.

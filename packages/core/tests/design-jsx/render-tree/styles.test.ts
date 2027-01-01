@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderTree, renderJSX } from '@open-pencil/core/design-jsx'
+import { renderTree, renderJSX } from '@opencanvas/core/design-jsx'
 import {
   Frame,
   Text,
@@ -11,9 +11,9 @@ import {
   layerBlur,
   linearGradient,
   solid
-} from '@open-pencil/design-jsx'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { addTestColorVariable, makeSceneGraph } from '@open-pencil/test-support/scene'
+} from '@opencanvas/design-jsx'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { addTestColorVariable, makeSceneGraph } from '@opencanvas/test-support/scene'
 
 describe('renderTree styles', () => {
   it('renders structured fill helpers', async () => {

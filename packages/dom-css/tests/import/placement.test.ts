@@ -13,7 +13,7 @@ import type {
   DesignStyleDeclaration
 } from '#dom-css/types'
 
-import { rect } from '@open-pencil/test-support/geometry'
+import { rect } from '@opencanvas/test-support/geometry'
 
 function element(
   tagName: string,

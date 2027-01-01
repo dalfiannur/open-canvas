@@ -32,7 +32,7 @@ test('preview islands move with the frames the canvas draws, not ahead of them',
   const placed = await layer.evaluate((element) => element.style.transform)
   // Hold the canvas's drawing, as a slow frame does, and move the view meanwhile.
   const held = await editor.page.evaluateHandle(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const preparation = store.preparationController.begin({
       kind: 'document-open',

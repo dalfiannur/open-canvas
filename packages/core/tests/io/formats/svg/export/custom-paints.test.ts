@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import type { Fill, Stroke, VectorNetwork } from '@open-pencil/scene-graph'
+import type { Fill, Stroke, VectorNetwork } from '@opencanvas/scene-graph'
 
 import { BLACK_STROKE, rects, solid, svgOf } from './helpers'
 

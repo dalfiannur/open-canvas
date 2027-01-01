@@ -2,10 +2,10 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { defineComponent, h } from 'vue'
 
-import { colorToFill } from '@open-pencil/scene-graph/color'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { CanvasRoot, CanvasSurface } from '@open-pencil/vue/canvas'
+import { colorToFill } from '@opencanvas/scene-graph/color'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { CanvasRoot, CanvasSurface } from '@opencanvas/vue/canvas'
 
 import { createEditorStore } from '@/app/editor/session/create'
 

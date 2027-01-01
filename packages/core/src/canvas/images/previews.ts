@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { imageSize } from '@open-pencil/scene-graph/images'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { imageSize } from '@opencanvas/scene-graph/images'
 
 import { ResourceCache } from '#core/cache/resource'
 

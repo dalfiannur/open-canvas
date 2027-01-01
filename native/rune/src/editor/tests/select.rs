@@ -1,6 +1,6 @@
 //! Selecting several layers, and what is done to them at once.
 
-use open_pencil_native_model::layout::flow_of;
+use opencanvas_native_model::layout::flow_of;
 use rune::PhysicalInput;
 
 use super::{layout::order, *};

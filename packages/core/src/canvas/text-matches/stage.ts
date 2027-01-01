@@ -1,10 +1,10 @@
 import { groupBy } from 'es-toolkit/array'
 
-import type { Path, PathBuilder } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { textVerticalOffset } from '@open-pencil/scene-graph/text'
+import type { Path, PathBuilder } from '@opencanvas/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { textVerticalOffset } from '@opencanvas/scene-graph/text'
 
 import { stageTargets } from '#core/canvas/issues/layout'
 import type { PageKey } from '#core/canvas/renderer/page-key'

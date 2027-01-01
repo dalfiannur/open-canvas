@@ -1,19 +1,14 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { readSourceLibraryPublication } from '@open-pencil/core/library'
-import type { LibraryAssetChange } from '@open-pencil/core/library'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { readSourceLibraryPublication } from '@opencanvas/core/library'
+import type { LibraryAssetChange } from '@opencanvas/core/library'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { ownEditorStore, useEditorStore } from '@/app/editor/active-store'
 import { publishLibraryDialogOpen, useLibraryService } from '@/app/libraries'
 import { documentBucket } from '@/app/libraries/places/bucket'
-import {
-  LibraryNotSavedError,
-  LibraryPublishedNotSavedError,
-  newPublicationChanges
-} from '@/app/libraries/publish/document'
-import { toast } from '@/app/shell/ui'
+import { LibraryNotSavedError, newPublicationChanges } from '@/app/libraries/publish/document'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import {
   AppDialogFooter,
@@ -30,7 +25,6 @@ const editor = useEditorStore()
 const dialog = useDialogUI()
 const service = useLibraryService()
 const libraryMessages = useMessages('panels/libraries')
-const commonMessages = useMessages('common')
 const libraryId = ref('')
 const libraryName = ref('')
 const description = ref('')
@@ -50,9 +44,8 @@ const changeLabels = computed(() => ({
 const ownPublication = shallowRef<ReturnType<typeof readSourceLibraryPublication>>(null)
 /** The file holds the ID of a library another file publishes, as a copy of that file does. */
 const idTaken = ref(false)
-/** Where the library lives once published: always the file, which its workspace or bucket lists. */
+/** Where the library lives once published: always the file, which its bucket lists. */
 const destinationLabel = computed(() => {
-  if (service.places.workspaceOf(editor)) return libraryMessages.value.libraryDestinationWorkspace
   if (documentBucket(editor)) return libraryMessages.value.libraryDestinationBucket
   return libraryMessages.value.libraryDestinationFile
 })
@@ -148,18 +141,6 @@ async function publish() {
     })
     publishLibraryDialogOpen.value = false
   } catch (cause) {
-    if (cause instanceof LibraryPublishedNotSavedError) {
-      // Published all the same: the document keeps the version, which a save writes to its file.
-      publishLibraryDialogOpen.value = false
-      toast.warning(libraryMessages.value.libraryPublishedNotSaved, {
-        label: commonMessages.value.save,
-        run: (toastId) => {
-          toast.remove(toastId)
-          void target.saveFigFile()
-        }
-      })
-      return
-    }
     // A save that failed has said why itself.
     error.value =
       cause instanceof Error && !(cause instanceof LibraryNotSavedError)

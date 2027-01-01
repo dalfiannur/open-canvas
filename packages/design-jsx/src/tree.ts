@@ -1,8 +1,8 @@
 import { mapValues } from 'es-toolkit'
 
-import type { Effect, Fill } from '@open-pencil/scene-graph'
-import type { KeyframesSpec, PresetSpec, TimelineSpec } from '@open-pencil/scene-graph/motion'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Effect, Fill } from '@opencanvas/scene-graph'
+import type { KeyframesSpec, PresetSpec, TimelineSpec } from '@opencanvas/scene-graph/motion'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import type { ComponentProperty } from './components/properties'
 import type {

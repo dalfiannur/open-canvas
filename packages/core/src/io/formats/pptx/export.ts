@@ -1,13 +1,13 @@
 import type PptxGenJS from 'pptxgenjs'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import TransformMatrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import { slideSettings } from '@open-pencil/scene-graph/slides'
-import { lineHeightPixels, styleRunPieces, textLengthPixels } from '@open-pencil/scene-graph/text'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
+import TransformMatrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
+import { isDrawnPaint } from '@opencanvas/scene-graph/paints'
+import { slideSettings } from '@opencanvas/scene-graph/slides'
+import { lineHeightPixels, styleRunPieces, textLengthPixels } from '@opencanvas/scene-graph/text'
 
 import { shownTextSlicer } from '#core/text/case'
 

@@ -1,13 +1,13 @@
 import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Variable } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { parseFixture } from '@open-pencil/test-support/fig/fixtures'
-import { runsHeavyTests } from '@open-pencil/test-support/heavy'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type Variable } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { parseFixture } from '@opencanvas/test-support/fig/fixtures'
+import { runsHeavyTests } from '@opencanvas/test-support/heavy'
 
 import { createEditor } from '#core/editor'
 

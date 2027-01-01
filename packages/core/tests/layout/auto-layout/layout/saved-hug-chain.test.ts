@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 import { computeAllLayouts } from '#core/layout'
 import { setTextMeasurer } from '#core/layout/text/measurement'

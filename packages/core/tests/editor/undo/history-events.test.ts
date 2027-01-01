@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor, type EditorUndoEntry } from '@open-pencil/core'
+import { createEditor, type EditorUndoEntry } from '@opencanvas/core'
 
 /**
  * A step whose change touches only the view of a page that is not on screen, so replaying it

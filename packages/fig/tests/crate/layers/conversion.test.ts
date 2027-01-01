@@ -10,10 +10,10 @@ import {
   vectorVertex
 } from '#fig-tests/helpers/vector-network'
 
-import { buildStyleOverrideTable, encodeVectorNetworkBlob } from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import { readFixtureBytes } from '@open-pencil/test-support/paths'
+import { buildStyleOverrideTable, encodeVectorNetworkBlob } from '@opencanvas/fig/node-change'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
+import { readFixtureBytes } from '@opencanvas/test-support/paths'
 
 test.each(['gold-preview.fig', 'variable-override-precedence.fig'])(
   'the scene graph crate gives the layers of %s the settings the reader gives them',

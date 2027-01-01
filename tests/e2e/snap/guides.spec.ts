@@ -23,7 +23,7 @@ test.afterAll(async () => {
 async function createRects() {
   await canvas.clearCanvas()
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.state.snappingPreferences = { geometry: true, objects: true, pixelGrid: false }
     store.createShape('RECTANGLE', 100, 100, 80, 80)
@@ -96,7 +96,7 @@ test('center snap guide: canvas differs at snap vs non-snap position', async () 
 test('pixel rounding looks as it did', async () => {
   await canvas.clearCanvas()
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.state.snappingPreferences = { geometry: true, objects: false, pixelGrid: false }
     const id = store.createShape('RECTANGLE', 120.25, 100.25, 80, 80)
@@ -116,7 +116,7 @@ test('pixel rounding looks as it did', async () => {
   await page.mouse.up()
 
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.state.snappingPreferences.pixelGrid = true
   })

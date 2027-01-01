@@ -5,12 +5,12 @@ import {
   measureDocumentText,
   measureTextHeadlessly,
   stopMeasuringTextHeadlessly
-} from '@open-pencil/core/io/formats/raster'
-import { createSVGNodesFromImport, prepareSVGImport } from '@open-pencil/core/io/formats/svg'
-import { computeAllLayouts, getTextMeasurer } from '@open-pencil/core/layout'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+} from '@opencanvas/core/io/formats/raster'
+import { createSVGNodesFromImport, prepareSVGImport } from '@opencanvas/core/io/formats/svg'
+import { computeAllLayouts, getTextMeasurer } from '@opencanvas/core/layout'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { fontManager } from '#core/text/font/manager'
 

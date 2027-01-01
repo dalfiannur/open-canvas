@@ -6,7 +6,7 @@ import {
   withListingPart,
   type Behaviour,
   type ListingPart
-} from '@open-pencil/scene-graph/behaviours'
+} from '@opencanvas/scene-graph/behaviours'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

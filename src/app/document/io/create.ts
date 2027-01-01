@@ -1,5 +1,5 @@
-import type { Editor, EditorState } from '@open-pencil/core'
-import { prefetchFigmaSchema } from '@open-pencil/core/clipboard'
+import type { Editor, EditorState } from '@opencanvas/core'
+import { prefetchFigmaSchema } from '@opencanvas/core/clipboard'
 
 import { downloadBlob, fitPageToViewport } from '@/app/document/io/browser'
 import { createDOMOpenActions } from '@/app/document/io/dom'
@@ -14,7 +14,6 @@ import type { EditorPreparationController } from '@/app/editor/preparation/contr
 type DocumentIOState = EditorState & {
   documentName: string
   autosaveEnabled: boolean
-  roomKeepsEdits: boolean
   showUI: boolean
 }
 
@@ -110,7 +109,6 @@ export function createDocumentIOActions(
     lastEditedAt: () => sourceActions.lastEditedAt() ?? sourceState.getSourceModified(),
     markDocumentSaved: () => sourceActions.markDocumentSaved(),
     markDocumentChanged: sourceActions.markDocumentChanged,
-    adoptChanges: sourceActions.adoptChanges,
     saveFigFile: sourceActions.saveFigFile,
     saveFigFileAs: sourceActions.saveFigFileAs
   }

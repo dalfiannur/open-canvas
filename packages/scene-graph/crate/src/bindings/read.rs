@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     Effect, ExpressionFunction, NodeChange, VariableData, VariableDataMapEntry, VariableField,
     VariableResolvedDataType,
 };
@@ -100,7 +100,7 @@ pub(super) struct Linear {
 }
 
 impl Linear {
-    fn alias(alias: &open_pencil_fig::model::VariableID) -> Self {
+    fn alias(alias: &opencanvas_fig::model::VariableID) -> Self {
         Self {
             multiplier: 1.0,
             reference: Some(alias.guid.as_ref().map(id_of)),

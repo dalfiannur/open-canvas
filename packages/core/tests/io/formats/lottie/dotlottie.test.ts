@@ -13,8 +13,8 @@ import {
 } from '#core-tests/helpers/lottie'
 import { strFromU8, unzipSync } from 'fflate'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
 
 import { IORegistry, BUILTIN_IO_FORMATS } from '#core/io'
 import { DOTLOTTIE_ANIMATION_ID, dotLottieArchive, type LottieAsset } from '#core/io/formats/lottie'

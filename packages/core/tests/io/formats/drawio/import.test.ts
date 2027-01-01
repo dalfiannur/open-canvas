@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { connectorSublayers } from '@open-pencil/scene-graph/connectors'
-import { shapeWithTextLabel } from '@open-pencil/scene-graph/generated'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { connectorSublayers } from '@opencanvas/scene-graph/connectors'
+import { shapeWithTextLabel } from '@opencanvas/scene-graph/generated'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 

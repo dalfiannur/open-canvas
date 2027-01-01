@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
 
 import { createMoveHarness } from './harness'
 

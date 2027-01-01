@@ -5,8 +5,8 @@ import { join } from 'node:path'
 
 import type { WebSocket } from 'ws'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { startServer, type ServerHandle } from '#mcp/server'
 import { parseDiscoveryInfo } from '#mcp/transport/discovery'
@@ -27,7 +27,7 @@ import {
 } from '../helpers/server'
 
 const isUnix = process.platform !== 'win32'
-const SOCKET_DIR = join(tmpdir(), `openpencil-test-server-${process.pid}`)
+const SOCKET_DIR = join(tmpdir(), `opencanvas-test-server-${process.pid}`)
 const SOCKET_PATH = isUnix ? join(SOCKET_DIR, 'mcp.sock') : null
 const TEST_AUTH_TOKEN = 'test-auth-token'
 let testCounter = 0
@@ -196,8 +196,8 @@ describe('MCP Streamable HTTP transport', () => {
         body,
         headers: {
           ...headers,
-          'x-openpencil-stdio': '1',
-          'x-openpencil-root': encodeURIComponent(join(process.cwd(), '..'))
+          'x-opencanvas-stdio': '1',
+          'x-opencanvas-root': encodeURIComponent(join(process.cwd(), '..'))
         }
       })
       expect(denied.status).toBe(403)

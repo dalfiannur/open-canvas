@@ -1,6 +1,6 @@
 //! What a view can leave undrawn: layers that paint outside it, and layers too small to see.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Layer, Shape as Body},
     paint::{Effect, blur_sigma},
 };

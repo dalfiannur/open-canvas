@@ -1,14 +1,14 @@
 import type { Page } from '@playwright/test'
 
-import { renderNodesToHTML } from '@open-pencil/core/io/formats/html'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { renderNodesToHTML } from '@opencanvas/core/io/formats/html'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createSlide,
   createSlideGrid,
   createSlideRow,
   defaultLayerAnimation,
   layerFrameAt
-} from '@open-pencil/scene-graph/slides'
+} from '@opencanvas/scene-graph/slides'
 
 import { expect, test } from '../fixtures'
 

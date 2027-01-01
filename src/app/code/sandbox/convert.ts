@@ -12,8 +12,8 @@ import {
   type LayerRef,
   type TreeNode,
   type VariableInput
-} from '@open-pencil/design-jsx'
-import { isRecord, type UnknownRecord } from '@open-pencil/std/records'
+} from '@opencanvas/design-jsx'
+import { isRecord, type UnknownRecord } from '@opencanvas/std/records'
 
 import type { DesignJSXHelperDescriptor } from '@/app/code/sandbox/types'
 
@@ -44,7 +44,7 @@ function isSerializedElement(value: unknown): value is SerializedDesignJSXElemen
 
 function isHelper(value: unknown): value is DesignJSXHelperDescriptor {
   return (
-    isRecord(value) && typeof value.__openPencilHelper === 'string' && Array.isArray(value.args)
+    isRecord(value) && typeof value.__openCanvasHelper === 'string' && Array.isArray(value.args)
   )
 }
 
@@ -102,7 +102,7 @@ function collection(index: unknown, handles: Handles): Collection {
 
 function convertValue(value: unknown, handles: Handles): unknown {
   if (isHelper(value)) {
-    const helperName = value.__openPencilHelper
+    const helperName = value.__openCanvasHelper
     const [first, second] = value.args
     if (helperName === 'ref') {
       const handle = handles.refs.get(first) ?? layerRef()

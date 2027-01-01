@@ -7,9 +7,9 @@ import { figThumbnailSize } from '#cli-tests/helpers/fig'
 import { runCLI } from '#cli-tests/helpers/run'
 import * as v from 'valibot'
 
-import { measureDocumentText } from '@open-pencil/core/io/formats/raster'
-import { getTextMeasurer } from '@open-pencil/core/layout'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { measureDocumentText } from '@opencanvas/core/io/formats/raster'
+import { getTextMeasurer } from '@opencanvas/core/layout'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { loadDocument } from '#cli/headless'
 
@@ -19,7 +19,7 @@ const cli = (args: string[], stdin?: string) => runCLI(args, { stdin })
 
 describe('eval CLI', () => {
   test('measures the text a script edits in the font the document sets for it', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'open-pencil-eval-fonts-'))
+    const dir = await mkdtemp(join(tmpdir(), 'opencanvas-eval-fonts-'))
     const source = join(dir, 'tag.pen')
     const output = join(dir, 'tag.fig')
     // Inter at 600 is not among the faces the measurer starts with.
@@ -130,7 +130,7 @@ describe('eval CLI', () => {
   })
 
   test('saves a script’s edits laid out, though the script never read them back', async () => {
-    const out = join(await mkdtemp(join(tmpdir(), 'open-pencil-eval-')), 'badge.fig')
+    const out = join(await mkdtemp(join(tmpdir(), 'opencanvas-eval-')), 'badge.fig')
     // A hugging badge whose label a property shortens: its saved width fits the new label.
     const script = `
       const badge = figma.createComponent()
@@ -169,7 +169,7 @@ describe('eval CLI', () => {
   })
 
   test('--write saves a thumbnail of the Cover page', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'open-pencil-eval-'))
+    const dir = await mkdtemp(join(tmpdir(), 'opencanvas-eval-'))
     const html = join(dir, 'tall.html')
     const file = join(dir, 'cover.fig')
     await writeFile(html, '<div style="width:100px;height:400px;background:#000"></div>')
@@ -191,7 +191,7 @@ describe('eval CLI', () => {
   })
 
   test('saving a script’s edits leaves the layers it did not touch where they were', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'open-pencil-eval-untouched-'))
+    const dir = await mkdtemp(join(tmpdir(), 'opencanvas-eval-untouched-'))
     const geometry = `
       const layers = figma.currentPage.findAll(() => true)
       return layers.map((n) => [n.id, n.x, n.y, n.width, n.height].map((v) => typeof v === 'number' ? Math.round(v * 100) / 100 : v))

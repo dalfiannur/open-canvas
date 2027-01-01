@@ -10,7 +10,7 @@ const mesh = meshDriver(() => editor.page)
 
 test('a mesh gradient draws curved cells that blend smoothly', async () => {
   await mesh.show()
-  await editor.page.evaluate(() => window.openPencil?.getStore?.().select([]))
+  await editor.page.evaluate(() => window.openCanvas?.getStore?.().select([]))
   await editor.canvas.waitForRender()
   expect(await editor.canvas.screenshotCanvasRegion(600, 480)).toMatchSnapshot('mesh.png', {
     threshold: 0.1

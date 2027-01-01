@@ -1,7 +1,7 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { SHADER_HANDLE, shaderHandleLayout } from '#core/editor/handles/shader'

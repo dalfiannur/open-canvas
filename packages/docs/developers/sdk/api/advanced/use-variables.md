@@ -12,7 +12,7 @@ Use it when you want direct control over collections, the active collection’s 
 ## Usage
 
 ```ts
-import { useVariables } from '@open-pencil/vue/variables'
+import { useVariables } from '@opencanvas/vue/variables'
 
 const variables = useVariables()
 ```

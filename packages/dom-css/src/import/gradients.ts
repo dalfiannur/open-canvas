@@ -1,15 +1,15 @@
 import valueParser, { type Node } from 'postcss-value-parser'
 
-import type { Fill, GradientStop } from '@open-pencil/scene-graph'
-import { tryParseColor } from '@open-pencil/scene-graph/color'
-import { TRANSPARENT } from '@open-pencil/scene-graph/constants'
-import { cssLayerNodes, dimension, parseCSSPosition } from '@open-pencil/scene-graph/css'
+import type { Fill, GradientStop } from '@opencanvas/scene-graph'
+import { tryParseColor } from '@opencanvas/scene-graph/color'
+import { TRANSPARENT } from '@opencanvas/scene-graph/constants'
+import { cssLayerNodes, dimension, parseCSSPosition } from '@opencanvas/scene-graph/css'
 import {
   ellipticalGradientTransform,
   linearGradientTransform
-} from '@open-pencil/scene-graph/gradient'
-import { solidPaintColor } from '@open-pencil/scene-graph/paints'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/gradient'
+import { solidPaintColor } from '@opencanvas/scene-graph/paints'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 /**
  * CSS gradients as gradient fills. A CSS gradient is laid out in the box it paints, so each is

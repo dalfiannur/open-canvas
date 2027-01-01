@@ -1,16 +1,16 @@
 import { readPluginData, withPluginData } from '../plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import type { SceneNode } from '../types'
 import type { Icon, IconPaint, IconTintPaint } from './schema'
 
 /** The icon a frame draws, or null when it is not an icon or its data is unreadable. */
 export function readIcon(node: SceneNode): Icon | null {
-  return readPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.icon) ?? null
+  return readPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.icon) ?? null
 }
 
 /** The node's plugin data with the icon set, or removed when null. */
 export function withIcon(node: SceneNode, icon: Icon | null): SceneNode['pluginData'] {
-  return withPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.icon, icon ?? undefined)
+  return withPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.icon, icon ?? undefined)
 }
 
 /**
@@ -52,7 +52,7 @@ export function readIconTint(node: SceneNode): readonly IconPaint[] {
 
 /** An icon path's tinted paints as recorded, with their own opacity where it was. */
 export function readIconTintPaints(node: SceneNode): readonly IconTintPaint[] {
-  return readPluginData(node.pluginData, OPEN_PENCIL_PLUGIN_DATA.iconTint) ?? []
+  return readPluginData(node.pluginData, OPEN_CANVAS_PLUGIN_DATA.iconTint) ?? []
 }
 
 /** Which paint a tinted paint entry is. */
@@ -67,7 +67,7 @@ export function withIconTint(
 ): SceneNode['pluginData'] {
   return withPluginData(
     node.pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.iconTint,
+    OPEN_CANVAS_PLUGIN_DATA.iconTint,
     paints.length > 0 ? [...paints] : undefined
   )
 }

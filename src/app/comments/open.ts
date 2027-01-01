@@ -1,16 +1,7 @@
 import { ref } from 'vue'
 
-import type { PickedMention } from '@/app/comments/mentions/links'
 import type { EditorStore } from '@/app/editor/active-store'
 import type { PagePoint } from '@/app/editor/pages/point'
-
-/** An unsent comment: its text and the people it names. */
-export interface CommentDraft {
-  text: string
-  picked: PickedMention[]
-}
-
-export const EMPTY_COMMENT_DRAFT: CommentDraft = Object.freeze({ text: '', picked: [] })
 
 /**
  * What the comment UI has open and half-written: the open thread, the new comment's pin and text,
@@ -20,17 +11,14 @@ export function createOpenComments() {
   const activeThreadId = ref<string | null>(null)
   const draft = ref<PagePoint | null>(null)
   const draftText = ref('')
-  /** The people the new comment's text names, picked from the list; plain text names nobody. */
-  const draftPicked = ref<PickedMention[]>([])
-  const replyDrafts = ref(new Map<string, CommentDraft>())
+  const replyDrafts = ref(new Map<string, string>())
   const parked = new WeakMap<
     EditorStore,
     {
       activeThreadId: string | null
       draft: PagePoint | null
       draftText: string
-      draftPicked: PickedMention[]
-      replyDrafts: Map<string, CommentDraft>
+      replyDrafts: Map<string, string>
     }
   >()
 
@@ -44,7 +32,6 @@ export function createOpenComments() {
         activeThreadId: activeThreadId.value,
         draft: draft.value,
         draftText: draftText.value,
-        draftPicked: draftPicked.value,
         replyDrafts: replyDrafts.value
       })
     const kept = to ? parked.get(to) : undefined
@@ -52,21 +39,20 @@ export function createOpenComments() {
     activeThreadId.value = kept?.activeThreadId ?? null
     draft.value = kept?.draft ?? null
     draftText.value = kept?.draftText ?? ''
-    draftPicked.value = kept?.draftPicked ?? []
     replyDrafts.value = kept?.replyDrafts ?? new Map()
   }
 
   /** A thread's unsent reply. */
-  function replyDraftOf(threadId: string): CommentDraft {
-    return replyDrafts.value.get(threadId) ?? EMPTY_COMMENT_DRAFT
+  function replyDraftOf(threadId: string): string {
+    return replyDrafts.value.get(threadId) ?? ''
   }
 
-  function setReplyDraft(threadId: string, draft: CommentDraft): void {
+  function setReplyDraft(threadId: string, text: string): void {
     const next = new Map(replyDrafts.value)
-    if (draft.text) next.set(threadId, draft)
+    if (text) next.set(threadId, text)
     else next.delete(threadId)
     replyDrafts.value = next
   }
 
-  return { activeThreadId, draft, draftText, draftPicked, replyDraftOf, setReplyDraft, swap }
+  return { activeThreadId, draft, draftText, replyDraftOf, setReplyDraft, swap }
 }

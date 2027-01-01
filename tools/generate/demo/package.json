@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/demo-tools",
+  "name": "@opencanvas/demo-tools",
   "private": true,
   "type": "module",
   "imports": {
@@ -12,6 +12,7 @@
     "./board/names": "./src/board/names.ts",
     "./deck": "./src/deck/build.ts",
     "./deck/names": "./src/deck/names.ts",
+    "./landing": "./src/landing/documents.ts",
     "./recorded-turn": "./src/landing/recorded-turn.ts"
   },
   "scripts": {
@@ -20,10 +21,11 @@
   "dependencies": {
     "@iconify-json/lucide": "^1.2.163",
     "@iconify/utils": "^3.1.4",
-    "@open-pencil/core": "workspace:*",
-    "@open-pencil/design-jsx": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
-    "@open-pencil/std": "workspace:*",
+    "@opencanvas/core": "workspace:*",
+    "@opencanvas/design-jsx": "workspace:*",
+    "@opencanvas/package-artifacts-tools": "workspace:*",
+    "@opencanvas/scene-graph": "workspace:*",
+    "@opencanvas/std": "workspace:*",
     "@playwright/test": "^1.65.2",
     "js-base64": "^3.9.8",
     "shaders": "5.0.0"

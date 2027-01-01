@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
 
 import {
   changeStaysWithinLayer,

@@ -1,7 +1,7 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
 
 import type { RenderOverlays, SkiaRenderer } from '#core/canvas/renderer/skia'
 import { worldXToScreen, worldYToScreen } from '#core/geometry/viewport'

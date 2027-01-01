@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 /** Main-axis distribution of a container's children as CSS `justify-content`. */
 export function justifyContentToCSS(value: SceneNode['primaryAxisAlign']): string | undefined {

@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { sceneNodeToKiwi, FigBlobTable } from '@open-pencil/fig/node-change'
-import { createNodeChangesMessage, encodeMessage, initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { sceneNodeToKiwi, FigBlobTable } from '@opencanvas/fig/node-change'
+import { createNodeChangesMessage, encodeMessage, initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 describe('Figma boolean operation export', () => {
   test('exports boolean operation node type and operation', () => {

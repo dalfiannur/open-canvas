@@ -20,8 +20,8 @@ import {
   encodeMessage,
   getSchemaBytes,
   initCodec
-} from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const PNG_SIGNATURE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 /** A 3 × 2 PNG, as a `.fig` thumbnail chunk holds one. */
@@ -36,7 +36,7 @@ function appendChunk(container: Uint8Array, chunk: Uint8Array): Uint8Array {
   return bytes
 }
 
-describe('@open-pencil/fig package API', () => {
+describe('@opencanvas/fig package API', () => {
   beforeAll(async () => {
     await initCodec()
   })
@@ -106,7 +106,7 @@ describe('@open-pencil/fig package API', () => {
       })
     ).toBe(figmaMetaJSON)
     expect(readFigArchiveMeta(figmaMetaJSON).success).toBe(true)
-    expect(readFigArchiveMeta('{"version":1,"app":"OpenPencil"}').success).toBe(false)
+    expect(readFigArchiveMeta('{"version":1,"app":"Open Canvas"}').success).toBe(false)
   })
 
   it('renames an archive in its meta.json and keeps keys it does not know', async () => {
@@ -132,7 +132,7 @@ describe('@open-pencil/fig package API', () => {
     )
     expect(renamed.images).toEqual([['hash', new Uint8Array([9, 8, 7])]])
     expect([...(await read('Old'))]).toEqual([...bytes])
-    expect(renameFigArchive(archive('{"version":1,"app":"OpenPencil"}'), 'New')).toBeNull()
+    expect(renameFigArchive(archive('{"version":1,"app":"Open Canvas"}'), 'New')).toBeNull()
   })
 
   it('tells a board archive from a design one by its canvas header', () => {

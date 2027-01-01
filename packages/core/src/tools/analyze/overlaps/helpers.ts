@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { clipPolygon, visualBoundsCorners } from '@open-pencil/scene-graph/clipping'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { clipPolygon, visualBoundsCorners } from '@opencanvas/scene-graph/clipping'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
 import {
   effectOverflow,
   geometryBlobBounds,
@@ -12,10 +12,10 @@ import {
   unionVisualBounds,
   visualBoundsToRect,
   type VisualBounds
-} from '@open-pencil/scene-graph/geometry'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/geometry'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type {
   AnalyzeOverlapsArgs,

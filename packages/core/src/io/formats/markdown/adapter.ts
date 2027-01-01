@@ -1,6 +1,6 @@
 import { basename } from 'pathe'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 import { writeDesignMarkdown } from '#core/io/formats/design-md'
 import { renderNodePNG } from '#core/io/formats/raster/adapter'
@@ -11,7 +11,7 @@ import type {
   IOFormatAdapter,
   ReadDocumentInput
 } from '#core/io/types'
-import { createSpec } from '#core/openpencil-api/specs'
+import { createSpec } from '#core/opencanvas-api/specs'
 import { readSpecMarkdown } from '#core/specs'
 import { exportSpecBundle } from '#core/specs/bundle'
 
@@ -116,7 +116,7 @@ export const designMarkdownFormat: IOFormatAdapter<'design-md'> = {
 }
 
 /**
- * A spec as a bundle `@open-pencil/comark` renders outside the editor: its Markdown with the token
+ * A spec as a bundle `@opencanvas/comark` renders outside the editor: its Markdown with the token
  * values, token tables, and instance images only this document knows.
  */
 export const specBundleFormat: IOFormatAdapter<'spec'> = {

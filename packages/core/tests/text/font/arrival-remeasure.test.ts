@@ -1,9 +1,9 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { fontManager } from '#core/text/font/manager'
 import { fontFaceDemand, fontResolver } from '#core/text/resolver/index'

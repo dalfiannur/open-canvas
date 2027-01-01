@@ -1,8 +1,8 @@
 import { compact, countBy } from 'es-toolkit'
 import type * as v from 'valibot'
 
-import type { ConnectorEndpoint, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHex8 } from '@open-pencil/scene-graph/color'
+import type { ConnectorEndpoint, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { colorToHex8 } from '@opencanvas/scene-graph/color'
 import {
   boundEndpoint,
   CONNECTOR_COLOR,
@@ -13,9 +13,9 @@ import {
   connectorSublayers,
   createConnector,
   freeEndpoint
-} from '@open-pencil/scene-graph/connectors'
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/connectors'
+import { isGeneratedFrame } from '@opencanvas/scene-graph/generated'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { CONNECTOR_LINE, CONNECTOR_SIDE, STROKE_CAP } from '../enums'
 import { Reference } from '../export/value'

@@ -1,7 +1,7 @@
 import { useIntervalFn } from '@vueuse/core'
 import type { ShallowRef } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   adjustRunsForDelete,
   getStyleAt,
@@ -9,9 +9,9 @@ import {
   runsAfterTyping,
   type TextEditor,
   type TextEditorState
-} from '@open-pencil/core/text'
-import type { CharacterStyleOverride, SceneNode, StyleRun } from '@open-pencil/scene-graph'
-import { paragraphStylesAfterTextChange } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/core/text'
+import type { CharacterStyleOverride, SceneNode, StyleRun } from '@opencanvas/scene-graph'
+import { paragraphStylesAfterTextChange } from '@opencanvas/scene-graph/text'
 
 const CARET_BLINK_MS = 530
 

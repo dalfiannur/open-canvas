@@ -1,14 +1,15 @@
 import * as v from 'valibot'
 
-import { searchResultSchema } from '@open-pencil/cloud/contract'
 import {
   WebSearchRefusedError,
   type StockPhotoKeyCheck,
   type WebSearchProvider,
   type WebSearchResult
-} from '@open-pencil/core/tools'
+} from '@opencanvas/core/tools'
 
 import { tauriFetch } from '@/app/tauri/http'
+
+import { searchResultSchema } from './schema'
 
 const EXA_SEARCH_URL = 'https://api.exa.ai/search'
 /** The longest excerpt a result carries, in characters. */
@@ -54,7 +55,7 @@ function askExa(fetch: ExaFetch, key: string, query: string, numResults: number)
   })
 }
 
-/** Web search with the person's own Exa key, which Exa bills instead of Cloud credits. */
+/** Web search with the person's own Exa key. */
 export function exaWebSearch(
   key: () => Promise<string | null>,
   fetch: ExaFetch = nativeFetch

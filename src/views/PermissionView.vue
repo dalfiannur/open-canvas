@@ -2,7 +2,7 @@
 import { useHead } from '@unhead/vue'
 import { computed, useTemplateRef } from 'vue'
 
-import { useLocale, useMessages } from '@open-pencil/vue/i18n'
+import { useLocale, useMessages } from '@opencanvas/vue/i18n'
 
 import { animationsEnabled } from '@/app/shell/motion'
 import { usePermissionQuestions } from '@/app/shell/permission/questions'

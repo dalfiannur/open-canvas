@@ -11,11 +11,11 @@ test.use({
           origin: new URL(baseURL).origin,
           localStorage: [
             {
-              name: 'open-pencil:preferences:v1',
+              name: 'opencanvas:preferences:v1',
               value: JSON.stringify({ version: 1, onboarding: { aiSetup: 'done' } })
             },
             {
-              name: 'open-pencil:recent-documents',
+              name: 'opencanvas:recent-documents',
               value: JSON.stringify([
                 {
                   id: 'local:/design.fig',

@@ -1,14 +1,14 @@
 import { shallowRef } from 'vue'
 
-import { importLibraryAssets, type ComponentLibraryRevision } from '@open-pencil/core/library'
-import type { SceneGraph, SharedStyleKind, VariableType } from '@open-pencil/scene-graph'
-import { variableAssetKey } from '@open-pencil/scene-graph/asset-keys'
-import { sharedStyleTypeForKind } from '@open-pencil/scene-graph/shared-styles'
+import { importLibraryAssets, type ComponentLibraryRevision } from '@opencanvas/core/library'
+import type { SceneGraph, SharedStyleKind, VariableType } from '@opencanvas/scene-graph'
+import { variableAssetKey } from '@opencanvas/scene-graph/asset-keys'
+import { sharedStyleTypeForKind } from '@opencanvas/scene-graph/shared-styles'
 import type {
   LibraryAssetSource,
   LibraryStyleOption,
   LibraryVariableOption
-} from '@open-pencil/vue/controls/library-assets'
+} from '@opencanvas/vue/controls/library-assets'
 
 import type { EditorStore } from '@/app/editor/session'
 import { libraryKey, libraryKeyParts } from '@/app/libraries/keys'

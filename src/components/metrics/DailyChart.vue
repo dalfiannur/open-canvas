@@ -13,7 +13,7 @@ import {
 } from 'vccs'
 import { computed } from 'vue'
 
-import { maxOf } from '@open-pencil/std/arrays'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import { countTicks } from '@/app/metrics/axis'
 import { formatCompact, formatDay } from '@/app/metrics/format'

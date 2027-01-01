@@ -1,4 +1,4 @@
-import { insertAll } from '@open-pencil/std/arrays'
+import { insertAll } from '@opencanvas/std/arrays'
 
 import { rendererNow } from '#core/canvas/renderer/clock'
 

@@ -2,7 +2,7 @@
 import { isEqual } from 'es-toolkit'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { DEFAULT_TOOLBAR_DOCK, isToolbarAlign, isToolbarSide } from '@/app/editor/toolbar/dock'
 import { DEFAULT_TOOLBAR_LAYOUT } from '@/app/editor/toolbar/layout'

@@ -14,8 +14,7 @@ Beim ersten Mal fragt dich die geführte Einrichtung, wobei die KI dir helfen so
 
 - einen [Coding-Agenten](./coding-agents), den du hast, etwa Claude Code oder Codex, in der Desktop-App;
 - ein Konto bei einem KI-Anbieter, etwa OpenRouter, Anthropic, OpenAI oder Google, oder deinen ChatGPT-Tarif;
-- ein Modell, das auf deinem Computer oder dem Server deiner Firma läuft;
-- dein Konto bei [OpenPencil Cloud](/cloud/ai).
+- ein Modell, das auf deinem Computer oder dem Server deiner Firma läuft.
 
 [Modelle und Anbieter](./models-and-providers) listet auf, was jede Möglichkeit braucht. Um die Einrichtung erneut zu starten, öffne **Einstellungen → Modelle → Geführte Einrichtung starten**.
 
@@ -105,14 +104,14 @@ Der Tab **Local MCP** legt die Werkzeuge für [Coding-Agenten und andere MCP-Cli
 
 ::: v-pre
 
-**Einstellungen → Prompts** enthält, was OpenPencil der KI sagt:
+**Einstellungen → Prompts** enthält, was Open Canvas der KI sagt:
 
-- **Design-Agent**: deine Anweisungen für den Chat, die nach denen von OpenPencil eingefügt werden. **Die von OpenPencil ersetzen** verwendet stattdessen deine; ohne die von OpenPencil nutzt die KI ihre Werkzeuge womöglich schlecht.
+- **Design-Agent**: deine Anweisungen für den Chat, die nach denen von Open Canvas eingefügt werden. **Die von Open Canvas ersetzen** verwendet stattdessen deine; ohne die von Open Canvas nutzt die KI ihre Werkzeuge womöglich schlecht.
 - **Prüfung**, **Chat-Titel** und **Zusammenfassungen beim Komprimieren**: die Prompts für diese Aufgaben. Es sind [Knap](https://knap.md)-Vorlagen, in denen `{{ focus }}` einen Wert einsetzt. Der Editor markiert Fehler und zeigt eine Vorschau des Ergebnisses.
 
 :::
 
-**Auf Standard zurücksetzen** stellt die von OpenPencil wieder her.
+**Auf Standard zurücksetzen** stellt die von Open Canvas wieder her.
 
 ## Andere Werkzeuge verbinden {#external-mcp-connections}
 
@@ -122,4 +121,4 @@ Mit einem API-Modell fragt der Chat vor jedem Aufruf der Werkzeuge eines anderen
 
 ## Benachrichtigt werden
 
-Fragt die KI um Erlaubnis und du antwortest nicht innerhalb weniger Sekunden, schickt OpenPencil eine Benachrichtigung, sodass du in der Zwischenzeit in einer anderen App arbeiten kannst. **Einstellungen → Benachrichtigungen** kann dich auch benachrichtigen, wenn eine Antwort fertig ist. Im Browser klickst du dort zuerst auf **Mitteilungen erlauben**.
+Fragt die KI um Erlaubnis und du antwortest nicht innerhalb weniger Sekunden, schickt Open Canvas eine Benachrichtigung, sodass du in der Zwischenzeit in einer anderen App arbeiten kannst. **Einstellungen → Benachrichtigungen** kann dich auch benachrichtigen, wenn eine Antwort fertig ist. Im Browser klickst du dort zuerst auf **Mitteilungen erlauben**.

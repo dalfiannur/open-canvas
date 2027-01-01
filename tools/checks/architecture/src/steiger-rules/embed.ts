@@ -5,7 +5,7 @@ const EMBED_SOURCES = ['src/app/embed/', 'src/views/embed/']
 
 /**
  * Why an import in the embed is not allowed, or null when it is. An embed is a host of the public
- * packages, as any SDK consumer is: it imports `@open-pencil/*`, the libraries they build on, and
+ * packages, as any SDK consumer is: it imports `@opencanvas/*`, the libraries they build on, and
  * its own modules, never other app code, so whatever it needs from the editor moves into a package.
  */
 export function embedImportViolation(
@@ -22,6 +22,6 @@ export function embedImportViolation(
 }
 
 export const sdkOnlyImportsInEmbed = createImportRule(
-  'open-pencil/sdk-only-imports-in-embed',
+  'opencanvas/sdk-only-imports-in-embed',
   embedImportViolation
 )

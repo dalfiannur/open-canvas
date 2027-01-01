@@ -1,4 +1,4 @@
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { notificationMessages } from '@/app/i18n/notifications'
 import { toast, type ToastHandle } from '@/app/shell/ui'

@@ -1,5 +1,5 @@
-import { IS_TAURI } from '@open-pencil/core/constants'
-import { DEADLINE_MS, isDeadline, withDeadline } from '@open-pencil/std/timing'
+import { IS_TAURI } from '@opencanvas/core/constants'
+import { DEADLINE_MS, isDeadline, withDeadline } from '@opencanvas/std/timing'
 
 import { loadMCPClient, openMCPSession } from './tools'
 

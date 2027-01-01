@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { SPEC_WIDTH, specFrameFields } from '@open-pencil/scene-graph/generated'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { SPEC_WIDTH, specFrameFields } from '@opencanvas/scene-graph/generated'
 
 export { SPEC_PROSE_KINDS } from './blocks'
 export {

@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { materializeDocument } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const MUTED_COLOR: Color = { r: 0.5, g: 0.5, b: 0.5, a: 1 }
 const PRIMARY_COLOR: Color = { r: 0.2, g: 0.4, b: 0.9, a: 1 }

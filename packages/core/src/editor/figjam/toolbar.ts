@@ -1,6 +1,6 @@
-import type { NodeType, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isGeneratedFrame } from '@open-pencil/scene-graph/generated'
-import { isVisibleNonZeroPaint } from '@open-pencil/scene-graph/paints'
+import type { NodeType, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { isGeneratedFrame } from '@opencanvas/scene-graph/generated'
+import { isVisibleNonZeroPaint } from '@opencanvas/scene-graph/paints'
 
 /**
  * Which of FigJam's selection toolbars a selection gets: one per kind of layer, a text toolbar for

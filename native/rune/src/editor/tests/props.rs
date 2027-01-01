@@ -1,6 +1,6 @@
 //! Variants and component properties through the panel.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::Layer,
     props::{BindField, PropKind, PropValue},
 };

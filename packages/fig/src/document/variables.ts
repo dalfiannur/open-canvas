@@ -1,8 +1,8 @@
 import { sortBy } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import type { NodeChange, VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange, VariableDataEntry } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
 import type {
   SceneGraph,
   VariableFormula,
@@ -10,15 +10,15 @@ import type {
   VariableType,
   VariableValue,
   VariableColorExpression
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   variableFormulaSchema,
   variableColorExpressionSchema,
   inferFormulaType,
   isEasing,
   MAX_FORMULA_DEPTH
-} from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/variables'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { extractPluginData } from '../node-change/plugin-data'
 import { easingFromKiwi } from '../node-change/variable/easing'

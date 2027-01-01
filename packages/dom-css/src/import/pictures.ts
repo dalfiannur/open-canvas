@@ -1,5 +1,5 @@
-import { parseCSSURLs, splitCSSLayers } from '@open-pencil/scene-graph/css'
-import { imageHeader, parseDataURL } from '@open-pencil/scene-graph/images'
+import { parseCSSURLs, splitCSSLayers } from '@opencanvas/scene-graph/css'
+import { imageHeader, parseDataURL } from '@opencanvas/scene-graph/images'
 
 import type { DesignElement } from '../types'
 import { mergedStyle, pickStyle } from './css-values'

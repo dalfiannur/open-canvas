@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import { renderNodesToHTML } from '@open-pencil/core/io/formats/html'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { renderNodesToHTML } from '@opencanvas/core/io/formats/html'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 import { expect, test } from '../fixtures'
 

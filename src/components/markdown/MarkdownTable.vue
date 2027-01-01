@@ -2,7 +2,7 @@
 import type { ElementNode } from 'comark'
 import { renderMarkdown } from 'comark/render'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { parsedElement } from '@/app/shell/markdown/animate'
 import AppCopyButton from '@/components/ui/button/AppCopyButton.vue'

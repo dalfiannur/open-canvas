@@ -2,13 +2,13 @@
 //! decoding it, pages with their instances expanded into occurrences that refer to the records
 //! they place, and the field values each occurrence ends up with.
 //!
-//! This follows the TypeScript reader in `OpenPencil`'s `packages/fig/src/document/` and
+//! This follows the TypeScript reader in `Open Canvas`'s `packages/fig/src/document/` and
 //! `packages/fig/src/instance-overrides/`, which stays the reference: `packages/fig/tests/crate/`
 //! compares the two on the repository's fixtures.
 //!
 //! ```no_run
 //! let file = std::fs::read("design.fig")?;
-//! let document = open_pencil_fig::Document::open(&file)?;
+//! let document = opencanvas_fig::Document::open(&file)?;
 //! for page in 0..document.index.pages.len() {
 //!     let expansion = document.expand_page(page).expect("the page exists");
 //!     let values = document.properties(&expansion)?;

@@ -8,7 +8,7 @@ const { version } = await import('../package.json')
 
 const main = defineCommand({
   meta: {
-    name: 'openpencil',
+    name: 'opencanvas',
     description:
       'Open Canvas CLI — inspect, export, and lint design documents, and drive the running app',
     version

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppAlert from '@/components/ui/feedback/AppAlert.vue'
@@ -11,8 +11,7 @@ import theme from '@/theme/settings/ai-setup/welcome'
 const {
   offersTour = true,
   tourOpening = false,
-  tourFailed = false,
-  cloudReady = false
+  tourFailed = false
 } = defineProps<{
   /** Offered over the demo, which is the tour, it does not point to it. */
   offersTour?: boolean
@@ -20,8 +19,6 @@ const {
   tourOpening?: boolean
   /** The tour could not be opened; the person can try again. */
   tourFailed?: boolean
-  /** Signing in to OpenPencil Cloud set AI up meanwhile, so there is nothing to connect. */
-  cloudReady?: boolean
 }>()
 const emit = defineEmits<{ tour: [] }>()
 const ai = useMessages('ai')
@@ -31,10 +28,10 @@ const styles = tv(theme)()
 <template>
   <section :class="styles.intro()">
     <h3 :class="styles.heading()">
-      {{ cloudReady ? ai.aiSetupWelcomeCloudReadyTitle : ai.aiSetupWelcomeAITitle }}
+      {{ ai.aiSetupWelcomeAITitle }}
     </h3>
     <p :class="styles.text()">
-      {{ cloudReady ? ai.aiSetupWelcomeCloudReadyDescription : ai.aiSetupWelcomeAIDescription }}
+      {{ ai.aiSetupWelcomeAIDescription }}
     </p>
   </section>
   <section v-if="offersTour" :class="styles.tour()" data-test-id="ai-setup-tour">

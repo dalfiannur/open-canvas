@@ -1,8 +1,8 @@
 import { isEqual } from 'es-toolkit'
 import { isRef, nextTick, toRaw, type Ref } from 'vue'
 
-import { repoPath } from '@open-pencil/test-support/paths'
-import { localeSetting } from '@open-pencil/vue/i18n'
+import { repoPath } from '@opencanvas/test-support/paths'
+import { localeSetting } from '@opencanvas/vue/i18n'
 
 import { clearToolChanges } from '@/app/ai/tools/changes/store'
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'

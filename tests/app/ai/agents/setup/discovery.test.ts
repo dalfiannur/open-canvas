@@ -1,9 +1,9 @@
 import { describe, expect, test, mock } from 'bun:test'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred } from '@open-pencil/std/async'
+import type { ACPAgentDef } from '@opencanvas/core/constants'
+import { createDeferred } from '@opencanvas/std/async'
 // Installed companions report the version of the app under test, as matching ones do.
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   createAgentDiscovery,
@@ -13,7 +13,7 @@ import {
 import type { AgentLookup } from '@/app/ai/agents/setup/native'
 import { AgentNotInstalledError } from '@/app/ai/agents/setup/readiness'
 const COMPANION_PACKAGES: Record<string, string> = {
-  'openpencil-harness': '@open-pencil/harness'
+  'opencanvas-harness': '@opencanvas/harness'
 }
 
 function lookup(...commands: string[]): AgentLookup {
@@ -42,7 +42,7 @@ describe('local agent discovery', () => {
     await discovery.refresh()
     expect(discovery.harnessNeedsAdmin.value).toBe(true)
     // Outside Windows the command an administrator runs goes through sudo.
-    expect(discovery.harnessCommand.value).toStartWith('sudo npm i -g @open-pencil/harness@')
+    expect(discovery.harnessCommand.value).toStartWith('sudo npm i -g @opencanvas/harness@')
     await discovery.setupHarness()
     expect(installHarness).not.toHaveBeenCalled()
     expect(discovery.error.value).toBe('npm-admin')
@@ -228,7 +228,7 @@ describe('Harness companion setup', () => {
     })
     const discovery = createAgentDiscovery({
       enabled: true,
-      lookup: async () => lookup('npm', ...(installed ? ['openpencil-harness'] : [])),
+      lookup: async () => lookup('npm', ...(installed ? ['opencanvas-harness'] : [])),
       install: async () => undefined,
       installHarness
     })
@@ -248,8 +248,8 @@ describe('Harness companion setup', () => {
     const discovery = createAgentDiscovery({
       enabled: true,
       lookup: async () => ({
-        ...lookup('npm', 'openpencil-harness'),
-        versions: { '@open-pencil/harness': version }
+        ...lookup('npm', 'opencanvas-harness'),
+        versions: { '@opencanvas/harness': version }
       }),
       install: async () => undefined,
       installHarness
@@ -271,10 +271,10 @@ describe('Harness companion setup', () => {
       enabled: true,
       lookup: async () => ({
         searchPath: '/home/test/.bun/bin',
-        versions: { '@open-pencil/harness': version },
+        versions: { '@opencanvas/harness': version },
         executables: {
           bun: '/home/test/.bun/bin/bun',
-          'openpencil-harness': '/home/test/.bun/bin/openpencil-harness'
+          'opencanvas-harness': '/home/test/.bun/bin/opencanvas-harness'
         }
       }),
       install: async () => undefined,
@@ -307,15 +307,15 @@ describe('Harness companion setup', () => {
       enabled: true,
       lookup: async () => ({
         searchPath: '/test/bin',
-        executables: { npm: '/test/bin/npm', 'openpencil-harness': '/home/me/.bun/bin/harness' },
-        versions: { '@open-pencil/harness': '0.12.0' }
+        executables: { npm: '/test/bin/npm', 'opencanvas-harness': '/home/me/.bun/bin/harness' },
+        versions: { '@opencanvas/harness': '0.12.0' }
       }),
       install: async () => undefined,
       installHarness
     })
     await discovery.refresh()
     // The app cannot find Bun, but the person's terminal may; the command keeps Bun.
-    expect(discovery.harnessCommand.value).toStartWith('bun add -g @open-pencil/harness@')
+    expect(discovery.harnessCommand.value).toStartWith('bun add -g @opencanvas/harness@')
     expect(discovery.harnessInstallable.value).toBe(false)
     await discovery.setupHarness()
     expect(installHarness).not.toHaveBeenCalled()

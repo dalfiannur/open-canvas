@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { CODEGEN_PROMPT } from '@open-pencil/core/tools'
-import { AUTHORING_EXAMPLES, JSX_REFERENCE } from '@open-pencil/design-jsx'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { CODEGEN_PROMPT } from '@opencanvas/core/tools'
+import { AUTHORING_EXAMPLES, JSX_REFERENCE } from '@opencanvas/design-jsx'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 
 import { systemPrompt } from '@/app/ai/chat/system-prompt'
 function exampleGraph() {

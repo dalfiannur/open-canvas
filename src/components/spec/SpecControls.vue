@@ -2,10 +2,10 @@
 import { tv } from 'tailwind-variants'
 import { computed, type Component } from 'vue'
 
-import type { SpecMark } from '@open-pencil/core'
-import { SPEC_BLOCK_TYPES, type SpecBlockType } from '@open-pencil/core/specs'
-import { specBlockTypeLabels } from '@open-pencil/vue/canvas/text-edit'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { SpecMark } from '@opencanvas/core'
+import { SPEC_BLOCK_TYPES, type SpecBlockType } from '@opencanvas/core/specs'
+import { specBlockTypeLabels } from '@opencanvas/vue/canvas/text-edit'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { appMenuShortcutLabel } from '@/app/shell/menu/shortcut'
 import IconButton from '@/components/ui/button/IconButton.vue'

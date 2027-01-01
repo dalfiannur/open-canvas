@@ -1,6 +1,6 @@
 /**
- * Settings as the editor's Settings and the Cloud console lay them out: titled sections of
- * bordered groups, each row a label, its description, and its control at the end.
+ * Settings as the editor lays them out: titled sections of bordered groups, each row a label, its
+ * description, and its control at the end.
  */
 export const settingsTheme = {
   slots: {

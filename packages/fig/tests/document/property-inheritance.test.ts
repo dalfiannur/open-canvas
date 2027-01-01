@@ -3,8 +3,8 @@ import { expect, test } from 'bun:test'
 import { propertyBinding } from '#fig-tests/helpers/component-props'
 import { createDocumentReader } from '#fig/document/read'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('inherits parent definition semantics without replacing local property identity', () => {
   const changes = [

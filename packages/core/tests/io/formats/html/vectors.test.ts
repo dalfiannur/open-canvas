@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 
 import { moveTo } from '#core-tests/io/formats/svg/export/helpers'
 
-import type { DesignElement, DesignNode } from '@open-pencil/dom-css/export'
-import { SceneGraph, type Fill, type SceneNode } from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { DesignElement, DesignNode } from '@opencanvas/dom-css/export'
+import { SceneGraph, type Fill, type SceneNode } from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { buildIconData } from '#core/icons/artwork'
 import { placeIcon } from '#core/icons/render'

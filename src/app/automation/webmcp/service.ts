@@ -1,7 +1,7 @@
 import { reactive, watch, type Ref, type WatchStopHandle } from 'vue'
 import type { WebMCP } from 'webmcp-types'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { getWebMCPTools } from './policy'
 import {

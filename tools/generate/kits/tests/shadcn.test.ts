@@ -5,17 +5,17 @@ import { roundTrip, type RoundTripReport } from '#kits/round-trip/index'
 import { SHADCN_KIT } from '#kits/shadcn/kit'
 import { mapValues, omit } from 'es-toolkit'
 
-import { duplicateLibraryAssetKeys, publishableLibraryRoots } from '@open-pencil/core/library'
-import { behaviourControls } from '@open-pencil/dom-css/export'
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { duplicateLibraryAssetKeys, publishableLibraryRoots } from '@opencanvas/core/library'
+import { behaviourControls } from '@opencanvas/dom-css/export'
+import { extractFigThumbnailFromReader } from '@opencanvas/fig'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   missingBindings,
   readBehaviour,
   type ListingPart
-} from '@open-pencil/scene-graph/behaviours'
-import { imageSize } from '@open-pencil/scene-graph/images'
-import { documentThumbnail } from '@open-pencil/scene-graph/thumbnail'
+} from '@opencanvas/scene-graph/behaviours'
+import { imageSize } from '@opencanvas/scene-graph/images'
+import { documentThumbnail } from '@opencanvas/scene-graph/thumbnail'
 
 let graph: SceneGraph
 /** The round trip of the components styled with Tailwind, which the Tailwind Variants one matches. */

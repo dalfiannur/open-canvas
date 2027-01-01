@@ -1,18 +1,18 @@
 ---
 pageClass: guide
 title: Venir de pen.dev
-description: Ouvrez les fichiers pen.dev (anciennement Pencil) dans OpenPencil, voyez ce qui est repris et continuez à concevoir avec un agent IA.
+description: Ouvrez les fichiers pen.dev (anciennement Pencil) dans Open Canvas, voyez ce qui est repris et continuez à concevoir avec un agent IA.
 ---
 
 # Venir de pen.dev
 
-OpenPencil ouvre les fichiers `.pen` de pen.dev, anciennement appelé Pencil. Votre design arrive sous forme de calques modifiables, et vous continuez à travailler avec l’agent IA que vous utilisez déjà.
+Open Canvas ouvre les fichiers `.pen` de pen.dev, anciennement appelé Pencil. Votre design arrive sous forme de calques modifiables, et vous continuez à travailler avec l’agent IA que vous utilisez déjà.
 
 ## Ouvrir un fichier `.pen`
 
 Appuyez sur <Keys mac="⌘ O" other="Ctrl O" /> et choisissez le fichier, ou faites-le glisser sur la fenêtre. Sur votre ordinateur, vous pouvez aussi l’ouvrir depuis le Finder ou l’Explorateur de fichiers avec l’app de bureau.
 
-OpenPencil lit les fichiers `.pen` mais ne les écrit pas. Au premier enregistrement, il vous demande où placer un nouveau fichier `.fig`, nommé comme l’original ; un navigateur sans boîte de dialogue d’enregistrement le télécharge à la place. Le fichier `.pen` reste tel quel, et le fichier `.fig` s’ouvre aussi dans Figma.
+Open Canvas lit les fichiers `.pen` mais ne les écrit pas. Au premier enregistrement, il vous demande où placer un nouveau fichier `.fig`, nommé comme l’original ; un navigateur sans boîte de dialogue d’enregistrement le télécharge à la place. Le fichier `.pen` reste tel quel, et le fichier `.fig` s’ouvre aussi dans Figma.
 
 ## Ce qui est repris
 
@@ -30,9 +30,9 @@ Certains éléments ne sont pas encore repris :
 
 ## Continuer avec un agent IA
 
-L’agent avec lequel vous concevez dans pen.dev peut aussi travailler dans OpenPencil :
+L’agent avec lequel vous concevez dans pen.dev peut aussi travailler dans Open Canvas :
 
 - Dans l’app de bureau, utilisez comme chat IA [Claude Code, Codex, Cursor ou un autre agent de code](./coding-agents) que vous avez déjà.
-- Ou connectez votre agent au [serveur MCP](/developers/mcp-server) d’OpenPencil depuis son propre terminal ou éditeur : il modifie alors le document ouvert.
+- Ou connectez votre agent au [serveur MCP](/developers/mcp-server) d’Open Canvas depuis son propre terminal ou éditeur : il modifie alors le document ouvert.
 
 Les agents modifient le document pendant qu’il est ouvert : ils n’ont donc pas besoin d’un fichier `.pen` sur le disque.

@@ -1,14 +1,14 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 import {
   preprocessForVectorize,
   resolveVectorFramePlacement,
   svgToVectorPaths
-} from '@open-pencil/core/vector'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+} from '@opencanvas/core/vector'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { repoPath } from '@opencanvas/test-support/paths'
 let ck: Awaited<ReturnType<typeof getCanvasKit>>
 
 const VECTORIZE_FIXTURES = repoPath('tests/fixtures/vectorize')

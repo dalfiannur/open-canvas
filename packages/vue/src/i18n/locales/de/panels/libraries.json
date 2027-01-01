@@ -67,14 +67,12 @@
   "cancel": "Abbrechen",
   "libraryDestinationFile": "Diese Datei",
   "libraryDestinationBucket": "Diese Datei, in ihrem Bucket aufgeführt",
-  "libraryDestinationWorkspace": "Diese Datei, in ihrem Workspace aufgeführt",
   "addLibraryFile": "Bibliotheksdatei hinzufügen…",
   "libraryFiles": "Bibliotheksdateien",
   "noLibraryFiles": "Noch keine Bibliotheksdateien",
   "libraryFilesDescription": "Bibliotheken, die aus Dateien auf diesem Computer veröffentlicht wurden. Eine Datei, die eine davon verwendet, merkt sich, wo sie liegt.",
   "libraryFileNotPublished": "Diese Datei hat noch keine Bibliothek veröffentlicht",
   "libraryInBucket": "In diesem Bucket",
-  "libraryInWorkspace": "In diesem Workspace",
   "libraryStatusOne": "{name} kann nicht gelesen werden. Ihre Komponenten werden aus den Kopien in dieser Datei gezeichnet.",
   "libraryStatusMany": {
     "one": "{count} Bibliothek kann nicht gelesen werden. Ihre Komponenten werden aus den Kopien in dieser Datei gezeichnet.",
@@ -91,11 +89,7 @@
   "retryLibrary": "Erneut versuchen",
   "libraryFileIsAnother": "Diese Datei veröffentlicht eine andere Bibliothek: {name}",
   "libraryFileNameTaken": "Dieser Browser verwendet für diese Bibliothek bereits eine andere Datei {name}. Benenne eine davon um und versuche es erneut.",
-  "communityLibraries": "Community",
-  "communityLibrariesDescription": "Von der Open-Canvas-Cloud-Galerie für jedes Dokument veröffentlicht. Neue Versionen, die die Galerie veröffentlicht, erscheinen als Aktualisierungen.",
   "preferLibrary": "Diese Bibliothek bevorzugen",
-  "viewLibraryInCommunity": "Bibliothek in der Community ansehen",
-  "libraryPublishedNotSaved": "Die Bibliothek ist veröffentlicht, aber die Datei konnte nicht gespeichert werden. Speichere sie, um die Version in der Datei zu behalten.",
   "libraryIdTakenInBucket": "Ein anderes Dokument in diesem Bucket veröffentlicht {id}. Veröffentliche diese Bibliothek unter einer anderen ID.",
   "libraryNotNoted": "Andere Dokumente im Bucket sehen diese Version von {name} noch nicht"
 }

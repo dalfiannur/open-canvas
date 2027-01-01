@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { ref } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
-import { setNodeFillOkHCL } from '@open-pencil/scene-graph/color'
+import { createEditor } from '@opencanvas/core'
+import { setNodeFillOkHCL } from '@opencanvas/scene-graph/color'
 
 import type { ColorFieldFormat } from '#vue/controls/color-model/types'
 import { createOkHCLFieldFormats } from '#vue/controls/okhcl/helpers'

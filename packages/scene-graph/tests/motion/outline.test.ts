@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { motionOutline, presetSpan, type Keyframe } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { motionOutline, presetSpan, type Keyframe } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const keyframe = (time: number, value: number): Keyframe => ({
   time,

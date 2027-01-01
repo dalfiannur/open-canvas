@@ -9,8 +9,8 @@ import {
   type SceneNode,
   type StyleRun,
   type TextBindableField
-} from '@open-pencil/scene-graph'
-import { paintBindingTarget } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { paintBindingTarget } from '@opencanvas/scene-graph/variables'
 
 import type { EditorContext } from '#core/editor/types'
 import { rangeBindingChanges, rangeSharedStylePatch } from '#core/figma-api/text/bindings'

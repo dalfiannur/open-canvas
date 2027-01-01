@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { readWebPage } from '@open-pencil/scene-graph/web-page'
+import { readWebPage } from '@opencanvas/scene-graph/web-page'
 
 import { readHTMLDocument } from '#core/io/formats/html/import'
 

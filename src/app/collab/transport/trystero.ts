@@ -1,6 +1,6 @@
 import { getRelaySockets, joinRoom as joinTrysteroRoom, type Room } from '@trystero-p2p/mqtt'
 
-import type { CollabAction, CollabMediaTransport, JoinCollabRoom } from '@open-pencil/collab'
+import type { CollabAction, CollabMediaTransport, JoinCollabRoom } from '@opencanvas/collab'
 
 import { COLLAB_APP_ID } from '@/constants'
 

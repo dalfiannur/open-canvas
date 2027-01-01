@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { Fill, SceneNode } from '@open-pencil/scene-graph'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { Fill, SceneNode } from '@opencanvas/scene-graph'
+import { isLayerContainer } from '@opencanvas/scene-graph/node-defaults'
 
 import { dithers } from '#core/canvas/dither/render'
 import { hasImageAdjustments } from '#core/canvas/images/adjustments'

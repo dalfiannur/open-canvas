@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { JSX_REFERENCE } from '@open-pencil/design-jsx'
+import { JSX_REFERENCE } from '@opencanvas/design-jsx'
 
 import { BUILT_IN_DESIGN_PROMPT, systemPrompt } from '@/app/ai/chat/system-prompt'
 

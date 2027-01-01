@@ -20,7 +20,7 @@ export type SkillPreferences = v.InferOutput<typeof skillPreferencesSchema>
 const storedPreferencesSchema = v.pipe(v.string(), v.parseJson(), skillPreferencesSchema)
 
 export const skillPreferences = useLocalStorage<SkillPreferences>(
-  'open-pencil:ai:skills',
+  'opencanvas:ai:skills',
   { sources: {}, skills: {}, trustedFolders: {}, pickedSources: {} },
   {
     serializer: {

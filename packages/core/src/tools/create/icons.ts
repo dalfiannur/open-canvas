@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import { parseColor } from '@open-pencil/scene-graph/color'
-import { iconOptionsSchema } from '@open-pencil/scene-graph/icons'
+import { parseColor } from '@opencanvas/scene-graph/color'
+import { iconOptionsSchema } from '@opencanvas/scene-graph/icons'
 
 import { graphOf } from '#core/figma-api/graph'
 import { prepareSlotInsertion } from '#core/figma-api/slots'

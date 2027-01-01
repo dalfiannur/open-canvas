@@ -25,7 +25,7 @@ export function motionDriver(page: () => Page) {
   const keyframes = (id: string, address: string) =>
     page().evaluate(
       ([id, address]) =>
-        window.openPencil
+        window.openCanvas
           ?.getStore?.()
           .graph.getNode(id)
           ?.keyframeTracks[address]?.keyframes.map((k) => ({
@@ -39,7 +39,7 @@ export function motionDriver(page: () => Page) {
     /** Builds the frame on the current page and selects it. */
     async addAnimatedFrame(): Promise<AnimatedFrame> {
       const built = await scenes.build('createAnimatedFrame')
-      await page().evaluate((id) => window.openPencil?.getStore?.().select([id]), built.frame)
+      await page().evaluate((id) => window.openCanvas?.getStore?.().select([id]), built.frame)
       return built
     },
 
@@ -56,21 +56,21 @@ export function motionDriver(page: () => Page) {
     /** Where preview is on a frame's timeline, or null outside preview. */
     async previewTime(frame: string): Promise<number | null> {
       return page().evaluate(
-        (id) => window.openPencil?.getStore?.().playTimelineTime(id) ?? null,
+        (id) => window.openCanvas?.getStore?.().playTimelineTime(id) ?? null,
         frame
       )
     },
 
     /** Whether preview plays the page's motion, holds it paused, or has none to play. */
     async previewMotion(): Promise<'playing' | 'paused' | null> {
-      return page().evaluate(() => window.openPencil?.getStore?.().playMotionState() ?? null)
+      return page().evaluate(() => window.openCanvas?.getStore?.().playMotionState() ?? null)
     },
 
     /** The ID of `frame`'s child named `name`. */
     async childNamed(frame: string, name: string): Promise<string> {
       const id = await page().evaluate(
         ([frame, name]) =>
-          window.openPencil
+          window.openCanvas
             ?.getStore?.()
             .graph.getChildren(frame)
             .find((child) => child.name === name)?.id,
@@ -88,7 +88,7 @@ export function motionDriver(page: () => Page) {
     /** Puts the playhead of the frame's timeline at `seconds`. */
     async seek(frame: string, seconds: number): Promise<void> {
       await page().evaluate(
-        ([frame, seconds]) => window.openPencil?.getStore?.().setMotionPlayhead(frame, seconds),
+        ([frame, seconds]) => window.openCanvas?.getStore?.().setMotionPlayhead(frame, seconds),
         [frame, seconds] as const
       )
     },
@@ -97,7 +97,7 @@ export function motionDriver(page: () => Page) {
     async placeLottie(animation: object, name: string): Promise<string> {
       return page().evaluate(
         async ([json, fileName]) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('No editor')
           store.select([])
           await store.placeFiles([new File([json], fileName)], 200, 150)
@@ -114,7 +114,7 @@ export function motionDriver(page: () => Page) {
     async fadeFirstLayer(frameId: string, opacity: number): Promise<void> {
       await page().evaluate(
         ([id, value]) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           const layer = store?.graph.getChildren(id)[0]
           if (store && layer)
             store.updateNodeWithUndo(layer.id, { opacity: value }, 'Change opacity')
@@ -125,19 +125,19 @@ export function motionDriver(page: () => Page) {
 
     /** Leaves the Motion timeline, the frames kept, so the canvas draws them at rest. */
     async clearPlayhead(): Promise<void> {
-      await page().evaluate(() => window.openPencil?.getStore?.().clearMotionPlayhead())
+      await page().evaluate(() => window.openCanvas?.getStore?.().clearMotionPlayhead())
     },
 
     /** Selects layers, as a click on the canvas would. */
     async select(ids: string[]): Promise<void> {
-      await page().evaluate((ids) => window.openPencil?.getStore?.().select(ids), ids)
+      await page().evaluate((ids) => window.openCanvas?.getStore?.().select(ids), ids)
     },
 
     /** Takes the frame and any added beside it away and leaves Motion, for the tests after. */
     async close(frame: AnimatedFrame | undefined) {
       const frames = [...added.splice(0), ...(frame ? [frame.frame] : [])]
       await page().evaluate((ids) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) return
         store.clearMotionPlayhead()
         for (const id of ids) store.graph.deleteNode(id)

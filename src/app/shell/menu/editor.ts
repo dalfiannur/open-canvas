@@ -1,13 +1,13 @@
 import { invoke } from '@tauri-apps/api/core'
 import { computed, watch } from 'vue'
 
-import { isAbortError } from '@open-pencil/std/errors'
+import { isAbortError } from '@opencanvas/std/errors'
 import {
   useEditorCommands,
   type EditorCommand,
   type EditorCommandId
-} from '@open-pencil/vue/editor/commands'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
+} from '@opencanvas/vue/editor/commands'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
 
 import { createPlaceMenuActions } from '@/app/document/io/place'
 import { useEditorStore } from '@/app/editor/active-store'

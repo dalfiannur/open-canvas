@@ -11,7 +11,7 @@ for (const theme of ['light', 'dark'] as const) {
     const themeModule = await pageModule<typeof ThemeModule>(page, '/src/app/shell/theme.ts')
     const ids = await themeModule.evaluate(async (module, mode) => {
       module.useAppTheme().setTheme(mode)
-      const editor = window.openPencil?.getStore?.()
+      const editor = window.openCanvas?.getStore?.()
       if (!editor) throw new Error('Editor unavailable')
       const id = editor.createShape('RECTANGLE', 100, 100, 180, 120)
       const line = editor.createShape('LINE', 100, 300, 180, 0)
@@ -44,7 +44,7 @@ for (const theme of ['light', 'dark'] as const) {
     await expect
       .poll(() =>
         page.evaluate(
-          (id) => window.openPencil?.getStore?.().graph.getNode(id)?.strokes[0].dashPattern?.[0],
+          (id) => window.openCanvas?.getStore?.().graph.getNode(id)?.strokes[0].dashPattern?.[0],
           ids.id
         )
       )
@@ -54,19 +54,19 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(dialog).toHaveCount(0)
     await expect(trigger).toBeFocused()
     await trigger.click()
-    await page.evaluate((id) => window.openPencil?.getStore?.().select([id]), ids.line)
+    await page.evaluate((id) => window.openCanvas?.getStore?.().select([id]), ids.line)
     await dialog.getByRole('button', { name: 'Round cap', exact: true }).click()
     await expect
       .poll(() =>
         page.evaluate(
-          (id) => window.openPencil?.getStore?.().graph.getNode(id)?.strokeCap,
+          (id) => window.openCanvas?.getStore?.().graph.getNode(id)?.strokeCap,
           ids.line
         )
       )
       .toBe('ROUND')
     await expect
       .poll(() =>
-        page.evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.strokeCap, ids.id)
+        page.evaluate((id) => window.openCanvas?.getStore?.().graph.getNode(id)?.strokeCap, ids.id)
       )
       .toBe('NONE')
     await expect(dialog).toHaveScreenshot(`stroke-line-${theme}.png`)

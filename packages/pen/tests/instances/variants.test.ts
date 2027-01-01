@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { PenNode } from '@open-pencil/pen'
-import { componentPropertyDefinitions } from '@open-pencil/scene-graph/components'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { PenNode } from '@opencanvas/pen'
+import { componentPropertyDefinitions } from '@opencanvas/scene-graph/components'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { parseDocument } from '../helpers/document'
 import { copyOf } from '../helpers/instances'

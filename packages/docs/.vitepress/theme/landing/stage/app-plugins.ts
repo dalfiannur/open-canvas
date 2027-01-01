@@ -1,8 +1,8 @@
 import type { App } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { createOpenOverlaysPlugin } from '@open-pencil/vue/lifecycle/overlays'
-import { createRetainedScopePlugin } from '@open-pencil/vue/lifecycle/retention'
+import { createOpenOverlaysPlugin } from '@opencanvas/vue/lifecycle/overlays'
+import { createRetainedScopePlugin } from '@opencanvas/vue/lifecycle/retention'
 
 const installed = new WeakSet<App>()
 

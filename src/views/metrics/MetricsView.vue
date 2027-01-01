@@ -1,21 +1,23 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref } from 'vue'
+import { usePreferredDark } from '@vueuse/core'
+import { computed, defineAsyncComponent, ref, watchEffect } from 'vue'
 
-import type { MetricsSnapshot } from '@open-pencil/feedback/contract'
+import type { MetricsSnapshot } from '@opencanvas/feedback/contract'
 
-import { usePortalTheme } from '@/app/cloud-portal/theme'
 import { useMetricsSnapshot } from '@/app/metrics/load'
 import type { MetricsRange } from '@/app/metrics/range'
 import { useReportInbox, useReportTriage } from '@/app/metrics/reports'
+import { applyPageTheme } from '@/app/settings/theme'
 import MetricsDashboard from '@/components/metrics/MetricsDashboard.vue'
 import ReportInboxPanel from '@/components/metrics/reports/ReportInboxPanel.vue'
 import AppButton from '@/components/ui/button/AppButton.vue'
 import AppAlert from '@/components/ui/feedback/AppAlert.vue'
 import AppPlaceholder from '@/components/ui/feedback/AppPlaceholder.vue'
 
-// Served from the feedback Worker's own address, so it follows the system theme as Cloud's
-// pages do; the editor's stored theme is not visible here.
-usePortalTheme()
+// Served from the feedback Worker's own address, where the editor's stored theme is not visible,
+// so it follows the system theme.
+const prefersDark = usePreferredDark()
+watchEffect(() => applyPageTheme(prefersDark.value ? 'dark' : 'light'))
 
 /** The page mounts once its first numbers have loaded, or failed to, so it never shows half. */
 const { initialRange, initialSnapshot } = defineProps<{

@@ -19,6 +19,6 @@ export default {
 
 /** A spinner in each size. */
 export const Variants = {
-  parameters: { openpencil: { variants: { size: 'Size' } } },
+  parameters: { opencanvas: { variants: { size: 'Size' } } },
   render: (args: Args) => <Spinner className={String(args.size)} />
 }

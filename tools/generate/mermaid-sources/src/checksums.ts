@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 /**
  * The SHA-256 of each file the generator writes into the upstream folder, by file name, kept

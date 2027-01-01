@@ -13,7 +13,7 @@ export async function seedLargeDocument(
   nodeCount: number
 ): Promise<LargeDocumentProfile> {
   return page.evaluate((count) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const graph = store.graph
     const pageId = store.state.currentPageId

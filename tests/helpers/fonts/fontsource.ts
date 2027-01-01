@@ -17,14 +17,14 @@ interface FontsourceFixture {
 }
 
 /** The id a fixture is listed under, which Fontsource's file addresses start with. */
-const FIXTURE_ID = 'openpencil-fixture-'
+const FIXTURE_ID = 'opencanvas-fixture-'
 
 /** Use real font bytes through the browser-enabled provider, without external network requests. */
 export async function mockFontsource(page: Page, fixtures: readonly FontsourceFixture[]) {
   const counts = { downloads: 0 }
   const entries = new Map(fixtures.map((fixture, index) => [`${FIXTURE_ID}${index}`, fixture]))
   const pattern =
-    /^https:\/\/(api\.fontsource\.org\/v1\/(?:fonts|variable)(?:\/|$)|cdn\.jsdelivr\.net\/fontsource\/fonts\/openpencil-fixture-)/
+    /^https:\/\/(api\.fontsource\.org\/v1\/(?:fonts|variable)(?:\/|$)|cdn\.jsdelivr\.net\/fontsource\/fonts\/opencanvas-fixture-)/
   const headers = { 'access-control-allow-origin': '*' }
   const fixtureAt = (id: string | undefined) => {
     const fixture = id === undefined ? undefined : entries.get(id)

@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 
-import { createOpenOverlaysPlugin } from '@open-pencil/vue/lifecycle/overlays'
-import { createRetainedScopePlugin } from '@open-pencil/vue/lifecycle/retention'
+import { createOpenOverlaysPlugin } from '@opencanvas/vue/lifecycle/overlays'
+import { createRetainedScopePlugin } from '@opencanvas/vue/lifecycle/retention'
 
 import '@/app.css'
 import { utcToday } from '@/app/metrics/days'

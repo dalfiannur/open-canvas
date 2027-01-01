@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Ikony
-description: Wyszukuj ikony w zestawach open source i SF Symbols, wstawiaj je, a potem zamieniaj, przekolorowuj i zmieniaj ich styl w OpenPencil.
+description: Wyszukuj ikony w zestawach open source i SF Symbols, wstawiaj je, a potem zamieniaj, przekolorowuj i zmieniaj ich styl w Open Canvas.
 ---
 
 # Ikony
 
-OpenPencil przeszukuje zestawy ikon open source publikowane przez [Iconify](https://iconify.design), takie jak Lucide, Material Symbols, Tabler czy Phosphor, a w aplikacji na Maca także SF Symbols od Apple. Wstawiona ikona pamięta, którą ikoną jest, więc możesz ją później zamienić na inną albo zmienić jej kolor, a eksport zapisuje ją jako tę ikonę.
+Open Canvas przeszukuje zestawy ikon open source publikowane przez [Iconify](https://iconify.design), takie jak Lucide, Material Symbols, Tabler czy Phosphor, a w aplikacji na Maca także SF Symbols od Apple. Wstawiona ikona pamięta, którą ikoną jest, więc możesz ją później zamienić na inną albo zmienić jej kolor, a eksport zapisuje ją jako tę ikonę.
 
 Wyszukiwanie i wstawianie ikon z zestawów open source wymaga połączenia z API Iconify. SF Symbols go nie wymagają.
 
@@ -37,7 +37,7 @@ Po zaznaczeniu wstawionej ikony w panelu **Design** pojawia się sekcja **Ikona*
 - **Zamień ikonę** otwiera okno wyboru i rysuje wybraną ikonę w miejscu obecnej. Ikona zachowuje rozmiar, położenie i kolor.
 - **Kolor ikony** zmienia kolor ścieżek samej ikony. Ikony narysowane w kilku stałych kolorach, na przykład logotypy marek, zachowują te kolory i nie mają tego pola.
 
-- **Opcje** pojawiają się przy ikonach z Material Symbols i SF Symbols, które OpenPencil rysuje sam; zobacz niżej. Zmiana opcji rysuje ikonę od nowa.
+- **Opcje** pojawiają się przy ikonach z Material Symbols i SF Symbols, które Open Canvas rysuje sam; zobacz niżej. Zmiana opcji rysuje ikonę od nowa.
 
 Każda zamiana, zmiana koloru czy opcji to jeden krok cofania; przeciąganie w próbniku kolorów cofa się jako jedna zmiana.
 
@@ -54,11 +54,11 @@ Material Symbols Outlined, Rounded i Sharp są rysowane z fontów zmiennych Goog
 
 ## Używanie SF Symbols {#sf-symbols}
 
-SF Symbols to ikony Apple. Apple udziela na nie licencji tylko na własne platformy, dlatego OpenPencil nigdy ich nie dołącza: rysuje je macOS i są dostępne tylko w [aplikacji OpenPencil na Maca](/pl/download) w systemie **macOS 14 Sonoma lub nowszym**. W przeglądarce, w Windows i Linuksie oraz w starszych wersjach macOS okno wyboru ikon pokazuje SF Symbols w grupie Apple i zamiast ikon wyjaśnia, czego wymagają.
+SF Symbols to ikony Apple. Apple udziela na nie licencji tylko na własne platformy, dlatego Open Canvas nigdy ich nie dołącza: rysuje je macOS i są dostępne tylko w [aplikacji Open Canvas na Maca](/pl/download) w systemie **macOS 14 Sonoma lub nowszym**. W przeglądarce, w Windows i Linuksie oraz w starszych wersjach macOS okno wyboru ikon pokazuje SF Symbols w grupie Apple i zamiast ikon wyjaśnia, czego wymagają.
 
 Aby z nich korzystać:
 
-1. [Pobierz OpenPencil](/pl/download) na macOS i uruchom go. Jeśli Twój Mac ma starszą wersję macOS, najpierw go zaktualizuj w **Ustawienia systemowe → Ogólne → Uaktualnienia oprogramowania**.
+1. [Pobierz Open Canvas](/pl/download) na macOS i uruchom go. Jeśli Twój Mac ma starszą wersję macOS, najpierw go zaktualizuj w **Ustawienia systemowe → Ogólne → Uaktualnienia oprogramowania**.
 2. Otwórz okno wyboru ikon, wybierz **SF Symbols** w menu zestawów i szukaj po nazwie lub słowie kluczowym, na przykład `heart` albo `weather`.
 
 Sekcja **Ikona** oferuje wtedy:
@@ -91,10 +91,10 @@ Zmiana rozmiaru ani koloru ikony nie liczy się jako edycja.
 
 Import HTML zachowuje ikony rysowane przez stronę jako ikony, z jej własnymi ścieżkami i kolorem:
 
-- Osadzony SVG oznaczony `data-icon`, tak jak zapisuje go eksport HTML z OpenPencil, staje się tą ikoną.
+- Osadzony SVG oznaczony `data-icon`, tak jak zapisuje go eksport HTML z Open Canvas, staje się tą ikoną.
 - Inny osadzony SVG staje się ikoną z popularnego zestawu Iconify, którą rysuje, jeśli rysuje ją wystarczająco wiernie: jest porównywany z ikonami o najbardziej zbliżonych kształtach, narysowanymi w ten sam sposób.
 - Wszystko inne zostaje grafiką.
 
-Dopasowanie pobiera indeks popularnych zestawów, około 2 MB, i prosi Iconify o ikony do porównania po nazwie; sam SVG nigdy nie jest wysyłany. Bez połączenia osadzony SVG bez `data-icon` zostaje grafiką. Wyłączysz to opcją **Nazywaj ikony w importowanym HTML** w **Ustawienia → Edytor** albo flagą `--no-icon-names` w `openpencil import`.
+Dopasowanie pobiera indeks popularnych zestawów, około 2 MB, i prosi Iconify o ikony do porównania po nazwie; sam SVG nigdy nie jest wysyłany. Bez połączenia osadzony SVG bez `data-icon` zostaje grafiką. Wyłączysz to opcją **Nazywaj ikony w importowanym HTML** w **Ustawienia → Edytor** albo flagą `--no-icon-names` w `opencanvas import`.
 
 Ikony wstawione przez agentów AI, klientów MCP i Design JSX są ikonami w ten sam sposób, więc sekcja **Ikona** działa także na nich.

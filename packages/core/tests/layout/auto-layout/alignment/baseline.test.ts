@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { autoFrame, pageId, rect } from '#core-tests/helpers/layout'
 
-import { computeLayout, withTextBaselineMeasurer } from '@open-pencil/core/layout'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { computeLayout, withTextBaselineMeasurer } from '@opencanvas/core/layout'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 // Inter's first baselines at 32 px and 12 px with automatic line heights, as the canvas draws them.
 const BASELINES: Record<string, number> = { Big: 31, Small: 12 }

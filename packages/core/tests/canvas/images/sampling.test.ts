@@ -9,12 +9,12 @@ import {
   type TestImage
 } from '#core-tests/helpers/images'
 
-import type { Canvas, CanvasKit, SkPicture } from '@open-pencil/canvaskit'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { imageFillMatrix } from '@open-pencil/scene-graph/images'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Canvas, CanvasKit, SkPicture } from '@opencanvas/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { imageFillMatrix } from '@opencanvas/scene-graph/images'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas'
 import { applyImageFill } from '#core/canvas/fills/paint'

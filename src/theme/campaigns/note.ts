@@ -5,7 +5,7 @@
 export default {
   slots: {
     root: 'flex items-start gap-2.5 rounded-lg border border-border bg-panel-field p-3 text-xs',
-    icon: 'mt-0.5 size-4 shrink-0 text-muted data-[kind=cloud]:text-accent data-[kind=donation]:text-heart data-[kind=donation]:*:fill-current',
+    icon: 'mt-0.5 size-4 shrink-0 text-muted data-[kind=donation]:text-heart data-[kind=donation]:*:fill-current',
     content: 'flex min-w-0 flex-1 flex-col gap-1',
     title: 'text-xs leading-relaxed font-medium text-surface',
     // Markdown's own colors sit outside Tailwind's layers, so the body's override is important.

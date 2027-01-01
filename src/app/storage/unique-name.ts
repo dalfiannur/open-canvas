@@ -1,4 +1,4 @@
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@opencanvas/std/random'
 
 /**
  * Pick a display name that does not collide with existing stored document names.

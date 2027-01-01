@@ -11,22 +11,22 @@ import type {
   NodeType,
   SceneNode,
   SourceMetadata
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   deserializeInstanceOverrideState,
   serializeInstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances/overrides'
 import {
   createDefaultNode,
   createDefaultSourceMetadata
-} from '@open-pencil/scene-graph/node-defaults'
-import { fillSchema } from '@open-pencil/scene-graph/paints'
+} from '@opencanvas/scene-graph/node-defaults'
+import { fillSchema } from '@opencanvas/scene-graph/paints'
 import {
   matrixSchema,
   vectorSchema,
   type Matrix,
   type Vector
-} from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/primitives'
 
 import { glyphOutlines, readGlyphs, writeGlyphs } from './glyphs'
 import { SPEC_SOURCE_FIELD, withoutSpecSource, withSpecSource, writeSpecSource } from './text'

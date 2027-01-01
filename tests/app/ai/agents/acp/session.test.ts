@@ -10,8 +10,8 @@ import {
   type ResumeSessionResponse
 } from '@agentclientprotocol/sdk/unstable'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@opencanvas/core/constants'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { isModeRefusal } from '@/app/ai/agents/acp/options'
 import {
@@ -413,7 +413,7 @@ test('a session opens on the mode it had when the person keeps the agent asking'
   const refusal = {
     code: -32602,
     message: 'The mode was not allowed.',
-    data: { openpencil: 'mode-refused' }
+    data: { opencanvas: 'mode-refused' }
   }
   const refusing = {
     ...fake,

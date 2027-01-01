@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { APP_MENU_SCHEMA } from '@/app/shell/menu/schema'
 import type { AppMenuEntry } from '@/app/shell/menu/schema'
@@ -82,7 +82,6 @@ describe('APP_MENU_SCHEMA', () => {
     expect(ids.slice(0, 4)).toEqual(['new', 'new-board', 'new-tab', 'open'])
     expect(ids).not.toContain('browse-files')
     expect(ids).toContain('save-to')
-    expect(ids).not.toContain('save-to-cloud')
   })
 
   // Last on every platform, as each one expects; getting help is never a File command.

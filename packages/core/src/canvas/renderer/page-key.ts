@@ -1,4 +1,4 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 /**
  * The page a canvas draws, as it stands: the document, the page, the version of what the canvas

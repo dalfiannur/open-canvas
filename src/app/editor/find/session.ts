@@ -10,7 +10,7 @@ import {
   type FindLayerKind,
   type FindMatch,
   type TextSearchOptions
-} from '@open-pencil/core'
+} from '@opencanvas/core'
 
 import type { AppEditorState, AppSwitchPage } from '@/app/editor/session/types'
 

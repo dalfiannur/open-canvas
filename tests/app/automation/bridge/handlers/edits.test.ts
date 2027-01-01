@@ -1,10 +1,10 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, test } from 'bun:test'
 
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { runEditorTool } from '@/app/ai/tools/runner'
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'

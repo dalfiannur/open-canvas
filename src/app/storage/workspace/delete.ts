@@ -2,15 +2,28 @@ import {
   sameStorageDocument,
   sameStorageLocation,
   storageLocationOf,
+  storageProviderAvailable,
   type StorageDocument,
   type StorageDocumentBinding,
   type StorageLocation
 } from '@/app/integrations/storage'
 import { forgetRecentStorageDocument } from '@/app/recent-files'
 import { getLocalCanvasStore } from '@/app/storage/local-store'
-import { enqueueDeleteCanvas } from '@/app/storage/sync'
+import { enqueueDeleteCanvas, getOutbox } from '@/app/storage/sync'
 import { emitStorageWorkspaceEvent } from '@/app/storage/workspace/events'
 import { closeTab, getTabsSnapshot } from '@/app/tabs'
+
+/** Removes this device's copy, and its queued work, of a document no provider can be asked about. */
+async function deleteOnlyCopy(binding: StorageDocumentBinding): Promise<void> {
+  const outbox = getOutbox()
+  const jobs = await outbox.list()
+  await getLocalCanvasStore().remove(binding.documentId)
+  await Promise.all(
+    jobs.filter((job) => job.canvasId === binding.documentId).map((job) => outbox.remove(job.id))
+  )
+  forgetRecentStorageDocument(binding)
+  emitStorageWorkspaceEvent({ ...binding, kind: 'changed' })
+}
 
 /**
  * Deletes a stored document for everyone, once the person has confirmed it. Home stops listing it at
@@ -26,6 +39,7 @@ export async function deleteStoredDocument(
     ...storageLocationOf(location),
     documentId: document.id
   }
+  if (!storageProviderAvailable(location)) return deleteOnlyCopy(binding)
   const store = getLocalCanvasStore()
   // The sync engine finds the provider through the device's copy, which home seeds as it lists.
   const copy =
@@ -37,8 +51,7 @@ export async function deleteStoredDocument(
       updatedAt: document.updatedAt,
       syncStatus: 'synced',
       lastSyncedAt: document.updatedAt,
-      lastSyncError: null,
-      remoteRevision: document.revision ?? null
+      lastSyncError: null
     }))
   // The job deletes wherever the copy lives, so a copy of another location is not this document.
   if (!sameStorageLocation(storageLocationOf(copy), location)) {

@@ -1,7 +1,7 @@
-import { cssFormulaSource, variableCSSNames, variableUnit } from '@open-pencil/dom-css/export'
-import type { SceneGraph, TokenExpression, VariableValue } from '@open-pencil/scene-graph'
-import { trimCSSWhitespace } from '@open-pencil/scene-graph/css'
-import { parseVariableFormula, VariableFormulaError } from '@open-pencil/scene-graph/variables'
+import { cssFormulaSource, variableCSSNames, variableUnit } from '@opencanvas/dom-css/export'
+import type { SceneGraph, TokenExpression, VariableValue } from '@opencanvas/scene-graph'
+import { trimCSSWhitespace } from '@opencanvas/scene-graph/css'
+import { parseVariableFormula, VariableFormulaError } from '@opencanvas/scene-graph/variables'
 
 /**
  * What CSS written for a token's mode makes of it. Arithmetic a formula computes, such as

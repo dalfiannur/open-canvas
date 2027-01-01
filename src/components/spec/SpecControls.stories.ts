@@ -1,8 +1,8 @@
 import { expect, userEvent, within } from 'storybook/test'
 import { ref } from 'vue'
 
-import type { SpecMark } from '@open-pencil/core'
-import type { SpecBlockType } from '@open-pencil/core/specs'
+import type { SpecMark } from '@opencanvas/core'
+import type { SpecBlockType } from '@opencanvas/core/specs'
 
 import preview from '#storybook/preview'
 

@@ -2,7 +2,7 @@ import { parseDate } from '@internationalized/date'
 import { sumBy } from 'es-toolkit'
 import { computed, ref } from 'vue'
 
-import type { MetricsSnapshot } from '@open-pencil/feedback/contract'
+import type { MetricsSnapshot } from '@opencanvas/feedback/contract'
 
 import { presetRange } from '@/app/metrics/range'
 import type { MetricsRange } from '@/app/metrics/range'
@@ -13,7 +13,7 @@ import MetricsDashboard from './MetricsDashboard.vue'
 
 // The week after v0.16.0 shipped, as the feedback Worker answers for it. Daily pings, visits,
 // website pages and countries, GitHub traffic and referrers, usage, and retention are real; step
-// counts, contributors, Cloud, and daily star and download growth are illustrative.
+// counts, contributors, and daily star and download growth are illustrative.
 const TODAY = '2026-10-19'
 const EARLIEST = '2026-09-22'
 
@@ -55,13 +55,13 @@ const dailyActive = installs.map((day) => {
   return { day: day.day, desktop, web: checked - desktop }
 })
 const visits = [
-  { day: '2026-10-13', site: 2342, app: 1107, cloud: 0 },
-  { day: '2026-10-14', site: 3884, app: 729, cloud: 0 },
-  { day: '2026-10-15', site: 4810, app: 970, cloud: 0 },
-  { day: '2026-10-16', site: 3356, app: 1030, cloud: 0 },
-  { day: '2026-10-17', site: 2283, app: 1093, cloud: 0 },
-  { day: '2026-10-18', site: 2829, app: 1282, cloud: 0 },
-  { day: '2026-10-19', site: 1765, app: 830, cloud: 0 }
+  { day: '2026-10-13', site: 2342, app: 1107 },
+  { day: '2026-10-14', site: 3884, app: 729 },
+  { day: '2026-10-15', site: 4810, app: 970 },
+  { day: '2026-10-16', site: 3356, app: 1030 },
+  { day: '2026-10-17', site: 2283, app: 1093 },
+  { day: '2026-10-18', site: 2829, app: 1282 },
+  { day: '2026-10-19', site: 1765, app: 830 }
 ]
 // Checked pings on the release that counts its days, and everything before it.
 const versions = installs.map((day) => ({
@@ -212,14 +212,6 @@ const contributors = DAYS.slice(0, -1).map((day, index) => ({
   newTeam: 0,
   newCommunity: [0, 2, 2, 3, 2, 2][index] ?? 0
 }))
-// Illustrative: Cloud's first public week.
-const cloudDays = DAYS.slice(0, -1).map((day, index) => ({
-  day,
-  signUps: [14, 22, 19, 11, 9, 16][index] ?? 0,
-  activeAccounts: [31, 48, 57, 52, 44, 61][index] ?? 0,
-  documentsCreated: [20, 35, 28, 19, 15, 30][index] ?? 0,
-  revisions: [88, 140, 162, 131, 97, 175][index] ?? 0
-}))
 // Answers to sharing usage stats, shaped like the real split: few agree, about half never answer.
 const sharing = installs.map((day) => {
   const checked = day.new + day.returning + day.replayed
@@ -256,16 +248,10 @@ const isInRange = (day: string, range: MetricsRange) =>
   parseDate(day).compare(parseDate(range.end)) <= 0
 
 /**
- * What the feedback Worker answers for a range; `withUsage` false is PostHog not answering,
- * `withActivity` false is the issue mirror before its first sync, and `withCloud` false is
- * before the first snapshot of Cloud's counts.
+ * What the feedback Worker answers for a range; `withUsage` false is PostHog not answering, and
+ * `withActivity` false is the issue mirror before its first sync.
  */
-function scope(
-  range: MetricsRange,
-  withUsage: boolean,
-  withActivity: boolean,
-  withCloud: boolean
-): MetricsSnapshot {
+function scope(range: MetricsRange, withUsage: boolean, withActivity: boolean): MetricsSnapshot {
   const inRange = <T extends { day: string }>(rows: T[]) =>
     rows.filter((row) => isInRange(row.day, range))
   return {
@@ -371,27 +357,15 @@ function scope(
         ? { issues: inRange(issues), pulls: inRange(pulls), contributors: inRange(contributors) }
         : { issues: [], pulls: [], contributors: [] }
     },
-    cloud: withCloud
-      ? {
-          days: inRange(cloudDays),
-          totals: {
-            day: '2026-10-18',
-            accounts: 214,
-            documents: 380,
-            workspaces: 231,
-            storageBytes: 1_843_000_000
-          }
-        }
-      : null,
     npm: {
       daily: inRange(npmDaily),
       packages: [
-        { name: '@open-pencil/core', value: 21_840 },
-        { name: '@open-pencil/scene-graph', value: 9_120 },
-        { name: '@open-pencil/fig', value: 4_515 },
-        { name: '@open-pencil/vue', value: 2_960 },
-        { name: '@open-pencil/mcp', value: 1_230 },
-        { name: '@open-pencil/cli', value: 941 }
+        { name: '@opencanvas/core', value: 21_840 },
+        { name: '@opencanvas/scene-graph', value: 9_120 },
+        { name: '@opencanvas/fig', value: 4_515 },
+        { name: '@opencanvas/vue', value: 2_960 },
+        { name: '@opencanvas/mcp', value: 1_230 },
+        { name: '@opencanvas/cli', value: 941 }
       ]
     },
     usage: withUsage
@@ -419,7 +393,7 @@ function scope(
           ],
           campaigns: [
             { campaign: 'donation', placement: 'prompt', shown: 24, dismissed: 16, acted: 2 },
-            { campaign: 'cloud-trial', placement: 'share', shown: 11, dismissed: 3, acted: 4 }
+            { campaign: 'survey', placement: 'share', shown: 11, dismissed: 3, acted: 4 }
           ],
           donations: [
             { source: 'settings', clicks: 4 },
@@ -436,12 +410,12 @@ const meta = preview.meta({
   parameters: { layout: 'fullscreen' }
 })
 
-const story = (frame: string, withUsage = true, withActivity = true, withCloud = true) => ({
+const story = (frame: string, withUsage = true, withActivity = true) => ({
   render: () => ({
     components: { MetricsDashboard },
     setup: () => {
       const range = ref(presetRange('7d', TODAY, EARLIEST))
-      const snapshot = computed(() => scope(range.value, withUsage, withActivity, withCloud))
+      const snapshot = computed(() => scope(range.value, withUsage, withActivity))
       return { range, snapshot }
     },
     template: `<div class="${frame}"><MetricsDashboard host="feedback.openpencil.dev" :snapshot="snapshot" v-model:range="range" /></div>`
@@ -455,9 +429,6 @@ export const WithoutUsage = meta.story(story('h-887.5', false))
 
 /** Before the first nightly sync, issues and pull requests give way to a notice. */
 export const BeforeIssueSync = meta.story(story('h-850', true, false))
-
-/** Before the first snapshot of Cloud's counts, its card gives way to a notice. */
-export const BeforeCloudSnapshot = meta.story(story('h-987.5', true, true, false))
 
 /** The dashboard in a phone-width window. */
 export const Narrow = meta.story(story('h-1612.5 w-97.5'))

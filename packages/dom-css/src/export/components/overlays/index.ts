@@ -9,7 +9,7 @@ import type { StateElement, StateNode, StateStyles } from '#dom-css/behaviours/s
 import { compact } from 'es-toolkit/array'
 import { upperFirst } from 'es-toolkit/string'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourProperties,
   isOverlayKind,
@@ -17,8 +17,8 @@ import {
   readListingPart,
   textBinding,
   type Behaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/behaviours'
+import { slotPropertyId } from '@opencanvas/scene-graph/slots'
 
 import { freeStyles } from '../fields'
 import type { ComponentElement, ComponentNode } from '../model'

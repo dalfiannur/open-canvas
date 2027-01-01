@@ -3,7 +3,7 @@
 //! plain text, and the transition that moves the deck on. The TypeScript stays the reference, and
 //! `packages/fig/tests/crate/layers/` compares the two.
 
-use open_pencil_fig::model::{
+use opencanvas_fig::model::{
     EasingType, InteractionType, NavigationType, NodeChange, NodeType, PrototypeAction,
     PrototypeEvent, VariableData, VariableDataType,
 };

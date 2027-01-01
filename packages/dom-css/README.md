@@ -1,16 +1,16 @@
-# @open-pencil/dom-css
+# @opencanvas/dom-css
 
-DOM and CSS projection utilities for OpenPencil.
+DOM and CSS projection utilities for Open Canvas.
 
-This package is the compatibility layer between OpenPencil's scene graph and DOM-shaped design documents. It is intentionally separate from `@open-pencil/core` so browser/CSS parser integrations can evolve without adding DOM dependencies to the renderer and editor core.
+This package is the compatibility layer between Open Canvas's scene graph and DOM-shaped design documents. It is intentionally separate from `@opencanvas/core` so browser/CSS parser integrations can evolve without adding DOM dependencies to the renderer and editor core.
 
 ## Installation
 
 ```sh
-bun add @open-pencil/dom-css @open-pencil/core
+bun add @opencanvas/dom-css @opencanvas/core
 ```
 
-`@open-pencil/core` is a peer dependency because `@open-pencil/dom-css` projects to and from OpenPencil scene graphs. Consumers that only parse/serialize DesignDOM still need the peer installed for the package entrypoint.
+`@opencanvas/core` is a peer dependency because `@opencanvas/dom-css` projects to and from Open Canvas scene graphs. Consumers that only parse/serialize DesignDOM still need the peer installed for the package entrypoint.
 
 ## Package-local checks
 
@@ -37,17 +37,17 @@ The repository also keeps integration/oracle coverage under `packages/core/tests
 Use the browser runtime as the high-fidelity source of truth whenever a DOM is available. It uses native parsing and `getComputedStyle()` inside a sandboxed frame, which isolates authored CSS from host-page styles and runs no script: markup is laid out and measured, and its script elements, event handler attributes, and `javascript:` URLs never execute, so it is safe to give it HTML you did not write:
 
 ```ts
-import { createBrowserCSSRuntime } from '@open-pencil/dom-css'
+import { createBrowserCSSRuntime } from '@opencanvas/dom-css'
 
 const runtime = createBrowserCSSRuntime()
-const document = runtime.parseHTML('<article class="card">OpenPencil</article>')
+const document = runtime.parseHTML('<article class="card">Open Canvas</article>')
 const styled = await runtime.computeStyles(document, '.card { width: calc(10rem + 16px); }')
 ```
 
-Outside a browser there is no runtime to default to, and `createCSSRuntime()` throws: pass one. `createHTMLEngineRuntime()` from `@open-pencil/html-engine` computes styles and layout with the same engine in Bun, Node, and the browser, so its results match a browser's computed styles, including UA defaults. `parseHTMLDocument()` parses markup into DesignDOM without computing any styles.
+Outside a browser there is no runtime to default to, and `createCSSRuntime()` throws: pass one. `createHTMLEngineRuntime()` from `@opencanvas/html-engine` computes styles and layout with the same engine in Bun, Node, and the browser, so its results match a browser's computed styles, including UA defaults. `parseHTMLDocument()` parses markup into DesignDOM without computing any styles.
 
 ```ts
-import { createHTMLEngineRuntime } from '@open-pencil/html-engine'
+import { createHTMLEngineRuntime } from '@opencanvas/html-engine'
 
 const runtime = createHTMLEngineRuntime()
 ```
@@ -57,10 +57,10 @@ const runtime = createHTMLEngineRuntime()
 The convenience helpers run the full pipeline:
 
 ```ts
-import { htmlToSceneGraph } from '@open-pencil/dom-css'
+import { htmlToSceneGraph } from '@opencanvas/dom-css'
 
 const graph = await htmlToSceneGraph(
-  '<article class="card"><h1>OpenPencil</h1></article>',
+  '<article class="card"><h1>Open Canvas</h1></article>',
   {
     cssText: '.card { display: flex; gap: 12px; width: 320px; padding: 24px; }',
     runtime
@@ -75,12 +75,12 @@ For DesignDOM output without creating a scene graph, use `htmlToDesignDocument()
 Use the package as a JSX import source when you want DOM-shaped authoring that still flows through DesignDOM, CSSOM, and SceneGraph conversion:
 
 ```tsx
-/** @jsxImportSource @open-pencil/dom-css */
-import { createBrowserCSSRuntime, jsxToSceneGraph } from '@open-pencil/dom-css'
+/** @jsxImportSource @opencanvas/dom-css */
+import { createBrowserCSSRuntime, jsxToSceneGraph } from '@opencanvas/dom-css'
 
 const graph = await jsxToSceneGraph(
   <article class="card">
-    <h1>OpenPencil</h1>
+    <h1>Open Canvas</h1>
   </article>,
   {
     cssText: '.card { display: flex; width: 320px; padding: 24px; }',
@@ -91,15 +91,15 @@ const graph = await jsxToSceneGraph(
 
 The JSX runtime preserves `class`, attributes, inline `style`, text, fragments, and simple function components as DesignDOM. Class semantics still come from generated or authored CSS passed to a CSS runtime; the JSX layer does not interpret Tailwind or CSS utility names directly.
 
-When running in a browser, use the browser-first helpers so native `getComputedStyle()` is used automatically. Import them from `@open-pencil/dom-css/browser` so browser bundles do not load headless-only CSSOM dependencies:
+When running in a browser, use the browser-first helpers so native `getComputedStyle()` is used automatically. Import them from `@opencanvas/dom-css/browser` so browser bundles do not load headless-only CSSOM dependencies:
 
 ```tsx
-/** @jsxImportSource @open-pencil/dom-css */
-import { browserJSXToSceneGraph } from '@open-pencil/dom-css/browser'
+/** @jsxImportSource @opencanvas/dom-css */
+import { browserJSXToSceneGraph } from '@opencanvas/dom-css/browser'
 
 const graph = await browserJSXToSceneGraph(
   <article class="card">
-    <h1>OpenPencil</h1>
+    <h1>Open Canvas</h1>
   </article>,
   {
     cssText: '.card { display: flex; width: 320px; padding: 24px; }'
@@ -118,12 +118,12 @@ Tailwind classes flow through Tailwind's own compiler, then through the CSS runt
 The most portable browser path is to compile Tailwind CSS in the host app, then pass the resulting CSS as normal `cssText`:
 
 ```ts
-import { browserHTMLToSceneGraph } from '@open-pencil/dom-css/browser'
+import { browserHTMLToSceneGraph } from '@opencanvas/dom-css/browser'
 
 import tailwindCSS from './generated-tailwind.css?raw'
 
 const graph = await browserHTMLToSceneGraph(
-  '<article class="flex w-80 rounded-xl bg-white p-6">OpenPencil</article>',
+  '<article class="flex w-80 rounded-xl bg-white p-6">Open Canvas</article>',
   {
     cssText: tailwindCSS
   }
@@ -133,13 +133,13 @@ const graph = await browserHTMLToSceneGraph(
 This also works with JSX:
 
 ```tsx
-/** @jsxImportSource @open-pencil/dom-css */
-import { browserJSXToSceneGraph } from '@open-pencil/dom-css/browser'
+/** @jsxImportSource @opencanvas/dom-css */
+import { browserJSXToSceneGraph } from '@opencanvas/dom-css/browser'
 
 import tailwindCSS from './generated-tailwind.css?raw'
 
 const graph = await browserJSXToSceneGraph(
-  <article class="flex w-80 rounded-xl bg-white p-6">OpenPencil</article>,
+  <article class="flex w-80 rounded-xl bg-white p-6">Open Canvas</article>,
   {
     cssText: tailwindCSS
   }
@@ -151,11 +151,11 @@ const graph = await browserJSXToSceneGraph(
 If the app wants to compile utility candidates at runtime, provide Tailwind source CSS yourself. Do not rely on the default Node-oriented stylesheet loader in browser bundles:
 
 ```ts
-import { browserTailwindHTMLToSceneGraph } from '@open-pencil/dom-css/browser'
+import { browserTailwindHTMLToSceneGraph } from '@opencanvas/dom-css/browser'
 
 const classes = ['flex', 'w-80', 'rounded-xl', 'bg-white', 'p-6']
 const graph = await browserTailwindHTMLToSceneGraph(
-  `<article class="${classes.join(' ')}">OpenPencil</article>`,
+  `<article class="${classes.join(' ')}">Open Canvas</article>`,
   classes,
   {
     css: await fetch('/tailwind-source.css').then((response) => response.text())
@@ -166,11 +166,11 @@ const graph = await browserTailwindHTMLToSceneGraph(
 Use `loadStylesheet` when the supplied Tailwind CSS contains imports and the host app owns import resolution:
 
 ```ts
-import { browserTailwindHTMLToSceneGraph } from '@open-pencil/dom-css/browser'
+import { browserTailwindHTMLToSceneGraph } from '@opencanvas/dom-css/browser'
 
 const classes = ['flex', 'w-80', 'rounded-xl', 'bg-white', 'p-6']
 const graph = await browserTailwindHTMLToSceneGraph(
-  `<article class="${classes.join(' ')}">OpenPencil</article>`,
+  `<article class="${classes.join(' ')}">Open Canvas</article>`,
   classes,
   {
     css: '@import "tailwindcss";',
@@ -187,12 +187,12 @@ const graph = await browserTailwindHTMLToSceneGraph(
 In Bun or Node, the package can load Tailwind's default stylesheet through filesystem-backed module resolution. Without a DOM, pass the HTML engine's runtime; a browser runtime works only when the process has a real `document` available, such as Playwright or a browser extension page:
 
 ```ts
-import { tailwindHTMLToSceneGraph } from '@open-pencil/dom-css'
-import { createHTMLEngineRuntime } from '@open-pencil/html-engine'
+import { tailwindHTMLToSceneGraph } from '@opencanvas/dom-css'
+import { createHTMLEngineRuntime } from '@opencanvas/html-engine'
 
 const classes = ['flex', 'w-80', 'p-6', 'rounded-xl', 'bg-white']
 const graph = await tailwindHTMLToSceneGraph(
-  `<article class="${classes.join(' ')}">OpenPencil</article>`,
+  `<article class="${classes.join(' ')}">Open Canvas</article>`,
   classes,
   { runtime: createHTMLEngineRuntime() }
 )
@@ -204,7 +204,7 @@ const graph = await tailwindHTMLToSceneGraph(
 
 - DOM-shaped `DesignDocument` / `DesignElement` types
 - Browser-backed runtime adapter for native HTML parsing, serialization, and computed-style extraction
-- `parseHTMLDocument()` for `parse5` HTML parsing into DesignDOM without styles; style computation outside a browser comes from a runtime such as `@open-pencil/html-engine`
+- `parseHTMLDocument()` for `parse5` HTML parsing into DesignDOM without styles; style computation outside a browser comes from a runtime such as `@opencanvas/html-engine`
 - SceneGraph ⇄ DesignDOM conversion for simple HTML/CSS-shaped layouts, including flex alignment/wrapping, self alignment, absolute positioning basics, logical padding, independent side borders, constraints, clipping, opacity, typography, and shadows
 - JSX runtime helpers for DOM-shaped authoring into DesignDOM and SceneGraph
 - Tailwind v4 compiler adapter
@@ -213,6 +213,6 @@ const graph = await tailwindHTMLToSceneGraph(
 ## Roadmap
 
 - Expand reusable fixtures: inputs, badges, nav/menu rows, dialog shells, and richer cards
-- Map more computed CSS properties to scene graph fields through browser-native computed style or dependency-backed parsers: richer shadows, typography details, position constraints, borders, gradients, and grid once OpenPencil's grid support matures
+- Map more computed CSS properties to scene graph fields through browser-native computed style or dependency-backed parsers: richer shadows, typography details, position constraints, borders, gradients, and grid once Open Canvas's grid support matures
 - Improve SceneGraph → CSS export so generated HTML/CSS is useful for JSX, Tailwind, and web export
-- Keep `@open-pencil/dom-css` stable before splitting lower-level file-format packages such as future `@open-pencil/kiwi` and `@open-pencil/fig`
+- Keep `@opencanvas/dom-css` stable before splitting lower-level file-format packages such as future `@opencanvas/kiwi` and `@opencanvas/fig`

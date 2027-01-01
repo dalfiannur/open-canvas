@@ -7,7 +7,7 @@ import {
   RECORDED_TURN_JSX,
   RECORDED_TURN_PARENT,
   RECORDED_TURN_RESULT
-} from '@open-pencil/demo-tools/recorded-turn'
+} from '@opencanvas/demo-tools/recorded-turn'
 
 import { createToolLoopTransport } from '@/app/ai/transports/tool-loop'
 import type { EditorStore } from '@/app/editor/active-store'

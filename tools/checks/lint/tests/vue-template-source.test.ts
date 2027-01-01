@@ -6,7 +6,7 @@ const SCRIPT = '<script setup lang="ts">\nconst id = "save"\n</script>\n'
 
 // Oxlint hands JS plugins only a component's <script>; template rules read the rest from the file.
 test('template rules see the template of a component Oxlint lints', async () => {
-  const rule = '@open-pencil/vue/no-native-title-attributes'
+  const rule = '@opencanvas/vue/no-native-title-attributes'
   const diagnostics = await lintFiles(
     {
       'src/components/SaveButton.vue': `${SCRIPT}<template><button title="Save">{{ id }}</button></template>\n`
@@ -17,7 +17,7 @@ test('template rules see the template of a component Oxlint lints', async () => 
 })
 
 test('a dynamic test id goes through v-test-id on an element and stays an attribute on a component', async () => {
-  const rule = '@open-pencil/test-ids/no-dynamic-attributes'
+  const rule = '@opencanvas/test-ids/no-dynamic-attributes'
   const diagnostics = await lintFiles(
     {
       'src/components/OnElement.vue': `${SCRIPT}<template><span :data-test-id="id" /></template>\n`,

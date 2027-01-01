@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import type { VariantMatrix } from '@/app/libraries'
 import AppPlaceholder from '@/components/ui/feedback/AppPlaceholder.vue'

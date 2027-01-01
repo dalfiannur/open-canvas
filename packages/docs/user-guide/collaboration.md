@@ -8,8 +8,6 @@ description: Edit a file together in real time, talk in a voice call, and follow
 
 Share a file, and everyone with the link edits it with you at the same time. You see each other's cursors and selections, and the AI agents each of you runs. People connect to each other directly, without an account.
 
-For files that live on a server, with sign-in, sharing, and version history, use [OpenPencil Cloud](/cloud/).
-
 ## Share a File
 
 1. Click **Share** at the top right.
@@ -28,7 +26,7 @@ You join under a made-up name, such as *Teal Fox*. Change it in the Share panel 
 
 There's no server that keeps the file: it lives on the computers of the people who have been in the room. So a room opens only while one of them is online. Until then, the tab says it's waiting, and the file opens as soon as someone who has it joins. A room you've been in before opens from your own copy right away, and your changes sync when others come back.
 
-Edits from different people merge, also when two people move or reorder layers at once. Everyone needs a recent version of OpenPencil to be in the same room.
+Edits from different people merge, also when two people move or reorder layers at once. Everyone needs a recent version of Open Canvas to be in the same room.
 
 **Leave room**, in the Share panel, ends your part in the room. The file stays open as a copy you can save.
 

@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-describe('@open-pencil/structure/browser-specs-use-fixtures', () => {
-  const rule = '@open-pencil/structure/browser-specs-use-fixtures'
+describe('@opencanvas/structure/browser-specs-use-fixtures', () => {
+  const rule = '@opencanvas/structure/browser-specs-use-fixtures'
   const rules = { [rule]: 'error' }
 
   test('keeps browser specs on the shared fixtures, their page openers, the module registry, and no sleeps', async () => {

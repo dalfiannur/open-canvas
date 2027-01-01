@@ -5,8 +5,8 @@ import {
   type AIProviderID,
   type ModelOption,
   providerKind
-} from '@open-pencil/core/constants'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/core/constants'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { agentCapabilities, isAgentProvider } from '@/app/ai/models/agent'
 import { modelProviderName } from '@/app/ai/models/provider-name'

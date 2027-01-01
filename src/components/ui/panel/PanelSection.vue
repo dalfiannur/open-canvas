@@ -32,7 +32,7 @@ import {
   PropertySectionHeader,
   PropertySectionRoot,
   PropertySectionTitle
-} from '@open-pencil/vue/primitives/PropertySection'
+} from '@opencanvas/vue/primitives/PropertySection'
 
 import theme from '@/theme/panel/section'
 

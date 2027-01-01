@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 
 // Loads every module the renderer draws with, and so defines every program it can use.
 import '#core/canvas/renderer/skia'

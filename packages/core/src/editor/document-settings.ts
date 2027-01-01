@@ -1,7 +1,7 @@
 import { isEqual } from 'es-toolkit'
 
-import { SceneGraph, type DocumentKind, type EnabledLibraryBinding } from '@open-pencil/scene-graph'
-import { createSlide, createSlideGrid, createSlideRow } from '@open-pencil/scene-graph/slides'
+import { SceneGraph, type DocumentKind, type EnabledLibraryBinding } from '@opencanvas/scene-graph'
+import { createSlide, createSlideGrid, createSlideRow } from '@opencanvas/scene-graph/slides'
 
 import { BOARD_PAGE_BACKGROUND, type InterfaceTheme } from '#core/constants'
 import { offeredTool } from '#core/editor/views'

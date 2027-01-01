@@ -3,7 +3,7 @@ import { posix } from 'node:path'
 
 import { BaseDirectory } from '@tauri-apps/api/path'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@opencanvas/std/records'
 
 import { computeExpectedDiscoveryPath, resolveDiscoveryPath } from '@/app/automation/mcp/discovery'
 

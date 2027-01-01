@@ -2,16 +2,16 @@ import { elementProps } from '#design-jsx/elements/index'
 import { designJSXHelpers } from '#design-jsx/helpers/index'
 import { countBy, isEmptyObject, isEqual } from 'es-toolkit'
 
-import { es } from '@open-pencil/emit'
+import { es } from '@opencanvas/emit'
 import type {
   ComponentPropertyDefinition,
   ComponentPropertyReference,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { componentPropertyDefinitions } from '@open-pencil/scene-graph/components'
-import { INSTANCE_OVERRIDE_FIELDS, instanceMainComponent } from '@open-pencil/scene-graph/instances'
-import { instanceSlotFrames, ownsSlotContent } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph'
+import { componentPropertyDefinitions } from '@opencanvas/scene-graph/components'
+import { INSTANCE_OVERRIDE_FIELDS, instanceMainComponent } from '@opencanvas/scene-graph/instances'
+import { instanceSlotFrames, ownsSlotContent } from '@opencanvas/scene-graph/slots'
 
 import { collectProps, positionProps } from '../props'
 import { evaluatedValue, plainValue, type JSXProp, type JSXValue } from '../value'

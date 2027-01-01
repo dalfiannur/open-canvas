@@ -1,8 +1,8 @@
 import { convertStackSizing } from '#fig/node-change/convert'
 import { VARIABLE_BINDING_FIELDS } from '#fig/node-change/variable/bindings'
 
-import type { Vector } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { Vector } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 import { resizeFreeformOccurrence } from '../resize'
 import { occurrences } from './path'

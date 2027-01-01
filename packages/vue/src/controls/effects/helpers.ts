@@ -1,13 +1,13 @@
 import type { Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { shadowSpreadBlocker, type ShadowSpreadBlocker } from '@open-pencil/core/geometry'
+import type { Editor } from '@opencanvas/core'
+import { shadowSpreadBlocker, type ShadowSpreadBlocker } from '@opencanvas/core/geometry'
 import type {
   Effect,
   NoiseEffectParams,
   SceneNode,
   TextureEffectParams
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   DEFAULT_GLASS,
   DEFAULT_NOISE,
@@ -15,9 +15,9 @@ import {
   DEFAULT_TEXTURE,
   UNSET_NOISE,
   UNSET_TEXTURE
-} from '@open-pencil/scene-graph/constants'
-import { copyEffects } from '@open-pencil/scene-graph/copy'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/constants'
+import { copyEffects } from '@opencanvas/scene-graph/copy'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { messageStores } from '#vue/i18n'
 

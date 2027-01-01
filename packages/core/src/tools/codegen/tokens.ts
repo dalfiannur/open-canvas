@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import { tokenStylesheet } from '@open-pencil/dom-css/export'
-import { VARIABLE_TYPES, type SceneGraph, type VariableType } from '@open-pencil/scene-graph'
+import { tokenStylesheet } from '@opencanvas/dom-css/export'
+import { VARIABLE_TYPES, type SceneGraph, type VariableType } from '@opencanvas/scene-graph'
 
 import { graphOf } from '#core/figma-api/graph'
 import { readTokenSources, writeDesignMarkdown } from '#core/io/formats/design-md'

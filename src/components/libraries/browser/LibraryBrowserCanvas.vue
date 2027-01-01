@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Editor } from '@open-pencil/core'
-import { provideEditor } from '@open-pencil/vue'
-import { CanvasRoot, CanvasSurface } from '@open-pencil/vue/canvas'
+import type { Editor } from '@opencanvas/core'
+import { provideEditor } from '@opencanvas/vue'
+import { CanvasRoot, CanvasSurface } from '@opencanvas/vue/canvas'
 
 /**
  * A live canvas on the playground's private editor, which only draws: the browser frames what it

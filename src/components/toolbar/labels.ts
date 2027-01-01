@@ -1,8 +1,8 @@
 import { computed, type Component } from 'vue'
 import IconSmilePlus from '~icons/lucide/smile-plus'
 
-import type { Tool } from '@open-pencil/core'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Tool } from '@opencanvas/core'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { ToolbarEntry } from '@/app/editor/toolbar/layout'
 import { toolIcons } from '@/components/icons'

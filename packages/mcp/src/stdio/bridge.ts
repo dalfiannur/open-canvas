@@ -3,7 +3,7 @@ import type { ClientRequest, RequestOptions } from 'node:http'
 
 import type { JSONRPCMessage } from '@modelcontextprotocol/server'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@opencanvas/std/records'
 
 import { createMCPSession } from '#mcp/stdio/session'
 import { clientRPCDeadline, serverRPCDeadline } from '#mcp/transport/deadlines'
@@ -74,7 +74,7 @@ export function createStdioRPCBridge({
   // Socket path resolution has two tiers:
   //   Explicit: socketPathOverride parameter — authoritative pin, never
   //             overwritten by discovery during reconnect.
-  //   Hint:     OPENPENCIL_MCP_SOCKET env var — resolved through
+  //   Hint:     OPENCANVAS_MCP_SOCKET env var — resolved through
   //             getSocketPath() and readDiscoveryFile(); NOT treated as
   //             explicit, so the bridge can pick up a changed path from the
   //             discovery file after a server restart.
@@ -355,7 +355,7 @@ export function createStdioRPCBridge({
 
   async function awaitReady(): Promise<void> {
     if (!ready && connectPromise) await connectPromise
-    if (authFailure) throw new Error('Unauthorized: check OPENPENCIL_MCP_AUTH_TOKEN')
+    if (authFailure) throw new Error('Unauthorized: check OPENCANVAS_MCP_AUTH_TOKEN')
     if (!ready) throw new Error(DISCONNECTED_MESSAGE)
   }
 
@@ -544,7 +544,7 @@ export function createStdioRPCBridge({
                   ready = false
                   settled = true
                   scheduleReconnect()
-                  reject(new Error('Unauthorized: check OPENPENCIL_MCP_AUTH_TOKEN'))
+                  reject(new Error('Unauthorized: check OPENCANVAS_MCP_AUTH_TOKEN'))
                   return undefined
                 }
 

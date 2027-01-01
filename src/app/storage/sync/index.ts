@@ -1,17 +1,4 @@
-export {
-  clearStorageLocalMirror,
-  enqueueDeleteCanvas,
-  enqueuePutCanvas,
-  kickSyncEngine,
-  resumeStorageSync
-} from './engine'
-export {
-  adoptStoredVersion,
-  dropCanvasUploads,
-  keepBothVersions,
-  replaceStoredVersion,
-  takeStoredVersion
-} from './conflicts'
+export { enqueueDeleteCanvas, enqueuePutCanvas, kickSyncEngine, resumeStorageSync } from './engine'
 export { followUpload, type UploadOutcome } from './follow'
 export { createMemoryOutbox, getOutbox, resetOutboxForTests } from './outbox'
 export {
@@ -21,14 +8,7 @@ export {
   type SeedStorageCanvasOptions
 } from './persist'
 export { setUploadProgress, uploadProgressByCanvas } from './progress'
-export {
-  pendingSyncCount,
-  setPendingSyncCount,
-  setSyncUI,
-  syncStatusLabel,
-  syncUIDetail,
-  syncUIState
-} from './status'
+export { setSyncUI, syncStatusLabel, syncUIDetail, syncUIState } from './status'
 export {
   makeJobId,
   supersedePutCanvasJobs,

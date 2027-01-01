@@ -1,7 +1,7 @@
 import { tryOnScopeDispose, useEventListener } from '@vueuse/core'
 import type { Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 import { setupGestureZoom } from '#vue/shared/input/gesture'
 import { useNavigationSettle } from '#vue/shared/input/navigation-settle'

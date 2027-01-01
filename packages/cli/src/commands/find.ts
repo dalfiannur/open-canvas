@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { FindNodesResult } from '@open-pencil/core/tools'
+import type { FindNodesResult } from '@opencanvas/core/tools'
 
 import { pageOptions } from '#cli/app/target'
 import { printNodeResults } from '#cli/format'

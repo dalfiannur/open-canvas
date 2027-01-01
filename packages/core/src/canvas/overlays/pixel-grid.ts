@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { fillWithShader, keptShader } from '#core/canvas/renderer/shaders'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

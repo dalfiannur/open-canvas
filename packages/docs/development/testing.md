@@ -20,11 +20,11 @@ Core tests using SceneGraph still belong to Core. Central integration is for con
 
 Discovery follows the table: `tools/dev/unit-tests/src/shards.ts` groups the canonical homes by owner, and a file belongs to the group with the longest path that contains it, so `render` runs `packages/core/tests/canvas` in its own shard. Only a new owner or a new top-level home needs a shard entry. The shard map's own test fails on any `*.test.ts` under `tests/` or `packages/*/tests` that no group owns, so a test placed outside a canonical home cannot hide from the runner.
 
-Helpers shared by more than one owner's tests live in the private `@open-pencil/test-support` package (`packages/test-support`): assertions, repository paths, fetch doubles, scene and geometry builders, `.fig` fixtures and traversal, `.sketch` archive builders, bundled fonts. Import them by package name; never keep a second copy of a helper in another owner's `tests/helpers`. Helpers only one owner uses stay in that owner's `tests/helpers` (`#core-tests/*`, `#fig-tests/*`, `#cli-tests/*`), and helpers for app and E2E specs stay under `tests/helpers`. `bun run test:dupes:helpers` runs jscpd over all of these helpers and fails on a copied block.
+Helpers shared by more than one owner's tests live in the private `@opencanvas/test-support` package (`packages/test-support`): assertions, repository paths, fetch doubles, scene and geometry builders, `.fig` fixtures and traversal, `.sketch` archive builders, bundled fonts. Import them by package name; never keep a second copy of a helper in another owner's `tests/helpers`. Helpers only one owner uses stay in that owner's `tests/helpers` (`#core-tests/*`, `#fig-tests/*`, `#cli-tests/*`), and helpers for app and E2E specs stay under `tests/helpers`. `bun run test:dupes:helpers` runs jscpd over all of these helpers and fails on a copied block.
 
 `test:unit:quick` runs files in Bun worker processes (`--parallel`), which is the fastest local loop. CI shards still run each group in one process; `test:unit:isolated` (`--isolate`, also run nightly) gives every file a fresh global object and is the check to run when a suite passes alone but fails in a shard. Shards share one Bun process, so module-level state (a `fake-indexeddb/auto` import, an IndexedDB connection left open by `createEditorStore()`, a patched global) leaks into later files in the same shard. A package-local run (`bun test tests` inside the package) is a fresh process and will not reproduce that leak. Close what a test opens and restore what it patches.
 
-Run `bun --filter @open-pencil/core build` before unit tests. Files under `tests/` and under `packages/core/tests` resolve `@open-pencil/core` and its subpaths to `packages/core/src` through the root and Core tsconfig path mappings, but other package sources (`packages/dom-css/src`, `packages/mcp/src`, …) use their own tsconfig, where `@open-pencil/core/<subpath>` falls back to the package `exports` and therefore to `dist`. One process can hold both copies; only `packages/vue` maps Core to `src`. Aligning the other package tsconfigs is a packaging change (it affects `tsdown` declaration output), not a test change.
+Run `bun --filter @opencanvas/core build` before unit tests. Files under `tests/` and under `packages/core/tests` resolve `@opencanvas/core` and its subpaths to `packages/core/src` through the root and Core tsconfig path mappings, but other package sources (`packages/dom-css/src`, `packages/mcp/src`, …) use their own tsconfig, where `@opencanvas/core/<subpath>` falls back to the package `exports` and therefore to `dist`. One process can hold both copies; only `packages/vue` maps Core to `src`. Aligning the other package tsconfigs is a packaging change (it affects `tsdown` declaration output), not a test change.
 
 ## Test purpose
 
@@ -58,7 +58,7 @@ Prefer test-runner-owned fixtures, such as Playwright `test.extend`, over implic
 
 ## Browser and native boundaries
 
-Specs should read as fixture setup, user action, observation and assertion. Do not scatter `window.openPencil`, store/renderer traversal, internal module URLs or resource-timing module discovery through specs.
+Specs should read as fixture setup, user action, observation and assertion. Do not scatter `window.openCanvas`, store/renderer traversal, internal module URLs or resource-timing module discovery through specs.
 
 Keep unavoidable transport access in a small guarded adapter with named domain operations. Separate:
 
@@ -94,7 +94,7 @@ Visual changes require inspection and committed coverage. Update only a justifie
 
 These environment faults look exactly like a code regression, and each has cost real debugging time.
 
-Browser suites resolve `@open-pencil/*` through each package's built `dist`, which Vite then pre-bundles. Rebuilding a package does not invalidate that cache, so a Playwright run can execute code from before your change — including throwing on a field you just added. If a browser run contradicts the source you are reading, delete `node_modules/.vite` and run again before believing it.
+Browser suites resolve `@opencanvas/*` through each package's built `dist`, which Vite then pre-bundles. Rebuilding a package does not invalidate that cache, so a Playwright run can execute code from before your change — including throwing on a field you just added. If a browser run contradicts the source you are reading, delete `node_modules/.vite` and run again before believing it.
 
 Heavy tests, the ones that parse the large fixtures or a populated `gold-preview.fig` more than once, run only with `BUN_HEAVY_TESTS=true`. The unit test runner sets it and gives each heavy file its own Bun process, because one such graph takes gigabytes and a process keeps every graph a test module holds until it exits: a bare `bun test` over `packages/core/tests/io/formats/fig` with heavy tests enabled has reached 37 GB. A bare `bun test` and `test:unit:quick` therefore skip them; `bun run test:unit` runs them, and `bun run test:unit:heavy` or `bun tools/dev/unit-tests/src/run.ts <group> --heavy-only` runs the heavy files alone.
 
@@ -104,7 +104,7 @@ A unit group's quick files share one Bun process, and they run in directory-list
 
 A spec works with an app or helper module in the page through `pageModule(page, '/src/…')` (`tests/helpers/runner/browser/handle.ts`), a handle to the module from the list in `tests/helpers/runner/browser/modules.ts`, which the browser tests' build bundles with the editor, so the spec gets the editor's own instances. A module missing from that list fails by name; add it there.
 
-A browser spec never sleeps. It waits for the state it checks, with `expect.poll`, a locator assertion, or `waitForSettledScene` before a canvas screenshot; for the editor's own delays, debounces, and animations, the spec's page takes `useEditorSetup(url, { clock: true })` and the test moves past them with `page.clock.runFor`, or holds time still with `withHeldClock` to read a timeline at an exact moment. The editor's startup has its own budget (`APP_BOOT_TIMEOUT_MS` in `tests/e2e/fixtures.ts`) on top of the test's, because many workers starting pages at once slow it down. `@open-pencil/structure/browser-specs-use-fixtures` rejects `waitForTimeout`.
+A browser spec never sleeps. It waits for the state it checks, with `expect.poll`, a locator assertion, or `waitForSettledScene` before a canvas screenshot; for the editor's own delays, debounces, and animations, the spec's page takes `useEditorSetup(url, { clock: true })` and the test moves past them with `page.clock.runFor`, or holds time still with `withHeldClock` to read a timeline at an exact moment. The editor's startup has its own budget (`APP_BOOT_TIMEOUT_MS` in `tests/e2e/fixtures.ts`) on top of the test's, because many workers starting pages at once slow it down. `@opencanvas/structure/browser-specs-use-fixtures` rejects `waitForTimeout`.
 
 A few local results need a second look before they count:
 
@@ -116,14 +116,14 @@ A few local results need a second look before they count:
 
 The canonical `playwright.config.ts` owns the app and Figma projects and starts the app server for them. Story play functions run in `bun test` (`tests/app/storybook/plays.test.ts`), not in a browser.
 
-App tests build the editor once (`bun run build:e2e`: development mode, so the test hooks behind `import.meta.env.DEV` stay, and no service worker) and serve it with `vite preview`, which also starts the MCP companion and serves `tests/fixtures`. A bundled page loads in about a second, so spec files run in parallel on Playwright's default workers; tests inside a file run in order. Specs about the development server itself, its updates and restarts, are named `*.dev-server.spec.ts` and run in the `openpencil-dev-server` project against Vite's development server, on the app and MCP ports plus one. Reuse is off by default and always off in CI. Default ports are app `1420` and MCP `7600`; concurrent worktrees need distinct free pairs at least two apart:
+App tests build the editor once (`bun run build:e2e`: development mode, so the test hooks behind `import.meta.env.DEV` stay, and no service worker) and serve it with `vite preview`, which also starts the MCP companion and serves `tests/fixtures`. A bundled page loads in about a second, so spec files run in parallel on Playwright's default workers; tests inside a file run in order. Specs about the development server itself, its updates and restarts, are named `*.dev-server.spec.ts` and run in the `opencanvas-dev-server` project against Vite's development server, on the app and MCP ports plus one. Reuse is off by default and always off in CI. Default ports are app `1420` and MCP `7600`; concurrent worktrees need distinct free pairs at least two apart:
 
 ```sh
-OPENPENCIL_TEST_PORT=1482 OPENPENCIL_TEST_MCP_PORT=7682 \
-  bunx playwright test tests/e2e/properties/effects/panel.spec.ts --project=openpencil
+OPENCANVAS_TEST_PORT=1482 OPENCANVAS_TEST_MCP_PORT=7682 \
+  bunx playwright test tests/e2e/properties/effects/panel.spec.ts --project=opencanvas
 ```
 
-Use the configured base URL and same-origin paths, never hard-coded ports in specs or adapters. For intentional debugging against a verified matching server, set `OPENPENCIL_TEST_REUSE_SERVER=1`. HTTP readiness alone does not prove checkout identity, so do not reuse servers for baseline comparisons. Portless remains the preferred interactive preview workflow, separate from managed fixed-port tests.
+Use the configured base URL and same-origin paths, never hard-coded ports in specs or adapters. For intentional debugging against a verified matching server, set `OPENCANVAS_TEST_REUSE_SERVER=1`. HTTP readiness alone does not prove checkout identity, so do not reuse servers for baseline comparisons. Portless remains the preferred interactive preview workflow, separate from managed fixed-port tests.
 
 ## External-system acceptance
 

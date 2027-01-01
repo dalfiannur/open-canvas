@@ -1,4 +1,4 @@
-# open-pencil-native-rune
+# opencanvas-native-rune
 
 The editor window drawn with [Rune](https://github.com/dalfiannur/rune) (the `dalfiannur/rune`
 fork and its component kit, pinned by revision in `Cargo.toml`). It reads files with the document
@@ -235,7 +235,7 @@ A family that is not installed is asked of Google Fonts, one file for each weigh
 page uses, which sends Google the family's name. The page is shown in Inter and set again when the
 files arrive. They are kept in the user's cache folder
 (`~/.cache/io.github.dalfiannur.open-canvas-native/fonts` on Linux), so each is downloaded once.
-`OPENPENCIL_ONLINE_FONTS=off` stops the downloads and leaves the cache in use. A font that cannot
+`OPENCANVAS_ONLINE_FONTS=off` stops the downloads and leaves the cache in use. A font that cannot
 be had is named on standard error.
 
 ## Saving
@@ -312,7 +312,7 @@ env -u DISPLAY -u WAYLAND_DISPLAY cargo run -- design.fig --snap canvas.png --sc
 
 `--script events.json` sends pointer, wheel, and key events before the picture is taken, such as
 `[{"t": 0.1, "type": "key", "name": "0", "cmd": true}]` for a view at 100%, which can be set beside
-`bun open-pencil export` of the page's layer.
+`bun opencanvas export` of the page's layer.
 
 ```sh
 cargo clippy --all-targets

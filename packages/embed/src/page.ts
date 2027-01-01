@@ -1,6 +1,6 @@
 import { withQuery } from 'ufo'
 
-import { toError } from '@open-pencil/std/errors'
+import { toError } from '@opencanvas/std/errors'
 
 import {
   createEmbedPort,
@@ -33,8 +33,8 @@ export type ConnectOptions = {
 
 type PagePort = EmbedPort<PageMethods, FrameMethods, FrameEvents, Record<never, never>>
 
-/** The page's handle on a connected OpenPencil frame. */
-export type OpenPencilEditor = {
+/** The page's handle on a connected Open Canvas frame. */
+export type OpenCanvasEditor = {
   /** Opens `file` in the frame; with `save`, the frame saves it through the page's `save`. */
   open: (file: File, options?: { save?: boolean }) => Promise<object>
   /** The open document as a `.fig` file, which the frame counts as saved, as a download. */
@@ -45,8 +45,8 @@ export type OpenPencilEditor = {
   close: () => void
 }
 
-/** A frame as `connectOpenPencil` needs it: its window and its address. */
-export type OpenPencilFrameElement = {
+/** A frame as `connectOpenCanvas` needs it: its window and its address. */
+export type OpenCanvasFrameElement = {
   readonly contentWindow: EmbedPeer | null
   readonly src: string
 }
@@ -55,7 +55,7 @@ function connectTo(
   frameWindow: EmbedPeer,
   origin: string,
   { save, signal, listener = window }: ConnectOptions
-): Promise<OpenPencilEditor> {
+): Promise<OpenCanvasEditor> {
   const port: PagePort = createEmbedPort({
     listener,
     peer: frameWindow,
@@ -66,7 +66,7 @@ function connectTo(
     told: {},
     handlers: { save }
   })
-  const editor: OpenPencilEditor = {
+  const editor: OpenCanvasEditor = {
     open: (file, options = {}) => port.request('open', { file, save: options.save ?? false }),
     export: async () => (await port.request('export')).file,
     on: port.on,
@@ -106,13 +106,13 @@ function connectTo(
 }
 
 /**
- * Connects to an OpenPencil frame the page already has, whose `src` names this page's origin as
+ * Connects to an Open Canvas frame the page already has, whose `src` names this page's origin as
  * `embedder`; resolves once the frame answers, whether it loaded before or after.
  */
-export function connectOpenPencil(
-  frame: OpenPencilFrameElement,
+export function connectOpenCanvas(
+  frame: OpenCanvasFrameElement,
   options: ConnectOptions = {}
-): Promise<OpenPencilEditor> {
+): Promise<OpenCanvasEditor> {
   const { contentWindow } = frame
   if (!contentWindow) return Promise.reject(new Error('The frame is not in a document'))
   return connectTo(contentWindow, new URL(frame.src).origin, options)
@@ -126,19 +126,19 @@ function elementOf(target: string | Element): Element {
 }
 
 /**
- * Replaces `target`, an element or a selector, with an OpenPencil frame at `url` that names this
+ * Replaces `target`, an element or a selector, with an Open Canvas frame at `url` that names this
  * page as its `embedder`, and resolves once the frame answers.
  */
-export async function embedOpenPencil(
+export async function embedOpenCanvas(
   target: string | Element,
   url: string | URL,
   options: ConnectOptions = {}
-): Promise<OpenPencilEditor & { iframe: HTMLIFrameElement }> {
+): Promise<OpenCanvasEditor & { iframe: HTMLIFrameElement }> {
   const element = elementOf(target)
   const address = withQuery(String(url), { embedder: location.origin })
   const iframe = document.createElement('iframe')
   if (element.id) iframe.id = element.id
-  iframe.title = 'OpenPencil'
+  iframe.title = 'Open Canvas'
   element.replaceWith(iframe)
   const { contentWindow } = iframe
   if (!contentWindow) throw new Error('The frame is not in a document')

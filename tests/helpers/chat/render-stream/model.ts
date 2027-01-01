@@ -1,7 +1,7 @@
 import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4, mockValues } from 'ai/test'
 
-import type { RenderPlacementInput } from '@open-pencil/core/design-jsx'
+import type { RenderPlacementInput } from '@opencanvas/core/design-jsx'
 
 import type { PreviewTool } from '@/app/ai/preview/input'
 

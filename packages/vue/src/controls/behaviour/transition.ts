@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { defaultTransition, type Behaviour } from '@open-pencil/scene-graph/behaviours'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { defaultTransition, type Behaviour } from '@opencanvas/scene-graph/behaviours'
 
 import {
   bindMotion,

@@ -40,7 +40,7 @@ test.each(['valid', 'beta', 'nightly', 'legacy', 'source', 'version', 'digest'])
       await writeFile(
         join(root, 'package.json'),
         JSON.stringify({
-          name: 'open-pencil',
+          name: 'opencanvas',
           version: scenario === 'version' ? '0.14.0' : version
         })
       )
@@ -57,7 +57,7 @@ test.each(['valid', 'beta', 'nightly', 'legacy', 'source', 'version', 'digest'])
       }
       const context = {
         identity,
-        repository: 'open-pencil/open-pencil',
+        repository: 'dalfiannur/open-canvas',
         version,
         paths: desktopReleasePaths(root)
       }

@@ -1,8 +1,8 @@
 import { expect, spyOn, test } from 'bun:test'
 
-import * as figModule from '@open-pencil/core/io/formats/fig'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import * as figModule from '@opencanvas/core/io/formats/fig'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { FileChangedOnDiskError } from '@/app/document/io/source/modified'
 import { createHomeTab, openFileInNewTab } from '@/app/tabs'

@@ -7,7 +7,6 @@ export type SettingsSection =
   | 'fonts'
   | 'storage'
   | 'notifications'
-  | 'cloud'
   | 'ai'
   | 'tools'
   | 'skills'

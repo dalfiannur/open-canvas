@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { DEFAULT_MOTION_TIMELINE } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import { createEditor } from '@opencanvas/core'
+import { DEFAULT_MOTION_TIMELINE } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 /** The clock preview reads, moved by hand, in seconds. */
 let now = 100

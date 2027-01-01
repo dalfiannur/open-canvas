@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode, VariableCollection } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode, VariableCollection } from '@opencanvas/scene-graph'
 
 import type { LibraryThumbnailRenderer } from './thumbnails'
 

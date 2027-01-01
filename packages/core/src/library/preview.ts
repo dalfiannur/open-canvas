@@ -1,9 +1,9 @@
 import { compact, uniq } from 'es-toolkit/array'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { resolveComponentPropertyValue } from '@open-pencil/scene-graph/components'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { getNodeExplicitVariableModeId } from '@open-pencil/scene-graph/variables'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { resolveComponentPropertyValue } from '@opencanvas/scene-graph/components'
+import { cloneNodeProps } from '@opencanvas/scene-graph/copy'
+import { getNodeExplicitVariableModeId } from '@opencanvas/scene-graph/variables'
 
 import { reapplyInstanceComponentProperties } from '#core/editor/components/properties'
 import { getPageBackgrounds, pageSourceWithBackgrounds } from '#core/figma-api/page-backgrounds'

@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test'
 
 export async function imagePreviewState(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const renderer = store?.canvasRenderers.find((value) => value.tracksSceneSettlement)
     if (!renderer || !store) throw new Error('Scene renderer unavailable')
     return {

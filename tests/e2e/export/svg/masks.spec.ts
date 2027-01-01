@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { createSVGNodes, renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { svgDataURL } from '@open-pencil/scene-graph/images'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
+import { createSVGNodes, renderNodesToSVG } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { svgDataURL } from '@opencanvas/scene-graph/images'
 
 import { expect, test } from '#tests/e2e/fixtures'
 

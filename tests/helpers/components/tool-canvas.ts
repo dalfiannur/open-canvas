@@ -1,7 +1,7 @@
 import { defineComponent, h, ref, type Component } from 'vue'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { useTextEdit } from '@open-pencil/vue/canvas/text-edit'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { useTextEdit } from '@opencanvas/vue/canvas/text-edit'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

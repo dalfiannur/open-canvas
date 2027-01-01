@@ -16,7 +16,7 @@ export interface WebSearchResult {
   text: string
 }
 
-/** Where searches go: the person's own key, or the Cloud plan that pays for the model. */
+/** Where searches go, such as Exa with the person's own key. */
 export interface WebSearchProvider {
   search(request: { query: string; numResults: number }): Promise<{ results: WebSearchResult[] }>
 }
@@ -66,8 +66,7 @@ export const webSearch = defineTool({
     if (!provider) {
       return {
         error:
-          'Web search is not set up. Ask the user to add an Exa key in Settings › Integrations, ' +
-          'or to use an OpenPencil Cloud model whose plan includes search.'
+          'Web search is not set up. Ask the user to add an Exa key in Settings › Integrations.'
       }
     }
     try {

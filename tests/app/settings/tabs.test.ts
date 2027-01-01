@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import { defineComponent, h, provide } from 'vue'
 import { createMemoryHistory, createRouter, routerKey } from 'vue-router'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { settingsDialogOpen, settingsDialogSection } from '@/app/settings/dialog'
 import SettingsDialog from '@/components/settings/SettingsDialog.vue'
@@ -65,7 +65,7 @@ test('settings tabs associate panels and support vertical keyboard navigation', 
     ['editor', 'fonts'],
     ['fonts', 'storage'],
     ['storage', 'notifications'],
-    ['cloud', 'ai']
+    ['notifications', 'ai']
   ] as const) {
     pressKey(testId(`settings-section-${from}`), 'ArrowDown')
     await settleFully(panel)

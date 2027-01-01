@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { libraryIdentityForComponent } from '@open-pencil/core/library'
-import { SceneGraph, type LibraryAssetSource } from '@open-pencil/scene-graph'
+import { libraryIdentityForComponent } from '@opencanvas/core/library'
+import { SceneGraph, type LibraryAssetSource } from '@opencanvas/scene-graph'
 
 const source = (assetKey: string): LibraryAssetSource => ({
   identity: { libraryId: 'design-system', assetKey, revisionId: 'first' },

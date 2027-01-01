@@ -68,12 +68,12 @@ type TabArgs = { selected: boolean; disabled: boolean }
 /**
  * A tab on its own, chosen and not, as Open Canvas's own UI kit draws it: tabs of its own that draw
  * no box hold it, and it is a `Tabs.Tab`, a trigger with a chosen look of its own
- * (`parameters.openpencil`).
+ * (`parameters.opencanvas`).
  */
 export const Tab = meta.type<{ args: TabArgs }>().story({
   args: { selected: true, disabled: false },
   parameters: {
-    openpencil: {
+    opencanvas: {
       set: 'Tab',
       variants: { selected: 'Selected' },
       states: true,
@@ -104,11 +104,11 @@ export const Tab = meta.type<{ args: TabArgs }>().story({
 
 /**
  * Tabs with their panels, as Open Canvas's own UI kit draws them, each trigger an instance of the
- * Tab set, chosen as its tabs choose it (`parameters.openpencil`).
+ * Tab set, chosen as its tabs choose it (`parameters.opencanvas`).
  */
 export const Tabs = meta.story({
   parameters: {
-    openpencil: {
+    opencanvas: {
       set: 'Tabs',
       reka: 'Tabs',
       behaviour: {},

@@ -3,8 +3,8 @@ import { templateRef } from '@vueuse/core'
 import { MenubarContent, MenubarMenu, MenubarPortal, MenubarTrigger } from 'reka-ui'
 import { useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import { vTestId } from '@open-pencil/vue/testing'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { vTestId } from '@opencanvas/vue/testing'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { openSettingsDialog } from '@/app/settings/dialog'
@@ -14,7 +14,6 @@ import { appMenuShortcutLabel } from '@/app/shell/menu/shortcut'
 import { animationsEnabled } from '@/app/shell/motion'
 import { resolvedAppTheme } from '@/app/shell/theme'
 import BrandMark from '@/components/brand/BrandMark.vue'
-import { CloudDocumentStatusHost, CloudReportButton } from '@/components/cloud/integration'
 import AppMenuItems from '@/components/shell/AppMenuItems.vue'
 import { useChosenMenuAction } from '@/components/shell/useChosenMenuAction'
 import IconButton from '@/components/ui/button/IconButton.vue'
@@ -73,8 +72,6 @@ const { choose: chooseMenuAction, run: runChosenAction } = useChosenMenuAction()
         @dblclick="startRename"
         >{{ store.state.documentName }}</span
       >
-      <CloudDocumentStatusHost />
-      <CloudReportButton />
       <IconButton
         :label="settings.title"
         data-test-id="app-settings-trigger"

@@ -19,7 +19,6 @@ updates:
   - package-ecosystem: docker
     directories:
       - /.devcontainer
-      - /packages/cloud/deploy
       - /tools/ci/images/*
     schedule:
       interval: weekly

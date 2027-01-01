@@ -1,7 +1,7 @@
 import {
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @opencanvas/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   toJsonSchema as toJSONSchema,
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
+  // eslint-disable-next-line @opencanvas/structure/no-mixed-case-acronym-identifiers -- Upstream export spelling.
   type toStandardJsonSchema as toStandardJSONSchema
 } from '@valibot/to-json-schema'
 /**
@@ -13,7 +13,7 @@ import {
 import { omit } from 'es-toolkit/object'
 import * as v from 'valibot'
 
-import type { DocumentKind, SceneNode } from '@open-pencil/scene-graph'
+import type { DocumentKind, SceneNode } from '@opencanvas/scene-graph'
 import {
   MAX_FONT_SIZE,
   MAX_LAYOUT_ANGLE,
@@ -21,9 +21,9 @@ import {
   MAX_LAYOUT_FACTOR,
   MAX_LAYOUT_LENGTH,
   MAX_LAYOUT_SPACING
-} from '@open-pencil/scene-graph/layout'
-import { errorMessage } from '@open-pencil/std/errors'
-import { MINUTE_MS } from '@open-pencil/std/timing'
+} from '@opencanvas/scene-graph/layout'
+import { errorMessage } from '@opencanvas/std/errors'
+import { MINUTE_MS } from '@opencanvas/std/timing'
 
 import type { FigmaAPI, FigmaNodeProxy } from '#core/figma-api'
 import type { FigmaFontNameInput } from '#core/figma-api/fonts/names'

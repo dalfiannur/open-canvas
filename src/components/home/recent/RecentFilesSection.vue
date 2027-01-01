@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useDateFormat } from '@/app/i18n/date'
 import { forgetRecentDocument, recentDocumentKind, type RecentDocument } from '@/app/recent-files'

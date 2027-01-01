@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { SHAPE_ADDRESS } from '@open-pencil/scene-graph/motion'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import { createResizeSnapshot } from '@open-pencil/scene-graph/resize'
+import { createEditor } from '@opencanvas/core'
+import type { SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { hasInstanceOverride } from '@opencanvas/scene-graph/instances'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { SHAPE_ADDRESS } from '@opencanvas/scene-graph/motion'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
+import { createResizeSnapshot } from '@opencanvas/scene-graph/resize'
 
 import {
   applyResize,

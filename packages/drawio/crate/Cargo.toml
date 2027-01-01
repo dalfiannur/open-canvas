@@ -1,5 +1,5 @@
 [package]
-name = "open-pencil-drawio"
+name = "opencanvas-drawio"
 version = "0.0.0"
 description = "Reads and writes draw.io files: .drawio and .dio, and the diagrams draw.io PNG and SVG exports embed."
 edition.workspace = true

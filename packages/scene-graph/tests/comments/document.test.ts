@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type CommentThread } from '@open-pencil/scene-graph'
+import { SceneGraph, type CommentThread } from '@opencanvas/scene-graph'
 import {
   commentAnchor,
   commentPosition,
   readComments,
   writeComments
-} from '@open-pencil/scene-graph/comments'
+} from '@opencanvas/scene-graph/comments'
 
 function thread(id: string, patch: Partial<CommentThread> = {}): CommentThread {
   return {

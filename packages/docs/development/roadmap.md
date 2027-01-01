@@ -1,27 +1,25 @@
 ---
 title: Roadmap
-description: OpenPencil product roadmap and Figma compatibility tracking.
+description: Open Canvas product roadmap and Figma compatibility tracking.
 ---
 
 # Roadmap
 
-OpenPencil is moving toward production-grade Figma compatibility while keeping design documents programmable, local-first, and fast on large files.
+Open Canvas is moving toward production-grade Figma compatibility while keeping design documents programmable, local-first, and fast on large files.
 
 It is also the first building block of a larger open-source platform for building products with agents, from the first design through code and deployment to the data that decides what to change next. [What I’ve been building this year](https://dannote.net/writing/what-ive-been-building-this-year/) explains how the pieces fit together.
 
 ::: info
-OpenPencil moves fast, so parts of this page may be out of date. The [changelog](https://github.com/open-pencil/open-pencil/blob/master/CHANGELOG.md) and [releases](https://github.com/open-pencil/open-pencil/releases) show what has shipped.
+Open Canvas moves fast, so parts of this page may be out of date. The [changelog](https://github.com/dalfiannur/open-canvas/blob/master/CHANGELOG.md) and [releases](https://github.com/dalfiannur/open-canvas/releases) show what has shipped.
 :::
 
 ## Current focus
 
 - Improve `.fig` import/export fidelity against real Figma files and Figma's own rendering.
-- Make OpenPencil Cloud dependable for teams: sync, rooms, sharing, version history, billing, and self-hosted operation that recover from interrupted writes, expired credentials, and provider failures.
 - Keep large design systems responsive in the browser and desktop app.
-- Take presentations further: templates and themes, and presenting live in a Cloud room.
-- Add design services to OpenPencil Cloud, paid from a plan's credits: image and SVG generation first, then design references and other context for agents.
+- Take presentations further: templates and themes, and presenting live in a room.
 - Treat the scene graph as a programmable design document: every important read, write, export, diff, and validation operation should be reachable through UI, CLI, MCP, and SDK surfaces.
-- Keep local files and local-first workflows first-class beside OpenPencil Cloud and self-hosted servers.
+- Keep local files and local-first workflows first-class.
 
 ## Recently delivered
 
@@ -32,15 +30,14 @@ v0.18.0-beta.1 (December 2026) shipped:
 - Specs: Markdown documents on the canvas.
 - Sketch files, with symbols, shared styles, colour variables, and Smart Layout, and pasting from Sketch in the macOS app.
 - Display P3 documents, drawn, blended, and exported in their color profile.
-- Libraries on OpenPencil Cloud and from the community gallery, starting with shadcn/ui, with styles and variables usable on their own.
-- ChatGPT, Claude, Grok, and coding agents connected to Cloud over OAuth and MCP, also without an account, and shared documents embedded in other sites.
+- Library styles and variables usable on their own.
 - Shader effects, mesh gradient fills, popover, select, and dialog behaviours, easing and timing variables, checklists, a canvas minimap, and a Korean interface.
 
-v0.17.0 (November 2026) shipped OpenPencil Cloud with a self-hosted server, boards saved as `.jam`, web pages opened from a URL as layers, Agent Skills and subagents, variable formulas, variable fonts with Material Symbols and SF Symbols, Figma's glass, progressive blur, noise, and texture effects, image adjustments, the Scale tool, and a much faster canvas with auto layout on Taffy and PDF export through Skia.
+v0.17.0 (November 2026) shipped boards saved as `.jam`, web pages opened from a URL as layers, Agent Skills and subagents, variable formulas, variable fonts with Material Symbols and SF Symbols, Figma's glass, progressive blur, noise, and texture effects, image adjustments, the Scale tool, and a much faster canvas with auto layout on Taffy and PDF export through Skia.
 
 v0.16.0 (October 2026) shipped comments, shared rooms with voice calls, slots, component properties and behaviours with a live preview, shader fills, the Lint tab, variable modes on layers, the pencil tool, W3C design tokens, and Vue and React code in the Code tab.
 
-See the [changelog](https://github.com/open-pencil/open-pencil/blob/master/CHANGELOG.md) for everything in each release.
+See the [changelog](https://github.com/dalfiannur/open-canvas/blob/master/CHANGELOG.md) for everything in each release.
 
 ## Near-term work
 
@@ -49,18 +46,18 @@ See the [changelog](https://github.com/open-pencil/open-pencil/blob/master/CHANG
 Decks, presenting with a presenter's window, slide transitions and animations, Figma Slides files, and PDF, PowerPoint, and HTML export shipped in v0.18.0 ([Slides](/user-guide/slides)). Still to come:
 
 - Templates and themes.
-- Live presenting in a Cloud room with a follow mode for the audience.
+- Live presenting in a room with a follow mode for the audience.
 
 ### Website import
 
 - Bring pages opened from a URL closer to the browser: text that wraps around floats, scaled elements, and the layout differences still measured against real sites.
 - Open a page at several window sizes at once, Desktop, Tablet, and Mobile, as frames side by side ([#107](https://github.com/open-pencil/open-pencil/issues/107)).
-- Open more sites in the browser app, which today opens only sites that allow it; the desktop app and `openpencil import` open any address.
+- Open more sites in the browser app, which today opens only sites that allow it; the desktop app and `opencanvas import` open any address.
 
 ### Figma fidelity
 
 - Preserve and round-trip more Figma metadata safely.
-- Add visual regression coverage for full multi-page `.fig` documents. `bun tools/generate/visual-oracles/src/cli.ts export-fixtures` exports current smoke fixture pages to `/tmp` for manual comparison without committing large images; `tests/fixtures/figma-oracles/visual-comparison-report.json` records the current Figma-vs-OpenPencil oracle diff findings.
+- Add visual regression coverage for full multi-page `.fig` documents. `bun tools/generate/visual-oracles/src/cli.ts export-fixtures` exports current smoke fixture pages to `/tmp` for manual comparison without committing large images; `tests/fixtures/figma-oracles/visual-comparison-report.json` records the current Figma-vs-Open Canvas oracle diff findings.
 - Close high-impact renderer gaps: remaining mask edge cases, blend isolation, and pattern fills.
 - Improve boolean operation editing/export now that imported Figma `BOOLEAN_OPERATION` nodes remain boolean operations.
 
@@ -79,19 +76,10 @@ Decks, presenting with a presenter's window, slide transitions and animations, F
 - Broaden right-to-left, CJK, and mixed-script visual fixtures beyond Arabic.
 - Build a portable-font strategy for reproducible documents across machines, including curated redistributable fonts, embedded or linked document fonts, and licensing metadata ([#502](https://github.com/open-pencil/open-pencil/issues/502), [#503](https://github.com/open-pencil/open-pencil/issues/503)).
 
-### Cloud and self-hosting
-
-- Enterprise identity through standard OIDC/SSO, service accounts, and documented webhooks for workspace, document, membership, comment, and version events.
-- Workspace organization with projects, folders, templates, and search, while preserving stable document identity.
-- Retention controls, audit logs, and data-residency options for Cloud and self-hosted servers.
-- Guided self-hosted upgrades, backups, and health monitoring.
-- Let documents move between device-only, OpenPencil Cloud, self-hosted, and user-owned storage without losing identity or history.
-- Keep bring-your-own-key AI available beside OpenPencil services' credits, for Cloud and self-hosted users alike.
-
 ### Agent workflows
 
 - Work with agents the way you would with a designer: collect references, draft alternatives side by side, compare them, and keep refining the one you choose.
-- Polish the official `SKILL.md` guidance for OpenPencil so agents use the full inspect → act → render/measure → compare → iterate loop instead of relying on one-shot prompting.
+- Polish the official `SKILL.md` guidance for Open Canvas so agents use the full inspect → act → render/measure → compare → iterate loop instead of relying on one-shot prompting.
 - Publish tested AI workflow recipes for common tasks: create from prompt, edit a selected design, compare against a screenshot or Figma reference, fix visual regressions, extract tokens, and batch-migrate files.
 - Make structured node-tree diffs a first-class, Git-friendly review artifact for UI, CLI, MCP, SDK, and CI edits instead of relying only on screenshot comparisons.
 - Expand design lint findings with expected/actual evidence and safe autofixes; measure rule precision before enabling lint rules as blocking gates.
@@ -114,10 +102,10 @@ Decks, presenting with a presenter's window, slide transitions and animations, F
 
 ### Mobile
 
-- A companion app for iOS and Android: open Cloud and local documents, view and present them, follow a room live, reply to comments and mentions, and get the notifications the desktop app sends, such as an agent waiting for permission.
+- A companion app for iOS and Android: open local documents, view and present them, follow a room live, reply to comments and mentions, and get the notifications the desktop app sends, such as an agent waiting for permission.
 - Mirror the desktop selection or a frame on a phone, as a device preview while designing for mobile.
 - Design on phones and tablets: the editor on Android (in progress, [#1593](https://github.com/open-pencil/open-pencil/pull/1593)) and iPadOS, with touch and pencil input, panels laid out for small screens, and saving through the system's document picker.
-- Share the editor, document model, and Cloud client with the desktop and web apps through Tauri's mobile targets rather than building a separate native editor.
+- Share the editor and document model with the desktop app through Tauri's mobile targets rather than building a separate native editor.
 
 ### SDK and editor extensions
 
@@ -135,25 +123,25 @@ Decks, presenting with a presenter's window, slide transitions and animations, F
 
 ## Non-goals
 
-- Mandatory accounts or a cloud-only document model. OpenPencil Cloud, self-hosted backends, and user-owned remote storage must remain optional alongside local files.
-- A hosted service that requires OpenPencil to proxy users' AI provider keys: bring-your-own-key AI stays available, with OpenPencil services' credits as an option rather than the only path.
+- Accounts, or a cloud-only document model. User-owned remote storage must remain optional alongside local files.
+- A service that proxies people's AI provider keys: requests go straight from the app to the provider.
 - Read-only automation surfaces that cannot modify documents.
 - Feature work that sacrifices `.fig` import/export fidelity for convenience.
 
-This section tracks OpenPencil's current compatibility with Figma Design features. It is based on Figma's public Help Center feature areas and the current OpenPencil scene graph, Kiwi import/export, CanvasKit renderer, UI panels, CLI, and MCP tools.
+This section tracks Open Canvas's current compatibility with Figma Design features. It is based on Figma's public Help Center feature areas and the current Open Canvas scene graph, Kiwi import/export, CanvasKit renderer, UI panels, CLI, and MCP tools.
 
 Legend:
 
 - **✅ Supported** — implemented for common files and expected to work directly.
 - **◐ Partial** — implemented for important cases, but missing parity, UI, or edge-case behavior.
-- **↩ Round-trip only** — imported/preserved/exported for `.fig` fidelity, but not rendered or editable as a first-class OpenPencil feature.
+- **↩ Round-trip only** — imported/preserved/exported for `.fig` fidelity, but not rendered or editable as a first-class Open Canvas feature.
 - **— Not supported** — not currently modeled or intentionally out of scope.
 
 Support tiers used for prioritization:
 
 1. **Visual fidelity** — fields that change pixels in normal design exports. These get real Figma oracle fixtures, renderer tests, and visual metrics first.
-2. **Round-trip fidelity** — fields that should survive read → write → Figma import but do not need OpenPencil UI/rendering yet. These need raw-preservation and invalidation tests.
-3. **Product/runtime systems** — prototypes, Figma-hosted libraries, Dev Mode, CMS/AI, and media timelines. These stay schema-only or raw-preserved until OpenPencil has matching product concepts.
+2. **Round-trip fidelity** — fields that should survive read → write → Figma import but do not need Open Canvas UI/rendering yet. These need raw-preservation and invalidation tests.
+3. **Product/runtime systems** — prototypes, Figma-hosted libraries, Dev Mode, CMS/AI, and media timelines. These stay schema-only or raw-preserved until Open Canvas has matching product concepts.
 4. **Unsafe/internal metadata** — fields that can corrupt Figma import or overwrite user edits when stale. These are filtered or preserved only with fixture evidence.
 
 ## Official Figma feature areas
@@ -176,7 +164,7 @@ Figma's design documentation groups features into these areas:
 | Pages / canvases                                     |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Multi-page documents and per-page viewport are supported.                                                                                                                                                                                                                                                                                        |
 | Frames                                               |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Includes clipping and auto-layout container behavior.                                                                                                                                                                                                                                                                                            |
 | Groups                                               |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Grouping preserves visual positions.                                                                                                                                                                                                                                                                                                             |
-| Sections                                             |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Section rendering and title pills are OpenPencil-specific approximations.                                                                                                                                                                                                                                                                        |
+| Sections                                             |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Section rendering and title pills are Open Canvas-specific approximations.                                                                                                                                                                                                                                                                        |
 | Rectangles / rounded rectangles                      |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Per-corner radii and smoothed corners render for fills, strokes, clips, masks, and effects.                                                                                                                                                                                                                                                      |
 | Ellipses / arcs                                      |     ✅ |     ✅ |       ◐ |                ✅ |      ✅ | `arcData` renders/exports; no full inspector controls.                                                                                                                                                                                                                                                                                           |
 | Lines                                                |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Stroke caps, joins, dashes, alignment, and miter limits render and have inspector controls.                                                                                                                                                                                                                                                      |
@@ -192,12 +180,12 @@ Figma's design documentation groups features into these areas:
 | Shape-with-text / FigJam shapes                      |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Sticky notes, shapes, and sections on boards, saved in `.jam` files Figma reads.                                                                                                                                                                                                                                                                 |
 | Slices                                               |      ◐ |      — |       ◐ |                 ◐ |      ✅ | Slice-like export regions exist via tooling, not as true Figma slice nodes.                                                                                                                                                                                                                                                                      |
 | Slides decks                                         |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | `.deck` files open, edit, present, and save with their sections, notes, skipped slides, transitions, and builds.                                                                                                                                                                                                                                 |
-| Code / CMS / Buzz node families                      |      ↩ |      — |       — |                 ↩ |       — | Current Kiwi schema recognizes many newer Figma node families (`TABLE`, `CODE_COMPONENT`, `CMS_RICH_TEXT`, `REPEATER`, `WEBPAGE`, etc.), but OpenPencil only preserves/round-trips them where safe; they are not first-class scene nodes.                                                                                                        |
+| Code / CMS / Buzz node families                      |      ↩ |      — |       — |                 ↩ |       — | Current Kiwi schema recognizes many newer Figma node families (`TABLE`, `CODE_COMPONENT`, `CMS_RICH_TEXT`, `REPEATER`, `WEBPAGE`, etc.), but Open Canvas only preserves/round-trips them where safe; they are not first-class scene nodes.                                                                                                        |
 | Solid fills                                          |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Color variables supported for common fill cases.                                                                                                                                                                                                                                                                                                 |
 | Gradients                                            |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Linear/radial/angular/diamond support; Figma edge cases may differ.                                                                                                                                                                                                                                                                              |
 | Image fills                                          |     ✅ |     ✅ |       ◐ |                ✅ |      ✅ | Fill/fit/crop/tile support exists; imported crop/tile affine transforms are applied, but exact Figma parity is still partial. Adjustments (exposure, contrast, saturation, temperature, tint, highlights, shadows) round-trip, draw, and have sliders in the fill picker.                                                                        |
 | Pattern / noise / custom fills                       |     ✅ |      ◐ |       — |                ✅ |       — | Schema metadata imports/exports; Figma pattern fills with a referenced source node render as repeated source tiles with scale, spacing, alignment, and basic hex offsets. Noise/custom paints still render with a solid fallback pending real paint payload samples; Figma-authored noise/texture/glass effect payloads are captured separately. |
-| Video/GIF/media fills                                |      ↩ |      — |       — |                 ↩ |       — | Kiwi schema includes media paint/export enums, but OpenPencil has no video/GIF playback or media layer support.                                                                                                                                                                                                                                  |
+| Video/GIF/media fills                                |      ↩ |      — |       — |                 ↩ |       — | Kiwi schema includes media paint/export enums, but Open Canvas has no video/GIF playback or media layer support.                                                                                                                                                                                                                                  |
 | Layer/fill/effect blend modes                        |     ✅ |      ◐ |      ✅ |                ✅ |      ✅ | Appearance, fill, and effect controls are exposed; Canvas applies common modes, while Figma isolation edge cases remain partial.                                                                                                                                                                                                                 |
 | Opacity                                              |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Node opacity uses save layers in the renderer.                                                                                                                                                                                                                                                                                                   |
 | Strokes                                              |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Weight, alignment, dashes, and side weights are supported.                                                                                                                                                                                                                                                                                       |
@@ -230,22 +218,22 @@ Figma's design documentation groups features into these areas:
 | Variables bound to fills/strokes                     |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Common color bindings render and edit.                                                                                                                                                                                                                                                                                                           |
 | Variables bound to text/layout/visibility/effects    |      ◐ |      ◐ |       ◐ |                 ◐ |      ✅ | Text content and numeric layout bindings resolve on read; colour, numeric, text, and visibility bindings also re-resolve when a variable or mode changes, font family ones do not. Effect bindings are not modelled.                                                                                                                             |
 | Variables in prototypes / expressions / conditionals |      — |      — |       — |                 — |       — | Depends on prototype system, which is not implemented.                                                                                                                                                                                                                                                                                           |
-| Libraries / publish / update review                  |      ↩ |      — |       ◐ |                 ↩ |       — | Figma library metadata survives round-trip. OpenPencil supports its own component-library publishing, catalogs, revision previews, linked-instance updates, Cloud workspace libraries, and community libraries, not synchronization with Figma-hosted libraries.                                                                                 |
+| Libraries / publish / update review                  |      ↩ |      — |       ◐ |                 ↩ |       — | Figma library metadata survives round-trip. Open Canvas supports its own component-library publishing, catalogs, revision previews, and linked-instance updates, not synchronization with Figma-hosted libraries.                                                                                 |
 | Prototype flows / starting points                    |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
 | Prototype hotspots / triggers / actions              |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
 | Prototype overlays / scroll-to                       |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
 | Motion: keyframes, timelines, presets                |     ✅ |     ✅ |      ✅ |                ✅ |       ◐ | Keyframe tracks, timelines, and Figma's motion presets open, play when presenting, edit in the Motion tab, and save so they play in Figma. Scripts reach them through the plugin API.                                                                                                                                                            |
 | Smart animate / easing / spring / duration           |      — |      — |       — |                 — |       — | Easing and timing variables are kept, edited, and exported; a component behaviour's state transition plays them in preview and exported code. Prototype transitions and smart animate between frames are not modeled.                                                                                                                            |
-| Interactive components                               |      — |      — |       — |                 — |       — | Figma's component-level prototype connections are not supported; OpenPencil's own behaviours make components run as Reka UI controls in preview.                                                                                                                                                                                                 |
-| Dev Mode inspect / measurements / annotations        |      — |      ◐ |       ◐ |                 — |       ◐ | OpenPencil has CLI/MCP inspection and Option/Alt distance overlays, but not Figma Dev Mode annotations or its full UI.                                                                                                                                                                                                                           |
+| Interactive components                               |      — |      — |       — |                 — |       — | Figma's component-level prototype connections are not supported; Open Canvas's own behaviours make components run as Reka UI controls in preview.                                                                                                                                                                                                 |
+| Dev Mode inspect / measurements / annotations        |      — |      ◐ |       ◐ |                 — |       ◐ | Open Canvas has CLI/MCP inspection and Option/Alt distance overlays, but not Figma Dev Mode annotations or its full UI.                                                                                                                                                                                                                           |
 | Code Connect / dev resources / ready-for-dev         |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
-| Comments                                             |      — |     ✅ |      ✅ |                 — |       — | OpenPencil has its own comments pinned to layers, not Figma-compatible metadata.                                                                                                                                                                                                                                                                 |
-| Version history / branches                           |      — |      — |       ◐ |                 — |       — | OpenPencil Cloud keeps its own named versions and autosaves; branches are not modeled.                                                                                                                                                                                                                                                           |
-| Real-time collaboration                              |      — |     ✅ |      ✅ |                 — |       — | OpenPencil has its own P2P collaboration, not Figma-compatible metadata.                                                                                                                                                                                                                                                                         |
+| Comments                                             |      — |     ✅ |      ✅ |                 — |       — | Open Canvas has its own comments pinned to layers, not Figma-compatible metadata.                                                                                                                                                                                                                                                                 |
+| Version history / branches                           |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
+| Real-time collaboration                              |      — |     ✅ |      ✅ |                 — |       — | Open Canvas has its own P2P collaboration, not Figma-compatible metadata.                                                                                                                                                                                                                                                                         |
 
 ## Raw Kiwi metadata coverage
 
-OpenPencil deliberately preserves many Figma/Kiwi fields even when they are not rendered or editable. These live under `SceneNode.source.fig` and are applied late during `.fig` export. A schema coverage test compares the current `fig.kiwi` `NodeChange` fields against modeled codec fields, raw-preserved fields, and intentionally schema-only metadata buckets so drift stays visible.
+Open Canvas deliberately preserves many Figma/Kiwi fields even when they are not rendered or editable. These live under `SceneNode.source.fig` and are applied late during `.fig` export. A schema coverage test compares the current `fig.kiwi` `NodeChange` fields against modeled codec fields, raw-preserved fields, and intentionally schema-only metadata buckets so drift stays visible.
 
 | Field group                                                             | Import/export |   Render |  UI | Fidelity impact                                                                                                                                                                                                                                                                                                                                         |
 | ----------------------------------------------------------------------- | ------------: | -------: | --: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -258,10 +246,10 @@ OpenPencil deliberately preserves many Figma/Kiwi fields even when they are not 
 | `source.fig.derivedSymbolData`                                          |            ✅ | Indirect |   — | Critical for instance-derived geometry/layout/text.                                                                                                                                                                                                                                                                                                     |
 | `source.fig.derivedSymbolDataLayoutVersion`                             |            ✅ |        — |   — | Figma bookkeeping.                                                                                                                                                                                                                                                                                                                                      |
 | `source.fig.uniformScaleFactor`                                         |            ✅ | Indirect |   — | Important for scaled instances.                                                                                                                                                                                                                                                                                                                         |
-| Style IDs: fill/stroke/text/effect/grid                                 |             ↩ |        — |   — | Preserves style linkage for Figma, but OpenPencil has no style manager yet.                                                                                                                                                                                                                                                                             |
+| Style IDs: fill/stroke/text/effect/grid                                 |             ↩ |        — |   — | Preserves style linkage for Figma, but Open Canvas has no style manager yet.                                                                                                                                                                                                                                                                             |
 | Component property refs/defs/specs                                      |            ✅ | Indirect |   ◐ | Text, boolean, and instance-swap properties, their links, and exposed nested instances (`propsAreBubbled`) are authored in the panel.                                                                                                                                                                                                                   |
 | State-group metadata                                                    |             ↩ |        — |   — | Preserved only.                                                                                                                                                                                                                                                                                                                                         |
-| Version/sort/publish/library metadata                                   |             ↩ |        — |   ◐ | Figma metadata is preserved; OpenPencil's component-library publish/update workflow uses its own stable asset identities and revision review.                                                                                                                                                                                                                                                                                           |
+| Version/sort/publish/library metadata                                   |             ↩ |        — |   ◐ | Figma metadata is preserved; Open Canvas's component-library publish/update workflow uses its own stable asset identities and revision review.                                                                                                                                                                                                                                                                                           |
 | Variable and parameter consumption maps                                 |            ✅ |        ◐ |   ◐ | Filtered/preserved for safe round-trip; normalized bindings cover common cases.                                                                                                                                                                                                                                                                         |
 | Page fields: background, page type, guides                              |             ↩ |        ◐ |   ◐ | Background color, background paints, page type, and guides round-trip for imported pages. Normalized page/frame guides render as overlays and support undoable editing.                                                                                                                                                                                                         |
 | Text internals: `textData`, layout versions, font version, derived data |            ✅ |       ✅ |   — | Important for text fidelity; most internals are not editable. Imported derived text data, leading trim, decoration style, underline decoration paint/offset/thickness/skip-ink, semantic font metadata, and raw OpenType feature toggles are preserved for round-trip when safe; decoration style/thickness/color and leading trim now render through CanvasKit, and raster export bounds account for decoration overflow. |

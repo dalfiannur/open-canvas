@@ -1,16 +1,16 @@
 import { round } from 'es-toolkit/math'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { localTransformFromWorld } from '@open-pencil/scene-graph/coordinate'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { localTransformFromWorld } from '@opencanvas/scene-graph/coordinate'
 import {
   parseCSSTransformOrigin,
   parseCSSTransforms,
   type CSSTransformStyle
-} from '@open-pencil/scene-graph/css'
-import { MAX_SKEW } from '@open-pencil/scene-graph/layout'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { MIN_RESCALE, rescaleNodeTree } from '@open-pencil/scene-graph/scaling'
+} from '@opencanvas/scene-graph/css'
+import { MAX_SKEW } from '@opencanvas/scene-graph/layout'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { MIN_RESCALE, rescaleNodeTree } from '@opencanvas/scene-graph/scaling'
 
 import type { DesignStyleDeclaration } from '../types'
 import { pickStyle } from './css-values'

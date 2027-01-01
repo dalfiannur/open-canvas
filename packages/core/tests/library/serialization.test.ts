@@ -7,12 +7,12 @@ import {
   deserializeLibraryRevision,
   encodeStoredLibraryRevision,
   storedLibraryRevisionSchema
-} from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   getInstanceOverride,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances/overrides'
 
 describe('stored library revisions', () => {
   test('keep values shaped like the tags they are stored with', async () => {

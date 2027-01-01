@@ -1,6 +1,6 @@
 //! Adding, setting, and removing shadows and blurs in the properties panel.
 
-use open_pencil_native_model::paint::{Effect, Rgba, Shadow};
+use opencanvas_native_model::paint::{Effect, Rgba, Shadow};
 
 use super::*;
 

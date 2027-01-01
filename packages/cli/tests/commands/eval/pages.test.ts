@@ -55,7 +55,7 @@ describe('eval CLI --page-id on a file', () => {
 
   test('saves the pages the script never loaded, and the Cover page as the thumbnail', async () => {
     const { path, pageIds } = await writeFourPageFig()
-    const output = join(await mkdtemp(join(tmpdir(), 'open-pencil-eval-pages-out-')), 'out.fig')
+    const output = join(await mkdtemp(join(tmpdir(), 'opencanvas-eval-pages-out-')), 'out.fig')
 
     const { exitCode } = await runCLI([
       'eval',

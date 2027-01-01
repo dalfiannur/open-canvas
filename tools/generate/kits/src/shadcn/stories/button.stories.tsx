@@ -13,7 +13,7 @@ export default {
 /** A button in each variant and size, which shows hover, focus, and disabled as its State. */
 export const Variants = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       variants: { variant: 'Variant', size: 'Size' },
       states: STATES,
       behaviour: { states: 'State' },

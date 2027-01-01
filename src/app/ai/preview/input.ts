@@ -6,13 +6,9 @@ import type {
   NewSpecPreview,
   RenderPlacementInput,
   SpecMarkdownPreview
-} from '@open-pencil/core/design-jsx'
-import { streamingSpecMarkdown } from '@open-pencil/core/specs'
-import {
-  createStreamingJSXParser,
-  SPEC_ELEMENT,
-  type JSXPreviewNode
-} from '@open-pencil/design-jsx'
+} from '@opencanvas/core/design-jsx'
+import { streamingSpecMarkdown } from '@opencanvas/core/specs'
+import { createStreamingJSXParser, SPEC_ELEMENT, type JSXPreviewNode } from '@opencanvas/design-jsx'
 
 /** The tools whose streamed input the canvas previews before they run. */
 export const PREVIEW_TOOLS = ['render', 'create_spec', 'set_spec'] as const

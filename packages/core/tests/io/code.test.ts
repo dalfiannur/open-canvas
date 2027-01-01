@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { parseFragment, type DefaultTreeAdapterTypes } from 'parse5'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { layerCode } from '#core/io/code'
 

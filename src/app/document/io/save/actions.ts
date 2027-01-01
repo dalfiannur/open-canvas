@@ -1,5 +1,5 @@
-import { isAbortError } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { isAbortError } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { downloadBlob } from '@/app/document/io/browser'
 import { isFileWriteRefused } from '@/app/document/io/capability'
@@ -9,7 +9,6 @@ import { chooseBrowserFigSaveHandle, chooseTauriFigSavePath } from '@/app/docume
 import type { NamedDocumentState } from '@/app/document/io/state'
 import type { DocumentSourceAccess } from '@/app/document/io/types'
 import { createDocumentWriter } from '@/app/document/io/write'
-import type { StorageCoverDrawer } from '@/app/integrations/storage/types'
 import { rememberRecentFile } from '@/app/recent-files'
 import { IS_TAURI } from '@/constants'
 
@@ -23,8 +22,6 @@ type SaveActionsOptions = Omit<
   /** The `.fig`, encoded and compressed, streaming as its target writes it. */
   buildFigStream: () => Promise<ReadableStream<Uint8Array>>
   startWatchingFile: () => void
-  /** Draws the cover storage shows of the document as it is saved, with the provider's `draw`. */
-  buildCover?: (draw: StorageCoverDrawer) => Uint8Array | null
   onWriteSuccess?: (version: number) => void | Promise<void>
   onDownloadSuccess?: (version: number) => void | Promise<void>
   /** After Save As writes the document to a new file, which it now saves to. */
@@ -50,7 +47,6 @@ export function createSaveActions({
   setSavedVersion,
   setLastWriteTime,
   startWatchingFile,
-  buildCover,
   onWriteSuccess,
   onDownloadSuccess,
   onSavedToNewFile
@@ -64,7 +60,6 @@ export function createSaveActions({
     getDownloadName,
     setSavedVersion,
     setLastWriteTime,
-    buildCover,
     onFileReplaced: startWatchingFile,
     onWriteSuccess
   })

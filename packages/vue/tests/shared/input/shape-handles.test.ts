@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
+import { createEditor, type Editor } from '@opencanvas/core'
 
 import { resolveShapeHandleHover } from '#vue/shared/input/shape-handles'
 

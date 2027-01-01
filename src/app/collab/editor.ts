@@ -1,4 +1,4 @@
-import type { RoomEditor } from '@open-pencil/collab'
+import type { RoomEditor } from '@opencanvas/collab'
 
 import type { EditorStore } from '@/app/editor/active-store'
 
@@ -14,7 +14,6 @@ export function collabEditor(store: EditorStore): RoomEditor {
     refreshVariables: (scope) => store.refreshVariables(scope),
     refreshDocumentSettings: () => store.refreshDocumentSettings(),
     isPagePending: (pageId) => store.isPagePending(pageId),
-    adoptChanges: (apply) => store.adoptChanges(apply),
     get currentPageId() {
       return store.state.currentPageId
     },

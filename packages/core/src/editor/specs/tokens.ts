@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { readSpecBlock } from '@opencanvas/scene-graph/specs'
 
 import type { EditorContext } from '#core/editor/types'
 import { designFrontmatterImport, specDesignFrontmatter } from '#core/io/formats/design-md/live'

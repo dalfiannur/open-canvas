@@ -14,10 +14,10 @@ export {
   splitSegmentAt
 } from './bezier'
 
-import type { CanvasKit, Path } from '@open-pencil/canvaskit'
-import type { VectorNetwork, VectorRegion, WindingRule } from '@open-pencil/scene-graph'
-import { GeometryCommand, readGeometryBlob } from '@open-pencil/scene-graph/geometry'
-import { addOpenSegmentsToPath, addRegionToPath } from '@open-pencil/scene-graph/paths'
+import type { CanvasKit, Path } from '@opencanvas/canvaskit'
+import type { VectorNetwork, VectorRegion, WindingRule } from '@opencanvas/scene-graph'
+import { GeometryCommand, readGeometryBlob } from '@opencanvas/scene-graph/geometry'
+import { addOpenSegmentsToPath, addRegionToPath } from '@opencanvas/scene-graph/paths'
 export { bendClickHandles, type BendClick, type BendClickHandle } from './bend-click'
 export { vectorNetworkToCenterlinePath, fitCircleArc, isClosedThinCrescent } from './centerline'
 export { regenerateFillGeometry } from './fill-geometry'

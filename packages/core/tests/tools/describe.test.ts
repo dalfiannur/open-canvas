@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { getTool, setupToolTest, type ToolResult } from '#core-tests/helpers/tools'
 
-import type { ColorProfile, Fill, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { ColorProfile, Fill, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 const NAVY: Color = { r: 2 / 255, g: 26 / 255, b: 59 / 255, a: 1 }
 
 const HIDDEN_STROKE: Stroke = {

@@ -7,8 +7,8 @@ import type {
   AnalyzeClustersResult,
   AnalyzeColorsResult,
   AnalyzeSpacingResult
-} from '@open-pencil/core/tools'
-import type { Effect } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/tools'
+import type { Effect } from '@opencanvas/scene-graph'
 
 const RED = { r: 1, g: 0, b: 0, a: 1 }
 const BLUE = { r: 0, g: 0, b: 1, a: 1 }

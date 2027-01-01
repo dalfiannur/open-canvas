@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { defineComponent, h } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { LayerTreeRoot } from '@open-pencil/vue/primitives/LayerTree'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { LayerTreeRoot } from '@opencanvas/vue/primitives/LayerTree'
 
 import { createEditorStore } from '@/app/editor/session/create'
 import LayerTreeStickyRow from '@/components/LayerTree/LayerTreeStickyRow.vue'

@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /**
  * The home tab's location picker in a narrow window, in place of the sidebar, as the title of the
@@ -16,7 +16,6 @@ export default {
     content: 'w-64 max-w-[calc(100vw-2rem)]',
     itemLabel: 'min-w-0 flex-1 truncate',
     count: 'shrink-0 text-2xs text-muted tabular-nums',
-    check: 'size-3.5 shrink-0 text-surface',
-    attention: 'size-3.5 shrink-0 text-warning'
+    check: 'size-3.5 shrink-0 text-surface'
   }
 } as const

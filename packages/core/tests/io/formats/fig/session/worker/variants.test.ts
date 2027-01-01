@@ -8,8 +8,8 @@ import {
   switchToDisabled
 } from '#core-tests/helpers/fig/library-variants'
 
-import { createEditor } from '@open-pencil/core'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { parseFigFileViaWorker } from '#core/io/formats/fig/read'
 import {

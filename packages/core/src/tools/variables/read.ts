@@ -1,14 +1,14 @@
 import * as v from 'valibot'
 
-import { timingToCSS } from '@open-pencil/dom-css/export'
+import { timingToCSS } from '@opencanvas/dom-css/export'
 import {
   isHiddenFromPublishing,
   VARIABLE_TYPES,
   type SceneGraph,
   type Variable
-} from '@open-pencil/scene-graph'
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { easingText, formatVariableFormula, isEasing } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { easingText, formatVariableFormula, isEasing } from '@opencanvas/scene-graph/variables'
 
 import { graphOf } from '#core/figma-api/graph'
 import { defineTool } from '#core/tools/schema'

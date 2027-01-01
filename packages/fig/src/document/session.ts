@@ -1,6 +1,6 @@
 import { uniq } from 'es-toolkit'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import type { MaterializedComponentOccurrence } from '../instance-overrides/source-children'
 import { parentIdOf } from '../instance-overrides/source-index'

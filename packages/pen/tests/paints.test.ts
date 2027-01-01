@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { PenNode } from '@open-pencil/pen'
-import { gradientPoint } from '@open-pencil/scene-graph/gradient'
-import { meshOfPaint } from '@open-pencil/scene-graph/mesh'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { PenNode } from '@opencanvas/pen'
+import { gradientPoint } from '@opencanvas/scene-graph/gradient'
+import { meshOfPaint } from '@opencanvas/scene-graph/mesh'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { parseDocument } from './helpers/document'
 

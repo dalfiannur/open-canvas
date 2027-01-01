@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import type { HistoryChange } from '@open-pencil/scene-graph/undo'
-import { createValueHistory, setValue } from '@open-pencil/test-support/undo'
+import type { HistoryChange } from '@opencanvas/scene-graph/undo'
+import { createValueHistory, setValue } from '@opencanvas/test-support/undo'
 
 test('history says why it changed', () => {
   const changes: HistoryChange[] = []

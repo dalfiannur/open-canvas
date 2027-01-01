@@ -1,8 +1,8 @@
 import { computed } from 'vue'
 
-import type { LayoutAxis } from '@open-pencil/vue/controls/layout'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import type { LayoutAxis } from '@opencanvas/vue/controls/layout'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useLayoutControlsContext } from '@opencanvas/vue/primitives/LayoutControls'
 
 /** An entry of a size field's menu and what choosing it does. */
 interface SizeMenuItem {

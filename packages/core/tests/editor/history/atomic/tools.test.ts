@@ -2,13 +2,13 @@ import { describe, expect, test } from 'bun:test'
 
 import { node, setup, withOtherPage } from '#core-tests/helpers/atomic-tool'
 
-import { createEditor, executeAtomicTool } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { OpenPencilAPI } from '@open-pencil/core/openpencil-api'
-import { ALL_TOOLS, type ToolDef } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { HEAVY_TEST_TIMEOUT_MS } from '@open-pencil/test-support/heavy'
+import { createEditor, executeAtomicTool } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { OpenCanvasAPI } from '@opencanvas/core/opencanvas-api'
+import { ALL_TOOLS, type ToolDef } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { HEAVY_TEST_TIMEOUT_MS } from '@opencanvas/test-support/heavy'
 
 describe('atomic agent tools', () => {
   test('component edits and undo propagate through the editor synchronizer', async () => {
@@ -53,7 +53,7 @@ describe('atomic agent tools', () => {
     const variable = figma.variables.createVariable('Brand', collection, 'COLOR')
     variable.setValueForMode(collection.defaultModeId, { r: 1, g: 0, b: 0, a: 1 })
     tool('set_fill').execute(figma, { id: rectangle.id, color: '#ff0000' })
-    new OpenPencilAPI(figma).bindVariable(rectangle.id, 'fills/0/color', variable)
+    new OpenCanvasAPI(figma).bindVariable(rectangle.id, 'fills/0/color', variable)
     const page = figma.createPage()
     figma.currentPage = page
     executeAtomicTool(editor, figma, tool('set_variable'), {

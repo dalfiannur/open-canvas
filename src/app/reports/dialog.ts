@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import type { Build, ReportReceipt } from '@open-pencil/feedback/contract'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import type { Build, ReportReceipt } from '@opencanvas/feedback/contract'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { diagnostics, type DiagnosticEvent } from '@/app/diagnostics'
 import { useActiveEditorStoreRef, type EditorStore } from '@/app/editor/active-store'

@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { AnalyzeOverlapsResult } from '@open-pencil/core/tools'
+import type { AnalyzeOverlapsResult } from '@opencanvas/core/tools'
 
 import { pageOptions } from '#cli/app/target'
 import { bold, fmtList, fmtSummary, kv } from '#cli/format'

@@ -2,7 +2,7 @@ import { describe, expect, jest, test } from 'bun:test'
 
 import { nextTick, reactive, ref } from 'vue'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@opencanvas/std/async'
 
 import { createAutosave } from '@/app/document/autosave/create'
 
@@ -10,7 +10,7 @@ function setup(
   saveCurrentDocument: (version: number) => Promise<void>,
   report: { onFailed?: (error: unknown) => void } = {}
 ) {
-  const state = reactive({ autosaveEnabled: true, roomKeepsEdits: false })
+  const state = reactive({ autosaveEnabled: true })
   const version = ref(0)
   let savedVersion = 0
   let writable = true
@@ -140,51 +140,6 @@ describe('document autosave', () => {
       }
       // A minute after the first unsaved edit, the 31st, made two seconds earlier, is saved.
       expect(versions).toEqual([1, 31])
-      autosave.disposeAutosave()
-    } finally {
-      jest.useRealTimers()
-    }
-  })
-
-  test('saves a checkpoint a minute after the last edit while the room keeps the edits', async () => {
-    jest.useFakeTimers()
-    try {
-      const versions: number[] = []
-      const { state, version, autosave } = setup(async (saved) => {
-        versions.push(saved)
-      })
-      state.roomKeepsEdits = true
-      version.value = 1
-      await nextTick()
-      jest.advanceTimersByTime(59_000)
-      await Promise.resolve()
-      expect(versions).toEqual([])
-      jest.advanceTimersByTime(1_000)
-      await Promise.resolve()
-      expect(versions).toEqual([1])
-      autosave.disposeAutosave()
-    } finally {
-      jest.useRealTimers()
-    }
-  })
-
-  test('saves at once when the room stops keeping the edits', async () => {
-    jest.useFakeTimers()
-    try {
-      const versions: number[] = []
-      const { state, version, autosave } = setup(async (saved) => {
-        versions.push(saved)
-      })
-      state.roomKeepsEdits = true
-      version.value = 1
-      await nextTick()
-      jest.advanceTimersByTime(5_000)
-      await Promise.resolve()
-      expect(versions).toEqual([])
-      state.roomKeepsEdits = false
-      await nextTick()
-      await Promise.resolve()
-      expect(versions).toEqual([1])
       autosave.disposeAutosave()
     } finally {
       jest.useRealTimers()

@@ -20,11 +20,11 @@ describe('coding agent setup prompt', () => {
 
   test('asks to install the MCP server only where the app cannot run its own', () => {
     expect(codingAgentSetupPrompt('codex', true)).not.toMatch(
-      /openpencil-mcp-http|@open-pencil\/mcp/
+      /opencanvas-mcp-http|@opencanvas\/mcp/
     )
     const manual = codingAgentSetupPrompt('codex', false)
-    expect(manual).toContain('npm i -g @open-pencil/mcp@')
-    expect(manual).toContain('which openpencil-mcp-http')
+    expect(manual).toContain('npm i -g @opencanvas/mcp@')
+    expect(manual).toContain('which opencanvas-mcp-http')
   })
 
   test('gives Antigravity CLI the installer for the platform', () => {

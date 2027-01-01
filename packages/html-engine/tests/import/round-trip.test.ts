@@ -5,10 +5,10 @@ import {
   htmlToDesignDocument,
   htmlToSceneGraph,
   tailwindHTMLToSceneGraph
-} from '@open-pencil/dom-css'
-import { sceneGraphToDesignDocument, serializeHTML } from '@open-pencil/dom-css/export'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
+} from '@opencanvas/dom-css'
+import { sceneGraphToDesignDocument, serializeHTML } from '@opencanvas/dom-css/export'
+import { designDocumentToSceneGraph } from '@opencanvas/dom-css/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
 import {
   DOM_CSS_COLORS,
   cssCardCSS,
@@ -21,7 +21,7 @@ import {
   tailwindNavClasses,
   expectFrame,
   firstLayer
-} from '@open-pencil/test-support/dom-css'
+} from '@opencanvas/test-support/dom-css'
 
 import { engineRuntime } from '../helpers/engine'
 
@@ -159,7 +159,7 @@ describe('round trips through the HTML engine', () => {
           <span>Open Canvas</span>
           <span class="${badgeClasses.join(' ')}">Beta</span>
         </nav>
-        <input class="${inputClasses.join(' ')}" value="https://openpencil.dev" />
+        <input class="${inputClasses.join(' ')}" value="https://example.com" />
       `),
       await compileTailwindCSS(classes)
     )

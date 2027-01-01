@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test'
 import { designDocumentToLayers, designDocumentToSceneGraph } from '#dom-css/import/scene-graph'
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '#dom-css/types'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 function element(
   tagName: string,

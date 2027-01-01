@@ -5,7 +5,7 @@ import type {
   DesignStyleDeclaration
 } from '#dom-css/types'
 
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 /** Where a standalone page's layers sit on the canvas: the stage that fits them all. */
 export interface StageBounds {

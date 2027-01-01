@@ -1,5 +1,5 @@
-import type { VariableScope, VariableType } from '@open-pencil/scene-graph'
-import type { MessagesOf } from '@open-pencil/vue/i18n'
+import type { VariableScope, VariableType } from '@opencanvas/scene-graph'
+import type { MessagesOf } from '@opencanvas/vue/i18n'
 
 /** The scopes Figma offers for each variable type; scopes also pick a token's Tailwind namespace. */
 export const SCOPES_BY_TYPE: Record<VariableType, readonly VariableScope[]> = {

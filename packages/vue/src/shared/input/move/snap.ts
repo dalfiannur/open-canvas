@@ -1,7 +1,7 @@
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { computeSelectionBounds } from '@open-pencil/scene-graph/snap'
+import type { Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds } from '@opencanvas/scene-graph/coordinate'
+import { computeSelectionBounds } from '@opencanvas/scene-graph/snap'
 
 import { explicitSnapTargets } from '#vue/shared/input/snap/explicit-targets'
 import {

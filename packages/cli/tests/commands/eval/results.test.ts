@@ -6,8 +6,8 @@ import { join } from 'node:path'
 import { requireBuiltWorkspacePackages } from '#cli-tests/helpers/paths'
 import { runCLI } from '#cli-tests/helpers/run'
 
-import { heavy } from '@open-pencil/test-support/heavy'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { heavy } from '@opencanvas/test-support/heavy'
+import { repoPath } from '@opencanvas/test-support/paths'
 requireBuiltWorkspacePackages()
 
 setDefaultTimeout(30_000)
@@ -45,7 +45,7 @@ heavy('eval CLI', () => {
         const child = figma.createRectangle();
         child.resize(5, 5);
         frame.appendChild(child);
-        openpencil.bindVariable(frame, 'paddingLeft', variable);
+        opencanvas.bindVariable(frame, 'paddingLeft', variable);
         variable.setValueForMode(collection.defaultModeId, 20);
         return { padding: frame.paddingLeft, width: frame.width, childX: child.x };
       `

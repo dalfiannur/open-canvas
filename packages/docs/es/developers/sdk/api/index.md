@@ -1,6 +1,6 @@
 ---
 title: Referencia de la API
-description: Componentes, composables y API avanzadas de @open-pencil/vue.
+description: Componentes, composables y API avanzadas de @opencanvas/vue.
 ---
 
 # Referencia de la API

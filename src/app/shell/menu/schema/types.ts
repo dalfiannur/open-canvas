@@ -1,6 +1,6 @@
 import type { HotkeyChord } from '@tanstack/hotkeys'
 
-import type { EditorCommandId } from '@open-pencil/vue/editor/commands'
+import type { EditorCommandId } from '@opencanvas/vue/editor/commands'
 
 export type AppMenuTarget = 'all' | 'browser' | 'native'
 
@@ -40,19 +40,12 @@ export type AppMenuHandler = 'editor' | 'shell'
 /**
  * A feature an item or a whole menu waits for: it shows only while the feature is available
  * (`./features`). `document`: the tab in front holds a document, not Home or a New tab;
- * `local-file`: that document is backed by a file on disk; `cloud-document`: it is kept by a
- * Cloud server;
+ * `local-file`: that document is backed by a file on disk;
  * `self-update`: the desktop app installs its own updates, not a package manager or store;
  * `minimap`: the document in front offers a minimap, as a deck, moved slide by slide, does not;
  * `rulers`: the document in front shows rulers, as a FigJam board does not.
  */
-export type AppMenuFeature =
-  | 'document'
-  | 'local-file'
-  | 'cloud-document'
-  | 'self-update'
-  | 'minimap'
-  | 'rulers'
+export type AppMenuFeature = 'document' | 'local-file' | 'self-update' | 'minimap' | 'rulers'
 
 export interface AppMenuActionItem {
   type?: 'item'

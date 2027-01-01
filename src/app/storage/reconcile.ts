@@ -1,4 +1,4 @@
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import type { StorageDocument } from '@/app/integrations/storage'
 import type { LocalCanvasMeta } from '@/app/storage/local-store'
@@ -11,7 +11,7 @@ export type StorageReconciliation = {
 
 /**
  * Merge a successful remote listing with pending local work without reviving tombstones, except
- * for a document restored on the server since this device deleted it.
+ * for a document put back in storage since this device deleted it.
  */
 export function reconcileStorageDocuments(
   local: LocalCanvasMeta[],
@@ -20,8 +20,8 @@ export function reconcileStorageDocuments(
   const localById = new Map(local.map((metadata) => [metadata.id, metadata]))
   const remoteById = new Map(remote.map((document) => [document.id, document]))
   const remoteIds = new Set(remoteById.keys())
-  // Restoring a deleted document, from Trash or by an administrator, marks it changed after this
-  // device deleted it; a listing fetched before the deletion went through still shows it older.
+  // A document put back is marked changed after this device deleted it; a listing fetched before
+  // the deletion went through still shows it older.
   const restored = (metadata: LocalCanvasMeta) => {
     const listed = remoteById.get(metadata.id)
     return (
@@ -53,8 +53,7 @@ export function reconcileStorageDocuments(
       id: metadata.id,
       name: metadata.name,
       updatedAt: metadata.updatedAt,
-      metadataAuthoritative: true,
-      revision: metadata.remoteRevision ?? null
+      metadataAuthoritative: true
     })
   }
 

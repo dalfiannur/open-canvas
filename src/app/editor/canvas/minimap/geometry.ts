@@ -1,8 +1,8 @@
 import { clamp } from 'es-toolkit'
 
-import type { ViewportTransform } from '@open-pencil/core/geometry'
-import { unionVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { ViewportTransform } from '@opencanvas/core/geometry'
+import { unionVisualBounds, type VisualBounds } from '@opencanvas/scene-graph/geometry'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 /** The most room the minimap takes, in CSS pixels; it shrinks to the page's shape inside it. */
 export const MINIMAP_MAX_WIDTH = 160

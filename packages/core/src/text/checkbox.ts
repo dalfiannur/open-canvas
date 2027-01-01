@@ -1,5 +1,5 @@
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { LIST_CHECKBOX_SIZE } from '@open-pencil/scene-graph/text'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { LIST_CHECKBOX_SIZE } from '@opencanvas/scene-graph/text'
 
 import { scaledOutline, type GlyphOutlineSource, type OutlineCommand } from './font/glyphs'
 

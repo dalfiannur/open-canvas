@@ -4,7 +4,7 @@ import {
   shaderPresetSchema,
   type ShaderComponent,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 /**
  * Edits of a shader preset's stack of effects. The effects at the top level draw first to last,

@@ -1,9 +1,9 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   cloneInstanceOverrideState,
   setInstanceOverride,
   type InstanceOverrideState
-} from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/instances/overrides'
 
 import { isNodeFontLoaded } from '#core/canvas/text'
 import { textAutoResizeChanges } from '#core/layout/text/auto-resize'

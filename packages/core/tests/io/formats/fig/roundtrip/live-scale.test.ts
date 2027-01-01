@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile, populateAllFigPages } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { liveScaledTexts, placedScaledTexts } from '@open-pencil/test-support/scaling'
+import { exportFigFile, parseFigFile, populateAllFigPages } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
+import { liveScaledTexts, placedScaledTexts } from '@opencanvas/test-support/scaling'
 
 test.each([
   [1.1, 1.1],

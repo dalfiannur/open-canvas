@@ -77,7 +77,7 @@
   "sharingUsageStatsDescription": "Quais recursos e formatos de arquivo são usados, sob um ID aleatório que não identifica ninguém. Desativado, a menos que você concorde.",
   "sharingDetails": "O que é enviado",
   "sharingUnofficialBuild": "Esta versão não envia nada. Apenas as versões oficiais do Open Canvas enviam pings ou estatísticas de uso.",
-  "sharingDisabledByEnvironment": "Desativado por OPENPENCIL_TELEMETRY ou DO_NOT_TRACK no seu ambiente.",
+  "sharingDisabledByEnvironment": "Desativado por OPENCANVAS_TELEMETRY ou DO_NOT_TRACK no seu ambiente.",
   "sharingQuestionTitle": "Quer ajudar a melhorar o Open Canvas?",
   "sharingQuestionDescription": "Compartilhe estatísticas de uso anônimas: aberturas do app, formatos de arquivo e recursos usados. Nunca seus designs, nomes de arquivo ou prompts. Elas nos mostram o que construir a seguir e que o Open Canvas é usado, o que ajuda a manter o projeto financiado.",
   "sharingQuestionDecline": "Não, obrigado",

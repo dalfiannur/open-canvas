@@ -1,12 +1,12 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { derivedSymbolDataOf, symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { derivedSymbolDataOf, symbolOverridesOf } from '@opencanvas/fig/instance-overrides'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { archiveChanges } from '#core/kiwi/fig/session/archive/changes'
 

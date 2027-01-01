@@ -1,13 +1,13 @@
 import * as v from 'valibot'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   LAYER_ANIMATION_STYLES,
   slideBuild,
   type LayerAnimation
-} from '@open-pencil/scene-graph/slides'
+} from '@opencanvas/scene-graph/slides'
 
 import { float32Decimal } from '../basics'
 import { claimNewGuid, getOrCreateNodeGuid, type SceneNodeToKiwiContext } from '../export/context'

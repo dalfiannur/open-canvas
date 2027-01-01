@@ -9,9 +9,9 @@ import {
   specBlockType,
   specTokenVariables,
   type SpecBlockType
-} from '@open-pencil/core/specs'
-import { isDesignSystemSpec, readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/specs'
+import { isDesignSystemSpec, readSpecBlock } from '@opencanvas/scene-graph/specs'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { showCodePanel } from '@/app/ai/chat/panel'
 import { useEditorStore } from '@/app/editor/active-store'

@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/vite-config",
+  "name": "@opencanvas/vite-config",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,7 +7,7 @@
     "./pwa": "./pwa.ts"
   },
   "dependencies": {
-    "@open-pencil/core": "workspace:*",
+    "@opencanvas/core": "workspace:*",
     "rollup-plugin-license": "^3.7.1",
     "spdx-satisfies": "^6.0.0",
     "unplugin-icons": "^24.0.0",

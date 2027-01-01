@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { editingWorldFixture } from '#core-tests/editor/text/helpers'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const openEditing = editingWorldFixture()
 

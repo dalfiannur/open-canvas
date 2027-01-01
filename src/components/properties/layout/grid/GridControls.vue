@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { panelNumber } from '@open-pencil/core/geometry'
-import type { GridTrackSizing } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { panelNumber } from '@opencanvas/core/geometry'
+import type { GridTrackSizing } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useLayoutControlsContext } from '@opencanvas/vue/primitives/LayoutControls'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import type { GridTrackProp } from '@/components/properties/layout/types'

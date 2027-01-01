@@ -1,6 +1,6 @@
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, registerComponentCatalog, isToolExposed } from '@open-pencil/core/tools'
-import type { JSONObject } from '@open-pencil/std/json'
+import type { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS, registerComponentCatalog, isToolExposed } from '@opencanvas/core/tools'
+import type { JSONObject } from '@opencanvas/std/json'
 
 import { agentReplyRun } from '@/app/ai/reply/run'
 import { runEditorTool, type ReplyCall } from '@/app/ai/tools/runner'

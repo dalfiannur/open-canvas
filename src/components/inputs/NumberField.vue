@@ -1,11 +1,11 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 
-import type { NumberExpressionError } from '@open-pencil/vue/controls/number-expression'
+import type { NumberExpressionError } from '@opencanvas/vue/controls/number-expression'
 import type {
   NumberFieldEditPolicy,
   NumberFieldSlotProps
-} from '@open-pencil/vue/primitives/NumberField'
+} from '@opencanvas/vue/primitives/NumberField'
 
 import type { ComponentUI } from '@/components/ui/types'
 import type { NumberFieldTheme } from '@/theme/input/number-field'
@@ -45,12 +45,12 @@ export interface NumberFieldSlots {
 import { tv } from 'tailwind-variants'
 import { computed, normalizeClass, useAttrs } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 import {
   NumberFieldRoot,
   NumberFieldInput,
   NumberFieldValue
-} from '@open-pencil/vue/primitives/NumberField'
+} from '@opencanvas/vue/primitives/NumberField'
 
 import theme from '@/theme/input/number-field'
 

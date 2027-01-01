@@ -7,8 +7,8 @@ import { bindPresetTrack, trackRecords } from '#fig/node-change/motion/write'
 import { easingToKiwi } from '#fig/node-change/variable/easing'
 import { isEqual } from 'es-toolkit/predicate'
 
-import type { VariableDataEntry } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { VariableDataEntry } from '@opencanvas/kiwi/fig/codec'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   motionPresetSettings,
   presetEasing,
@@ -21,9 +21,9 @@ import {
   type MotionPresetSetting,
   type MotionPresetSettingSpec,
   type StaggerPieceMotion
-} from '@open-pencil/scene-graph/motion'
-import type { GUID, Vector } from '@open-pencil/scene-graph/primitives'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/motion'
+import type { GUID, Vector } from '@opencanvas/scene-graph/primitives'
+import { appendAll } from '@opencanvas/std/arrays'
 
 const MICROSECONDS = 1_000_000
 

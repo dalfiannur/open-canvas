@@ -1,19 +1,19 @@
 import { beforeAll, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { createSticky } from '@open-pencil/scene-graph/generated'
-import { OPEN_PENCIL_PLUGIN_ID } from '@open-pencil/scene-graph/plugin-data'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
+import { createSticky } from '@opencanvas/scene-graph/generated'
+import { OPEN_CANVAS_PLUGIN_ID } from '@opencanvas/scene-graph/plugin-data'
 import {
   createShaderEffect,
   shaderOfEffect,
   withShaderPaints,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { collectAllNodes } from '@open-pencil/test-support/fig/traversal'
+} from '@opencanvas/scene-graph/shaders'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { collectAllNodes } from '@opencanvas/test-support/fig/traversal'
 
 setDefaultTimeout(60_000)
 
@@ -74,7 +74,7 @@ test('a .fig shows Figma a Shader effect as its frame over the layer, which keep
   })
   expect(frame.fillPaints?.map((paint) => paint.type)).toEqual(['IMAGE'])
   expect(frame.effects?.map((effect) => effect.type)).toEqual(['DROP_SHADOW'])
-  expect(frame.pluginData?.some((entry) => entry.pluginID === OPEN_PENCIL_PLUGIN_ID)).toBe(true)
+  expect(frame.pluginData?.some((entry) => entry.pluginID === OPEN_CANVAS_PLUGIN_ID)).toBe(true)
   // Just above the layer, and below the next one.
   const position = (record: typeof layer) => record.parentIndex?.position ?? ''
   expect(position(layer) < position(frame) && position(frame) < position(below)).toBe(true)

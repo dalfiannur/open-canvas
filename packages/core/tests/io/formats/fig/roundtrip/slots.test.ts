@@ -1,13 +1,13 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { slotPropertyId } from '@opencanvas/scene-graph/slots'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { releaseFigPopulationWorker } from '#core/kiwi/fig/population/client'
 

@@ -1,4 +1,4 @@
-import type { ComponentStyling } from '@open-pencil/dom-css/export'
+import type { ComponentStyling } from '@opencanvas/dom-css/export'
 
 /** What the Code panel shows: generated or edited code, or a selected spec's Markdown. */
 export type CodeSource = 'design-jsx' | 'html-css' | 'vue' | 'react' | 'markdown'

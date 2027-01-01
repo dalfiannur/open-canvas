@@ -2,7 +2,7 @@
 //! `packages/fig/src/instance-overrides/loops/references.ts`. A loop runs through named records
 //! only, since a read enters a record's subtree by choosing it, so only records that name others
 //! and the records they name are graphed: a named record leads to every record named inside it,
-//! and to every named record it holds. A document without a loop, as Figma and `OpenPencil` write
+//! and to every named record it holds. A document without a loop, as Figma and `Open Canvas` write
 //! them, has none.
 
 use crate::index::{GuidMap, GuidSet, Index, NO_GUID, Run};

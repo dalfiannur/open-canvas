@@ -1,7 +1,7 @@
 // Points Core at the CanvasKit binary and bundled fonts Vite serves;
 // importing the module is what sets them, before anything loads.
-import '@open-pencil/core/runtime-assets/install'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
+import '@opencanvas/core/runtime-assets/install'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
 
 /**
  * Starts loading CanvasKit as the app starts, so a document the app opens with does not wait for

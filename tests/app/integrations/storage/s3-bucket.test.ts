@@ -40,7 +40,7 @@ describe('an S3 bucket as storage', () => {
     const fig = await figWithThumbnail()
     bucket.addDocument('remote-1', fig, 'Remote design')
 
-    expect((await adapter.getDocument('remote-1')).bytes).toEqual(fig)
+    expect(await adapter.getDocument('remote-1')).toEqual(fig)
     expect(bucket.count('GET', documentFigKey('remote-1'), false)).toBe(1)
   })
 

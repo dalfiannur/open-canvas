@@ -3,12 +3,12 @@ import type {
   ExportColorProfile,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   isValidExportScale,
   MAX_EXPORT_SCALE,
   MIN_EXPORT_SCALE
-} from '@open-pencil/scene-graph/export-scale'
+} from '@opencanvas/scene-graph/export-scale'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { flushPendingLayout } from '#core/figma-api/pending-layout'

@@ -1,4 +1,4 @@
-import { Instance } from '@open-pencil/design-jsx'
+import { Instance } from '@opencanvas/design-jsx'
 
 import { panelTabs } from '../chrome'
 import { layoutChapter, type Chapter, type ChapterContext } from './chapter'
@@ -18,7 +18,7 @@ export function createCodeChapter(context: ChapterContext, player: Player): Prom
     tip: {
       step: 6,
       title: 'Open the Code tab',
-      body: 'Select the player and switch the panel from Design to Code, then choose a framework and a styling. Agents get the same code from the export_code tool, and the CLI from openpencil export -f vue or -f react.',
+      body: 'Select the player and switch the panel from Design to Code, then choose a framework and a styling. Agents get the same code from the export_code tool, and the CLI from opencanvas export -f vue or -f react.',
       where: panelTabs(context.theme, 'Code')
     }
   })

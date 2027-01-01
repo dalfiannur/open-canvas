@@ -1,13 +1,13 @@
 import { compact } from 'es-toolkit/array'
 import { round as roundTo } from 'es-toolkit/math'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { nodeCornerRadii } from '@open-pencil/scene-graph/corners'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { nodeCornerRadii } from '@opencanvas/scene-graph/corners'
 import {
   GeometryCommand,
   polygonVertices,
   readGeometryBlob
-} from '@open-pencil/scene-graph/geometry'
+} from '@opencanvas/scene-graph/geometry'
 import {
   arcOutline,
   outlineSVGPath,
@@ -16,10 +16,10 @@ import {
   traceSmoothRect,
   type ArcSweep,
   type SmoothCornerSink
-} from '@open-pencil/scene-graph/paths'
-import { polygonOutline } from '@open-pencil/scene-graph/polygon'
-import { shapeWithTextGeometry } from '@open-pencil/scene-graph/shape-with-text'
-import { vectorNetworkToSVGPaths } from '@open-pencil/scene-graph/vector-network'
+} from '@opencanvas/scene-graph/paths'
+import { polygonOutline } from '@opencanvas/scene-graph/polygon'
+import { shapeWithTextGeometry } from '@opencanvas/scene-graph/shape-with-text'
+import { vectorNetworkToSVGPaths } from '@opencanvas/scene-graph/vector-network'
 
 /** `n` to `decimals` places, the hundredth unless a caller needs finer. */
 export function round(n: number, decimals = 2): number {

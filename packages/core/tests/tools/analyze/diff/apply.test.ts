@@ -3,11 +3,11 @@ import { describe, expect, test } from 'bun:test'
 import { findByName, PROPERTY_CASES } from '#core-tests/helpers/property-cases'
 import { pick } from 'es-toolkit'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function tool(name: string) {
   return expectDefined(

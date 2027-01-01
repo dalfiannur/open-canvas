@@ -6,7 +6,7 @@ import type { ToolSet, UIMessage } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 import { ref } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { currentRun } from '@/app/ai/reply/run'
 import { createToolLoopTransport } from '@/app/ai/transports/tool-loop'

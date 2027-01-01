@@ -7,9 +7,9 @@ import type { Client } from '@modelcontextprotocol/client'
 import type { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import * as v from 'valibot'
 
-import { JSX_REFERENCE } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { JSX_REFERENCE } from '@opencanvas/design-jsx'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import type { PathConsentRequest } from '#mcp/consent'
 import { startServer, type ServerHandle } from '#mcp/server'
@@ -20,7 +20,7 @@ import { createStdioClient, waitUntil } from '../helpers/stdio'
 const AUTH_TOKEN = 'test-stdio-token'
 const NO_DOCUMENT_AUTH_TOKEN = 'test-stdio-no-document-token'
 const isUnix = process.platform !== 'win32'
-const SOCKET_DIR = join(tmpdir(), `openpencil-test-stdio-${process.pid}`)
+const SOCKET_DIR = join(tmpdir(), `opencanvas-test-stdio-${process.pid}`)
 const SOCKET_PATH = isUnix ? join(SOCKET_DIR, 'mcp.sock') : null
 
 function textContent(content: unknown): string {
@@ -408,7 +408,7 @@ describe('MCP stdio readiness without an open document', () => {
 
 describe('MCP stdio session the server gave up', () => {
   const IDLE_MS = 150
-  const dir = join(tmpdir(), `openpencil-test-stdio-idle-${process.pid}`)
+  const dir = join(tmpdir(), `opencanvas-test-stdio-idle-${process.pid}`)
 
   test('opens another session and answers the request', async () => {
     let handle: ServerHandle | undefined
@@ -456,7 +456,7 @@ describe('MCP stdio session the server gave up', () => {
 // A sandbox may let the bridge read the discovery file but refuse the socket it names, while the
 // server's TCP port stays reachable. The first request has to go through over TCP.
 describe.skipIf(!isUnix)('MCP stdio bridge when the app socket is out of reach', () => {
-  const dir = join(tmpdir(), `openpencil-test-stdio-tcp-${process.pid}`)
+  const dir = join(tmpdir(), `opencanvas-test-stdio-tcp-${process.pid}`)
   const isRoot = process.getuid?.() === 0
 
   /** A socket path that cannot be connected to, and the error a connection gets. */
@@ -490,7 +490,7 @@ describe.skipIf(!isUnix)('MCP stdio bridge when the app socket is out of reach',
       let browser: MockBrowser | undefined
       let stdio: Awaited<ReturnType<typeof createStdioClient>> | undefined
       const discoveryPath = expectDefined(
-        process.env.OPENPENCIL_MCP_DISCOVERY_PATH,
+        process.env.OPENCANVAS_MCP_DISCOVERY_PATH,
         'discovery path from the test preload'
       )
       try {

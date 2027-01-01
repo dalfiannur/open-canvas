@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import {
   resetStorageProviderRegistryForTests,
@@ -18,7 +18,7 @@ import { closeTab, createTab, getTabsSnapshot } from '@/app/tabs'
 import { settle } from '#tests/helpers/async'
 
 const BUCKET = { providerId: 's3-compatible' }
-const CLOUD = { providerId: 'cloud', profileId: 'server', containerId: 'workspace' }
+const SERVER = { providerId: 'server', profileId: 'team' }
 const POSTER = { id: 'poster', name: 'Poster', updatedAt: '2026-10-01T00:00:00.000Z' }
 
 /**
@@ -33,7 +33,7 @@ function deletionProviders(): StorageProviderRegistry {
   })
   const adapter = asDouble<StorageAdapter>({ deleteDocument: () => gate })
   return new StorageProviderRegistry(
-    [BUCKET.providerId, CLOUD.providerId].map((id) => ({
+    [BUCKET.providerId, SERVER.providerId].map((id) => ({
       id,
       label: id,
       description: '',
@@ -101,9 +101,9 @@ describe('deleting a stored document', () => {
   })
 
   test('remembers where a document without a local copy lives, so its deletion reaches it', async () => {
-    await deleteStoredDocument(POSTER, CLOUD)
+    await deleteStoredDocument(POSTER, SERVER)
 
-    expect(await store.getMeta(POSTER.id)).toMatchObject({ ...CLOUD, tombstoned: true })
+    expect(await store.getMeta(POSTER.id)).toMatchObject({ ...SERVER, tombstoned: true })
     expect(await getOutbox().list()).toMatchObject([{ canvasId: POSTER.id, type: 'deleteCanvas' }])
   })
   test('refuses a copy of the same ID that lives in another location', async () => {
@@ -115,7 +115,7 @@ describe('deleting a stored document', () => {
       syncStatus: 'synced'
     })
 
-    await expect(deleteStoredDocument(POSTER, CLOUD)).rejects.toThrow('another location')
+    await expect(deleteStoredDocument(POSTER, SERVER)).rejects.toThrow('another location')
     expect(await store.getMeta(POSTER.id)).toMatchObject({ ...BUCKET, tombstoned: false })
     expect(await getOutbox().list()).toEqual([])
   })

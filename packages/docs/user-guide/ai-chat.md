@@ -14,8 +14,7 @@ The first time, guided setup asks what you'd like the AI to help with and what y
 
 - a [coding agent](./coding-agents) you have, such as Claude Code or Codex, in the desktop app;
 - an account with an AI provider, such as OpenRouter, Anthropic, OpenAI, or Google, or your ChatGPT plan;
-- a model running on your computer or your company's server;
-- your [OpenPencil Cloud](/cloud/ai) account.
+- a model running on your computer or your company's server.
 
 [Models and Providers](./models-and-providers) lists what each one needs. To run setup again, open **Settings → Models → Run guided setup**.
 
@@ -90,7 +89,7 @@ The review shows as a card, and each finding links to its layer. **Fix these** s
 
 A skill is a set of instructions for a kind of work, such as your team's brand rules, in the [Agent Skills](https://agentskills.io/specification) format: a folder with a `SKILL.md` and any files it refers to. The AI reads a skill when a request needs it. To use one yourself, type **/** and pick it.
 
-OpenPencil comes with a **design-to-code** skill, which the AI reads when you ask it to turn a design into frontend code. Add your own in **Settings → Skills**:
+Open Canvas comes with a **design-to-code** skill, which the AI reads when you ask it to turn a design into frontend code. Add your own in **Settings → Skills**:
 
 - **Upload** a ZIP of a skill's folder, or a single `SKILL.md`.
 - In the desktop app, skills in `.agents/skills` and `.claude/skills` folders next to the open file are found too. They stay off until you choose **Trust folder**, since a skill gives the AI instructions.
@@ -116,14 +115,14 @@ The **Local MCP** tab sets the tools for [coding agents and other MCP clients](.
 
 ::: v-pre
 
-**Settings → Prompts** holds what OpenPencil tells the AI:
+**Settings → Prompts** holds what Open Canvas tells the AI:
 
-- **Design agent**: your instructions for the chat, added after OpenPencil's. **Replace OpenPencil's** uses yours instead; without OpenPencil's, the AI may use its tools poorly.
+- **Design agent**: your instructions for the chat, added after Open Canvas's. **Replace Open Canvas's** uses yours instead; without Open Canvas's, the AI may use its tools poorly.
 - **Review**, **Chat titles**, and **Compaction summaries**: the prompts for those tasks. They're [Knap](https://knap.md) templates, where `{{ focus }}` puts in a value. The editor marks mistakes and previews the result.
 
 :::
 
-**Reset to default** brings OpenPencil's back.
+**Reset to default** brings Open Canvas's back.
 
 ## Connect Other Tools {#external-mcp-connections}
 
@@ -133,4 +132,4 @@ With an API model, the chat asks before each call to another server's tools: che
 
 ## Get Notified
 
-When the AI asks for permission and you don't answer within a few seconds, OpenPencil sends a notification, so you can work in another app meanwhile. **Settings → Notifications** can also notify you when a reply finishes. In the browser, click **Allow notifications** there first.
+When the AI asks for permission and you don't answer within a few seconds, Open Canvas sends a notification, so you can work in another app meanwhile. **Settings → Notifications** can also notify you when a reply finishes. In the browser, click **Allow notifications** there first.

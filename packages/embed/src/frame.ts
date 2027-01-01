@@ -4,7 +4,7 @@ import { createEmbedPort, type EmbedHandlers, type EmbedListener, type EmbedPeer
 import { frameEvents, frameMethods, pageMethods, type FrameMethods } from './protocol'
 
 /**
- * The origin of the page an OpenPencil frame answers, from the frame's own address: its last
+ * The origin of the page an Open Canvas frame answers, from the frame's own address: its last
  * `embedder` parameter, as the browser writes origins, or null when it names none or names more
  * than an `http:` or `https:` origin. Credentials, a path, a query, or a fragment after the origin
  * are refused rather than dropped, so a typo cannot widen who the frame answers.

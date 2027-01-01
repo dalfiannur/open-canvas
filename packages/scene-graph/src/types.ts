@@ -371,7 +371,7 @@ export interface TextureEffectParams {
 /**
  * A Shader effect draws the layer through a shader that changes what it is given, such as a blur
  * or a ripple: `image` is the frame it last drew, which the layer's shader entry of that image
- * names with its preset (`OPEN_PENCIL_PLUGIN_DATA.shader`), as a shader fill's image does.
+ * names with its preset (`OPEN_CANVAS_PLUGIN_DATA.shader`), as a shader fill's image does.
  */
 export interface ShaderEffectParams {
   image: string
@@ -1082,7 +1082,7 @@ export interface SceneNode {
   animation: LayerAnimation | null
   /**
    * The layer's keyframe tracks by the address of what each animates, such as `opacity`,
-   * `motion/translationX` or `fills/0/color` (`@open-pencil/scene-graph/motion`).
+   * `motion/translationX` or `fills/0/color` (`@opencanvas/scene-graph/motion`).
    */
   keyframeTracks: Record<string, KeyframeTrack>
   /** How the frame's timeline plays when it set its own; null plays the defaults. */

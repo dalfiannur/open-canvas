@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test
 
 import type { EditorView } from '@codemirror/view'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import type { EditorStore } from '@/app/editor/session'
 import { setDesignIssuesOnCanvas } from '@/app/settings/preferences/apply'

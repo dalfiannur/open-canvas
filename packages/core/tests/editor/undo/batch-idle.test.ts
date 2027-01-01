@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'bun:test'
 
-import { createValueHistory, setValue } from '@open-pencil/test-support/undo'
+import { createValueHistory, setValue } from '@opencanvas/test-support/undo'
 
 describe('UndoManager idle-timer batching', () => {
   test('rapid pushes inside a batch produce a single undo entry', () => {

@@ -3,9 +3,9 @@ import { join } from 'node:path'
 
 import { corePackagePath } from '#core-tests/helpers/paths'
 
-import { fontManager } from '@open-pencil/core/text'
-import { maxOf } from '@open-pencil/std/arrays'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { fontManager } from '@opencanvas/core/text'
+import { maxOf } from '@opencanvas/std/arrays'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import {
   getGlyphOutlineMetricsSync,

@@ -6,8 +6,8 @@ import type {
   Fill,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
+} from '@opencanvas/scene-graph'
+import { BLACK } from '@opencanvas/scene-graph/constants'
 
 import {
   figmaShaderDefinitions,

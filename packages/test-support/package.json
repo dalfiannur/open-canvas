@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/test-support",
+  "name": "@opencanvas/test-support",
   "version": "0.17.0-beta.1",
   "private": true,
   "description": "Test helpers shared by more than one owner's tests: assertions, paths, test doubles, the heavy-test switch, .fig and font fixtures, and .sketch archive builders. Owner-specific helpers stay in that owner's tests/helpers.",
@@ -49,13 +49,13 @@
   },
   "peerDependencies": {
     "@acemir/cssom": "^0.10.1",
-    "@open-pencil/collab": "workspace:*",
-    "@open-pencil/core": "workspace:*",
-    "@open-pencil/dom-css": "workspace:*",
-    "@open-pencil/fig": "workspace:*",
-    "@open-pencil/kiwi": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
-    "@open-pencil/sketch": "workspace:*",
+    "@opencanvas/collab": "workspace:*",
+    "@opencanvas/core": "workspace:*",
+    "@opencanvas/dom-css": "workspace:*",
+    "@opencanvas/fig": "workspace:*",
+    "@opencanvas/kiwi": "workspace:*",
+    "@opencanvas/scene-graph": "workspace:*",
+    "@opencanvas/sketch": "workspace:*",
     "fflate": "^0.8.3",
     "valibot": "^1.5.0",
     "vue": "^3.5.43"
@@ -64,25 +64,25 @@
     "@acemir/cssom": {
       "optional": true
     },
-    "@open-pencil/collab": {
+    "@opencanvas/collab": {
       "optional": true
     },
-    "@open-pencil/core": {
+    "@opencanvas/core": {
       "optional": true
     },
-    "@open-pencil/dom-css": {
+    "@opencanvas/dom-css": {
       "optional": true
     },
-    "@open-pencil/fig": {
+    "@opencanvas/fig": {
       "optional": true
     },
-    "@open-pencil/kiwi": {
+    "@opencanvas/kiwi": {
       "optional": true
     },
-    "@open-pencil/scene-graph": {
+    "@opencanvas/scene-graph": {
       "optional": true
     },
-    "@open-pencil/sketch": {
+    "@opencanvas/sketch": {
       "optional": true
     },
     "fflate": {

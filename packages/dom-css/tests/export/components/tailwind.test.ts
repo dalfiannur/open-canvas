@@ -12,8 +12,8 @@ import * as tsx from '#dom-css-tests/export/components/tsx'
 import { layerMarkup } from '#dom-css/export'
 import { twirl } from 'twirlwind'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { fileText } from '@open-pencil/test-support/dom-css'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { fileText } from '@opencanvas/test-support/dom-css'
 
 /**
  * A chip without a behaviour: its size sets its width and shows a badge, its tone its fill, and

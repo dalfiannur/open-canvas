@@ -1,7 +1,7 @@
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '#dom-css/types'
 import { omit } from 'es-toolkit'
 
-import type { TextParagraphStyle } from '@open-pencil/scene-graph'
+import type { TextParagraphStyle } from '@opencanvas/scene-graph'
 
 import { pickStyle } from '../css-values'
 

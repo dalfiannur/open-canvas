@@ -4,8 +4,8 @@ import type {
   GlassEffectParams,
   NoiseEffectParams,
   TextureEffectParams
-} from '@open-pencil/scene-graph'
-import { parseColor } from '@open-pencil/scene-graph/color'
+} from '@opencanvas/scene-graph'
+import { parseColor } from '@opencanvas/scene-graph/color'
 import {
   BLACK,
   DEFAULT_GLASS,
@@ -13,13 +13,13 @@ import {
   DEFAULT_NOISE_COLOR,
   DEFAULT_TEXTURE,
   TRANSPARENT
-} from '@open-pencil/scene-graph/constants'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/constants'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
 import {
   createShaderEffect,
   type ShaderComponent,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import { shaderPresetInput } from './paints'
 

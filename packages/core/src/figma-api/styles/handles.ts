@@ -13,8 +13,8 @@ import {
   type SharedStyleType,
   type TextBindableField,
   type Variable
-} from '@open-pencil/scene-graph'
-import { boundNumberValue, reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { boundNumberValue, reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
 
 import { figmaFills } from '#core/figma-api/accessors/visual'
 import { parseFigmaPaints, withVideoPosters, type FigmaPaint } from '#core/figma-api/paints'

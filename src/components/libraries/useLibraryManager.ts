@@ -1,8 +1,8 @@
 import { computed, onScopeDispose, ref, watch, type Ref } from 'vue'
 
-import { maxOf } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { maxOf } from '@opencanvas/std/arrays'
+import { errorMessage } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { getActiveEditorStoreOrNull, ownEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'

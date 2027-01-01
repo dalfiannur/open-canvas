@@ -11,7 +11,7 @@ import * as v from 'valibot'
 
 let service: TestService
 
-const REPO = 'https://api.github.com/repos/open-pencil/open-pencil'
+const REPO = 'https://api.github.com/repos/dalfiannur/open-canvas'
 const GRAPHQL = 'https://api.cloudflare.com/client/v4/graphql'
 // The cron fires just after midnight, so the day that just ended is Oct 19.
 const RUN_AT = new Date('2026-10-20T00:05:00.000Z')
@@ -24,7 +24,6 @@ const TABLES = [
   'sitePages',
   'siteCountries',
   'repoItems',
-  'cloudUsage',
   'npmDownloads'
 ] as const
 
@@ -45,19 +44,19 @@ const RELEASES = [
   {
     tag_name: 'v0.16.0',
     assets: [
-      { name: 'OpenPencil_0.16.0_aarch64.dmg', download_count: 100 },
-      { name: 'OpenPencil_aarch64.app.tar.gz', download_count: 300 },
-      { name: 'OpenPencil_aarch64.app.tar.gz.sig', download_count: 6 },
-      { name: 'OpenPencil_0.16.0_x64-setup.exe', download_count: 234 },
-      { name: 'OpenPencil_0.16.0_x64_en-US.msi', download_count: 42 },
-      { name: 'OpenPencil_0.16.0_amd64.deb', download_count: 72 },
+      { name: 'OpenCanvas_0.16.0_aarch64.dmg', download_count: 100 },
+      { name: 'OpenCanvas_aarch64.app.tar.gz', download_count: 300 },
+      { name: 'OpenCanvas_aarch64.app.tar.gz.sig', download_count: 6 },
+      { name: 'OpenCanvas_0.16.0_x64-setup.exe', download_count: 234 },
+      { name: 'OpenCanvas_0.16.0_x64_en-US.msi', download_count: 42 },
+      { name: 'OpenCanvas_0.16.0_amd64.deb', download_count: 72 },
       { name: 'latest.json', download_count: 1110 },
       { name: 'SHA256SUMS', download_count: 23 }
     ]
   },
   {
     tag_name: 'v0.15.1',
-    assets: [{ name: 'OpenPencil_0.15.1_amd64.AppImage', download_count: 393 }]
+    assets: [{ name: 'OpenCanvas_0.15.1_amd64.AppImage', download_count: 393 }]
   }
 ]
 
@@ -107,26 +106,6 @@ function answerGithub() {
   )
 }
 
-const CLOUD_USAGE = 'https://cloud.openpencil.dev/api/internal/usage/daily'
-
-/** Answers Cloud's usage for the days asked, quiet until `firstDay` and busy from then on. */
-function answerCloud(firstDay = '2026-10-17') {
-  service.respond(CLOUD_USAGE, (call) => {
-    const query = new URL(call.url).searchParams
-    const days = eachDay(parseDate(query.get('start') ?? ''), parseDate(query.get('end') ?? ''))
-    return Response.json({
-      days: days
-        .map(String)
-        .map((day) =>
-          day < firstDay
-            ? { day, signUps: 0, activeAccounts: 0, documentsCreated: 0, revisions: 0 }
-            : { day, signUps: 2, activeAccounts: 5, documentsCreated: 3, revisions: 9 }
-        ),
-      totals: { accounts: 40, documents: 75, workspaces: 41, storageBytes: 123_456 }
-    })
-  })
-}
-
 /** Answers every day with the same visits, and each breakdown with `pages` for the website. */
 function answerCloudflare(pages: string[] = ['/', '/download']) {
   service.respond(GRAPHQL, (call) => answerOnce(call, pages))
@@ -138,8 +117,7 @@ function answerOnce(call: FetchCall, pages: string[] = ['/', '/download']): Resp
     const days = eachDay(parseDate(variables.start), parseDate(variables.end))
     const groups = days.map(String).flatMap((date) => [
       { sum: { visits: 4000 }, dimensions: { date, clientRequestHTTPHost: 'openpencil.dev' } },
-      { sum: { visits: 1000 }, dimensions: { date, clientRequestHTTPHost: 'app.openpencil.dev' } },
-      { sum: { visits: 500 }, dimensions: { date, clientRequestHTTPHost: 'cloud.openpencil.dev' } }
+      { sum: { visits: 1000 }, dimensions: { date, clientRequestHTTPHost: 'app.openpencil.dev' } }
     ])
     return Response.json({
       data: { viewer: { zones: [{ httpRequestsAdaptiveGroups: groups }] } }
@@ -192,7 +170,6 @@ beforeEach(async () => {
   service.setNow(RUN_AT)
   answerGithub()
   answerCloudflare()
-  answerCloud()
   // npm has its own tests (`npm.test.ts`); here the organization publishes nothing.
   service.respond('https://registry.npmjs.org/-/org/', () => Response.json({}))
 })
@@ -203,12 +180,12 @@ afterAll(async () => {
 
 describe('release files', () => {
   test('counts installers, macOS updates, and update checks, and nothing else', () => {
-    expect(releaseFileKind('OpenPencil_0.16.0_aarch64.dmg')).toBe('macos-installer')
-    expect(releaseFileKind('OpenPencil_x64.app.tar.gz')).toBe('macos-update')
-    expect(releaseFileKind('OpenPencil_0.16.0_arm64-setup.exe')).toBe('windows-installer')
-    expect(releaseFileKind('OpenPencil-0.16.0-1.x86_64.rpm')).toBe('linux-installer')
+    expect(releaseFileKind('OpenCanvas_0.16.0_aarch64.dmg')).toBe('macos-installer')
+    expect(releaseFileKind('OpenCanvas_x64.app.tar.gz')).toBe('macos-update')
+    expect(releaseFileKind('OpenCanvas_0.16.0_arm64-setup.exe')).toBe('windows-installer')
+    expect(releaseFileKind('Open Canvas-0.16.0-1.x86_64.rpm')).toBe('linux-installer')
     expect(releaseFileKind('latest.json')).toBe('update-check')
-    expect(releaseFileKind('OpenPencil_x64.app.tar.gz.sig')).toBeUndefined()
+    expect(releaseFileKind('OpenCanvas_x64.app.tar.gz.sig')).toBeUndefined()
     expect(releaseFileKind('SHA256SUMS')).toBeUndefined()
   })
 })
@@ -264,13 +241,13 @@ describe('metrics snapshot', () => {
       zone: '6a1c3366d17c9cdefab66cf5dd4e1cbe',
       start: '2026-09-22',
       end: '2026-10-19',
-      hosts: ['openpencil.dev', 'app.openpencil.dev', 'cloud.openpencil.dev']
+      hosts: ['openpencil.dev', 'app.openpencil.dev']
     })
     expect(new Headers(visits?.init?.headers).get('Authorization')).toBe('Bearer cloudflare-token')
     expect(breakdowns.map((call) => variablesOf(call).host)).toEqual(
       Array.from({ length: 28 }, () => 'openpencil.dev')
     )
-    expect(await rows.siteVisits()).toHaveLength(84)
+    expect(await rows.siteVisits()).toHaveLength(56)
     expect(await rows.siteCountries()).toHaveLength(28)
   })
 
@@ -289,7 +266,7 @@ describe('metrics snapshot', () => {
     await database()
       .insertInto('siteVisits')
       .values(
-        ['openpencil.dev', 'app.openpencil.dev', 'cloud.openpencil.dev'].map((host) => ({
+        ['openpencil.dev', 'app.openpencil.dev'].map((host) => ({
           day: recorded.toString(),
           host,
           visits: 1
@@ -345,7 +322,7 @@ describe('metrics snapshot', () => {
     })
     await runSnapshot(service.env, service.services)
     const visits = await rows.siteVisits()
-    expect(visits).toHaveLength(84)
+    expect(visits).toHaveLength(56)
     expect(visits.filter((row) => row.visits > 0)).toEqual([
       { day: '2026-10-19', host: 'openpencil.dev', visits: 3000 }
     ])
@@ -374,10 +351,8 @@ describe('metrics snapshot', () => {
     const visits = await rows.siteVisits()
     expect(visits.filter((row) => row.day >= '2026-10-18')).toEqual([
       { day: '2026-10-18', host: 'app.openpencil.dev', visits: 0 },
-      { day: '2026-10-18', host: 'cloud.openpencil.dev', visits: 0 },
       { day: '2026-10-18', host: 'openpencil.dev', visits: 0 },
       { day: '2026-10-19', host: 'app.openpencil.dev', visits: 0 },
-      { day: '2026-10-19', host: 'cloud.openpencil.dev', visits: 0 },
       { day: '2026-10-19', host: 'openpencil.dev', visits: 4000 }
     ])
   })
@@ -404,7 +379,7 @@ describe('metrics snapshot', () => {
     expect(await runSnapshot(service.env, service.services)).toEqual({ failed: ['github'] })
     expect(await rows.githubStars()).toEqual([])
     expect(await rows.repoTraffic()).toHaveLength(2)
-    expect(await rows.siteVisits()).toHaveLength(84)
+    expect(await rows.siteVisits()).toHaveLength(56)
   })
 
   test('an answer of the wrong shape fails that source rather than recording it', async () => {
@@ -474,82 +449,10 @@ describe('metrics snapshot', () => {
     expect(issueCalls.map(since)).toEqual(['2026-10-05T11:00:00.000Z'])
   })
 
-  test('fills Cloud usage from its first busy day, with totals on the day that just ended', async () => {
-    expect(await runSnapshot(service.env, service.services)).toEqual({ failed: [] })
-    const recorded = await database().selectFrom('cloudUsage').selectAll().orderBy('day').execute()
-    const busy = { signUps: 2, activeAccounts: 5, documentsCreated: 3, revisions: 9 }
-    const untotalled = { accounts: null, documents: null, workspaces: null, storageBytes: null }
-    expect(recorded).toEqual([
-      { day: '2026-10-17', ...busy, ...untotalled },
-      { day: '2026-10-18', ...busy, ...untotalled },
-      {
-        day: '2026-10-19',
-        ...busy,
-        accounts: 40,
-        documents: 75,
-        workspaces: 41,
-        storageBytes: 123_456
-      }
-    ])
-    const call = service.fetchCalls.find((entry) => entry.url.startsWith(CLOUD_USAGE))
-    expect(new Headers(call?.init?.headers).get('Authorization')).toBe('Bearer cloud-service-token')
-    expect(new URL(call?.url ?? '').searchParams.get('end')).toBe('2026-10-19')
-  })
-
-  test('the next Cloud run asks only for the days after the last one recorded', async () => {
-    await runSnapshot(service.env, service.services)
-    service.fetchCalls.length = 0
-    service.setNow(new Date('2026-10-22T00:05:00.000Z'))
-    await runSnapshot(service.env, service.services)
-    const call = service.fetchCalls.find((entry) => entry.url.startsWith(CLOUD_USAGE))
-    const query = new URL(call?.url ?? '').searchParams
-    expect([query.get('start'), query.get('end')]).toEqual(['2026-10-20', '2026-10-21'])
-  })
-
-  test('a quiet first Cloud run still keeps the totals of the day that just ended', async () => {
-    answerCloud('2027-01-01')
-    await runSnapshot(service.env, service.services)
-    const recorded = await database().selectFrom('cloudUsage').selectAll().execute()
-    expect(recorded).toEqual([
-      {
-        day: '2026-10-19',
-        signUps: 0,
-        activeAccounts: 0,
-        documentsCreated: 0,
-        revisions: 0,
-        accounts: 40,
-        documents: 75,
-        workspaces: 41,
-        storageBytes: 123_456
-      }
-    ])
-  })
-
-  test('after a gap longer than one request reaches, Cloud is asked only for what it can answer', async () => {
-    const quiet = { signUps: 0, activeAccounts: 0, documentsCreated: 0, revisions: 0 }
-    await database()
-      .insertInto('cloudUsage')
-      .values({
-        day: '2025-01-01',
-        ...quiet,
-        accounts: null,
-        documents: null,
-        workspaces: null,
-        storageBytes: null
-      })
-      .execute()
-    await runSnapshot(service.env, service.services)
-    const call = service.fetchCalls.find((entry) => entry.url.startsWith(CLOUD_USAGE))
-    expect(new URL(call?.url ?? '').searchParams.get('start')).toBe('2025-09-15')
-  })
-
   test('a host added later has its visits filled from as far back as Cloudflare keeps', async () => {
     await database()
       .insertInto('siteVisits')
-      .values([
-        { day: '2026-10-19', host: 'openpencil.dev', visits: 1 },
-        { day: '2026-10-19', host: 'app.openpencil.dev', visits: 1 }
-      ])
+      .values({ day: '2026-10-19', host: 'openpencil.dev', visits: 1 })
       .execute()
     await runSnapshot(service.env, service.services)
     const visits = cloudflareCalls()

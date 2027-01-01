@@ -12,18 +12,18 @@ To turn a Figma, Sketch, pen.dev, draw.io, Mermaid, or HTML file into another fo
 ## Image Export
 
 ```sh
-openpencil export design.fig                           # PNG (default)
-openpencil export design.fig -f jpg -s 2 -q 90        # JPG at 2×, quality 90
-openpencil export design.fig -f webp -s 3             # WEBP at 3×
-openpencil export design.fig -f svg                   # SVG vector
-openpencil export design.fig -f pdf                   # PDF
-openpencil export design.fig -f pptx                  # editable PowerPoint
-openpencil export design.fig -f lottie --node 1:23     # one frame and its timeline as Lottie JSON
-openpencil export design.fig -f dotlottie --node 1:23  # the same as a .lottie archive
-openpencil export design.fig -f fig --page "Page 1"   # export one page as .fig
-openpencil export design.fig -f fig --node 1:23        # export one node as .fig
-openpencil export design.fig -f html --css tailwind    # export an HTML fragment with Tailwind classes
-openpencil export design.fig -f react --node 1:23      # export one layer as a React component
+opencanvas export design.fig                           # PNG (default)
+opencanvas export design.fig -f jpg -s 2 -q 90        # JPG at 2×, quality 90
+opencanvas export design.fig -f webp -s 3             # WEBP at 3×
+opencanvas export design.fig -f svg                   # SVG vector
+opencanvas export design.fig -f pdf                   # PDF
+opencanvas export design.fig -f pptx                  # editable PowerPoint
+opencanvas export design.fig -f lottie --node 1:23     # one frame and its timeline as Lottie JSON
+opencanvas export design.fig -f dotlottie --node 1:23  # the same as a .lottie archive
+opencanvas export design.fig -f fig --page "Page 1"   # export one page as .fig
+opencanvas export design.fig -f fig --node 1:23        # export one node as .fig
+opencanvas export design.fig -f html --css tailwind    # export an HTML fragment with Tailwind classes
+opencanvas export design.fig -f react --node 1:23      # export one layer as a React component
 ```
 
 Options:
@@ -37,20 +37,20 @@ Options:
 
 ## Font Substitution Policy
 
-For file-backed PNG, JPG, WEBP, PDF, Lottie, and dotLottie exports, and for `openpencil convert`, choose how missing or substituted fonts are handled:
+For file-backed PNG, JPG, WEBP, PDF, Lottie, and dotLottie exports, and for `opencanvas convert`, choose how missing or substituted fonts are handled:
 
 ```sh
-openpencil export design.fig -f pdf --font-policy strict
-openpencil export design.fig -f png --font-policy warn
-openpencil export design.fig -f webp --font-policy allow
-openpencil convert design.pen --font-policy strict
+opencanvas export design.fig -f pdf --font-policy strict
+opencanvas export design.fig -f png --font-policy warn
+opencanvas export design.fig -f webp --font-policy allow
+opencanvas convert design.pen --font-policy strict
 ```
 
 - `warn` (default) — report substitutions and continue exporting.
 - `strict` — stop with a nonzero exit status if font preparation cannot faithfully resolve the requested faces. A missing face whose text still draws from the glyphs saved in the file (`saved-glyphs`) exports as saved and does not stop it.
 - `allow` — export without the additional font-fidelity check.
 
-Run [`openpencil fonts`](./inspecting#font-diagnostics) first to inspect affected faces. Export preparation may use configured font providers, so its result can differ from the offline file diagnostic.
+Run [`opencanvas fonts`](./inspecting#font-diagnostics) first to inspect affected faces. Export preparation may use configured font providers, so its result can differ from the offline file diagnostic.
 
 `convert` loads fonts for `.pen`, draw.io, and Mermaid files, which store layout intent rather than sizes: it lays them out again with their text measured in their own fonts before writing, so `strict` stops it before anything is written. A Mermaid flowchart (`.mmd` or `.mermaid`) is laid out as it is read, its text measured in the fonts it is drawn in.
 
@@ -61,7 +61,7 @@ This policy does not apply to exports from the running app, or to SVG, PowerPoin
 Export as JSX with Tailwind utility classes:
 
 ```sh
-openpencil export design.fig -f tailwind-jsx    # or: -f jsx --style tailwind
+opencanvas export design.fig -f tailwind-jsx    # or: -f jsx --style tailwind
 ```
 
 Output:
@@ -73,26 +73,26 @@ Output:
 </div>
 ```
 
-Also supports `--style openpencil` for the native JSX format (see [JSX Renderer](../jsx-renderer)).
+Also supports `--style opencanvas` for the native JSX format (see [JSX Renderer](../jsx-renderer)).
 
 ## HTML Export
 
 Export as an HTML fragment with inline styles by default, or Tailwind utility classes:
 
 ```sh
-openpencil export design.fig -f html
-openpencil export design.fig -f html --css tailwind
+opencanvas export design.fig -f html
+opencanvas export design.fig -f html --css tailwind
 ```
 
 Use `--html standalone` for a browser-openable HTML document with reset styles and a page wrapper. Standalone HTML is intended as a useful visual/code handoff, not a pixel-perfect renderer replacement:
 
 ```sh
-openpencil export design.fig -f html --html standalone --css inline
-openpencil export design.fig -f html --html standalone --css tailwind
-openpencil export design.fig -f html --html standalone --css tailwind --assets external
+opencanvas export design.fig -f html --html standalone --css inline
+opencanvas export design.fig -f html --html standalone --css tailwind
+opencanvas export design.fig -f html --html standalone --css tailwind --assets external
 ```
 
-Standalone Tailwind output is compiled during export; it does not depend on the Tailwind browser runtime. Use `--assets external` to write CSS and extracted image assets next to the HTML file. Use `--fonts assets` with external assets to resolve detected SceneGraph text fonts through OpenPencil's configured web-font providers and emit local `@font-face` files.
+Standalone Tailwind output is compiled during export; it does not depend on the Tailwind browser runtime. Use `--assets external` to write CSS and extracted image assets next to the HTML file. Use `--fonts assets` with external assets to resolve detected SceneGraph text fonts through Open Canvas's configured web-font providers and emit local `@font-face` files.
 
 HTML export is available in file mode.
 
@@ -104,22 +104,22 @@ A frame imported from a Lottie file plays as Lottie instead: its layers become a
 
 A slide's build plays too. Each layer's step (a fade, or a slide in or out from a side) is its own keyframes over the step: a step that plays as the slide appears runs at once, and one that waits for the presenter is paused until a click on the slide, or →, Space, or Enter, starts the next step. HTML export carries a small inline script for those clicks; Tailwind JSX plays the first step only.
 
-A deck exported whole as a standalone page (`openpencil export deck.deck -f html --html standalone`) is a page that presents it: the slides not skipped, one at a time, fitted to the window, starting at the slide the address names (`#3`). A click, →, Space, or Enter plays the slide's next build step or moves on through the slide's transition (push, move, slide in and out, or dissolve, eased as set; Smart animate plays as a dissolve); ← goes back to the slide before as it ended. An After delay transition moves on by itself, and with reduced motion every transition is a cut. A deck exported as a fragment, or a single slide, is the slides as they are, each playing its build.
+A deck exported whole as a standalone page (`opencanvas export deck.deck -f html --html standalone`) is a page that presents it: the slides not skipped, one at a time, fitted to the window, starting at the slide the address names (`#3`). A click, →, Space, or Enter plays the slide's next build step or moves on through the slide's transition (push, move, slide in and out, or dissolve, eased as set; Smart animate plays as a dissolve); ← goes back to the slide before as it ended. An After delay transition moves on by itself, and with reduced motion every transition is a cut. A deck exported as a fragment, or a single slide, is the slides as they are, each playing its build.
 
 ### Tokens in exported code
 
 HTML and Tailwind JSX write variable-bound properties as the design tokens they come from: a fill bound to `Primary` is `background-color: var(--color-primary)`, and in Tailwind `bg-primary`, or `bg-(--name)` for a token outside Tailwind's namespaces. A layer set to another mode gets that mode's attribute, such as `data-theme="dark"`, so the tokens resolve as the canvas draws them.
 
-A value stays literal where CSS would not reproduce it: the layer no longer draws the variable's value, the token is unitless where a length is needed, or the layer sits in a mode that only its own condition, such as a `@media` query, can select. Standalone HTML includes the stylesheet for the tokens it uses; for fragments and JSX, generate it with `openpencil tokens` (below).
+A value stays literal where CSS would not reproduce it: the layer no longer draws the variable's value, the token is unitless where a length is needed, or the layer sits in a mode that only its own condition, such as a `@media` query, can select. Standalone HTML includes the stylesheet for the tokens it uses; for fragments and JSX, generate it with `opencanvas tokens` (below).
 
 ## Design Tokens
 
 Write the document's variables as CSS custom properties:
 
 ```sh
-openpencil tokens design.fig > tokens.css
-openpencil tokens design.fig --format tailwind > theme.css
-openpencil tokens design.fig --collection Theme --type COLOR
+opencanvas tokens design.fig > tokens.css
+opencanvas tokens design.fig --format tailwind > theme.css
+opencanvas tokens design.fig --collection Theme --type COLOR
 ```
 
 Each collection's default mode goes in `:root`. Every other mode overrides the values that differ under its condition: `[data-theme="dark"]` for a Theme collection's Dark mode, or the selector or `@media` query the mode names. Aliases stay `var()` references and are declared again in each mode that changes what they point to, so switching `data-theme` on any element restyles everything built on it.
@@ -143,7 +143,7 @@ Tokens that cannot be written, such as boolean variables or a condition that is 
 `--format design-md` prints a [DESIGN.md](https://github.com/google-labs-code/design.md), the Markdown that tells a coding agent about a design system. Its front matter holds colors, `rounded` lengths (variables scoped to corner radius), `spacing` (other lengths), typography from text styles, and motion from timings and easings, each in its collection's default mode. Aliases stay `{colors.primary}` references.
 
 ```sh
-openpencil tokens design.fig --format design-md > DESIGN.md
+opencanvas tokens design.fig --format design-md > DESIGN.md
 ```
 
 `import_design_tokens` and the Variables window read a DESIGN.md back, and a file named `DESIGN.md` opens as a spec with its tokens.
@@ -153,15 +153,15 @@ openpencil tokens design.fig --format design-md > DESIGN.md
 `--format dtcg` writes the variables and styles as [W3C design tokens](https://www.designtokens.org/tr/2025.10/format/) into a folder:
 
 ```sh
-openpencil tokens design.fig --format dtcg --out tokens
+opencanvas tokens design.fig --format dtcg --out tokens
 ```
 
-Each collection mode is one file, `Theme/Light.tokens.json` and `Theme/Dark.tokens.json`, in the shape Figma imports as a mode: lengths in `px`, times in `s`, booleans as numbers marked `com.figma.type`, and aliases to another collection naming it in `com.figma.aliasData`. Text and effect styles become typography and shadow tokens in `styles.tokens.json`, kept apart because Figma's import refuses composite tokens; a style field bound to a variable, such as a shadow's blur, is written as a reference to that variable's token and read back as a binding. OpenPencil also records which collection each bound field's variable is in, so a path two collections share reads back to the right one; the export warns about such references, because other tools can't tell those variables apart. An effect style with no visible shadow has no token, so its bound blur is not written. `tokens.resolver.json` is a DTCG resolver that switches each collection's modes and layers the rest, for tools such as Style Dictionary. OpenPencil's own fields, such as a token's `rem` unit, CSS name, scopes, or `clamp()` expression, and each mode's condition, ride in `$extensions["dev.openpencil"]`, so the export reads back exactly.
+Each collection mode is one file, `Theme/Light.tokens.json` and `Theme/Dark.tokens.json`, in the shape Figma imports as a mode: lengths in `px`, times in `s`, booleans as numbers marked `com.figma.type`, and aliases to another collection naming it in `com.figma.aliasData`. Text and effect styles become typography and shadow tokens in `styles.tokens.json`, kept apart because Figma's import refuses composite tokens; a style field bound to a variable, such as a shadow's blur, is written as a reference to that variable's token and read back as a binding. Open Canvas also records which collection each bound field's variable is in, so a path two collections share reads back to the right one; the export warns about such references, because other tools can't tell those variables apart. An effect style with no visible shadow has no token, so its bound blur is not written. `tokens.resolver.json` is a DTCG resolver that switches each collection's modes and layers the rest, for tools such as Style Dictionary. Open Canvas's own fields, such as a token's `rem` unit, CSS name, scopes, or `clamp()` expression, and each mode's condition, ride in `$extensions["dev.openpencil"]`, so the export reads back exactly.
 
 Import token files into a document with the `import_design_tokens` tool, passing each file's path and text:
 
 ```sh
-openpencil tool call import_design_tokens design.fig --args-file tokens.json --write
+opencanvas tool call import_design_tokens design.fig --args-file tokens.json --write
 ```
 
 It reads a file per mode grouped by folder, a resolver with the files it refers to, or a Tokens Studio file with `$themes`. Collections and modes with existing names, and variables and styles by name, are updated; the rest is added, and nothing is deleted. The result lists what was added, updated, and skipped, with the reason for each skip.
@@ -171,9 +171,9 @@ It reads a file per mode grouped by folder, a resolver with the files it refers 
 Write layers as Vue or React components, the code the Code panel shows, into a folder:
 
 ```sh
-openpencil export design.fig -f vue                          # each top-level layer of the first page in ./design-vue/
-openpencil export design.fig -f react --node 1:23 -o src/components
-openpencil export design.fig -f react --css tailwind --page "Components"
+opencanvas export design.fig -f vue                          # each top-level layer of the first page in ./design-vue/
+opencanvas export design.fig -f react --node 1:23 -o src/components
+opencanvas export design.fig -f react --css tailwind --page "Components"
 ```
 
 A component set is one component with its variants as props; a component with a behaviour is built on Reka UI (Vue) or Radix (React). `--css inline` (the default) gives each component a stylesheet, a scoped `<style>` in Vue and a CSS module in React; `--css tailwind` writes utility classes; `--css tailwind-variants` writes them in one `tv()` call that chooses them by the component's props (see [Storybook Export](#storybook-export) for its shape). Tokens and motion are written as in [HTML export](#tokens-in-exported-code). In live app mode, pass `--node`. The MCP tool `export_code` returns the same files.
@@ -183,20 +183,20 @@ A component set is one component with its variants as props; a component with a 
 Generate one CSF3 `.stories.ts` file per component set or component:
 
 ```sh
-openpencil export design.fig -f storybook                      # React stories in ./design-stories/
-openpencil export design.fig -f storybook --framework vue -o src/stories
-openpencil export design.fig -f storybook --css tailwind     # components styled with Tailwind
-openpencil export design.fig -f storybook --css tailwind-variants  # utilities chosen by props with tv()
-openpencil export design.fig -f storybook --framework html --page "Components"
-openpencil export design.fig -f storybook --framework vue --csf 4  # type-safe CSF 4 stories
-openpencil export design.pen -f storybook -o src/stories --watch  # re-export on every save
-openpencil export 'src/**/*.pen' -f storybook --beside --watch    # stories next to each design
-openpencil export design.fig -f storybook --rules stories.json    # stories and titles by rule
+opencanvas export design.fig -f storybook                      # React stories in ./design-stories/
+opencanvas export design.fig -f storybook --framework vue -o src/stories
+opencanvas export design.fig -f storybook --css tailwind     # components styled with Tailwind
+opencanvas export design.fig -f storybook --css tailwind-variants  # utilities chosen by props with tv()
+opencanvas export design.fig -f storybook --framework html --page "Components"
+opencanvas export design.fig -f storybook --framework vue --csf 4  # type-safe CSF 4 stories
+opencanvas export design.pen -f storybook -o src/stories --watch  # re-export on every save
+opencanvas export 'src/**/*.pen' -f storybook --beside --watch    # stories next to each design
+opencanvas export design.fig -f storybook --rules stories.json    # stories and titles by rule
 ```
 
 ### Fewer stories in the sidebar
 
-Each story file opens with a `Default` story, the variant the design shows at rest, with every control. Every other variant or state story is tagged `variant`, and each file is tagged `openpencil` and `page:<page>`, such as `page:icons`. Storybook's sidebar filter selects by these tags, and `.storybook/main.ts` can set what it shows by default, such as one story per component and no icons page:
+Each story file opens with a `Default` story, the variant the design shows at rest, with every control. Every other variant or state story is tagged `variant`, and each file is tagged `opencanvas` and `page:<page>`, such as `page:icons`. Storybook's sidebar filter selects by these tags, and `.storybook/main.ts` can set what it shows by default, such as one story per component and no icons page:
 
 ```ts
 const config: StorybookConfig = {
@@ -210,7 +210,7 @@ const config: StorybookConfig = {
 
 ### Stories and titles by rule
 
-What the tags can't do, such as leaving components out or laying an icon set out as a gallery, a rules file decides. The export reads `openpencil.stories.json` from the working directory when it is there, or the file `--rules` names, again on every export when watching:
+What the tags can't do, such as leaving components out or laying an icon set out as a gallery, a rules file decides. The export reads `opencanvas.stories.json` from the working directory when it is there, or the file `--rules` names, again on every export when watching:
 
 ```json
 {
@@ -226,13 +226,13 @@ A rule applies to every story file whose `<page>/<name>` path matches its glob, 
 
 ### Designs next to their stories
 
-Keep each component's design file in the component's folder and export with `--beside`: each document's stories, design images, and `.openpencil-stories.json` manifest go into that document's own folder, next to the component's code. A Storybook `stories` glob such as `../src/**/*.stories.ts` in `.storybook/main.ts` then picks them up without further configuration.
+Keep each component's design file in the component's folder and export with `--beside`: each document's stories, design images, and `.opencanvas-stories.json` manifest go into that document's own folder, next to the component's code. A Storybook `stories` glob such as `../src/**/*.stories.ts` in `.storybook/main.ts` then picks them up without further configuration.
 
-Pass several documents, or a quoted glob such as `'src/**/*.pen'` that OpenPencil expands itself (Node.js 22 or later). Several documents need `--beside` or `--output`; `--page` works with one document only. Documents are exported one after another, and when one fails the rest are still exported before the command exits with an error. `--watch` watches every matched document; a document created after the watch started needs another run.
+Pass several documents, or a quoted glob such as `'src/**/*.pen'` that Open Canvas expands itself (Node.js 22 or later). Several documents need `--beside` or `--output`; `--page` works with one document only. Documents are exported one after another, and when one fails the rest are still exported before the command exits with an error. `--watch` watches every matched document; a document created after the watch started needs another run.
 
 Stories are titled by the document's file name, and then the page when more than one page has components: `pricing.fig` gives `pricing/Plan picker`, so documents exported together keep their stories apart. Each variant of a component set becomes a story, and its variant properties become `select` controls, so switching a control shows the matching variant. A set with a behaviour gets the control's own props instead: a Switch or Checkbox has a `checked` boolean, a Toggle `pressed`, a Collapsible `open`, `disabled` when the set draws a disabled state, and `invalid` when a form control's set draws an invalid one; hover, pressed, and focus stay stories of their own. Standalone components named with slashes, such as `Button/Primary` and `Button/Secondary`, are grouped into one `Button` file with a `Variant` control. A combination the design has no variant for throws a named error in Storybook rather than showing a different variant.
 
-Stories render the component as HTML with inline styles, like `-f html`, so they need no OpenPencil runtime; `--framework` (`react`, `vue`, or `html`) only changes the wrapper and the `Meta`/`StoryObj` import from `@storybook/react-vite`, `@storybook/vue3-vite`, or `@storybook/html-vite`. Text uses the document's font families: the export fetches their files from the web font providers the editor uses into `openpencil/<document>/` with a `fonts.css` every story file imports, so stories draw in those fonts, never in a fallback first. The document's design variables go there too, as custom properties in a `tokens.css` every story file imports, so styles bound to variables resolve as the design draws them. A family no provider has, such as Menlo, falls back to the browser's fonts, which the export warns about; `--fonts none` ships no font files. Static stories don't export text, boolean, or instance-swap properties yet.
+Stories render the component as HTML with inline styles, like `-f html`, so they need no Open Canvas runtime; `--framework` (`react`, `vue`, or `html`) only changes the wrapper and the `Meta`/`StoryObj` import from `@storybook/react-vite`, `@storybook/vue3-vite`, or `@storybook/html-vite`. Text uses the document's font families: the export fetches their files from the web font providers the editor uses into `opencanvas/<document>/` with a `fonts.css` every story file imports, so stories draw in those fonts, never in a fallback first. The document's design variables go there too, as custom properties in a `tokens.css` every story file imports, so styles bound to variables resolve as the design draws them. A family no provider has, such as Menlo, falls back to the browser's fonts, which the export warns about; `--fonts none` ships no font files. Static stories don't export text, boolean, or instance-swap properties yet.
 
 Stories are CSF 3 by default, which every Storybook project reads. `--csf 4` writes Storybook's type-safe CSF 4 instead, for a React or Vue project whose `.storybook/preview.ts` exports `definePreview()`: each file imports the preview, builds its meta with `preview.meta()` and its stories with `meta.story()`, so the stories' args are checked against the component's props. They import the preview from `#.storybook/preview`, the subpath import Storybook's CSF 4 setup adds to `package.json`; `--preview` names another import, such as `../../.storybook/preview`. Storybook's HTML renderer has no CSF 4, so `--framework html` stays CSF 3.
 
@@ -250,21 +250,21 @@ Its stories render the component, and a play function clicks the control and che
 
 Stories carry `parameters.design` entries for [`@storybook/addon-designs`](https://github.com/storybookjs/addon-designs):
 
-- **OpenPencil** — when the document path is inside the current directory, an [`openpencil://` link](../url-scheme) that opens the document in the desktop app and selects the variant, or its component set when another layer shares the variant's name. The scheme addresses layers by name, so a story whose variant and component names are both shared by other layers gets no link.
+- **Open Canvas** — when the document path is inside the current directory, an [`openpencil://` link](../url-scheme) that opens the document in the desktop app and selects the variant, or its component set when another layer shares the variant's name. The scheme addresses layers by name, so a story whose variant and component names are both shared by other layers gets no link.
 - **Design** — a 2× PNG of the variant, written to `<Name>.design/` next to the story and referenced with `new URL(…, import.meta.url)`, so Vite bundles it. Copy the parameter onto the story of your own component to compare the implementation with the design. `--no-design-images` skips rendering; font substitution follows `--font-policy` as in raster export.
 
-`-o` names the output directory. A `.openpencil-stories.json` manifest there records which document, as a path relative to the output directory, and which page generated each story and design image; commit it with the stories. An export replaces the files that a previous export of the same document generated there, including those of components since deleted or renamed; with `--page`, only that page's. It refuses, before changing anything, to overwrite any other file — a hand-written story, another document's, or a stray image. A one-page export whose file names shifted onto another page's stories asks for a full export instead. Without the manifest, existing stories count as someone else's, so remove them before exporting again. `--watch` keeps the command running and re-exports whenever the document is saved, so Storybook's hot reload follows the design; a save that cannot be read is reported and the watch continues. A missing `--page` or a `--font-policy strict` substitution still ends the command.
+`-o` names the output directory. A `.opencanvas-stories.json` manifest there records which document, as a path relative to the output directory, and which page generated each story and design image; commit it with the stories. An export replaces the files that a previous export of the same document generated there, including those of components since deleted or renamed; with `--page`, only that page's. It refuses, before changing anything, to overwrite any other file — a hand-written story, another document's, or a stray image. A one-page export whose file names shifted onto another page's stories asks for a full export instead. Without the manifest, existing stories count as someone else's, so remove them before exporting again. `--watch` keeps the command running and re-exports whenever the document is saved, so Storybook's hot reload follows the design; a save that cannot be read is reported and the watch continues. A missing `--page` or a `--font-policy strict` substitution still ends the command.
 
 ## Live App Mode
 
 Omit the file to export from the running app:
 
 ```sh
-openpencil export -f png                       # export every layer of the active document's first page
-openpencil export --page "Components" -f png   # export every layer of another page
-openpencil export --node 1:23 -f png           # export one layer, on any page
+opencanvas export -f png                       # export every layer of the active document's first page
+opencanvas export --page "Components" -f png   # export every layer of another page
+opencanvas export --node 1:23 -f png           # export one layer, on any page
 ```
 
-`--page` takes a page name and `--page-id` a page ID from `openpencil pages`; either exports that page without switching the app to it. Add `--document-id` to export from a document other than the active one.
+`--page` takes a page name and `--page-id` a page ID from `opencanvas pages`; either exports that page without switching the app to it. Add `--document-id` to export from a document other than the active one.
 
 Live app mode supports PNG, JPG, WEBP, SVG, and PDF. PowerPoint, JSX, HTML, Storybook, and `.fig` exports require a file argument. File-mode thumbnail export is not currently supported.

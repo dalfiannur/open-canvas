@@ -6,14 +6,11 @@ import type * as Y from 'yjs'
 import {
   deriveRoomStatus,
   openCollabRoom,
-  type CollabAction,
   type JoinCollabRoom,
-  type RoomImageStore,
   type RoomSavedCopy,
-  type RoomSaves,
   type RoomStatus
-} from '@open-pencil/collab'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/collab'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { shareAgentPreviews } from '@/app/collab/agent-preview'
 import { buildRemotePeers } from '@/app/collab/awareness'
@@ -43,38 +40,10 @@ export interface RoomSession {
   /** Whether the room's document has reached this tab, from a peer or the saved copy. */
   readonly hasDocument: Readonly<Ref<boolean>>
   readonly voice: RoomVoice
-  /** Who this tab is in the room. */
-  readonly identity: RoomIdentity
-  /** Whether the person may leave; a stored document's room stays open while its tab does. */
-  readonly leavable: boolean
-  /** What of the room's document its stored revisions hold. */
-  readonly saves: RoomSaves
   updateCursor(x: number, y: number, pageId: string): void
   updateSelection(ids: string[]): void
   /** Writes the tab's whole document into the room and makes its root the room's. */
   shareDocument(): void
-  /** Whether the room holds a document yet, from any peer. */
-  roomHasDocument(): boolean
-  /** Follow peers answering this tab's state with theirs; returns the unsubscribe. */
-  onSynced(handler: (peerId: string) => void): () => void
-  /** Follow peers leaving the room, the relay included; returns the unsubscribe. */
-  onPeerLeave(handler: (peerId: string) => void): () => void
-  /** Follow the server saying the document's version history changed; returns the unsubscribe. */
-  onVersionsChanged(handler: () => void): () => void
-  /** Follow the server saying a comment thread changed, by its ID; returns the unsubscribe. */
-  onCommentsChanged(handler: (threadId: string) => void): () => void
-  /** The awareness states of everyone in the room, this tab included. */
-  presence(): ReadonlyMap<number, Record<string, unknown>>
-  /** This tab's awareness client. */
-  readonly clientId: number
-  /** The peer whose presence carries a client, to address it alone. */
-  peerForClient(clientId: number): string | undefined
-  /** The room's channel for asking whoever saves its document to upload it now. */
-  readonly upload: CollabAction
-  /** The room's channel for design tools apps run through this tab, with the relay. */
-  readonly agentTools: CollabAction
-  /** Follow peers joining the room, the relay each time this tab reaches it; returns the unsubscribe. */
-  onPeerJoin(handler: (peerId: string) => void): () => void
   /** Leaves the room and releases its connection, presence, and saved-copy handle. */
   dispose(): void
 }
@@ -83,26 +52,14 @@ export interface RoomSessionOptions {
   roomId: string
   store: EditorStore
   origin: RoomOrigin
-  joinRoom?: JoinCollabRoom
   /** Who this tab is in the room; the device's own identity unless a host stands in for one. */
   identity?: RoomIdentity
+  joinRoom?: JoinCollabRoom
   openSavedCopy?: (roomId: string, ydoc: Y.Doc) => RoomSavedCopy
   /** How long the tab tries to reach the service that introduces peers before saying it cannot. */
   unreachableMs?: number
   /** How often the tab rechecks its connection while it waits for the file. */
   tickMs?: number
-  /**
-   * The tab already shows the room's document, as a stored document opened before its room was:
-   * it counts as having the document until the room says it holds another, and what it takes
-   * from the room is no edit of its own, since the room says what is unsaved.
-   */
-  holdsDocument?: boolean
-  /** False for a room the tab's document lives in, which the person never leaves by hand. */
-  leavable?: boolean
-  /** Where the room keeps its images instead of in its document, as a Cloud room does. */
-  images?: RoomImageStore
-  /** Whether the document's server keeps its comments, as Cloud does, so the room leaves them out. */
-  commentsOnServer?: boolean
 }
 
 function openIndexedDBCopy(roomId: string, ydoc: Y.Doc): RoomSavedCopy {
@@ -120,24 +77,17 @@ export function openRoomSession({
   roomId,
   store,
   origin,
-  joinRoom = joinCollabRoom,
   identity = useCollabIdentity(),
+  joinRoom = joinCollabRoom,
   openSavedCopy = openIndexedDBCopy,
   unreachableMs = ROOM_UNREACHABLE_MS,
-  tickMs = ROOM_STATUS_TICK_MS,
-  holdsDocument = false,
-  leavable = true,
-  images,
-  commentsOnServer = false
+  tickMs = ROOM_STATUS_TICK_MS
 }: RoomSessionOptions): RoomSession {
   const room = openCollabRoom({
     roomId,
     editor: collabEditor(store),
     joinRoom,
-    openSavedCopy,
-    holdsDocument,
-    images: images ? { store: images, owner: store } : undefined,
-    commentsOnServer
+    openSavedCopy
   })
   const { awareness, connection } = room
 
@@ -151,9 +101,7 @@ export function openRoomSession({
 
   const status = computed(() =>
     deriveRoomStatus({
-      // A tab that holds the document keeps showing it while the room's copy arrives in parts:
-      // the room's root can come before its layers, and the tab follows it once they are here.
-      hasDocument: holdsDocument || hasDocument.value,
+      hasDocument: hasDocument.value,
       savedCopyLoaded: savedCopyLoaded.value,
       openFor: now.value - openedAt,
       connectedFor: connectedSince.value === null ? null : now.value - connectedSince.value,
@@ -214,9 +162,6 @@ export function openRoomSession({
     status,
     hasDocument,
     voice,
-    identity,
-    leavable,
-    saves: room.saves,
     updateCursor(x, y, pageId) {
       awareness.setLocalStateField('cursor', { x, y, pageId, zoom: store.state.zoom })
     },
@@ -224,17 +169,6 @@ export function openRoomSession({
       awareness.setLocalStateField('selection', ids)
     },
     shareDocument: () => room.shareDocument(),
-    roomHasDocument: () => room.roomHasDocument(),
-    onSynced: (handler) => connection.onSynced(handler),
-    onPeerLeave: (handler) => connection.onPeerLeave(handler),
-    onVersionsChanged: (handler) => connection.onVersionsChanged(handler),
-    onCommentsChanged: (handler) => connection.onCommentsChanged(handler),
-    presence: () => awareness.getStates(),
-    clientId: awareness.clientID,
-    peerForClient: (clientId) => connection.peerForClient(clientId),
-    upload: connection.upload,
-    agentTools: connection.agentTools,
-    onPeerJoin: (handler) => connection.onPeerJoin(handler),
     dispose() {
       if (disposed) return
       disposed = true

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
-const RULE = '@open-pencil/vue/no-raw-overlay-roots'
+const RULE = '@opencanvas/vue/no-raw-overlay-roots'
 
 async function flagged(files: Record<string, string>): Promise<string[]> {
   const diagnostics = await lintFiles(files, { [RULE]: 'error' })

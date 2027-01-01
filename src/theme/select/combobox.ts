@@ -1,4 +1,4 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@opencanvas/theme'
 
 import { motionStyles } from '../motion/styles'
 import { floatingSurface } from '../overlay'

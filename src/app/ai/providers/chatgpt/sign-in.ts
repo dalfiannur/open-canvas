@@ -1,4 +1,4 @@
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { tauriFetch } from '@/app/tauri/http'
 

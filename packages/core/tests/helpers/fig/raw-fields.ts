@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 /**
  * Sets raw `.fig` fields on a layer by replacing its record: a layer without any shares the

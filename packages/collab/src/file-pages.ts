@@ -1,6 +1,6 @@
 import type * as Y from 'yjs'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { readPage, type YNodes } from './shared-tree/fields'
 import { createLocalEdit, isLocalEditEmpty, pageOf, type LocalEdit } from './shared-tree/sync'

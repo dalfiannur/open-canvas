@@ -4,8 +4,8 @@ import { basename } from 'pathe'
 import * as v from 'valibot'
 import { computed } from 'vue'
 
-import { DOCUMENT_EXTENSIONS } from '@open-pencil/core/io'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import { DOCUMENT_EXTENSIONS } from '@opencanvas/core/io'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 import {
   DEFAULT_STORAGE_PROFILE,
@@ -20,7 +20,7 @@ import { recentFilesLimit } from './preferences'
 import { recentDocumentViewSchema } from './schema'
 import { clearRecentFileThumbnails } from './thumbnails'
 
-const RECENT_DOCUMENTS_STORAGE_KEY = 'open-pencil:recent-documents'
+const RECENT_DOCUMENTS_STORAGE_KEY = 'opencanvas:recent-documents'
 
 export type RecentDocumentView = v.InferOutput<typeof recentDocumentViewSchema>
 
@@ -40,7 +40,6 @@ export interface RecentStorageDocument {
   kind: 'storage'
   providerId: StorageProviderID
   profileId?: string
-  containerId?: string
   documentId: string
   name: string
   updatedAt: string
@@ -173,16 +172,6 @@ export function forgetRecentFile(path: string): void {
 
 export function forgetRecentStorageDocument(binding: StorageDocumentBinding): void {
   forgetRecentDocument(storageDocumentId(binding))
-}
-
-/** Forgets the stored documents of one storage profile, such as a Cloud server signed out of. */
-export function forgetRecentStorageProfile(providerId: StorageProviderID, profileId: string): void {
-  recentDocuments.value = normalizedRecentDocuments().filter(
-    (document) =>
-      document.kind !== 'storage' ||
-      document.providerId !== providerId ||
-      storageProfileId(document) !== profileId
-  )
 }
 
 /** An entry as it was when checked: one opened or saved again since then is a new version. */

@@ -1,4 +1,4 @@
-import type { ConstraintType, SceneGraph } from '@open-pencil/scene-graph'
+import type { ConstraintType, SceneGraph } from '@opencanvas/scene-graph'
 
 import { solid } from '../paints'
 

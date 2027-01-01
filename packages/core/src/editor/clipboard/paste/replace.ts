@@ -1,8 +1,8 @@
 import { isNotNil } from 'es-toolkit/predicate'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedBoundsInParent } from '@open-pencil/scene-graph/coordinate'
-import { keepUsedMainComponents } from '@open-pencil/scene-graph/instances'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedBoundsInParent } from '@opencanvas/scene-graph/coordinate'
+import { keepUsedMainComponents } from '@opencanvas/scene-graph/instances'
 
 import { getNodeEditCapability } from '#core/editor/capabilities'
 import { translateOnCanvas } from '#core/editor/clipboard/placement'

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { addLoopToPath, addOpenSegmentsToPath, svgPathSink } from '@open-pencil/scene-graph/paths'
+import { addLoopToPath, addOpenSegmentsToPath, svgPathSink } from '@opencanvas/scene-graph/paths'
 
 const zero = { x: 0, y: 0 }
 const line = (start: number, end: number) => ({

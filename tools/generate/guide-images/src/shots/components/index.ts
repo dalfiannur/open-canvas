@@ -10,7 +10,7 @@ const ZOOM = 1.3
 async function selectWhere(page: Page, type: string, name: string) {
   await page.evaluate(
     ({ wanted, called }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('No store')
       const walk = (id: string): string | undefined => {
         for (const child of store.graph.getChildren(id)) {
@@ -41,14 +41,14 @@ export const SHOTS: Record<string, Shot> = {
       const variant = await layerBox(page, ['Board', 'Button', 'Variant=Primary'])
       // The instance is the board's second Button; the first is the set.
       const second = await page.evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const boardNode = store?.graph.getChildren(store.state.currentPageId).at(0)
         const node = boardNode && store?.graph.getChildren(boardNode.id).at(1)
         if (!store || !node) throw new Error('No instance')
         return node.id
       })
       const instanceBox = await page.evaluate((id) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const canvas = document.querySelector('[data-test-id="canvas-element"]')
         const node = store?.graph.getNode(id)
         if (!store || !canvas || !node) throw new Error('No instance')

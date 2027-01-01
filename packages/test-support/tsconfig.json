@@ -13,11 +13,11 @@
     "types": ["bun"],
     "paths": {
       "#test-support/*": ["./src/*"],
-      "@open-pencil/collab": ["../collab/src/index.ts"],
-      "@open-pencil/core": ["../core/src/index.ts"],
-      "@open-pencil/core/*": ["../core/src/*"],
-      "@open-pencil/scene-graph": ["../scene-graph/src/index.ts"],
-      "@open-pencil/scene-graph/*": ["../scene-graph/src/*"]
+      "@opencanvas/collab": ["../collab/src/index.ts"],
+      "@opencanvas/core": ["../core/src/index.ts"],
+      "@opencanvas/core/*": ["../core/src/*"],
+      "@opencanvas/scene-graph": ["../scene-graph/src/index.ts"],
+      "@opencanvas/scene-graph/*": ["../scene-graph/src/*"]
     }
   },
   "include": ["src/**/*.ts"]

@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from 'react'
 
-import type { ReadHTMLMode } from '@open-pencil/core/io/formats/html/import'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { ReadHTMLMode } from '@opencanvas/core/io/formats/html/import'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 /** An interaction state a variant is drawn in, as the behaviour's states name them. */
 export type KitState = 'Default' | 'Hover' | 'Pressed' | 'Focus' | 'Disabled'
@@ -118,8 +118,8 @@ export interface KitMarks {
   /** Props for an element whose layer shows the mode `name` of the kit's variables. */
   mode: (name: string) => { id: string }
   /**
-   * Props for an element that becomes the document's thumbnail, the picture the gallery and link
-   * previews show, placed beside what the page `page` holds.
+   * Props for an element that becomes the document's thumbnail, the picture file lists
+   * show, placed beside what the page `page` holds.
    */
   thumbnail: (page: string) => { id: string }
   /**
@@ -162,7 +162,7 @@ export interface KitSources {
   modules: Record<string, string>
   /**
    * The Storybook stories the page draws its sets from, by the name of the page each draws, as
-   * files: each story that declares `parameters.openpencil` is a set (`stories/schema.ts`). The
+   * files: each story that declares `parameters.opencanvas` is a set (`stories/schema.ts`). The
    * stories take the kit's modules from `virtual:kit-modules`.
    */
   stories?: Record<string, string>

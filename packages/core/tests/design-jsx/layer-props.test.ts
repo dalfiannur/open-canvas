@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 
 /** The layer `jsx` renders, and what the render reported. */
 async function rendered(jsx: string): Promise<{ node: SceneNode; warnings: string[] }> {

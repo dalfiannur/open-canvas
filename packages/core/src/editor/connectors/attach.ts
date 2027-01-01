@@ -5,11 +5,11 @@ import type {
   ConnectorMagnet,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { boundEndpoint, freeEndpoint } from '@open-pencil/scene-graph/connectors'
-import { getAxisAlignedBoundsInParent, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import { boundEndpoint, freeEndpoint } from '@opencanvas/scene-graph/connectors'
+import { getAxisAlignedBoundsInParent, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 /**
  * Where Figma Design attaches a connector end dropped on a layer, measured on 200 and 400 px

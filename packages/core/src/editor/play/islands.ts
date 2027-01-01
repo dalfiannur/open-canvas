@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { hasBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { DECK_TYPES } from '@open-pencil/scene-graph/generated'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { hasBehaviour } from '@opencanvas/scene-graph/behaviours'
+import { DECK_TYPES } from '@opencanvas/scene-graph/generated'
 
 function containsControl(graph: SceneGraph, node: SceneNode): boolean {
   if (hasBehaviour(graph, node)) return true

@@ -1,8 +1,8 @@
 import { computed, watch } from 'vue'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import type { IORegistry } from '@open-pencil/core/io'
-import { createSelectedNodeState } from '@open-pencil/vue/editor/selection-state'
+import { resolveEditorProfile, type Editor } from '@opencanvas/core'
+import type { IORegistry } from '@opencanvas/core/io'
+import { createSelectedNodeState } from '@opencanvas/vue/editor/selection-state'
 
 import { createDocumentExportActions } from '@/app/document/export'
 import { createDocumentIOActions } from '@/app/document/io'
@@ -97,8 +97,6 @@ export function createEditorStoreModules(
     markDocumentSaved: documentIO.markDocumentSaved,
     /** Counts the document changed by something outside its history, so it gets saved. */
     markDocumentChanged: documentIO.markDocumentChanged,
-    /** Applies changes the document already has elsewhere, such as its room's, as no edit. */
-    adoptChanges: documentIO.adoptChanges,
     saveFigFile: documentIO.saveFigFile,
     saveFigFileAs: documentIO.saveFigFileAs,
     getDocumentFilePath: documentIO.getDocumentFilePath,

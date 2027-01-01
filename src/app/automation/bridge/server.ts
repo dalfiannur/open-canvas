@@ -1,16 +1,16 @@
 import * as v from 'valibot'
 
-import { automationMessageTextSchema, type AutomationMessage } from '@open-pencil/collab/automation'
-import { errorMessage } from '@open-pencil/std/errors'
-import { randomHex } from '@open-pencil/std/random'
+import { automationMessageTextSchema, type AutomationMessage } from '@opencanvas/collab/automation'
+import { errorMessage } from '@opencanvas/std/errors'
+import { randomHex } from '@opencanvas/std/random'
 /**
  * Browser-side automation handler.
  *
  * Connects to the bridge via WebSocket, receives RPC requests,
  * executes them against the live EditorStore, and sends results back.
  */
-import { isRecord } from '@open-pencil/std/records'
-import { SECOND_MS } from '@open-pencil/std/timing'
+import { isRecord } from '@opencanvas/std/records'
+import { SECOND_MS } from '@opencanvas/std/timing'
 
 import { endAgentSession, readAgentSession } from '@/app/automation/agents'
 import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'

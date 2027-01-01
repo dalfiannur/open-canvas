@@ -1,8 +1,8 @@
 import { expect, setDefaultTimeout, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { createCanvasKitRasterCodec, reencodeImage } from '@open-pencil/core/io/formats/raster'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { createCanvasKitRasterCodec, reencodeImage } from '@opencanvas/core/io/formats/raster'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 setDefaultTimeout(60_000)
 

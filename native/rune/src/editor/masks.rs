@@ -1,6 +1,6 @@
 //! Using layers as masks, choosing what of a mask lets through, and taking masks off.
 
-use open_pencil_native_model::{compose::Mask, document::Layer, history::Property};
+use opencanvas_native_model::{compose::Mask, document::Layer, history::Property};
 use rune::{El, Tx, col, el, icon, row};
 use rune_kit_core::Placement;
 

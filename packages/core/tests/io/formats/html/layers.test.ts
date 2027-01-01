@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { UNNAMED_HTML_PAGE } from '@open-pencil/core/io/formats/html/naming'
+import { readHTMLDocument } from '@opencanvas/core/io/formats/html/import'
+import { UNNAMED_HTML_PAGE } from '@opencanvas/core/io/formats/html/naming'
 
 async function layers(html: string) {
   const { graph } = await readHTMLDocument(html)

@@ -6,7 +6,7 @@ import { DESKTOP_RUST_NOTICES } from '#release/notices/artifacts'
 import { isNightlyVersion, msiVersion } from '#release/version'
 import { isEmptyObject } from 'es-toolkit'
 
-import { readPackageManifest, runCommand } from '@open-pencil/package-artifacts-tools'
+import { readPackageManifest, runCommand } from '@opencanvas/package-artifacts-tools'
 
 import { NIGHTLY_BUNDLES } from './catalog.ts'
 import { releaseCommands } from './commands.ts'

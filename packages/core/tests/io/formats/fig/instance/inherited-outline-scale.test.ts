@@ -1,19 +1,19 @@
 import { expect, test } from 'bun:test'
 
-import { interpretInstance, materializeInstance } from '@open-pencil/fig/instance-overrides'
+import { interpretInstance, materializeInstance } from '@opencanvas/fig/instance-overrides'
 import {
   applyShapeTrackPluginData,
   encodePathCommandsBlob,
   extractShapeTrack,
   mergePluginData
-} from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { geometryBlobBounds } from '@open-pencil/scene-graph/geometry'
-import { SHAPE_ADDRESS, type KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { guid } from '@open-pencil/test-support/fig/guid'
+} from '@opencanvas/fig/node-change'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { geometryBlobBounds } from '@opencanvas/scene-graph/geometry'
+import { SHAPE_ADDRESS, type KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 // A 20 x 20 outline, as the component saved it (the encoder flips y).
 const OUTLINE = encodePathCommandsBlob([

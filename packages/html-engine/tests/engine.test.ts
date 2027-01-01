@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { loadHTMLEngine, rasterImageSize, type HTMLEngineCapture } from '@open-pencil/html-engine'
-import { createHTMLEngine } from '@open-pencil/html-engine/styles'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { loadHTMLEngine, rasterImageSize, type HTMLEngineCapture } from '@opencanvas/html-engine'
+import { createHTMLEngine } from '@opencanvas/html-engine/styles'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 const VIEWPORT = { width: 800, height: 600 }
 

@@ -1,9 +1,9 @@
-import type { Canvas, ImageFilter, MaskFilter, Path } from '@open-pencil/canvaskit'
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { blurSigma } from '@open-pencil/scene-graph/blur'
-import { type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Canvas, ImageFilter, MaskFilter, Path } from '@opencanvas/canvaskit'
+import type { Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { blurSigma } from '@opencanvas/scene-graph/blur'
+import { type VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { isLayerContainer } from '@opencanvas/scene-graph/node-defaults'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { ResourceCache } from '#core/cache/resource'
 

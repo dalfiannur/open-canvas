@@ -1,6 +1,6 @@
 import { clamp, isEqual, pick } from 'es-toolkit'
 
-import type { Easing, SceneNode } from '@open-pencil/scene-graph'
+import type { Easing, SceneNode } from '@opencanvas/scene-graph'
 import {
   AT_PLAYHEAD,
   keyableAddress,
@@ -12,9 +12,9 @@ import {
   motionTimeline,
   removeKeyframe,
   type KeyableField
-} from '@open-pencil/scene-graph/motion'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/motion'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 import { nextFrame } from '#core/editor/next-frame'
 import type { EditorContext, MotionPlayhead } from '#core/editor/types'

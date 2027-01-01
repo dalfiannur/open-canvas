@@ -3,14 +3,14 @@ import { ownerVariants } from '#dom-css/behaviours/states/model'
 import type { StateElement } from '#dom-css/behaviours/states/types'
 import { groupBy } from 'es-toolkit/array'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourContract,
   findLayerByPath,
   layerPath,
   type Behaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/behaviours'
+import { slotPropertyId } from '@opencanvas/scene-graph/slots'
 
 /** Layer paths of the slot frames that draw each part, the same in every variant. */
 function partPaths(graph: SceneGraph, set: SceneNode, behaviour: Behaviour): Map<string, string> {

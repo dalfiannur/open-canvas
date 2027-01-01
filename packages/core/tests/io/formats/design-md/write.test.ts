@@ -2,7 +2,7 @@ import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 
 import { parseFrontmatter } from 'comark'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 import { readTokenSources, writeDesignMarkdown } from '#core/io/formats/design-md'

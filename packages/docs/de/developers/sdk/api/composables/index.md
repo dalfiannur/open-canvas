@@ -1,11 +1,11 @@
 ---
 title: Composables
-description: Zentrale Composable-APIs aus @open-pencil/vue.
+description: Zentrale Composable-APIs aus @opencanvas/vue.
 ---
 
 # Composables
 
-Diese Composables liefern Zustand und Aktionen, die eigene OpenPencil-Oberflächen typischerweise benötigen.
+Diese Composables liefern Zustand und Aktionen, die eigene Open Canvas-Oberflächen typischerweise benötigen.
 
 ## Kontext und Arbeitsfläche
 

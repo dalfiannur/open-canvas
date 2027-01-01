@@ -1,7 +1,7 @@
 import { computedAsync } from '@vueuse/core'
 import { watch, type Ref } from 'vue'
 
-import { tokenStylesheet } from '@open-pencil/dom-css/export'
+import { tokenStylesheet } from '@opencanvas/dom-css/export'
 
 import { useEditor } from '#vue/editor/context'
 

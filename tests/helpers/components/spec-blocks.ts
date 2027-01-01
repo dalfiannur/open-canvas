@@ -1,10 +1,10 @@
 import { defineComponent, h, shallowRef } from 'vue'
 
-import { recordedSpecMarkdown } from '@open-pencil/core/specs'
-import { fontManager } from '@open-pencil/core/text'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { recordedSpecMarkdown } from '@opencanvas/core/specs'
+import { fontManager } from '@opencanvas/core/text'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { readSpecBlock } from '@opencanvas/scene-graph/specs'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

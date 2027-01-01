@@ -1,4 +1,4 @@
-import type { ColorProfile, SharedStyleKind, VariableType } from '@open-pencil/scene-graph'
+import type { ColorProfile, SharedStyleKind, VariableType } from '@opencanvas/scene-graph'
 
 export type Severity = 'error' | 'warning' | 'info' | 'off'
 

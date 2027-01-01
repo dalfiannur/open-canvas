@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import { drawsSavedText } from '#core/canvas/text/derived'
 import { DEFAULT_FONT_FAMILY } from '#core/constants'

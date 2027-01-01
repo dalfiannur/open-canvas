@@ -1,15 +1,15 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { fitEnclosingGroups } from '@open-pencil/scene-graph/group-bounds'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { fitEnclosingGroups } from '@opencanvas/scene-graph/group-bounds'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges
-} from '@open-pencil/scene-graph/resize'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/resize'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { groupFitOptions } from '#core/canvas/boolean'
 

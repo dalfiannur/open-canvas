@@ -5,7 +5,7 @@ import { platform } from '@tauri-apps/plugin-os'
 import * as v from 'valibot'
 import { shallowRef } from 'vue'
 
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import {
   DEFAULT_WINDOW_BUTTON_LAYOUT,

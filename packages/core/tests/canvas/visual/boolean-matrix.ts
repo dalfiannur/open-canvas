@@ -2,10 +2,10 @@ import { writeFile } from 'node:fs/promises'
 
 import { asPageNode, createAPI } from '#core-tests/helpers/figma-api'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas'
 import { graphOf } from '#core/figma-api/graph'
@@ -13,7 +13,7 @@ import { graphOf } from '#core/figma-api/graph'
 const CELL_W = 180
 const CELL_H = 150
 const COLUMNS = 4
-const OUT = '/tmp/open-pencil-boolean-matrix.png'
+const OUT = '/tmp/opencanvas-boolean-matrix.png'
 
 type Operation = 'union' | 'subtract' | 'intersect' | 'exclude'
 type CaseName = 'rect' | 'rounded' | 'ellipse' | 'arc' | 'line' | 'polygon' | 'star' | 'vector'

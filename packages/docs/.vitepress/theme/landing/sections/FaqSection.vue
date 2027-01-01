@@ -17,25 +17,22 @@ const localePath = useLocalePath()
 
 /**
  * Where each answer's link goes, in the order every locale lists the questions: Figma, price,
- * keys, connectors, files, agents, code, platforms, comparisons. Guides without a translation
- * link to the English page.
+ * keys, files, agents, code, platforms, comparisons; null where an answer has none.
  */
-const LINK_TARGETS: Array<{ href: string; translated?: boolean; external?: boolean }> = [
-  { href: LINKS.comingFromFigma },
-  { href: LINKS.pricing, external: true },
-  { href: LINKS.providers },
-  { href: LINKS.mcpPairing, translated: false },
-  { href: LINKS.privacy },
-  { href: LINKS.codingAgents },
-  { href: LINKS.exporting },
-  { href: LINKS.downloadPage },
-  { href: LINKS.comparison }
+const LINK_TARGETS: Array<string | null> = [
+  LINKS.comingFromFigma,
+  null,
+  LINKS.providers,
+  LINKS.privacy,
+  LINKS.codingAgents,
+  LINKS.exporting,
+  LINKS.downloadPage,
+  LINKS.comparison
 ]
 
 function target(index: number): string | undefined {
-  const link = LINK_TARGETS[index]
-  if (!link) return undefined
-  return link.external ? link.href : localePath(link.href, { translated: link.translated ?? true })
+  const path = LINK_TARGETS[index]
+  return path ? localePath(path) : undefined
 }
 </script>
 

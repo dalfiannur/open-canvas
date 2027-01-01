@@ -1,6 +1,6 @@
 import { Window } from 'happy-dom'
 
-import { rasterImageSize } from '@open-pencil/html-engine'
+import { rasterImageSize } from '@opencanvas/html-engine'
 
 /**
  * Globals Node has that a page must see as the browser's own: events among them, which the

@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { springEasing } from '#dom-css/export/components/motion'
 
-import { es } from '@open-pencil/emit'
-import type { Easing } from '@open-pencil/scene-graph'
-import { segmentProgress, segmentSpring } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import { es } from '@opencanvas/emit'
+import type { Easing } from '@opencanvas/scene-graph'
+import { segmentProgress, segmentSpring } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 /** The generated easing as a function, read as a page would. */
 function easing(source: string): (t: number) => number {

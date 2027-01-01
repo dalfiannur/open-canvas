@@ -1,7 +1,7 @@
 import { tv } from 'tailwind-variants'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import fillSwatchTriggerTheme from '@/theme/paint/swatch-trigger'
 

@@ -1,7 +1,7 @@
-import { remoteFileTitle } from '@open-pencil/core/io/remote'
-import type { DesignViewport } from '@open-pencil/dom-css'
-import { untilAborted } from '@open-pencil/std/timing'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { remoteFileTitle } from '@opencanvas/core/io/remote'
+import type { DesignViewport } from '@opencanvas/dom-css'
+import { untilAborted } from '@opencanvas/std/timing'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { loadHTMLImporter } from '@/app/document/io/importer'
 import type { RenderedWebPage } from '@/app/document/io/url/render/page'

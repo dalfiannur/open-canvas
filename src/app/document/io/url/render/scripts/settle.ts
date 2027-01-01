@@ -11,7 +11,7 @@ interface Activity {
 }
 
 /** Where the activity is kept between runs: each run of the script starts from nothing. */
-const ACTIVITY_KEY = '__openPencilPageActivity'
+const ACTIVITY_KEY = '__openCanvasPageActivity'
 
 function isActivity(value: unknown): value is Activity {
   return typeof value === 'object' && value !== null && 'count' in value

@@ -1,9 +1,9 @@
 import { detectPlatform } from '@tanstack/hotkeys'
 import { defineComponent, h, ref, type Component } from 'vue'
 
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { useCanvasInput } from '@open-pencil/vue/canvas'
-import { useEditorKeyboard } from '@open-pencil/vue/editor/keyboard'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { useCanvasInput } from '@opencanvas/vue/canvas'
+import { useEditorKeyboard } from '@opencanvas/vue/editor/keyboard'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

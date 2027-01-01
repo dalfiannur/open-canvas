@@ -24,7 +24,7 @@ emits `cancel` with `'escape'`. Opening or focusing the picker does not
 emit a color update.
 
 Swatches and pickers show colors in the profiles `provideColorSpace(stored, shown)` from
-`@open-pencil/vue/controls/color-model` declares: the profile colors are stored in, and the one the
+`@opencanvas/vue/controls/color-model` declares: the profile colors are stored in, and the one the
 canvas presents them in. `provideEditor` provides the editor document's profile, and `CanvasRoot`
 reports what its canvas presents, so a Display P3 document's swatches and gradient stops match the
 canvas: in P3 where it presents P3, clipped to sRGB where it falls back. `useColorModel` reads and
@@ -34,8 +34,8 @@ inside an editor calls `provideColorSpace('srgb')` for its own subtree.
 ```vue twoslash
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { ColorPickerRoot } from '@open-pencil/vue/primitives/ColorPicker'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { ColorPickerRoot } from '@opencanvas/vue/primitives/ColorPicker'
 
 const color = ref<Color>({ r: 0.2, g: 0.5, b: 0.9, a: 1 })
 </script>

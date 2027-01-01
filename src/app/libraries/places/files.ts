@@ -4,10 +4,10 @@ import { isEqual } from 'es-toolkit'
 import { basename } from 'pathe'
 import * as v from 'valibot'
 
-import { librarySummarySchema, type LibrarySummary } from '@open-pencil/core/library'
-import type { LibraryLocation, SceneGraph } from '@open-pencil/scene-graph'
-import { isAbortError } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { librarySummarySchema, type LibrarySummary } from '@opencanvas/core/library'
+import type { LibraryLocation, SceneGraph } from '@opencanvas/scene-graph'
+import { isAbortError } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { changeLibraryBindings } from '@/app/libraries/bindings'
@@ -39,7 +39,7 @@ const knownFilesSchema = v.array(v.object({ path: v.string(), summary: librarySu
 
 type KnownLibraryFile = v.InferOutput<typeof knownFilesSchema>[number]
 
-const stored = useLocalStorage<unknown>('open-pencil:library-files', [], {
+const stored = useLocalStorage<unknown>('opencanvas:library-files', [], {
   serializer: StorageSerializers.object,
   writeDefaults: false
 })
@@ -62,8 +62,8 @@ function browserKeepsFiles(): boolean {
 
 /**
  * Whether the document can use library files: one kept on this computer, on the desktop or in a
- * browser that can be given files. A document kept in a bucket or a workspace uses libraries kept
- * there, which others who open it reach too.
+ * browser that can be given files. A document kept in a bucket uses libraries kept there, which
+ * others who open it reach too.
  */
 export function usesLibraryFiles(editor: EditorStore): boolean {
   return !editor.getStorageBinding() && (isTauri() || browserKeepsFiles())

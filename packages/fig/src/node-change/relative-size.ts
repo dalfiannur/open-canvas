@@ -1,7 +1,7 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { RelativeSize, SceneNode } from '@open-pencil/scene-graph'
-import type { SavedRelativeSizes } from '@open-pencil/scene-graph/layout'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { RelativeSize, SceneNode } from '@opencanvas/scene-graph'
+import type { SavedRelativeSizes } from '@opencanvas/scene-graph/layout'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
 
 import { readNodeChangePluginData } from './plugin-data'
 
@@ -28,7 +28,7 @@ function matching(
 export function extractRelativeSizes(
   nc: NodeChange
 ): Pick<SceneNode, 'relativeWidth' | 'relativeHeight'> {
-  const saved = readNodeChangePluginData(nc, OPEN_PENCIL_PLUGIN_DATA.relativeSize)
+  const saved = readNodeChangePluginData(nc, OPEN_CANVAS_PLUGIN_DATA.relativeSize)
   return {
     relativeWidth: matching(saved?.width, nc.size?.x),
     relativeHeight: matching(saved?.height, nc.size?.y)
@@ -42,7 +42,7 @@ export function serializeRelativeSizes(node: SceneNode): void {
   if (node.relativeHeight) saved.height = { ...node.relativeHeight, size: node.height }
   node.pluginData = withPluginData(
     node.pluginData,
-    OPEN_PENCIL_PLUGIN_DATA.relativeSize,
+    OPEN_CANVAS_PLUGIN_DATA.relativeSize,
     saved.width || saved.height ? saved : undefined
   )
 }

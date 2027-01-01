@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Slides
-description: Make a slide deck in OpenPencil, arrange its slides, add speaker notes and animations, present it, and open or export Figma Slides files.
+description: Make a slide deck in Open Canvas, arrange its slides, add speaker notes and animations, present it, and open or export Figma Slides files.
 ---
 
 # Slides
 
-A deck is a document of slides, built from the same layers, components, variables, and libraries as your designs. OpenPencil opens and saves Figma Slides files (`.deck`), and exports decks as PDF and PowerPoint.
+A deck is a document of slides, built from the same layers, components, variables, and libraries as your designs. Open Canvas opens and saves Figma Slides files (`.deck`), and exports decks as PDF and PowerPoint.
 
 <GuideImage name="slides/grid" alt="A deck in Grid view: the filmstrip on the left lists five slides in two sections, and the canvas shows them in rows" />
 

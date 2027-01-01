@@ -1,4 +1,4 @@
-import type { LineMetrics, Paragraph } from '@open-pencil/canvaskit'
+import type { LineMetrics, Paragraph } from '@opencanvas/canvaskit'
 
 import type { TextLayoutBlockLines } from '#core/canvas/text/layout/lines'
 import type { ParagraphNode } from '#core/canvas/text/paragraph/inputs'

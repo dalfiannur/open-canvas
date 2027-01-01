@@ -1,6 +1,6 @@
 import { computed, ref, shallowRef } from 'vue'
 
-import { ACP_AGENTS, type ACPAgentDef, type ACPAgentID } from '@open-pencil/core/constants'
+import { ACP_AGENTS, type ACPAgentDef, type ACPAgentID } from '@opencanvas/core/constants'
 
 import {
   HARNESS_EXECUTABLE,

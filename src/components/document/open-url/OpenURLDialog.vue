@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, useTemplateRef } from 'vue'
 
-import { parseWebAddress } from '@open-pencil/core/io/remote'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { parseWebAddress } from '@opencanvas/core/io/remote'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { openURLDialogOpen, submitOpenURL } from '@/app/document/io/url/dialog'
 import { WEB_PAGE_SIZES, type WebPageSize } from '@/app/document/io/url/viewport'

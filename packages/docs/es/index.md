@@ -3,7 +3,7 @@ layout: page
 landing: true
 sidebar: false
 aside: false
-title: OpenPencil — Editor de diseño de código abierto
+title: Open Canvas — Editor de diseño de código abierto
 description: Alternativa de código abierto a Figma con archivos .fig, IA integrada y automatización completa.
 ---
 

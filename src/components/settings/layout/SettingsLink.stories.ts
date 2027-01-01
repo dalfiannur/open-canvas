@@ -11,7 +11,7 @@ const meta = preview.type<{ args: Args }>().meta({
   title: 'App/Settings/Layout/Link',
   component: SettingsLink,
   args: {
-    href: 'https://openpencil.dev/programmable/mcp-server#webmcp',
+    href: 'https://example.com/programmable/mcp-server#webmcp',
     label: 'WebMCP setup guide'
   },
   render: (args) => ({

@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 import {
   boundEndpoint,
   connectorRoute,
   connectorSublayers,
   createConnector
-} from '@open-pencil/scene-graph/connectors'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/connectors'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { minOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { arrangeLayers } from '#core/layout/arrange/layers'
 

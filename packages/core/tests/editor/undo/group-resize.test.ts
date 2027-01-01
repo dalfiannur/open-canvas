@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { SHAPE_ADDRESS, type KeyframeTrack } from '@open-pencil/scene-graph/motion'
-import { createResizeSnapshot, scaledGeometryChanges } from '@open-pencil/scene-graph/resize'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import type { VectorNetwork } from '@opencanvas/scene-graph'
+import { SHAPE_ADDRESS, type KeyframeTrack } from '@opencanvas/scene-graph/motion'
+import { createResizeSnapshot, scaledGeometryChanges } from '@opencanvas/scene-graph/resize'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 const originalVectorNetwork: VectorNetwork = {
   vertices: [

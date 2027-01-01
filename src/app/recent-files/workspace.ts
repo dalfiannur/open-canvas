@@ -1,15 +1,17 @@
 import { watch } from 'vue'
 
-import { isAbortError } from '@open-pencil/std/errors'
-import { searchFold } from '@open-pencil/std/strings'
-import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
+import { isAbortError } from '@opencanvas/std/errors'
+import { searchFold } from '@opencanvas/std/strings'
+import { useDocumentWorkspace } from '@opencanvas/vue/document/workspace'
 
 import {
   createStorageAdapter,
   sameStorageLocation,
   StorageDocumentNotFoundError,
   storageLocationOf,
-  type StorageDocument
+  storageProviderAvailable,
+  type StorageDocument,
+  type StorageLocation
 } from '@/app/integrations/storage'
 import { openFileFromPath } from '@/app/shell/menu/use'
 import { activeStorageLocation, createStorageWorkspaceSource } from '@/app/storage/workspace/source'
@@ -66,18 +68,26 @@ export function matchingRecentFiles(
   )
 }
 
+/** What `location` lists now; nothing when it cannot be asked. */
+async function listedNow(location: StorageLocation): Promise<readonly StorageDocument[]> {
+  if (!storageProviderAvailable(location)) return []
+  return createStorageAdapter(location)
+    .listDocuments()
+    .catch(() => [])
+}
+
 function isGone(document: RecentDocument, error: unknown): boolean {
   if (isAbortError(error)) return false
   return document.kind === 'local' || error instanceof StorageDocumentNotFoundError
 }
 
 /**
- * Opens a recent file. A stored one opens with the revision its storage lists, so a stale copy on
+ * Opens a recent file. A stored one opens at the version its storage lists, so a stale copy on
  * this device is not taken for current: `listed` is the active storage's listing when the caller
  * has it, and other places are listed here; offline, the copy opens as it is. A local file that
  * cannot open is forgotten, and its error thrown; a stored one only when its storage holds it no
- * more, so one that failed offline, signed out, or during an outage can be tried again. One whose
- * open is cancelled, as by closing its tab, is kept.
+ * more, so one that failed offline or during an outage can be tried again. One whose open is
+ * cancelled, as by closing its tab, is kept.
  */
 export async function openRecentDocument(
   document: RecentDocument,
@@ -92,9 +102,7 @@ export async function openRecentDocument(
     const listing =
       listed && sameStorageLocation(location, activeStorageLocation())
         ? listed
-        : await createStorageAdapter(location)
-            .listDocuments()
-            .catch(() => [])
+        : await listedNow(location)
     const found = listing.find((candidate) => candidate.id === document.documentId)
     await openStorageDocumentInNewTab(
       found ?? { id: document.documentId, name: document.name, updatedAt: document.updatedAt },

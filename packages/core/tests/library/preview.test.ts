@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { getPageBackgrounds } from '@open-pencil/core/figma-api'
-import { createComponentPreview, showPreviewVariant } from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import { getPageBackgrounds } from '@opencanvas/core/figma-api'
+import { createComponentPreview, showPreviewVariant } from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { pageSourceWithBackgrounds } from '#core/figma-api/page-backgrounds'
 

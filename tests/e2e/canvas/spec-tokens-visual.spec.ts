@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
@@ -23,7 +23,7 @@ test('draws a token run with its swatch, and a tokens table by mode', async ({ p
   const canvas = new CanvasHelper(page)
   await canvas.waitForInit()
   const texts = await page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     const graph = store.graph
     const colors = graph.createCollection('Colors')
@@ -50,7 +50,7 @@ test('draws a token run with its swatch, and a tokens table by mode', async ({ p
   await loadSceneFonts(page, texts)
   expect(
     await page.evaluate((ids) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       const renderer = store?.renderer
       return ids.map((id) => {
         const node = store?.graph.getNode(id)
@@ -59,7 +59,7 @@ test('draws a token run with its swatch, and a tokens table by mode', async ({ p
     }, texts)
   ).toEqual(texts.map(() => 'ready'))
   await page.evaluate(async () => {
-    const hooks = window.openPencil?.test?.navigation
+    const hooks = window.openCanvas?.test?.navigation
     if (!hooks) throw new Error('Navigation hooks unavailable')
     await hooks.waitForSettlement()
   })

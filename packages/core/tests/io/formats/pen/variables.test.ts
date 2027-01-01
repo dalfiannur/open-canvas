@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { IORegistry, penFormat } from '@open-pencil/core/io'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { IORegistry, penFormat } from '@opencanvas/core/io'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 const io = new IORegistry([penFormat])
 

@@ -1,4 +1,4 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import { addBoxSizing } from './box'

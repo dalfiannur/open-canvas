@@ -4,7 +4,7 @@ import type { InjectionKey } from 'vue'
 import type { LibraryAssetSource } from '#vue/controls/library-assets/types'
 
 export const LIBRARY_ASSET_SOURCE_KEY: InjectionKey<LibraryAssetSource> = Symbol(
-  'open-pencil-library-asset-source'
+  'opencanvas-library-asset-source'
 )
 
 /** Offers the file's libraries to the pickers inside this component. */

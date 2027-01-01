@@ -1,4 +1,4 @@
-import type { CanvasKit, EncodedImageFormat } from '@open-pencil/canvaskit'
+import type { CanvasKit, EncodedImageFormat } from '@opencanvas/canvaskit'
 
 import type { ExportFormat, RasterExportFormat } from './render'
 

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { createValueHistory, emptyEntry, setValue } from '@open-pencil/test-support/undo'
+import { createValueHistory, emptyEntry, setValue } from '@opencanvas/test-support/undo'
 
 test('a change a step caused joins it, so undo and redo apply them together', () => {
   const { undo, state, applied } = createValueHistory()

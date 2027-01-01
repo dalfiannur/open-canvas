@@ -1,0 +1,13 @@
+{
+  "heading": "Guardar en el almacenamiento",
+  "description": "Guarda este diseño en tu bucket de almacenamiento, sincronizado entre tus dispositivos.",
+  "where": "Ubicación",
+  "action": "Guardar",
+  "name": "Nombre",
+  "offlineHeading": "No tienes conexión",
+  "offlineDescription": "Conéctate a internet para guardar en tu bucket. No ha cambiado nada en este dispositivo.",
+  "failedHeading": "No se pudo guardar",
+  "failedDescription": "Tu almacenamiento no aceptó el archivo. Inténtalo de nuevo en un momento.",
+  "uploading": "Subiendo… {sent} de {total}",
+  "note": "La copia guardada se abre en esta pestaña y se guarda mientras trabajas. El archivo de este dispositivo no cambia."
+}

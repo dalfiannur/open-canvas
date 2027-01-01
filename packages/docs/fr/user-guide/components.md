@@ -45,7 +45,7 @@ Vous pouvez aussi faire un clic droit sur un composant sur le canevas et choisir
 
 Modifiez le composant : sa taille, ses couleurs, son texte, sa disposition ou les calques qu’il contient. Toutes les instances suivent, sauf là où vous avez vous-même modifié une instance.
 
-Pour trouver le composant dont provient une instance, faites un clic droit sur l’instance et choisissez **Aller au composant principal**. OpenPencil ouvre sa page et le sélectionne.
+Pour trouver le composant dont provient une instance, faites un clic droit sur l’instance et choisissez **Aller au composant principal**. Open Canvas ouvre sa page et le sélectionne.
 
 ## Modifier une seule instance
 

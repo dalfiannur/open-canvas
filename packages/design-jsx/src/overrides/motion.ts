@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   keyframesSpecSchema,
   keyframeTracksFromSpec,
@@ -8,7 +8,7 @@ import {
   presetsFromSpec,
   timelineFromSpec,
   timelineSpecSchema
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 
 import { parseScriptInput } from '../schema'
 

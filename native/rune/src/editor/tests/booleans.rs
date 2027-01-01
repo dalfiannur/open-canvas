@@ -1,6 +1,6 @@
 //! Boolean operations by key and from the panel's header.
 
-use open_pencil_native_model::{boolean::BooleanOp, create::NewLayer, layout::Unmeasured};
+use opencanvas_native_model::{boolean::BooleanOp, create::NewLayer, layout::Unmeasured};
 
 use super::*;
 

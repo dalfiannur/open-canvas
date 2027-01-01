@@ -2,9 +2,9 @@
 import { sumBy } from 'es-toolkit'
 import { computed } from 'vue'
 
-import { isLibraryCollection } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { isLibraryCollection } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import IconButton from '@/components/ui/button/IconButton.vue'

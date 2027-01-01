@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { footerColumns } from '#docs-config/theme/site/links'
 import { SITE_MESSAGES } from '#docs-config/theme/site/messages'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 const DOCS = join(await resolveWorkspaceRoot(import.meta.dir), 'packages/docs')
 
@@ -32,6 +32,7 @@ describe('site footer', () => {
       column.links.map((link) => link.href)
     )
     expect(hrefs).toContain('/de/download')
-    expect(hrefs).toContain('/cloud/legal/terms')
+    expect(hrefs).toContain('/de/overview/privacy')
+    expect(hrefs).toContain('/getting-started')
   })
 })

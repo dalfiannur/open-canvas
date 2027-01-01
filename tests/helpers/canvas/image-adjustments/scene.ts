@@ -1,5 +1,5 @@
-import type { ImageFilters, SceneGraph } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import type { ImageFilters, SceneGraph } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
 
 /** No adjustment, each alone at a strong setting, and all seven together. */
 const TILES: ImageFilters[] = [

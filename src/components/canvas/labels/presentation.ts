@@ -1,10 +1,10 @@
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import { canvasLabelForeground } from '@open-pencil/core/canvas'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { normalizeColor } from '@open-pencil/scene-graph/color'
-import { figJamSectionTitleColors } from '@open-pencil/scene-graph/figjam'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { CanvasLabelKind } from '@open-pencil/vue/canvas/labels'
+import { resolveEditorProfile, type Editor } from '@opencanvas/core'
+import { canvasLabelForeground } from '@opencanvas/core/canvas'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { normalizeColor } from '@opencanvas/scene-graph/color'
+import { figJamSectionTitleColors } from '@opencanvas/scene-graph/figjam'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import type { CanvasLabelKind } from '@opencanvas/vue/canvas/labels'
 
 export interface CanvasLabelPresentation {
   /** In the document's profile, as its layers store colors; neutral greys read the same in any. */

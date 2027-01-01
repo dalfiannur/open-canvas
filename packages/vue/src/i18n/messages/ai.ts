@@ -264,27 +264,6 @@ export const aiMessageDefaults = {
   chatAgentNotInstalled:
     'The coding agent is not installed. Install it in Settings, then try again.',
   openProviderSettingsAction: 'Open settings',
-  cloudWorkspace: 'Workspace',
-  cloudWorkspaceHint: 'The workspace whose plan pays for these requests.',
-  cloudAIUnavailable: 'Sign in to an OpenPencil Cloud server that offers AI to use these models.',
-  cloudAINoWorkspace: 'None of your workspaces on this server includes AI.',
-  cloudAICatalogFailed:
-    'OpenPencil Cloud could not list its models. Check your connection and try again.',
-  cloudAIWorkspacesFailed:
-    'OpenPencil Cloud could not check which of your workspaces include AI. Check your connection and try again.',
-  chatCloudCreditsExhausted:
-    'This workspace has used this month’s AI credits. Manage its plan to add more.',
-  chatCloudAllowanceUsed:
-    'This workspace has used this month’s AI allowance. Ask your Cloud administrator to raise it.',
-  chatCloudAllowanceUsedUntil: params(
-    'This workspace has used this month’s AI allowance. It renews on {date}. Ask your Cloud administrator to raise it sooner.'
-  ),
-  connectionTestCloudCreditsExhausted: 'This workspace has no AI credits left this month.',
-  cloudCreditsLeft: params('{credits} credits left'),
-  cloudCreditsRenew: params('Renews {date}'),
-  manageCloudPlanAction: 'Manage plan',
-  chatCloudUnavailable:
-    'OpenPencil Cloud AI is unavailable. Sign in to OpenPencil Cloud and choose a workspace in Settings.',
   visionModelUnavailable: 'Choose a Vision model in Settings before attaching images.',
   chatPiCompanionMissing: 'Pi needs the Harness companion. Run guided setup to install it.',
   chatPiCompanionOutdated:
@@ -301,9 +280,6 @@ export const aiMessageDefaults = {
   aiSetupWelcomeAITitle: 'Design with AI',
   aiSetupWelcomeAIDescription:
     'Connect the AI you already use to edit the canvas and review designs. You can change it later in Settings.',
-  aiSetupWelcomeCloudReadyTitle: 'AI is ready',
-  aiSetupWelcomeCloudReadyDescription:
-    'Your OpenPencil Cloud plan includes AI, so the chat works now with the models it recommends. You can change them later in Settings.',
   aiSetupWelcomeTourTitle: 'Take the tour',
   aiSetupWelcomeTourDescription:
     'A short file that walks through components and slots, working controls, modes, shaders, code, and lint, with a card on each that says what to try.',

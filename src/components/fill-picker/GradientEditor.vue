@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { useColorCSS } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Fill } from '@opencanvas/scene-graph'
+import { useColorCSS } from '@opencanvas/vue/controls/color-model'
+import { useMessages } from '@opencanvas/vue/i18n'
 import {
   GradientEditorRoot,
   GradientEditorBar,
   GradientEditorStop
-} from '@open-pencil/vue/primitives/GradientEditor'
-import { inputValue } from '@open-pencil/vue/shared/dom-events'
+} from '@opencanvas/vue/primitives/GradientEditor'
+import { inputValue } from '@opencanvas/vue/shared/dom-events'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import NumberField from '@/components/inputs/NumberField.vue'

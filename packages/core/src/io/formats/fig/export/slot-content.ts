@@ -1,9 +1,9 @@
-import type { FigSlotContent } from '@open-pencil/fig'
-import { slotContentAssignedBy } from '@open-pencil/fig/instance-overrides'
-import { type FigBlobTable, mapBlobIndices } from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { GUID } from '@open-pencil/scene-graph/primitives'
+import type { FigSlotContent } from '@opencanvas/fig'
+import { slotContentAssignedBy } from '@opencanvas/fig/instance-overrides'
+import { type FigBlobTable, mapBlobIndices } from '@opencanvas/fig/node-change'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { GUID } from '@opencanvas/scene-graph/primitives'
 
 /**
  * The saved slot content the written records assign but do not hold, as when an instance's

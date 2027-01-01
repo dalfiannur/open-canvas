@@ -13,8 +13,8 @@ import { pick } from 'es-toolkit/object'
 import { isEmptyObject, isEqual } from 'es-toolkit/predicate'
 import { kebabCase } from 'es-toolkit/string'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { findLayerByPath, type Behaviour } from '@open-pencil/scene-graph/behaviours'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { findLayerByPath, type Behaviour } from '@opencanvas/scene-graph/behaviours'
 
 import { claimName } from '../storybook/names'
 import { behaviourParts } from './parts'

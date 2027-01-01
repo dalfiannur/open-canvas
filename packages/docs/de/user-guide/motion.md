@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Motion
-description: In OpenPencil die Ebenen eines Rahmens auf einer Zeitleiste animieren, Keyframes und Presets neu timen und die Animation nach Figma und in exportierten Code mitnehmen.
+description: In Open Canvas die Ebenen eines Rahmens auf einer Zeitleiste animieren, Keyframes und Presets neu timen und die Animation nach Figma und in exportierten Code mitnehmen.
 ---
 
 # Motion
@@ -60,7 +60,7 @@ Der Abschnitt **Animationen** des Tabs Motion listet die Presets der ausgewählt
 ## Motion anderswo abspielen
 
 - **Vorschau.** Drücke <Keys mac="⌥ ⌘ ↩" other="Ctrl Alt Enter" /> oder klicke neben **Teilen** auf ▶, und jeder Frame der Seite spielt seine Zeitleiste ab wie auf einer Webseite, in Schleife, wo er sich wiederholt. Die Pause-Taste neben **Vorschau** hält alle an, wo sie sind, und spielt sie weiter; **Zurücksetzen** spielt sie von vorn ab und startet auch die Zeitleisten, die nicht von selbst abspielen.
-- **Figma.** Speichern oder Kopieren behält die Keyframes, die Presets und wie jede Zeitleiste abgespielt wird. Presets, die du in OpenPencil hinzufügst oder änderst, werden in Figma abgespielt, mit ihren Einstellungen im Motion-Panel von Figma.
+- **Figma.** Speichern oder Kopieren behält die Keyframes, die Presets und wie jede Zeitleiste abgespielt wird. Presets, die du in Open Canvas hinzufügst oder änderst, werden in Figma abgespielt, mit ihren Einstellungen im Motion-Panel von Figma.
 - **Präsentationen.** Beim Vorführen einer Folie wird ihre Zeitleiste abgespielt. Um die Folien einer Präsentation Schritt für Schritt zu animieren, verwende den [Tab Animieren](./slides#eine-folie-animieren).
 - **Code.** Im Tab **Code** spielen HTML und Tailwind die Zeitleiste als CSS-Animationen ab, und React- und Vue-Komponenten spielen sie mit der Motion-Bibliothek ab: `motion/react` in React und `motion-v` in Vue. Auch die Füllungs- und Konturanimationen von Vektorebenen, Pfadkürzungen und die Presets Text und Pfad werden exportiert; nur 3D-Felder noch nicht. Siehe [Motion in exported code](/developers/cli/exporting#motion-in-exported-code).
 

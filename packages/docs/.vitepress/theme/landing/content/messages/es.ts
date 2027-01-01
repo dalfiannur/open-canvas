@@ -4,22 +4,16 @@ export const es: LandingMessages = {
   hero: {
     title: 'Diseña sin ataduras.',
     lede: 'Un editor de diseño de código abierto que abre tus archivos de Figma, funciona en tu equipo y permite que tú o tu agente de IA controléis cada capa.',
-    open: 'Hacer el recorrido',
     download: 'Descargar',
     github: 'GitHub',
     productHunt: '#4 Producto del día en Product Hunt'
-  },
-  connect: {
-    title: 'Diseña desde Claude, ChatGPT o tu agente de programación',
-    detail: 'Añade esta dirección como conector y pide un diseño. Gratis y sin cuenta.',
-    guide: 'Guía de configuración'
   },
   loading: 'Cargando el editor',
   features: {
     figma: {
       title: 'Abre lo que ya tienes',
       detail:
-        'OpenPencil lee archivos .fig directamente: páginas, componentes, instancias, variables y auto layout llegan como capas editables, y puedes volver a guardar en .fig. Los archivos de Sketch también se abren, con sus símbolos y estilos compartidos. Pega SVG o abre HTML y CSS, y también se convierten en capas, dispuestas como las dispone un navegador.',
+        'Open Canvas lee archivos .fig directamente: páginas, componentes, instancias, variables y auto layout llegan como capas editables, y puedes volver a guardar en .fig. Los archivos de Sketch también se abren, con sus símbolos y estilos compartidos. Pega SVG o abre HTML y CSS, y también se convierten en capas, dispuestas como las dispone un navegador.',
       hint: 'Este es el propio tour de la app, un archivo .fig real. Abre un capítulo en las capas y explora.'
     },
     design: {
@@ -61,7 +55,7 @@ export const es: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil revisa el diseño mientras trabajas: contraste, texto demasiado pequeño, nombres por defecto, capas ocultas y vacías, grupos sobrantes. Los problemas se marcan en el lienzo, muchos se corrigen con un clic, y las mismas reglas funcionan en la CLI y para los agentes.',
+        'Open Canvas revisa el diseño mientras trabajas: contraste, texto demasiado pequeño, nombres por defecto, capas ocultas y vacías, grupos sobrantes. Los problemas se marcan en el lienzo, muchos se corrigen con un clic, y las mismas reglas funcionan en la CLI y para los agentes.',
       hint: 'Haz clic en una marca del lienzo o aplica una corrección de la lista.'
     },
     ai: {
@@ -85,13 +79,13 @@ export const es: LandingMessages = {
     script: {
       title: 'Automatízalo todo',
       detail:
-        'La CLI openpencil trabaja sobre un archivo sin que la aplicación esté abierta, o controla la aplicación que tienes en marcha. Inspecciona un documento, consúltalo con XPath, revísalo con el linter, expórtalo o ejecuta código de plugins de Figma con eval. El servidor MCP da a los agentes el mismo alcance por stdio o HTTP.',
+        'La CLI opencanvas trabaja sobre un archivo sin que la aplicación esté abierta, o controla la aplicación que tienes en marcha. Inspecciona un documento, consúltalo con XPath, revísalo con el linter, expórtalo o ejecuta código de plugins de Figma con eval. El servidor MCP da a los agentes el mismo alcance por stdio o HTTP.',
       hint: 'Ejecuta un comando y observa el lienzo.'
     },
     sdk: {
       title: 'Intégralo en tu propio producto',
       detail:
-        'OpenPencil es tanto un conjunto de herramientas como una aplicación: un motor independiente del framework, un SDK de Vue sin interfaz y paquetes separados para el grafo de escena y los formatos de archivo. Incrusta un lienzo en tu producto, renderiza y revisa diseños en CI o crea otro editor sobre el mismo motor. Cada lienzo de esta página es ese SDK funcionando dentro de un sitio de documentación.',
+        'Open Canvas es tanto un conjunto de herramientas como una aplicación: un motor independiente del framework, un SDK de Vue sin interfaz y paquetes separados para el grafo de escena y los formatos de archivo. Incrusta un lienzo en tu producto, renderiza y revisa diseños en CI o crea otro editor sobre el mismo motor. Cada lienzo de esta página es ese SDK funcionando dentro de un sitio de documentación.',
       hint: 'El código junto al lienzo es todo lo que hace falta para montar uno.'
     }
   },
@@ -134,7 +128,6 @@ export const es: LandingMessages = {
     shipped: {
       label: 'Publicado',
       entries: [
-        { title: 'OpenPencil Cloud, también autoalojado' },
         { title: 'Pizarras al estilo de FigJam' },
         { title: 'Páginas web desde una URL como capas' },
         { title: 'Agent Skills y subagentes' },
@@ -153,9 +146,7 @@ export const es: LandingMessages = {
         { title: 'Archivos de Sketch' },
         { title: 'Color Display P3' },
         { title: 'Degradados de malla y efectos de shader' },
-        { title: 'Bibliotecas en Cloud y de la comunidad' },
-        { title: 'ChatGPT, Claude y Grok conectados a Cloud' },
-        { title: 'El editor y los documentos compartidos, incrustados en tu sitio' },
+        { title: 'El editor, incrustado en tu sitio' },
         { title: 'Un minimapa del lienzo' }
       ]
     },
@@ -164,7 +155,7 @@ export const es: LandingMessages = {
       entries: [
         {
           title: 'Generación de imágenes y SVG',
-          detail: 'Imágenes e iconos generados con créditos de Cloud.'
+          detail: 'Imágenes e iconos generados a partir de una descripción.'
         },
         {
           title: 'Fidelidad con Figma',
@@ -172,8 +163,7 @@ export const es: LandingMessages = {
         },
         {
           title: 'Plantillas para presentaciones',
-          detail:
-            'Plantillas y temas para presentaciones, y presentar en directo en una sala de Cloud.'
+          detail: 'Plantillas y temas para presentaciones.'
         },
         {
           title: 'Importar sitios web',
@@ -188,14 +178,6 @@ export const es: LandingMessages = {
         {
           title: 'Agentes que trabajan como diseñadores',
           detail: 'Reúne referencias, compara variantes lado a lado y sigue puliendo.'
-        },
-        {
-          title: 'Inicio de sesión único',
-          detail: 'OIDC y SSO para equipos, con cuentas de servicio y webhooks.'
-        },
-        {
-          title: 'Proyectos y carpetas',
-          detail: 'Organiza los espacios de Cloud, con plantillas y búsqueda.'
         }
       ]
     },
@@ -217,37 +199,6 @@ export const es: LandingMessages = {
       ]
     }
   },
-  cloud: {
-    badge: 'Ya disponible',
-    title: 'OpenPencil Cloud',
-    lede: 'El espacio de diseño de tu equipo, alojado por nosotros. Todos editan los mismos archivos en directo, los comparten con un enlace y diseñan con IA pagada con los créditos del plan, sin nada que instalar ni mantener. Empieza gratis con 300 MB y exporta tus archivos como .fig cuando quieras.',
-    signUp: 'Prueba OpenPencil Cloud',
-    plans: 'Ver planes',
-    community: 'Ver archivos de la comunidad',
-    features: [
-      {
-        title: 'Sincronización en tiempo real',
-        detail: 'Cada cambio llega a todo el equipo al instante, en cualquier dispositivo.'
-      },
-      {
-        title: 'Enlaces y comentarios',
-        detail: 'Envía un enlace para revisar un diseño y coméntalo directamente en el lienzo.'
-      },
-      {
-        title: 'Historial de versiones',
-        detail: 'Versiones con nombre y guardados automáticos para ver, restaurar o copiar.'
-      },
-      {
-        title: 'IA incluida en tu plan',
-        detail:
-          'Agentes que diseñan contigo, pagados con los créditos de tu plan, sin claves de API.'
-      },
-      {
-        title: 'Autoalójalo',
-        detail: 'Ejecuta el mismo servidor en tu propia infraestructura, con licencia Apache 2.0.'
-      }
-    ]
-  },
   faq: {
     title: 'Preguntas',
     items: [
@@ -260,32 +211,24 @@ export const es: LandingMessages = {
       {
         question: '¿Es gratis?',
         answer:
-          'La app es gratuita y de código abierto bajo la licencia MIT, sin cuenta y sin periodo de prueba. OpenPencil Cloud es opcional: empieza gratis con 300 MB, y los planes de pago añaden almacenamiento y créditos de IA.',
-        more: 'Ver planes'
+          'La app es gratuita y de código abierto bajo la licencia MIT, sin cuenta y sin periodo de prueba.'
       },
       {
         question: '¿Necesito una clave de API o créditos de IA?',
         answer:
-          'No si ya pagas un agente. Claude Code, Codex, Cursor y otros clientes MCP manejan OpenPencil con la suscripción que ya tienes, y OpenPencil no cobra nada. El chat integrado usa tu propia clave de cualquier proveedor, o créditos de un plan de Cloud.',
+          'No si ya pagas un agente. Claude Code, Codex, Cursor y otros clientes MCP manejan Open Canvas con la suscripción que ya tienes, y Open Canvas no cobra nada. El chat integrado usa tu propia clave de cualquier proveedor.',
         more: 'Modelos y proveedores'
-      },
-      {
-        question:
-          '¿Puedo usarlo con Claude o ChatGPT en lugar de sus propias herramientas de diseño?',
-        answer:
-          'Sí. Añade la dirección de Cloud como conector y el asistente diseña sobre un lienzo real: lo que crea son capas editables que puedes cambiar a mano, guardar como archivo y exportar a .fig, código o PDF.',
-        more: 'Conectar un agente'
       },
       {
         question: '¿Adónde van mis archivos?',
         answer:
-          'A ningún sitio, salvo que tú lo decidas. Los documentos son archivos en tu disco. Un agente emparejado sin cuenta edita el documento abierto en tu navegador, y el servidor no guarda ningún diseño. Los archivos llegan a Cloud solo cuando los guardas allí, y ese servidor puedes alojarlo tú mismo.',
+          'A ningún sitio, salvo que tú lo decidas. Los documentos son archivos en tu disco o en tu propio bucket de almacenamiento. Un agente edita el documento abierto en la app de tu equipo.',
         more: 'Privacidad'
       },
       {
         question: '¿Con qué agentes funciona?',
         answer:
-          'Claude Code, Cursor, Windsurf, Codex, Gemini CLI y cualquier otro cliente MCP, además de ChatGPT, Claude y Grok mediante un conector. Reciben las mismas herramientas que el agente integrado.',
+          'Claude Code, Cursor, Windsurf, Codex, Gemini CLI y cualquier otro cliente MCP. Reciben las mismas herramientas que el agente integrado.',
         more: 'Agentes de programación'
       },
       {
@@ -296,8 +239,7 @@ export const es: LandingMessages = {
       },
       {
         question: '¿Dónde funciona?',
-        answer:
-          'Como app de escritorio en macOS, Windows y Linux, y en cualquier navegador actual sin instalar nada.',
+        answer: 'Como app de escritorio en macOS, Windows y Linux.',
         more: 'Descargar'
       },
       {
@@ -310,9 +252,8 @@ export const es: LandingMessages = {
   },
   closing: {
     title: 'Llévate tus diseños contigo.',
-    download: 'Descargar OpenPencil',
-    docs: 'Leer la documentación',
-    cloud: 'Prueba OpenPencil Cloud'
+    download: 'Descargar Open Canvas',
+    docs: 'Leer la documentación'
   },
   clipboard: {
     copy: 'Copiar',
@@ -348,7 +289,7 @@ export const es: LandingMessages = {
     }
   },
   download: {
-    title: 'Descargar OpenPencil',
+    title: 'Descargar Open Canvas',
     lede: 'La app de escritorio para macOS, Windows y Linux. Gratuita y de código abierto, sin registro.',
     version: 'Versión {version}, publicada el {date}',
     forPlatform: 'Descargar para {platform}',
@@ -377,16 +318,6 @@ export const es: LandingMessages = {
       'No se pudo cargar la lista de descargas. Todos los archivos están en la página de versiones en GitHub.',
     others: {
       title: 'Otras formas de obtenerlo',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'La app de macOS firmada, desde el cask oficial. Homebrew revisa cada actualización, así que puede llegar un poco más tarde que aquí.'
-      },
-      web: {
-        title: 'En el navegador',
-        detail: 'El mismo editor en cloud.openpencil.dev, sin instalar nada.',
-        action: 'Abrir la app web'
-      },
       cli: {
         title: 'Línea de comandos',
         detail: 'Inspecciona, exporta, revisa y automatiza archivos .fig sin abrir la app.'

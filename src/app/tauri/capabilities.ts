@@ -33,7 +33,7 @@ export function readDesktopCapabilities(desktop: boolean, injected: unknown): De
 
 export function desktopCapabilities(): DesktopCapabilities {
   const injected =
-    'window' in globalThis ? globalThis.window.__OPENPENCIL_DESKTOP_CAPABILITIES__ : undefined
+    'window' in globalThis ? globalThis.window.__OPENCANVAS_DESKTOP_CAPABILITIES__ : undefined
   return readDesktopCapabilities(isTauri(), injected)
 }
 

@@ -1,9 +1,9 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { findLayerByPath } from '@open-pencil/scene-graph/behaviours'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { findLayerByPath } from '@opencanvas/scene-graph/behaviours'
 import {
   applyComponentPropertyValue,
   componentPropertyDefinitions
-} from '@open-pencil/scene-graph/components'
+} from '@opencanvas/scene-graph/components'
 
 import { extractPageContext, findPageId } from '#core/io/subgraph'
 import { computeAllLayouts } from '#core/layout'

@@ -14,8 +14,7 @@ Za pierwszym razem konfiguracja z przewodnikiem pyta, w czym AI ma ci pomagać i
 
 - z [agenta programistycznego](./coding-agents), którego masz, na przykład Claude Code lub Codex, w aplikacji desktopowej;
 - z konta u dostawcy AI, takiego jak OpenRouter, Anthropic, OpenAI lub Google, albo z planu ChatGPT;
-- z modelu działającego na twoim komputerze lub na serwerze firmy;
-- z konta [OpenPencil Cloud](/cloud/ai).
+- z modelu działającego na twoim komputerze lub na serwerze firmy.
 
 Strona [Modele i dostawcy](./models-and-providers) opisuje, czego potrzebuje każda z tych opcji. Aby ponownie uruchomić konfigurację, otwórz **Ustawienia → Modele → Uruchom konfigurację z przewodnikiem**.
 
@@ -105,14 +104,14 @@ Karta **Local MCP** ustawia narzędzia dla [agentów programistycznych i innych 
 
 ::: v-pre
 
-**Ustawienia → Prompty** zawierają to, co OpenPencil mówi AI:
+**Ustawienia → Prompty** zawierają to, co Open Canvas mówi AI:
 
-- **Agent projektowy**: twoje instrukcje dla czatu, dodawane po instrukcjach OpenPencil. **Zastąp instrukcje OpenPencil** używa zamiast nich twoich; bez instrukcji OpenPencil AI może słabo korzystać ze swoich narzędzi.
+- **Agent projektowy**: twoje instrukcje dla czatu, dodawane po instrukcjach Open Canvas. **Zastąp instrukcje Open Canvas** używa zamiast nich twoich; bez instrukcji Open Canvas AI może słabo korzystać ze swoich narzędzi.
 - **Recenzja**, **Tytuły czatów** i **Podsumowania kompaktowania**: prompty do tych zadań. To szablony [Knap](https://knap.md), w których `{{ focus }}` wstawia wartość. Edytor zaznacza błędy i pokazuje podgląd wyniku.
 
 :::
 
-**Przywróć domyślne** przywraca instrukcje OpenPencil.
+**Przywróć domyślne** przywraca instrukcje Open Canvas.
 
 ## Łączenie innych narzędzi {#external-mcp-connections}
 
@@ -122,4 +121,4 @@ Z modelem przez API czat pyta przed każdym wywołaniem narzędzi innego serwera
 
 ## Powiadomienia
 
-Gdy AI prosi o pozwolenie, a ty nie odpowiesz w ciągu kilku sekund, OpenPencil wysyła powiadomienie, więc w międzyczasie możesz pracować w innej aplikacji. **Ustawienia → Powiadomienia** mogą też powiadamiać cię o zakończeniu odpowiedzi. W przeglądarce najpierw kliknij tam **Zezwól na powiadomienia**.
+Gdy AI prosi o pozwolenie, a ty nie odpowiesz w ciągu kilku sekund, Open Canvas wysyła powiadomienie, więc w międzyczasie możesz pracować w innej aplikacji. **Ustawienia → Powiadomienia** mogą też powiadamiać cię o zakończeniu odpowiedzi. W przeglądarce najpierw kliknij tam **Zezwól na powiadomienia**.

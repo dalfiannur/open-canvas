@@ -7,7 +7,7 @@ import { loadSceneFonts } from '#tests/helpers/canvas/page-scene'
 /** A text that wraps onto two lines, laid out in its loaded font, as a save writes its glyphs. */
 export async function createWrappedText(page: Page, message: string) {
   const id = await page.evaluate((message) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     const card = store.graph.createNode('FRAME', store.state.currentPageId, {
       name: 'Card',
@@ -47,7 +47,7 @@ export async function saveAsAndReopenWrappedText(page: Page) {
     page.once('dialog', (dialog) => dialog.accept('Card.fig'))
     const download = page.waitForEvent('download')
     await page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Editor unavailable')
       return store.saveFigFileAs()
     })
@@ -57,7 +57,7 @@ export async function saveAsAndReopenWrappedText(page: Page) {
     await picker.dispose()
   }
   await page.evaluate(async (saved) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     await store.openFigFile(new File([new Uint8Array(saved)], 'Card.fig'))
     store.requestRender()
@@ -66,7 +66,7 @@ export async function saveAsAndReopenWrappedText(page: Page) {
 
 export async function readWrappedTextLineCount(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     const message = [...store.graph.nodes.values()].find((node) => node.name === 'Message')
     if (!message) throw new Error('Wrapped text unavailable')
@@ -77,7 +77,7 @@ export async function readWrappedTextLineCount(page: Page) {
 /** Text in a family found nowhere, which draws in the default family's face of its style. */
 export async function createFallbackText(page: Page, { italic = false } = {}) {
   return page.evaluate(async (italic) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     const frame = store.graph.createNode('FRAME', store.state.currentPageId, {
       name: 'Font file regression',
@@ -108,7 +108,7 @@ export async function createFallbackText(page: Page, { italic = false } = {}) {
 
 export async function saveCopyAndReopenFallbackText(page: Page) {
   await page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     let saved: Uint8Array | undefined
     await store.saveFigFileCopy(async (bytes) => {
@@ -121,7 +121,7 @@ export async function saveCopyAndReopenFallbackText(page: Page) {
 
 export async function readFallbackText(page: Page, id: string) {
   return page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     const reopened = store.graph.getNode(id)
     if (!reopened) throw new Error('Fallback text unavailable')

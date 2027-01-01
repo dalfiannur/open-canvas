@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectFills } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectFills } from '@opencanvas/test-support/assert'
 
 import { graphOf } from '#core/figma-api/graph'
 

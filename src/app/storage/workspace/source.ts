@@ -3,7 +3,8 @@ import {
   createStorageAdapter,
   isStorageConfigured,
   sameStorageLocation,
-  storageLocationOf
+  storageLocationOf,
+  storageProviderAvailable
 } from '@/app/integrations/storage'
 import type { StorageDocument, StorageLocation } from '@/app/integrations/storage'
 import {
@@ -35,6 +36,27 @@ export async function purgeUnchangedCopies(
   }
 }
 
+function localDocument(metadata: LocalCanvasMeta): StorageDocument {
+  return {
+    id: metadata.id,
+    name: metadata.name,
+    updatedAt: metadata.updatedAt,
+    metadataAuthoritative: true
+  }
+}
+
+/**
+ * Documents an older version kept here for a provider this build does not have, unsent ones
+ * included: no other place lists them, so storage does, each with the location it is kept under.
+ */
+function documentsOnlyHere(metas: LocalCanvasMeta[]): StorageDocument[] {
+  return metas
+    .filter(
+      (metadata) => metadata.hasFig && !metadata.tombstoned && !storageProviderAvailable(metadata)
+    )
+    .map((metadata) => ({ ...localDocument(metadata), location: storageLocationOf(metadata) }))
+}
+
 /** The configured storage bucket, the location home lists when no other is chosen. */
 export function activeStorageLocation(): StorageLocation {
   return { providerId: activeStorageProviderID.value }
@@ -42,7 +64,8 @@ export function activeStorageLocation(): StorageLocation {
 
 /**
  * Lists one storage location for home: the provider's documents merged with this device's
- * copies, so unsent work shows while the provider is unreachable or not configured.
+ * copies, so unsent work shows while the provider is unreachable or not configured, and after
+ * them the documents only this device has.
  */
 export function createStorageWorkspaceSource(
   onSnapshot: (snapshot: StorageWorkspaceSnapshot) => void,
@@ -55,7 +78,7 @@ export function createStorageWorkspaceSource(
   return {
     subscribe(listener: () => void): () => void {
       return onStorageWorkspaceEvent((event) => {
-        if (isCurrent(event)) listener()
+        if (isCurrent(event) || !storageProviderAvailable(event)) listener()
       })
     },
 
@@ -63,18 +86,13 @@ export function createStorageWorkspaceSource(
       const requested = location()
       const configured = await isStorageConfigured(requested.providerId)
       const localStore = getLocalCanvasStore()
-      const local = (await localStore.listMetas(true)).filter((metadata) =>
-        isHere(metadata, requested)
-      )
-      const localDocuments = local
-        .filter((metadata) => !metadata.tombstoned)
-        .map((metadata) => ({
-          id: metadata.id,
-          name: metadata.name,
-          updatedAt: metadata.updatedAt,
-          metadataAuthoritative: true,
-          revision: metadata.remoteRevision ?? null
-        }))
+      const metas = await localStore.listMetas(true)
+      const local = metas.filter((metadata) => isHere(metadata, requested))
+      const onlyHere = documentsOnlyHere(metas)
+      const localDocuments = [
+        ...local.filter((metadata) => !metadata.tombstoned).map(localDocument),
+        ...onlyHere
+      ]
       if (!configured) {
         if (!isCurrent(requested)) return null
         onSnapshot({ documents: localDocuments, configured })
@@ -99,13 +117,13 @@ export function createStorageWorkspaceSource(
           updatedAt: document.updatedAt,
           syncStatus: 'synced',
           lastSyncedAt: document.updatedAt,
-          lastSyncError: null,
-          remoteRevision: document.revision ?? null
+          lastSyncError: null
         })
       }
       if (!isCurrent(requested)) return null
-      onSnapshot({ documents: reconciliation.documents, configured })
-      return reconciliation.documents
+      const documents = [...reconciliation.documents, ...onlyHere]
+      onSnapshot({ documents, configured })
+      return documents
     },
 
     async loadPreview(id: string): Promise<Uint8Array | null> {

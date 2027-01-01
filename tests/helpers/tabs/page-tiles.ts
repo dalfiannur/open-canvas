@@ -1,7 +1,7 @@
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import type { getCanvasKit } from '@open-pencil/core/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import type { getCanvasKit } from '@opencanvas/core/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 /** A view that holds the fixtures' whole row of 100 px squares at 100%. */
 const VIEW = { width: 800, height: 400 }

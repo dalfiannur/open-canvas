@@ -1,6 +1,6 @@
-import { ALL_TOOLS, toolChangesDocument, isToolExposed } from '@open-pencil/core/tools'
-import type { ToolCapability, ToolDef } from '@open-pencil/core/tools'
-import { appendAll } from '@open-pencil/std/arrays'
+import { ALL_TOOLS, toolChangesDocument, isToolExposed } from '@opencanvas/core/tools'
+import type { ToolCapability, ToolDef } from '@opencanvas/core/tools'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { MCP_GUIDES } from '#mcp/guides'
 import type { ToolAvailability, ToolDescriptor, ToolEffect } from '#mcp/tool/metadata'

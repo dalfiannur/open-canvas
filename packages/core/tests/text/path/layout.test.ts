@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { SceneNode, TextPathData, VectorNetwork } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { loadFigFixture } from '@open-pencil/test-support/fig/fixtures'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { SceneNode, TextPathData, VectorNetwork } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { loadFigFixture } from '@opencanvas/test-support/fig/fixtures'
 
 import {
   calibratePathTextLayout,

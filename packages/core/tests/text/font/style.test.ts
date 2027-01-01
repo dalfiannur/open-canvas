@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { chooseLocalFontMatch, findLocalFont, fontWeightMatchOrder } from '@open-pencil/core/text'
+import { chooseLocalFontMatch, findLocalFont, fontWeightMatchOrder } from '@opencanvas/core/text'
 
 describe('chooseLocalFontMatch', () => {
   const fonts = [

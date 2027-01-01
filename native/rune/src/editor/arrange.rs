@@ -1,7 +1,7 @@
 //! Arranging the selected layers: aligning and spacing them, by the row of buttons in the panel
 //! and Figma's keys, and taking them over and under their siblings with `[` and `]`.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     align::{Arrangement, Edge, arranged},
     history::Property,
     restack::{Restack, restacked},

@@ -1,5 +1,5 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { DerivedTextGlyph } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { DerivedTextGlyph } from '@opencanvas/scene-graph'
 
 type DerivedTextData = NonNullable<NodeChange['derivedTextData']>
 
@@ -9,7 +9,7 @@ type DerivedTextData = NonNullable<NodeChange['derivedTextData']>
  * and later Open Canvas writers follow it, so that length together with every glyph on the one
  * written baseline identifies glyphs that were never laid out at the node's width (#914).
  */
-function isUnshapedOpenPencilText(derivedTextData: DerivedTextData, characters: string): boolean {
+function isUnshapedOpenCanvasText(derivedTextData: DerivedTextData, characters: string): boolean {
   const baselines = derivedTextData.baselines ?? []
   if (derivedTextData.logicalIndexToCharacterOffsetMap?.length !== characters.length + 1) {
     return false
@@ -47,7 +47,7 @@ export function convertFigmaDerivedTextGlyphs(
   blobs: Uint8Array[],
   characters: string
 ): DerivedTextGlyph[] {
-  if (!derivedTextData || isUnshapedOpenPencilText(derivedTextData, characters)) return []
+  if (!derivedTextData || isUnshapedOpenCanvasText(derivedTextData, characters)) return []
   const glyphs: DerivedTextGlyph[] = []
   // Truncated text is laid out whole, with an ellipsis glyph where it is cut; Figma hides the
   // glyphs from `truncationStartIndex` on, so they are not drawn here either.

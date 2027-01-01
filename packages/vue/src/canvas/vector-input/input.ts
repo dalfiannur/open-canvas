@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
 
-import { editsHandlesOnly, type Editor } from '@open-pencil/core'
+import { editsHandlesOnly, type Editor } from '@opencanvas/core'
 
 import {
   finishBend,

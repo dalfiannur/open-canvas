@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 
-import type { LayoutAlign, LayoutCounterAlign } from '@open-pencil/scene-graph'
+import type { LayoutAlign, LayoutCounterAlign } from '@opencanvas/scene-graph'
 
 import preview from '#storybook/preview'
 

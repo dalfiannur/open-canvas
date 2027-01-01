@@ -73,25 +73,14 @@ export async function createTestService() {
     }),
     // Not the wrangler default: a variable of the same name in the process, such as the one GitHub
     // Actions sets to the repository a run belongs to, replaces the configured value.
-    GITHUB_REPOSITORY: 'open-pencil/open-pencil',
+    GITHUB_REPOSITORY: 'dalfiannur/open-canvas',
     POSTHOG_HOST: 'https://eu.i.posthog.com',
     POSTHOG_KEY: 'phc_test',
     GITHUB_TOKEN: 'github-token',
     CLOUDFLARE_ANALYTICS_TOKEN: 'cloudflare-token',
-    ACCESS_TEAM_DOMAIN: 'https://openpencil.cloudflareaccess.com',
+    ACCESS_TEAM_DOMAIN: 'https://opencanvas.cloudflareaccess.com',
     ACCESS_AUD: 'admin-audience',
     POSTHOG_PERSONAL_KEY: 'phx_test',
-    CLOUD_SERVICE_TOKEN: 'cloud-service-token',
-    // Cloud's Worker as its service binding reaches it: through the same outside world as the
-    // rest, so tests answer it with `respond` like any other request.
-    CLOUD: {
-      async fetch(input: RequestInfo | URL, init?: RequestInit) {
-        return services.fetch(input, init)
-      },
-      connect() {
-        throw new Error('The test Cloud binding has no sockets')
-      }
-    },
     // The built dashboard page as the asset binding serves it, at its file path only.
     ASSETS: {
       async fetch(input: RequestInfo | URL) {

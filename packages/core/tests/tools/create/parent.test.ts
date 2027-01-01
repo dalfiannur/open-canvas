@@ -1,14 +1,14 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
 import {
   ALL_TOOLS,
   setVectorGenerator,
   setWebPageImporter,
   type ToolDef
-} from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { graphOf } from '#core/figma-api/graph'
 

@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { RULER_SIZE } from '@open-pencil/core/constants'
+import { RULER_SIZE } from '@opencanvas/core/constants'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'

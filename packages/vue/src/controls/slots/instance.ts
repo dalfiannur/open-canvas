@@ -1,11 +1,11 @@
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   instanceSlotFrames,
   isPreferredComponent,
   nonPreferredLayers,
   ownsSlotContent,
   slotPropertyId
-} from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/slots'
 
 import { useEditor } from '#vue/editor/context'
 import { locale } from '#vue/i18n/locale'

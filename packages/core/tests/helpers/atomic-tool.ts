@@ -4,11 +4,11 @@ import {
   type DocumentChange,
   type EditorProfileInputs,
   type UndoChange
-} from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS, type ToolDef } from '@open-pencil/core/tools'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { UndoManager } from '@open-pencil/scene-graph/undo'
+} from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS, type ToolDef } from '@opencanvas/core/tools'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { UndoManager } from '@opencanvas/scene-graph/undo'
 
 import { replayAtomicChange } from '#core/editor/history/atomic-layout'
 

@@ -1,8 +1,7 @@
 import { onScopeDispose, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
-import { saveDocument } from '@/app/cloud/integration'
 import {
   claimFailureNotice,
   clearSaveFailure,
@@ -42,7 +41,7 @@ function reportAutosaves({ id, store }: Tab): () => void {
     // as through a symbolic link, may have changed the file, and Retry writes it again.
     showSaveFailure(
       options.failureMessage(error),
-      () => saveWithFeedback(() => saveDocument(store), options),
+      () => saveWithFeedback(() => store.saveFigFile(), options),
       options
     )
     const messages = notificationMessages.get()

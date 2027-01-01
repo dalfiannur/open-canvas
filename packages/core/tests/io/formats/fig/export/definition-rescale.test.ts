@@ -1,15 +1,15 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { OpenPencilAPI } from '@open-pencil/core/openpencil-api'
-import { materializeDocument, parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { readFixture } from '@open-pencil/test-support/fig/fixtures'
-import { inheritedNestedBindingRecords } from '@open-pencil/test-support/fig/nested-binding'
-import { capturedFigRecordsSchema } from '@open-pencil/test-support/fig/schema'
+import { createEditor } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { OpenCanvasAPI } from '@opencanvas/core/opencanvas-api'
+import { materializeDocument, parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { readFixture } from '@opencanvas/test-support/fig/fixtures'
+import { inheritedNestedBindingRecords } from '@opencanvas/test-support/fig/nested-binding'
+import { capturedFigRecordsSchema } from '@opencanvas/test-support/fig/schema'
 
 const fixture = readFixture('nested-binding-ownership-records.json', capturedFigRecordsSchema)
 
@@ -23,17 +23,17 @@ test('a placed binding does not freeze an unrelated inherited binding', async ()
   const template = graph.getChildren(expectDefined(sources.get('1:4')))[0]
   const nested = graph.getChildren(root)[0]
   const api = new FigmaAPI(graph)
-  const openpencil = new OpenPencilAPI(api)
+  const opencanvas = new OpenCanvasAPI(api)
   createEditor({ graph })
-  openpencil.bindVariable(nested.id, 'paddingLeft', { id: '293742:7' })
-  openpencil.bindVariable(template.id, 'paddingRight', { id: '293733:7' })
+  opencanvas.bindVariable(nested.id, 'paddingLeft', { id: '293742:7' })
+  opencanvas.bindVariable(template.id, 'paddingRight', { id: '293733:7' })
   await Promise.resolve()
   expect(nested.boundVariables.paddingLeft).toBe('293742:7')
   expect(nested.boundVariables.paddingRight).toBe('293733:7')
   expect(nested.variableBindingScales.paddingRight).toBe(0.25)
   expect(nested.paddingRight).toBe(5)
-  openpencil.unbindVariable(nested.id, 'paddingRight')
-  openpencil.bindVariable(template.id, 'paddingTop', { id: '293733:7' })
+  opencanvas.unbindVariable(nested.id, 'paddingRight')
+  opencanvas.bindVariable(template.id, 'paddingTop', { id: '293733:7' })
   await Promise.resolve()
   expect(nested.boundVariables.paddingRight).toBeUndefined()
   expect(nested.boundVariables.paddingTop).toBe('293733:7')
@@ -50,12 +50,12 @@ test('definition rescale preserves an explicit placed binding in its declaring u
   const template = graph.getChildren(expectDefined(sources.get('1:4')))[0]
   const nested = graph.getChildren(root.id)[0]
   const api = new FigmaAPI(graph)
-  const openpencil = new OpenPencilAPI(api)
+  const opencanvas = new OpenCanvasAPI(api)
   createEditor({ graph })
   expectDefined(api.getNodeById(root.id)).rescale(0.5)
   expectDefined(api.getNodeById(template.id)).rescale(2)
   await Promise.resolve()
-  openpencil.bindVariable(nested.id, 'paddingLeft', { id: '293742:7' })
+  opencanvas.bindVariable(nested.id, 'paddingLeft', { id: '293742:7' })
   expect([root.width, nested.width, nested.paddingLeft]).toEqual([20.5, 10.5, 3])
   expectDefined(api.getNodeById(template.id)).rescale(2)
   await Promise.resolve()

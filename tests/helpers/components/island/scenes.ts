@@ -1,6 +1,6 @@
-import type { ComponentPropertyReference } from '@open-pencil/scene-graph'
-import { withListingPart, type BehaviourTransition } from '@open-pencil/scene-graph/behaviours'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { ComponentPropertyReference } from '@opencanvas/scene-graph'
+import { withListingPart, type BehaviourTransition } from '@opencanvas/scene-graph/behaviours'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 

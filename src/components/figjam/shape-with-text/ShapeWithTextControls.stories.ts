@@ -7,8 +7,8 @@ import type {
   FigJamLineStyle,
   FigJamTextSize,
   FigJamTypeface
-} from '@open-pencil/scene-graph/figjam'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
+} from '@opencanvas/scene-graph/figjam'
+import type { ShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
 
 import preview from '#storybook/preview'
 

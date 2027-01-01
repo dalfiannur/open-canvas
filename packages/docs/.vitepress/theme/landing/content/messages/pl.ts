@@ -4,22 +4,16 @@ export const pl: LandingMessages = {
   hero: {
     title: 'Projektuj bez uzależnienia od dostawcy.',
     lede: 'Edytor graficzny open source, który otwiera pliki Figmy, działa na Twoim komputerze i pozwala Tobie lub Twojemu agentowi AI sterować każdą warstwą.',
-    open: 'Rozpocznij przewodnik',
     download: 'Pobierz',
     github: 'GitHub',
     productHunt: '#4 Produkt dnia na Product Hunt'
-  },
-  connect: {
-    title: 'Projektuj z Claude, ChatGPT lub swoim agentem programistycznym',
-    detail: 'Dodaj ten adres jako konektor, a potem poproś o projekt. Za darmo, bez konta.',
-    guide: 'Instrukcja konfiguracji'
   },
   loading: 'Ładowanie edytora',
   features: {
     figma: {
       title: 'Otwórz to, co już masz',
       detail:
-        'OpenPencil czyta pliki .fig bezpośrednio: strony, komponenty, instancje, zmienne i auto layout trafiają jako edytowalne warstwy, a zapisać możesz znowu do .fig. Otwierają się też pliki Sketch, z symbolami i wspólnymi stylami. Wklej SVG albo otwórz HTML i CSS, a one też stają się warstwami, ułożonymi tak, jak układa je przeglądarka.',
+        'Open Canvas czyta pliki .fig bezpośrednio: strony, komponenty, instancje, zmienne i auto layout trafiają jako edytowalne warstwy, a zapisać możesz znowu do .fig. Otwierają się też pliki Sketch, z symbolami i wspólnymi stylami. Wklej SVG albo otwórz HTML i CSS, a one też stają się warstwami, ułożonymi tak, jak układa je przeglądarka.',
       hint: 'To przewodnik samej aplikacji, prawdziwy plik .fig. Otwórz rozdział w warstwach i poklikaj.'
     },
     design: {
@@ -61,7 +55,7 @@ export const pl: LandingMessages = {
     linting: {
       title: 'Linting',
       detail:
-        'OpenPencil sprawdza projekt w trakcie pracy: kontrast, zbyt mały tekst, domyślne nazwy, ukryte i puste warstwy, zbędne grupy. Problemy są oznaczane na obszarze roboczym, wiele z nich naprawisz jednym kliknięciem, a te same reguły działają w CLI i dla agentów.',
+        'Open Canvas sprawdza projekt w trakcie pracy: kontrast, zbyt mały tekst, domyślne nazwy, ukryte i puste warstwy, zbędne grupy. Problemy są oznaczane na obszarze roboczym, wiele z nich naprawisz jednym kliknięciem, a te same reguły działają w CLI i dla agentów.',
       hint: 'Kliknij znacznik na obszarze roboczym albo zastosuj poprawkę z listy.'
     },
     ai: {
@@ -85,13 +79,13 @@ export const pl: LandingMessages = {
     script: {
       title: 'Wszystko da się oskryptować',
       detail:
-        'CLI openpencil pracuje na pliku bez uruchomionej aplikacji albo steruje otwartą aplikacją. Przejrzyj dokument, odpytaj go przez XPath, sprawdź linterem, wyeksportuj albo uruchom na nim kod wtyczek Figmy przez eval. Serwer MCP daje agentom te same możliwości przez stdio lub HTTP.',
+        'CLI opencanvas pracuje na pliku bez uruchomionej aplikacji albo steruje otwartą aplikacją. Przejrzyj dokument, odpytaj go przez XPath, sprawdź linterem, wyeksportuj albo uruchom na nim kod wtyczek Figmy przez eval. Serwer MCP daje agentom te same możliwości przez stdio lub HTTP.',
       hint: 'Uruchom polecenie i obserwuj obszar roboczy.'
     },
     sdk: {
       title: 'Wbuduj go we własny produkt',
       detail:
-        'OpenPencil to nie tylko aplikacja, ale też zestaw narzędzi: silnik niezależny od frameworka, SDK Vue bez interfejsu oraz osobne pakiety dla grafu sceny i formatów plików. Osadź obszar roboczy w swoim produkcie, renderuj i sprawdzaj projekty w CI albo zbuduj inny edytor na tym samym silniku. Każdy obszar roboczy na tej stronie to właśnie to SDK działające w witrynie z dokumentacją.',
+        'Open Canvas to nie tylko aplikacja, ale też zestaw narzędzi: silnik niezależny od frameworka, SDK Vue bez interfejsu oraz osobne pakiety dla grafu sceny i formatów plików. Osadź obszar roboczy w swoim produkcie, renderuj i sprawdzaj projekty w CI albo zbuduj inny edytor na tym samym silniku. Każdy obszar roboczy na tej stronie to właśnie to SDK działające w witrynie z dokumentacją.',
       hint: 'Kod obok obszaru roboczego wystarczy, żeby go zamontować.'
     }
   },
@@ -134,7 +128,6 @@ export const pl: LandingMessages = {
     shipped: {
       label: 'Wydane',
       entries: [
-        { title: 'OpenPencil Cloud, także na własnym serwerze' },
         { title: 'Tablice w stylu FigJam' },
         { title: 'Strony WWW z adresu URL jako warstwy' },
         { title: 'Agent Skills i subagenci' },
@@ -153,9 +146,7 @@ export const pl: LandingMessages = {
         { title: 'Pliki Sketch' },
         { title: 'Kolory Display P3' },
         { title: 'Gradienty siatkowe i efekty shaderów' },
-        { title: 'Biblioteki w Cloud i od społeczności' },
-        { title: 'ChatGPT, Claude i Grok połączone z Cloud' },
-        { title: 'Edytor i udostępnione dokumenty osadzone na Twojej stronie' },
+        { title: 'Edytor osadzony na Twojej stronie' },
         { title: 'Minimapa płótna' }
       ]
     },
@@ -164,7 +155,7 @@ export const pl: LandingMessages = {
       entries: [
         {
           title: 'Generowanie obrazów i SVG',
-          detail: 'Obrazy i ikony generowane za kredyty Cloud.'
+          detail: 'Obrazy i ikony generowane na podstawie opisu.'
         },
         {
           title: 'Zgodność z Figmą',
@@ -172,7 +163,7 @@ export const pl: LandingMessages = {
         },
         {
           title: 'Szablony prezentacji',
-          detail: 'Szablony i motywy prezentacji oraz prezentowanie na żywo w pokoju Cloud.'
+          detail: 'Szablony i motywy prezentacji.'
         },
         {
           title: 'Import stron internetowych',
@@ -187,14 +178,6 @@ export const pl: LandingMessages = {
         {
           title: 'Agenci, którzy pracują jak projektanci',
           detail: 'Zbieraj inspiracje, porównuj warianty obok siebie i dopracowuj.'
-        },
-        {
-          title: 'Logowanie jednokrotne',
-          detail: 'OIDC i SSO dla zespołów, z kontami usług i webhookami.'
-        },
-        {
-          title: 'Projekty i foldery',
-          detail: 'Porządkuj przestrzenie Cloud, z szablonami i wyszukiwaniem.'
         }
       ]
     },
@@ -217,36 +200,6 @@ export const pl: LandingMessages = {
       ]
     }
   },
-  cloud: {
-    badge: 'Już dostępne',
-    title: 'OpenPencil Cloud',
-    lede: 'Przestrzeń projektowa twojego zespołu, hostowana za ciebie. Wszyscy edytują te same pliki na żywo, udostępniają je linkiem i projektują z AI opłacaną kredytami planu, bez instalowania i utrzymywania czegokolwiek. Zacznij za darmo z 300 MB i eksportuj pliki jako .fig, kiedy chcesz.',
-    signUp: 'Wypróbuj OpenPencil Cloud',
-    plans: 'Zobacz plany',
-    community: 'Pliki społeczności',
-    features: [
-      {
-        title: 'Synchronizacja na żywo',
-        detail: 'Każda zmiana trafia do całego zespołu od razu, na każdym urządzeniu.'
-      },
-      {
-        title: 'Linki i komentarze',
-        detail: 'Wyślij link do przeglądu projektu i omawiaj go bezpośrednio na płótnie.'
-      },
-      {
-        title: 'Historia wersji',
-        detail: 'Nazwane wersje i autozapisy do podglądu, przywrócenia lub skopiowania.'
-      },
-      {
-        title: 'AI w twoim planie',
-        detail: 'Agenci projektujący z tobą, opłacani kredytami planu, bez kluczy API.'
-      },
-      {
-        title: 'Własny serwer',
-        detail: 'Uruchom ten sam serwer na własnej infrastrukturze, na licencji Apache 2.0.'
-      }
-    ]
-  },
   faq: {
     title: 'Pytania',
     items: [
@@ -259,32 +212,24 @@ export const pl: LandingMessages = {
       {
         question: 'Czy to jest darmowe?',
         answer:
-          'Aplikacja jest darmowa i otwartoźródłowa na licencji MIT, bez konta i bez okresu próbnego. OpenPencil Cloud jest opcjonalny: zaczyna się za darmo od 300 MB, a płatne plany dodają miejsce i kredyty AI.',
-        more: 'Zobacz plany'
+          'Aplikacja jest darmowa i otwartoźródłowa na licencji MIT, bez konta i bez okresu próbnego.'
       },
       {
         question: 'Czy potrzebuję klucza API albo kredytów AI?',
         answer:
-          'Nie, jeśli już płacisz za agenta. Claude Code, Codex, Cursor i inne klienty MCP sterują OpenPencil w ramach Twojej subskrypcji, a OpenPencil nic nie nalicza. Wbudowany czat korzysta z Twojego klucza od dowolnego dostawcy albo z kredytów planu Cloud.',
+          'Nie, jeśli już płacisz za agenta. Claude Code, Codex, Cursor i inne klienty MCP sterują Open Canvas w ramach Twojej subskrypcji, a Open Canvas nic nie nalicza. Wbudowany czat korzysta z Twojego klucza od dowolnego dostawcy.',
         more: 'Modele i dostawcy'
-      },
-      {
-        question:
-          'Czy mogę używać go z Claude lub ChatGPT zamiast ich własnych narzędzi do projektowania?',
-        answer:
-          'Tak. Dodaj adres Cloud jako konektor, a asystent projektuje na prawdziwym płótnie: tworzy edytowalne warstwy, które możesz zmieniać ręcznie, zachować jako plik i wyeksportować do .fig, kodu lub PDF.',
-        more: 'Podłącz agenta'
       },
       {
         question: 'Gdzie trafiają moje pliki?',
         answer:
-          'Nigdzie, chyba że tak zdecydujesz. Dokumenty to pliki na Twoim dysku. Agent sparowany bez konta edytuje dokument otwarty w Twojej przeglądarce, a serwer nie przechowuje żadnego projektu. Pliki trafiają do Cloud tylko wtedy, gdy je tam zapiszesz, a ten serwer możesz hostować sam.',
+          'Nigdzie, chyba że tak zdecydujesz. Dokumenty to pliki na Twoim dysku albo w Twoim własnym zasobniku. Agent edytuje dokument otwarty w aplikacji na Twoim komputerze.',
         more: 'Prywatność'
       },
       {
         question: 'Z jakimi agentami działa?',
         answer:
-          'Z Claude Code, Cursorem, Windsurfem, Codexem, Gemini CLI i każdym innym klientem MCP, a także z ChatGPT, Claude i Grokiem przez konektor. Dostają te same narzędzia co wbudowany agent.',
+          'Z Claude Code, Cursorem, Windsurfem, Codexem, Gemini CLI i każdym innym klientem MCP. Dostają te same narzędzia co wbudowany agent.',
         more: 'Agenci programistyczni'
       },
       {
@@ -295,8 +240,7 @@ export const pl: LandingMessages = {
       },
       {
         question: 'Gdzie działa?',
-        answer:
-          'Jako aplikacja desktopowa na macOS, Windowsie i Linuksie oraz w każdej aktualnej przeglądarce, bez instalacji.',
+        answer: 'Jako aplikacja desktopowa na macOS, Windowsie i Linuksie.',
         more: 'Pobierz'
       },
       {
@@ -309,9 +253,8 @@ export const pl: LandingMessages = {
   },
   closing: {
     title: 'Zabierz swoje projekty ze sobą.',
-    download: 'Pobierz OpenPencil',
-    docs: 'Czytaj dokumentację',
-    cloud: 'Wypróbuj OpenPencil Cloud'
+    download: 'Pobierz Open Canvas',
+    docs: 'Czytaj dokumentację'
   },
   clipboard: {
     copy: 'Kopiuj',
@@ -347,7 +290,7 @@ export const pl: LandingMessages = {
     }
   },
   download: {
-    title: 'Pobierz OpenPencil',
+    title: 'Pobierz Open Canvas',
     lede: 'Aplikacja desktopowa na macOS, Windows i Linux. Darmowa i otwartoźródłowa, bez rejestracji.',
     version: 'Wersja {version}, wydana {date}',
     forPlatform: 'Pobierz na {platform}',
@@ -376,16 +319,6 @@ export const pl: LandingMessages = {
       'Nie udało się wczytać listy plików. Wszystkie pliki są na stronie wydań na GitHubie.',
     others: {
       title: 'Inne sposoby',
-      homebrew: {
-        title: 'Homebrew',
-        detail:
-          'Podpisana aplikacja na macOS z oficjalnego casku. Homebrew sprawdza każdą aktualizację, więc może trafić tam nieco później niż tutaj.'
-      },
-      web: {
-        title: 'W przeglądarce',
-        detail: 'Ten sam edytor na cloud.openpencil.dev, bez instalacji.',
-        action: 'Otwórz aplikację webową'
-      },
       cli: {
         title: 'Wiersz poleceń',
         detail: 'Przeglądaj, eksportuj, sprawdzaj i skryptuj pliki .fig bez otwierania aplikacji.'

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { materializeDocument } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 function guid(localID: number): NonNullable<NodeChange['guid']> {
   return { sessionID: 0, localID }
 }

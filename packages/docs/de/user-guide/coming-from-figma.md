@@ -1,23 +1,23 @@
 ---
 pageClass: guide
 title: Umstieg von Figma
-description: Bring deine Figma-Dateien und -Ebenen zu OpenPencil und erfahre, was gleich funktioniert und was anders.
+description: Bring deine Figma-Dateien und -Ebenen zu Open Canvas und erfahre, was gleich funktioniert und was anders.
 ---
 
 # Umstieg von Figma
 
-OpenPencil liest und schreibt Figmas eigene `.fig`-Dateien und verwendet Figmas Namen und Tastenkürzel, sodass das meiste, was du kennst, auch hier funktioniert. Deine Dateien bleiben deine: Sie öffnen sich jederzeit wieder in Figma, wenn du es brauchst.
+Open Canvas liest und schreibt Figmas eigene `.fig`-Dateien und verwendet Figmas Namen und Tastenkürzel, sodass das meiste, was du kennst, auch hier funktioniert. Deine Dateien bleiben deine: Sie öffnen sich jederzeit wieder in Figma, wenn du es brauchst.
 
 ## Deine Dateien mitbringen
 
 1. Öffne die Datei in Figma und wähle **File → Save local copy…**.
-2. Öffne die `.fig`-Datei in OpenPencil oder zieh sie auf das Fenster. Siehe [Öffnen und speichern](./files).
+2. Öffne die `.fig`-Datei in Open Canvas oder zieh sie auf das Fenster. Siehe [Öffnen und speichern](./files).
 
-Beim Speichern schreibt OpenPencil eine `.fig`-Datei, die sich auch in Figma öffnet.
+Beim Speichern schreibt Open Canvas eine `.fig`-Datei, die sich auch in Figma öffnet.
 
 ## Ebenen zwischen beiden kopieren
 
-Wähle Ebenen in Figma aus, drück <Keys mac="⌘ C" other="Ctrl C" /> und füge sie mit <Keys mac="⌘ V" other="Ctrl V" /> in OpenPencil ein. Das funktioniert auch in die andere Richtung. Füllungen, Konturen, Effekte, Text, Auto-Layout, Eckenradien und Vektorpfade kommen mit.
+Wähle Ebenen in Figma aus, drück <Keys mac="⌘ C" other="Ctrl C" /> und füge sie mit <Keys mac="⌘ V" other="Ctrl V" /> in Open Canvas ein. Das funktioniert auch in die andere Richtung. Füllungen, Konturen, Effekte, Text, Auto-Layout, Eckenradien und Vektorpfade kommen mit.
 
 Bilder in eingefügten Ebenen werden von Figma geladen, daher musst du die Figma-Datei, aus der sie stammen, öffnen können. <Keys mac="⌥ ⌘ C" other="Ctrl Alt C" /> und <Keys mac="⌥ ⌘ V" other="Ctrl Alt V" /> kopieren und fügen nur das Aussehen einer Ebene ein, ebenfalls von und nach Figma.
 
@@ -31,13 +31,13 @@ Bilder in eingefügten Ebenen werden von Figma geladen, daher musst du die Figma
 
 ## Was anders funktioniert
 
-- **Bibliotheken.** Figmas Team-Bibliotheken lassen sich nicht mit OpenPencil verbinden. Um hier Komponenten zwischen Dateien zu teilen, [veröffentliche eine OpenPencil-Bibliothek](/user-guide/component-libraries).
+- **Bibliotheken.** Figmas Team-Bibliotheken lassen sich nicht mit Open Canvas verbinden. Um hier Komponenten zwischen Dateien zu teilen, [veröffentliche eine Open Canvas-Bibliothek](/user-guide/component-libraries).
 - **Stile.** Du kannst Stile anwenden und lösen, aber noch nicht erstellen oder bearbeiten. Nimm für neue Farben und Größen [Variablen](./variables).
 - **Schriften.** Die Desktop-App verwendet die Schriften auf deinem Computer. Im Browser können Chrome und Edge sie ebenfalls verwenden, sobald du es erlaubst. Siehe [Schrift wählen](./text-editing#eine-schrift-wahlen).
 - **Prototyping** gibt es noch nicht. Komponenten können in der Vorschau [wie Steuerelemente funktionieren](./components#eine-komponente-wie-ein-bedienelement-funktionieren-lassen), etwa ein Schalter, der umklappt.
-- **Versionsverlauf** gibt es für Dateien in [OpenPencil Cloud](/cloud/).
+- Einen **Versionsverlauf** gibt es noch nicht. Speichere eine Kopie der Datei, um einen früheren Stand zu behalten.
 
-Die [Figma-Funktionsmatrix](/de/reference/figma-compatibility) listet jede Figma-Funktion auf und wie weit OpenPencil sie unterstützt.
+Die [Figma-Funktionsmatrix](/de/reference/figma-compatibility) listet jede Figma-Funktion auf und wie weit Open Canvas sie unterstützt.
 
 ## Statt Plugins und Dev Mode
 

@@ -38,8 +38,8 @@ Avant l’application, la boîte de dialogue indique combien de calques passerai
 
 ## Travailler avec des fichiers Figma
 
-**Ready for dev** et **Completed** s’ouvrent et s’enregistrent comme les statuts propres à Figma, ils s’affichent donc dans Figma et dans Dev Mode. Ils restent ceux de Figma même renommés : **Done** et **Shipped** des modèles s’enregistrent comme Completed ; la boîte de dialogue signale ces statuts. Les autres statuts restent dans le fichier pour OpenPencil, et un statut modifié dans Figma l’emporte à la réouverture du fichier.
+**Ready for dev** et **Completed** s’ouvrent et s’enregistrent comme les statuts propres à Figma, ils s’affichent donc dans Figma et dans Dev Mode. Ils restent ceux de Figma même renommés : **Done** et **Shipped** des modèles s’enregistrent comme Completed ; la boîte de dialogue signale ces statuts. Les autres statuts restent dans le fichier pour Open Canvas, et un statut modifié dans Figma l’emporte à la réouverture du fichier.
 
 ## Laisser les agents lire et définir les statuts
 
-Le chat IA et les agents de code peuvent lister les calques de chaque statut et en définir, par exemple pour trouver tout ce qui est encore en revue. Les scripts utilisent `openpencil.statuses` et `openpencil.setStatus` ; voir [Scripts](/fr/developers/cli/scripting) et les [outils du serveur MCP](/developers/mcp-server#statuses).
+Le chat IA et les agents de code peuvent lister les calques de chaque statut et en définir, par exemple pour trouver tout ce qui est encore en revue. Les scripts utilisent `opencanvas.statuses` et `opencanvas.setStatus` ; voir [Scripts](/fr/developers/cli/scripting) et les [outils du serveur MCP](/developers/mcp-server#statuses).

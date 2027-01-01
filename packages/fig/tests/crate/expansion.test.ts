@@ -5,14 +5,14 @@ import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 import { parseFigBuffer } from '#fig/archive/index'
 import { deflateSync, unzipSync } from 'fflate'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 import {
   buildFigKiwi,
   decompressFigKiwiData,
   parseFigKiwiChunks
-} from '@open-pencil/kiwi/fig/container'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { readFixtureArrayBuffer, readFixtureBytes } from '@open-pencil/test-support/paths'
+} from '@opencanvas/kiwi/fig/container'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { readFixtureArrayBuffer, readFixtureBytes } from '@opencanvas/test-support/paths'
 
 /** A component property definition as far as these tests change it. */
 interface TypedDefault {

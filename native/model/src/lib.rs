@@ -1,4 +1,4 @@
-//! The layer tree OpenPencil's native windows draw and edit: a `.fig` file read into values a
+//! The layer tree Open Canvas's native windows draw and edit: a `.fig` file read into values a
 //! canvas can paint, and the arithmetic of looking at it.
 
 pub mod align;

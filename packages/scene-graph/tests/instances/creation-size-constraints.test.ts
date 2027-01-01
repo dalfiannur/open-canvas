@@ -3,9 +3,9 @@
 
 import { expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { geometryBlobBounds } from '@open-pencil/scene-graph/geometry'
-import { polygonBlob } from '@open-pencil/test-support/geometry'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { geometryBlobBounds } from '@opencanvas/scene-graph/geometry'
+import { polygonBlob } from '@opencanvas/test-support/geometry'
 
 /** A square outline from (0, 0) to (`size`, `size`). */
 function square(size: number): Uint8Array {

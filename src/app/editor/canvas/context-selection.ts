@@ -1,6 +1,6 @@
 import { shallowRef, type Ref } from 'vue'
 
-import { hitTestGuides, type SkiaRenderer } from '@open-pencil/core/canvas'
+import { hitTestGuides, type SkiaRenderer } from '@opencanvas/core/canvas'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

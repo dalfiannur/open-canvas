@@ -1,6 +1,6 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { GeometryPath, VectorNetwork } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { GeometryPath, VectorNetwork } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { decodeVectorNetworkBlob, type StyleOverride } from './network'
 

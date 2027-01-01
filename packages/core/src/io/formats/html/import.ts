@@ -8,14 +8,14 @@ import {
   type DesignResourceFetch,
   type DesignViewport,
   type HTMLToDesignDocumentOptions
-} from '@open-pencil/dom-css'
+} from '@opencanvas/dom-css'
 import {
   designDocumentToLayers,
   type HTMLTheme,
   type ThemeMode
-} from '@open-pencil/dom-css/scene-graph'
-import { createHTMLEngineRuntime, loadHTMLEngine } from '@open-pencil/html-engine'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/dom-css/scene-graph'
+import { createHTMLEngineRuntime, loadHTMLEngine } from '@opencanvas/html-engine'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import type { IconMatcher } from '#core/icons/match'
 import {
@@ -86,7 +86,7 @@ export interface ReadHTMLResult {
 }
 
 /** The base URL a page without one gets, so its relative URLs reach `readAsset`. */
-const ASSET_BASE_URL = 'openpencil-asset:///'
+const ASSET_BASE_URL = 'opencanvas-asset:///'
 
 function resource(
   url: string,
@@ -233,7 +233,7 @@ export async function readHTMLDocument(
  * Reads HTML files where the HTML engine can load, as in the CLI and the MCP server. It does not
  * match inline SVG to icons by how it draws, so opening a page asks no icon service; SVG the page
  * names with `data-icon` is still that icon. `readHTMLDocument` with a matcher matches, as
- * `openpencil import` passes one.
+ * `opencanvas import` passes one.
  */
 export const headlessHTMLReader: IOFormatAdapter<'html'> = {
   id: 'html',

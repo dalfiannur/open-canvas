@@ -4,7 +4,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, jest, test } from '
 import { until } from '@vueuse/core'
 import { effectScope, nextTick, type EffectScope } from 'vue'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { useAutosaveFeedback } from '@/app/document/autosave/feedback'
 import { updateNotificationPreferences } from '@/app/settings/preferences/store'

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import { renderNodesToHTML } from '@open-pencil/core/io/formats/html'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { renderNodesToHTML } from '@opencanvas/core/io/formats/html'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createSlide,
   createSlideGrid,
@@ -10,8 +10,8 @@ import {
   defaultSlideTransition,
   transitionFrames,
   type SlideTransitionStyle
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 import { expect, test } from '../fixtures'
 

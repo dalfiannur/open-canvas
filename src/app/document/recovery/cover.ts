@@ -1,5 +1,5 @@
-import { createPageLayouts, type Editor } from '@open-pencil/core'
-import { documentThumbnailSubject } from '@open-pencil/core/io/formats/fig'
+import { createPageLayouts, type Editor } from '@opencanvas/core'
+import { documentThumbnailSubject } from '@opencanvas/core/io/formats/fig'
 
 /**
  * Draws the cover of a document's recovery copies with `draw`, again only once the cover page

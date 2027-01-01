@@ -1,7 +1,7 @@
 //! Main components and their instances: making one, placing instances from the Assets panel,
 //! making an instance a frame again, going to its component, and keeping instances up to date.
 
-use open_pencil_native_model::{history::Property, remove::Refusal, view::frame_at};
+use opencanvas_native_model::{history::Property, remove::Refusal, view::frame_at};
 use rune::Tx;
 
 use super::{Editor, layers};

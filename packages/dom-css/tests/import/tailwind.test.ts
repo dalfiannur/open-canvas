@@ -2,9 +2,9 @@ import { describe, expect, it } from 'bun:test'
 
 import { compileTailwindCSS } from '#dom-css/index'
 
-import { tailwindCardClasses } from '@open-pencil/test-support/dom-css'
+import { tailwindCardClasses } from '@opencanvas/test-support/dom-css'
 
-describe('@open-pencil/dom-css Tailwind', () => {
+describe('@opencanvas/dom-css Tailwind', () => {
   it('compiles utility candidates through Tailwind', async () => {
     const css = await compileTailwindCSS(['flex', 'w-80', 'p-6', 'rounded-xl'])
 
@@ -26,7 +26,7 @@ describe('@open-pencil/dom-css Tailwind', () => {
   })
 })
 
-describe('@open-pencil/dom-css Tailwind', () => {
+describe('@opencanvas/dom-css Tailwind', () => {
   it('compiles utility candidates through Tailwind', async () => {
     const css = await compileTailwindCSS(tailwindCardClasses)
 

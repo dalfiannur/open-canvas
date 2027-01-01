@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { corePackagePath } from '#core-tests/helpers/paths'
 import { noop } from 'es-toolkit'
 
-import { readFixtureArrayBuffer } from '@open-pencil/test-support/paths'
+import { readFixtureArrayBuffer } from '@opencanvas/test-support/paths'
 
 import { OwnFaceNames, readLocalFace } from '#core/text/font/local'
 import { fontFaceName } from '#core/text/font/variation'

@@ -7,8 +7,8 @@ import type {
 import { noop } from 'es-toolkit'
 import { fromUint8Array, isValid, toUint8Array } from 'js-base64'
 
-import type { SceneGraph, SceneNode as CoreSceneNode } from '@open-pencil/scene-graph'
-import type { GroupFitOptions } from '@open-pencil/scene-graph/group-bounds'
+import type { SceneGraph, SceneNode as CoreSceneNode } from '@opencanvas/scene-graph'
+import type { GroupFitOptions } from '@opencanvas/scene-graph/group-bounds'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { groupFitOptions } from '#core/canvas/boolean'
@@ -384,7 +384,7 @@ export class FigmaAPI extends FigmaStructureMethods implements NodeProxyHost {
   /**
    * The shaders a script can apply: Figma's whose definitions the document holds, by their library
    * key and version, and Open Canvas's own, the `shaders` library's components, as
-   * `openpencil.<Type>`. Open Canvas's are ready to apply once this or `importShaderById` has loaded
+   * `opencanvas.<Type>`. Open Canvas's are ready to apply once this or `importShaderById` has loaded
    * them.
    */
   listAvailableShaders(): Promise<FigmaShader[]> {

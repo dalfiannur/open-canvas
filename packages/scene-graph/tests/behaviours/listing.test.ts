@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   emptyBehaviour,
   groupLabel,
@@ -11,8 +11,8 @@ import {
   withBehaviour,
   withListingPart,
   type BehaviourKind
-} from '@open-pencil/scene-graph/behaviours'
-import { contentPluginData } from '@open-pencil/scene-graph/plugin-data'
+} from '@opencanvas/scene-graph/behaviours'
+import { contentPluginData } from '@opencanvas/scene-graph/plugin-data'
 
 /** A menu's content: a label, a separator, and a group named by its label, holding an item. */
 function content() {

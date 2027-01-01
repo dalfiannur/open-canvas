@@ -10,9 +10,9 @@ import {
   DropdownMenuTrigger
 } from 'reka-ui'
 
-import type { IsometricFace } from '@open-pencil/core/geometry'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { IsometricFace } from '@opencanvas/core/geometry'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import { IconSkew, ISOMETRIC_FACE_ICONS } from '@/components/icons/skew'
 import IconButton from '@/components/ui/button/IconButton.vue'

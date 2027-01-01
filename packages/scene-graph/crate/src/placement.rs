@@ -4,7 +4,7 @@
 //! `getNodeLocalMatrix`). Each operation multiplies in the order the TypeScript does, so the
 //! numbers come out the same.
 
-use open_pencil_fig::model::{ComponentPropType, NodeChange};
+use opencanvas_fig::model::{ComponentPropType, NodeChange};
 use serde::Serialize;
 
 use crate::records::{kiwi_name, plugin_value};

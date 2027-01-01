@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 
-import { isLottieModified, readLottie } from '@open-pencil/scene-graph/lottie'
+import { isLottieModified, readLottie } from '@opencanvas/scene-graph/lottie'
 
 import { useUndoBatch } from '#vue/controls/undo-batch/use'
 import { useEditor } from '#vue/editor/context'

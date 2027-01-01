@@ -12,7 +12,7 @@ export default { title: 'shadcn/Toggle Group', args: { pressed: false, disabled:
 /** An item off and on, in every state, in a group of its own that draws no box. */
 export const Item = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       set: 'Toggle Group Item',
       variants: { pressed: 'Pressed' },
       states: STATES,
@@ -39,7 +39,7 @@ export const Item = {
 /** A group of items, each an instance of the item set, pressed as the group presses it. */
 export const Group = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       behaviour: {},
       reka: 'ToggleGroup',
       text: { Label: '[data-slot=toggle-group-item] > span' },

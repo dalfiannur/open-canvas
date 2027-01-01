@@ -1,7 +1,7 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { blurSigma } from '@open-pencil/scene-graph/blur'
-import { type VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { blurSigma } from '@opencanvas/scene-graph/blur'
+import { type VisualBounds } from '@opencanvas/scene-graph/geometry'
 import {
   combinedPieceMotion,
   STAGGER_PIECE_REST,
@@ -14,9 +14,9 @@ import {
   type MotionPreset,
   type StaggerGrouping,
   type StaggerPieceMotion
-} from '@open-pencil/scene-graph/motion'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { textVerticalOffset } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/motion'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { textVerticalOffset } from '@opencanvas/scene-graph/text'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import type { RenderOverlays } from '#core/canvas/renderer/types'

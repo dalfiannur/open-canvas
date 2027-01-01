@@ -1,10 +1,10 @@
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   CONNECTOR_SEGMENT_HANDLE,
   connectorRouteHandles,
   connectorScreenLabel,
   worldToScreen
-} from '@open-pencil/core/geometry'
+} from '@opencanvas/core/geometry'
 
 import { MOVE_CURSOR, buildResizeCursor } from '#vue/shared/input/geometry'
 import type { DragState } from '#vue/shared/input/types'

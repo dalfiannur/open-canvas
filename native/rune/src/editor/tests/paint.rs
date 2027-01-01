@@ -1,6 +1,6 @@
 //! Adding, changing, and removing fills and strokes in the properties panel.
 
-use open_pencil_native_model::paint::{Fill, Rgba};
+use opencanvas_native_model::paint::{Fill, Rgba};
 
 use super::*;
 

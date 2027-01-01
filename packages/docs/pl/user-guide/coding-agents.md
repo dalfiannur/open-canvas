@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Agenci programistyczni
-description: Używaj Claude Code, Codex, Cursora lub innego agenta programistycznego, którego już masz, jako AI w aplikacji desktopowej OpenPencil.
+description: Używaj Claude Code, Codex, Cursora lub innego agenta programistycznego, którego już masz, jako AI w aplikacji desktopowej Open Canvas.
 ---
 
 # Agenci programistyczni
 
-Aplikacja desktopowa może używać jako swojego AI agenta programistycznego, którego już masz: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursora](#cursor), [Grok Build](#grok-build) lub [Pi](#pi). Agent działa na twoim komputerze w ramach twojej subskrypcji, a OpenPencil daje mu narzędzia do pracy na płótnie.
+Aplikacja desktopowa może używać jako swojego AI agenta programistycznego, którego już masz: Claude Code, Codex, [Antigravity CLI](#antigravity), Gemini CLI, [Cursora](#cursor), [Grok Build](#grok-build) lub [Pi](#pi). Agent działa na twoim komputerze w ramach twojej subskrypcji, a Open Canvas daje mu narzędzia do pracy na płótnie.
 
 Agenci programistyczni wymagają [aplikacji desktopowej](/pl/download): przeglądarka nie może uruchamiać programów na twoim komputerze.
 
@@ -19,7 +19,7 @@ Agenci programistyczni wymagają [aplikacji desktopowej](/pl/download): przeglą
 
 Serwer MCP, który daje agentowi narzędzia do pracy na płótnie, jest wbudowany w aplikację, więc nie trzeba instalować niczego więcej.
 
-**Narzędzia OpenPencil** pokazuje, czy agent ma dostęp do narzędzi płótna. **Sprawdź ponownie** sprawdza jeszcze raz, gdy coś zainstalujesz lub się zalogujesz.
+**Narzędzia Open Canvas** pokazuje, czy agent ma dostęp do narzędzi płótna. **Sprawdź ponownie** sprawdza jeszcze raz, gdy coś zainstalujesz lub się zalogujesz.
 
 Jeśli używasz już agenta w terminalu, może sam się skonfigurować: kliknij **Kopiuj prompt konfiguracji** na jego karcie i wklej prompt do agenta.
 
@@ -102,21 +102,21 @@ W Windows użyj polecenia PowerShell z tamtej strony. Uruchom raz `grok login`, 
 
 ## Pi
 
-Pi działa przez program pomocniczy OpenPencil, który wymaga Node.js 22.15 lub nowszego albo Buna. Konfiguracja z przewodnikiem instaluje go jednym kliknięciem; możesz też zainstalować go sam:
+Pi działa przez program pomocniczy Open Canvas, który wymaga Node.js 22.15 lub nowszego albo Buna. Konfiguracja z przewodnikiem instaluje go jednym kliknięciem; możesz też zainstalować go sam:
 
 ```sh
-npm install -g @open-pencil/harness
+npm install -g @opencanvas/harness
 ```
 
-Pi korzysta z dostawców, do których zalogowałeś się w Pi, więc nie musisz wklejać żadnego klucza. Uruchom `pi`, zaloguj się przez `/login` i wybierz domyślny model przez `/model`. Aby użyć w OpenPencil innego modelu, wpisz go jako `provider/model` w ustawieniach Pi w OpenPencil. Z kluczem [AI Gateway](https://vercel.com/ai-gateway) Pi korzysta zamiast tego z bramy.
+Pi korzysta z dostawców, do których zalogowałeś się w Pi, więc nie musisz wklejać żadnego klucza. Uruchom `pi`, zaloguj się przez `/login` i wybierz domyślny model przez `/model`. Aby użyć w Open Canvas innego modelu, wpisz go jako `provider/model` w ustawieniach Pi w Open Canvas. Z kluczem [AI Gateway](https://vercel.com/ai-gateway) Pi korzysta zamiast tego z bramy.
 
-Pi nie odczytuje obrazów. Po ponownym uruchomieniu Pi lub OpenPencil rozmowa toczy się dalej w nowej sesji Pi.
+Pi nie odczytuje obrazów. Po ponownym uruchomieniu Pi lub Open Canvas rozmowa toczy się dalej w nowej sesji Pi.
 
 ## Rozwiązywanie problemów
 
-- **Nie znaleziono po instalacji.** Aplikacje uruchamiane z Docka lub menu Start nie widzą wszystkich folderów, które widzi terminal. OpenPencil szuka w typowych folderach npm, Buna, Volty, mise i Homebrew. Jeśli twój jest gdzie indziej, dodaj go do `PATH` powłoki logowania i uruchom ponownie OpenPencil.
+- **Nie znaleziono po instalacji.** Aplikacje uruchamiane z Docka lub menu Start nie widzą wszystkich folderów, które widzi terminal. Open Canvas szuka w typowych folderach npm, Buna, Volty, mise i Homebrew. Jeśli twój jest gdzie indziej, dodaj go do `PATH` powłoki logowania i uruchom ponownie Open Canvas.
 - **Wymaga aktualizacji.** Wersja programu pomocniczego Pi nie pasuje do wersji aplikacji. Kliknij przycisk aktualizacji albo uruchom polecenie, które pokazuje konfiguracja z przewodnikiem, a potem **Sprawdź ponownie**.
-- **Agent nie ma dostępu do narzędzi OpenPencil** albo nie może edytować płótna. Sprawdź, czy serwer MCP działa w **Ustawienia → MCP**. Codex pomija serwer OpenPencil, gdy jego własny `config.toml` zawiera serwer o nazwie `open-pencil`: usuń ten wpis.
+- **Agent nie ma dostępu do narzędzi Open Canvas** albo nie może edytować płótna. Sprawdź, czy serwer MCP działa w **Ustawienia → MCP**. Codex pomija serwer Open Canvas, gdy jego własny `config.toml` zawiera serwer o nazwie `opencanvas`: usuń ten wpis.
 - **Agent prosi o zalogowanie.** Kliknij **Zaloguj się** w konfiguracji z przewodnikiem albo zaloguj się własnym poleceniem agenta, a potem wyślij wiadomość ponownie.
 
-Agent pracuje we własnym folderze w danych aplikacji OpenPencil, więc nie przejmuje ustawień projektów z twojego folderu domowego. Nadal używa jednak własnych ustawień, takich jak serwery MCP i reguły w `~/.codex` lub `~/.claude`.
+Agent pracuje we własnym folderze w danych aplikacji Open Canvas, więc nie przejmuje ustawień projektów z twojego folderu domowego. Nadal używa jednak własnych ustawień, takich jak serwery MCP i reguły w `~/.codex` lub `~/.claude`.

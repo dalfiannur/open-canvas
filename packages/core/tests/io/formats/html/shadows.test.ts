@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SHADOW_CARRIER_ATTRIBUTE } from '@open-pencil/dom-css/export'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SHADOW_CARRIER_ATTRIBUTE } from '@opencanvas/dom-css/export'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 import { renderNodesToHTML } from '#core/io/formats/html'
 import { readHTMLDocument } from '#core/io/formats/html/import'

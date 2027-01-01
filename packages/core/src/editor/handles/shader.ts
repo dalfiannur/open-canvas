@@ -1,13 +1,13 @@
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 import {
   shaderOfEffect,
   shaderOfPaint,
   type ShaderComponent,
   type ShaderPaint
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import type { ShaderEdit } from '#core/editor/types'
 import {

@@ -4,7 +4,7 @@ import { compact } from 'es-toolkit/array'
 import { omit } from 'es-toolkit/object'
 import { twirl } from 'twirlwind'
 
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { holdsLayer } from './layers'
 import { cssName, propAttribute } from './names'

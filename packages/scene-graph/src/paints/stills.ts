@@ -1,12 +1,12 @@
 import { sha1 } from '@noble/hashes/legacy.js'
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@opencanvas/std/random'
 
 import { TRANSPARENT } from '../constants'
 import { imagePaintHashes } from '../images'
 import { readAllPluginData, withAllPluginData, type PluginDataField } from '../plugin-data/field'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import type { Size } from '../primitives'
 import type { Fill, SceneNode } from '../types'
 
@@ -134,8 +134,8 @@ function stillPaintRenamer<T extends StillPaint>(field: PluginDataField<T>) {
 
 /** The plugin-data fields whose entries name a paint's still frame: shaders and meshes. */
 const STILL_PAINT_RENAMERS = [
-  stillPaintRenamer(OPEN_PENCIL_PLUGIN_DATA.shader),
-  stillPaintRenamer(OPEN_PENCIL_PLUGIN_DATA.mesh)
+  stillPaintRenamer(OPEN_CANVAS_PLUGIN_DATA.shader),
+  stillPaintRenamer(OPEN_CANVAS_PLUGIN_DATA.mesh)
 ]
 
 /**

@@ -1,5 +1,5 @@
-import { SceneGraph, type HyperlinkTarget, type SceneNode } from '@open-pencil/scene-graph'
-import { UndoManager } from '@open-pencil/scene-graph/undo'
+import { SceneGraph, type HyperlinkTarget, type SceneNode } from '@opencanvas/scene-graph'
+import { UndoManager } from '@opencanvas/scene-graph/undo'
 
 import { prefetchFigmaSchema } from '#core/clipboard'
 import { IS_BROWSER } from '#core/constants'

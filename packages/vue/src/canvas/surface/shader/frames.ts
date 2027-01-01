@@ -1,6 +1,6 @@
 import { inject, provide, type InjectionKey } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 /**
  * Draws one fresh frame of a shader. The source is a WebGPU canvas that keeps the frame only

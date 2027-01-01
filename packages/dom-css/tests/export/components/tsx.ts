@@ -7,7 +7,7 @@ import { createElement, type ComponentType } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ts from 'typescript'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import { linkedApp } from './app'
 
@@ -23,7 +23,7 @@ const APP_PACKAGES = [
   'tailwind-variants'
 ]
 
-const app = linkedApp('open-pencil-react-', APP_PACKAGES)
+const app = linkedApp('opencanvas-react-', APP_PACKAGES)
 
 /** Removes the app the generated components are written into; once a test file is done with it. */
 export const removeApp = () => app.remove()

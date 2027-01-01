@@ -1,17 +1,17 @@
 import { compact } from 'es-toolkit'
 import { toRaw } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   createSceneGeometry,
   transformZoneAt,
   type HandlePosition
-} from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { placeInResizedBounds, selectionPlacement } from '@open-pencil/scene-graph/coordinate'
-import { layerResizes } from '@open-pencil/scene-graph/generated'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/core/geometry'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { placeInResizedBounds, selectionPlacement } from '@opencanvas/scene-graph/coordinate'
+import { layerResizes } from '@opencanvas/scene-graph/generated'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import {
   applyResizedRect,

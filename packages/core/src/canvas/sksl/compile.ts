@@ -1,4 +1,4 @@
-import type { CanvasKit, RuntimeEffect } from '@open-pencil/canvaskit'
+import type { CanvasKit, RuntimeEffect } from '@opencanvas/canvaskit'
 
 import type { SkslProgram } from './program'
 import { packUniforms, type UniformSlot, uniformLayout } from './uniforms'
@@ -13,7 +13,7 @@ export interface CompiledProgram<U extends object = object> {
 
 /**
  * Compiles `program` with CanvasKit's SkSL compiler; throws with Skia's message when it does not
- * compile. The only place a runtime effect is made from source (`@open-pencil/data/no-raw-runtime-effect`).
+ * compile. The only place a runtime effect is made from source (`@opencanvas/data/no-raw-runtime-effect`).
  */
 export function compileProgram<U extends object>(
   ck: CanvasKit,

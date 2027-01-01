@@ -1,8 +1,8 @@
 import { shareVariableConsumptionMaps } from '#fig/node-change/variable/bindings'
 import { omit } from 'es-toolkit/object'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
 
 import type { BoundPropertyClaim } from '../bindings/properties'
 import { UNINHERITED_COMPONENT_FIELDS } from '../fields'

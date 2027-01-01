@@ -2,9 +2,9 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { editingWorldFixture } from '#core-tests/editor/text/helpers'
 
-import { createEditor } from '@open-pencil/core'
-import type { Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import type { Fill } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const RED: Fill = {
   type: 'SOLID',
@@ -144,7 +144,7 @@ describe('panel edits to a text layer whose characters a range styled', () => {
 })
 
 describe('links', () => {
-  const LINK = { type: 'URL' as const, value: 'https://openpencil.dev' }
+  const LINK = { type: 'URL' as const, value: 'https://example.com' }
 
   test('link the selected characters, and undo the link', async () => {
     const { editor, id, node } = await editingWorld()

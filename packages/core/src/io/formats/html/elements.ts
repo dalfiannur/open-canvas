@@ -1,4 +1,4 @@
-import type { DesignElement, DesignNode } from '@open-pencil/dom-css'
+import type { DesignElement, DesignNode } from '@opencanvas/dom-css'
 
 /** The elements among `nodes` and everything they hold, in document order. */
 export function designElements(nodes: readonly DesignNode[]): DesignElement[] {

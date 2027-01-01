@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { finishRenderPlacement, resolveRenderPlacement } from '#core/design-jsx/placement'
 import { graphOf } from '#core/figma-api/graph'

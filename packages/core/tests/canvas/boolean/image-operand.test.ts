@@ -1,10 +1,10 @@
 import { afterAll, describe, expect, test } from 'bun:test'
 
-import type { Path } from '@open-pencil/canvaskit'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Path } from '@opencanvas/canvaskit'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { makeBooleanOperationPath } from '#core/canvas/boolean'
 import { forEachVerb } from '#core/canvas/paths/verbs'

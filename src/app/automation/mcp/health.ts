@@ -1,9 +1,9 @@
 import { promiseTimeout } from '@vueuse/core'
 import { ref } from 'vue'
 
-import { AUTOMATION_HTTP_PORT } from '@open-pencil/core/constants'
-import { parseToolDescriptor, type ToolDescriptor } from '@open-pencil/mcp/tools'
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { AUTOMATION_HTTP_PORT } from '@opencanvas/core/constants'
+import { parseToolDescriptor, type ToolDescriptor } from '@opencanvas/mcp/tools'
+import { DEADLINE_MS } from '@opencanvas/std/timing'
 
 import { APP_VERSION } from '@/app/runtime/version'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
@@ -30,7 +30,7 @@ export interface AutomationHealth {
 }
 
 /**
- * The port the desktop app started the server on, which `OPENPENCIL_MCP_PORT` may have chosen
+ * The port the desktop app started the server on, which `OPENCANVAS_MCP_PORT` may have chosen
  * over Settings; null while it runs none.
  */
 export const runningAutomationPort = ref<number | null>(null)
@@ -42,14 +42,14 @@ export const runningAutomationPort = ref<number | null>(null)
  * it may read (`discovery_for_sandbox` in `desktop/src/lib.rs`).
  */
 export function automationHTTPURL(): string {
-  if (import.meta.env.DEV) return __OPENPENCIL_LOCAL_AUTOMATION_HTTP_URL__
+  if (import.meta.env.DEV) return __OPENCANVAS_LOCAL_AUTOMATION_HTTP_URL__
   const configured = canRunHostProcesses() ? mcpPort.value : AUTOMATION_HTTP_PORT
   return `http://127.0.0.1:${runningAutomationPort.value ?? configured}`
 }
 
 /** Where the editor registers with the server: the development server's, else the same port. */
 export function automationWebSocketURL(): string {
-  if (import.meta.env.DEV) return __OPENPENCIL_LOCAL_AUTOMATION_URL__
+  if (import.meta.env.DEV) return __OPENCANVAS_LOCAL_AUTOMATION_URL__
   return automationHTTPURL().replace(/^http/, 'ws')
 }
 

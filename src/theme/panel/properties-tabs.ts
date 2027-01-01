@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /**
  * Tabs across the top of the right panel. Tabs with icons show their labels together once the row

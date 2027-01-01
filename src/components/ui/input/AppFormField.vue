@@ -13,7 +13,6 @@ const {
   id: givenId,
   error = null,
   hint,
-  size = 'md',
   labelHidden = false,
   labelFor = true,
   class: className,
@@ -23,7 +22,6 @@ const {
   id?: string
   error?: string | null
   hint?: string
-  size?: 'md' | 'lg'
   /** Shown only to screen readers, for a control whose placeholder already says what it is. */
   labelHidden?: boolean
   /** False for a control that a `<label for>` can't name, such as a radio group or a select. */
@@ -35,7 +33,7 @@ const {
 const generatedId = useId()
 const id = computed(() => givenId ?? generatedId)
 const cls = computed(() => {
-  const field = formField({ size })
+  const field = formField()
   return {
     root: field.root({ class: [ui?.root, normalizeClass(className)] }),
     labelRow: field.labelRow({ class: ui?.labelRow }),

@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { ComponentPropertyDefinition } from '@open-pencil/scene-graph'
+import type { ComponentPropertyDefinition } from '@opencanvas/scene-graph'
 
 import type { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'

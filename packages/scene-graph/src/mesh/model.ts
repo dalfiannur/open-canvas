@@ -6,13 +6,13 @@ import {
   stillPaintOf,
   withStillPaints
 } from '../paints/stills'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import type { Fill, SceneNode } from '../types'
 import type { MeshGradient, MeshPaint } from './schema'
 
 /** Every mesh a node's fills and strokes draw, whether or not a paint still shows it. */
 export function readMeshPaints(node: Pick<SceneNode, 'pluginData'>): MeshPaint[] {
-  return readStillPaints(node, OPEN_PENCIL_PLUGIN_DATA.mesh)
+  return readStillPaints(node, OPEN_CANVAS_PLUGIN_DATA.mesh)
 }
 
 /**
@@ -20,7 +20,7 @@ export function readMeshPaints(node: Pick<SceneNode, 'pluginData'>): MeshPaint[]
  * for any other paint, including one whose image was replaced, which then draws as that image.
  */
 export function meshOfPaint(node: Pick<SceneNode, 'pluginData'>, paint: Fill): MeshPaint | null {
-  return stillPaintOf(node, paint, OPEN_PENCIL_PLUGIN_DATA.mesh)
+  return stillPaintOf(node, paint, OPEN_CANVAS_PLUGIN_DATA.mesh)
 }
 
 /**
@@ -32,7 +32,7 @@ export function withMeshPaints(
   paints: readonly Fill[],
   meshes: readonly MeshPaint[] = []
 ): SceneNode['pluginData'] {
-  return withStillPaints(node, paints, OPEN_PENCIL_PLUGIN_DATA.mesh, meshes)
+  return withStillPaints(node, paints, OPEN_CANVAS_PLUGIN_DATA.mesh, meshes)
 }
 
 /** A new paint that draws `mesh`, and the mesh entry it shows. */

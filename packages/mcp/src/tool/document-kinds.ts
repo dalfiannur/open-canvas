@@ -1,7 +1,7 @@
 import type { RegisteredTool } from '@modelcontextprotocol/server'
 import * as v from 'valibot'
 
-import { DOCUMENT_KINDS, type DocumentKind } from '@open-pencil/scene-graph'
+import { DOCUMENT_KINDS, type DocumentKind } from '@opencanvas/scene-graph'
 
 import type { RPCSender } from '#mcp/tool/rpc'
 

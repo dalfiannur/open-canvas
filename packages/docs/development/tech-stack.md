@@ -26,9 +26,9 @@
 
 ```json
 {
-  "@open-pencil/canvaskit": "workspace:*",
+  "@opencanvas/canvaskit": "workspace:*",
   "vue": "^3.5.41",
-  "@open-pencil/taffy": "workspace:*",
+  "@opencanvas/taffy": "workspace:*",
   "nanoevents": "^9.1.0",
   "sucrase": "^3.35.1",
   "reka-ui": "^2.10.3",
@@ -57,7 +57,7 @@ Before using an unfamiliar dependency API or writing a replacement, inspect exis
 | Motion (use the Vue section) | https://motion.dev/llms.txt                                                                    |
 | Valibot                      | https://valibot.dev/llms.txt                                                                   |
 | es-toolkit                   | https://es-toolkit.dev/llms.txt                                                                |
-| CanvasKit                    | https://skia.org/docs/user/modules/canvaskit/ and installed `@open-pencil/canvaskit/types/index.d.ts`. |
+| CanvasKit                    | https://skia.org/docs/user/modules/canvaskit/ and installed `@opencanvas/canvaskit/types/index.d.ts`. |
 
 VueUse serves HTML at its `llms.txt` URL; Tailwind CSS and Skia have no verified index. If an index disappears or returns HTML, fall back to official API documentation, not guessed methods or unofficial generated indexes.
 

@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { componentDependencies } from '#fig/document/component/dependencies'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('collects component dependencies from instances, inactive defaults and nested assignments', () => {
   const source = {

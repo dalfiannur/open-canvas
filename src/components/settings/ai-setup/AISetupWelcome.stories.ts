@@ -8,7 +8,6 @@ interface Args {
   offersTour?: boolean
   tourOpening?: boolean
   tourFailed?: boolean
-  cloudReady?: boolean
 }
 
 const meta = preview.type<{ args: Args }>().meta({
@@ -53,11 +52,6 @@ export const TourFailed = meta.story({
     const row = tourRow()
     await expect(row && within(row).getByRole('button')).toBeEnabled()
   }
-})
-
-/** Signing in to Cloud set AI up while the welcome showed, so it says AI is ready. */
-export const CloudReady = meta.story({
-  args: { cloudReady: true }
 })
 
 /** A phone-width section: the button moves under the text instead of overflowing. */

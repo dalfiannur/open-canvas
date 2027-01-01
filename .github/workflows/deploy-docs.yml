@@ -46,7 +46,10 @@ jobs:
           key: landing-posters-${{ steps.fingerprint.outputs.fingerprint }}
           lookup-only: true
 
-      - run: bun run --filter @open-pencil/docs build:site
+      # The landing's tour has shader fills, whose stills draw in a headless Chromium.
+      - uses: ./.github/actions/setup/playwright
+
+      - run: bun run --filter @opencanvas/docs build:site
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -154,4 +157,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy packages/docs/.vitepress/dist --project-name=openpencil-docs --branch=master
+          command: pages deploy packages/docs/.vitepress/dist --project-name=opencanvas-docs --branch=master

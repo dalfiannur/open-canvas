@@ -1,15 +1,15 @@
 import { stat, readFile } from '@tauri-apps/plugin-fs'
 
-import { ResourceCache } from '@open-pencil/core/cache/resource'
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
+import { ResourceCache } from '@opencanvas/core/cache/resource'
+import { parseFigFile } from '@opencanvas/core/io/formats/fig'
 import {
   librarySummary,
   readPublishedLibraryRevision,
   type ComponentLibraryRevision,
   type LibraryCatalog,
   type LibrarySummary
-} from '@open-pencil/core/library'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@opencanvas/core/library'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { StorageDocumentNotFoundError } from '@/app/integrations/storage/errors'
 import type { StorageAdapter } from '@/app/integrations/storage/types'
@@ -209,7 +209,7 @@ export function bucketLibraryDocument(
   adapter: StorageAdapter,
   documentId: string
 ): LibraryDocumentSource {
-  const read = async () => (await adapter.getDocument(documentId)).bytes
+  const read = () => adapter.getDocument(documentId)
   return {
     // The document's own bytes mark its version, not its metadata, which outlives a delete that
     // removed only the document.

@@ -1,6 +1,6 @@
 import { PopoverRoot, PopoverTrigger, PopoverPortal, PopoverContent } from 'reka-ui'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
 
 import preview from '#storybook/preview'
 

@@ -1,6 +1,6 @@
 //! Masks among siblings, and blend modes: what is drawn on a layer of its own and composited.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     compose::{Blend, Mask, mask_runs},
     document::{Affine, Layer},
     paint::{Effect, Fill, Rgba, blur_sigma},

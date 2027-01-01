@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { colorToHexRaw, tryParseColor } from '@open-pencil/scene-graph/color'
+import { colorToHexRaw, tryParseColor } from '@opencanvas/scene-graph/color'
 import {
   meshCell,
   MESH_GRID_MAX,
@@ -12,10 +12,10 @@ import {
   withMeshCurveReset,
   withMeshPositionReset,
   type MeshGradient
-} from '@open-pencil/scene-graph/mesh'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { inputValue } from '@open-pencil/vue/shared/dom-events'
+} from '@opencanvas/scene-graph/mesh'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { inputValue } from '@opencanvas/vue/shared/dom-events'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import NumberField from '@/components/inputs/NumberField.vue'

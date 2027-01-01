@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { expandWithBoth, readFieldsWithBoth } from '#fig-tests/helpers/fig-crate'
 
-import { runsHeavyTests } from '@open-pencil/test-support/heavy'
-import { readFixtureBytes } from '@open-pencil/test-support/paths'
+import { runsHeavyTests } from '@opencanvas/test-support/heavy'
+import { readFixtureBytes } from '@opencanvas/test-support/paths'
 
 // A design kit of 34 pages and 87,000 records, with nested instances, swaps, and variants.
 test.if(runsHeavyTests)(

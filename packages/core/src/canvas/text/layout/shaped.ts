@@ -1,4 +1,4 @@
-import type { ShapedLine } from '@open-pencil/canvaskit'
+import type { ShapedLine } from '@opencanvas/canvaskit'
 
 import { type BlockPlacement, shapedLinesByLine } from '#core/canvas/text/layout/lines'
 import { lineOffset } from '#core/canvas/text/layout/placement'

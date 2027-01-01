@@ -1,7 +1,7 @@
 import { compact, isEmptyObject } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { CONSTRAINT_PARENT_TYPES } from '@open-pencil/scene-graph/constraints'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { CONSTRAINT_PARENT_TYPES } from '@opencanvas/scene-graph/constraints'
 import {
   enforcedAspectRatio,
   inLayoutFlow,
@@ -10,15 +10,15 @@ import {
   relativeSizeOf,
   isViewport,
   viewportOf
-} from '@open-pencil/scene-graph/layout'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/layout'
+import { FITTED_CONTAINER_TYPES } from '@opencanvas/scene-graph/node-defaults'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 import {
   constrainedChildRect,
   flipChanges,
   resizedGeometryChanges
-} from '@open-pencil/scene-graph/resize'
-import type { Box, LayoutNode } from '@open-pencil/taffy'
+} from '@opencanvas/scene-graph/resize'
+import type { Box, LayoutNode } from '@opencanvas/taffy'
 
 import { ownAxisSizingField } from './axis-sizing'
 import { keepsSavedLayout, usesDetachedDerivedLayout } from './derived'

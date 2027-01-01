@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   statusWorkflowImpact,
   STATUS_WORKFLOW_PRESETS,
   type StatusWorkflow
-} from '@open-pencil/scene-graph/statuses'
+} from '@opencanvas/scene-graph/statuses'
 
 const { review } = STATUS_WORKFLOW_PRESETS
 

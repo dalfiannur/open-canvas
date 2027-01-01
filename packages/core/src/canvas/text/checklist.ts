@@ -1,4 +1,4 @@
-import { paragraphIndexAt } from '@open-pencil/scene-graph/text'
+import { paragraphIndexAt } from '@opencanvas/scene-graph/text'
 
 import type { TextLayout } from '#core/canvas/text/layout'
 import type { TextLayoutMarker } from '#core/canvas/text/layout/types'

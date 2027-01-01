@@ -6,14 +6,14 @@ import type {
   SceneNode,
   SharedStyleKind,
   SharedStyleType
-} from '@open-pencil/scene-graph'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
+} from '@opencanvas/scene-graph'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
 import {
   sharedStyleDetachPatch,
   sharedStylePatch,
   sharedStyleRefKey,
   sharedStyleTypeForKind
-} from '@open-pencil/scene-graph/shared-styles'
+} from '@opencanvas/scene-graph/shared-styles'
 
 import { figmaFills } from '#core/figma-api/accessors/visual'
 import { toFigmaEffect } from '#core/figma-api/effects'

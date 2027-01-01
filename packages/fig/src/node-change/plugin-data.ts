@@ -1,33 +1,33 @@
 import { omit } from 'es-toolkit/object'
 import * as v from 'valibot'
 
-import type { NodeChange, PluginData, PluginRelaunchData } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { NodeChange, PluginData, PluginRelaunchData } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
 import type {
   ExportSetting,
   PluginDataEntry,
   PluginRelaunchDataEntry,
   SceneNode,
   VectorNetwork
-} from '@open-pencil/scene-graph'
-import { EXPORT_COLOR_PROFILE_NAMES } from '@open-pencil/scene-graph/color'
-import { compactExportSetting, type ExportFormatId } from '@open-pencil/scene-graph/export-format'
-import { clampExportScale } from '@open-pencil/scene-graph/export-scale'
+} from '@opencanvas/scene-graph'
+import { EXPORT_COLOR_PROFILE_NAMES } from '@opencanvas/scene-graph/color'
+import { compactExportSetting, type ExportFormatId } from '@opencanvas/scene-graph/export-format'
+import { clampExportScale } from '@opencanvas/scene-graph/export-scale'
 import {
   SHAPE_ADDRESS,
   shapeTrackData,
   shapeTrackOfData,
   type KeyframeTrack
-} from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/scene-graph/motion'
 import {
   hasPluginData,
-  OPEN_PENCIL_PLUGIN_DATA,
-  OPEN_PENCIL_PLUGIN_ID,
+  OPEN_CANVAS_PLUGIN_DATA,
+  OPEN_CANVAS_PLUGIN_ID,
   withPluginData,
   type PluginDataField
-} from '@open-pencil/scene-graph/plugin-data'
-import type { GUID, Rect } from '@open-pencil/scene-graph/primitives'
-import { effectBindingTarget, paintBindingTarget } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/plugin-data'
+import type { GUID, Rect } from '@opencanvas/scene-graph/primitives'
+import { effectBindingTarget, paintBindingTarget } from '@opencanvas/scene-graph/variables'
 
 import { readEffectiveFigmaRawField } from '../source-metadata'
 import {
@@ -41,7 +41,7 @@ import { effectBindingsFromKiwi } from './variable/effects'
 import { staticVariableData } from './variable/expression'
 
 const { boundVariables, exportSettings, libraryLayer, librarySource, shapeTrack, textPathBox } =
-  OPEN_PENCIL_PLUGIN_DATA
+  OPEN_CANVAS_PLUGIN_DATA
 
 const NATIVE_EXPORT_FORMATS: Record<string, ExportFormatId> = {
   PNG: 'png',
@@ -59,7 +59,7 @@ export function readNodeChangePluginData<T>(
 ): T | undefined {
   return field.decode(
     nc.pluginData?.find(
-      (entry) => entry.pluginID === OPEN_PENCIL_PLUGIN_ID && entry.key === field.key
+      (entry) => entry.pluginID === OPEN_CANVAS_PLUGIN_ID && entry.key === field.key
     )?.value
   )
 }
@@ -78,7 +78,7 @@ export function applyExportSettingsPluginData(
 }
 
 /**
- * textPathBox is OpenPencil-only state (the node-local rect the TEXT_PATH
+ * textPathBox is Open Canvas-only state (the node-local rect the TEXT_PATH
  * layout path maps onto, after import-time box expansion and resize scaling).
  * The Kiwi schema has no home for it, and reconstructing it from an expanded,
  * resized node is ambiguous — persist it as plugin data so save/reopen keeps

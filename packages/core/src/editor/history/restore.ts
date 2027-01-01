@@ -5,8 +5,8 @@ import type {
   PluginDataEntry,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { withLiveComments } from '@open-pencil/scene-graph/comments'
+} from '@opencanvas/scene-graph'
+import { withLiveComments } from '@opencanvas/scene-graph/comments'
 
 import type { EditorContext } from '#core/editor/types'
 import { computeAllLayouts } from '#core/layout'

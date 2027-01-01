@@ -9,7 +9,7 @@ import { exportStorybook, type StoryFormat, type StorybookFramework } from '#dom
 import ts from 'typescript'
 
 /** Everything generated stories import, linked so they resolve as in a Storybook project. */
-const app = linkedApp('open-pencil-stories-', [
+const app = linkedApp('opencanvas-stories-', [
   'react',
   'react-dom',
   '@types/react',

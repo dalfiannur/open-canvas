@@ -1,6 +1,6 @@
 import { tryOnScopeDispose } from '@vueuse/core'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 import { useNavigationSettle } from '#vue/shared/input/navigation-settle'
 import type { DragState } from '#vue/shared/input/types'

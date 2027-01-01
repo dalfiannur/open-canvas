@@ -1,11 +1,11 @@
 import { uniqBy } from 'es-toolkit'
 
-import type { Font, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { CONNECTOR_LABEL_FONT } from '@open-pencil/scene-graph/connectors'
-import { FIGJAM_TYPEFACES } from '@open-pencil/scene-graph/figjam'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
-import { STICKY_FONT_FAMILY, STICKY_FONT_WEIGHT } from '@open-pencil/scene-graph/generated'
+import type { Font, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { CONNECTOR_LABEL_FONT } from '@opencanvas/scene-graph/connectors'
+import { FIGJAM_TYPEFACES } from '@opencanvas/scene-graph/figjam'
+import { faceLoadKey } from '@opencanvas/scene-graph/font-style'
+import { STICKY_FONT_FAMILY, STICKY_FONT_WEIGHT } from '@opencanvas/scene-graph/generated'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import type { NodeFontReadiness } from '#core/canvas/text'

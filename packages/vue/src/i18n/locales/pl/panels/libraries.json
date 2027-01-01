@@ -69,14 +69,12 @@
   "cancel": "Anuluj",
   "libraryDestinationFile": "Ten plik",
   "libraryDestinationBucket": "Ten plik, widoczny w swoim buckecie",
-  "libraryDestinationWorkspace": "Ten plik, widoczny w swoim obszarze roboczym",
   "addLibraryFile": "Dodaj plik biblioteki…",
   "libraryFiles": "Pliki bibliotek",
   "noLibraryFiles": "Nie ma jeszcze plików bibliotek",
   "libraryFilesDescription": "Biblioteki opublikowane z plików na tym komputerze. Plik, który z jednej korzysta, pamięta, gdzie ona jest.",
   "libraryFileNotPublished": "Ten plik nie opublikował jeszcze biblioteki",
   "libraryInBucket": "W tym buckecie",
-  "libraryInWorkspace": "W tym obszarze roboczym",
   "libraryStatusOne": "Nie można odczytać biblioteki {name}. Jej komponenty są rysowane z kopii w tym pliku.",
   "libraryStatusMany": {
     "one": "Nie można odczytać {count} biblioteki. Jej komponenty są rysowane z kopii w tym pliku.",
@@ -94,11 +92,7 @@
   "retryLibrary": "Spróbuj ponownie",
   "libraryFileIsAnother": "Ten plik publikuje inną bibliotekę: {name}",
   "libraryFileNameTaken": "Ta przeglądarka używa już innego pliku {name} dla tej biblioteki. Zmień nazwę jednego z nich i spróbuj ponownie.",
-  "communityLibraries": "Społeczność",
-  "communityLibrariesDescription": "Publikowane przez galerię OpenPencil Cloud do użytku w dowolnym dokumencie. Nowe wersje publikowane przez galerię pojawiają się jako aktualizacje.",
   "preferLibrary": "Preferuj tę bibliotekę",
-  "viewLibraryInCommunity": "Zobacz bibliotekę w społeczności",
-  "libraryPublishedNotSaved": "Biblioteka została opublikowana, ale nie udało się zapisać pliku. Zapisz go, aby zachować wersję w pliku.",
   "libraryIdTakenInBucket": "Inny dokument w tym buckecie publikuje {id}. Opublikuj tę bibliotekę pod innym identyfikatorem.",
   "libraryNotNoted": "Inne dokumenty w buckecie nie widzą jeszcze tej wersji {name}"
 }

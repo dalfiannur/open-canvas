@@ -1,6 +1,6 @@
-import type { Effect, NoiseEffectParams, TextureEffectParams } from '@open-pencil/scene-graph'
-import { UNSET_NOISE, UNSET_TEXTURE } from '@open-pencil/scene-graph/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Effect, NoiseEffectParams, TextureEffectParams } from '@opencanvas/scene-graph'
+import { UNSET_NOISE, UNSET_TEXTURE } from '@opencanvas/scene-graph/constants'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { floodColor, type FilterBuilder } from './filter'
 import { svg } from './node'

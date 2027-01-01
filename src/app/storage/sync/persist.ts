@@ -1,4 +1,4 @@
-import { extractFigThumbnailFromReader } from '@open-pencil/fig'
+import { extractFigThumbnailFromReader } from '@opencanvas/fig'
 
 import { storageLocationOf } from '@/app/integrations/storage/location'
 import type { StorageLocation } from '@/app/integrations/storage/types'
@@ -18,8 +18,6 @@ export type PersistStorageCanvasOptions = StorageLocation & {
   name: string
   /** The `.fig`; a save hands over a Blob, which is stored without being read whole. */
   figBytes: Uint8Array | Blob
-  /** The cover the save drew, for a provider that shows one; syncing sends it with the file. */
-  coverBytes?: Uint8Array | null
 }
 
 /** The preview a `.fig` carries, read in place. */
@@ -52,11 +50,9 @@ export async function persistStorageCanvasLocally(
     id: options.canvasId,
     providerId: options.providerId,
     profileId: options.profileId,
-    containerId: options.containerId,
     name: options.name,
     figBytes: options.figBytes,
     thumbBytes: thumbnailBytes,
-    coverBytes: options.coverBytes,
     syncStatus: 'pending'
   })
   await runtime.enqueueCanvas(options.canvasId, metadata.revision)
@@ -75,8 +71,6 @@ export type SeedStorageCanvasOptions = StorageLocation & {
   figBytes: Uint8Array
   thumbnailBytes?: Uint8Array | null
   markSynced?: boolean
-  /** The provider revision the bytes are, so later uploads build on it. */
-  remoteRevision?: string | null
 }
 
 export async function seedStorageCanvasFromRemote(
@@ -86,10 +80,8 @@ export async function seedStorageCanvasFromRemote(
     id: options.canvasId,
     providerId: options.providerId,
     profileId: options.profileId,
-    containerId: options.containerId,
     name: options.name,
     updatedAt: options.updatedAt,
-    remoteRevision: options.remoteRevision ?? null,
     figBytes: options.figBytes,
     // Home shows the preview from the local copy, so a downloaded document brings its own.
     thumbBytes: options.thumbnailBytes ?? (await figThumbnail(options.figBytes)),

@@ -1,7 +1,7 @@
 //! Layout guides over the canvas: as in Figma they draw over everything on the page, clipped
 //! only by their frame and the frames that clip it, and never into exports.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Affine, Layer},
     grids::{GridPattern, LayoutGrid, can_grid},
     view::corners,

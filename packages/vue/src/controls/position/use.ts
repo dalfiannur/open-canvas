@@ -9,9 +9,9 @@ import {
   panelRotation,
   panelRotationChange,
   takesSkew
-} from '@open-pencil/core/geometry'
-import type { NumericNodeProperty, SceneNode } from '@open-pencil/scene-graph'
-import { layerRotates } from '@open-pencil/scene-graph/generated'
+} from '@opencanvas/core/geometry'
+import type { NumericNodeProperty, SceneNode } from '@opencanvas/scene-graph'
+import { layerRotates } from '@opencanvas/scene-graph/generated'
 
 import { MIXED, useNodeProps, type MixedValue } from '#vue/controls/node-props/use'
 import { usePanelSize } from '#vue/controls/panel-size/use'

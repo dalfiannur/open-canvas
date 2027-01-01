@@ -1,13 +1,13 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   interactionStatesOf,
   readBehaviour,
   type Behaviour,
   type InteractionState
-} from '@open-pencil/scene-graph/behaviours'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
-import { createSlotProperty } from '@open-pencil/scene-graph/slots'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/behaviours'
+import { createComponentPropertyId } from '@opencanvas/scene-graph/components'
+import { createSlotProperty } from '@opencanvas/scene-graph/slots'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import { recordSubtreeEdit } from '#core/editor/components/slots/history'
 import type { createVariantActions } from '#core/editor/components/variants'

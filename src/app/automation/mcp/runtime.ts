@@ -1,6 +1,6 @@
 import { reactive } from 'vue'
 
-import { toError } from '@open-pencil/std/errors'
+import { toError } from '@opencanvas/std/errors'
 
 import { connectAutomation } from '@/app/automation/bridge/server'
 import type { EditorStore } from '@/app/editor/active-store'

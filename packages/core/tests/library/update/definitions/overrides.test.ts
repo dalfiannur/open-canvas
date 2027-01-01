@@ -4,10 +4,10 @@ import {
   createLibraryRevision,
   materializeLibraryAsset,
   updateLibraryDefinitions
-} from '@open-pencil/core/library'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { hasInstanceOverride, recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { getInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/core/library'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { hasInstanceOverride, recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { getInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 
 /** A library whose button holds an icon instance, a label and two notes, with two icon components. */
 function library() {

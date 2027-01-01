@@ -1,13 +1,13 @@
-import type { NodeChange as KiwiNodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { orderKeyBetween } from '@open-pencil/scene-graph/order-keys'
-import { OPEN_PENCIL_PLUGIN_DATA, withPluginData } from '@open-pencil/scene-graph/plugin-data'
+import type { NodeChange as KiwiNodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { orderKeyBetween } from '@opencanvas/scene-graph/order-keys'
+import { OPEN_CANVAS_PLUGIN_DATA, withPluginData } from '@opencanvas/scene-graph/plugin-data'
 import {
   AROUND_SHADER_FRAME,
   readShaderPaints,
   shaderEffectFrame,
   withShaderPaints
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import { mergePluginData } from '../plugin-data'
 import { claimNewGuid, KIWI_EFFECT_TYPE, type SceneNodeToKiwiContext } from './context'
@@ -80,7 +80,7 @@ export function shaderEffectFrameRecord(
     size: nc.size,
     transform: nc.transform,
     fillPaints: [context.fillToKiwiPaint(frame)],
-    pluginData: mergePluginData(withPluginData([], OPEN_PENCIL_PLUGIN_DATA.shaderFrame, true))
+    pluginData: mergePluginData(withPluginData([], OPEN_CANVAS_PLUGIN_DATA.shaderFrame, true))
   }
   if (nc.blendMode) record.blendMode = nc.blendMode
   const effects = nc.effects?.filter((effect) => AROUND_FRAME.has(effect.type))

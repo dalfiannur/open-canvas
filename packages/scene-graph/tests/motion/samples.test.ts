@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { simplifiedSamples } from '@open-pencil/scene-graph/motion'
+import { simplifiedSamples } from '@opencanvas/scene-graph/motion'
 
 const run = (values: number[][]) =>
   values.map((numbers, index) => ({ time: index / (values.length - 1), numbers }))

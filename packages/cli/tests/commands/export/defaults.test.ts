@@ -6,14 +6,14 @@ import { join } from 'node:path'
 import { runCLI } from '#cli-tests/helpers/run'
 import { unzipSync } from 'fflate'
 
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { createRect, firstPageId, makeSceneGraph } from '@open-pencil/test-support/scene'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
+import { createRect, firstPageId, makeSceneGraph } from '@opencanvas/test-support/scene'
 setDefaultTimeout(30_000)
 
 const io = new IORegistry(BUILTIN_IO_FORMATS)
 
 async function createFigFixture() {
-  const dir = await mkdtemp(join(tmpdir(), 'open-pencil-export-cli-'))
+  const dir = await mkdtemp(join(tmpdir(), 'opencanvas-export-cli-'))
   const figPath = join(dir, 'card.fig')
   const graph = makeSceneGraph('Export Page')
   const firstFrame = graph.createNode('FRAME', firstPageId(graph), {
@@ -277,9 +277,9 @@ test('export CLI can write external standalone HTML assets', async () => {
   expect(exitCode).toBe(0)
 
   const html = await Bun.file(output).text()
-  const cssPath = join(dir, 'card-external.assets', 'openpencil.css')
+  const cssPath = join(dir, 'card-external.assets', 'opencanvas.css')
   const css = await Bun.file(cssPath).text()
-  expect(html).toContain('<link rel="stylesheet" href="card-external.assets/openpencil.css">')
+  expect(html).toContain('<link rel="stylesheet" href="card-external.assets/opencanvas.css">')
   expect(html).not.toContain('<style>')
   expect(css).toContain('.flex')
   expect(css).toContain('.op-stage')

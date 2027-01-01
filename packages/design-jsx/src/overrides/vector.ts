@@ -1,12 +1,9 @@
 import * as v from 'valibot'
 
-import type { SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { parseSVGPathData, parseVectorPathData } from '@open-pencil/scene-graph/parse-path'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import {
-  mergeVectorNetworks,
-  transformVectorNetwork
-} from '@open-pencil/scene-graph/vector-network'
+import type { SceneGraph, SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import { parseSVGPathData, parseVectorPathData } from '@opencanvas/scene-graph/parse-path'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { mergeVectorNetworks, transformVectorNetwork } from '@opencanvas/scene-graph/vector-network'
 
 import { normalizeStyleProps } from '.'
 import { designJSXProp } from '../definitions'

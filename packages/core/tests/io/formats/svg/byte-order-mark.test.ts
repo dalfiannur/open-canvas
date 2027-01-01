@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createSVGNodes } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createSVGNodes } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 const BOM = '\uFEFF'
 

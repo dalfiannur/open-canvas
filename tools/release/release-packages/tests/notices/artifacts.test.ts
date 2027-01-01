@@ -9,7 +9,7 @@ import {
   type NoticedArtifact
 } from '#release/notices/artifacts'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 const ARTIFACT: NoticedArtifact = {
   name: 'engine.wasm',

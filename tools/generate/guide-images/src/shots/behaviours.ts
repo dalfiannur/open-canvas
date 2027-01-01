@@ -64,16 +64,16 @@ async function openPicker(page: Page) {
 async function buildSettings(page: Page) {
   await buildScene(page, plans(), 1)
   await page.evaluate(async (source) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
-    await window.openPencil?.test?.automation?.('tool', {
+    const store = window.openCanvas?.getStore?.()
+    if (!store) throw new Error('Open Canvas store not initialized')
+    await window.openCanvas?.test?.automation?.('tool', {
       name: 'render',
       args: { jsx: source, x: 0, y: 400 }
     })
   }, settings())
   await settle(page)
   await page.evaluate((zoom) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const card = store?.graph
       .getChildren(store.state.currentPageId)
       .find((layer) => layer.name === 'Settings')

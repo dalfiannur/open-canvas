@@ -1,6 +1,6 @@
 //! A layer's fills and strokes.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     compose::Blend,
     document::{Layer, Shape as Body, StrokeSide},
     paint::Fill,

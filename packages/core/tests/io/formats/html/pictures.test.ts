@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import { imageHeader, svgDataURL } from '@open-pencil/scene-graph/images'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { imageHeader, svgDataURL } from '@opencanvas/scene-graph/images'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { readHTMLDocument } from '#core/io/formats/html/import'
 

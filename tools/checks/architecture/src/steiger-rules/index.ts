@@ -28,7 +28,7 @@ import {
 
 /**
  * The longest sibling folder a file's name starts with, as `folder-` or, for a plural folder, its
- * singular: `cloud-portal-settings.ts` belongs in `cloud-portal/` even beside `cloud/`.
+ * singular: `sign-in-form.ts` belongs in `sign-in/` even beside `sign/`.
  */
 function domainFolderFor(stem: string, folders: Set<string>) {
   let best: { folder: string; prefix: string } | undefined
@@ -42,14 +42,14 @@ function domainFolderFor(stem: string, folders: Set<string>) {
 }
 
 const preferDomainFoldersOverFilenamePrefixes: Rule = {
-  name: 'open-pencil/prefer-domain-folders-over-filename-prefixes',
+  name: 'opencanvas/prefer-domain-folders-over-filename-prefixes',
   check(root) {
     const diagnostics: Diagnostic[] = []
     for (const folder of collectFolders(root)) {
       const folderRel = relativePath(root.path, folder.path)
       const children = folder.children ?? []
       // A folder names a domain its prefixed sibling files belong in, but is not one of them:
-      // `cloud-portal/` beside `cloud/` is a domain of its own already.
+      // `sign-in/` beside `sign/` is a domain of its own already.
       const folders = new Set(
         children
           .filter((child) => child.type === 'folder')
@@ -98,7 +98,7 @@ const preferDomainFoldersOverFilenamePrefixes: Rule = {
 }
 
 const scriptsAreEntrypointShims = createTextRule(
-  'open-pencil/scripts-are-entrypoint-shims',
+  'opencanvas/scripts-are-entrypoint-shims',
   (sourceRel, content) => {
     if (!sourceRel.startsWith('scripts/')) return []
     if (/^#!\/usr\/bin\/env bun\s+import ['"]\.\.\/tools\/[^'"]+['"]\s*;?$/u.test(content.trim()))
@@ -115,7 +115,7 @@ const TOOL_ROLES = new Set(['checks', 'generate', 'release', 'ci', 'dev'])
 const TOOL_LAYOUT_MESSAGE =
   'Tool files must live under tools/<role>/<domain>/src/**, tests/**/*.test.ts, or tests/helpers/**.'
 
-const strictToolsLayout = createFileRule('open-pencil/strict-tools-layout', (sourceRel) => {
+const strictToolsLayout = createFileRule('opencanvas/strict-tools-layout', (sourceRel) => {
   if (!sourceRel.startsWith('tools/') || !TEXT_EXTENSIONS.has(path.extname(sourceRel))) return null
   const [, role, domain, segment] = sourceRel.split('/')
   if (!TOOL_ROLES.has(role))
@@ -133,7 +133,7 @@ const strictToolsLayout = createFileRule('open-pencil/strict-tools-layout', (sou
 })
 
 const strictTestFilePlacement = createFileRule(
-  'open-pencil/strict-test-file-placement',
+  'opencanvas/strict-test-file-placement',
   (sourceRel) => {
     if (!sourceRel.startsWith('tests/')) return null
     if (!TEXT_EXTENSIONS.has(path.extname(sourceRel))) return null
@@ -171,7 +171,7 @@ function isUnitTestPath(sourceRel: string) {
 }
 
 const noUnitAssertionsInE2E = createImportRule(
-  'open-pencil/no-unit-assertions-in-e2e',
+  'opencanvas/no-unit-assertions-in-e2e',
   (sourceRel, specifier, resolved) => {
     if (!sourceRel.startsWith('tests/e2e/')) return null
     if (specifier === 'bun:test' || (resolved && isUnitTestPath(resolved))) {
@@ -182,7 +182,7 @@ const noUnitAssertionsInE2E = createImportRule(
 )
 
 const noE2EImportsInUnitTests = createImportRule(
-  'open-pencil/no-e2e-imports-in-unit-tests',
+  'opencanvas/no-e2e-imports-in-unit-tests',
   (sourceRel, _specifier, resolved) => {
     if (!isUnitTestPath(sourceRel)) return null
     if (resolved?.startsWith('tests/e2e/')) {
@@ -192,18 +192,15 @@ const noE2EImportsInUnitTests = createImportRule(
   }
 )
 
-const noRootMarkdownClutter = createFileRule(
-  'open-pencil/no-root-markdown-clutter',
-  (sourceRel) => {
-    if (sourceRel.includes('/')) return null
-    if (!sourceRel.endsWith('.md')) return null
-    if (ROOT_MARKDOWN_ALLOWLIST.has(sourceRel)) return null
-    return 'Do not add ad hoc root Markdown files. Put durable docs under packages/docs/** or update the root allowlist deliberately.'
-  }
-)
+const noRootMarkdownClutter = createFileRule('opencanvas/no-root-markdown-clutter', (sourceRel) => {
+  if (sourceRel.includes('/')) return null
+  if (!sourceRel.endsWith('.md')) return null
+  if (ROOT_MARKDOWN_ALLOWLIST.has(sourceRel)) return null
+  return 'Do not add ad hoc root Markdown files. Put durable docs under packages/docs/** or update the root allowlist deliberately.'
+})
 
 const noPrototypeOrGeneratedImports = createImportRule(
-  'open-pencil/no-prototype-or-generated-imports',
+  'opencanvas/no-prototype-or-generated-imports',
   (sourceRel, _specifier, resolved) => {
     if (!resolved) return null
     if (resolved.startsWith('scratch/')) {
@@ -224,7 +221,7 @@ const noPrototypeOrGeneratedImports = createImportRule(
 )
 
 const noPropertyPanelImportsInCanvas = createImportRule(
-  'open-pencil/no-property-panel-imports-in-canvas',
+  'opencanvas/no-property-panel-imports-in-canvas',
   (sourceRel, _specifier, resolved) => {
     const isCanvasSurface =
       sourceRel === 'src/components/EditorCanvas.vue' ||
@@ -240,7 +237,7 @@ const noPropertyPanelImportsInCanvas = createImportRule(
 )
 
 const noAppImportsInWorkspacePackages = createImportRule(
-  'open-pencil/no-app-imports-in-workspace-packages',
+  'opencanvas/no-app-imports-in-workspace-packages',
   (sourceRel, specifier, resolved) => {
     const isWorkspacePackage = /^packages\/[^/]+\/src\//.test(sourceRel)
     if (isWorkspacePackage && (specifier.startsWith('@/') || resolved?.startsWith('src/'))) {
@@ -251,14 +248,14 @@ const noAppImportsInWorkspacePackages = createImportRule(
 )
 
 const noPackageInternalsInApp = createImportRule(
-  'open-pencil/no-package-internals-in-app',
+  'opencanvas/no-package-internals-in-app',
   (sourceRel, specifier, resolved) => {
     if (!sourceRel.startsWith('src/')) return null
     if (
       specifier in PACKAGE_ALIASES ||
       Object.keys(PACKAGE_ALIASES).some((alias) => specifier.startsWith(alias))
     ) {
-      return 'App code must use package public exports such as @open-pencil/core or @open-pencil/vue, not package-local aliases.'
+      return 'App code must use package public exports such as @opencanvas/core or @opencanvas/vue, not package-local aliases.'
     }
     if (resolved?.startsWith('packages/')) {
       return 'App code must not import workspace package internals. Use package public exports instead.'
@@ -268,7 +265,7 @@ const noPackageInternalsInApp = createImportRule(
 )
 
 const noForeignPackageLocalAliases = createImportRule(
-  'open-pencil/no-foreign-package-local-aliases',
+  'opencanvas/no-foreign-package-local-aliases',
   (sourceRel, specifier) => {
     if (sourceRel.startsWith('scripts/') || sourceRel.startsWith('tests/')) return null
     for (const [alias, owner] of Object.entries(PACKAGE_ALIAS_OWNERS)) {
@@ -281,7 +278,7 @@ const noForeignPackageLocalAliases = createImportRule(
 )
 
 const noAppImportsComponentsOrViews = createImportRule(
-  'open-pencil/no-app-imports-components-or-views',
+  'opencanvas/no-app-imports-components-or-views',
   (sourceRel, _specifier, resolved) => {
     if (!sourceRel.startsWith('src/app/')) return null
     const importsAppComponent =
@@ -294,7 +291,7 @@ const noAppImportsComponentsOrViews = createImportRule(
 )
 
 const noComponentsImportViews = createImportRule(
-  'open-pencil/no-components-import-views',
+  'opencanvas/no-components-import-views',
   (sourceRel, _specifier, resolved) => {
     if (!sourceRel.startsWith('src/components/')) return null
     if (resolved?.startsWith('src/views/')) {
@@ -305,7 +302,7 @@ const noComponentsImportViews = createImportRule(
 )
 
 const noNonUIImportsInSharedUI = createImportRule(
-  'open-pencil/no-non-ui-imports-in-shared-ui',
+  'opencanvas/no-non-ui-imports-in-shared-ui',
   (sourceRel, _specifier, resolved) => {
     if (!sourceRel.startsWith('src/components/ui/')) return null
     if (resolved?.startsWith('src/components/') && !resolved.startsWith('src/components/ui/')) {
@@ -316,7 +313,7 @@ const noNonUIImportsInSharedUI = createImportRule(
 )
 
 // The editor's root, router, and the views its routes load together, the desktop Software Update and permission windows'
-// page entries, a deck's presenter window's page entry, the Cloud portal's entry and router, and the metrics dashboard's and MCP document widget's entries.
+// page entries, a deck's presenter window's page entry, and the metrics dashboard's entry.
 const VIEW_ENTRYPOINTS = new Set([
   'src/App.vue',
   'src/main.ts',
@@ -325,14 +322,11 @@ const VIEW_ENTRYPOINTS = new Set([
   'src/updater/main.ts',
   'src/permission/main.ts',
   'src/presenter/main.ts',
-  'src/cloud/main.ts',
-  'src/cloud/router.ts',
-  'src/metrics/main.ts',
-  'src/widget/main.ts'
+  'src/metrics/main.ts'
 ])
 
 const noViewsImportedOutsideEntry = createImportRule(
-  'open-pencil/no-views-imported-outside-entry',
+  'opencanvas/no-views-imported-outside-entry',
   (sourceRel, _specifier, resolved) => {
     if (!resolved?.startsWith('src/views/')) return null
     if (VIEW_ENTRYPOINTS.has(sourceRel)) return null
@@ -340,44 +334,36 @@ const noViewsImportedOutsideEntry = createImportRule(
   }
 )
 
-// The Cloud portal and the MCP document widget are served by the Cloud server on their own, and the
-// metrics dashboard by the feedback Worker; all reuse the app's UI, never the editor, so their builds stay small.
-const CLOUD_PORTAL_SOURCES = [
-  'src/cloud/',
-  'src/views/cloud/',
-  'src/app/cloud-portal/',
-  'src/components/cloud-portal/',
-  'src/theme/cloud-portal/',
+// The feedback Worker serves the metrics dashboard on its own; it reuses the app's UI, never the
+// editor, so its build stays small.
+const METRICS_SOURCES = [
   'src/metrics/',
   'src/views/metrics/',
   'src/app/metrics/',
   'src/components/metrics/',
-  'src/theme/metrics/',
-  'src/widget/',
-  'src/views/widget/',
-  'src/app/widget/'
+  'src/theme/metrics/'
 ]
 const EDITOR_ONLY_MODULES = ['src/app/editor/', 'src/app/shell/']
-// The read-only document viewer brings the editor with it, so these pages load it lazily, through
-// `defineAsyncComponent(() => import(...))`, and never import it statically.
+// The read-only document viewer brings the editor with it, so the dashboard loads it lazily, through
+// `defineAsyncComponent(() => import(...))`, and never imports it statically.
 const LAZY_EDITOR_MODULES = ['src/components/document-viewer/', 'src/app/document-viewer/']
 
-const noEditorImportsInCloudPortal = createImportRule(
-  'open-pencil/no-editor-imports-in-cloud-portal',
+const noEditorImportsInMetrics = createImportRule(
+  'opencanvas/no-editor-imports-in-metrics',
   (sourceRel, specifier, resolved) => {
-    if (!CLOUD_PORTAL_SOURCES.some((prefix) => sourceRel.startsWith(prefix))) return null
+    if (!METRICS_SOURCES.some((prefix) => sourceRel.startsWith(prefix))) return null
     const editorOnly =
-      specifier.startsWith('@open-pencil/canvaskit') ||
+      specifier.startsWith('@opencanvas/canvaskit') ||
       EDITOR_ONLY_MODULES.some((prefix) => resolved?.startsWith(prefix)) ||
       LAZY_EDITOR_MODULES.some((prefix) => resolved?.startsWith(prefix))
     if (!editorOnly) return null
-    return 'The Cloud portal and the metrics dashboard must not import editor sessions, CanvasKit, or the app shell, so their standalone builds stay small; open the document viewer lazily with defineAsyncComponent.'
+    return 'The metrics dashboard must not import editor sessions, CanvasKit, or the app shell, so its standalone build stays small; open the document viewer lazily with defineAsyncComponent.'
   }
 )
 
 // A theme is data: the component side wraps it with tv() once and derives its UI type from it.
 const noTailwindVariantsInThemes = createImportRule(
-  'open-pencil/no-tailwind-variants-in-themes',
+  'opencanvas/no-tailwind-variants-in-themes',
   (sourceRel, specifier) => {
     if (!sourceRel.startsWith('src/theme/')) return null
     if (specifier !== 'tailwind-variants' && !specifier.startsWith('tailwind-variants/'))
@@ -387,7 +373,7 @@ const noTailwindVariantsInThemes = createImportRule(
 )
 
 const noAppImportsInSharedUI = createImportRule(
-  'open-pencil/no-app-imports-in-shared-ui',
+  'opencanvas/no-app-imports-in-shared-ui',
   (sourceRel, _specifier, resolved) => {
     if (!sourceRel.startsWith('src/components/ui/')) return null
     if (resolved?.startsWith('src/app/')) {
@@ -398,7 +384,7 @@ const noAppImportsInSharedUI = createImportRule(
 )
 
 const noPropertyPanelInternalsOutsidePanel = createImportRule(
-  'open-pencil/no-property-panel-internals-outside-panel',
+  'opencanvas/no-property-panel-internals-outside-panel',
   (sourceRel, _specifier, resolved) => {
     if (!resolved?.startsWith('src/components/properties/')) return null
     if (sourceRel.startsWith('src/components/properties/')) return null
@@ -412,7 +398,7 @@ const noPropertyPanelInternalsOutsidePanel = createImportRule(
 const MACOS_MODIFIER_GLYPH_PATTERN = /[⌘⌥⌃]/u
 
 const noHardcodedMacOSShortcutGlyphs = createTextRule(
-  'open-pencil/no-hardcoded-macos-shortcut-glyphs',
+  'opencanvas/no-hardcoded-macos-shortcut-glyphs',
   (sourceRel, content) => {
     if (!sourceRel.endsWith('.vue')) return []
     const diagnostics: Array<{ message: string; line?: number; column?: number }> = []
@@ -434,7 +420,7 @@ const SHARED_TEST_ID_ALLOWLIST = new Set([
 ])
 
 const noProductionTestIdsInSharedLayers = createTextRule(
-  'open-pencil/no-production-test-ids-in-shared-layers',
+  'opencanvas/no-production-test-ids-in-shared-layers',
   (sourceRel, content) => {
     const inSharedLayer =
       sourceRel.startsWith('src/components/ui/') ||
@@ -460,7 +446,7 @@ const noProductionTestIdsInSharedLayers = createTextRule(
 const SHORTCUT_LABEL_PATTERN = /(?:Shift|Ctrl|Alt|Option|Cmd|Command|⌘|⇧|⌥|⌃)\s*[+)\w]/u
 
 const noShortcutTextInLabels = createTextRule(
-  'open-pencil/no-shortcut-text-in-labels',
+  'opencanvas/no-shortcut-text-in-labels',
   (sourceRel, content) => {
     if (
       sourceRel !== 'packages/vue/src/i18n/messages.ts' &&
@@ -488,7 +474,7 @@ const noShortcutTextInLabels = createTextRule(
 )
 
 const noUIImportsInCore = createImportRule(
-  'open-pencil/no-ui-imports-in-core',
+  'opencanvas/no-ui-imports-in-core',
   (sourceRel, specifier) => {
     if (!sourceRel.startsWith('packages/core/src/')) return null
     if (
@@ -496,7 +482,7 @@ const noUIImportsInCore = createImportRule(
       specifier.startsWith('@vueuse/') ||
       specifier === 'reka-ui' ||
       specifier.startsWith('#vue/') ||
-      specifier.startsWith('@open-pencil/vue')
+      specifier.startsWith('@opencanvas/vue')
     ) {
       return 'Core must stay framework-agnostic and cannot import Vue/UI modules.'
     }
@@ -504,8 +490,8 @@ const noUIImportsInCore = createImportRule(
   }
 )
 
-export const openPencilArchitecturePlugin = {
-  meta: { name: 'open-pencil-architecture', version: '0.0.0' },
+export const openCanvasArchitecturePlugin = {
+  meta: { name: 'opencanvas-architecture', version: '0.0.0' },
   ruleDefinitions: [
     preferDomainFoldersOverFilenamePrefixes,
     noCrossPackageReexportShims,
@@ -524,7 +510,7 @@ export const openPencilArchitecturePlugin = {
     noAppImportsComponentsOrViews,
     noComponentsImportViews,
     noViewsImportedOutsideEntry,
-    noEditorImportsInCloudPortal,
+    noEditorImportsInMetrics,
     sdkOnlyImportsInEmbed,
     noTailwindVariantsInThemes,
     noNonUIImportsInSharedUI,

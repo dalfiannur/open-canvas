@@ -3,9 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import { open } from '#core-tests/helpers/fig/archive'
 import { recordsOf } from '#core-tests/helpers/fig/patch'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { createDocumentGraph } from '@opencanvas/core'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   createSlide,
   defaultLayerAnimation,
@@ -13,8 +13,8 @@ import {
   slideRows,
   slideSettings,
   type SlideTransition
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 function firstSlide(graph: SceneGraph): SceneNode {
   const [slide] = slideRows(graph, graph.getPages()[0].id).flat()

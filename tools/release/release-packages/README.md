@@ -21,7 +21,7 @@ A `vX.Y.Z-beta.N` tag runs the same workflow. npm packages publish under the `ne
 
 A dispatch of `build.yml` with **nightly** builds master as a nightly; no schedule starts one. A run when master is the commit the last complete nightly built, which its release manifest names, builds nothing (`src/nightly/plan.ts`). The version is `X.Y.Z-nightly.YYYYMMDD`, `.N` for a day's second build on, where `X.Y.Z` is the release master heads for: its version while a beta, else the next minor. SemVer puts it after that release's betas and before the release. A version npm already has, as a nightly that stopped partway leaves it, takes the next number, so every nightly publishes a whole set of packages built from its own commit. Master keeps its version; the frontend, native, and publish jobs write the nightly's into the checkout's root manifest, Tauri config, and public package manifests (`src/nightly/stamp.ts`).
 
-A nightly builds, signs, notarizes, verifies, and attests exactly as a release does, npm packages included, with four differences. Its npm packages publish under the `nightly` dist-tag and name each other's exact version, so the desktop app, which needs an MCP server of its own major and minor, finds one at the version it names (`npmDistTag`, `publishPackageJSON`). Windows bundles NSIS only, which also answers the platform's own updater key, since an MSI version must be numbers only (`NIGHTLY_BUNDLES`). Its notes name the commit it builds (`src/nightly/notes.ts`). It goes to one rolling pre-release, published at once, whose `nightly` tag moves to each nightly's commit and whose files this run's replace, the updater feed after them and the release manifest last, once every byte is checked, so a nightly that fails partway is built again the next night (`src/nightly/publish.ts`). Desktop apps on the Nightly update channel read that release's `latest.json` (`desktop/src/updates.rs`); the download page leaves it out. A release that the workflow token publishes starts no other workflow, so a nightly deploys neither the docs nor a Cloud image.
+A nightly builds, signs, notarizes, verifies, and attests exactly as a release does, npm packages included, with four differences. Its npm packages publish under the `nightly` dist-tag and name each other's exact version, so the desktop app, which needs an MCP server of its own major and minor, finds one at the version it names (`npmDistTag`, `publishPackageJSON`). Windows bundles NSIS only, which also answers the platform's own updater key, since an MSI version must be numbers only (`NIGHTLY_BUNDLES`). Its notes name the commit it builds (`src/nightly/notes.ts`). It goes to one rolling pre-release, published at once, whose `nightly` tag moves to each nightly's commit and whose files this run's replace, the updater feed after them and the release manifest last, once every byte is checked, so a nightly that fails partway is built again the next night (`src/nightly/publish.ts`). Desktop apps on the Nightly update channel read that release's `latest.json` (`desktop/src/updates.rs`); the download page leaves it out. A release that the workflow token publishes starts no other workflow, so a nightly deploys no docs.
 
 ## Draft publication
 
@@ -31,15 +31,15 @@ The workflow leaves the GitHub Release **draft**. After successful verification,
 
 No release builds macOS for now, since signing it needs an Apple certificate this repository does not have; what follows about macOS signing and the cask applies when its builds are back in `desktopBuilds`.
 
-`native/catalog.ts` is OpenPencil's required asset/naming policy, not a replacement for Tauri artifact discovery. Collection consumes `tauri-action`'s `artifactPaths` output and refuses missing, duplicate, unexpected, empty, or escaping files. The macOS `.app` directory is ignored in favor of its required signed archive. Stable architecture-qualified macOS archive names are preserved.
+`native/catalog.ts` is Open Canvas's required asset/naming policy, not a replacement for Tauri artifact discovery. Collection consumes `tauri-action`'s `artifactPaths` output and refuses missing, duplicate, unexpected, empty, or escaping files. The macOS `.app` directory is ignored in favor of its required signed archive. Stable architecture-qualified macOS archive names are preserved.
 
 GitHub's default provenance identifies the **workflow execution revision**, which can differ from the tagged application source in a manual rebuild. The independently attested `release-manifest.json` records both commits, the workflow run/attempt, shared frontend digest, target file digests, and npm tarball digests. Do not describe the default workflow provenance alone as proof of the application's checked-out source. npm also emits its own provenance from the same workflow execution; the signed manifest binds its exact tarballs to the application source.
 
 Verify downloaded release files with:
 
 ```sh
-gh attestation verify release-manifest.json --repo open-pencil/open-pencil \
-  --signer-workflow open-pencil/open-pencil/.github/workflows/build.yml \
+gh attestation verify release-manifest.json --repo dalfiannur/open-canvas \
+  --signer-workflow dalfiannur/open-canvas/.github/workflows/build.yml \
   --deny-self-hosted-runners
 sha256sum --check SHA256SUMS
 ```
@@ -48,13 +48,13 @@ Each release asset, including `SHA256SUMS`, also has its own attestation. For a 
 
 ## Homebrew distribution
 
-The macOS app is distributed through the [official `openpencil` cask](https://formulae.brew.sh/cask/openpencil): `brew install --cask openpencil`. This installs the desktop app, not the separately published npm CLI.
+The macOS app is distributed through the [official `opencanvas` cask](https://formulae.brew.sh/cask/opencanvas): `brew install --cask opencanvas`. This installs the desktop app, not the separately published npm CLI.
 
-Homebrew's BrewTestBot automatically proposes version bumps for this cask (its tooling currently reports a roughly three-hour cadence). Homebrew owns review and merge timing; publishing our GitHub release does not immediately update the cask. Do not add parallel bump-PR automation or push to the archived `open-pencil/homebrew-tap` repository.
+Homebrew's BrewTestBot automatically proposes version bumps for this cask (its tooling currently reports a roughly three-hour cadence). Homebrew owns review and merge timing; publishing our GitHub release does not immediately update the cask. Do not add parallel bump-PR automation or push to the archived `opencanvas/homebrew-tap` repository.
 
 After each release:
 
-1. Check the official cask version and search `Homebrew/homebrew-cask` for an existing `openpencil` bump PR.
+1. Check the official cask version and search `Homebrew/homebrew-cask` for an existing `opencanvas` bump PR.
 2. Check that both architecture hashes match the attested release manifest. Follow the bot's PR through upstream review; do not report the cask as updated until it merges.
 3. If an update is delayed or fails, investigate the upstream bot/PR and follow Homebrew's current contribution policy rather than bypassing autobump restrictions. Direct GitHub downloads and the app updater remain available in the meantime.
 
@@ -66,7 +66,7 @@ The old `HOMEBREW_TAP_TOKEN` workflow secret is no longer used and can be remove
 
 1. On `master`, before the release changes the version, run `bun run build:packages`, then, with [`cargo-about`](https://github.com/EmbarkStudios/cargo-about) installed at the version `build.yml` pins, `bun tools/release/release-packages/src/cli.ts notices`, `prepare`, and `pack`. The tarballs land in `.npm-packages/` and carry `master`'s version, which is never the one being released.
 2. Stage the package with `npm stage publish ./<tarball> --access public`, adding `--tag <name>` when that version is a pre-release, such as `--tag beta`. The registry creates the package with a `0.0.0-stage` placeholder; wait until `npm stage list <package>` shows the stage as `staged`.
-3. Add `open-pencil/open-pencil`'s `.github/workflows/build.yml` as the package's trusted publisher and turn on **Allow npm publish**: a new trusted publisher may only stage, and `build.yml` publishes directly. A trusted publisher that has not published within two days expires and has to be deleted and created again, so add it no earlier than two days before the tag build.
+3. Add `dalfiannur/open-canvas`'s `.github/workflows/build.yml` as the package's trusted publisher and turn on **Allow npm publish**: a new trusted publisher may only stage, and `build.yml` publishes directly. A trusted publisher that has not published within two days expires and has to be deleted and created again, so add it no earlier than two days before the tag build.
 4. Approve the stage with `npm stage approve <id>`, or reject it with `npm stage reject <id>`; both need 2FA. A stage left pending holds its version, and a publish of that version fails with `409 Cannot publish over previously staged version`.
 
 Never publish the version being released by hand: `release-packages resume` stops on a published version without `build.yml` provenance.

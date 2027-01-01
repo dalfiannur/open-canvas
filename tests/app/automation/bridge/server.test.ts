@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { agentStarted, endAgentSession, type AgentSession } from '@/app/automation/agents'
 import * as handlersModule from '@/app/automation/bridge/handlers'

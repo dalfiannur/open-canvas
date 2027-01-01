@@ -1,8 +1,8 @@
 import { expect } from 'bun:test'
 
-import { createEditor, type Editor, type EditorUndoEntry } from '@open-pencil/core'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { createEditor, type Editor, type EditorUndoEntry } from '@opencanvas/core'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 type Stacks = { undo: readonly EditorUndoEntry[]; redo: readonly EditorUndoEntry[] }
 

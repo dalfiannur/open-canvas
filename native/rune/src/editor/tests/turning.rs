@@ -1,7 +1,7 @@
 //! Turning and mirroring the selection: by the panel, the keys, and a drag outside a corner.
 
 use image::RgbaImage;
-use open_pencil_native_model::{document::Affine, turn::angle};
+use opencanvas_native_model::{document::Affine, turn::angle};
 
 use super::{resize::handle_of, *};
 

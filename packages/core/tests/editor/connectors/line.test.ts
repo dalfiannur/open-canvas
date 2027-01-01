@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { ConnectorEndpoint, SceneNode } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import type { ConnectorEndpoint, SceneNode } from '@opencanvas/scene-graph'
 import {
   boundEndpoint,
   buildConnectorSublayers,
   connectorSublayers,
   layoutConnector
-} from '@open-pencil/scene-graph/connectors'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/connectors'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 type Editor = ReturnType<typeof createEditor>
 

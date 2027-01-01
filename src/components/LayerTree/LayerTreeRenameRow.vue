@@ -2,8 +2,8 @@
 import { tv } from 'tailwind-variants'
 import { computed, useTemplateRef, watch } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
-import type { LayerNode } from '@open-pencil/vue/primitives/LayerTree'
+import { useMessages } from '@opencanvas/vue/i18n'
+import type { LayerNode } from '@opencanvas/vue/primitives/LayerTree'
 
 import { nodeIcon } from '@/components/icons'
 import layerTreeTheme from '@/theme/layer-tree'

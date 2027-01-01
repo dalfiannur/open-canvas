@@ -1,6 +1,6 @@
-import { figmaSchema } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { FontFeature } from '@open-pencil/scene-graph'
+import { figmaSchema } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { FontFeature } from '@opencanvas/scene-graph'
 
 /**
  * `toggledOn/OffOTFeatures` are typed as `OpenTypeFeature[]`, so only tags Figma's schema

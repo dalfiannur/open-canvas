@@ -27,7 +27,7 @@
     "ignoreCase": true,
     "newlinesBetween": true,
     "internalPattern": [
-      "@open-pencil/",
+      "@opencanvas/",
       "@/",
       "#core/",
       "#vue/",
@@ -39,12 +39,12 @@
     "customGroups": [
       {
         "groupName": "type-workspace",
-        "elementNamePattern": ["@open-pencil/**"],
+        "elementNamePattern": ["@opencanvas/**"],
         "modifiers": ["type"]
       },
       {
         "groupName": "workspace",
-        "elementNamePattern": ["@open-pencil/**"]
+        "elementNamePattern": ["@opencanvas/**"]
       },
       {
         "groupName": "type-app",

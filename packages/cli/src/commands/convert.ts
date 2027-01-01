@@ -3,8 +3,8 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 
 import { defineCommand } from 'citty'
 
-import { measureDocumentText } from '@open-pencil/core/io/formats/raster'
-import { layoutAuthoredNodes } from '@open-pencil/core/layout'
+import { measureDocumentText } from '@opencanvas/core/io/formats/raster'
+import { layoutAuthoredNodes } from '@opencanvas/core/layout'
 
 import { requireFile } from '#cli/app/client'
 import { FONT_POLICIES, reportFontStatus } from '#cli/commands/export/font-policy'

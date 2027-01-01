@@ -1,11 +1,11 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, expect, mock, spyOn, test } from 'bun:test'
 
-import type { IconData } from '@open-pencil/core/icons'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { IconData } from '@opencanvas/core/icons'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { Run } from '@/app/ai/reply/run'
 import { DEFAULT_AGENT_STEPS } from '@/app/ai/reply/step-limit'

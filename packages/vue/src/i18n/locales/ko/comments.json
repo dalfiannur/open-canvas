@@ -27,10 +27,5 @@
   "clusterCount": "댓글: {count}",
   "commentDeleted": "댓글을 삭제했습니다",
   "hideComments": "댓글 숨기기",
-  "mentionPeople": "멘션할 사람",
-  "unread": "읽지 않음",
-  "notifyMention": "댓글 멘션",
-  "notifyReply": "내 댓글에 달린 답글",
-  "notifyReplyHint": "내가 참여한 댓글 스레드에 누군가 답글을 남겼을 때 알림을 받습니다.",
   "notifyTitle": "{author} · {document}"
 }

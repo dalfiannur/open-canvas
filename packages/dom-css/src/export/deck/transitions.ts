@@ -1,12 +1,12 @@
 import { easingToCSS } from '#dom-css/tokens/values'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   resolveSlideTransition,
   transitionFrames,
   type SlideFrame
-} from '@open-pencil/scene-graph/slides'
-import { easingSeconds } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { easingSeconds } from '@opencanvas/scene-graph/variables'
 
 /** How a slide gives way to the next as the page plays it, and when it does by itself. */
 export interface SlideTransitionCSS {

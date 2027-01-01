@@ -60,7 +60,7 @@ describe('--page and --page-id on a file', () => {
 
   test('export the page either names', async () => {
     const { path, pageIds } = await writeFourPageFig()
-    const output = join(await mkdtemp(join(tmpdir(), 'open-pencil-page-export-')), 'page.png')
+    const output = join(await mkdtemp(join(tmpdir(), 'opencanvas-page-export-')), 'page.png')
     for (const page of [
       ['--page', 'Page 3'],
       ['--page-id', pageIds[2]]

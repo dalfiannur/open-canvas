@@ -8,7 +8,7 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 // and so is a picked one.
 test('vector edit mode hatches the hovered and the picked region', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const line = (start: number, end: number) => ({
       start,

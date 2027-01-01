@@ -8,7 +8,7 @@ import {
   stillPaintOf,
   withStillPaints
 } from '../paints/stills'
-import { OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import type { Effect, Fill, SceneNode } from '../types'
 import type { ShaderPaint, ShaderPreset } from './schema'
 
@@ -17,7 +17,7 @@ type ShaderNode = Pick<SceneNode, 'fills' | 'strokes' | 'effects' | 'pluginData'
 
 /** Every shader a node's fills and strokes draw, whether or not a paint still shows it. */
 export function readShaderPaints(node: Pick<SceneNode, 'pluginData'>): ShaderPaint[] {
-  return readStillPaints(node, OPEN_PENCIL_PLUGIN_DATA.shader)
+  return readStillPaints(node, OPEN_CANVAS_PLUGIN_DATA.shader)
 }
 
 /**
@@ -29,7 +29,7 @@ export function shaderOfPaint(
   node: Pick<SceneNode, 'pluginData'>,
   paint: Fill
 ): ShaderPaint | null {
-  return stillPaintOf(node, paint, OPEN_PENCIL_PLUGIN_DATA.shader)
+  return stillPaintOf(node, paint, OPEN_CANVAS_PLUGIN_DATA.shader)
 }
 
 /** The shader a Shader effect of `node` draws through, null for any other effect. */
@@ -136,7 +136,7 @@ export function withShaderPaints(
   return withStillPaints(
     node,
     paints,
-    OPEN_PENCIL_PLUGIN_DATA.shader,
+    OPEN_CANVAS_PLUGIN_DATA.shader,
     shaders,
     shaderEffectImages(effects)
   )

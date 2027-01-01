@@ -6,23 +6,23 @@ async function diagnostics(rule: string, source: string) {
   return ruleDiagnostics(await lint(source, { [rule]: 'error' }), rule)
 }
 
-describe('@open-pencil/security/no-dynamic-html', () => {
+describe('@opencanvas/security/no-dynamic-html', () => {
   test.each(['c.html(page)', 'c.html(`<p>` + name + `</p>`)', "c.html('<p>' + name + '</p>')"])(
     'rejects %s',
     async (source) => {
-      expect(await diagnostics('@open-pencil/security/no-dynamic-html', source)).toHaveLength(1)
+      expect(await diagnostics('@opencanvas/security/no-dynamic-html', source)).toHaveLength(1)
     }
   )
 
   test.each(["c.html('<p>Done</p>')", 'c.html(`<p>Done</p>`, 200)', 'c.json(body)'])(
     'accepts %s',
     async (source) => {
-      expect(await diagnostics('@open-pencil/security/no-dynamic-html', source)).toHaveLength(0)
+      expect(await diagnostics('@opencanvas/security/no-dynamic-html', source)).toHaveLength(0)
     }
   )
 })
 
-describe('@open-pencil/security/no-secret-in-query', () => {
+describe('@opencanvas/security/no-secret-in-query', () => {
   test.each([
     "url.searchParams.set('secret', value)",
     "url.searchParams.append('token', value)",
@@ -31,7 +31,7 @@ describe('@open-pencil/security/no-secret-in-query', () => {
     "new URLSearchParams({ 'secret': value })",
     `fetch(\`\${base}/share?token=\${value}\`)`
   ])('rejects %s', async (source) => {
-    expect(await diagnostics('@open-pencil/security/no-secret-in-query', source)).toHaveLength(1)
+    expect(await diagnostics('@opencanvas/security/no-secret-in-query', source)).toHaveLength(1)
   })
 
   test.each([
@@ -41,14 +41,14 @@ describe('@open-pencil/security/no-secret-in-query', () => {
     'new URLSearchParams({ server })',
     `fetch(\`\${base}/share#secret=\${value}\`)`
   ])('accepts %s', async (source) => {
-    expect(await diagnostics('@open-pencil/security/no-secret-in-query', source)).toHaveLength(0)
+    expect(await diagnostics('@opencanvas/security/no-secret-in-query', source)).toHaveLength(0)
   })
 })
 
-describe('@open-pencil/security/no-secret-logging', () => {
+describe('@opencanvas/security/no-secret-logging', () => {
   test.each([
     'console.log(token)',
-    "console.error('[Cloud]', session.accessToken)",
+    "console.error('[Sync]', session.accessToken)",
     "console.warn(request.headers['cookie'])",
     'console.debug(shareSecret)',
     'console.info(authorization)',
@@ -56,31 +56,29 @@ describe('@open-pencil/security/no-secret-logging', () => {
     'console.log({ token })',
     'console.log({ sessionCookie: value })',
     "console.log('x: ' + session.accessToken)",
-    'console.log(...[token])',
-    "logCloud('warn', 'Signing in failed', { token })"
+    'console.log(...[token])'
   ])('rejects %s', async (source) => {
-    expect(await diagnostics('@open-pencil/security/no-secret-logging', source)).toHaveLength(1)
+    expect(await diagnostics('@opencanvas/security/no-secret-logging', source)).toHaveLength(1)
   })
 
   test.each([
-    "console.error('[Cloud] Email worker failed:', error)",
+    "console.error('[Sync] Email worker failed:', error)",
     'console.log(documentId)',
     'logger.info(token)',
     'console.log(tokenCount)',
     `console.log(\`\${tokenizer.name}\`)`,
-    'console.log({ documentId, size })',
-    "logCloud('error', 'Request failed', { requestId, error: loggedError(error) })"
+    'console.log({ documentId, size })'
   ])('accepts %s', async (source) => {
-    expect(await diagnostics('@open-pencil/security/no-secret-logging', source)).toHaveLength(0)
+    expect(await diagnostics('@opencanvas/security/no-secret-logging', source)).toHaveLength(0)
   })
 })
 
-describe('@open-pencil/security/no-unvalidated-route-params', () => {
+describe('@opencanvas/security/no-unvalidated-route-params', () => {
   test.each(["context.req.param('documentId')", 'c.req.param()', "c.req['param']('id')"])(
     'rejects %s',
     async (source) => {
       expect(
-        await diagnostics('@open-pencil/security/no-unvalidated-route-params', source)
+        await diagnostics('@opencanvas/security/no-unvalidated-route-params', source)
       ).toHaveLength(1)
     }
   )
@@ -89,7 +87,7 @@ describe('@open-pencil/security/no-unvalidated-route-params', () => {
     'accepts %s',
     async (source) => {
       expect(
-        await diagnostics('@open-pencil/security/no-unvalidated-route-params', source)
+        await diagnostics('@opencanvas/security/no-unvalidated-route-params', source)
       ).toHaveLength(0)
     }
   )

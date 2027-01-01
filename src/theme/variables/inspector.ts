@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /** The collection, token, and selection inspectors beside or over the token list. */
 export default {

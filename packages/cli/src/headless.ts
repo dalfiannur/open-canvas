@@ -1,21 +1,21 @@
 import { readFile, realpath } from 'node:fs/promises'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 
-import { flushPendingComponentSync, startPendingComponentSync } from '@open-pencil/core/figma-api'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
+import { flushPendingComponentSync, startPendingComponentSync } from '@opencanvas/core/figma-api'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
 import {
   figThumbnailPageId,
   pendingFigPageOfNode,
   populateAllFigPages,
   populateFigPage
-} from '@open-pencil/core/io/formats/fig'
-import { headlessHTMLReader } from '@open-pencil/core/io/formats/html/import'
-import { measureDocumentText, measureTextHeadlessly } from '@open-pencil/core/io/formats/raster'
-import { computeAllLayouts, sizeAutoResizingText } from '@open-pencil/core/layout'
-import { writeFileAtomic } from '@open-pencil/core/node/fs'
-import { prepareGraphFonts } from '@open-pencil/core/text'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { collectSceneMutation } from '@open-pencil/scene-graph/mutation-impact'
+} from '@opencanvas/core/io/formats/fig'
+import { headlessHTMLReader } from '@opencanvas/core/io/formats/html/import'
+import { measureDocumentText, measureTextHeadlessly } from '@opencanvas/core/io/formats/raster'
+import { computeAllLayouts, sizeAutoResizingText } from '@opencanvas/core/layout'
+import { writeFileAtomic } from '@opencanvas/core/node/fs'
+import { prepareGraphFonts } from '@opencanvas/core/text'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { collectSceneMutation } from '@opencanvas/scene-graph/mutation-impact'
 
 import type { RequestedPage } from '#cli/app/target'
 import { installSystemFonts } from '#cli/fonts/system'

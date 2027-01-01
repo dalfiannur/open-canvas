@@ -1,7 +1,7 @@
 //! A frame's layout guides: squares, columns, or rows drawn over it in the editor, which nothing
 //! is laid out by.
 
-use open_pencil_fig::model::{Axis, LayoutGrid as Filed, LayoutGridPattern, LayoutGridType};
+use opencanvas_fig::model::{Axis, LayoutGrid as Filed, LayoutGridPattern, LayoutGridType};
 
 use crate::{document::Layer, paint::Rgba};
 

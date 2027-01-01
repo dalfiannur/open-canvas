@@ -2,8 +2,8 @@ import { expectDefined } from '#test-support/assert'
 import { readFixture } from '#test-support/fig/fixtures'
 import { capturedFigRecordsSchema } from '#test-support/fig/schema'
 
-import { symbolOverridesOf } from '@open-pencil/fig/instance-overrides'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import { symbolOverridesOf } from '@opencanvas/fig/instance-overrides'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 const fixture = readFixture('nested-binding-ownership-records.json', capturedFigRecordsSchema)
 

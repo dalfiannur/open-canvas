@@ -1,7 +1,7 @@
 import { defineCommand } from 'citty'
 import { sumBy } from 'es-toolkit'
 
-import type { AnalyzeClustersResult } from '@open-pencil/core/tools'
+import type { AnalyzeClustersResult } from '@opencanvas/core/tools'
 
 import { pageOptions } from '#cli/app/target'
 import { bold, fmtList, fmtSummary } from '#cli/format'

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { sceneNodeToKiwi, FigBlobTable } from '#fig/node-change/index'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 describe('exporting variable bindings of imported layers', () => {
   test('keeps colorVar bindings on imported nodes with stale raw paints', () => {
@@ -118,7 +118,7 @@ describe('exporting variable bindings of imported layers', () => {
     expect(change.fillPaints?.[0]?.colorVar).toBeUndefined()
   })
 
-  test('drops the OpenPencil bindings entry when an imported node is no longer bound', () => {
+  test('drops the Open Canvas bindings entry when an imported node is no longer bound', () => {
     const graph = new SceneGraph()
     const page = graph.getPages()[0]
     const node = graph.createNode('RECTANGLE', page.id, {

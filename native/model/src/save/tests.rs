@@ -1,4 +1,4 @@
-use open_pencil_fig::Document as FigDocument;
+use opencanvas_fig::Document as FigDocument;
 
 use super::{fields::Fields, *};
 use crate::{

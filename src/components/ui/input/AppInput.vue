@@ -3,7 +3,7 @@ import { Primitive } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, normalizeClass, useSlots, useTemplateRef, type HTMLAttributes } from 'vue'
 
-import { inputAdornment, inputTheme } from '@open-pencil/theme'
+import { inputAdornment, inputTheme } from '@opencanvas/theme'
 
 import type { ControlSize } from '@/theme/control'
 

@@ -1,4 +1,4 @@
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 import { selectedTopLevelGuideFrameId } from '#vue/canvas/guides/input'
 import type { createGuideInput } from '#vue/canvas/guides/input'

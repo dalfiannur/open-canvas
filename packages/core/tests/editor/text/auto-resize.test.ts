@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { setTextMeasurer } from '@open-pencil/core/layout'
-import { lineHeightPixels, pixelLength } from '@open-pencil/scene-graph/text'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { setTextMeasurer } from '@opencanvas/core/layout'
+import { lineHeightPixels, pixelLength } from '@opencanvas/scene-graph/text'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 afterEach(() => {
   setTextMeasurer(null)

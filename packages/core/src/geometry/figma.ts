@@ -1,8 +1,8 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { FITTED_CONTAINER_TYPES } from '@open-pencil/scene-graph/node-defaults'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { FITTED_CONTAINER_TYPES } from '@opencanvas/scene-graph/node-defaults'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 /**
  * A number as Figma's Design panel and size label show it: rounded to two decimals, so 33.333

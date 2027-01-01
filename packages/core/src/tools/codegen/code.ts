@@ -1,7 +1,7 @@
 import { fromUint8Array } from 'js-base64'
 import * as v from 'valibot'
 
-import { COMPONENT_STYLINGS } from '@open-pencil/dom-css/export'
+import { COMPONENT_STYLINGS } from '@opencanvas/dom-css/export'
 
 import { graphOf } from '#core/figma-api/graph'
 import { CODE_FRAMEWORKS, layerCode } from '#core/io/code'

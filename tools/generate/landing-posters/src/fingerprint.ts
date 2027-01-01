@@ -33,7 +33,6 @@ export const LANDING_POSTER_INPUTS = {
     'packages/mermaid/src',
     'packages/html-engine/src',
     'packages/html-engine/crate/src',
-    'packages/cloud/src',
     'tools/generate/demo/src',
     'tools/generate/landing-posters/src'
   ],

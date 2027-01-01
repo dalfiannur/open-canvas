@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   canBeDocumentThumbnail,
   documentThumbnail,
   setDocumentThumbnail
-} from '@open-pencil/scene-graph/thumbnail'
+} from '@opencanvas/scene-graph/thumbnail'
 
 function document() {
   const graph = new SceneGraph()

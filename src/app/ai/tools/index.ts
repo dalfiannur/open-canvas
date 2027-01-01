@@ -1,13 +1,13 @@
 import { tool } from 'ai'
 import { isPlainObject } from 'es-toolkit'
 
-import { graphFromPageSnapshot } from '@open-pencil/core'
+import { graphFromPageSnapshot } from '@opencanvas/core'
 import {
   registerComponentCatalog,
   isAtomicTool,
   toolsToAI,
   type AIAdapterOptions
-} from '@open-pencil/core/tools'
+} from '@opencanvas/core/tools'
 
 import {
   currentRun,

@@ -1,12 +1,12 @@
 import { expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { measureTextHeadlessly } from '@open-pencil/core/io/formats/raster'
-import { getTextMeasurer } from '@open-pencil/core/layout'
-import { fontManager } from '@open-pencil/core/text'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { measureTextHeadlessly } from '@opencanvas/core/io/formats/raster'
+import { getTextMeasurer } from '@opencanvas/core/layout'
+import { fontManager } from '@opencanvas/core/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { editDocument } from '#cli/headless'
 

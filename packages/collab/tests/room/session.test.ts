@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { openCollabRoom, type RoomEditor } from '#collab/room/session'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createMemoryRooms } from '@opencanvas/test-support/collab/memory-transport'
 
-/** An editor of its own graph that only shows what the room sends, as an embed's is. */
+/** An editor of its own graph that only shows what the room sends. */
 function viewer(graph = new SceneGraph()): RoomEditor & { name: string } {
   const editor = {
     graph,
@@ -15,7 +15,6 @@ function viewer(graph = new SceneGraph()): RoomEditor & { name: string } {
     requestRender: () => undefined,
     refreshVariables: () => undefined,
     refreshDocumentSettings: () => undefined,
-    adoptChanges: (apply: () => void) => apply(),
     get currentPageId() {
       return graph.getPages()[0]?.id ?? graph.rootId
     },
@@ -32,7 +31,7 @@ function viewer(graph = new SceneGraph()): RoomEditor & { name: string } {
 }
 
 describe('openCollabRoom', () => {
-  test('a peer without presence receives the room’s document and stays out of everyone’s presence', async () => {
+  test('a peer that only views receives the room’s document and its name', async () => {
     const rooms = createMemoryRooms()
     const source = new SceneGraph()
     const page = source.getPages()[0]
@@ -43,21 +42,14 @@ describe('openCollabRoom', () => {
     const sharer = openCollabRoom({ roomId: 'room', editor: owner, joinRoom: rooms.join })
     sharer.shareDocument()
 
-    const embed = viewer()
-    const watcher = openCollabRoom({
-      roomId: 'room',
-      editor: embed,
-      joinRoom: rooms.join,
-      presence: false
-    })
+    const guest = viewer()
+    const watcher = openCollabRoom({ roomId: 'room', editor: guest, joinRoom: rooms.join })
     await rooms.settle()
 
     expect(watcher.hasDocument()).toBe(true)
-    expect(embed.graph.rootId).toBe(source.rootId)
-    expect([...embed.graph.getAllNodes()].some((node) => node.name === 'Card')).toBe(true)
-    expect(embed.name).toBe('Launch')
-    // Only the sharer's own presence: the watcher published none.
-    expect([...sharer.awareness.getStates().keys()]).toEqual([sharer.awareness.clientID])
+    expect(guest.graph.rootId).toBe(source.rootId)
+    expect([...guest.graph.getAllNodes()].some((node) => node.name === 'Card')).toBe(true)
+    expect(guest.name).toBe('Launch')
 
     watcher.dispose()
     sharer.dispose()

@@ -1,6 +1,6 @@
 //! What edits in auto layout do.
 
-use open_pencil_native_model::{history::Property, layout::Direction};
+use opencanvas_native_model::{history::Property, layout::Direction};
 
 use super::*;
 

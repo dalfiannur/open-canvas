@@ -1,7 +1,7 @@
 import { useEventListener } from '@vueuse/core'
 
-import { extractImageFilesFromClipboard } from '@open-pencil/vue/canvas/drop'
-import { hasDocumentTextSelection, isEditing } from '@open-pencil/vue/editor/keyboard'
+import { extractImageFilesFromClipboard } from '@opencanvas/vue/canvas/drop'
+import { hasDocumentTextSelection, isEditing } from '@opencanvas/vue/editor/keyboard'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { isDesignClipboardHTML } from '@/app/editor/clipboard/html'

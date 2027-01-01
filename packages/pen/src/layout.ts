@@ -5,8 +5,8 @@ import type {
   LayoutSizing,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { flowChildren, parseAutoLayoutDirection } from '@open-pencil/scene-graph/layout'
+} from '@opencanvas/scene-graph'
+import { flowChildren, parseAutoLayoutDirection } from '@opencanvas/scene-graph/layout'
 
 import type { PenNode, PenNumber } from './schema'
 import { bindIfVar, isVarRef, resolveNumber, type VarContext } from './variables'

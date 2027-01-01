@@ -5,17 +5,17 @@ import {
   shaderHandleLayout,
   type Editor,
   type PlacedShaderHandle
-} from '@open-pencil/core'
-import { loadShaderCatalog } from '@open-pencil/core/shaders'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/core'
+import { loadShaderCatalog } from '@opencanvas/core/shaders'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 import {
   createShaderPaint,
   readShaderPaints,
   withShaderPaints,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/shaders'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { tryStartShaderDrag } from '#vue/shared/input/shader'
 import type { DragState } from '#vue/shared/input/types'

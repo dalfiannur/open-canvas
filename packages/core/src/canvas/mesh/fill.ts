@@ -1,7 +1,7 @@
-import type { Canvas, CanvasKit, Paint, Shader, SkPicture } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { tessellateMesh, type MeshGradient, type MeshPaint } from '@open-pencil/scene-graph/mesh'
-import { isPluginDataEntry, OPEN_PENCIL_PLUGIN_DATA } from '@open-pencil/scene-graph/plugin-data'
+import type { Canvas, CanvasKit, Paint, Shader, SkPicture } from '@opencanvas/canvaskit'
+import type { Fill, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { tessellateMesh, type MeshGradient, type MeshPaint } from '@opencanvas/scene-graph/mesh'
+import { isPluginDataEntry, OPEN_CANVAS_PLUGIN_DATA } from '@opencanvas/scene-graph/plugin-data'
 
 import { ResourceCache } from '#core/cache/resource'
 import { drawnColor } from '#core/canvas/renderer/colors'
@@ -56,10 +56,10 @@ export function releaseMeshCache(cache: MeshCache): void {
 export function drawnMeshOf(r: SkiaRenderer, node: SceneNode, paint: Fill): MeshPaint | null {
   if (paint.type !== 'IMAGE' || !paint.imageHash) return null
   for (const entry of node.pluginData) {
-    if (!isPluginDataEntry(entry, OPEN_PENCIL_PLUGIN_DATA.mesh)) continue
+    if (!isPluginDataEntry(entry, OPEN_CANVAS_PLUGIN_DATA.mesh)) continue
     let mesh = r.meshes.read.get(entry.value)
     if (mesh === undefined) {
-      mesh = OPEN_PENCIL_PLUGIN_DATA.mesh.decode(entry.value) ?? null
+      mesh = OPEN_CANVAS_PLUGIN_DATA.mesh.decode(entry.value) ?? null
       r.meshes.read.set(entry.value, mesh)
     }
     if (mesh?.image === paint.imageHash) return mesh

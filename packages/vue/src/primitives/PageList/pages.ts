@@ -1,7 +1,7 @@
 import { computed, type ComputedRef } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { Editor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 /**
  * The document's pages, which change only when what a page list shows of them does: their order,

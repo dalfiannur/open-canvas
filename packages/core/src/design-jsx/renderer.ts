@@ -2,11 +2,11 @@ import {
   createDesignJSXRenderer,
   type DesignJSXRenderer,
   type SVGSource
-} from '@open-pencil/design-jsx'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { parseSVGViewBoxValue } from '@open-pencil/scene-graph/parse-path'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/design-jsx'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { computeAccurateBounds } from '@opencanvas/scene-graph/geometry'
+import { parseSVGViewBoxValue } from '@opencanvas/scene-graph/parse-path'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 import { drawMeshFrames } from '#core/canvas/mesh/frame'
 import { defaultIcons, placeIcon, type IconProvider } from '#core/icons'

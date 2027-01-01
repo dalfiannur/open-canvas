@@ -5,9 +5,9 @@ import {
 } from '#oxlint-plugin/rules/structure'
 import { definePlugin } from '@oxlint/plugins'
 
-/** OpenPencil's naming and file layout rules, named `@open-pencil/structure/<rule>`. Every rule is off until a configuration turns it on. */
+/** Open Canvas's naming and file layout rules, named `@opencanvas/structure/<rule>`. Every rule is off until a configuration turns it on. */
 export default definePlugin({
-  meta: { name: '@open-pencil/structure' },
+  meta: { name: '@opencanvas/structure' },
   rules: {
     'no-mixed-case-acronym-identifiers': noMixedCaseAcronymIdentifiers,
     'no-sibling-domain-prefixed-files': noSiblingDomainPrefixedFiles,

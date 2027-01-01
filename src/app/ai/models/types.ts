@@ -1,4 +1,4 @@
-import type { AIProviderID } from '@open-pencil/core/constants'
+import type { AIProviderID } from '@opencanvas/core/constants'
 
 import type { AgentChoices } from '@/app/ai/agents/acp/options'
 
@@ -48,8 +48,6 @@ export type AIModelConnection = {
   customBaseURL: string
   customAPIType: 'completions' | 'responses'
   credentialProfileId: string
-  /** The Home Cloud workspace whose plan pays for an `openpencil` connection. */
-  cloudWorkspaceId?: string
   /** A Hugging Face connection's chat endpoint, `namespace/name`; its URL is `customBaseURL`. */
   huggingFaceEndpoint?: string
   /** The text-to-image endpoint `generate_image` uses while this connection runs Design. */
@@ -101,7 +99,6 @@ export type AIModelProfileDraft = {
   customModelID: string
   customBaseURL: string
   customAPIType: 'completions' | 'responses'
-  cloudWorkspaceId?: string
   huggingFaceEndpoint?: string
   huggingFaceImageEndpoint?: string
   imageModel?: string

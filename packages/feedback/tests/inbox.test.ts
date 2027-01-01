@@ -276,7 +276,7 @@ describe('report triage', () => {
     )
     expect(body.batch[0]).toMatchObject({
       event: 'report_triaged',
-      distinct_id: 'openpencil-team',
+      distinct_id: 'opencanvas-team',
       properties: {
         report_id: PROBLEM,
         status: 'closed',
@@ -428,7 +428,7 @@ describe('report detail', () => {
           level: 'info',
           attribute_format: 'fig',
           attribute_bytes: 2048,
-          attribute_cloud: false
+          attribute_saved: false
         }
       ])
     )
@@ -439,7 +439,7 @@ describe('report detail', () => {
         category: 'document',
         level: 'info',
         timestamp: '2026-10-19T08:29:00.000Z',
-        attributes: { format: 'fig', bytes: 2048, cloud: false }
+        attributes: { format: 'fig', bytes: 2048, saved: false }
       }
     ])
   })

@@ -2,10 +2,10 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import { createEditorWithRenderer, disposeFlattenEditors } from '#core-tests/helpers/flatten'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 type Editor = Awaited<ReturnType<typeof createEditorWithRenderer>>['editor']
 

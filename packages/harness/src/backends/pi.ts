@@ -6,7 +6,7 @@ import type { HarnessAgentResumeSessionState, HarnessAgentSession } from '@ai-sd
 import { createJustBashNetworkSandboxSession } from '@ai-sdk/sandbox-just-bash'
 import type { TextStreamPart, ToolSet } from 'ai'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import type { HarnessSessionConfiguration, JSONValue } from '../protocol'
 import type { BackendEvent, BackendSession, HarnessBackend, HarnessResumeState } from './types'

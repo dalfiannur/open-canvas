@@ -1,11 +1,11 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   computeBounds,
   rectToVisualBounds,
   type VisualBounds
-} from '@open-pencil/scene-graph/geometry'
-import type { LottieLeftOut } from '@open-pencil/scene-graph/lottie'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/geometry'
+import type { LottieLeftOut } from '@opencanvas/scene-graph/lottie'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { TimeOf } from './tracks'
 

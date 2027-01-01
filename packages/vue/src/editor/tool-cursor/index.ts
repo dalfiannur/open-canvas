@@ -1,6 +1,6 @@
-import type { Tool } from '@open-pencil/core'
-import { IS_WEBKITGTK } from '@open-pencil/core/constants'
-import { svgDataURL } from '@open-pencil/scene-graph/images'
+import type { Tool } from '@opencanvas/core'
+import { IS_WEBKITGTK } from '@opencanvas/core/constants'
+import { svgDataURL } from '@opencanvas/scene-graph/images'
 
 import commentCursorSVG from '#vue/shared/assets/cursors/comment.svg?raw'
 import eyedropperCursorSVG from '#vue/shared/assets/cursors/eyedropper.svg?raw'

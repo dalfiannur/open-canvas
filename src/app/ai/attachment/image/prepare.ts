@@ -1,6 +1,6 @@
 import { filename } from 'pathe/utils'
 
-import { isSVGFile } from '@open-pencil/scene-graph/images'
+import { isSVGFile } from '@opencanvas/scene-graph/images'
 
 import { IMAGE_ATTACHMENT_MEDIA_TYPES } from '@/app/ai/attachment/image/types'
 import type {

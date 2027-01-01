@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type VectorNetwork } from '@open-pencil/scene-graph'
+import { SceneGraph, type VectorNetwork } from '@opencanvas/scene-graph'
 import {
   animatedLayer,
   keyframeTracksFromSpec,
@@ -10,11 +10,11 @@ import {
   shapeTrackOfData,
   SHAPE_ADDRESS,
   type KeyframeTrack
-} from '@open-pencil/scene-graph/motion'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/motion'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 /** A triangle with a filled region, its point `peak` up. */
 const triangle = (peak: number): VectorNetwork =>

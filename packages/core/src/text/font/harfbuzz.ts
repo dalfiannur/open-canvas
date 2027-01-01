@@ -1,7 +1,7 @@
 import type * as HarfBuzzModule from 'harfbuzzjs'
 
-import type { FontVariation } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { FontVariation } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
 
 import { ResourceCache } from '#core/cache/resource'
 

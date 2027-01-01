@@ -1,4 +1,4 @@
-import { ACP_AGENTS, type ACPAgentID } from '@open-pencil/core/constants'
+import { ACP_AGENTS, type ACPAgentID } from '@opencanvas/core/constants'
 
 import { MCP_INSTALL_COMMAND } from '@/app/automation/mcp/failure'
 import { detectUserAgent } from '@/app/tauri/command'
@@ -42,14 +42,14 @@ export function codingAgentSetupPrompt(
   const needs = builtInServer
     ? `so it needs to be installed on this computer. The MCP server is built into the app.`
     : `so both need to be installed on this computer.`
-  const commands = builtInServer ? [agent.command] : [agent.command, 'openpencil-mcp-http']
+  const commands = builtInServer ? [agent.command] : [agent.command, 'opencanvas-mcp-http']
   const lookups = commands.map((name) => `\`which ${name}\``).join(' and ')
   const steps = [
     `If \`${agent.command}\` is not on my PATH, ${install}`,
     ...(builtInServer
       ? []
       : [
-          `If \`openpencil-mcp-http\` is not on my PATH, install Open Canvas's MCP server: \`${MCP_INSTALL_COMMAND}\``
+          `If \`opencanvas-mcp-http\` is not on my PATH, install Open Canvas's MCP server: \`${MCP_INSTALL_COMMAND}\``
         ]),
     'If npm fails with a permission error (EACCES), set up a global npm folder in my home directory (for example `npm config set prefix ~/.npm-global` and add `~/.npm-global/bin` to my PATH) and install again; use sudo only if I agree.',
     `Confirm ${builtInServer ? 'the command is' : 'both commands are'} found, for example with ${lookups} (\`where\` on Windows). If a global npm folder is missing from my PATH, tell me how to add it.`,

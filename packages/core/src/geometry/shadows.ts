@@ -1,8 +1,8 @@
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { shadowSpreads } from '@open-pencil/scene-graph/geometry'
-import { clipsChildren, isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
-import { paintShows } from '@open-pencil/scene-graph/paints'
-import { regionFills } from '@open-pencil/scene-graph/vector-network'
+import type { Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { shadowSpreads } from '@opencanvas/scene-graph/geometry'
+import { clipsChildren, isLayerContainer } from '@opencanvas/scene-graph/node-defaults'
+import { paintShows } from '@opencanvas/scene-graph/paints'
+import { regionFills } from '@opencanvas/scene-graph/vector-network'
 
 /** Frames, groups, and the like, whose shadows Figma casts from their children as well. */
 export function fillsCastShadow(node: SceneNode): boolean {

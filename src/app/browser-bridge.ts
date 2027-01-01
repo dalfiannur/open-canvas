@@ -1,6 +1,6 @@
 import type { ChatTransport, UIMessage } from 'ai'
 
-import type { RoomStatus } from '@open-pencil/collab'
+import type { RoomStatus } from '@opencanvas/collab'
 
 import type { CollabReturn } from '@/app/collab/context'
 import type { EditorStore } from '@/app/editor/session/create'
@@ -9,7 +9,7 @@ import type { NavigationBenchmarkHooks } from '@/app/performance/navigation/hook
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { IS_BROWSER } from '@/constants'
 
-export interface OpenPencilTestHooks {
+export interface OpenCanvasTestHooks {
   writeCount?: () => number
   mockHandle?: FileSystemFileHandle
   savedOpen?: Window['open']
@@ -35,25 +35,25 @@ export interface OpenPencilTestHooks {
   modules?: (path: string) => Promise<unknown>
 }
 
-export interface OpenPencilWindowAPI {
+export interface OpenCanvasWindowAPI {
   getStore?: () => EditorStore
   setChatTransport?: (factory: () => ChatTransport<UIMessage>) => void
   openFile?: (path: string) => Promise<void>
-  test?: OpenPencilTestHooks
+  test?: OpenCanvasTestHooks
 }
 
 let activeStore: EditorStore | null = null
 
-function windowAPI(): OpenPencilWindowAPI {
-  window.openPencil ??= {}
-  window.openPencil.getStore ??= () => {
+function windowAPI(): OpenCanvasWindowAPI {
+  window.openCanvas ??= {}
+  window.openCanvas.getStore ??= () => {
     if (!activeStore) throw new Error('Open Canvas store not initialized')
     return activeStore
   }
-  return window.openPencil
+  return window.openCanvas
 }
 
-export function setOpenPencilStore(store: EditorStore) {
+export function setOpenCanvasStore(store: EditorStore) {
   activeStore = store
   if (!IS_BROWSER) return
   const api = windowAPI()
@@ -105,6 +105,6 @@ export function exposeChatTransportOverride(
   windowAPI().setChatTransport = setChatTransport
 }
 
-export function setOpenPencilOpenFileHandler(openFile: (path: string) => Promise<void>) {
+export function setOpenCanvasOpenFileHandler(openFile: (path: string) => Promise<void>) {
   windowAPI().openFile = openFile
 }

@@ -4,8 +4,8 @@ import { join } from 'node:path'
 import { runCLI } from '#cli-tests/helpers/run'
 import * as v from 'valibot'
 
-import { heavy } from '@open-pencil/test-support/heavy'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { heavy } from '@opencanvas/test-support/heavy'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 setDefaultTimeout(30_000)
 
 const FIXTURE = join(FIXTURES, 'gold-preview.fig')

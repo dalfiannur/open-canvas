@@ -3,13 +3,13 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import { buildDemoBoard } from '#demo/board/build'
 import { BOARD_SECTION } from '#demo/board/names'
 
-import { populateAllFigPages, readFigFile } from '@open-pencil/core/io/formats/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { populateAllFigPages, readFigFile } from '@opencanvas/core/io/formats/fig'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 let graph: SceneGraph
 
 beforeAll(async () => {
-  // The .jam the docs landing opens from the gallery.
+  // The .jam the docs landing opens.
   graph = await readFigFile(new File([(await buildDemoBoard()).slice()], 'Sprint board.jam'))
   populateAllFigPages(graph)
 })

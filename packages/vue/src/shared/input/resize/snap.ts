@@ -1,9 +1,9 @@
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import type { HandlePosition } from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedWorldBounds, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { resolveEditorProfile, type Editor } from '@opencanvas/core'
+import type { HandlePosition } from '@opencanvas/core/geometry'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedWorldBounds, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import {
   aspectDriver,

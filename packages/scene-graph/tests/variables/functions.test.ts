@@ -2,13 +2,13 @@ import { expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { SceneGraph, type VariableFormulaType } from '@open-pencil/scene-graph'
+import { SceneGraph, type VariableFormulaType } from '@opencanvas/scene-graph'
 import {
   formatVariableFormula,
   formulaTokens,
   parseVariableFormula,
   variableFormulaSchema
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 /** A variable of each type to refer to, and one of `type` whose formula is parsed. */
 function setup(type: VariableFormulaType) {

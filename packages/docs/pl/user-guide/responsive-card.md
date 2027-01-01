@@ -1,7 +1,7 @@
 ---
 pageClass: guide
 title: Tworzenie responsywnej karty
-description: "Pierwszy projekt w OpenPencil krok po kroku: karta produktu, której tekst się zawija, a wysokość dopasowuje się do zawartości przy każdej szerokości."
+description: "Pierwszy projekt w Open Canvas krok po kroku: karta produktu, której tekst się zawija, a wysokość dopasowuje się do zawartości przy każdej szerokości."
 ---
 
 # Tworzenie responsywnej karty

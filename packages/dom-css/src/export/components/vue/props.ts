@@ -1,4 +1,4 @@
-import { es } from '@open-pencil/emit'
+import { es } from '@opencanvas/emit'
 
 import type { ComponentModel } from '../model'
 

@@ -2,9 +2,9 @@ import { bindingVariant, instanceVariant, variantSet } from '#fig/document/compo
 import { effectiveFigmaRawNodeFields } from '#fig/source-metadata'
 import { uniqBy } from 'es-toolkit/array'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import { claimNewGuid, getOrCreatePropertyGuid, type SceneNodeToKiwiContext } from './context'
 

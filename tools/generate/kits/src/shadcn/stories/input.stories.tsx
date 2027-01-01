@@ -12,7 +12,7 @@ export default { title: 'shadcn/Input', args: { filled: false, disabled: false }
  */
 export const Variants = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       variants: { filled: 'Filled' },
       states: STATES,
       behaviour: {

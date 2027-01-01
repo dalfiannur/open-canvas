@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises'
 
 import * as v from 'valibot'
 
-import { maxOf } from '@open-pencil/std/arrays'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { maxOf } from '@opencanvas/std/arrays'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import {
   BASELINE_ECMASCRIPT_LIB,
@@ -34,8 +34,7 @@ const BROWSER_TSCONFIGS = [
   'packages/vue/tsconfig.json',
   'packages/dom-css/tsconfig.json',
   'packages/fig/tsconfig.json',
-  'packages/pen/tsconfig.json',
-  'packages/cloud/tsconfig.json'
+  'packages/pen/tsconfig.json'
 ]
 
 async function readJSON<T>(schema: v.GenericSchema<unknown, T>, path: string): Promise<T> {

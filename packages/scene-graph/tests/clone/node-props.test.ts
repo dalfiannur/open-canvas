@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { cloneNodeProps } from '@opencanvas/scene-graph/copy'
 import {
   getInstanceOverride,
   setInstanceOverride
-} from '@open-pencil/scene-graph/instances/overrides'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/instances/overrides'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 function pageId(graph: SceneGraph): string {
   return graph.getPages()[0].id
 }

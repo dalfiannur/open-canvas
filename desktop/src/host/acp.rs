@@ -16,7 +16,7 @@ use serde_json::{json, Map, Value};
 use super::jsonrpc::{self, Id};
 use super::program::Agent;
 
-/// Open Canvas's MCP server name; `OPEN_PENCIL_MCP_SERVER` in `packages/core`.
+/// Open Canvas's MCP server name; `OPEN_CANVAS_MCP_SERVER` in `packages/core`.
 const OWN_SERVER: &str = "open-canvas";
 
 /// Methods that open a session, and so name its folder, options, and MCP servers.
@@ -50,7 +50,7 @@ fn asking_mode(agent: Agent) -> Option<&'static str> {
 }
 
 /// The ids of the app's own requests to an agent, apart from any the editor uses.
-const OWN_REQUEST_PREFIX: &str = "openpencil-";
+const OWN_REQUEST_PREFIX: &str = "opencanvas-";
 
 /// The options every session opens with. Claude's adapter passes them to the Claude Agent SDK,
 /// and other agents ignore them: Open Canvas's own tools run without asking, as their edits are
@@ -358,7 +358,7 @@ impl AcpGate {
         {
             return refuse(
                 id,
-                "Request ids starting with openpencil- are the app's own.",
+                "Request ids starting with opencanvas- are the app's own.",
             );
         }
         if method == "session/options" {
@@ -687,7 +687,7 @@ pub fn mode_refused(id: &Id) -> String {
     jsonrpc::failure(
         id,
         "The mode was not allowed.",
-        Some(json!({ "openpencil": "mode-refused" })),
+        Some(json!({ "opencanvas": "mode-refused" })),
     )
 }
 
@@ -713,7 +713,7 @@ fn str_at<'a>(value: &'a Value, key: &str) -> &'a str {
 
 /// Whether a URL is Open Canvas's MCP server: the one the app runs on `port`, `getMCPServerURL`
 /// in `src/app/automation/mcp/spawn.ts`. A development build also takes the development server's
-/// on this machine at any port, as `OPENPENCIL_DEV_MCP_PORT` sets it and a portless URL has none
+/// on this machine at any port, as `OPENCANVAS_DEV_MCP_PORT` sets it and a portless URL has none
 /// (`localAutomationRoute` in `vite/automation.ts`).
 fn is_own_server_url(url: &str, port: u16) -> bool {
     is_app_server_url(url, port) || (cfg!(debug_assertions) && is_local_mcp_url(url))
@@ -818,7 +818,7 @@ mod tests {
     }
 
     #[test]
-    fn allows_calls_to_openpencil_tools_once_without_asking() {
+    fn allows_calls_to_opencanvas_tools_once_without_asking() {
         let mut gate = gate(Agent::Cursor);
         let reported = update(json!({
             "sessionUpdate": "tool_call",
@@ -1174,7 +1174,7 @@ mod tests {
     }
 
     #[test]
-    fn keeps_openpencils_name_for_its_own_server() {
+    fn keeps_opencanvass_name_for_its_own_server() {
         let mut gate = gate(Agent::ClaudeCode);
         let open = |name: &str, url: &str| {
             json!({ "jsonrpc": "2.0", "id": 2, "method": "session/new", "params": {
@@ -1215,12 +1215,12 @@ mod tests {
     #[test]
     fn refuses_editor_requests_with_the_apps_own_ids() {
         let mut gate = gate(Agent::ClaudeCode);
-        let spoof = json!({ "jsonrpc": "2.0", "id": "openpencil-0", "method": "session/set_mode", "params": { "sessionId": "s1", "modeId": "default" } });
+        let spoof = json!({ "jsonrpc": "2.0", "id": "opencanvas-0", "method": "session/set_mode", "params": { "sessionId": "s1", "modeId": "default" } });
         let FromEditor::Refuse(Some(answer)) = gate.editor_wrote(spoof.to_string()) else {
             panic!("the editor may not use the app's ids")
         };
         let answer: Value = serde_json::from_str(&answer).unwrap();
-        assert_eq!(answer["id"], "openpencil-0");
+        assert_eq!(answer["id"], "opencanvas-0");
         assert!(answer.get("error").is_some());
     }
 
@@ -1261,7 +1261,7 @@ mod tests {
     }
 
     #[test]
-    fn tells_openpencil_tool_calls_from_the_rest() {
+    fn tells_opencanvas_tool_calls_from_the_rest() {
         let own = [
             json!({ "title": "mcp.open-canvas.render", "rawInput": { "server": "open-canvas", "tool": "render" } }),
             json!({ "_meta": { "claudeCode": { "toolName": "mcp__open-canvas__render" } } }),

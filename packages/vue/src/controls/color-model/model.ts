@@ -1,10 +1,10 @@
 import { convertToHsb, convertToHsl, convertToRgb } from 'reka-ui'
 import type { Color as RekaColor, HSBColor, HSLColor, RGBColor } from 'reka-ui'
 
-import type { Fill, Stroke, ColorProfile } from '@open-pencil/scene-graph'
-import { okhclToRGBA, rgba255ToColor, rgbaToOkHCL } from '@open-pencil/scene-graph/color'
-import type { OkHCLColor } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill, Stroke, ColorProfile } from '@opencanvas/scene-graph'
+import { okhclToRGBA, rgba255ToColor, rgbaToOkHCL } from '@opencanvas/scene-graph/color'
+import type { OkHCLColor } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { linearGradientCSS, SRGB_SPACES, type ColorSpaces } from '#vue/controls/color-model/space'
 import type {

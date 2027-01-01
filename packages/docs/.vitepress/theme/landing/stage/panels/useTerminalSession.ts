@@ -1,7 +1,7 @@
 import { promiseTimeout, usePreferredReducedMotion } from '@vueuse/core'
 import { onScopeDispose, reactive, ref } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import type { EditorStore } from '@/app/editor/active-store'
 

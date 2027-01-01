@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@opencanvas/vue/editor/menu-model'
 
 import { visibleMenuEntries } from '@/app/shell/menu/entry'
 

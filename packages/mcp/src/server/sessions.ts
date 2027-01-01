@@ -14,9 +14,9 @@ import {
   MCP_DEFERS_TOOLS_HEADER,
   MCP_CHAT_HEADER,
   MCP_RESUMES_HEADER
-} from '@open-pencil/core/constants'
-import { errorMessage } from '@open-pencil/std/errors'
-import { MINUTE_MS } from '@open-pencil/std/timing'
+} from '@opencanvas/core/constants'
+import { errorMessage } from '@opencanvas/std/errors'
+import { MINUTE_MS } from '@opencanvas/std/timing'
 
 import { MCP_SERVER_INSTRUCTIONS } from '#mcp/instructions'
 import type { MCPRoots } from '#mcp/root'
@@ -93,12 +93,12 @@ export function sessionOpener(header: (name: string) => string | undefined): MCP
   if (header(MCP_DEFERS_TOOLS_HEADER) === '1') opener.defersTools = true
   const resumes = header(MCP_RESUMES_HEADER)
   if (resumes && SESSION_ID.test(resumes)) opener.resumes = resumes
-  if (header('x-openpencil-stdio') === '1') {
-    const root = header('x-openpencil-root')
+  if (header('x-opencanvas-stdio') === '1') {
+    const root = header('x-opencanvas-root')
     opener.restrictions = {
-      selection: header('x-openpencil-scope') === 'selection',
-      disableEval: header('x-openpencil-disable-eval') === '1',
-      disabledTools: parseDisabledTools(header('x-openpencil-disabled-tools')),
+      selection: header('x-opencanvas-scope') === 'selection',
+      disableEval: header('x-opencanvas-disable-eval') === '1',
+      disabledTools: parseDisabledTools(header('x-opencanvas-disabled-tools')),
       root: root ? decodeURIComponent(root) : undefined
     }
   }

@@ -1,7 +1,7 @@
 import { zipSync, type Zippable } from 'fflate'
 import { extname } from 'pathe'
 
-import { fileName, fileNameFits, fileNameKey, fileNameStem } from '@open-pencil/core/io/file-names'
+import { fileName, fileNameFits, fileNameKey, fileNameStem } from '@opencanvas/core/io/file-names'
 
 /**
  * Names zip entries as `bundleExportFiles` does: each a safe single segment, with ` (2)`, ` (3)`,

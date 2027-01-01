@@ -1,7 +1,7 @@
 import dedent from 'dedent'
 import * as v from 'valibot'
 
-import { ALL_TOOLS } from '@open-pencil/core/tools'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
 
 import {
   answersQuestions,

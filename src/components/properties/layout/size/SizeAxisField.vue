@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { SelectLabel, SelectSeparator } from 'reka-ui'
 
-import { panelNumber } from '@open-pencil/core/geometry'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import { panelNumber } from '@opencanvas/core/geometry'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import type { SizeAxisFieldProps } from '@/components/properties/layout/size/types'
 import { useSizeAxisField } from '@/components/properties/layout/size/use'

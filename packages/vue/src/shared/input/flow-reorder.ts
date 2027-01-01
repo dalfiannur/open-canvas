@@ -1,7 +1,7 @@
-import type { Editor, MovePlace } from '@open-pencil/core'
-import { createSceneGeometry } from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { resolveNodeLayoutDirection } from '@open-pencil/scene-graph/text/direction'
+import type { Editor, MovePlace } from '@opencanvas/core'
+import { createSceneGeometry } from '@opencanvas/core/geometry'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { resolveNodeLayoutDirection } from '@opencanvas/scene-graph/text/direction'
 
 /**
  * Layers dragged along their own auto layout flow, as one block: the selected layers of one

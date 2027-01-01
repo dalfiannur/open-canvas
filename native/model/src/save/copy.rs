@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use open_pencil_fig::index::{Index, RecordId};
+use opencanvas_fig::index::{Index, RecordId};
 
 use super::{
     SaveError,
@@ -46,7 +46,7 @@ impl Records {
     pub(crate) fn root(&self) -> u64 {
         self.0
             .first()
-            .map_or(open_pencil_fig::index::NO_GUID, |held| held.guid)
+            .map_or(opencanvas_fig::index::NO_GUID, |held| held.guid)
     }
 }
 
@@ -218,7 +218,7 @@ impl Document {
             .records
             .iter()
             .flat_map(|record| [record.guid, record.override_key])
-            .filter(|&guid| guid != open_pencil_fig::index::NO_GUID)
+            .filter(|&guid| guid != opencanvas_fig::index::NO_GUID)
             .map(|guid| guid >> 32)
             .max()
             .unwrap_or(0);

@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, spyOn, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { clearInMemoryClipboardHTML } from '@/app/editor/clipboard/memory'
 import type { EditorStore } from '@/app/editor/session'

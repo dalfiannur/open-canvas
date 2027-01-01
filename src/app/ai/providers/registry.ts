@@ -4,8 +4,8 @@ import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 import { createOpenRouter } from '@openrouter/ai-sdk-provider'
 import { wrapLanguageModel } from 'ai'
 
-import { providerKind } from '@open-pencil/core/constants'
-import type { AIProviderID } from '@open-pencil/core/constants'
+import { providerKind } from '@opencanvas/core/constants'
+import type { AIProviderID } from '@opencanvas/core/constants'
 
 import { profileModelID } from '@/app/ai/models/language-model'
 import { chatGPTAdapter } from '@/app/ai/providers/chatgpt/adapter'
@@ -74,12 +74,7 @@ const MODEL_PROVIDER_ADAPTERS = {
   'anthropic-compatible': createAnthropicCompatibleAdapter({
     baseURL: (config) => config.customBaseURL
   }),
-  'huggingface-endpoints': huggingFaceAdapter,
-  // The base URL and the token-carrying fetch come from Cloud's AI service, not from settings.
-  openpencil: createOpenAICompatibleAdapter({
-    baseURL: (config) => config.customBaseURL,
-    mode: 'chat'
-  })
+  'huggingface-endpoints': huggingFaceAdapter
 } satisfies Record<DirectProviderID, ModelProviderAdapter>
 
 function isDirectProviderID(providerID: AIProviderID): providerID is DirectProviderID {

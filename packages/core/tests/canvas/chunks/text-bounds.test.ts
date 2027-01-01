@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { RenderChunkIndex } from '#core/canvas/renderer/chunks'
 import { installTextInkMeasurer } from '#core/text/ink'

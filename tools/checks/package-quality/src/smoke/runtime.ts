@@ -5,8 +5,8 @@ import {
   runCommand,
   type CommandRequest,
   type PackageManifest
-} from '@open-pencil/package-artifacts-tools'
-import { packageBinTargets } from '@open-pencil/package-artifacts-tools/tarball'
+} from '@opencanvas/package-artifacts-tools'
+import { packageBinTargets } from '@opencanvas/package-artifacts-tools/tarball'
 
 import { runPackageChecks } from '../checks/run'
 
@@ -55,14 +55,8 @@ export async function verifyPublicImports(
   execute: typeof runCommand = runCommand
 ): Promise<void> {
   // The stdio server starts on import; the runtime assets module imports `?url` assets, which
-  // only a Vite build resolves, and the plugin's Vite build test covers it instead. Cloud's
-  // Cloudflare runtime imports `cloudflare:workers`, which only Workers resolve; CI bundles the
-  // official Workers with it (`tools/ci/cloud-deploy/src/bundle.ts`).
-  const skipped = new Set([
-    '@open-pencil/mcp/stdio',
-    '@open-pencil/core/runtime-assets/install',
-    '@open-pencil/cloud/runtime/cloudflare'
-  ])
+  // only a Vite build resolves, and the plugin's Vite build test covers it instead.
+  const skipped = new Set(['@opencanvas/mcp/stdio', '@opencanvas/core/runtime-assets/install'])
   const specifiers = manifests
     .flatMap(concreteImportSpecifiers)
     .filter((specifier) => !skipped.has(specifier))
@@ -94,7 +88,7 @@ export async function verifyRuntimeScenarios(
  * The flag each binary answers without starting. The Harness companion has no help: it answers
  * the version check the app runs before starting it.
  */
-const BINARY_PROBES: Readonly<Record<string, string>> = { 'openpencil-harness': '--version' }
+const BINARY_PROBES: Readonly<Record<string, string>> = { 'opencanvas-harness': '--version' }
 
 /** Every command the packages install, as npm names them. */
 export function packageBinaries(manifests: PackageManifest[]): string[] {

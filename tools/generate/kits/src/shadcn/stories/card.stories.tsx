@@ -11,7 +11,7 @@ export default { title: 'shadcn/Card' }
 
 /** Card, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => (
     <Card className="w-80">
       <CardHeader>

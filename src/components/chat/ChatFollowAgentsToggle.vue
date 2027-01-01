@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useActiveEditorStoreRef, type EditorStore } from '@/app/editor/active-store'
 import { followWorkingAgents } from '@/app/presence/registry'

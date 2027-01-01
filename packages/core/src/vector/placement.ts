@@ -1,10 +1,10 @@
-import type { Fill, SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
-import { getNodeLocalMatrix, getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { gradientTransformInBox, isGradientFill } from '@open-pencil/scene-graph/gradient'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
+import type { Fill, SceneGraph, SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
+import { getNodeLocalMatrix, getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { computeAccurateBounds } from '@opencanvas/scene-graph/geometry'
+import { gradientTransformInBox, isGradientFill } from '@opencanvas/scene-graph/gradient'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { transformVectorNetwork } from '@opencanvas/scene-graph/vector-network'
 
 import { regenerateFillGeometry } from './fill-geometry'
 

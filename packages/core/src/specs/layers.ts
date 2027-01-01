@@ -2,15 +2,15 @@ import type { ElementNode } from 'comark/core'
 import { diffArrays } from 'diff'
 import { compact, isEqual, pick } from 'es-toolkit'
 
-import { elementProps } from '@open-pencil/comark'
-import { Instance, instanceElementProps, type NestedRender } from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { elementProps } from '@opencanvas/comark'
+import { Instance, instanceElementProps, type NestedRender } from '@opencanvas/design-jsx'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   specCodeFrameFields,
   specRuleFields,
   specTextFields
-} from '@open-pencil/scene-graph/generated'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
+} from '@opencanvas/scene-graph/generated'
+import { instanceMainComponent } from '@opencanvas/scene-graph/instances'
 import {
   joinSpecBlocks,
   MAX_SPEC_SOURCE_LENGTH,
@@ -18,8 +18,8 @@ import {
   specBlockLayers,
   withSpecBlock,
   type SpecBlock
-} from '@open-pencil/scene-graph/specs'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/specs'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { renderTree } from '#core/design-jsx/renderer'
 import { codeText } from '#core/text/markdown/read'

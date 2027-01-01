@@ -1,11 +1,11 @@
 import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 
-import { parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { sharedGoldPreviewFixture } from '@open-pencil/test-support/fig/fixtures'
+import { parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { materializeDocument } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { sharedGoldPreviewFixture } from '@opencanvas/test-support/fig/fixtures'
 setDefaultTimeout(60_000)
 
 describe('edge cases', () => {

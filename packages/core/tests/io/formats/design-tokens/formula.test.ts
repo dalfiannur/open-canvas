@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { formatVariableFormula, parseVariableFormula } from '@open-pencil/scene-graph/variables'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { formatVariableFormula, parseVariableFormula } from '@opencanvas/scene-graph/variables'
 
 import {
   defaultTokenImportOptions,

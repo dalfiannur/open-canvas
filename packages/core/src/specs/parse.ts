@@ -7,7 +7,7 @@ import taskList from 'comark/plugins/task-list'
 import { renderMarkdown } from 'comark/render'
 import { compact } from 'es-toolkit'
 
-import type { SpecBlock, SpecBlockKind } from '@open-pencil/scene-graph/specs'
+import type { SpecBlock, SpecBlockKind } from '@opencanvas/scene-graph/specs'
 
 import { isMarkdownElement, markdownChildren } from '#core/text/markdown/tree'
 
@@ -79,7 +79,7 @@ interface ParseHooks {
 /** Hands `found` the line ranges of the top-level reference definitions, before they are dropped. */
 function definitionLines(found: (lines: [number, number][]) => void): MarkdownExitPlugin {
   return (md) => {
-    md.core.ruler.before('strip_references', 'open-pencil-spec-definitions', (state) => {
+    md.core.ruler.before('strip_references', 'opencanvas-spec-definitions', (state) => {
       found(
         state.tokens.flatMap((token) =>
           token.type === 'reference_definition' && token.level === 0 && token.map ? [token.map] : []
@@ -118,12 +118,12 @@ function parser(hooks: ParseHooks = {}) {
     tokenReferences()
   ]
   const { tokens, definitions, body } = hooks
-  if (body) plugins.push({ name: 'open-pencil-spec-body', pre: (state) => body(state.markdown) })
+  if (body) plugins.push({ name: 'opencanvas-spec-body', pre: (state) => body(state.markdown) })
   if (tokens)
-    plugins.push({ name: 'open-pencil-spec-blocks', post: (state) => tokens(state.tokens) })
+    plugins.push({ name: 'opencanvas-spec-blocks', post: (state) => tokens(state.tokens) })
   if (definitions)
     plugins.push({
-      name: 'open-pencil-spec-definitions',
+      name: 'opencanvas-spec-definitions',
       markdownItPlugins: [definitionLines(definitions)]
     })
   return createMarkdownParser({ plugins })

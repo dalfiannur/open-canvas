@@ -1,4 +1,4 @@
-import type { LayoutAlign, LayoutCounterAlign, SceneNode } from '@open-pencil/scene-graph'
+import type { LayoutAlign, LayoutCounterAlign, SceneNode } from '@opencanvas/scene-graph'
 
 import { count, type Build } from '../fields'
 import type { SketchLayer, SketchStackItem, SketchStackLayout } from '../model'

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { FontFaceStyle } from '@open-pencil/scene-graph/font-style'
-import type { SketchLayerOf } from '@open-pencil/sketch'
+import type { FontFaceStyle } from '@opencanvas/scene-graph/font-style'
+import type { SketchLayerOf } from '@opencanvas/sketch'
 import {
   color,
   fill,
@@ -10,7 +10,7 @@ import {
   style,
   swatch,
   text
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { sceneNodeToJSX } from '#design-jsx/index'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
 
 import { createPlainRenderer } from '../renderer'
 import { makeGraph, pageId } from './helpers'

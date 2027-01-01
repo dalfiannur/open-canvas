@@ -45,7 +45,7 @@ Du kannst auch mit der rechten Maustaste auf eine Komponente auf der Arbeitsflä
 
 Bearbeite die Komponente: ihre Größe, Farben, Texte, ihr Layout oder die Ebenen in ihr. Jede Instanz zieht mit, außer dort, wo du die Instanz selbst geändert hast.
 
-Um die Komponente zu finden, aus der eine Instanz stammt, klicke mit der rechten Maustaste auf die Instanz und wähle **Zur Hauptkomponente**. OpenPencil öffnet ihre Seite und wählt sie aus.
+Um die Komponente zu finden, aus der eine Instanz stammt, klicke mit der rechten Maustaste auf die Instanz und wähle **Zur Hauptkomponente**. Open Canvas öffnet ihre Seite und wählt sie aus.
 
 ## Eine einzelne Instanz ändern
 

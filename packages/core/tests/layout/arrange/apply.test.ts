@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { connectorRoute, createConnector, freeEndpoint } from '@open-pencil/scene-graph/connectors'
-import { minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { connectorRoute, createConnector, freeEndpoint } from '@opencanvas/scene-graph/connectors'
+import { minOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { applyArrangement } from '#core/layout/arrange/apply'
 import { arrangeBoxes, type ArrangeInput } from '#core/layout/arrange/boxes'

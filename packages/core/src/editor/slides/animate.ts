@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   animatedLayers,
   animationSlide,
@@ -8,7 +8,7 @@ import {
   slideSettings,
   type LayerAnimation,
   type SlideTransition
-} from '@open-pencil/scene-graph/slides'
+} from '@opencanvas/scene-graph/slides'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

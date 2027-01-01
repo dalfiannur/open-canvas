@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { labelledConnector } from '@open-pencil/scene-graph/connectors'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { labelledConnector } from '@opencanvas/scene-graph/connectors'
 
 import type { EditorContext } from '#core/editor/types'
 import { measureTextForLayout, measuringTextOf } from '#core/layout/text/measurement'

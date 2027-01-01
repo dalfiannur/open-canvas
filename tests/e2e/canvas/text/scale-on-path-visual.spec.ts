@@ -4,7 +4,7 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 
 test('scales text on a curved path along its path, and undo puts it back', async () => {
   const placed = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     const box = { x: 20, y: 20, width: 200, height: 80 }
     const node = store.graph.createNode('TEXT', store.state.currentPageId, {
@@ -44,7 +44,7 @@ test('scales text on a curved path along its path, and undo puts it back', async
   expect(placed.glyphs).toBeGreaterThan(2)
 
   const scaled = await editor.page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     store.scaleSelected(2, { x: 20, y: 20 })
     store.clearSelection()
@@ -60,7 +60,7 @@ test('scales text on a curved path along its path, and undo puts it back', async
   )
 
   const restored = await editor.page.evaluate((id) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     store.undoAction()
     store.clearSelection()

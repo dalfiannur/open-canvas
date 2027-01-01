@@ -1,10 +1,10 @@
 import { meanBy } from 'es-toolkit'
 import { computed, type ComputedRef } from 'vue'
 
-import { groupMarks } from '@open-pencil/core/canvas'
-import { ZOOM_MAX } from '@open-pencil/core/constants'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { groupMarks } from '@opencanvas/core/canvas'
+import { ZOOM_MAX } from '@opencanvas/core/constants'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { COMMENT_CLUSTER_GAP, COMMENT_PIN_SIZE } from '@/theme/comments'
 

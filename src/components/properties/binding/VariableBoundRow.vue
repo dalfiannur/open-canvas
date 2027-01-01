@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { variableText } from '@open-pencil/scene-graph/variables'
-import { useEditor } from '@open-pencil/vue'
-import type { BindingProvider } from '@open-pencil/vue/controls/binding-provider'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { BindableValueRoot } from '@open-pencil/vue/primitives/BindableValue'
+import { variableText } from '@opencanvas/scene-graph/variables'
+import { useEditor } from '@opencanvas/vue'
+import type { BindingProvider } from '@opencanvas/vue/controls/binding-provider'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { BindableValueRoot } from '@opencanvas/vue/primitives/BindableValue'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import { VARIABLE_TYPE_ICONS } from '@/components/variables/type-icons'

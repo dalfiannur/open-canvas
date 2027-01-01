@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Icone
-description: Cerca nei set di icone open source e in SF Symbols, inserisci icone e sostituiscile, ricolorale o cambiane lo stile in OpenPencil.
+description: Cerca nei set di icone open source e in SF Symbols, inserisci icone e sostituiscile, ricolorale o cambiane lo stile in Open Canvas.
 ---
 
 # Icone
 
-OpenPencil cerca nei set di icone open source pubblicati tramite [Iconify](https://iconify.design), come Lucide, Material Symbols, Tabler e Phosphor, e, nell’app per Mac, negli SF Symbols di Apple. Un’icona inserita ricorda di quale icona si tratta, così puoi sostituirla con un’altra o cambiarne il colore in seguito, e le esportazioni la scrivono come quell’icona.
+Open Canvas cerca nei set di icone open source pubblicati tramite [Iconify](https://iconify.design), come Lucide, Material Symbols, Tabler e Phosphor, e, nell’app per Mac, negli SF Symbols di Apple. Un’icona inserita ricorda di quale icona si tratta, così puoi sostituirla con un’altra o cambiarne il colore in seguito, e le esportazioni la scrivono come quell’icona.
 
 Per cercare e inserire icone dai set open source serve una connessione di rete all’API di Iconify. Per gli SF Symbols no.
 
@@ -37,7 +37,7 @@ Selezionando un’icona inserita, nel pannello Design compare una sezione **Icon
 - **Sostituisci icona** apre il selettore e disegna l’icona scelta al posto di quella attuale. L’icona mantiene dimensioni, posizione e colore.
 - **Colore dell'icona** cambia il colore dei tracciati propri dell’icona. Le icone disegnate in più colori fissi, come i loghi dei marchi, mantengono quei colori e non mostrano questo campo.
 
-- Le **opzioni** compaiono per le icone di Material Symbols e SF Symbols, che OpenPencil disegna da sé; vedi sotto. Cambiarne una ridisegna l’icona.
+- Le **opzioni** compaiono per le icone di Material Symbols e SF Symbols, che Open Canvas disegna da sé; vedi sotto. Cambiarne una ridisegna l’icona.
 
 Ogni sostituzione, cambio di colore o di opzione è un singolo passaggio di annullamento; un trascinamento nel selettore del colore si annulla come un’unica modifica.
 
@@ -54,11 +54,11 @@ Material Symbols Outlined, Rounded e Sharp vengono disegnati a partire dai font 
 
 ## Usare gli SF Symbols {#sf-symbols}
 
-Gli SF Symbols sono le icone di Apple. Apple ne concede la licenza solo per le proprie piattaforme, quindi OpenPencil non li include mai: li disegna macOS, e sono disponibili solo nell’[app OpenPencil per Mac](/it/download) su **macOS 14 Sonoma o successivo**. Nel browser, su Windows e Linux e nelle versioni meno recenti di macOS, il selettore di icone elenca gli SF Symbols sotto Apple e indica cosa serve per usarli invece di mostrarli.
+Gli SF Symbols sono le icone di Apple. Apple ne concede la licenza solo per le proprie piattaforme, quindi Open Canvas non li include mai: li disegna macOS, e sono disponibili solo nell’[app Open Canvas per Mac](/it/download) su **macOS 14 Sonoma o successivo**. Nel browser, su Windows e Linux e nelle versioni meno recenti di macOS, il selettore di icone elenca gli SF Symbols sotto Apple e indica cosa serve per usarli invece di mostrarli.
 
 Per usarli:
 
-1. [Scarica OpenPencil](/it/download) per macOS e aprilo. Se il tuo Mac ha una versione di macOS meno recente, prima aggiornalo in **Impostazioni di Sistema → Generali → Aggiornamento Software**.
+1. [Scarica Open Canvas](/it/download) per macOS e aprilo. Se il tuo Mac ha una versione di macOS meno recente, prima aggiornalo in **Impostazioni di Sistema → Generali → Aggiornamento Software**.
 2. Apri il selettore di icone, scegli **SF Symbols** nel menu dei set e cerca per nome o parola chiave, come `heart` o `weather`.
 
 La sezione Icona offre quindi:
@@ -91,10 +91,10 @@ Ridimensionare l’icona o cambiarne il colore non conta come modifica.
 
 L’importazione di HTML conserva come icone le icone che una pagina disegna, con i tracciati e il colore della pagina stessa:
 
-- Un SVG inline contrassegnato con `data-icon`, come lo scrive l’esportazione HTML di OpenPencil, diventa quell’icona.
+- Un SVG inline contrassegnato con `data-icon`, come lo scrive l’esportazione HTML di Open Canvas, diventa quell’icona.
 - Un altro SVG inline diventa l’icona di un set Iconify popolare che disegna, quando la disegna in modo abbastanza fedele: viene confrontato con le icone dalle forme più simili, disegnate allo stesso modo.
 - Tutto il resto rimane grafica.
 
-Il confronto scarica un indice dei set popolari, circa 2 MB, e chiede a Iconify per nome le icone con cui confrontare; l’SVG stesso non viene mai inviato. Senza connessione, un SVG inline senza `data-icon` rimane grafica. Disattivalo con **Dai un nome alle icone nell’HTML importato** in **Impostazioni → Editor**, oppure con `--no-icon-names` in `openpencil import`.
+Il confronto scarica un indice dei set popolari, circa 2 MB, e chiede a Iconify per nome le icone con cui confrontare; l’SVG stesso non viene mai inviato. Senza connessione, un SVG inline senza `data-icon` rimane grafica. Disattivalo con **Dai un nome alle icone nell’HTML importato** in **Impostazioni → Editor**, oppure con `--no-icon-names` in `opencanvas import`.
 
 Le icone inserite da agenti IA, client MCP e design JSX sono icone allo stesso modo, quindi anche su di esse funziona la sezione Icona.

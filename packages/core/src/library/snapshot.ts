@@ -1,19 +1,19 @@
 import { omit, sortBy, uniqBy } from 'es-toolkit'
 
-import { SceneGraph, type SceneNode, type VariableCollection } from '@open-pencil/scene-graph'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { standardStyleName } from '@open-pencil/scene-graph/font-style'
-import { copyImages } from '@open-pencil/scene-graph/images'
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { copiedComponentLayerId } from '@open-pencil/scene-graph/instances/overrides'
-import { contentPluginData } from '@open-pencil/scene-graph/plugin-data'
-import { ownsSlotContent, slotScope } from '@open-pencil/scene-graph/slots'
+import { SceneGraph, type SceneNode, type VariableCollection } from '@opencanvas/scene-graph'
+import { cloneNodeProps } from '@opencanvas/scene-graph/copy'
+import { standardStyleName } from '@opencanvas/scene-graph/font-style'
+import { copyImages } from '@opencanvas/scene-graph/images'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
+import { copiedComponentLayerId } from '@opencanvas/scene-graph/instances/overrides'
+import { contentPluginData } from '@opencanvas/scene-graph/plugin-data'
+import { ownsSlotContent, slotScope } from '@opencanvas/scene-graph/slots'
 import {
   copyVariableTables,
   layerDependencies,
   remapCopiedReferences,
   variableDependencies
-} from '@open-pencil/scene-graph/transfer'
+} from '@opencanvas/scene-graph/transfer'
 
 import {
   existingAssetKey,

@@ -1,5 +1,5 @@
-import type { AIProviderID } from '@open-pencil/core/constants'
-import { randomHex } from '@open-pencil/std/random'
+import type { AIProviderID } from '@opencanvas/core/constants'
+import { randomHex } from '@opencanvas/std/random'
 
 /** The header Go routes and caches a conversation's requests by. */
 export const OPENCODE_SESSION_HEADER = 'x-opencode-session'

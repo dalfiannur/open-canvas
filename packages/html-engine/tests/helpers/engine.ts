@@ -4,8 +4,8 @@ import {
   createHTMLEngineRuntime,
   loadHTMLEngine,
   type HTMLEngineRuntimeOptions
-} from '@open-pencil/html-engine'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+} from '@opencanvas/html-engine'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 /** The engine with the repository's Latin subset of Inter as its sans-serif font, so text has lines. */
 export async function engineWithInter() {

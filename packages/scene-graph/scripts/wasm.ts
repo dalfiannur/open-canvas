@@ -4,12 +4,12 @@
 //   bun scripts/wasm.ts [--check]
 import { join } from 'node:path'
 
-import { buildWasmModule } from '@open-pencil/package-artifacts-tools/wasm'
+import { buildWasmModule } from '@opencanvas/package-artifacts-tools/wasm'
 
 await buildWasmModule(
   {
     packageDir: join(import.meta.dir, '..'),
-    library: 'open_pencil_scene_graph',
+    library: 'opencanvas_scene_graph',
     output: 'scene-graph.wasm',
     // The raw functions the tests call, which a crate depending on this one leaves out.
     features: ['exports'],

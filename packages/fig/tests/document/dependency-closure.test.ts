@@ -3,9 +3,9 @@ import { expect, test } from 'bun:test'
 import { collectSceneDependencies, createSceneDocument } from '#fig/document/dependency-closure'
 import { createSourceIndex } from '#fig/instance-overrides/source-index'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange, Paint } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { materializeDocument } from '@opencanvas/fig'
+import type { NodeChange, Paint } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 function sceneOf(changes: readonly NodeChange[]) {
   return createSceneDocument(changes, createSourceIndex(changes))

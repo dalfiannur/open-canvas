@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 test('diamond contours use Manhattan distance and dispose their retained program', async () => {

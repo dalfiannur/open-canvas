@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { createDefaultEditorState } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { animatedLayersAt } from '@open-pencil/scene-graph/motion'
+import { createDefaultEditorState } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { animatedLayersAt } from '@opencanvas/scene-graph/motion'
 
 import { previewMoments, previewPage } from '#core/editor/views/preview'
 import { motionAtMoments } from '#core/geometry/motion'

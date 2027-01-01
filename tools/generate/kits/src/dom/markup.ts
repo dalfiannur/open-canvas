@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { COMPONENT_ATTRIBUTES } from '@open-pencil/dom-css/scene-graph'
+import { COMPONENT_ATTRIBUTES } from '@opencanvas/dom-css/scene-graph'
 
 import {
   REVEALED,

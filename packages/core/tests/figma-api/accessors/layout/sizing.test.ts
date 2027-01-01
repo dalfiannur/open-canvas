@@ -2,8 +2,8 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { asTextNode, createAPI } from '#core-tests/helpers/figma-api'
 
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { registerTestFont } from '@opencanvas/test-support/fonts/bundled'
 
 import { graphOf } from '#core/figma-api/graph'
 beforeAll(() => registerTestFont())

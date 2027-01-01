@@ -4,8 +4,8 @@ import {
   isToolExposed,
   isToolForDocuments,
   toolChangesDocument
-} from '@open-pencil/core/tools'
-import type { DocumentKind } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/tools'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 import type { ToolAccessEntry } from '@/app/automation/tool-access/types'
 

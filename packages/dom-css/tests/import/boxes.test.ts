@@ -15,7 +15,7 @@ describe('laysOutBoxes', () => {
     expect(
       laysOut(
         `<span style="${TEXT_STYLE}; display: inline !important; float: none;">Open files and </span>` +
-          `<a href="https://openpencil.dev/" style="${TEXT_STYLE}">an editor</a>`
+          `<a href="https://example.com/" style="${TEXT_STYLE}">an editor</a>`
       )
     ).toBe(false)
     expect(laysOut(`<p style="${TEXT_STYLE}; padding: 0px">Plain paragraph</p>`)).toBe(false)

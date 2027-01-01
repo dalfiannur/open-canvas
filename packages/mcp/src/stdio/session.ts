@@ -8,10 +8,10 @@ import {
 } from '@modelcontextprotocol/server'
 import { createParser, type EventSourceMessage } from 'eventsource-parser'
 
-import { MCP_RESUMES_HEADER } from '@open-pencil/core/constants'
-import { errorMessage } from '@open-pencil/std/errors'
-import { isRecord } from '@open-pencil/std/records'
-import { withDeadline, DEADLINE_MS } from '@open-pencil/std/timing'
+import { MCP_RESUMES_HEADER } from '@opencanvas/core/constants'
+import { errorMessage } from '@opencanvas/std/errors'
+import { isRecord } from '@opencanvas/std/records'
+import { withDeadline, DEADLINE_MS } from '@opencanvas/std/timing'
 
 const MCP_ACCEPT = 'application/json, text/event-stream'
 /** The server's answer for a session it gave up or never had. */

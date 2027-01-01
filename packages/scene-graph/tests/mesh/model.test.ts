@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createMeshPaint,
   isMeshFrameCurrent,
@@ -8,8 +8,8 @@ import {
   readMeshPaints,
   uniformMesh,
   withMeshPaints
-} from '@open-pencil/scene-graph/mesh'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
+} from '@opencanvas/scene-graph/mesh'
+import { stillContentKey } from '@opencanvas/scene-graph/paints'
 
 const MESH = uniformMesh(2, 2, (column) => ({ r: column, g: 0, b: 1 - column, a: 1 }))
 

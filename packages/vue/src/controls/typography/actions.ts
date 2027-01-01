@@ -1,13 +1,13 @@
 import { computed } from 'vue'
 import type { ComputedRef } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   faceForStyle,
   fontFeaturesSync,
   fontManager,
   nearestFamilyFace
-} from '@open-pencil/core/text'
+} from '@opencanvas/core/text'
 import type {
   Fill,
   LeadingTrim,
@@ -16,9 +16,9 @@ import type {
   TextLength,
   TextListType,
   TextParagraphSpacingField
-} from '@open-pencil/scene-graph'
-import { faceLoadKey, faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { generatedFrameText } from '@open-pencil/scene-graph/generated'
+} from '@opencanvas/scene-graph'
+import { faceLoadKey, faceStyleKey } from '@opencanvas/scene-graph/font-style'
+import { generatedFrameText } from '@opencanvas/scene-graph/generated'
 
 import {
   createTextListActions,

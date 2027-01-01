@@ -1,13 +1,13 @@
 import * as v from 'valibot'
 
-import { parseColor } from '@open-pencil/scene-graph/color'
+import { parseColor } from '@opencanvas/scene-graph/color'
 
 import type { FigmaAPI, FigmaNodeProxy } from '#core/figma-api'
 import type { FigmaFontName, FigmaFontNameInput } from '#core/figma-api/fonts/names'
 import type { FigmaVariationSettings } from '#core/figma-api/fonts/variations'
 import { graphOf } from '#core/figma-api/graph'
-import { OpenPencilAPI } from '#core/openpencil-api'
-import { textMarkdownChanges, writeTextMarkdown } from '#core/openpencil-api/nodes'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
+import { textMarkdownChanges, writeTextMarkdown } from '#core/opencanvas-api/nodes'
 import { readMarkdown, type MarkdownReader } from '#core/text/markdown'
 import { collectNodeFontFaces } from '#core/text/requirements/collect'
 import {
@@ -262,7 +262,7 @@ export const setTextProperties = defineTool({
       updated.push('textAutoResize')
     }
     if (args.direction !== undefined) {
-      new OpenPencilAPI(figma).setTextDirection(node, args.direction)
+      new OpenCanvasAPI(figma).setTextDirection(node, args.direction)
       updated.push('textDirection')
     }
     if (args.text_decoration !== undefined) {

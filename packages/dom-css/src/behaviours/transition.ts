@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { readBehaviour, type ResolvedTransition } from '@open-pencil/scene-graph/behaviours'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { readBehaviour, type ResolvedTransition } from '@opencanvas/scene-graph/behaviours'
 
 import { collectionVariables, variableCSSNames } from '../tokens/names'
 import { easingToCSS, timingToCSS } from '../tokens/values'

@@ -6,7 +6,7 @@ description: Encuentra problemas de accesibilidad, coherencia y estructura con e
 
 # Revisar diseños
 
-OpenPencil revisa la página actual mientras trabajas y señala las capas que incumplen reglas de diseño habituales: texto difícil de leer, controles demasiado pequeños para tocarlos, colores que deberían usar una variable y espaciados fuera de la escala.
+Open Canvas revisa la página actual mientras trabajas y señala las capas que incumplen reglas de diseño habituales: texto difícil de leer, controles demasiado pequeños para tocarlos, colores que deberían usar una variable y espaciados fuera de la escala.
 
 ## Encontrar problemas
 
@@ -62,4 +62,4 @@ El menú de ajustes del panel Revisar cambia entre conjuntos de reglas predefini
 
 Desactiva una sola regla desde el menú de su grupo. **Activar N reglas desactivadas**, en el menú de ajustes, las recupera. Los conjuntos predefinidos y las reglas desactivadas se guardan entre sesiones.
 
-Las mismas reglas se ejecutan desde la línea de comandos con `openpencil lint`; consulta [Inspeccionar archivos](/es/developers/cli/inspecting).
+Las mismas reglas se ejecutan desde la línea de comandos con `opencanvas lint`; consulta [Inspeccionar archivos](/es/developers/cli/inspecting).

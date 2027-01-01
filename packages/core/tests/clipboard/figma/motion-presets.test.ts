@@ -2,13 +2,13 @@ import { beforeAll, expect, test } from 'bun:test'
 
 import { childrenOf, floatOf, parametersOf, recordKey } from '#core-tests/helpers/fig/motion'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { MotionPreset } from '@open-pencil/scene-graph/motion'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@opencanvas/core/clipboard'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { MotionPreset } from '@opencanvas/scene-graph/motion'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 beforeAll(initCodec)
 

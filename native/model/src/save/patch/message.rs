@@ -1,6 +1,6 @@
 //! The message a patch writes: the file's, with its records changed or left out.
 
-use open_pencil_fig::{
+use opencanvas_fig::{
     index::RecordId,
     kiwi::{Reader, Result},
 };

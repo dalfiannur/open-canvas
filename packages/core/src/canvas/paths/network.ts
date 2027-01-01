@@ -1,8 +1,8 @@
-import type { Path } from '@open-pencil/canvaskit'
-import type { VectorNetwork } from '@open-pencil/scene-graph'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
-import { parseSVGPath } from '@open-pencil/scene-graph/parse-path'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Path } from '@opencanvas/canvaskit'
+import type { VectorNetwork } from '@opencanvas/scene-graph'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
+import { parseSVGPath } from '@opencanvas/scene-graph/parse-path'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { placedPath, windingRuleOf } from '#core/canvas/boolean'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

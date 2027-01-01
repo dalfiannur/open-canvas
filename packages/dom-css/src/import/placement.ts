@@ -1,15 +1,15 @@
 import { isEqual, pick } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { computeBounds } from '@open-pencil/scene-graph/geometry'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { computeBounds } from '@opencanvas/scene-graph/geometry'
 import {
   autoLayoutSizingFields,
   includedStrokeWeights,
   layoutSizing,
   layoutSizingUpdates
-} from '@open-pencil/scene-graph/layout'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/layout'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { minOf } from '@opencanvas/std/arrays'
 
 import type { DesignElement, DesignNode, DesignText } from '../types'
 import { contentInsets } from './box'

@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { openPencilArchitecturePlugin } from '../src/steiger-rules/index'
+import { openCanvasArchitecturePlugin } from '../src/steiger-rules/index'
 
-const rule = openPencilArchitecturePlugin.ruleDefinitions.find(
-  (candidate) => candidate.name === 'open-pencil/prefer-domain-folders-over-filename-prefixes'
+const rule = openCanvasArchitecturePlugin.ruleDefinitions.find(
+  (candidate) => candidate.name === 'opencanvas/prefer-domain-folders-over-filename-prefixes'
 )
 
 /** Entries ending in `/` are folders; the rest are files. */
@@ -58,11 +58,11 @@ test('asks to move prefixed files into the folder named after their domain', () 
 })
 
 test('names the longest folder a compound prefix belongs in', () => {
-  expect(diagnose(['cloud-portal/', 'cloud-portal-settings.ts'])).toEqual([
-    'Move the cloud-portal-* files into the cloud-portal/ folder beside them.'
+  expect(diagnose(['color-picker/', 'color-picker-settings.ts'])).toEqual([
+    'Move the color-picker-* files into the color-picker/ folder beside them.'
   ])
-  expect(diagnose(['cloud/', 'cloud-portal/', 'cloud-portal-settings.ts'])).toEqual([
-    'Move the cloud-portal-* files into the cloud-portal/ folder beside them.'
+  expect(diagnose(['color/', 'color-picker/', 'color-picker-settings.ts'])).toEqual([
+    'Move the color-picker-* files into the color-picker/ folder beside them.'
   ])
   expect(diagnose(['sign-in/', 'sign-in-form.ts', 'sign-out.ts'])).toEqual([
     'Move the sign-in-* files into the sign-in/ folder beside them.'
@@ -70,7 +70,7 @@ test('names the longest folder a compound prefix belongs in', () => {
 })
 
 test('accepts folders that share a prefix, since each is a domain already', () => {
-  expect(check(['cloud/', 'cloud-portal/'])).toBe(0)
+  expect(check(['color/', 'color-picker/'])).toBe(0)
   expect(check(['pixels.ts', 'pixel-grid/'])).toBe(0)
   expect(check(['sign-in/', 'sign-out.ts'])).toBe(0)
 })

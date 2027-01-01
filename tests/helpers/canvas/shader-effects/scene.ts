@@ -1,6 +1,6 @@
-import type { Effect, SceneGraph } from '@open-pencil/scene-graph'
-import { stillContentKey } from '@open-pencil/scene-graph/paints'
-import { createShaderEffect, withShaderPaints } from '@open-pencil/scene-graph/shaders'
+import type { Effect, SceneGraph } from '@opencanvas/scene-graph'
+import { stillContentKey } from '@opencanvas/scene-graph/paints'
+import { createShaderEffect, withShaderPaints } from '@opencanvas/scene-graph/shaders'
 
 import { solid } from '../paints'
 

@@ -1,9 +1,9 @@
 import type { DesignDocument, DesignElement } from '#dom-css/types'
 import { compact } from 'es-toolkit'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { presentedSlides, slideGrid } from '@open-pencil/scene-graph/slides'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { presentedSlides, slideGrid } from '@opencanvas/scene-graph/slides'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { sceneNodesToDesignDocument, type ProjectionServices } from '../projection'
 import { inlineScript, presentDeck } from '../scripts'

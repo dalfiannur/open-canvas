@@ -10,9 +10,9 @@ import { mergeVariableModeMaps, variableModeEntries } from '#fig/node-change/var
 import { omit, omitBy } from 'es-toolkit/object'
 import { isEmptyObject, isEqual } from 'es-toolkit/predicate'
 
-import type { GUID, Vector } from '@open-pencil/kiwi/fig'
-import type { NodeChange, VariableConsumptionEntry } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
+import type { GUID, Vector } from '@opencanvas/kiwi/fig'
+import type { NodeChange, VariableConsumptionEntry } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
 
 import type { BoundPropertyClaim } from '../bindings/properties'
 import type { PropertyLayer } from '../layers'

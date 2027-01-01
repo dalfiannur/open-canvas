@@ -1,5 +1,5 @@
-import type { DocumentChange, EditorUndoEntry, PageSnapshot } from '@open-pencil/core'
-import type { StepBudget } from '@open-pencil/core/tools'
+import type { DocumentChange, EditorUndoEntry, PageSnapshot } from '@opencanvas/core'
+import type { StepBudget } from '@opencanvas/core/tools'
 
 import { describeUndoneCalls, type CallRef } from '@/app/ai/chat/context'
 import type { PreviewFocus } from '@/app/ai/preview/canvas'

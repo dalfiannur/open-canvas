@@ -9,9 +9,9 @@ import {
 } from '#oxlint-plugin/rules/runtime'
 import { definePlugin } from '@oxlint/plugins'
 
-/** OpenPencil's runtime behaviour and errors rules, named `@open-pencil/runtime/<rule>`. Every rule is off until a configuration turns it on. */
+/** Open Canvas's runtime behaviour and errors rules, named `@opencanvas/runtime/<rule>`. Every rule is off until a configuration turns it on. */
 export default definePlugin({
-  meta: { name: '@open-pencil/runtime' },
+  meta: { name: '@opencanvas/runtime' },
   rules: {
     'no-conditional-object-spreads': noConditionalObjectSpreads,
     'no-implicit-locale': noImplicitLocaleRule,

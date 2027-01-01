@@ -21,7 +21,7 @@ test('a recovered spec draws its blocks at the sizes they had, though its fonts 
   // Text lays out once its fonts load, so the sizes to compare are the ones it settles at: every
   // face loaded, then ready on the canvas, and the sizes the same twice running.
   const textIds = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return [...store.graph.getAllNodes()]
       .filter((node) => node.type === 'TEXT')
@@ -36,7 +36,7 @@ test('a recovered spec draws its blocks at the sizes they had, though its fonts 
       return saved !== null && JSON.stringify(saved) === JSON.stringify(previous)
     })
     .toBe(true)
-  await page.evaluate(() => window.openPencil?.getStore?.().persistRecoveryNow())
+  await page.evaluate(() => window.openCanvas?.getStore?.().persistRecoveryNow())
 
   page.once('dialog', (dialog) => dialog.accept())
   await page.goto('/?recent-files')

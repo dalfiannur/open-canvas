@@ -2,8 +2,8 @@ import { emitTo, listen, TauriEvent } from '@tauri-apps/api/event'
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow'
 import * as v from 'valibot'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { randomHex } from '@open-pencil/std/random'
+import { createDeferred } from '@opencanvas/std/async'
+import { randomHex } from '@opencanvas/std/random'
 
 import { restartReplySchema } from './schema'
 

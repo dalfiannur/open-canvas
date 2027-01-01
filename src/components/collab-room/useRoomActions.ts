@@ -1,11 +1,11 @@
 import { computed } from 'vue'
 
-import { showsRoomDocument, type PendingRoomStatus } from '@open-pencil/collab'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
+import { showsRoomDocument, type PendingRoomStatus } from '@opencanvas/collab'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
 
-import { roomLinkURL } from '@/app/collab/room/links'
+import { getShareURL, roomLinkURL } from '@/app/collab/room/links'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
-import { DESKTOP_DOWNLOAD_URL, getShareURL, IS_BROWSER, IS_TAURI } from '@/constants'
+import { DESKTOP_DOWNLOAD_URL, IS_BROWSER, IS_TAURI } from '@/constants'
 
 /** What the room screens offer for the active tab's room: its link, a desktop handoff, Leave. */
 export function useRoomActions() {

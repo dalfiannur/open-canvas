@@ -1,7 +1,7 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { createPatternSourceLookup, patternSourceIds } from '@open-pencil/scene-graph/paints'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { createPatternSourceLookup, patternSourceIds } from '@opencanvas/scene-graph/paints'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { ResourceCache } from '#core/cache/resource'
 import { PatternTargets } from '#core/canvas/patterns/tiles'

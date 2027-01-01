@@ -2,7 +2,7 @@ import { afterEach, describe, expect, jest, test } from 'bun:test'
 
 import { nextTick } from 'vue'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { createFind } from '@/app/editor/find/session'
 import { createEditorStore } from '@/app/editor/session'

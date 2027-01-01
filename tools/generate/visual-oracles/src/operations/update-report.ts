@@ -9,7 +9,7 @@ const metricsSchema = v.pipe(
   v.parseJson(),
   v.object({
     figmaSize: v.string(),
-    openPencilSize: v.string(),
+    openCanvasSize: v.string(),
     differentPixels: v.number(),
     differentPercent: v.number(),
     fuzz: v.optional(v.string()),
@@ -30,7 +30,7 @@ const reportSchema = v.pipe(
         nodeId: v.string(),
         output: v.string(),
         figmaSize: v.optional(v.string()),
-        openPencilSize: v.optional(v.string()),
+        openCanvasSize: v.optional(v.string()),
         differentPixels: v.optional(v.number()),
         differentPercent: v.optional(v.number()),
         fuzz: v.optional(v.string()),
@@ -63,7 +63,7 @@ const comparison = report.comparisons.find((item) => item.name === opts.name)
 if (!comparison) throw new Error(`No comparison named ${opts.name}`)
 
 comparison.figmaSize = metrics.figmaSize
-comparison.openPencilSize = metrics.openPencilSize
+comparison.openCanvasSize = metrics.openCanvasSize
 comparison.differentPixels = metrics.differentPixels
 comparison.differentPercent = metrics.differentPercent
 comparison.fuzz = metrics.fuzz

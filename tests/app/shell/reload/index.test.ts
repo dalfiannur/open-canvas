@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { createDeferred } from '@open-pencil/std/async'
+import { createDeferred } from '@opencanvas/std/async'
 
 import { announceReload, onBeforeReload } from '@/app/shell/reload'
 

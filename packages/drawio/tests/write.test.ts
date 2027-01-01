@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { loadDrawIO } from '@open-pencil/drawio'
+import { loadDrawIO } from '@opencanvas/drawio'
 
 const drawio = await loadDrawIO()
 

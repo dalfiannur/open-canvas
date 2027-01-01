@@ -3,10 +3,10 @@ import { uniq } from 'es-toolkit'
 import { PopoverClose, PopoverContent, PopoverPortal, PopoverTrigger } from 'reka-ui'
 import { computed } from 'vue'
 
-import type { FontFeatureInfo } from '@open-pencil/core/text'
-import type { FontFeature } from '@open-pencil/scene-graph'
-import { focusStyles } from '@open-pencil/theme'
-import type { MixedValue } from '@open-pencil/vue/controls/node-props'
+import type { FontFeatureInfo } from '@opencanvas/core/text'
+import type { FontFeature } from '@opencanvas/scene-graph'
+import { focusStyles } from '@opencanvas/theme'
+import type { MixedValue } from '@opencanvas/vue/controls/node-props'
 import {
   numberPositionChanges,
   numberPositionOf,
@@ -15,9 +15,9 @@ import {
   type FontFeatureSections,
   type NumberPosition,
   type NumberStyle
-} from '@open-pencil/vue/controls/typography'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+} from '@opencanvas/vue/controls/typography'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import { useInlineSide } from '@/components/ui/direction/inline-side'

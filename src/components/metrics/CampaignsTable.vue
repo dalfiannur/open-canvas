@@ -2,7 +2,7 @@
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/vue-table'
 import { computed, h } from 'vue'
 
-import type { CampaignPlacement } from '@open-pencil/feedback/contract'
+import type { CampaignPlacement } from '@opencanvas/feedback/contract'
 
 import { formatCount, formatShare } from '@/app/metrics/format'
 import AppDataTable from '@/components/ui/table/AppDataTable.vue'
@@ -11,7 +11,6 @@ import type { CampaignCount } from './types'
 
 const PLACEMENTS: Record<CampaignPlacement, string> = {
   prompt: 'corner prompt',
-  'settings-cloud': 'Settings › Cloud',
   'settings-models': 'Settings › Models',
   'settings-integrations': 'Settings › Integrations',
   'settings-usage': 'Settings › Usage',

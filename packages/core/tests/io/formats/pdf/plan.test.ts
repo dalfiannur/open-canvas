@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createSlide,
   createSlideRow,
   defaultSlideSettings,
   slideRows
-} from '@open-pencil/scene-graph/slides'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/slides'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createDocumentGraph } from '#core/editor/document-settings'
 import { FigmaAPI } from '#core/figma-api'

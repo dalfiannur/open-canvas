@@ -1,9 +1,9 @@
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   defaultVariant,
   firstVariantRead,
   variantOptions
-} from '@open-pencil/scene-graph/components'
+} from '@opencanvas/scene-graph/components'
 
 export type VariantConflict = {
   values: Record<string, string>

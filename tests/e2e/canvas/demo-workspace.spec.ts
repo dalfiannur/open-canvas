@@ -8,11 +8,11 @@ import { waitForSettledScene } from '#tests/helpers/canvas/page-scene'
 import { openTour } from '#tests/helpers/demo'
 import { pageModule } from '#tests/helpers/runner/browser/handle'
 
-async function openDemo(page: Page, tour: readonly number[]) {
+async function openDemo(page: Page) {
   const canvas = new CanvasHelper(page)
   await page.goto('/demo?test&no-chrome&no-rulers')
   await canvas.waitForInit()
-  await openTour(page, tour)
+  await openTour(page)
   return canvas
 }
 
@@ -37,7 +37,7 @@ test.use({
           origin: new URL(baseURL).origin,
           localStorage: [
             {
-              name: 'open-pencil:preferences:v1',
+              name: 'opencanvas:preferences:v1',
               value: JSON.stringify({
                 version: 1,
                 onboarding: { aiSetup: 'done' },
@@ -51,10 +51,10 @@ test.use({
   }
 })
 
-test('the tour opens on its first chapter, the rest below it', async ({ page, tour }) => {
-  const canvas = await openDemo(page, tour)
+test('the tour opens on its first chapter, the rest below it', async ({ page }) => {
+  const canvas = await openDemo(page)
   const opened = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     const pageId = store.state.currentPageId
     const sections = store.graph
@@ -106,11 +106,11 @@ test('the tour opens on its first chapter, the rest below it', async ({ page, to
 // The modes the theme picks, the page colour and that the theme is no edit are checked in
 // tests/app/demo/theme.test.ts, and that tokens and main-component edits undo in
 // packages/core/tests/editor/components/main-edits-undo.test.ts.
-test('the tour draws in the light and in the dark app theme', async ({ page, tour }) => {
-  const canvas = await openDemo(page, tour)
+test('the tour draws in the light and in the dark app theme', async ({ page }) => {
+  const canvas = await openDemo(page)
   const themeMode = () =>
     page.evaluate(() => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Editor unavailable')
       const pageId = store.state.currentPageId
       const collection = [...store.graph.variableCollections.values()].find(

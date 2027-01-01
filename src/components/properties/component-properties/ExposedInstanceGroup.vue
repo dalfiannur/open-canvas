@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from 'reka-ui'
 
-import { useEditor } from '@open-pencil/vue'
-import { useComponentProperties } from '@open-pencil/vue/controls/component-props'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import { useEditor } from '@opencanvas/vue'
+import { useComponentProperties } from '@opencanvas/vue/controls/component-props'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import ComponentPropertyControl from '@/components/component-props/ComponentPropertyControl.vue'
 import ComponentPropertyRow from '@/components/component-props/ComponentPropertyRow.vue'

@@ -105,8 +105,6 @@
   "exportSelectionAsFig": "Exporter la sélection en .fig",
   "togglePreview": "Aperçu",
   "saveTo": "Enregistrer dans…",
-  "showVersionHistory": "Afficher l’historique des versions",
-  "saveToVersionHistory": "Enregistrer dans l’historique des versions…",
   "reportProblem": "Signaler un problème…",
   "documentation": "Documentation d’Open Canvas",
   "keyboardShortcuts": "Raccourcis clavier",

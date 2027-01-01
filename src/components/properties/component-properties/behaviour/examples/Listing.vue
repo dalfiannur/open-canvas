@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import type { ListingRoleControl } from '@open-pencil/vue/controls/behaviour'
+import type { ListingRoleControl } from '@opencanvas/vue/controls/behaviour'
 
 import BehaviourListingSection from '../BehaviourListingSection.vue'
 

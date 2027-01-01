@@ -4,10 +4,10 @@ import {
   readPublishedLibraryRevision,
   readSourceLibraryPublication,
   type ComponentLibraryRevision
-} from '@open-pencil/core/library'
-import type { SourceLibraryPublication } from '@open-pencil/scene-graph'
-import { createKeyedMutex } from '@open-pencil/std/async'
-import { messageStores } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/library'
+import type { SourceLibraryPublication } from '@opencanvas/scene-graph'
+import { createKeyedMutex } from '@opencanvas/std/async'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import type { EditorStore } from '@/app/editor/session'
 import { libraryKey } from '@/app/libraries/keys'

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { assertPublishesOnLatest, LibraryRevisionConflictError } from '@open-pencil/core/library'
+import { assertPublishesOnLatest, LibraryRevisionConflictError } from '@opencanvas/core/library'
 
 describe('assertPublishesOnLatest', () => {
   test('lets a publication build on the latest revision, or on none for a new library', () => {

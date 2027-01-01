@@ -4,15 +4,15 @@ import type { StateElement } from '#dom-css/behaviours/states/types'
 import { omit, pick } from 'es-toolkit/object'
 import { isEmptyObject } from 'es-toolkit/predicate'
 
-import { es } from '@open-pencil/emit'
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { es } from '@opencanvas/emit'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourProperties,
   DEFAULT_NUMBER_SETTINGS,
   numberSettings,
   textBinding,
   type Behaviour
-} from '@open-pencil/scene-graph/behaviours'
+} from '@opencanvas/scene-graph/behaviours'
 
 import type { GeneratedKind, RangeModel, TextModel } from './model'
 

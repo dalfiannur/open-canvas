@@ -1,6 +1,6 @@
 import { isEqual } from 'es-toolkit/predicate'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@opencanvas/std/records'
 
 import { cloneVectorNetwork, copyVectorRegion } from './copy'
 import type { Mat3 } from './matrix'

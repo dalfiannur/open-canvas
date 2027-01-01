@@ -2,17 +2,17 @@ import { beforeAll, expect, test } from 'bun:test'
 
 import { bytesToHex } from '@noble/hashes/utils.js'
 
-import { buildFigmaClipboardHTML, importClipboardNodes } from '@open-pencil/core/clipboard'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { buildFigmaClipboardHTML, importClipboardNodes } from '@opencanvas/core/clipboard'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createShaderEffect,
   shaderOfEffect,
   withShaderPaints,
   type ShaderPreset
-} from '@open-pencil/scene-graph/shaders'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/shaders'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const PRESET: ShaderPreset = { components: [{ type: 'WaveDistortion' }] }
 const PNG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 7])

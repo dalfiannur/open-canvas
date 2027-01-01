@@ -1,6 +1,6 @@
-import { layerComponents, layerMarkup, type ComponentStyling } from '@open-pencil/dom-css/export'
-import { html } from '@open-pencil/emit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { layerComponents, layerMarkup, type ComponentStyling } from '@opencanvas/dom-css/export'
+import { html } from '@opencanvas/emit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { vectorElement } from './formats/html/vectors'
 import { lottieFileSource } from './formats/lottie/files'

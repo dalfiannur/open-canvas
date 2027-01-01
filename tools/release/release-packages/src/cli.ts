@@ -2,7 +2,7 @@
 
 import { defineCommand, runMain } from 'citty'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { NOTICED_ARTIFACTS } from './notices/artifacts'
 import { writeReleaseNotices } from './notices/rust'

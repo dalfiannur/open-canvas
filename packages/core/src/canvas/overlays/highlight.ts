@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { FLASH_PADDING, FLASH_RADIUS, FLASH_STROKE_WIDTH } from '#core/constants'

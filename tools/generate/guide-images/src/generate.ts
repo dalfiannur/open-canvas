@@ -5,10 +5,9 @@ import { fileURLToPath } from 'node:url'
 import { chromium, selectors, type Browser } from '@playwright/test'
 import sharp from 'sharp'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools/workspace'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools/workspace'
 
 import { openApp, type Keyboard, type Theme } from './app.ts'
-import { CLOUD_ORIGIN, prepareCloud, type CloudSession } from './cloud.ts'
 import { composePicture } from './compose.ts'
 import { SHOTS } from './shots/index.ts'
 
@@ -36,38 +35,22 @@ const USER_AGENTS: Record<Keyboard, { platform: string; userAgent: string }> = {
   }
 }
 
-async function shoot(
-  browser: Browser,
-  name: string,
-  theme: Theme,
-  cloud: CloudSession | null
-): Promise<Buffer> {
+async function shoot(browser: Browser, name: string, theme: Theme): Promise<Buffer> {
   const shot = SHOTS[name]
   const { keyboard = 'mac', window = VIEWPORT } = shot
   const { platform, userAgent } = USER_AGENTS[keyboard]
-  // Cloud pictures start signed in, on the local server's own certificate.
   const context = await browser.newContext({
     viewport: window,
     deviceScaleFactor: PIXEL_RATIO,
-    userAgent,
-    ignoreHTTPSErrors: shot.cloud === true,
-    storageState: shot.cloud ? cloud?.storageState : undefined
+    userAgent
   })
   try {
     const page = await context.newPage()
     await page.addInitScript((value) => {
       Object.defineProperty(navigator, 'platform', { get: () => value })
     }, platform)
-    let picture
-    if (shot.cloud) {
-      if (!cloud || !CLOUD_ORIGIN) throw new Error(`${name} is a Cloud picture`)
-      await openApp(page, CLOUD_ORIGIN, theme)
-      picture = await shot.take(page, cloud)
-    } else {
-      await openApp(page, ORIGIN, theme)
-      picture = await shot.take(page)
-    }
-    return await composePicture(await context.newPage(), picture, theme)
+    await openApp(page, ORIGIN, theme)
+    return await composePicture(await context.newPage(), await shot.take(page), theme)
   } finally {
     await context.close()
   }
@@ -86,14 +69,11 @@ async function main(): Promise<void> {
   selectors.setTestIdAttribute('data-test-id')
   const browser = await chromium.launch()
   try {
-    const shown = names.length > 0 ? names : Object.keys(SHOTS)
-    // Cloud pictures need the local server, signed in, and its workspace filled once.
-    const cloud = shown.some((name) => SHOTS[name].cloud) ? await prepareCloud(browser) : null
-    for (const name of shown) {
+    for (const name of names.length > 0 ? names : Object.keys(SHOTS)) {
       const folder = join(root, IMAGES, name)
       await mkdir(folder, { recursive: true })
       for (const theme of THEMES) {
-        const png = await shoot(browser, name, theme, cloud)
+        const png = await shoot(browser, name, theme)
         await sharp(png)
           .webp({ lossless: true })
           .toFile(join(folder, `${theme}.webp`))

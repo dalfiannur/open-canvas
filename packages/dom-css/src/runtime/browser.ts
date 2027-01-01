@@ -1,4 +1,4 @@
-import { DEADLINE_MS } from '@open-pencil/std/timing'
+import { DEADLINE_MS } from '@opencanvas/std/timing'
 
 import { serializeHTML } from '../export/html'
 import { NON_RENDERED_TAGS } from '../import/rendered'

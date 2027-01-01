@@ -23,8 +23,6 @@
   "save": "저장",
   "saveAs": "다른 이름으로 저장…",
   "saveTo": "저장 위치 선택…",
-  "showVersionHistory": "버전 기록 표시",
-  "saveToVersionHistory": "버전 기록에 저장…",
   "exportSelection": "선택 항목 내보내기…",
   "exportSelectionAsPNG": "선택 항목을 PNG로 내보내기",
   "exportSelectionAsSVG": "선택 항목을 SVG로 내보내기",

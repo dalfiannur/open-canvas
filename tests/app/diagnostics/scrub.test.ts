@@ -116,12 +116,12 @@ describe('scrubDiagnosticText', () => {
   test('keeps built chunk names on the page origin of the web app', () => {
     // The second name is long enough that it would read as a key anywhere else.
     const stack = [
-      '    at p (https://app.openpencil.dev/assets/document-state-D5Yd3Le2.js:1:2)',
-      '    at q (https://app.openpencil.dev/assets/material-theme-palenight-B5W6OYN7.js:3:4)'
+      '    at p (https://app.example.com/assets/document-state-D5Yd3Le2.js:1:2)',
+      '    at q (https://app.example.com/assets/material-theme-palenight-B5W6OYN7.js:3:4)'
     ].join('\n')
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'location')
     Object.defineProperty(globalThis, 'location', {
-      value: { origin: 'https://app.openpencil.dev' },
+      value: { origin: 'https://app.example.com' },
       configurable: true
     })
     try {
@@ -136,12 +136,12 @@ describe('scrubDiagnosticText', () => {
     const token = ['Qw3rTy7uIo9pAs5dFg2hJk', 'Lz8xCv6bNm1Q', 'abcdefgh'].join('-')
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'location')
     Object.defineProperty(globalThis, 'location', {
-      value: { origin: 'https://app.openpencil.dev' },
+      value: { origin: 'https://app.example.com' },
       configurable: true
     })
     try {
       const scrubbed = scrubDiagnosticText(
-        `fetch HTTPS://app.openpencil.dev/index.html?/${token}.js failed`
+        `fetch HTTPS://app.example.com/index.html?/${token}.js failed`
       )
       expect(scrubbed).not.toContain(token)
     } finally {

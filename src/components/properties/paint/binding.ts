@@ -1,6 +1,6 @@
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { BindingTarget } from '@open-pencil/vue/controls/binding-provider'
-import type { BindableValueActions } from '@open-pencil/vue/primitives/BindableValue'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import type { BindingTarget } from '@opencanvas/vue/controls/binding-provider'
+import type { BindableValueActions } from '@opencanvas/vue/primitives/BindableValue'
 
 export type PaintBindingKind = 'fills' | 'strokes'
 

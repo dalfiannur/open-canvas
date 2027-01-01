@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { MotionOutlineLayer } from '@open-pencil/scene-graph/motion'
+import type { MotionOutlineLayer } from '@opencanvas/scene-graph/motion'
 
 import { nodeIcon } from '@/components/icons'
 

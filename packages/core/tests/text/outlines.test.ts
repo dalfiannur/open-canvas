@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { fontManager } from '@open-pencil/core/text'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { createEditor } from '@opencanvas/core'
+import { fontManager } from '@opencanvas/core/text'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { textNodeToOutlineLayout } from '#core/text/outlines'
 

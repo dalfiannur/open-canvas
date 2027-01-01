@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, type Browser } from '@playwright/test'
 import { parse } from 'yaml'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools/workspace'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools/workspace'
 
 /** A running docs site: `bun run docs:dev`, or `GUIDE_PAGES_ORIGIN` for one on another port. */
 const ORIGIN = process.env.GUIDE_PAGES_ORIGIN ?? 'http://localhost:5173'
@@ -18,7 +18,7 @@ const LOAD_MS = 3000
 /** VitePress's theme setting, so a page loads in the view's theme instead of the site's dark default. */
 const APPEARANCE_SETTING = 'vitepress-theme-appearance'
 /** The docs' own setting for whose keyboard shortcuts and pictures show (`theme/guide/keys.ts`). */
-const KEYS_SETTING = 'open-pencil-docs:keys'
+const KEYS_SETTING = 'opencanvas-docs:keys'
 
 /** Each view sets the keyboard, so pictures for both keyboards are checked on any system. */
 const VIEWS = [

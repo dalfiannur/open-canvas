@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { ChatReference } from '@/app/ai/chat/references/link'
 import ChatReferenceChip from '@/components/chat/reference/ChatReferenceChip.vue'

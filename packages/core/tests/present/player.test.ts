@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createDocumentGraph } from '@open-pencil/core'
-import { createSlidePlayer, presentedFrames, timelinePosition } from '@open-pencil/core/present'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { MotionTimeline } from '@open-pencil/scene-graph/motion'
+import { createDocumentGraph } from '@opencanvas/core'
+import { createSlidePlayer, presentedFrames, timelinePosition } from '@opencanvas/core/present'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { MotionTimeline } from '@opencanvas/scene-graph/motion'
 import {
   presentedSlides,
   createSlide,
@@ -11,8 +11,8 @@ import {
   defaultSlideTransition,
   slideRows,
   type SlideTransition
-} from '@open-pencil/scene-graph/slides'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/slides'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 /** A deck of four slides, the third skipped; the first holds a title and a box. */
 function deck() {

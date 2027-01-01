@@ -1,5 +1,5 @@
-import type { ImageFilter, Shader, Surface } from '@open-pencil/canvaskit'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
+import type { ImageFilter, Shader, Surface } from '@opencanvas/canvaskit'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { noteSamplingDetail } from '#core/canvas/images/sampling'
 import { cachedDataTile, cellValue } from '#core/canvas/noise/tile'

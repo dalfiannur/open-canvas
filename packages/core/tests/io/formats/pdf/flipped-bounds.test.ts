@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { flippedCases } from '#core-tests/helpers/flipped-layers'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { exportPDFDocument } from '#core/io/formats/pdf'
 

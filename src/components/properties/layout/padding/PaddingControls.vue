@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { panelNumber } from '@open-pencil/core/geometry'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useLayoutControlsContext } from '@open-pencil/vue/primitives/LayoutControls'
+import { panelNumber } from '@opencanvas/core/geometry'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useLayoutControlsContext } from '@opencanvas/vue/primitives/LayoutControls'
 
 import type { PaddingProp } from '@/components/properties/layout/types'
 import VariableNumberField from '@/components/properties/VariableNumberField.vue'

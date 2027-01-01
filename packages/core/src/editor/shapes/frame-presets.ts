@@ -1,10 +1,10 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { fitPlacedBooleans } from '@open-pencil/scene-graph/group-bounds'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { fitPlacedBooleans } from '@opencanvas/scene-graph/group-bounds'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges,
   type ResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
+} from '@opencanvas/scene-graph/resize'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

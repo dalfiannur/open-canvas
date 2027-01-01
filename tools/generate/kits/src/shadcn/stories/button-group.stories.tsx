@@ -12,7 +12,7 @@ export default {
 
 /** A group of buttons in each orientation. */
 export const Variants = {
-  parameters: { openpencil: { variants: { orientation: 'Orientation' } } },
+  parameters: { opencanvas: { variants: { orientation: 'Orientation' } } },
   render: (args: Args) => (
     <ButtonGroup orientation={args.orientation}>
       {['Archive', 'Report', 'Snooze'].map((label) => (

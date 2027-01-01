@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { nextTick, useTemplateRef } from 'vue'
 
-import { MAX_SKEW } from '@open-pencil/scene-graph/layout'
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { PositionControlsRoot } from '@open-pencil/vue/primitives/PositionControls'
+import { MAX_SKEW } from '@opencanvas/scene-graph/layout'
+import { useEditorCommands } from '@opencanvas/vue/editor/commands'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { PositionControlsRoot } from '@opencanvas/vue/primitives/PositionControls'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { IconSkew } from '@/components/icons/skew'

@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Sviluppatori
-description: Automatizza i file di design dal terminale, lascia che un agente AI guidi l’editor o crea il tuo editor sul motore di OpenPencil.
+description: Automatizza i file di design dal terminale, lascia che un agente AI guidi l’editor o crea il tuo editor sul motore di Open Canvas.
 ---
 
 # Sviluppatori
@@ -10,13 +10,13 @@ Tutto ciò che fa l’editor è disponibile anche al di fuori: dal terminale, pe
 
 ## Automatizzare i file di design
 
-La CLI `openpencil` legge, controlla, esporta e modifica file `.fig` e `.pen` senza aprire l’app, e produce JSON per script e CI. Mentre l’app desktop è in esecuzione, la stessa CLI la controlla: aprire e salvare documenti, annullare, modificare le impostazioni e chiamare qualsiasi strumento dell’editor.
+La CLI `opencanvas` legge, controlla, esporta e modifica file `.fig` e `.pen` senza aprire l’app, e produce JSON per script e CI. Mentre l’app desktop è in esecuzione, la stessa CLI la controlla: aprire e salvare documenti, annullare, modificare le impostazioni e chiamare qualsiasi strumento dell’editor.
 
 <SdkCardGroup>
   <SdkCard title="Riferimento comandi" to="/reference/cli" description="Tutti i comandi e le relative opzioni." />
   <SdkCard title="Esaminare file" to="/it/developers/cli/inspecting" description="Pagine, nodi, query XPath e variabili di design." />
   <SdkCard title="Esportare" to="/it/developers/cli/exporting" description="Immagini, JSX, HTML, variabili di design e storie Storybook." />
-  <SdkCard title="Scripting" to="/it/developers/cli/scripting" description="La Figma Plugin API e un’API openpencil tramite eval." />
+  <SdkCard title="Scripting" to="/it/developers/cli/scripting" description="La Figma Plugin API e un’API opencanvas tramite eval." />
 </SdkCardGroup>
 
 ## Lascia progettare un agente AI
@@ -33,7 +33,7 @@ Per usare invece un agente all’interno dell’app, vedi [Chat con AI](/it/user
 
 ## Crea il tuo editor
 
-`@open-pencil/vue` è il Vue SDK con cui è costruita l’app: contesto dell’editor, canvas, selezione, comandi e pannelli senza stile da personalizzare. Le librerie del motore funzionano anche senza Vue, nel browser o su un server.
+`@opencanvas/vue` è il Vue SDK con cui è costruita l’app: contesto dell’editor, canvas, selezione, comandi e pannelli senza stile da personalizzare. Le librerie del motore funzionano anche senza Vue, nel browser o su un server.
 
 <SdkCardGroup>
   <SdkCard title="Vue SDK" to="/it/developers/sdk/" description="Integra l’editor o creane uno specializzato." />

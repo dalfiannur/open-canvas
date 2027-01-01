@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { messageStores } from '@open-pencil/vue/i18n'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { chooseNativeDocumentClose } from '@/app/document/close/native'
 

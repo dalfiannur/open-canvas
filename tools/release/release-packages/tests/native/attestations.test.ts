@@ -7,7 +7,7 @@ import { verifyAttestations } from '#release/native/attestations'
 import { releaseCommands } from '#release/native/commands'
 import { desktopReleasePaths } from '#release/native/context'
 
-import type { CommandRequest } from '@open-pencil/package-artifacts-tools'
+import type { CommandRequest } from '@opencanvas/package-artifacts-tools'
 
 async function withRelease(files: string[], run: (root: string) => Promise<void>) {
   const root = await mkdtemp(join(tmpdir(), 'release-attestations-'))
@@ -33,7 +33,7 @@ function contextFor(root: string) {
   }
   return {
     identity,
-    repository: 'open-pencil/open-pencil',
+    repository: 'dalfiannur/open-canvas',
     version: '0.15.0',
     paths: desktopReleasePaths(root)
   }
@@ -59,9 +59,9 @@ test('verifies every release file against the pinned workflow', async () => {
       '--bundle',
       'bundle.jsonl',
       '--repo',
-      'open-pencil/open-pencil',
+      'dalfiannur/open-canvas',
       '--signer-workflow',
-      'open-pencil/open-pencil/.github/workflows/build.yml',
+      'dalfiannur/open-canvas/.github/workflows/build.yml',
       '--signer-digest',
       'b'.repeat(40),
       '--deny-self-hosted-runners'

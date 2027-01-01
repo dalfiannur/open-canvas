@@ -6,9 +6,9 @@ import type {
   SceneNode,
   StyleRun,
   TextBoundVariables
-} from '@open-pencil/scene-graph'
-import { copyFills } from '@open-pencil/scene-graph/copy'
-import { applyVariableColor, paintBindingTarget } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { copyFills } from '@opencanvas/scene-graph/copy'
+import { applyVariableColor, paintBindingTarget } from '@opencanvas/scene-graph/variables'
 
 import { characterStyles, styleRunsWithPatch, type CharacterStyle } from './style'
 

@@ -129,8 +129,8 @@ export function overrideDocumentChatTransports(
   for (const { session } of chats.values()) session.setOverrideTransport(factory)
 }
 
-const DOCUMENT_CHAT: InjectionKey<DocumentChat> = Symbol('open-pencil-document-chat')
-const CHAT_CHOICES: InjectionKey<ChatChoices> = Symbol('open-pencil-chat-choices')
+const DOCUMENT_CHAT: InjectionKey<DocumentChat> = Symbol('opencanvas-document-chat')
+const CHAT_CHOICES: InjectionKey<ChatChoices> = Symbol('opencanvas-chat-choices')
 
 /** Gives the panel's components its document's chat and composer choices. */
 export function provideDocumentChat(chat: DocumentChat): void {

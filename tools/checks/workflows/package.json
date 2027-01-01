@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/workflows-tools",
+  "name": "@opencanvas/workflows-tools",
   "private": true,
   "type": "module",
   "imports": {
@@ -9,7 +9,7 @@
     "test": "bun test tests"
   },
   "dependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@opencanvas/package-artifacts-tools": "workspace:*",
     "yaml": "^2.9.1"
   }
 }

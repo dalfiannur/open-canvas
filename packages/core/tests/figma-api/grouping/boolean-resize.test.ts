@@ -2,13 +2,13 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
 import { measuredVectorSubtraction } from '#core-tests/helpers/vector-boolean'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { FigmaAPI, type FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { ConstraintType } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { FigmaAPI, type FigmaNodeProxy } from '@opencanvas/core/figma-api'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { ConstraintType } from '@opencanvas/scene-graph'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { booleanResultBounds } from '#core/canvas/boolean'
 

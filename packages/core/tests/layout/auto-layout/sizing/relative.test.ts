@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { getNodeWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { MAX_LAYOUT_LENGTH } from '@open-pencil/scene-graph/layout'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { getNodeWorldBounds } from '@opencanvas/scene-graph/coordinate'
+import { MAX_LAYOUT_LENGTH } from '@opencanvas/scene-graph/layout'
 import {
   computeConstrainedResizeChanges,
   createResizeSnapshot
-} from '@open-pencil/scene-graph/resize'
+} from '@opencanvas/scene-graph/resize'
 
 import { FigmaAPI } from '#core/figma-api'
 import { computeAllLayouts } from '#core/layout'

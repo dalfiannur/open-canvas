@@ -1,13 +1,13 @@
-import { executeAtomicTool, isEmptyDocumentChange, type DocumentChange } from '@open-pencil/core'
-import { graphOf } from '@open-pencil/core/figma-api'
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
+import { executeAtomicTool, isEmptyDocumentChange, type DocumentChange } from '@opencanvas/core'
+import { graphOf } from '@opencanvas/core/figma-api'
+import type { FigmaAPI } from '@opencanvas/core/figma-api'
 import {
   isAtomicTool,
   setWebPageImporter,
   toolChangesDocument,
   toolFailure,
   type ToolDef
-} from '@open-pencil/core/tools'
+} from '@opencanvas/core/tools'
 
 import {
   AI_UNDO_PREFIX,

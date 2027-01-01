@@ -6,9 +6,9 @@ import {
   dimension,
   parseCSSURLReferences,
   parseFragmentReference
-} from '@open-pencil/scene-graph/css'
-import { parseSVGViewBoxValue } from '@open-pencil/scene-graph/parse-path'
-import type { Size } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/css'
+import { parseSVGViewBoxValue } from '@opencanvas/scene-graph/parse-path'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 import { parseSVGFragment } from '#core/io/formats/svg/document'
 import { parseSVGGradients, type SVGGradients } from '#core/vector/vectorize/svg/gradients'

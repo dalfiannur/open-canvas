@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { documentThumbnailId, setDocumentThumbnail } from '@open-pencil/scene-graph/thumbnail'
+import { documentThumbnailId, setDocumentThumbnail } from '@opencanvas/scene-graph/thumbnail'
 
 import { createEditor, ReadOnlyDocumentError, type Editor } from '#core/editor'
 

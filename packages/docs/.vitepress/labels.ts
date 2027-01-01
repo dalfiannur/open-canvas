@@ -85,7 +85,6 @@ export interface NavLabels {
   reference: string
   /** Heads the contributor pages in the Developers sidebar. */
   development: string
-  cloud: string
 }
 
 export const EN_PROG: ProgrammableLabels = {
@@ -228,7 +227,7 @@ export const EN: SidebarLabels = {
   designSystem: 'Build a Design System',
   designWithAI: 'Design with AI',
   checkAndShare: 'Check and Share',
-  about: 'About OpenPencil',
+  about: 'About Open Canvas',
   canvasNav: 'Canvas Navigation',
   selection: 'Selection & Manipulation',
   shapes: 'Drawing Shapes',
@@ -271,7 +270,7 @@ export const DE: SidebarLabels = {
   designSystem: 'Designsystem aufbauen',
   designWithAI: 'Mit KI gestalten',
   checkAndShare: 'Prüfen und teilen',
-  about: 'Über OpenPencil',
+  about: 'Über Open Canvas',
   canvasNav: 'Canvas-Navigation',
   selection: 'Auswahl & Bearbeitung',
   shapes: 'Formen zeichnen',
@@ -314,7 +313,7 @@ export const IT: SidebarLabels = {
   designSystem: 'Creare un design system',
   designWithAI: 'Progettare con l’IA',
   checkAndShare: 'Verificare e condividere',
-  about: 'Informazioni su OpenPencil',
+  about: 'Informazioni su Open Canvas',
   canvasNav: 'Navigazione canvas',
   selection: 'Selezione e manipolazione',
   shapes: 'Disegno forme',
@@ -357,7 +356,7 @@ export const FR: SidebarLabels = {
   designSystem: 'Créer un design system',
   designWithAI: 'Concevoir avec l’IA',
   checkAndShare: 'Vérifier et partager',
-  about: 'À propos d’OpenPencil',
+  about: 'À propos d’Open Canvas',
   canvasNav: 'Navigation sur le canevas',
   selection: 'Sélection et manipulation',
   shapes: 'Dessiner des formes',
@@ -400,7 +399,7 @@ export const ES: SidebarLabels = {
   designSystem: 'Crear un sistema de diseño',
   designWithAI: 'Diseñar con IA',
   checkAndShare: 'Revisar y compartir',
-  about: 'Acerca de OpenPencil',
+  about: 'Acerca de Open Canvas',
   canvasNav: 'Navegación del lienzo',
   selection: 'Selección y manipulación',
   shapes: 'Dibujar formas',
@@ -443,7 +442,7 @@ export const PL: SidebarLabels = {
   designSystem: 'Budowanie systemu projektowego',
   designWithAI: 'Projektowanie z AI',
   checkAndShare: 'Sprawdzanie i udostępnianie',
-  about: 'O OpenPencil',
+  about: 'O Open Canvas',
   canvasNav: 'Nawigacja po płótnie',
   selection: 'Zaznaczanie i edycja',
   shapes: 'Rysowanie kształtów',
@@ -486,7 +485,7 @@ export const RU: SidebarLabels = {
   designSystem: 'Дизайн-система',
   designWithAI: 'Дизайн с ИИ',
   checkAndShare: 'Проверка и публикация',
-  about: 'Об OpenPencil',
+  about: 'Об Open Canvas',
   canvasNav: 'Навигация по холсту',
   selection: 'Выделение и редактирование',
   shapes: 'Рисование фигур',

@@ -25,9 +25,9 @@ import type {
   LayoutMode,
   NodeType,
   SceneNode
-} from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import type { ShapeWithTextType } from '@open-pencil/scene-graph/shape-with-text'
+} from '@opencanvas/scene-graph'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import type { ShapeWithTextType } from '@opencanvas/scene-graph/shape-with-text'
 
 import type { TextRangeMethods } from './accessors/text/ranges'
 import type { VariableNodeMembers } from './accessors/variables'

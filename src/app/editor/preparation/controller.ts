@@ -2,7 +2,7 @@ import { useDocumentVisibility } from '@vueuse/core'
 import { TimeoutError } from 'es-toolkit/error'
 import { watch, type Ref } from 'vue'
 
-import type { Editor, RenderVersions } from '@open-pencil/core'
+import type { Editor, RenderVersions } from '@opencanvas/core'
 
 import type { EditorPreparationEventEmitter } from '@/app/editor/preparation/events'
 import type {

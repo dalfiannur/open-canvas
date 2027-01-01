@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import type { SlotInstanceOption, SlotLimit } from '@open-pencil/vue/controls/slots'
+import type { SlotInstanceOption, SlotLimit } from '@opencanvas/vue/controls/slots'
 
 import ComponentPropertyTextField from '@/components/component-props/ComponentPropertyTextField.vue'
 import SlotPropertyRow from '@/components/component-props/slot/SlotPropertyRow.vue'

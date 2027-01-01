@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 
 import { corePackagePath } from '#core-tests/helpers/paths'
 
-import { faceStyleKey } from '@open-pencil/scene-graph/font-style'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { faceStyleKey } from '@opencanvas/scene-graph/font-style'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { BundledFonts } from '#core/text/font/bundled'
 import { fontFaceName, fontPostScriptName, namedInstances } from '#core/text/font/variation'

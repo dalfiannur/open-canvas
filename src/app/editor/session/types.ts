@@ -2,8 +2,8 @@ import {
   createDefaultEditorState,
   type EditorState,
   type SwitchPageOptions
-} from '@open-pencil/core'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+} from '@opencanvas/core'
+import type { ColorProfile } from '@opencanvas/scene-graph'
 
 import type { EditorPreparation, EditorPreparationHandle } from '@/app/editor/preparation/types'
 import { appPreferences } from '@/app/settings/preferences/store'
@@ -23,7 +23,6 @@ export function createInitialAppEditorState(pageId: string): AppEditorState {
     actionToast: null,
     mobileDrawerSnap: 'closed',
     autosaveEnabled: false,
-    roomKeepsEdits: false,
     cursorCanvasX: null,
     cursorCanvasY: null,
     renameSelectionOpen: false,
@@ -46,11 +45,6 @@ export type AppEditorState = EditorState & {
   actionToast: string | null
   mobileDrawerSnap: 'closed' | 'half' | 'full'
   autosaveEnabled: boolean
-  /**
-   * Set while the document's Cloud room holds this tab's edits: the relay keeps every one, so the
-   * tab saves a checkpoint now and then and closes without asking.
-   */
-  roomKeepsEdits: boolean
   cursorCanvasX: number | null
   cursorCanvasY: number | null
   renameSelectionOpen: boolean

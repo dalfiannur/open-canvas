@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { ref } from 'vue'
 
-import type { Build } from '@open-pencil/feedback/contract'
-import { createDeferred } from '@open-pencil/std/async'
+import type { Build } from '@opencanvas/feedback/contract'
+import { createDeferred } from '@opencanvas/std/async'
 
 import type { SharingPreferences } from '@/app/settings/preferences/store'
 import { createSharingClient, type SharingClientOptions } from '@/app/telemetry/client'

@@ -8,8 +8,6 @@ description: Eine Datei gemeinsam in Echtzeit bearbeiten, in einem Sprachanruf r
 
 Teile eine Datei, und alle mit dem Link bearbeiten sie gleichzeitig mit dir. Ihr seht gegenseitig eure Cursor und Auswahlen sowie die KI-Agenten, die jede und jeder von euch ausführt. Die Personen verbinden sich direkt miteinander, ohne Konto.
 
-Für Dateien, die auf einem Server liegen, mit Anmeldung, Freigabe und Versionsverlauf, nutze [OpenPencil Cloud](/cloud/).
-
 ## Eine Datei teilen
 
 1. Klicke oben rechts auf **Teilen**.
@@ -28,7 +26,7 @@ Du trittst unter einem ausgedachten Namen bei, etwa *Teal Fox*. Ändere ihn im T
 
 Es gibt keinen Server, der die Datei aufbewahrt: Sie liegt auf den Computern der Personen, die im Raum waren. Ein Raum öffnet sich also nur, solange eine von ihnen online ist. Bis dahin zeigt der Tab, dass er wartet, und die Datei öffnet sich, sobald jemand beitritt, der sie hat. Ein Raum, in dem du schon warst, öffnet sich sofort aus deiner eigenen Kopie, und deine Änderungen werden synchronisiert, wenn andere zurückkommen.
 
-Änderungen verschiedener Personen werden zusammengeführt, auch wenn zwei Personen gleichzeitig Ebenen verschieben oder umordnen. Alle brauchen eine aktuelle Version von OpenPencil, um im selben Raum zu sein.
+Änderungen verschiedener Personen werden zusammengeführt, auch wenn zwei Personen gleichzeitig Ebenen verschieben oder umordnen. Alle brauchen eine aktuelle Version von Open Canvas, um im selben Raum zu sein.
 
 **Raum verlassen** im Teilen-Panel beendet deine Teilnahme am Raum. Die Datei bleibt als Kopie geöffnet, die du speichern kannst.
 

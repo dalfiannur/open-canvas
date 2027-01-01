@@ -1,12 +1,12 @@
 # Figma-Kompatibilität
 
-Vergleich der Funktionen von Figma Design mit dem aktuellen Stand von OpenPencil.
+Vergleich der Funktionen von Figma Design mit dem aktuellen Stand von Open Canvas.
 
 ::: tip Status
 ✅ Unterstützt — funktioniert vollständig · 🟡 Teilweise — Grundfunktion vorhanden, einzelne Teile fehlen · 🔲 Nicht umgesetzt
 :::
 
-**Abdeckung:** 128 von 156 Funktionen berücksichtigt — 112 ✅ vollständig, 16 🟡 teilweise und 28 🔲 nicht umgesetzt. Stand: 2026-10-27.
+**Abdeckung:** 127 von 156 Funktionen berücksichtigt — 112 ✅ vollständig, 15 🟡 teilweise und 29 🔲 nicht umgesetzt. Stand: 2026-10-27.
 
 ## Oberfläche und Navigation
 
@@ -88,7 +88,7 @@ Verbindungen, Auslöser, Aktionen, Animationen, Overlays, Scrollverhalten, Ablä
 
 ## Import und Export
 
-`.fig`-Import/-Export, Speichern, Figma-Zwischenablage sowie Export als Bild, SVG, PDF, PPTX und draw.io funktionieren. Der Versionsverlauf ist teilweise umgesetzt und nur für Dokumente in OpenPencil Cloud (Vorschau) verfügbar, nicht für lokale Dateien. Sketch-Import funktioniert für `.sketch`-Dateien ab Dateiformat 121, mit Symbolen und Überschreibungen, Bibliothekssymbolen, geteilten Stilen, Farbvariablen sowie Smart Layout und Stacks als Auto-Layout, wo es die Ebenen wie Sketch anordnet; in der macOS-App lassen sich Ebenen aus Sketch einfügen.
+`.fig`-Import/-Export, Speichern, Figma-Zwischenablage sowie Export als Bild, SVG, PDF, PPTX und draw.io funktionieren. Ein Versionsverlauf ist nicht umgesetzt. Sketch-Import funktioniert für `.sketch`-Dateien ab Dateiformat 121, mit Symbolen und Überschreibungen, Bibliothekssymbolen, geteilten Stilen, Farbvariablen sowie Smart Layout und Stacks als Auto-Layout, wo es die Ebenen wie Sketch anordnet; in der macOS-App lassen sich Ebenen aus Sketch einfügen.
 
 ## Plugin API, Zusammenarbeit und Entwicklermodus
 

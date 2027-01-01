@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { BEHAVIOUR_KINDS, type BehaviourKind } from '@open-pencil/scene-graph/behaviours'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { BEHAVIOUR_KINDS, type BehaviourKind } from '@opencanvas/scene-graph/behaviours'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppPicker, { type AppPickerItem } from '@/components/ui/select/AppPicker.vue'

@@ -10,7 +10,7 @@ import {
   withoutPluginData,
   type PluginDataKey
 } from '../plugin-data/field'
-import { CONTENT_PLUGIN_DATA, OPEN_PENCIL_PLUGIN_DATA } from '../plugin-data/fields'
+import { CONTENT_PLUGIN_DATA, OPEN_CANVAS_PLUGIN_DATA } from '../plugin-data/fields'
 import { shaderEffectImages } from '../shaders/model'
 import type { PluginDataEntry, SceneNode } from '../types'
 
@@ -45,7 +45,7 @@ const followLayer =
  * the copy's fills come from, a stroke's likewise.
  */
 const okhclColors: MarkRule = ({ copy, layer, kept }) => {
-  const field = OPEN_PENCIL_PLUGIN_DATA.okhcl
+  const field = OPEN_CANVAS_PLUGIN_DATA.okhcl
   return PAINT_KINDS.flatMap((kind) =>
     entriesOf(kept(PAINT_LISTS[kind]) ? copy : layer, field).filter(
       (entry) => field.decode(entry.value)?.kind === kind
@@ -58,7 +58,7 @@ const okhclColors: MarkRule = ({ copy, layer, kept }) => {
  * synced.
  */
 const iconTint: MarkRule = ({ copy, layer, kept }) => {
-  const field = OPEN_PENCIL_PLUGIN_DATA.iconTint
+  const field = OPEN_CANVAS_PLUGIN_DATA.iconTint
   const tint = PAINT_KINDS.flatMap((kind) => {
     const from = kept(PAINT_LISTS[kind]) ? copy : layer
     const entry = readPluginData(from.pluginData, field)?.find(
@@ -74,7 +74,7 @@ const iconTint: MarkRule = ({ copy, layer, kept }) => {
  * synced lists show takes the entry of whichever of the copy and the layer that list comes from.
  */
 function stillPaints(
-  field: typeof OPEN_PENCIL_PLUGIN_DATA.shader | typeof OPEN_PENCIL_PLUGIN_DATA.mesh,
+  field: typeof OPEN_CANVAS_PLUGIN_DATA.shader | typeof OPEN_CANVAS_PLUGIN_DATA.mesh,
   withEffects: boolean
 ): MarkRule {
   return ({ copy, layer, synced, kept }) => {
@@ -97,7 +97,7 @@ function stillPaints(
 
 /** A Lottie frame's mark, unless the copy was made plain layers, which it then stays. */
 const lottieMark: MarkRule = ({ copy, layer }) => {
-  const field = OPEN_PENCIL_PLUGIN_DATA.lottie
+  const field = OPEN_CANVAS_PLUGIN_DATA.lottie
   const own = entriesOf(copy, field)
   return own.some((entry) => field.decode(entry.value)?.detached) ? own : entriesOf(layer, field)
 }
@@ -107,18 +107,18 @@ const lottieMark: MarkRule = ({ copy, layer }) => {
  * follows the layer. A new content field follows unless it is listed here.
  */
 const PROPERTY_MARKS: ReadonlyMap<string, MarkRule> = new Map([
-  [OPEN_PENCIL_PLUGIN_DATA.okhcl.key, okhclColors],
-  [OPEN_PENCIL_PLUGIN_DATA.iconTint.key, iconTint],
-  [OPEN_PENCIL_PLUGIN_DATA.shader.key, stillPaints(OPEN_PENCIL_PLUGIN_DATA.shader, true)],
-  [OPEN_PENCIL_PLUGIN_DATA.mesh.key, stillPaints(OPEN_PENCIL_PLUGIN_DATA.mesh, false)],
-  [OPEN_PENCIL_PLUGIN_DATA.lottie.key, lottieMark]
+  [OPEN_CANVAS_PLUGIN_DATA.okhcl.key, okhclColors],
+  [OPEN_CANVAS_PLUGIN_DATA.iconTint.key, iconTint],
+  [OPEN_CANVAS_PLUGIN_DATA.shader.key, stillPaints(OPEN_CANVAS_PLUGIN_DATA.shader, true)],
+  [OPEN_CANVAS_PLUGIN_DATA.mesh.key, stillPaints(OPEN_CANVAS_PLUGIN_DATA.mesh, false)],
+  [OPEN_CANVAS_PLUGIN_DATA.lottie.key, lottieMark]
 ])
 
 /**
  * What the copy is in its parent's listing, which stays the component's even in a copy that
  * shows another component.
  */
-const PLACE_MARKS: ReadonlySet<string> = new Set([OPEN_PENCIL_PLUGIN_DATA.listingPart.key])
+const PLACE_MARKS: ReadonlySet<string> = new Set([OPEN_CANVAS_PLUGIN_DATA.listingPart.key])
 
 /**
  * The plugin data a copy has once it takes its component layer's content marks, or undefined

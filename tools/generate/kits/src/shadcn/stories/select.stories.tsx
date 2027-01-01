@@ -21,7 +21,7 @@ export default { title: 'shadcn/Select', args: { open: false, disabled: false } 
  */
 export const Variants = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       variants: { open: 'Open' },
       states: STATES,
       order: ['State', 'Open'],

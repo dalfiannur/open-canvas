@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditorStore } from '@/app/editor/session/create'
 test('cross-document paste imports variable aliases and undoes definitions with the pasted nodes', async () => {

@@ -1,4 +1,4 @@
-import { buttonTheme } from '@open-pencil/theme'
+import { buttonTheme } from '@opencanvas/theme'
 
 import preview from '#storybook/preview'
 
@@ -115,11 +115,11 @@ export const Sizes = meta.story({
 
 /**
  * One button in each colour, variant, and size, as Open Canvas's own UI kit draws it: a set with
- * every interaction state, which behaves as a Reka button (`parameters.openpencil`).
+ * every interaction state, which behaves as a Reka button (`parameters.opencanvas`).
  */
 export const Variants = meta.story({
   parameters: {
-    openpencil: {
+    opencanvas: {
       variants: { color: 'Color', variant: 'Variant', size: 'Size' },
       states: true,
       behaviour: { states: 'State' },

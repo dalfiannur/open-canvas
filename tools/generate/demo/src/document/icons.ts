@@ -1,8 +1,8 @@
 import { icons as lucide } from '@iconify-json/lucide'
 import { getIconData } from '@iconify/utils'
 
-import { designJSXRenderer } from '@open-pencil/core/design-jsx'
-import { createIconifyProvider } from '@open-pencil/core/icons'
+import { designJSXRenderer } from '@opencanvas/core/design-jsx'
+import { createIconifyProvider } from '@opencanvas/core/icons'
 
 type IconifyClient = NonNullable<Parameters<typeof createIconifyProvider>[0]>
 

@@ -1,4 +1,4 @@
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { parseRoomInput } from '@/app/collab/room/id'
 import { joinRoom } from '@/app/collab/rooms'

@@ -1,7 +1,7 @@
 //! The canvas: the page under its camera, the selection over it, and what the pointer does with
 //! them.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Affine, Layer, Page},
     history::Property,
     layout::{Direction, drop_cell, drop_index, flow_of},

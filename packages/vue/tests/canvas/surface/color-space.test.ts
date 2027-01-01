@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import type { ColorProfile } from '@opencanvas/scene-graph'
 
 import { configurePresentation, isHardwareRenderer } from '#vue/canvas/surface/color-space'
 

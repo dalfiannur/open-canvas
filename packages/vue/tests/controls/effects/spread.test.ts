@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { Fill, NodeType, SceneNode } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import type { Fill, NodeType, SceneNode } from '@opencanvas/scene-graph'
 
 import { selectionSpreadBlocker, spreadBlockerLabel } from '#vue/controls/effects/helpers'
 

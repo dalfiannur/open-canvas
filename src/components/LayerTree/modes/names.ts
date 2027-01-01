@@ -1,9 +1,9 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   appliedVariableModes,
   type AppliedVariableMode,
   type NumberedCollectionFormat
-} from '@open-pencil/vue/controls/variable-modes'
+} from '@opencanvas/vue/controls/variable-modes'
 
 /** The variable modes set on a layer itself, tagged after its name as in Figma. */
 export function layerAppliedModes(

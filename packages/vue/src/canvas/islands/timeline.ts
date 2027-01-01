@@ -3,8 +3,8 @@ import { uniq } from 'es-toolkit'
 import { animate } from 'motion-v'
 import { onScopeDispose } from 'vue'
 
-import type { LayerMotion, MotionEase } from '@open-pencil/dom-css/export'
-import { springStretchPosition } from '@open-pencil/scene-graph/motion'
+import type { LayerMotion, MotionEase } from '@opencanvas/dom-css/export'
+import { springStretchPosition } from '@opencanvas/scene-graph/motion'
 
 type Controls = ReturnType<typeof animate>
 

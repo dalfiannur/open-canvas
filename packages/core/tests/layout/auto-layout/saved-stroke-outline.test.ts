@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { computeAllLayouts, setTextMeasurer } from '@open-pencil/core/layout'
-import { effectiveFigmaRawNodeFields } from '@open-pencil/fig'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { computeAllLayouts, setTextMeasurer } from '@opencanvas/core/layout'
+import { effectiveFigmaRawNodeFields } from '@opencanvas/fig'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const SHORT = 'iOS'
 const LONG = 'In Entwicklung · Warteliste'

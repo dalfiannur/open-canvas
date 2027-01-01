@@ -1,7 +1,7 @@
-import type { EditorState } from '@open-pencil/core'
-import type { ViewportTransform } from '@open-pencil/core/geometry'
-import type { ColorProfile } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { EditorState } from '@opencanvas/core'
+import type { ViewportTransform } from '@opencanvas/core/geometry'
+import type { ColorProfile } from '@opencanvas/scene-graph'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 /**
  * Options for {@link useCanvas}.

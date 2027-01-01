@@ -5,8 +5,8 @@
 
 import * as v from 'valibot'
 
-import type { AspectRatio, ImageGenerator } from '@open-pencil/core/tools'
-import { imageMimeType } from '@open-pencil/scene-graph/images'
+import type { AspectRatio, ImageGenerator } from '@opencanvas/core/tools'
+import { imageMimeType } from '@opencanvas/scene-graph/images'
 
 import {
   type ImageGeneratorOptions,

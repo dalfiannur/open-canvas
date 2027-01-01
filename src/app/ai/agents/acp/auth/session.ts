@@ -5,9 +5,9 @@ import {
   type SessionUpdate
 } from '@agentclientprotocol/sdk/unstable'
 
-import type { ACPAgentDef } from '@open-pencil/core/constants'
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
-import { errorMessage } from '@open-pencil/std/errors'
+import type { ACPAgentDef } from '@opencanvas/core/constants'
+import { createDeferred, type Deferred } from '@opencanvas/std/async'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { connectAgent, type AgentLaunch } from '@/app/ai/agents/acp/connection'
 import type { OwnToolsLink, OwnToolsOutcome } from '@/app/ai/agents/acp/tools'

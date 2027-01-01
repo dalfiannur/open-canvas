@@ -1,8 +1,8 @@
-import type { ComponentPropertyType, SceneGraph, SlotSettings } from '@open-pencil/scene-graph'
+import type { ComponentPropertyType, SceneGraph, SlotSettings } from '@opencanvas/scene-graph'
 import {
   createComponentPropertyId,
   componentPropertyDefinitions
-} from '@open-pencil/scene-graph/components'
+} from '@opencanvas/scene-graph/components'
 import {
   DEFAULT_SLOT_SETTINGS,
   claimSlotContent,
@@ -12,7 +12,7 @@ import {
   slotPropertyId,
   slotScope,
   type SlotLimitViolation
-} from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/slots'
 
 import { graphOf } from '#core/figma-api/graph'
 

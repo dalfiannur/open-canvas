@@ -4,7 +4,7 @@
 
 use std::collections::HashMap;
 
-use open_pencil_fig::index::{Index, RecordId};
+use opencanvas_fig::index::{Index, RecordId};
 
 use super::{Patch, SaveError, order};
 use crate::document::{Document, Layer};

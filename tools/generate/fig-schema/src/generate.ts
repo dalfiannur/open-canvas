@@ -6,13 +6,9 @@ import { join } from 'node:path'
 import { additions, incompatibleChanges } from '#fig-schema/compatibility'
 import { inflateSync } from 'fflate'
 
-import { parseFigBuffer } from '@open-pencil/fig'
-import {
-  decodeBinarySchema,
-  parseSchema,
-  prettyPrintSchema
-} from '@open-pencil/kiwi/schema-runtime'
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { decodeBinarySchema, parseSchema, prettyPrintSchema } from '@opencanvas/kiwi/schema-runtime'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 const [source] = process.argv.slice(2)
 if (!source) throw new Error('Usage: bun run generate:fig-schema <file.fig>')
@@ -30,7 +26,7 @@ const current = parseSchema(await readFile(target, 'utf8'))
 
 const broken = incompatibleChanges(current, next)
 if (broken.length > 0) {
-  console.error(`The file's schema would break what OpenPencil writes:\n${broken.join('\n')}`)
+  console.error(`The file's schema would break what Open Canvas writes:\n${broken.join('\n')}`)
   process.exit(1)
 }
 await writeFile(target, prettyPrintSchema(next))

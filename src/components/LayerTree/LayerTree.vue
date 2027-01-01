@@ -5,8 +5,8 @@ import { TreeItem, TreeVirtualizer, ContextMenuPortal } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, useTemplateRef, watch } from 'vue'
 
-import { useInlineRename } from '@open-pencil/vue/editor/inline-rename'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useInlineRename } from '@opencanvas/vue/editor/inline-rename'
+import { useMessages } from '@opencanvas/vue/i18n'
 import {
   LayerTreeRoot,
   LayerTreeItem,
@@ -16,7 +16,7 @@ import {
   type LayerRow,
   type LayerSelectionMode,
   type LayerTreeVirtualizer
-} from '@open-pencil/vue/primitives/LayerTree'
+} from '@opencanvas/vue/primitives/LayerTree'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { layerIssueMarks, showsLayerIssueMark } from '@/app/editor/design-check/layers'
@@ -188,7 +188,7 @@ function isLayerNode(value: unknown): value is LayerNode {
 
 function toLayerNode(value: unknown): LayerNode {
   if (isLayerNode(value)) return value
-  throw new Error('[open-pencil] Invalid layer tree item')
+  throw new Error('[opencanvas] Invalid layer tree item')
 }
 
 function layerTextContent(value: unknown): string {

@@ -11,7 +11,7 @@
   </developer>
   <!-- One line per paragraph: stores keep line breaks inside a paragraph. -->
   <description>
-    <p>Open Canvas is an open-source design editor for interfaces, a desktop fork of OpenPencil. It opens and saves Figma .fig files, lays out with auto layout and grids, and works with components, variables, and prototypes.</p>
+    <p>Open Canvas is an open-source design editor for interfaces, independent of OpenPencil, which it started from. It opens and saves Figma .fig files, lays out with auto layout and grids, and works with components, variables, and prototypes.</p>
     <p>AI can edit the canvas and review designs with your own API keys or a ChatGPT subscription. Files stay on your computer unless you share them.</p>
   </description>
   <launchable type="desktop-id">Open Canvas.desktop</launchable>

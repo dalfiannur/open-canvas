@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import type { FigmaComponentNode, FigmaNodeProxy } from '#core/figma-api'
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
 import { toolNumber, defineTool, nodeSummary, requireNodes } from '#core/tools/schema'
 
 export const createInstance = defineTool({
@@ -84,7 +84,7 @@ export const exposeInstanceSwap = defineTool({
       return { error: 'One or more candidate IDs were not found' }
     try {
       return nodeSummary(
-        new OpenPencilAPI(figma).exposeInstanceSwap(slots, candidates, property_name)
+        new OpenCanvasAPI(figma).exposeInstanceSwap(slots, candidates, property_name)
       )
     } catch (error) {
       return { error: errorMessage(error) }

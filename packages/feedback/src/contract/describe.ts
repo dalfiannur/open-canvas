@@ -30,7 +30,7 @@ const EVENT_DESCRIPTIONS: {
   }
 } = {
   app_opened: {
-    description: 'OpenPencil started.',
+    description: 'Open Canvas started.',
     properties: { locale: 'The interface language.' }
   },
   document_opened: {
@@ -56,7 +56,7 @@ const EVENT_DESCRIPTIONS: {
     properties: { source: 'Where: the question the app asks, the File menu, or Settings.' }
   },
   campaign_shown: {
-    description: 'One of our messages, such as an offer to try OpenPencil Cloud, was shown.',
+    description: 'One of our messages, such as a request for donations, was shown.',
     properties: {
       campaign:
         'Which of our messages, by the name the server gave it; only names it still serves are kept.',
@@ -92,7 +92,7 @@ const BUILD_FIELDS = [
 ] as const satisfies readonly PingField[]
 
 const PING_DESCRIPTIONS: Record<PingField, string> = {
-  version: 'The OpenPencil version, such as 0.16.0.',
+  version: 'The Open Canvas version, such as 0.16.0.',
   platform: 'The operating system family.',
   arch: 'The processor architecture, known on desktop only.',
   app: 'The desktop app or the web app.',

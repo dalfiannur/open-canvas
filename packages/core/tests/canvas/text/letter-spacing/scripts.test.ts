@@ -11,8 +11,8 @@ import {
   type Props
 } from '#core-tests/helpers/text/letter-spacing'
 
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { TextLayout } from '#core/canvas/text/layout'
 

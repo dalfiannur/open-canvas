@@ -1,8 +1,8 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   createSceneMutationImpact,
   recordSceneMutations
-} from '@open-pencil/scene-graph/mutation-impact'
+} from '@opencanvas/scene-graph/mutation-impact'
 
 import { syncComponentsHolding } from '#core/editor/components/sync'
 

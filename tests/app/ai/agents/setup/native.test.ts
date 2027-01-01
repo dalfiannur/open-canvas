@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { ACP_AGENTS } from '@opencanvas/core/constants'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   installAgentAdapter,
@@ -19,13 +19,13 @@ test('validates native discovery responses', async () => {
     expect(command).toBe('agent_lookup')
     return {
       executables: { claude: '/bin/claude', npm: null },
-      versions: { '@open-pencil/harness': '0.15.1' },
+      versions: { '@opencanvas/harness': '0.15.1' },
       searchPath: '/bin'
     }
   })
   const lookup = await lookupAgents()
   expect(lookup.executables.claude).toBe('/bin/claude')
-  expect(lookup.versions['@open-pencil/harness']).toBe('0.15.1')
+  expect(lookup.versions['@opencanvas/harness']).toBe('0.15.1')
   await mockTauriIPC(() => ({ executables: { claude: true }, versions: {}, searchPath: '/bin' }))
   await expect(lookupAgents()).rejects.toThrow()
 })

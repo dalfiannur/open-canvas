@@ -4,12 +4,12 @@ import { serializeHTML } from '#dom-css/export/html'
 import { sceneNodeToDesignDocument } from '#dom-css/export/projection'
 import { sceneNodesToTailwindJSXWithLayers } from '#dom-css/export/tailwind-jsx'
 
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
 import {
   createShaderEffect,
   createShaderPaint,
   withShaderPaints
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 const PRESET = {
   components: [{ type: 'Aurora', props: { colorA: '#ff3300', speed: 2 } }, { type: 'FilmGrain' }]

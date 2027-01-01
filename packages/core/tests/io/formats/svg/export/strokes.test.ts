@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
 
 import { BLACK_STROKE, moveTo, paths, rects, solid, svgOf } from './helpers'
 

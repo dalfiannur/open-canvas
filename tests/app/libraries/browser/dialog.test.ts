@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, expect, mock, test, vi } from 'bun:test
 import 'fake-indexeddb/auto'
 import { ref } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditorStore } from '@/app/editor/session/create'
 import { closeLibraryBrowser } from '@/app/libraries'

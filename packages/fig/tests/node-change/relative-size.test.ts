@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { extractRelativeSizes, serializeRelativeSizes } from '#fig/node-change/relative-size'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 /** A record as a save writes it, at `size`, which Figma may have changed since. */
 function saved(size: Vector, laidOut: Vector = { x: 400, y: 150 }): NodeChange {

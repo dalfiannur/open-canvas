@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
 
 import { FigmaAPI } from '#core/figma-api'
 import { exportSVG } from '#core/tools/vector'

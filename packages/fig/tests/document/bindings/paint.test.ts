@@ -3,12 +3,12 @@ import { expect, test } from 'bun:test'
 import { applyDocumentPaintBindings } from '#fig/document/bindings/paint'
 import { materializeDocument } from '#fig/document/materialize'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { reconcileVariableBindings } from '@open-pencil/scene-graph/variables'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { reconcileVariableBindings } from '@opencanvas/scene-graph/variables'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const BLACK_FILL: Fill = {
   type: 'SOLID',

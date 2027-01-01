@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { defineComponent, h, toRaw } from 'vue'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import type { AIModelSettings } from '@/app/ai/models'
 import { closeAISetup, openAISetup } from '@/app/ai/models/settings/onboarding/dialog'

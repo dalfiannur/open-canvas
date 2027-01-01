@@ -8,8 +8,8 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
-import type { CommentThread } from '@open-pencil/scene-graph'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { CommentThread } from '@opencanvas/scene-graph'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useComments } from '@/app/comments/use'
 import { appMenuShortcutLabel } from '@/app/shell/menu/shortcut'
@@ -74,10 +74,9 @@ async function copyText() {
     <icon-lucide-copy :class="menuCls.icon" />
     <span>{{ messages.copyText }}</span>
   </component>
-  <component v-if="comments.canDelete(thread.id)" :is="Separator" :class="menuCls.separator" />
+  <component :is="Separator" :class="menuCls.separator" />
   <component
     :is="Item"
-    v-if="comments.canDelete(thread.id)"
     :class="menuCls.item"
     data-command="comment-delete"
     @select="comments.requestDelete(thread.id)"

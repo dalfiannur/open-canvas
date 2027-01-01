@@ -11,9 +11,9 @@ import {
   type AutomationRequest,
   type AutomationResponse,
   type AutomationTurn
-} from '@open-pencil/collab/automation'
-import { errorMessage, toError } from '@open-pencil/std/errors'
-import { SECOND_MS, untilAborted } from '@open-pencil/std/timing'
+} from '@opencanvas/collab/automation'
+import { errorMessage, toError } from '@opencanvas/std/errors'
+import { SECOND_MS, untilAborted } from '@opencanvas/std/timing'
 
 import type { MCPAccess } from '#mcp/auth'
 import type { RPCJSONObject } from '#mcp/json'

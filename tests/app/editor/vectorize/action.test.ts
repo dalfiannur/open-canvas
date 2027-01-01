@@ -1,8 +1,8 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, spyOn, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { fetchStub } from '@open-pencil/test-support/fetch'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { fetchStub } from '@opencanvas/test-support/fetch'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import type { EditorStore } from '@/app/editor/session'
 import {

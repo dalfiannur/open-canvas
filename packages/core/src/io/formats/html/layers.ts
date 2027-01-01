@@ -1,6 +1,6 @@
 import { partition } from 'es-toolkit'
 
-import type { DesignDocument, DesignViewport } from '@open-pencil/dom-css'
+import type { DesignDocument, DesignViewport } from '@opencanvas/dom-css'
 import {
   applyCSSTransforms,
   applyStacking,
@@ -10,14 +10,14 @@ import {
   placeLayersFromLayout,
   type HTMLTheme,
   type LayerSources
-} from '@open-pencil/dom-css/scene-graph'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { WHITE } from '@open-pencil/scene-graph/constants'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import { parseCSSColor } from '@open-pencil/scene-graph/css'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { withWebPage } from '@open-pencil/scene-graph/web-page'
-import { maxOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/dom-css/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { WHITE } from '@opencanvas/scene-graph/constants'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import { parseCSSColor } from '@opencanvas/scene-graph/css'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { withWebPage } from '@opencanvas/scene-graph/web-page'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import { setPageBackgrounds } from '#core/figma-api/page-backgrounds'
 import { subtreeRenderBounds } from '#core/geometry/render-bounds'

@@ -12,7 +12,7 @@ import type { RuleContext, RuleDefinition, RuleSourceCode } from '#lint/support/
 import { AST_NODE_TYPES, type TSESTree } from '@typescript-eslint/utils'
 import * as v from 'valibot'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import { lintFiles, ruleDiagnostics } from './helpers/lint.ts'
 
@@ -50,9 +50,9 @@ function emptyProgram(): TSESTree.Program {
 
 /** Rules the filename-only harness below can drive without a parsed AST. */
 const harnessRules = {
-  '@open-pencil/vue/no-native-title-attributes': noNativeTitleAttributesInVue,
-  '@open-pencil/vue/no-hardcoded-tip-labels': noHardcodedTipLabelsInVue,
-  '@open-pencil/vue/no-raw-svg-in-templates': noRawSvgInAppVueTemplates
+  '@opencanvas/vue/no-native-title-attributes': noNativeTitleAttributesInVue,
+  '@opencanvas/vue/no-hardcoded-tip-labels': noHardcodedTipLabelsInVue,
+  '@opencanvas/vue/no-raw-svg-in-templates': noRawSvgInAppVueTemplates
 } satisfies Record<string, RuleDefinition>
 
 async function runRule(
@@ -77,7 +77,7 @@ async function runRule(
 }
 
 test('storage rule permits data keys but rejects storage access', async () => {
-  const rule = '@open-pencil/runtime/no-direct-storage-access'
+  const rule = '@opencanvas/runtime/no-direct-storage-access'
   const cases = {
     'data-key.ts': ['const state = {localStorage: []}', 0],
     'clear.ts': ['localStorage.clear()', 1],
@@ -98,7 +98,7 @@ test('storage rule permits data keys but rejects storage access', async () => {
 })
 
 test('only the development reload module reads import.meta.hot', async () => {
-  const rule = '@open-pencil/runtime/no-vite-hot-outside-reload'
+  const rule = '@opencanvas/runtime/no-vite-hot-outside-reload'
   const cases = {
     'src/app/shell/reload/vite.ts': ["import.meta.hot?.on('vite:ws:disconnect', () => {})", 0],
     'src/app/ai/chat/use.ts': ["import.meta.hot?.on('vite:ws:disconnect', () => {})", 1],
@@ -120,7 +120,7 @@ test('only the development reload module reads import.meta.hot', async () => {
 describe('Vue template rules', () => {
   test('recognizes native title attributes from the Vue template AST', async () => {
     const reports = await runRule(
-      '@open-pencil/vue/no-native-title-attributes',
+      '@opencanvas/vue/no-native-title-attributes',
       '<template><button title="Save">Save</button></template>',
       '/repo/src/components/SaveButton.vue'
     )
@@ -129,7 +129,7 @@ describe('Vue template rules', () => {
 
   test('finds raw SVG elements with v-if directives', async () => {
     const reports = await runRule(
-      '@open-pencil/vue/no-raw-svg-in-templates',
+      '@opencanvas/vue/no-raw-svg-in-templates',
       '<template><svg v-if="shown" /></template>',
       '/repo/src/components/ConditionalIcon.vue'
     )
@@ -138,7 +138,7 @@ describe('Vue template rules', () => {
 
   test('does not treat a Vue component title prop as a native title attribute', async () => {
     const reports = await runRule(
-      '@open-pencil/vue/no-native-title-attributes',
+      '@opencanvas/vue/no-native-title-attributes',
       '<template><Dialog title="Settings" /></template>',
       '/repo/src/components/SettingsDialog.vue'
     )
@@ -147,7 +147,7 @@ describe('Vue template rules', () => {
 
   test('reports a hardcoded Vue tooltip label', async () => {
     const reports = await runRule(
-      '@open-pencil/vue/no-hardcoded-tip-labels',
+      '@opencanvas/vue/no-hardcoded-tip-labels',
       '<template><Tip label="Save" /></template>',
       '/repo/src/components/SaveButton.vue'
     )
@@ -155,7 +155,7 @@ describe('Vue template rules', () => {
   })
 
   test('accepts a localized Vue tooltip binding', async () => {
-    const rule = '@open-pencil/vue/no-hardcoded-tip-labels'
+    const rule = '@opencanvas/vue/no-hardcoded-tip-labels'
     const reports = await runRule(
       rule,
       '<template><Tip :label="messages.save" /></template>',
@@ -176,13 +176,13 @@ describe('path support', () => {
 })
 
 describe('domain plugins', () => {
-  test("loads a domain as `@open-pencil/<domain>` with the published plugin's rules beside this repository's", async () => {
+  test("loads a domain as `@opencanvas/<domain>` with the published plugin's rules beside this repository's", async () => {
     const path = join(await resolveWorkspaceRoot(import.meta.dir), 'lint/runtime.js')
     const plugin = v.parse(
       domainPluginSchema,
       ((await import(path)) as { default: unknown }).default
     )
-    expect(plugin.meta.name).toBe('@open-pencil/runtime')
+    expect(plugin.meta.name).toBe('@opencanvas/runtime')
     expect(Object.keys(plugin.rules)).toEqual(
       expect.arrayContaining(['no-conditional-object-spreads', 'no-direct-storage-access'])
     )

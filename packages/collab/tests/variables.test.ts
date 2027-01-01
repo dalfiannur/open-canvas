@@ -3,8 +3,8 @@ import { expect, test } from 'bun:test'
 import { bindVariableSync, type CollabEditor } from '#collab/index'
 import * as Y from 'yjs'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function sharedTheme() {
   const graph = new SceneGraph()

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
@@ -10,7 +10,7 @@ async function setup(page: Page) {
   const canvas = new CanvasHelper(page)
   await canvas.waitForInit()
   await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Editor unavailable')
     for (let i = 0; i < 80; i++) {
       store.graph.createNode('TEXT', store.state.currentPageId, {
@@ -27,7 +27,7 @@ async function setup(page: Page) {
     store.clearSelection()
     store.requestRender()
   })
-  await page.evaluate(() => window.openPencil?.test?.navigation?.waitForSettlement())
+  await page.evaluate(() => window.openCanvas?.test?.navigation?.waitForSettlement())
   const element = page.getByTestId('canvas-element')
   const box = expectDefined(await element.boundingBox(), 'canvas bounds')
   return {
@@ -41,7 +41,7 @@ async function setup(page: Page) {
 
 async function probeCreation(page: Page) {
   return page.evaluateHandle(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const element = document.querySelector('[data-test-id="canvas-element"]')
     if (!store || !element) throw new Error('Editor unavailable')
     const renderer = store.canvasRenderers.find((r) => r.tracksSceneSettlement)
@@ -116,7 +116,7 @@ test('Escape and pointer cancellation leave the tiles as they were', async ({ pa
       if (cancellation === 'escape') await page.keyboard.press('Escape')
       else await probe.evaluate((p) => p.cancelPointer())
       await page.mouse.up()
-      await page.evaluate(() => window.openPencil?.test?.navigation?.waitForSettlement())
+      await page.evaluate(() => window.openCanvas?.test?.navigation?.waitForSettlement())
       expect((await page.screenshot({ clip })).equals(before)).toBe(true)
     }
     canvas.assertNoErrors()

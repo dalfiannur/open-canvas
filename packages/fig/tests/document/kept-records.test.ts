@@ -3,10 +3,10 @@ import { afterEach, expect, spyOn, test } from 'bun:test'
 import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 import { DecodedMap } from '#fig/document/decoded-map'
 
-import { createFigDocumentSession } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { createFigDocumentSession } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 function deepFreeze(value: unknown, seen = new Set<object>()): void {
   if (value === null || typeof value !== 'object' || ArrayBuffer.isView(value)) return

@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, ref } from 'vue'
 
-import { convertColor } from '@open-pencil/scene-graph/color'
-import { useEditor } from '@open-pencil/vue'
+import { convertColor } from '@opencanvas/scene-graph/color'
+import { useEditor } from '@opencanvas/vue'
 import {
   cancelEyedropperSample,
   offersEyedropper,
   requestEyedropperSample
-} from '@open-pencil/vue/canvas/eyedropper'
-import { useColorSpace } from '@open-pencil/vue/controls/color-model'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/canvas/eyedropper'
+import { useColorSpace } from '@opencanvas/vue/controls/color-model'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useColorPickerPanelContext } from '@/components/color-picker-panel/context'
 import IconButton from '@/components/ui/button/IconButton.vue'

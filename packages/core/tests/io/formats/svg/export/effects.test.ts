@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { ExportEffectWarning } from '@open-pencil/core/io/formats/svg'
-import { noise, texture } from '@open-pencil/design-jsx'
-import { SceneGraph as Graph } from '@open-pencil/scene-graph'
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { polygonBlob } from '@open-pencil/test-support/geometry'
+import type { ExportEffectWarning } from '@opencanvas/core/io/formats/svg'
+import { noise, texture } from '@opencanvas/design-jsx'
+import { SceneGraph as Graph } from '@opencanvas/scene-graph'
+import type { Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { polygonBlob } from '@opencanvas/test-support/geometry'
 
 import { BUILTIN_IO_FORMATS, IORegistry } from '#core/io'
 import { noiseDensityTable } from '#core/io/formats/svg/grain'

@@ -2,11 +2,11 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 
 import { buildP3BlendCells, P3_BLENDS, P3_CELL } from '#core-tests/helpers/display-p3'
 
-import type { ColorSpace, Image } from '@open-pencil/canvaskit'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph, type ColorProfile } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { registerTestFont } from '@open-pencil/test-support/fonts/bundled'
+import type { ColorSpace, Image } from '@opencanvas/canvaskit'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph, type ColorProfile } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { registerTestFont } from '@opencanvas/test-support/fonts/bundled'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { renderNodesToImage } from '#core/io/formats/raster/render'

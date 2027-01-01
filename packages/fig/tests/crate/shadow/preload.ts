@@ -25,8 +25,8 @@ import * as interpretModule from '#fig/instance-overrides/interpret'
 import type { InstanceOccurrence } from '#fig/instance-overrides/occurrence/types'
 import { symbolOverridesOf } from '#fig/instance-overrides/types'
 
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
 
 /** What a read was given: records, or a `.fig` file's bytes. */
 type Input = { records: NodeChange[] } | { file: Uint8Array }

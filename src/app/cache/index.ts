@@ -2,13 +2,13 @@ import { BaseDirectory, readFile, mkdir, writeFile, remove, rename } from '@taur
 import { dirname } from 'pathe'
 import * as v from 'valibot'
 
-import { randomHex } from '@open-pencil/std/random'
+import { randomHex } from '@opencanvas/std/random'
 
 import { isTauri } from '@/app/tauri/env'
 
 /** The app's cache folder under AppLocalData on desktop. */
 export const APP_CACHE_DIR = 'cache/v1'
-const STORAGE_PREFIX = 'open-pencil:cache:v1:'
+const STORAGE_PREFIX = 'opencanvas:cache:v1:'
 
 const textEncoder = new TextEncoder()
 const textDecoder = new TextDecoder()

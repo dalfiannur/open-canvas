@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { acquireDocumentEdit, watchDocumentTurns } from '@/app/automation/execution/lock'
 import { createEditorStore, type EditorStore } from '@/app/editor/session/create'

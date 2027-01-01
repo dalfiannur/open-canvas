@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { bound, KIT, kit, named, THEME, values, VARIABLES } from '#core-tests/helpers/html/kit'
 
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { SHADOW_CARRIER_ATTRIBUTE, variableUnit } from '@open-pencil/dom-css/export'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { readHTMLDocument } from '@opencanvas/core/io/formats/html/import'
+import { SHADOW_CARRIER_ATTRIBUTE, variableUnit } from '@opencanvas/dom-css/export'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 describe('variables from custom properties', () => {
   test('hold each mode, keep aliases, and resolve calc()', async () => {

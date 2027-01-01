@@ -1,4 +1,4 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@opencanvas/theme'
 
 const numberFieldTheme = {
   slots: {

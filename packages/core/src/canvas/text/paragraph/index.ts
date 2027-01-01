@@ -7,18 +7,18 @@ import type {
   TextFontFeatures,
   TextFontVariations,
   TextStyle
-} from '@open-pencil/canvaskit'
+} from '@opencanvas/canvaskit'
 import type {
   CharacterStyleOverride,
   ColorProfile,
   SceneNode,
   TextCase
-} from '@open-pencil/scene-graph'
-import { normalizeColor, toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import { faceStyleKey, type NamedFace } from '@open-pencil/scene-graph/font-style'
-import { rangeFontStyle } from '@open-pencil/scene-graph/shared-styles'
-import { lineHeightPixels, styleRunPieces, textLengthPixels } from '@open-pencil/scene-graph/text'
-import { resolveNodeTextDirection } from '@open-pencil/scene-graph/text/direction'
+} from '@opencanvas/scene-graph'
+import { normalizeColor, toExtendedSRGB } from '@opencanvas/scene-graph/color'
+import { faceStyleKey, type NamedFace } from '@opencanvas/scene-graph/font-style'
+import { rangeFontStyle } from '@opencanvas/scene-graph/shared-styles'
+import { lineHeightPixels, styleRunPieces, textLengthPixels } from '@opencanvas/scene-graph/text'
+import { resolveNodeTextDirection } from '@opencanvas/scene-graph/text/direction'
 
 import {
   pushParagraphStyle,

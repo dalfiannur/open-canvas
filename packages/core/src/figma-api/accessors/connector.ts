@@ -3,14 +3,14 @@ import type {
   ConnectorLineType,
   SceneNode,
   StrokeCap
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   boundEndpoint,
   connectorSublayers,
   freeEndpoint,
   layoutConnector
-} from '@open-pencil/scene-graph/connectors'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/connectors'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import {
   raw,

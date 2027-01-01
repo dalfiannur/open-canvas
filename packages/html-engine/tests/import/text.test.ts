@@ -1,16 +1,16 @@
 import { describe, expect, test } from 'bun:test'
 
-import { htmlToDesignDocument } from '@open-pencil/dom-css'
-import { sceneNodeToDesignDocument, serializeHTML } from '@open-pencil/dom-css/export'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
-import { SceneGraph, type SceneNode, type TextParagraphStyle } from '@open-pencil/scene-graph'
-import { colorToFill } from '@open-pencil/scene-graph/color'
+import { htmlToDesignDocument } from '@opencanvas/dom-css'
+import { sceneNodeToDesignDocument, serializeHTML } from '@opencanvas/dom-css/export'
+import { designDocumentToSceneGraph } from '@opencanvas/dom-css/scene-graph'
+import { SceneGraph, type SceneNode, type TextParagraphStyle } from '@opencanvas/scene-graph'
+import { colorToFill } from '@opencanvas/scene-graph/color'
 import {
   paragraphSpacingAt,
   percentLength,
   pixelLength,
   textParagraphRanges
-} from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/text'
 
 import { engineRuntime } from '../helpers/engine'
 
@@ -153,27 +153,27 @@ describe('rich text import', () => {
 
   test('reads links in text as linked ranges, and a link of text alone as linked text', async () => {
     const [text] = await texts(
-      '<p>Read <a href="https://openpencil.dev/docs">the <b>docs</b></a> now</p>'
+      '<p>Read <a href="https://example.com/docs">the <b>docs</b></a> now</p>'
     )
-    const link = { type: 'URL' as const, value: 'https://openpencil.dev/docs' }
+    const link = { type: 'URL' as const, value: 'https://example.com/docs' }
     // Drawn as browsers draw links, underlined in their blue through what the link holds.
     const drawn = { fills: [colorToFill('#0000ee')], textDecoration: 'UNDERLINE' as const }
     expect(text?.styleRuns).toEqual([
       { start: 5, length: 4, style: { hyperlink: link, ...drawn } },
       { start: 9, length: 4, style: { hyperlink: link, ...drawn, fontWeight: 700 } }
     ])
-    const [alone] = await texts('<a href="https://openpencil.dev">Home</a>')
+    const [alone] = await texts('<a href="https://example.com">Home</a>')
     expect(alone).toMatchObject(drawn)
     expect(alone?.styleRuns).toEqual([
       {
         start: 0,
         length: 4,
-        style: { hyperlink: { type: 'URL', value: 'https://openpencil.dev' } }
+        style: { hyperlink: { type: 'URL', value: 'https://example.com' } }
       }
     ])
-    const [rich] = await texts('<a href="https://openpencil.dev">Go <b>home</b></a>')
+    const [rich] = await texts('<a href="https://example.com">Go <b>home</b></a>')
     expect(
-      rich?.styleRuns.every((run) => run.style.hyperlink?.value === 'https://openpencil.dev')
+      rich?.styleRuns.every((run) => run.style.hyperlink?.value === 'https://example.com')
     ).toBe(true)
     expect(rich?.styleRuns.reduce((sum, run) => sum + run.length, 0)).toBe(rich?.text.length)
   })
@@ -226,7 +226,7 @@ describe('rich text import', () => {
       {
         start: 0,
         length: 4,
-        style: { hyperlink: { type: 'URL' as const, value: 'https://openpencil.dev/' } }
+        style: { hyperlink: { type: 'URL' as const, value: 'https://example.com/' } }
       },
       { start: 5, length: 4, style: { textCase: 'UPPER' as const } }
     ]

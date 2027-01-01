@@ -5,8 +5,8 @@ import {
   slideBuild,
   slideRows,
   slideSettings
-} from '@open-pencil/scene-graph/slides'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/slides'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditor } from '#core/editor'
 import { createDocumentGraph } from '#core/editor/document-settings'

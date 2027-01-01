@@ -1,7 +1,7 @@
 import { useDocumentVisibility } from '@vueuse/core'
 import { watch, type Ref } from 'vue'
 
-import { abortReason } from '@open-pencil/std/timing'
+import { abortReason } from '@opencanvas/std/timing'
 
 /** Whether the browser shows the page; shared by every wait. */
 const documentVisibility = useDocumentVisibility()

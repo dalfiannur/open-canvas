@@ -1,7 +1,7 @@
 import { sum } from 'es-toolkit'
 
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 /** A layer's box on the page, by its id. */
 export interface PlacedBox extends Rect {

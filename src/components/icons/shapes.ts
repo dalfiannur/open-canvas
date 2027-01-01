@@ -1,12 +1,12 @@
 import type { FunctionalComponent } from 'vue'
 
-import { outlineSVGPath } from '@open-pencil/scene-graph/paths'
-import type { PolygonOutlineCommand } from '@open-pencil/scene-graph/polygon'
+import { outlineSVGPath } from '@opencanvas/scene-graph/paths'
+import type { PolygonOutlineCommand } from '@opencanvas/scene-graph/polygon'
 import {
   SHAPE_WITH_TEXT_TYPES,
   shapeWithTextGeometry,
   type ShapeWithTextType
-} from '@open-pencil/scene-graph/shape-with-text'
+} from '@opencanvas/scene-graph/shape-with-text'
 
 import { maskIcon } from './mask'
 

@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { bound, kit, named } from '#core-tests/helpers/html/kit'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { readHTMLDocument } from '@opencanvas/core/io/formats/html/import'
 
 describe('components a page marks', () => {
   test('become a set with its variants and one property they share', async () => {

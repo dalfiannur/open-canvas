@@ -1,18 +1,18 @@
 import { clamp } from 'es-toolkit'
 
-import type { Path } from '@open-pencil/canvaskit'
-import type { Fill, SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { nodeCornerRadii } from '@open-pencil/scene-graph/corners'
-import { drawsStroke, drawsStrokeSides } from '@open-pencil/scene-graph/geometry'
+import type { Path } from '@opencanvas/canvaskit'
+import type { Fill, SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { nodeCornerRadii } from '@opencanvas/scene-graph/corners'
+import { drawsStroke, drawsStrokeSides } from '@opencanvas/scene-graph/geometry'
 import {
   drawnImageHash,
   imageDataURL,
   imageFillMatrix,
   imageSize
-} from '@open-pencil/scene-graph/images'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { trimsStrokes, type PathTrim } from '@open-pencil/scene-graph/motion'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/images'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { trimsStrokes, type PathTrim } from '@opencanvas/scene-graph/motion'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { baseShapePath } from '#core/canvas/boolean'

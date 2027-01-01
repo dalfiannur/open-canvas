@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { svgPathSink } from '@open-pencil/scene-graph/paths'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { svgPathSink } from '@opencanvas/scene-graph/paths'
 
 import { makeBooleanOperationPath, windingRuleOf } from '#core/canvas/boolean'
 import { tracePath } from '#core/canvas/paths/verbs'

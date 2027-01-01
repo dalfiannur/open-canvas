@@ -8,9 +8,9 @@ import type {
   TextAutoResize,
   TextCase,
   TextDecoration
-} from '@open-pencil/scene-graph'
-import { parseFontStyle, type FontFaceStyle } from '@open-pencil/scene-graph/font-style'
-import { pixelLength } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph'
+import { parseFontStyle, type FontFaceStyle } from '@opencanvas/scene-graph/font-style'
+import { pixelLength } from '@opencanvas/scene-graph/text'
 
 import type { SketchContents } from './archive'
 import { lookup } from './enums'

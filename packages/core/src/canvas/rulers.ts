@@ -1,5 +1,5 @@
-import type { Canvas, CanvasKit } from '@open-pencil/canvaskit'
-import type { SceneNode, SceneGraph } from '@open-pencil/scene-graph'
+import type { Canvas, CanvasKit } from '@opencanvas/canvaskit'
+import type { SceneNode, SceneGraph } from '@opencanvas/scene-graph'
 
 import { getGuideScreenSegment } from '#core/canvas/guides/geometry'
 import type { GuideOverlayState, GuideSelection } from '#core/canvas/guides/types'

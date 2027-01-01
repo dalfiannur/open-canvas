@@ -1,7 +1,7 @@
-import { effectiveFigmaRawNodeFields } from '@open-pencil/fig'
-import type { FigmaShaderFields, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
-import { isFigmaShaderEffect } from '@open-pencil/scene-graph/shaders'
+import { effectiveFigmaRawNodeFields } from '@opencanvas/fig'
+import type { FigmaShaderFields, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { isFigmaShaderPaint } from '@opencanvas/scene-graph/paints'
+import { isFigmaShaderEffect } from '@opencanvas/scene-graph/shaders'
 
 export interface ShaderReference {
   id?: string

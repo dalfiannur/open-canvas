@@ -3,9 +3,9 @@ import { afterEach, describe, expect, jest, test } from 'bun:test'
 import { until } from '@vueuse/core'
 import { nextTick } from 'vue'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred, type Deferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred, type Deferred } from '@opencanvas/std/async'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { FileChangedOnDiskError } from '@/app/document/io/source/modified'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
@@ -16,7 +16,7 @@ import { clearToasts } from '#tests/helpers/toasts'
 
 /** Autosave's wait after the last edit. */
 const EDIT_SAVE_DELAY_MS = 3_000
-const CLOUD = { providerId: 'cloud', containerId: 'workspace', documentId: 'document' }
+const STORED = { providerId: 's3-compatible', documentId: 'document' }
 
 const stores: EditorStore[] = []
 
@@ -119,7 +119,7 @@ describe('autosave of a document opened from a file', () => {
     const file = await openFileDocument()
     const stored = createEditorStore(new SceneGraph())
     stores.push(stored)
-    stored.setStorageDocumentSource(CLOUD, 'Untitled')
+    stored.setStorageDocumentSource(STORED, 'Untitled')
     stored.setAutosave(false)
     stored.setAutosave(true)
     await nextTick()

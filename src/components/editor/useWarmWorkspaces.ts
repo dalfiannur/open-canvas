@@ -6,37 +6,30 @@ import { warmTabs } from '@/app/tabs/warm/preference'
 
 import EditorWorkspace from './EditorWorkspace.vue'
 
-interface WarmWorkspace {
-  tabId: string
-  /** The workspace's key: its tab, and a version of the document it previews, if any. */
-  key: string
-}
-
 /**
- * The document tabs whose editor `KeepAlive` keeps: the one in front, and as many shown before it
- * as `warmTabs` asks, Home or a New file tab in front included. Each workspace is a component named
- * after its key, so one leaves the cache as soon as its tab closes or its key changes, never later.
+ * The document tabs whose editor `KeepAlive` keeps: the one in front, by the ID `shown` returns,
+ * and as many shown before it as `warmTabs` asks, Home or a New file tab in front included. Each
+ * workspace is a component named after its tab, so one leaves the cache as soon as its tab closes.
  */
-export function useWarmWorkspaces(shown: () => { tab: Tab; key: string } | null) {
-  const warm = shallowRef<readonly WarmWorkspace[]>([])
+export function useWarmWorkspaces(shown: () => string | null) {
+  const warm = shallowRef<readonly string[]>([])
   const components = new Map<string, Component>()
 
   /**
    * Keeps the editors shown last: the one in front, if a document is, and `warmTabs` more, or none
    * more while the system is short of memory.
    */
-  function trim(entries: readonly WarmWorkspace[]): readonly WarmWorkspace[] {
+  function trim(entries: readonly string[]): readonly string[] {
     const others = memoryPressure.value === 'normal' ? warmTabs.value : 0
     const kept = others + (shown() ? 1 : 0)
     return entries.length > kept ? entries.slice(entries.length - kept) : entries
   }
 
   watch(
-    () => shown()?.key,
-    () => {
-      const current = shown()
-      const others = warm.value.filter((entry) => entry.tabId !== current?.tab.id)
-      warm.value = trim(current ? [...others, { tabId: current.tab.id, key: current.key }] : others)
+    shown,
+    (current) => {
+      const others = warm.value.filter((tabId) => tabId !== current)
+      warm.value = trim(current ? [...others, current] : others)
     },
     { immediate: true }
   )
@@ -52,37 +45,36 @@ export function useWarmWorkspaces(shown: () => { tab: Tab; key: string } | null)
   watch(
     () => allTabs.value.map((tab) => tab.id),
     (open) => {
-      const kept = warm.value.filter((entry) => open.includes(entry.tabId))
+      const kept = warm.value.filter((tabId) => open.includes(tabId))
       if (kept.length !== warm.value.length) warm.value = kept
     }
   )
 
-  // Components of keys no longer warm are made again if their tab comes back.
+  // Components of tabs no longer warm are made again if their tab comes back.
   watch(warm, (entries) => {
-    const keys = new Set(entries.map((entry) => entry.key))
-    for (const key of components.keys()) if (!keys.has(key)) components.delete(key)
+    for (const tabId of components.keys()) if (!entries.includes(tabId)) components.delete(tabId)
   })
 
-  function nameOf(key: string): string {
-    return `EditorWorkspace:${key}`
+  function nameOf(tabId: string): string {
+    return `EditorWorkspace:${tabId}`
   }
 
-  /** The workspace component for `key`, the same one each time while it stays warm. */
-  function workspaceFor(key: string): Component {
-    const existing = components.get(key)
+  /** The workspace component for the tab, the same one each time while it stays warm. */
+  function workspaceFor(tabId: string): Component {
+    const existing = components.get(tabId)
     if (existing) return existing
     const created = defineComponent({
-      name: nameOf(key),
+      name: nameOf(tabId),
       props: { tab: { type: Object as PropType<Tab>, required: true } },
       setup: (props) => () => h(EditorWorkspace, { tab: props.tab })
     })
-    components.set(key, created)
+    components.set(tabId, created)
     return created
   }
 
   return {
     workspaceFor,
     /** The names `KeepAlive` keeps; a name leaving the list unmounts its editor. */
-    include: computed(() => warm.value.map((entry) => nameOf(entry.key)))
+    include: computed(() => warm.value.map(nameOf))
   }
 }

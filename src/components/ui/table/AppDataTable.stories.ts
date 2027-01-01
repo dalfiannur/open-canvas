@@ -4,7 +4,6 @@ import { expect, within } from 'storybook/test'
 import preview from '#storybook/preview'
 
 import AppDataTable from './AppDataTable.vue'
-import AppTablePagination from './AppTablePagination.vue'
 
 type Layer = { id: string; name: string; kind: string; updated: string }
 
@@ -28,14 +27,12 @@ const rowId = (layer: Layer) => layer.id
 const meta = preview.meta({
   title: 'Design System/Lists/Data Table',
   render: () => ({
-    components: { AppDataTable, AppTablePagination },
+    components: { AppDataTable },
     setup: () => ({ table: useTable({ features, columns, data: layers, getRowId: rowId }) }),
     template: `
       <div class="max-w-3xl p-4">
         <AppDataTable :table="table" label="Layers">
-          <template #footer>
-            <AppTablePagination range="1–3 of 3" :can-previous="false" :can-next="false" previous-label="Previous page" next-label="Next page" />
-          </template>
+          <template #footer><span class="text-2xs text-muted">3 layers</span></template>
         </AppDataTable>
       </div>`
   })

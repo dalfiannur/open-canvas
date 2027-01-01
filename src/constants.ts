@@ -1,5 +1,3 @@
-import { IS_BROWSER, IS_TAURI } from '@open-pencil/core/constants'
-
 export {
   IS_BROWSER,
   IS_TAURI,
@@ -57,16 +55,16 @@ export {
   COMPONENT_LABEL_ICON_GAP,
   RULER_TARGET_PIXEL_SPACING,
   RULER_MAJOR_TOLERANCE
-} from '@open-pencil/core/constants'
+} from '@opencanvas/core/constants'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 /**
  * The collaboration namespace. It names the shared document format and how peers send it, so
  * builds that sync the layer tree or variables differently, or encode what they send
  * differently, never join each other's rooms; change it with either.
  */
-export const COLLAB_APP_ID = 'openpencil/12'
+export const COLLAB_APP_ID = 'opencanvas/12'
 
 // 32 base36 characters provide roughly 165 bits of entropy. The room ID is a
 // bearer credential and must resist offline enumeration from public signaling topics.
@@ -77,19 +75,9 @@ export const ROOM_UNREACHABLE_MS = 20_000
 /** How often a room tab rechecks its connection while it waits for the file. */
 export const ROOM_STATUS_TICK_MS = 500
 
-export const WEB_APP_ORIGIN = 'https://app.openpencil.dev'
 /** The privacy page: every request the app makes, and every usage event and field. */
-export const PRIVACY_URL = 'https://openpencil.dev/overview/privacy'
-/**
- * The hosted OpenPencil Cloud server, offered first when connecting. An official deployment's own
- * editor build names that deployment, such as staging.
- */
-export const OFFICIAL_CLOUD_URL =
-  (typeof __OPENPENCIL_OFFICIAL_CLOUD_URL__ === 'string' && __OPENPENCIL_OFFICIAL_CLOUD_URL__) ||
-  'https://cloud.openpencil.dev'
-/** Whether this is the editor a Cloud server serves on its own address (`bun run build:cloud`). */
-export const IS_CLOUD_SITE =
-  typeof __OPENPENCIL_CLOUD_SITE__ === 'boolean' && __OPENPENCIL_CLOUD_SITE__
+export const PRIVACY_URL =
+  'https://github.com/dalfiannur/open-canvas/blob/master/packages/docs/overview/privacy.md'
 /** Where the desktop app's installers are published. */
 export const DESKTOP_DOWNLOAD_URL = 'https://github.com/dalfiannur/open-canvas/releases'
 export const NODE_DOWNLOAD_URL = 'https://nodejs.org/en/download'
@@ -98,30 +86,23 @@ export const NODE_DOWNLOAD_URL = 'https://nodejs.org/en/download'
  * Published guides. Settings links each integration section to its guide with one "Learn more"
  * at the end of the section description; alerts link only to the fix, never to docs.
  */
-const DOCS_ORIGIN = 'https://openpencil.dev'
-export const MCP_SERVER_DOCS_URL = `${DOCS_ORIGIN}/programmable/mcp-server`
-/** The guide to OpenPencil Cloud, linked from the Cloud server's own pages. */
-export const CLOUD_DOCS_URL = `${DOCS_ORIGIN}/cloud/`
+const DOCS_ROOT = 'https://github.com/dalfiannur/open-canvas/blob/master/packages/docs'
+export const MCP_SERVER_DOCS_URL = `${DOCS_ROOT}/developers/mcp-server.md`
 export const WEBMCP_DOCS_URL = `${MCP_SERVER_DOCS_URL}#webmcp`
-export const MCP_CONNECTIONS_DOCS_URL = `${DOCS_ORIGIN}/programmable/ai-chat#external-mcp-connections`
+export const MCP_CONNECTIONS_DOCS_URL = `${DOCS_ROOT}/user-guide/ai-chat.md#external-mcp-connections`
 /** The Help menu's links: the guides, the shortcut reference, the community, and the source. */
-export const DOCS_URL = `${DOCS_ORIGIN}/getting-started`
-export const KEYBOARD_SHORTCUTS_URL = `${DOCS_ORIGIN}/reference/keyboard-shortcuts`
+export const DOCS_URL = `${DOCS_ROOT}/getting-started.md`
+export const KEYBOARD_SHORTCUTS_URL = `${DOCS_ROOT}/reference/keyboard-shortcuts.md`
 /** Where SF Symbols are offered and how to get them, for hosts that cannot draw them. */
-export const SF_SYMBOLS_DOCS_URL = `${DOCS_ORIGIN}/user-guide/icons#sf-symbols`
+export const SF_SYMBOLS_DOCS_URL = `${DOCS_ROOT}/user-guide/icons.md#sf-symbols`
 export const COMMUNITY_URL = 'https://discord.gg/4wXc9fuZfm'
 export const REPOSITORY_URL = 'https://github.com/dalfiannur/open-canvas'
-export const CODING_AGENTS_GUIDE_URL = `${DOCS_ORIGIN}/programmable/coding-agents`
+export const CODING_AGENTS_GUIDE_URL = `${DOCS_ROOT}/user-guide/coding-agents.md`
 export const PI_GUIDE_URL = `${CODING_AGENTS_GUIDE_URL}#pi`
 
 /** The published release page, with its full notes, for a desktop version. */
 export function releaseNotesURL(version: string): string {
   return `https://github.com/dalfiannur/open-canvas/releases/tag/v${version}`
-}
-
-export function getShareURL(roomId: string): string {
-  const base = IS_TAURI || !IS_BROWSER ? WEB_APP_ORIGIN : window.location.origin
-  return `${base}/rooms/${roomId}`
 }
 
 export const PEER_COLORS: Color[] = [
@@ -141,7 +122,7 @@ export {
   ZOOM_DIVISOR,
   ZOOM_SCALE_MIN,
   ZOOM_SCALE_MAX
-} from '@open-pencil/core/constants'
+} from '@opencanvas/core/constants'
 
 export const ASSET_GRID_THUMBNAIL_SIZE = 96
 export const ASSET_LIST_THUMBNAIL_SIZE = 40

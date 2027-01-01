@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { createAPI, createStackHost } from '#core-tests/helpers/figma-api'
 
-import type { FigmaNodeProxy } from '@open-pencil/core/figma-api'
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import { OpenPencilAPI } from '@open-pencil/core/openpencil-api'
-import { expectFills } from '@open-pencil/test-support/assert'
+import type { FigmaNodeProxy } from '@opencanvas/core/figma-api'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import { OpenCanvasAPI } from '@opencanvas/core/opencanvas-api'
+import { expectFills } from '@opencanvas/test-support/assert'
 
 import { graphOf } from '#core/figma-api/graph'
 
@@ -40,7 +40,7 @@ describe('createComponentFromNode', () => {
     frame.name = 'Card'
     frame.resize(200, 50)
     frame.cornerRadius = 8
-    new OpenPencilAPI(api).bindVariable(frame, 'cornerRadius', variable)
+    new OpenCanvasAPI(api).bindVariable(frame, 'cornerRadius', variable)
     graphOf(api).updateNode(frame.id, {
       variableModes: { [collection.id]: collection.defaultModeId }
     })

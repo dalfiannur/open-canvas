@@ -1,5 +1,5 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { applyComponentPropertyValue } from '@open-pencil/scene-graph/components'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { applyComponentPropertyValue } from '@opencanvas/scene-graph/components'
 
 type RGB = { r: number; g: number; b: number }
 

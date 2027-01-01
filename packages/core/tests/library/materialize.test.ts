@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createLibraryRevision, materializeLibraryAsset } from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { createLibraryRevision, materializeLibraryAsset } from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 function sourceLibrary() {
   const graph = new SceneGraph()

@@ -11,7 +11,7 @@ test.afterEach(() => board.close())
 test('a board titles its sections in their outline colours, as FigJam does', async () => {
   await board.open()
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const sections = [
       { name: 'Red', color: 'red', x: 32 },

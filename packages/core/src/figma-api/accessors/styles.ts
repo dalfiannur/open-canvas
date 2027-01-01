@@ -1,8 +1,8 @@
 import { upperFirst } from 'es-toolkit/string'
 import * as v from 'valibot'
 
-import type { SceneNode, SharedStyleKind } from '@open-pencil/scene-graph'
-import { sharedStyleRefKey } from '@open-pencil/scene-graph/shared-styles'
+import type { SceneNode, SharedStyleKind } from '@opencanvas/scene-graph'
+import { sharedStyleRefKey } from '@opencanvas/scene-graph/shared-styles'
 
 import {
   raw,

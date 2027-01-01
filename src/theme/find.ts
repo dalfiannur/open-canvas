@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /** The Find panel, in the Lint panel's toolbar and row sizes. */
 export const findPanelTheme = {

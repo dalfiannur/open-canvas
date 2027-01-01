@@ -1,26 +1,26 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { Effect, Fill, GlassEffectParams, SceneNode } from '@open-pencil/scene-graph'
-import { colorToHexRaw } from '@open-pencil/scene-graph/color'
-import { UNSET_GLASS } from '@open-pencil/scene-graph/constants'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { EffectBindingProperty } from '@open-pencil/scene-graph/variables'
+import type { Effect, Fill, GlassEffectParams, SceneNode } from '@opencanvas/scene-graph'
+import { colorToHexRaw } from '@opencanvas/scene-graph/color'
+import { UNSET_GLASS } from '@opencanvas/scene-graph/constants'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import type { EffectBindingProperty } from '@opencanvas/scene-graph/variables'
 import {
   useColorBindingProvider,
   type BindingTarget
-} from '@open-pencil/vue/controls/binding-provider'
+} from '@opencanvas/vue/controls/binding-provider'
 import {
   type BlurKind,
   type EffectChange,
   useEffectsControls
-} from '@open-pencil/vue/controls/effects'
-import { DEFAULT_SHADER_FILTER_PRESET } from '@open-pencil/vue/controls/shader'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/controls/effects'
+import { DEFAULT_SHADER_FILTER_PRESET } from '@opencanvas/vue/controls/shader'
+import { useMessages } from '@opencanvas/vue/i18n'
 import {
   BindableValueRoot,
   type BindableValueActions
-} from '@open-pencil/vue/primitives/BindableValue'
+} from '@opencanvas/vue/primitives/BindableValue'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'

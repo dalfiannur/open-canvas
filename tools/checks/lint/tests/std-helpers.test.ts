@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from './helpers/lint.ts'
 
-const rule = '@open-pencil/data/no-hand-rolled-std-helpers'
+const rule = '@opencanvas/data/no-hand-rolled-std-helpers'
 const rules = { [rule]: 'error' }
 const path = 'src/app/example.ts'
 
-describe('@open-pencil/data/no-hand-rolled-std-helpers', () => {
+describe('@opencanvas/data/no-hand-rolled-std-helpers', () => {
   test.each([
     'export const text = (error: unknown) => (error instanceof Error ? error.message : String(error))',
     'export const text = (e: { cause: unknown }) => (e.cause instanceof Error ? e.cause.message : String(e.cause))',
@@ -20,7 +20,7 @@ describe('@open-pencil/data/no-hand-rolled-std-helpers', () => {
   })
 
   test.each([
-    "import { errorMessage } from '@open-pencil/std/errors'\nexport const text = (error: unknown) => errorMessage(error)",
+    "import { errorMessage } from '@opencanvas/std/errors'\nexport const text = (error: unknown) => errorMessage(error)",
     'export const text = (error: unknown) => (error instanceof Error ? error.message : JSON.stringify(error))',
     'export const text = (a: unknown, b: unknown) => (a instanceof Error ? b : String(a))',
     "export const timedOut = (error: Error) => error.name === 'TimeoutError'",

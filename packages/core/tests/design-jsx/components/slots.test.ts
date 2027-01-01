@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createComponentPropertyId } from '@open-pencil/scene-graph/components'
-import { createSlotProperty, instanceSlotFrames } from '@open-pencil/scene-graph/slots'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createComponentPropertyId } from '@opencanvas/scene-graph/components'
+import { createSlotProperty, instanceSlotFrames } from '@opencanvas/scene-graph/slots'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 const CARD = `<Component name="Card" w={240} flex="col" gap={8} p={16}>
   <Text name="Title">Title</Text>

@@ -1,8 +1,8 @@
 import type { HotkeyPlatform } from '@tanstack/hotkeys'
 import { mapValues } from 'es-toolkit/object'
 
-import { TOOL_SHORTCUTS, type Tool } from '@open-pencil/core'
-import { formatShortcut, isShortcut } from '@open-pencil/vue/editor/commands'
+import { TOOL_SHORTCUTS, type Tool } from '@opencanvas/core'
+import { formatShortcut, isShortcut } from '@opencanvas/vue/editor/commands'
 
 /** Every tool, each without a key until the profile's key map gives it one. */
 const UNKEYED: Readonly<Record<Tool, string>> = {

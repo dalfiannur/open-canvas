@@ -12,7 +12,7 @@ import {
   type InboxReport,
   type ReportDetail,
   type ReportStatus
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 import { useDateFormat } from '@/app/i18n/date'
 import { formatTime } from '@/app/metrics/format'

@@ -1,9 +1,9 @@
 import 'fake-indexeddb/auto'
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import { RULER_SIZE } from '@open-pencil/core/constants'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { RULER_SIZE } from '@opencanvas/core/constants'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { useComments } from '@/app/comments/use'
 import { appPreferences } from '@/app/settings/preferences/store'

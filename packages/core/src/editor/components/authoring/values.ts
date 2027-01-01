@@ -1,6 +1,6 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { resolveComponentPropertyValue } from '@open-pencil/scene-graph/components'
-import { canCreateInstance } from '@open-pencil/scene-graph/instances'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { resolveComponentPropertyValue } from '@opencanvas/scene-graph/components'
+import { canCreateInstance } from '@opencanvas/scene-graph/instances'
 
 import { recordEdit } from '#core/editor/history/edit'
 import { pathTextEditChanges } from '#core/editor/text/path-edit'

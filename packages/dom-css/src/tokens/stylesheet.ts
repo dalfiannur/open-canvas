@@ -8,9 +8,9 @@ import type {
   VariableCollectionMode,
   VariableLiteral,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { isEasing, variableValueReferences } from '@open-pencil/scene-graph/variables'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph'
+import { isEasing, variableValueReferences } from '@opencanvas/scene-graph/variables'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { cssColor } from '../export/css'
 import { formulaToCSS } from './formula'

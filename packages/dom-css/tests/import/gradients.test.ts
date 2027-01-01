@@ -5,7 +5,7 @@ import { gradientFillFromCSS } from '#dom-css/import/gradients'
 import { designDocumentToLayers, placeBackgroundPictures } from '#dom-css/import/scene-graph'
 import type { DesignElement } from '#dom-css/types'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
 
 /** A CSS gradient read over a box and written back as CSS over the same box. */
 function reread(css: string, width: number, height: number): string | null {

@@ -1,8 +1,8 @@
-import { createEditor } from '@open-pencil/core'
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { fontManager } from '@open-pencil/core/text'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { createEditor } from '@opencanvas/core'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { fontManager } from '@opencanvas/core/text'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 const cleanups: (() => void)[] = []
 

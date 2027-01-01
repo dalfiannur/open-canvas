@@ -1,5 +1,5 @@
-import { createDeferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { createDeferred } from '@opencanvas/std/async'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import type { LibraryObjectStore, StorageAdapter } from '@/app/integrations/storage'
 import type { DocumentBucket } from '@/app/libraries/places/bucket'

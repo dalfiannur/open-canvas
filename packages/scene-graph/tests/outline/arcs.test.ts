@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { SOLID_FILL } from '@open-pencil/test-support/scene'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { SOLID_FILL } from '@opencanvas/test-support/scene'
 
 // Figma desktop (2026-11-14): an ellipse swept 0.0005 rad short of a whole turn draws whole, so
 // the sliver it leaves out is hit like the rest of it.

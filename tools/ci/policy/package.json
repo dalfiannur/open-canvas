@@ -1,5 +1,5 @@
 {
-  "name": "@open-pencil/ci-policy-tools",
+  "name": "@opencanvas/ci-policy-tools",
   "private": true,
   "type": "module",
   "imports": {
@@ -11,6 +11,6 @@
   "dependencies": {
     "@commitlint/format": "^21.2.3",
     "@commitlint/types": "^21.3.0",
-    "@open-pencil/package-artifacts-tools": "workspace:*"
+    "@opencanvas/package-artifacts-tools": "workspace:*"
   }
 }

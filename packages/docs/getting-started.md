@@ -1,25 +1,20 @@
 ---
 pageClass: guide
 title: Getting Started
-description: Open OpenPencil in your browser or on your computer, find your way around, and make a first design.
+description: Install Open Canvas, find your way around, and make a first design.
 ---
 
 # Getting Started
 
-OpenPencil is a design editor for screens, from one button to a whole app. It opens and saves Figma files, and runs in your browser or as a desktop app.
+Open Canvas is a design editor for screens, from one button to a whole app. It opens and saves Figma files, and runs as a desktop app.
 
-## Open OpenPencil
+## Start Open Canvas
 
-- **In your browser:** go to [cloud.openpencil.dev](https://cloud.openpencil.dev). There is nothing to install.
-- **On your computer:** get the app for macOS, Windows, or Linux from the [download page](/download). On a Mac, you can also install it with Homebrew: `brew install --cask openpencil`.
-
-::: tip Moved from app.openpencil.dev
-The web app moved to cloud.openpencil.dev. Files you kept in your browser at [app.openpencil.dev](https://app.openpencil.dev) stay there until that address starts redirecting: open it to save them to Cloud or download them.
-:::
+Get the app for macOS, Windows, or Linux from the [download page](/download).
 
 ## System Requirements
 
-In a browser, OpenPencil needs Chrome or Edge 111, Firefox 128, or Safari 16.4 or later. Browsers built on Chrome, such as Brave and Opera, work from the same versions.
+In a browser, Open Canvas needs Chrome or Edge 111, Firefox 128, or Safari 16.4 or later. Browsers built on Chrome, such as Brave and Opera, work from the same versions.
 
 The desktop app needs:
 
@@ -27,7 +22,7 @@ The desktop app needs:
 - **Windows** 10 or later, with the Microsoft Edge WebView2 runtime, which Windows keeps up to date.
 - **Linux** with WebKitGTK 2.40 or later (`webkit2gtk-4.1`).
 
-If your browser or system is too old, OpenPencil says what to update. If you see that on a system that meets these requirements, click **Report a problem** in the message.
+If your browser or system is too old, Open Canvas says what to update. If you see that on a system that meets these requirements, click **Report a problem** in the message.
 
 ## Find Your Way Around
 
@@ -67,4 +62,4 @@ On a small screen, the panels move into a drawer at the bottom. Its buttons open
 - [Layers & Pages](./user-guide/layers-and-pages): organize what's in your file.
 - [Auto Layout](./user-guide/auto-layout): build frames that resize with their content.
 
-Want to build OpenPencil yourself? See [Contributing](/development/contributing#build-from-source).
+Want to build Open Canvas yourself? See [Contributing](/development/contributing#build-from-source).

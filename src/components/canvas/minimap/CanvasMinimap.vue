@@ -3,12 +3,12 @@ import { useDebounceFn, useDevicePixelRatio, useElementSize } from '@vueuse/core
 import { ContextMenuContent, ContextMenuItem, ContextMenuPortal } from 'reka-ui'
 import { computed, onBeforeUnmount, ref, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
 
-import { resolveEditorProfile, type EditorState } from '@open-pencil/core'
-import { colorToProfileCSS, readableForeground } from '@open-pencil/scene-graph/color'
-import { BLACK } from '@open-pencil/scene-graph/constants'
-import { getAxisAlignedWorldBounds } from '@open-pencil/scene-graph/coordinate'
-import { unionVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { resolveEditorProfile, type EditorState } from '@opencanvas/core'
+import { colorToProfileCSS, readableForeground } from '@opencanvas/scene-graph/color'
+import { BLACK } from '@opencanvas/scene-graph/constants'
+import { getAxisAlignedWorldBounds } from '@opencanvas/scene-graph/coordinate'
+import { unionVisualBounds, type VisualBounds } from '@opencanvas/scene-graph/geometry'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import {

@@ -123,7 +123,6 @@ export const settingsMessageDefaults = {
   keepEditing: 'Keep editing',
   discard: 'Discard',
   storage: 'Storage',
-  cloud: 'Cloud',
   mobilePanelNavigation: 'Mobile panel navigation',
   notifications: 'Notifications',
   cache: 'Cache',

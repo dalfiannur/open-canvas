@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { EnabledLibraryBinding } from '@open-pencil/scene-graph'
+import type { EnabledLibraryBinding } from '@opencanvas/scene-graph'
 import {
-  OPEN_PENCIL_PLUGIN_DATA,
+  OPEN_CANVAS_PLUGIN_DATA,
   readPluginData,
   withPluginData
-} from '@open-pencil/scene-graph/plugin-data'
+} from '@opencanvas/scene-graph/plugin-data'
 
-const { enabledLibraries } = OPEN_PENCIL_PLUGIN_DATA
+const { enabledLibraries } = OPEN_CANVAS_PLUGIN_DATA
 
 const ASSET = {
   key: 'button',

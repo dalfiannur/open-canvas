@@ -13,7 +13,7 @@ function namesKind(node: ESTree.Node): boolean {
 }
 
 /**
- * Require `providerKind` from `@open-pencil/core/constants` over reading a provider ID's kind by
+ * Require `providerKind` from `@opencanvas/core/constants` over reading a provider ID's kind by
  * hand: a `startsWith('acp:')` or `startsWith('harness:')`, or an equality with Pi's ID. Using a
  * provider ID as a value, such as a map key or a default, is not caught.
  */
@@ -22,11 +22,11 @@ export const noProviderIdChecks = defineRule({
     type: 'suggestion',
     docs: {
       description:
-        "Disallow reading a provider ID's kind from its prefix; use providerKind from @open-pencil/core/constants."
+        "Disallow reading a provider ID's kind from its prefix; use providerKind from @opencanvas/core/constants."
     },
     messages: {
       byHand:
-        "Use providerKind(providerID) === 'acp' | 'harness' | 'api' (@open-pencil/core/constants) instead of reading the ID."
+        "Use providerKind(providerID) === 'acp' | 'harness' | 'api' (@opencanvas/core/constants) instead of reading the ID."
     }
   },
   createOnce(context) {

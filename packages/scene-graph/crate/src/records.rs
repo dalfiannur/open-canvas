@@ -2,8 +2,8 @@
 //! them: ids, a variable value's data type, the effects the scene graph models, and the modes a
 //! record sets.
 
-use open_pencil_fig::index::guid_string;
-use open_pencil_fig::model::{
+use opencanvas_fig::index::guid_string;
+use opencanvas_fig::model::{
     EffectType, GUID, NodeChange, VariableData, VariableDataType, VariableResolvedDataType,
 };
 use serde::Serialize;
@@ -15,7 +15,7 @@ pub fn id_of(guid: &GUID) -> Id {
     guid_string(guid.packed())
 }
 
-/// The plugin id Open Canvas keeps its own state under (`OPEN_PENCIL_PLUGIN_ID`).
+/// The plugin id Open Canvas keeps its own state under (`OPEN_CANVAS_PLUGIN_ID`).
 const PLUGIN_ID: &str = "open-pencil";
 
 /// The value Open Canvas kept under `key` in the record's plugin data. Only the first entry for

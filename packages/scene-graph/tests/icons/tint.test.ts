@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Fill, type Stroke } from '@open-pencil/scene-graph'
-import { iconTintColor, retintIconPath, withIconTint } from '@open-pencil/scene-graph/icons'
-import type { IconTintPaint } from '@open-pencil/scene-graph/icons'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { SceneGraph, type Fill, type Stroke } from '@opencanvas/scene-graph'
+import { iconTintColor, retintIconPath, withIconTint } from '@opencanvas/scene-graph/icons'
+import type { IconTintPaint } from '@opencanvas/scene-graph/icons'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 const RED: Color = { r: 1, g: 0, b: 0, a: 0.4 }
 

@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { EVERY_DETAIL } from '#core/canvas/images/sampling'
 import { SamplingSlots } from '#core/canvas/renderer/sampling-slots'

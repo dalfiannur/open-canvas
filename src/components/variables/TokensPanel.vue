@@ -3,23 +3,23 @@ import { useElementSize } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 
-import type { VariableTokenFields } from '@open-pencil/core'
-import type { TokenStylesheetFormat } from '@open-pencil/dom-css/export'
+import type { VariableTokenFields } from '@opencanvas/core'
+import type { TokenStylesheetFormat } from '@opencanvas/dom-css/export'
 import {
   isLibraryCollection,
   type VariableCollection,
   type VariableType,
   type VariableValue
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   formatVariableFormula,
   parseVariableFormula,
   variableFormulaReference
-} from '@open-pencil/scene-graph/variables'
-import { collectionLabels } from '@open-pencil/vue/controls/variable-modes'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
-import { useVariables } from '@open-pencil/vue/variables'
+} from '@opencanvas/scene-graph/variables'
+import { collectionLabels } from '@opencanvas/vue/controls/variable-modes'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
+import { useVariables } from '@opencanvas/vue/variables'
 
 import {
   aliasCandidates,

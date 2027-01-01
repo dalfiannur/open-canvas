@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use open_pencil_fig::{Document as FigDocument, index::RecordId, kiwi::Malformed};
+use opencanvas_fig::{Document as FigDocument, index::RecordId, kiwi::Malformed};
 
 use super::{
     Dropped, Patch, SaveError,

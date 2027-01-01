@@ -5,18 +5,18 @@ import type {
   NodeType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   readBehaviour,
   renameBehaviourProperties,
   withBehaviour
-} from '@open-pencil/scene-graph/behaviours'
-import { remapCopiedReferences } from '@open-pencil/scene-graph/transfer'
+} from '@opencanvas/scene-graph/behaviours'
+import { remapCopiedReferences } from '@opencanvas/scene-graph/transfer'
 import {
   effectBindingField,
   effectBindingTarget,
   withEffectBindingsShifted
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { writtenEffectIndices } from '../export/paints'
 

@@ -1,8 +1,8 @@
 import { invoke } from '@tauri-apps/api/core'
 import { Update } from '@tauri-apps/plugin-updater'
 
-import { toError } from '@open-pencil/std/errors'
-import { DEADLINE_MS, isDeadline, withDeadline } from '@open-pencil/std/timing'
+import { toError } from '@opencanvas/std/errors'
+import { DEADLINE_MS, isDeadline, withDeadline } from '@opencanvas/std/timing'
 
 import type { UpdateChannel } from './channel'
 

@@ -1,5 +1,5 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { copyEffects, copyStrokes } from '@open-pencil/scene-graph/copy'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { copyEffects, copyStrokes } from '@opencanvas/scene-graph/copy'
 
 import { recordEdit } from '#core/editor/history/edit'
 import type { EditorContext } from '#core/editor/types'

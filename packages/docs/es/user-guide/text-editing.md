@@ -61,7 +61,7 @@ Los botones de **Redimensionado** en la sección de diseño eligen cómo sigue e
 
 Haz clic en el nombre de la fuente en Tipografía y escribe para buscar. Cada fuente de la lista se muestra en su propio tipo de letra, junto con su procedencia.
 
-Las fuentes que puedes elegir dependen de dónde ejecutes OpenPencil:
+Las fuentes que puedes elegir dependen de dónde ejecutes Open Canvas:
 
 - **App de escritorio**: las fuentes de tu ordenador, y las fuentes de Google Fonts, Fontsource, Bunny Fonts y Fontshare. Las fuentes descargadas se guardan para la próxima vez.
 - **Navegador**: Fontsource, Bunny Fonts y Fontshare. Chrome y Edge también muestran las fuentes de tu ordenador una vez que das permiso.
@@ -76,7 +76,7 @@ Una fuente variable, como Inter, se puede dibujar con cualquier peso, ancho u ot
 
 ## Cuando falta una fuente
 
-Cuando un archivo usa una fuente que OpenPencil no puede cargar, aparece un aviso encima del lienzo. Ábrelo para ver qué fuentes faltan y qué se muestra en su lugar.
+Cuando un archivo usa una fuente que Open Canvas no puede cargar, aparece un aviso encima del lienzo. Ábrelo para ver qué fuentes faltan y qué se muestra en su lugar.
 
 - **Seleccionar capas** selecciona el texto que las usa.
 - **Reintentar fuentes** lo vuelve a intentar, por ejemplo después de permitir el acceso a las fuentes de tu ordenador o de activar otra fuente de origen.

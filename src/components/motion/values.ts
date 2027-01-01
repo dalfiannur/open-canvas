@@ -1,5 +1,5 @@
-import { panelNumber } from '@open-pencil/core/geometry'
-import type { KeyableField } from '@open-pencil/scene-graph/motion'
+import { panelNumber } from '@opencanvas/core/geometry'
+import type { KeyableField } from '@opencanvas/scene-graph/motion'
 
 /** Fields Motion shows as percentages of their own value. */
 const PERCENT_FIELDS: ReadonlySet<KeyableField> = new Set(['opacity', 'scaleX', 'scaleY'])

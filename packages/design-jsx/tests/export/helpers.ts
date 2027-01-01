@@ -1,4 +1,4 @@
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 /** A graph with an extra page named Page 1, as the export tests draw on. */
 export function makeGraph() {

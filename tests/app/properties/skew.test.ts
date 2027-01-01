@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'bun:test'
 
-import { DEFAULT_SHAPE_FILL } from '@open-pencil/core/constants'
+import { DEFAULT_SHAPE_FILL } from '@opencanvas/core/constants'
 
 import DesignPanel from '@/components/DesignPanel.vue'
 

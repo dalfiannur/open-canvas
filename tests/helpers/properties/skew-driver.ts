@@ -8,7 +8,7 @@ export function skewDriver(page: () => Page) {
     /** The selected layer's rotation and skew, in degrees. */
     turn() {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         const [id] = store?.state.selectedIds ?? []
         const node = id ? store?.graph.getNode(id) : undefined
         return node && [node.rotation, node.skew]

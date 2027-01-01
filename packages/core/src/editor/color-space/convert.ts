@@ -8,23 +8,23 @@ import type {
   Variable,
   VariableFormulaNode,
   VariableValue
-} from '@open-pencil/scene-graph'
-import { convertColor } from '@open-pencil/scene-graph/color'
+} from '@opencanvas/scene-graph'
+import { convertColor } from '@opencanvas/scene-graph/color'
 import {
   cloneVectorNetwork,
   mapEffectColors,
   copyFill,
   copyLayoutGrids,
   copyStyleRuns
-} from '@open-pencil/scene-graph/copy'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/copy'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 import {
   foldFormula,
   hasBoundPaints,
   layersUsingVariables,
   recordWrittenBoundPaints,
   variableValueReferences
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { getPageBackgrounds, pageSourceWithBackgrounds } from '#core/figma-api/page-backgrounds'
 import { reconcileVariableLayouts } from '#core/layout/variables'

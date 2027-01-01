@@ -3,16 +3,17 @@ import { afterEach, expect, test, vi } from 'bun:test'
 import 'fake-indexeddb/auto'
 import { isEqual } from 'es-toolkit'
 
-import { MemoryLibraryCatalog, type LibraryCatalog } from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { MemoryLibraryCatalog, type LibraryCatalog } from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   setActiveEditorStore,
   useActiveEditorStoreRef,
   useEditorStore
 } from '@/app/editor/active-store'
+import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
 import { DocumentLibraryCatalog, documentCatalog } from '@/app/libraries/catalog/document'
 import { pickedFileLocation, usesLibraryFiles } from '@/app/libraries/places/files'
@@ -27,8 +28,8 @@ afterEach(async () => {
   await closeLibraryCaches()
 })
 
-/** A workspace's catalog holding one library with one component. */
-async function workspace(libraryId: string) {
+/** A bucket's catalog holding one library with one component. */
+async function bucket(libraryId: string) {
   const catalog = new MemoryLibraryCatalog()
   const graph = new SceneGraph()
   graph.createNode('COMPONENT', graph.getPages()[0].id, {
@@ -39,31 +40,52 @@ async function workspace(libraryId: string) {
   return { catalog, revision }
 }
 
-/** Where a document of the Cloud workspace `workspaceId` finds its libraries. */
-function workspaceLocation(workspaceId: string) {
-  return { kind: 'cloud', origin: 'https://cloud.example.com', workspaceId } as const
+/** Where a document of the bucket `name` finds its libraries. */
+function bucketLocation(name: string) {
+  return {
+    kind: 'bucket',
+    endpoint: 'https://s3.example.com',
+    bucket: name,
+    documentId: 'library'
+  } as const
+}
+
+/** Has each document find its libraries in the bucket `bucketOf` names, held by its catalog. */
+function keepInBuckets(
+  service: LibraryService,
+  bucketOf: (editor: EditorStore) => { name: string; catalog: LibraryCatalog }
+) {
+  vi.spyOn(service.places, 'discover').mockImplementation(async (editor) => {
+    const { name, catalog } = bucketOf(editor)
+    const summaries = await catalog.listLibraries()
+    return summaries.map((summary) => ({ summary, location: bucketLocation(name) }))
+  })
+  vi.spyOn(service.places, 'catalogFor').mockImplementation((editor, location) => {
+    const { name, catalog } = bucketOf(editor)
+    return isEqual(location, bucketLocation(name)) ? catalog : null
+  })
 }
 
 /**
- * Two documents read through one service, each in a Cloud workspace of its own, whose libraries
+ * Two documents read through one service, each in a bucket of its own, whose libraries
  * `firstCatalog` and `secondCatalog` hold.
  */
-function twoWorkspaces(firstCatalog: LibraryCatalog, secondCatalog: LibraryCatalog) {
+function twoBuckets(firstCatalog: LibraryCatalog, secondCatalog: LibraryCatalog) {
   const service = new LibraryService(undefined, isolatedLibraryCache())
   const firstDocument = createEditorStore()
   const secondDocument = createEditorStore()
-  service.places.useWorkspaces((editor) =>
+  keepInBuckets(service, (editor) =>
     editor === firstDocument
-      ? { catalog: firstCatalog, location: workspaceLocation('first') }
-      : { catalog: secondCatalog, location: workspaceLocation('second') }
+      ? { name: 'first', catalog: firstCatalog }
+      : { name: 'second', catalog: secondCatalog }
   )
   return { service, firstDocument, secondDocument }
 }
 
-test('a document’s tools read its own workspace’s libraries while the panels follow another', async () => {
-  const first = await workspace('first-library')
-  const second = await workspace('second-library')
-  const { service, firstDocument, secondDocument } = twoWorkspaces(first.catalog, second.catalog)
+test('a document’s tools read its own bucket’s libraries while the panels follow another', async () => {
+  const first = await bucket('first-library')
+  const second = await bucket('second-library')
+  const { service, firstDocument, secondDocument } = twoBuckets(first.catalog, second.catalog)
   // The libraries panel follows the second document, as when that tab came to the front.
   await service.refresh(secondDocument)
 
@@ -83,7 +105,7 @@ test('a document’s tools read its own workspace’s libraries while the panels
   expect(secondDocument.graph.getNode(inserted.id)).toBeUndefined()
   // Inserting from a library it did not use yet keeps where the document found it.
   expect(firstDocument.graph.enabledLibraries.get('first-library')?.location).toEqual(
-    workspaceLocation('first')
+    bucketLocation('first')
   )
 
   firstDocument.dispose()
@@ -115,8 +137,8 @@ async function publishTwice(catalog: MemoryLibraryCatalog, libraryId: string) {
 test('an update reads from the document it updates while another document is read', async () => {
   const firstCatalog = new MemoryLibraryCatalog()
   const later = [await publishTwice(firstCatalog, 'a'), await publishTwice(firstCatalog, 'b')]
-  const workspaces = twoWorkspaces(firstCatalog, new MemoryLibraryCatalog())
-  const { service, firstDocument: updated, secondDocument: other } = workspaces
+  const buckets = twoBuckets(firstCatalog, new MemoryLibraryCatalog())
+  const { service, firstDocument: updated, secondDocument: other } = buckets
   await service.refresh(updated)
   const instances = []
   for (const libraryId of ['a', 'b']) {
@@ -224,9 +246,9 @@ test('a document’s catalog stays its own though first asked for through the ac
 })
 
 test('a listing that ends after the panels moved to another document leaves what they show', async () => {
-  const first = await workspace('first-library')
-  const second = await workspace('second-library')
-  const { service, firstDocument, secondDocument } = twoWorkspaces(first.catalog, second.catalog)
+  const first = await bucket('first-library')
+  const second = await bucket('second-library')
+  const { service, firstDocument, secondDocument } = twoBuckets(first.catalog, second.catalog)
   await service.refresh(firstDocument)
   const answer = createDeferred<undefined>()
   const list = first.catalog.listLibraries.bind(first.catalog)
@@ -247,14 +269,11 @@ test('a listing that ends after the panels moved to another document leaves what
 })
 
 test('turning a library on stays with its document though another tab comes to the front', async () => {
-  const first = await workspace('first-library')
+  const first = await bucket('first-library')
   const service = new LibraryService(undefined, isolatedLibraryCache())
   const firstDocument = createEditorStore()
   const secondDocument = createEditorStore()
-  service.places.useWorkspaces(() => ({
-    catalog: first.catalog,
-    location: workspaceLocation('first')
-  }))
+  keepInBuckets(service, () => ({ name: 'first', catalog: first.catalog }))
   const active = useActiveEditorStoreRef()
   const before = active.value
   try {
@@ -275,12 +294,12 @@ test('turning a library on stays with its document though another tab comes to t
 })
 
 test('a library turned on in a document gone to the back leaves the panels on the one shown', async () => {
-  const first = await workspace('first-library')
-  const second = await workspace('second-library')
-  const { service, firstDocument, secondDocument } = twoWorkspaces(first.catalog, second.catalog)
+  const first = await bucket('first-library')
+  const second = await bucket('second-library')
+  const { service, firstDocument, secondDocument } = twoBuckets(first.catalog, second.catalog)
   // Add library file finishes in the first document after the second came to the front.
   await service.refresh(secondDocument)
-  await service.enableRevision(firstDocument, first.revision, () => workspaceLocation('first'))
+  await service.enableRevision(firstDocument, first.revision, () => bucketLocation('first'))
 
   expect(firstDocument.graph.enabledLibraries.get('first-library')?.enabled).toBe(true)
   expect(service.summaries.value.map((library) => library.libraryId)).toEqual(['second-library'])
@@ -302,10 +321,7 @@ test('turns no library file on in a document saved to a bucket meanwhile', async
   try {
     expect(usesLibraryFiles(editor)).toBe(true)
     // Add library file was started on this computer, and the document went to a bucket since.
-    editor.setStorageDocumentSource(
-      { providerId: 's3', containerId: 'team', documentId: 'doc' },
-      'Doc'
-    )
+    editor.setStorageDocumentSource({ providerId: 's3', documentId: 'doc' }, 'Doc')
 
     await service.enableRevision(editor, revision, () => ({ kind: 'file', path: 'kit.fig' }))
 
@@ -351,9 +367,9 @@ test('names a picked library file from where the document is once the library is
 })
 
 test('reads a version where the document asking finds it, whichever a tool bound since', async () => {
-  const first = await workspace('first-library')
-  const second = await workspace('second-library')
-  const { service, firstDocument, secondDocument } = twoWorkspaces(first.catalog, second.catalog)
+  const first = await bucket('first-library')
+  const second = await bucket('second-library')
+  const { service, firstDocument, secondDocument } = twoBuckets(first.catalog, second.catalog)
   await service.refresh(firstDocument)
   // A tool working on the second document binds it, and leaves it bound.
   service.bindEditor(secondDocument)

@@ -1,4 +1,4 @@
-import { panelFieldBase } from '@open-pencil/theme'
+import { panelFieldBase } from '@opencanvas/theme'
 
 /** A paint row: swatch, value, opacity, and variable button in one field. */
 export default {

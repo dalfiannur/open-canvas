@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { setup, tool, withOtherPage } from '#core-tests/helpers/atomic-tool'
 
-import { createEditor, executeAtomicTool, type Editor } from '@open-pencil/core'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import type { ToolDef } from '@open-pencil/core/tools'
+import { createEditor, executeAtomicTool, type Editor } from '@opencanvas/core'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import type { ToolDef } from '@opencanvas/core/tools'
 
 /** A real editor whose layout runner also records the layers it is asked to lay out. */
 function spiedEditor() {

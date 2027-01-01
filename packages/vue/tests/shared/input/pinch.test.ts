@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test'
 
 import { effectScope, ref, shallowReactive } from 'vue'
 
-import { createDefaultEditorState, createEditor, type Editor } from '@open-pencil/core'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { createDefaultEditorState, createEditor, type Editor } from '@opencanvas/core'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { setupGestureZoom } from '#vue/shared/input/gesture'
 import { setupPanZoom } from '#vue/shared/input/pan/zoom'

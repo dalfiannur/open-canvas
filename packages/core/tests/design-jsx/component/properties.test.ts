@@ -1,6 +1,6 @@
 import { expect, expectTypeOf, test } from 'bun:test'
 
-import { renderTree } from '@open-pencil/core/design-jsx'
+import { renderTree } from '@opencanvas/core/design-jsx'
 import {
   Component,
   ComponentSet,
@@ -11,9 +11,9 @@ import {
   property,
   type ComponentProperty,
   type LayerRef
-} from '@open-pencil/design-jsx'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+} from '@opencanvas/design-jsx'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 test('only instances take property values; layers bind fields to property()', () => {
   expectTypeOf<Parameters<typeof Frame>[0]['properties']>().toEqualTypeOf<undefined>()
   expectTypeOf<Parameters<typeof Text>[0]['properties']>().toEqualTypeOf<undefined>()

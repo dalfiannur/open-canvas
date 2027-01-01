@@ -24,13 +24,13 @@ import {
   initCodec,
   type NodeChange,
   type Paint
-} from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import TransformMatrix from '@open-pencil/scene-graph/matrix'
-import { percentLength, pixelLength } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import TransformMatrix from '@opencanvas/scene-graph/matrix'
+import { percentLength, pixelLength } from '@opencanvas/scene-graph/text'
 
-describe('@open-pencil/fig NodeChange policy', () => {
+describe('@opencanvas/fig NodeChange policy', () => {
   test('keeps raw LINE endpoints through reflected parents and exports authored origin pivots', () => {
     const graph = new SceneGraph()
     const parent = graph.createNode('FRAME', graph.getPages()[0].id, {

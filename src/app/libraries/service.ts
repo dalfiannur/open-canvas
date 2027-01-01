@@ -1,6 +1,6 @@
 import { markRaw, shallowRef } from 'vue'
 
-import { fittedLayerRenderer, renderNodesToImage } from '@open-pencil/core/io/formats/raster'
+import { fittedLayerRenderer, renderNodesToImage } from '@opencanvas/core/io/formats/raster'
 import {
   bindLibraryRevision,
   materializeLibraryAsset,
@@ -18,19 +18,15 @@ import {
   type LibraryUpdateImpact,
   type LibraryUpdateSummary,
   type LibraryThumbnailRenderer
-} from '@open-pencil/core/library'
+} from '@opencanvas/core/library'
 import type {
   ComponentCatalog,
   ComponentCatalogInsertInput,
   ComponentCatalogLibraryAsset
-} from '@open-pencil/core/tools'
-import type {
-  LibraryLocation,
-  SceneGraph,
-  SourceLibraryPublication
-} from '@open-pencil/scene-graph'
-import { appendAll } from '@open-pencil/std/arrays'
-import type { LibraryAssetSource } from '@open-pencil/vue/controls/library-assets'
+} from '@opencanvas/core/tools'
+import type { LibraryLocation, SceneGraph } from '@opencanvas/scene-graph'
+import { appendAll } from '@opencanvas/std/arrays'
+import type { LibraryAssetSource } from '@opencanvas/vue/controls/library-assets'
 
 import { getActiveEditorStoreOrNull, ownEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'
@@ -49,8 +45,6 @@ import { readLibraryPriority, writeLibraryPriority } from '@/app/libraries/prefe
 import {
   discoverPublicationChanges,
   publishDocumentLibrary,
-  reconcilePublication,
-  type PublicationTarget,
   type PublishSelectedInput
 } from '@/app/libraries/publish/document'
 import {
@@ -77,7 +71,7 @@ function libraryThumbnailRenderer(editor: EditorStore): LibraryThumbnailRenderer
 }
 
 export class LibraryService implements ComponentCatalog {
-  /** Where documents find libraries; Cloud registers its workspaces and gallery here. */
+  /** Where documents find libraries. */
   readonly places = new LibraryPlaces()
   /** One catalog for every document, as a test supplies; each document has its own otherwise. */
   readonly #fixed: LibraryCatalog | null
@@ -85,8 +79,6 @@ export class LibraryService implements ComponentCatalog {
   /** By graph: the active store may stand in for a tab's, and both are one document. */
   readonly #catalogs = new WeakMap<SceneGraph, DocumentLibraryCatalog>()
   readonly #summaries = shallowRef<LibrarySummary[]>([])
-  /** Which of the listed libraries come from the community gallery. */
-  readonly #communityIds = shallowRef<ReadonlySet<string>>(new Set())
   /** The libraries a document uses that could not be read when it was last listed, and why. */
   readonly #unreachable = shallowRef<{
     editor: EditorStore | null
@@ -111,10 +103,6 @@ export class LibraryService implements ComponentCatalog {
     return this.#summaries
   }
 
-  get communityLibraryIds() {
-    return this.#communityIds
-  }
-
   get unreachableLibraries() {
     return this.#unreachable
   }
@@ -122,11 +110,6 @@ export class LibraryService implements ComponentCatalog {
   #showSummaries(summaries: LibrarySummary[], catalog: LibraryCatalog): void {
     this.#summaries.value = summaries
     if (!(catalog instanceof DocumentLibraryCatalog)) return
-    this.#communityIds.value = new Set(
-      summaries
-        .map((summary) => summary.libraryId)
-        .filter((libraryId) => catalog.locationOf(libraryId)?.kind === 'community')
-    )
     this.#unreachable.value = { editor: catalog.editor, problems: catalog.unreachable }
   }
 
@@ -474,25 +457,15 @@ export class LibraryService implements ComponentCatalog {
     await this.refresh(editor)
   }
 
-  /** Where `editor`'s publication goes besides the document: its workspace, or a test's catalog. */
-  #publicationTarget(editor: EditorStore): PublicationTarget | null {
-    return this.places.workspaceOf(editor)?.catalog ?? this.#fixed
-  }
-
-  /** The library the document is published as (`reconcilePublication`). */
-  reconcilePublication(editor: EditorStore): Promise<SourceLibraryPublication | null> {
-    return reconcilePublication(editor, this.#publicationTarget(editor))
-  }
-
   discoverPublicationChanges(editor: EditorStore) {
-    return discoverPublicationChanges(editor, this.#publicationTarget(editor))
+    return discoverPublicationChanges(editor, this.#fixed)
   }
 
   async publishSelected(
     editor: EditorStore,
     input: Omit<PublishSelectedInput, 'renderThumbnail'>
   ): Promise<ComponentLibraryRevision> {
-    const revision = await publishDocumentLibrary(editor, this.#publicationTarget(editor), {
+    const revision = await publishDocumentLibrary(editor, this.#fixed, {
       ...input,
       renderThumbnail: libraryThumbnailRenderer(editor)
     })
@@ -528,7 +501,7 @@ export class LibraryService implements ComponentCatalog {
       await catalog.keepLatest(revision, found)
     }
     const location = place()
-    // A library file is no place for a document saved to a bucket or a workspace meanwhile.
+    // A library file is no place for a document saved to a bucket meanwhile.
     if (location?.kind === 'file' && !usesLibraryFiles(editor)) return
     changeLibraryBindings(editor, () => bindLibraryRevision(editor.graph, revision, location))
     await this.#refreshIfShown(editor)

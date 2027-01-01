@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import { toolbarFlyoutTestId } from '@open-pencil/vue/testing'
+import { toolbarFlyoutTestId } from '@opencanvas/vue/testing'
 
 import { boxOf, buildScene, layerBox, selectLayer, settle } from '../app.ts'
 import { SCENE_RADIUS } from '../scenes.ts'

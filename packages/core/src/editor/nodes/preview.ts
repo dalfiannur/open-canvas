@@ -1,6 +1,6 @@
 import { isEqual, pick, uniq } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import { recordEdit } from '#core/editor/history/edit'

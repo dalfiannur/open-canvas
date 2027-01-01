@@ -13,10 +13,10 @@ import {
   track
 } from '#core-tests/helpers/lottie'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { exportLottieDocument } from '#core/io/formats/lottie'
 

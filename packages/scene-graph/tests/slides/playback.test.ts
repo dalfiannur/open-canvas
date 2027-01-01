@@ -10,7 +10,7 @@ import {
   transitionFrames,
   transitionKind,
   transitionStyle
-} from '@open-pencil/scene-graph/slides'
+} from '@opencanvas/scene-graph/slides'
 import {
   bezierPosition,
   easingPosition,
@@ -18,7 +18,7 @@ import {
   easingSeconds,
   easingSpring,
   springPeak
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 describe('slide transitions move slides as Figma does', () => {
   test('Push moves both slides a full width together', () => {

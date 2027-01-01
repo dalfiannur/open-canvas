@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { useFigJamStyle } from '@open-pencil/vue/controls/figjam-style'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useFigJamStyle } from '@opencanvas/vue/controls/figjam-style'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { useFigJamColorCSS } from '@/components/figjam/color'

@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import { isRecord } from '@open-pencil/std/records'
+import { isRecord } from '@opencanvas/std/records'
 
 import type { toolCallSchema } from './schema'
 

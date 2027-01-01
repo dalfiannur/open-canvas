@@ -1,7 +1,7 @@
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { FontFaceStyle } from '@open-pencil/scene-graph/font-style'
-import { copySources } from '@open-pencil/scene-graph/instances'
-import { internalCanvas } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { FontFaceStyle } from '@opencanvas/scene-graph/font-style'
+import { copySources } from '@opencanvas/scene-graph/instances'
+import { internalCanvas } from '@opencanvas/scene-graph/shared-styles'
 
 import { readSketchArchive, type SketchContents } from './archive'
 import { createAssets } from './assets'

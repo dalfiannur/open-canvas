@@ -1,16 +1,17 @@
 import { afterEach, describe, expect, spyOn, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { openDemoDocument, openTour } from '@/app/demo/document'
 import { createEditorStore } from '@/app/editor/session'
 import { getActiveStore, getTabsSnapshot } from '@/app/tabs'
 
-/** The tour from Cloud, after `meanwhile` runs as a user could while it loads; null for none. */
+/** The tour, after `meanwhile` runs as a user could while it loads; `found` false fails to load. */
 function tourSource(meanwhile: () => void = () => undefined, found = true) {
   return async () => {
     meanwhile()
-    return found ? new Uint8Array([1, 2, 3]) : null
+    if (!found) throw new Error('The tour is unavailable')
+    return new Uint8Array([1, 2, 3])
   }
 }
 
@@ -34,7 +35,7 @@ afterEach(() => {
 })
 
 describe('opening the demo', () => {
-  test('opens the tour from Cloud in a tab that is still blank', async () => {
+  test('opens the tour in a tab that is still blank', async () => {
     const store = createEditorStore()
     // Opening a file replaces the tab's graph, which is how the demo knows it opened.
     const open = spyOn(store, 'openFigFile').mockImplementation(async () => {
@@ -55,13 +56,6 @@ describe('opening the demo', () => {
     // The caller learns the demo did not open, so a welcome offering it stays.
     expect(await openDemoDocument(store, drawn)).toBe(false)
     expect(open).not.toHaveBeenCalled()
-  })
-
-  test('fails when the server names no tour', async () => {
-    const store = createEditorStore()
-    await expect(openDemoDocument(store, tourSource(undefined, false))).rejects.toThrow(
-      'The tour is unavailable'
-    )
   })
 })
 

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, expect, test, vi } from 'bun:test'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { closePrompt } from '@/app/document/close/prompt'
 import { allTabs, closeTab, getActiveStore, getTabsSnapshot, openFileInNewTab } from '@/app/tabs'

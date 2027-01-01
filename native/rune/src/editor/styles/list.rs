@@ -1,6 +1,6 @@
 //! The file's list of styles, and the popover that edits one of them.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     styles::{StyleKind, StyleSlot},
     text::{AUTO, Font, LineHeight, Spacing, TextStyle, style_name, weights},
 };

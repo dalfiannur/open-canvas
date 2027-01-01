@@ -38,8 +38,8 @@ Before you apply, the dialog shows how many layers would move from one status to
 
 ## Work With Figma Files
 
-**Ready for dev** and **Completed** open and save as Figma's own statuses, so they show in Figma and in Dev Mode. They stay Figma's after a rename, so the presets' **Done** and **Shipped** save as Completed; the dialog marks these statuses. Other statuses stay in the file for OpenPencil, and a status changed in Figma wins when the file opens again.
+**Ready for dev** and **Completed** open and save as Figma's own statuses, so they show in Figma and in Dev Mode. They stay Figma's after a rename, so the presets' **Done** and **Shipped** save as Completed; the dialog marks these statuses. Other statuses stay in the file for Open Canvas, and a status changed in Figma wins when the file opens again.
 
 ## Let Agents Read and Set Statuses
 
-AI chat and coding agents can list the layers with each status and set them, for example to find everything still in review. Scripts use `openpencil.statuses` and `openpencil.setStatus`; see [Scripting](/developers/cli/scripting) and the [MCP server's tools](/developers/mcp-server#statuses).
+AI chat and coding agents can list the layers with each status and set them, for example to find everything still in review. Scripts use `opencanvas.statuses` and `opencanvas.setStatus`; see [Scripting](/developers/cli/scripting) and the [MCP server's tools](/developers/mcp-server#statuses).

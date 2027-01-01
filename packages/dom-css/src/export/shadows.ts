@@ -1,7 +1,7 @@
 import { once } from 'es-toolkit/function'
 
-import type { ColorProfile, SceneNode } from '@open-pencil/scene-graph'
-import { layerTracks, motionTarget } from '@open-pencil/scene-graph/motion'
+import type { ColorProfile, SceneNode } from '@opencanvas/scene-graph'
+import { layerTracks, motionTarget } from '@opencanvas/scene-graph/motion'
 
 import { SHADOW_CARRIER_ATTRIBUTE } from '../shadow-carrier'
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '../types'

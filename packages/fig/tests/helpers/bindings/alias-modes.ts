@@ -1,7 +1,7 @@
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import { childOf, pageRecords } from '@open-pencil/test-support/fig/page'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
+import { childOf, pageRecords } from '@opencanvas/test-support/fig/page'
 
 import { nestedScaledText } from '../instance-overrides/nested-scale'
 

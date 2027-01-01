@@ -1,7 +1,7 @@
 import { omit } from 'es-toolkit'
 
-import { reconcileRenderedLayers, type RenderResult } from '@open-pencil/design-jsx'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { reconcileRenderedLayers, type RenderResult } from '@opencanvas/design-jsx'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import { findPageId } from '#core/io/subgraph'
 import { layoutAuthoredNodes } from '#core/layout'

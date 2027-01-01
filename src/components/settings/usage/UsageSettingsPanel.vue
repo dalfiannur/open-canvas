@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useDiagnosticsSettings } from '@/app/diagnostics/settings'
 import { formatNumber } from '@/app/i18n/number'
@@ -40,7 +40,7 @@ const totals = computed(() => {
     <template #title>{{ settings.usage }}</template>
     <template #description>{{ diagnosticMessages.usageDescription }}</template>
 
-    <!-- A campaign's note, such as Cloud's AI credits, which come with their own usage. -->
+    <!-- A campaign's note. -->
     <slot name="campaign" />
 
     <SettingsGroup>

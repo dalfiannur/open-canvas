@@ -9,7 +9,7 @@ export default { title: 'shadcn/Checkbox', args: { checked: false, disabled: fal
 /** A checkbox off and on, in every state, which behaves as Radix's. */
 export const Variants = {
   parameters: {
-    openpencil: {
+    opencanvas: {
       variants: { checked: 'Checked' },
       states: STATES,
       behaviour: binary('Checked'),

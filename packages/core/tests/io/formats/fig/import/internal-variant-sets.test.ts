@@ -13,11 +13,11 @@ import {
   type LibraryFileOptions
 } from '#core-tests/helpers/fig/library-variants'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 import { switchVariant, syncVariantName } from '#core/figma-api/variants'
 import { parseFigFileViaWorker } from '#core/io/formats/fig/read'

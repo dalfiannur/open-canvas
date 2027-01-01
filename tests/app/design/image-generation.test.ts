@@ -4,8 +4,8 @@ import {
   GenerationRefusedError,
   setImageGenerator,
   type ImageGenerationRequest
-} from '@open-pencil/core/tools'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/tools'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { imageGenerationAvailable } from '@/app/ai/generation/state'
 import type { EditorStore } from '@/app/editor/session'

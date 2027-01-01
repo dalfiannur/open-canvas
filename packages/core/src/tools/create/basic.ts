@@ -1,7 +1,7 @@
 import * as v from 'valibot'
 
-import { DEFAULT_FONT_FAMILY } from '@open-pencil/scene-graph/constants'
-import { faceLoadKey } from '@open-pencil/scene-graph/font-style'
+import { DEFAULT_FONT_FAMILY } from '@opencanvas/scene-graph/constants'
+import { faceLoadKey } from '@opencanvas/scene-graph/font-style'
 
 import type { FigmaNodeProxy } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'

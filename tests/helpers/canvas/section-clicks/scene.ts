@@ -1,4 +1,4 @@
-import type { Fill, SceneGraph } from '@open-pencil/scene-graph'
+import type { Fill, SceneGraph } from '@opencanvas/scene-graph'
 
 import { solid } from '../paints'
 

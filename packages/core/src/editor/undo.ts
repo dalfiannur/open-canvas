@@ -1,11 +1,11 @@
 import { isEqual } from 'es-toolkit'
 import { pick } from 'es-toolkit/object'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { REPARENTED_SHAPE_FIELDS } from '@open-pencil/scene-graph/fields'
-import { fitPlacedBooleans } from '@open-pencil/scene-graph/group-bounds'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import type { ResizeSnapshot } from '@open-pencil/scene-graph/resize'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { REPARENTED_SHAPE_FIELDS } from '@opencanvas/scene-graph/fields'
+import { fitPlacedBooleans } from '@opencanvas/scene-graph/group-bounds'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import type { ResizeSnapshot } from '@opencanvas/scene-graph/resize'
 
 import { textAutoResizeChanges } from '#core/layout/text/auto-resize'
 

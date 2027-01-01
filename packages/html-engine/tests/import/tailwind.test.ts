@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 
-import { compileTailwindCSS, tailwindHTMLToSceneGraph } from '@open-pencil/dom-css'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
-import { tailwindCardClasses, tailwindInputClasses } from '@open-pencil/test-support/dom-css'
+import { compileTailwindCSS, tailwindHTMLToSceneGraph } from '@opencanvas/dom-css'
+import { designDocumentToSceneGraph } from '@opencanvas/dom-css/scene-graph'
+import { tailwindCardClasses, tailwindInputClasses } from '@opencanvas/test-support/dom-css'
 
 import { engineRuntime } from '../helpers/engine'
 
@@ -11,7 +11,7 @@ describe('Tailwind through the HTML engine', () => {
     const runtime = engineRuntime()
     const classes = [...tailwindCardClasses]
     const document = await runtime.computeStyles(
-      runtime.parseHTML(`<article class="${classes.join(' ')}"><h1>OpenPencil</h1></article>`),
+      runtime.parseHTML(`<article class="${classes.join(' ')}"><h1>Open Canvas</h1></article>`),
       await compileTailwindCSS(classes)
     )
     const card = document.children[0]
@@ -27,7 +27,7 @@ describe('Tailwind through the HTML engine', () => {
   it('converts Tailwind HTML to scene graph frames', async () => {
     const classes = [...tailwindInputClasses]
     const graph = await tailwindHTMLToSceneGraph(
-      `<input class="${classes.join(' ')}" value="https://openpencil.dev" />`,
+      `<input class="${classes.join(' ')}" value="https://example.com" />`,
       classes,
       { runtime: engineRuntime() }
     )
@@ -47,7 +47,7 @@ describe('Tailwind through the HTML engine', () => {
     const runtime = engineRuntime()
     const classes = [...tailwindCardClasses]
     const document = await runtime.computeStyles(
-      runtime.parseHTML(`<article class="${classes.join(' ')}"><h1>OpenPencil</h1></article>`),
+      runtime.parseHTML(`<article class="${classes.join(' ')}"><h1>Open Canvas</h1></article>`),
       await compileTailwindCSS(classes)
     )
     const graph = designDocumentToSceneGraph(document)

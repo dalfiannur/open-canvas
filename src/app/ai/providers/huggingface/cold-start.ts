@@ -6,7 +6,7 @@
 
 import { delay } from 'es-toolkit/promise'
 
-import { MINUTE_MS, SECOND_MS } from '@open-pencil/std/timing'
+import { MINUTE_MS, SECOND_MS } from '@opencanvas/std/timing'
 
 import type { FetchFunction } from '@/app/http/types'
 

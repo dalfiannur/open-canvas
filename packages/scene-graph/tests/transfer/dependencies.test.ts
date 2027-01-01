@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { withBehaviour } from '@open-pencil/scene-graph/behaviours'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { layerDependencies } from '@open-pencil/scene-graph/transfer'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { withBehaviour } from '@opencanvas/scene-graph/behaviours'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { layerDependencies } from '@opencanvas/scene-graph/transfer'
 
 const RED = { r: 1, g: 0, b: 0, a: 1 }
 

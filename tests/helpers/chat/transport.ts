@@ -8,7 +8,7 @@ import { mockChatTransport } from '#tests/helpers/chat/mock-transport'
  */
 export async function injectMockChatTransport(page: Page): Promise<void> {
   await page.evaluate(`(() => {
-    const setChatTransport = window.openPencil?.setChatTransport
+    const setChatTransport = window.openCanvas?.setChatTransport
     if (!setChatTransport) throw new Error('Transport override not available')
     setChatTransport((${mockChatTransport.toString()})({
       origin: window.location.origin,

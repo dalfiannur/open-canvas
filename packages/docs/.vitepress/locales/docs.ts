@@ -37,8 +37,7 @@ export const docsLocales = {
         developers: 'Entwickler',
         download: 'Herunterladen',
         reference: 'Referenz',
-        development: 'Entwicklung',
-        cloud: 'Cloud'
+        development: 'Entwicklung'
       },
       DE,
       DE_PROG,
@@ -56,8 +55,7 @@ export const docsLocales = {
         developers: 'Sviluppatori',
         download: 'Scarica',
         reference: 'Riferimento',
-        development: 'Sviluppo',
-        cloud: 'Cloud'
+        development: 'Sviluppo'
       },
       IT,
       IT_PROG,
@@ -75,9 +73,7 @@ export const docsLocales = {
         developers: 'Développeurs',
         download: 'Télécharger',
         reference: 'Référence',
-        development: 'Développement',
-        cloud: 'Cloud',
-        openApp: "Ouvrir l'app"
+        development: 'Développement'
       },
       FR,
       FR_PROG,
@@ -95,8 +91,7 @@ export const docsLocales = {
         developers: 'Desarrolladores',
         download: 'Descargar',
         reference: 'Referencia',
-        development: 'Desarrollo',
-        cloud: 'Cloud'
+        development: 'Desarrollo'
       },
       ES,
       ES_PROG,
@@ -114,8 +109,7 @@ export const docsLocales = {
         developers: 'Dla programistów',
         download: 'Pobierz',
         reference: 'Referencja',
-        development: 'Rozwój',
-        cloud: 'Cloud'
+        development: 'Rozwój'
       },
       PL,
       PL_PROG,
@@ -133,8 +127,7 @@ export const docsLocales = {
         developers: 'Разработчикам',
         download: 'Скачать',
         reference: 'Справочник',
-        development: 'Разработка',
-        cloud: 'Cloud'
+        development: 'Разработка'
       },
       RU,
       RU_PROG,

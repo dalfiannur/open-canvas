@@ -1,6 +1,6 @@
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { renderNodesToSVG } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
 
 import { test } from '#tests/e2e/fixtures'
 import {

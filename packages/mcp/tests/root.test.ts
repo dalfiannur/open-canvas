@@ -6,17 +6,17 @@ import { canonicalRoots, readMCPRoots, resolveMCPRoot } from '#mcp/root'
 
 describe('root list', () => {
   test('reads one folder as before and several as a path list', () => {
-    expect(readMCPRoots({ OPENPENCIL_MCP_ROOT: 'single' })).toBe('single')
-    expect(readMCPRoots({ OPENPENCIL_MCP_ROOT: ` ${resolve('one')}${delimiter}` })).toBe(
+    expect(readMCPRoots({ OPENCANVAS_MCP_ROOT: 'single' })).toBe('single')
+    expect(readMCPRoots({ OPENCANVAS_MCP_ROOT: ` ${resolve('one')}${delimiter}` })).toBe(
       resolve('one')
     )
     const paths = [resolve('one'), resolve('designs, shared')]
-    expect(readMCPRoots({ OPENPENCIL_MCP_ROOT: paths.join(delimiter) })).toEqual(paths)
+    expect(readMCPRoots({ OPENCANVAS_MCP_ROOT: paths.join(delimiter) })).toEqual(paths)
     // Windows lists with `;`, so a drive letter's colon stays part of its path.
-    expect(readMCPRoots({ OPENPENCIL_MCP_ROOT: 'C:\\a;D:\\b' }, win32)).toEqual(['C:\\a', 'D:\\b'])
+    expect(readMCPRoots({ OPENCANVAS_MCP_ROOT: 'C:\\a;D:\\b' }, win32)).toEqual(['C:\\a', 'D:\\b'])
     expect(() =>
-      readMCPRoots({ OPENPENCIL_MCP_ROOT: [resolve('one'), 'relative'].join(delimiter) })
-    ).toThrow('OPENPENCIL_MCP_ROOT')
+      readMCPRoots({ OPENCANVAS_MCP_ROOT: [resolve('one'), 'relative'].join(delimiter) })
+    ).toThrow('OPENCANVAS_MCP_ROOT')
   })
   test('rejects broad and missing directories', async () => {
     await expect(canonicalRoots([process.cwd(), parse(process.cwd()).root])).rejects.toThrow()

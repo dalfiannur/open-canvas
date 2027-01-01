@@ -1,7 +1,7 @@
 import type { HeadConfig } from 'vitepress'
 
 /** Where the site remembers that the reader closed the donation banner. */
-export const SUPPORT_BANNER_STORAGE_KEY = 'open-pencil-docs:support-banner-dismissed'
+export const SUPPORT_BANNER_STORAGE_KEY = 'opencanvas-docs:support-banner-dismissed'
 
 /** Set on `<html>` once the banner is closed, which hides it and gives its height back. */
 export const SUPPORT_BANNER_DISMISSED_CLASS = 'support-banner-dismissed'

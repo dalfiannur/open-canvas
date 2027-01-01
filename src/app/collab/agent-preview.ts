@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-import type { CollabRoomConnection } from '@open-pencil/collab'
+import type { CollabRoomConnection } from '@opencanvas/collab'
 
 import { createCanvasJSXPreview } from '@/app/ai/preview/canvas'
 import { PREVIEW_TOOLS, type PreviewTool } from '@/app/ai/preview/input'

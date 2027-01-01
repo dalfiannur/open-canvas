@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 
-import { createEditor, type Editor } from '@open-pencil/core'
-import { computeAllLayouts, setTextMeasurer } from '@open-pencil/core/layout'
-import { SceneGraph, type SceneNode, type TextAutoResize } from '@open-pencil/scene-graph'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
+import { createEditor, type Editor } from '@opencanvas/core'
+import { computeAllLayouts, setTextMeasurer } from '@opencanvas/core/layout'
+import { SceneGraph, type SceneNode, type TextAutoResize } from '@opencanvas/scene-graph'
+import { layoutSizing } from '@opencanvas/scene-graph/layout'
 
 const editors: Editor[] = []
 afterEach(() => {

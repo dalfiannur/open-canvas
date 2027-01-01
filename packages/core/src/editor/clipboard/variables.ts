@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode, Variable, VariableCollection } from '@open-pencil/scene-graph'
-import { remapInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
+import type { SceneGraph, SceneNode, Variable, VariableCollection } from '@opencanvas/scene-graph'
+import { remapInstanceOverrideState } from '@opencanvas/scene-graph/instances/overrides'
 import {
   libraryModeOf,
   matchLibraryResources,
@@ -7,8 +7,8 @@ import {
   withoutLibraryKey,
   type LayerDependencies,
   type LibraryReuse
-} from '@open-pencil/scene-graph/transfer'
-import { mapVariableValueReferences } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/transfer'
+import { mapVariableValueReferences } from '@opencanvas/scene-graph/variables'
 
 export interface ClipboardVariables {
   variables: Variable[]

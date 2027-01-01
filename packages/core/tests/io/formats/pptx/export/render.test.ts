@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderNodesToPPTX, type PPTXExportStats, BUILTIN_IO_FORMATS } from '@open-pencil/core/io'
-import { createSlide, defaultSlideSettings, slideRows } from '@open-pencil/scene-graph/slides'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { renderNodesToPPTX, type PPTXExportStats, BUILTIN_IO_FORMATS } from '@opencanvas/core/io'
+import { createSlide, defaultSlideSettings, slideRows } from '@opencanvas/scene-graph/slides'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createDocumentGraph } from '#core/editor/document-settings'
 

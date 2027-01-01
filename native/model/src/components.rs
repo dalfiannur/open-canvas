@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use open_pencil_fig::index::{NO_GUID, RecordId};
+use opencanvas_fig::index::{NO_GUID, RecordId};
 
 use crate::{
     clipboard::places_of,

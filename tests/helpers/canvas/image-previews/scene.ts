@@ -1,5 +1,5 @@
-import type { Fill, SceneGraph } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import type { Fill, SceneGraph } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
 
 interface QuadrantImage {
   width: number

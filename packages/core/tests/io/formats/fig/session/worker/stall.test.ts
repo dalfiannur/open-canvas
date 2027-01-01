@@ -2,7 +2,7 @@ import { afterEach, expect, jest, test } from 'bun:test'
 
 import { populationPort } from '#core-tests/helpers/fig/population-worker'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { createPopulationWorkerClient } from '#core/kiwi/fig/population/client'
 

@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { colorToHex } from '@open-pencil/scene-graph/color'
-import { createDeferred } from '@open-pencil/std/async'
-import { isRecord } from '@open-pencil/std/records'
+import { colorToHex } from '@opencanvas/scene-graph/color'
+import { createDeferred } from '@opencanvas/std/async'
+import { isRecord } from '@opencanvas/std/records'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import {

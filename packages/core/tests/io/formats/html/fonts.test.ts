@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { DesignDocument } from '@open-pencil/dom-css'
-import { DEFAULT_FONT_FAMILY } from '@open-pencil/scene-graph/constants'
+import type { DesignDocument } from '@opencanvas/dom-css'
+import { DEFAULT_FONT_FAMILY } from '@opencanvas/scene-graph/constants'
 
 import { resolvePageFontFamilies, type GenericFontFamily } from '#core/io/formats/html/fonts'
 

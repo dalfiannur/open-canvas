@@ -4,15 +4,15 @@ import { resolve } from 'node:path'
 
 import { corePackagePath } from '#core-tests/helpers/paths'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { fontManager } from '@open-pencil/core/text'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { heavy, HEAVY_TEST_TIMEOUT_MS } from '@open-pencil/test-support/heavy'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { fontManager } from '@opencanvas/core/text'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { heavy, HEAVY_TEST_TIMEOUT_MS } from '@opencanvas/test-support/heavy'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 const INTER_ASSETS = corePackagePath('assets')
 

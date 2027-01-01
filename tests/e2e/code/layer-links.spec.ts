@@ -7,7 +7,7 @@ const editor = useEditorSetup('/?test&no-rulers')
 
 function buildScene(page: Page): Promise<void> {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
     const card = store.graph.createNode('FRAME', pageId, {
@@ -48,7 +48,7 @@ function codeLine(page: Page, text: string) {
 /** The layer under the pointer on the canvas, which is separate from the code's layer. */
 function hoveredLayer(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const id = store?.state.hoveredNodeId
     return id ? (store.graph.getNode(id)?.name ?? null) : null
   })
@@ -56,7 +56,7 @@ function hoveredLayer(page: Page) {
 
 function focusedLayer(page: Page) {
   return page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const id = store?.state.codeFocusNodeId
     return id ? (store.graph.getNode(id)?.name ?? null) : null
   })

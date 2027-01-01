@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { flowChildren } from '@open-pencil/scene-graph/layout'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { flowChildren } from '@opencanvas/scene-graph/layout'
 
 test('flow children keep layer order and skip layers outside the flow', () => {
   const graph = new SceneGraph()

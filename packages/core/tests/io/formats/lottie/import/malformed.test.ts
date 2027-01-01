@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { strToU8, zipSync } from 'fflate'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { readLottie } from '@open-pencil/scene-graph/lottie'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { readLottie } from '@opencanvas/scene-graph/lottie'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { importLottie } from '#core/io/formats/lottie/import'
 import { readLottieSource } from '#core/io/formats/lottie/source'

@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import { getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 describe('create shape undo/redo', () => {
   test('batched create+resize undoes in one step', () => {

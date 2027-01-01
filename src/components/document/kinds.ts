@@ -2,7 +2,7 @@ import IconLucidePenTool from '~icons/lucide/pen-tool'
 import IconLucidePresentation from '~icons/lucide/presentation'
 import IconLucideStickyNote from '~icons/lucide/sticky-note'
 
-import type { DocumentKind } from '@open-pencil/scene-graph'
+import type { DocumentKind } from '@opencanvas/scene-graph'
 
 /**
  * The icon each kind of document shows: on Home's create buttons, before its files' names, and on

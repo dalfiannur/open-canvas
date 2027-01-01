@@ -2,7 +2,7 @@
 import { Toggle, ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import {
   DESIGN_ISSUE_SEVERITIES,

@@ -3,8 +3,8 @@ import {
   figCheckpointRecords,
   type FigSessionCheckpoint,
   type SavedVariant
-} from '@open-pencil/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/fig'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { figArchive } from '#core/kiwi/fig/session/archive/access'
 import { readerSessionOptions, type FigReaderDiagnostic } from '#core/kiwi/fig/session/options'

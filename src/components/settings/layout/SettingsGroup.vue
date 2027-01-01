@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { settingsTheme } from '@open-pencil/theme'
+import { settingsTheme } from '@opencanvas/theme'
 
 const ui = tv(settingsTheme)()
 </script>

@@ -1,0 +1,3 @@
+- Settings, chats, keys, and unsaved work stored by earlier versions move to Open Canvas's own names the first time the app starts.
+- Inviting someone to a room from the desktop app copies an `opencanvas://` link, which opens the room in their Open Canvas app.
+- Help, privacy, and documentation links open the guides in the Open Canvas repository.

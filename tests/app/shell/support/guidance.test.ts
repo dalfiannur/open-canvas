@@ -145,7 +145,7 @@ describe('unsupported engine guidance', () => {
     const url = reportLink(notice)
     expect(url.origin + url.pathname).toBe('https://github.com/dalfiannur/open-canvas/issues/new')
     expect(url.searchParams.get('template')).toBe('bug_report.yml')
-    expect(url.searchParams.get('platform')).toBe('Web (app.openpencil.dev)')
+    expect(url.searchParams.get('platform')).toBe('Web (self-hosted or other address)')
     expect(url.searchParams.get('browser')).toBe('test-agent')
     expect(url.searchParams.get('logs')).toContain('Missing: String.prototype.isWellFormed')
     expect(url.searchParams.get('logs')).toContain('Browser: Firefox 115')
@@ -174,12 +174,11 @@ describe('boot failure guidance', () => {
 })
 
 describe('problem report without the report service', () => {
-  // Help → Report a Problem in a build that sends no reports, such as a self-hosted Cloud's editor.
+  // Help → Report a Problem in a build that sends no reports, such as one from source.
   test('opens the bug report form with the platform and environment filled in', () => {
     const url = new URL(
       problemReportIssueURL(
-        environment({ host: 'desktop', os: 'macos', osVersion: '15.1', browser: 'safari' }),
-        'other'
+        environment({ host: 'desktop', os: 'macos', osVersion: '15.1', browser: 'safari' })
       )
     )
     expect(url.origin + url.pathname).toBe('https://github.com/dalfiannur/open-canvas/issues/new')
@@ -188,15 +187,8 @@ describe('problem report without the report service', () => {
     expect(url.searchParams.get('logs')).toContain('OS: macos 15.1')
   })
 
-  test('names a browser elsewhere than the web app without its address', () => {
-    const url = new URL(
-      problemReportIssueURL(environment({ os: 'linux', browser: 'firefox' }), 'cloud')
-    )
+  test('names the browser without the address it loaded the editor from', () => {
+    const url = new URL(problemReportIssueURL(environment({ os: 'linux', browser: 'firefox' })))
     expect(url.searchParams.get('platform')).toBe('Web (self-hosted or other address)')
-    expect(url.searchParams.get('logs')).toContain('Editor: served by a Cloud server')
-    const official = new URL(
-      problemReportIssueURL(environment({ os: 'linux', browser: 'firefox' }), 'web-app')
-    )
-    expect(official.searchParams.get('platform')).toBe('Web (app.openpencil.dev)')
   })
 })

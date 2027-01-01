@@ -69,7 +69,6 @@ export const libraryPanelMessageDefaults = {
   cancel: 'Cancel',
   libraryDestinationFile: 'This file',
   libraryDestinationBucket: 'This file, listed in its bucket',
-  libraryDestinationWorkspace: 'This file, listed in its workspace',
   addLibraryFile: 'Add library file…',
   libraryFiles: 'Library files',
   noLibraryFiles: 'No library files yet',
@@ -77,7 +76,6 @@ export const libraryPanelMessageDefaults = {
     'Libraries published from files on this computer. A file that uses one remembers where it is.',
   libraryFileNotPublished: 'That file has not published a library yet',
   libraryInBucket: 'In this bucket',
-  libraryInWorkspace: 'In this workspace',
   libraryStatusOne: params(
     '{name} can’t be read. Its components draw from the copies in this file.'
   ),
@@ -98,13 +96,7 @@ export const libraryPanelMessageDefaults = {
   libraryFileNameTaken: params(
     'This browser already uses another {name} for this library. Rename one of them and try again.'
   ),
-  communityLibraries: 'Community',
-  communityLibrariesDescription:
-    'Published by the OpenPencil Cloud gallery for any document to use. New versions the gallery publishes show up as updates.',
   preferLibrary: 'Prefer this library',
-  viewLibraryInCommunity: 'View library in Community',
-  libraryPublishedNotSaved:
-    'The library is published, but the file couldn’t be saved. Save it to keep the version in the file.',
   libraryIdTakenInBucket: params(
     'Another document in this bucket publishes {id}. Publish this library under another ID.'
   ),

@@ -4,7 +4,7 @@ import { COLORS, componentSet } from '#dom-css-tests/behaviours/fixtures/sets'
 import { componentModel } from '#dom-css/export/components/model'
 import { referenceValues } from '#dom-css/export/components/references'
 
-import { emptyBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { emptyBehaviour } from '@opencanvas/scene-graph/behaviours'
 
 /** A checkbox that draws invalid twice: as its own Invalid property and as a State value. */
 function doublyInvalidCheckbox() {

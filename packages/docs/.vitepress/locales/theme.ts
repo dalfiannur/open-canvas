@@ -4,7 +4,7 @@ import { developersSidebar, docsSidebar, sectionMatch } from '#docs/sidebars.ts'
 import type { DefaultTheme } from 'vitepress'
 
 /** The same edit link as the English pages; a locale's own config replaces the root's. */
-const EDIT_PATTERN = 'https://github.com/open-pencil/open-pencil/edit/master/packages/docs/:path'
+const EDIT_PATTERN = 'https://github.com/dalfiannur/open-canvas/edit/master/packages/docs/:path'
 
 export const localeThemeConfig = (
   prefix: string,
@@ -28,8 +28,6 @@ export const localeThemeConfig = (
       link: `${prefix}/developers/`,
       activeMatch: sectionMatch(prefix).developers
     },
-    // English only until translated.
-    { text: nav.cloud, link: '/cloud/', activeMatch: '^/cloud/' },
     { text: nav.download, link: `${prefix}/download` }
   ],
   sidebar: {

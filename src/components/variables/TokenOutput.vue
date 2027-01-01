@@ -10,10 +10,10 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import type { TokenStylesheetFormat } from '@open-pencil/dom-css/export'
-import { useEditor } from '@open-pencil/vue'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useSceneComputed } from '@open-pencil/vue/internal/scene-computed'
+import type { TokenStylesheetFormat } from '@opencanvas/dom-css/export'
+import { useEditor } from '@opencanvas/vue'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useSceneComputed } from '@opencanvas/vue/internal/scene-computed'
 
 import { variablesStylesheet } from '@/app/editor/tokens/stylesheet'
 import CodeViewer from '@/components/code-editor/CodeViewer.vue'

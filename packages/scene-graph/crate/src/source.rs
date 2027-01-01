@@ -4,7 +4,7 @@
 //! defaults of a layer that came from nowhere (`createDefaultSourceMetadata`). The TypeScript
 //! stays the reference, and `packages/fig/tests/crate/layers/` compares the two.
 
-use open_pencil_fig::model::NodeChange;
+use opencanvas_fig::model::NodeChange;
 use serde::Serialize;
 
 use crate::records::{finite, kiwi_name};

@@ -1,4 +1,4 @@
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 /** Something drawn over the canvas at a screen rectangle, such as an issue marker or a comment pin. */
 export interface ScreenMark<T> {

@@ -322,14 +322,14 @@ export const FooterStartAction = meta.story({
 type DialogArgs = { size: 'sm' | 'md' | 'lg' }
 
 /**
- * A dialog drawn open in each size, as Open Canvas's own UI kit draws it (`parameters.openpencil`).
+ * A dialog drawn open in each size, as Open Canvas's own UI kit draws it (`parameters.opencanvas`).
  * Open on its own, it stays off the docs page, where it would cover the other stories.
  */
 export const Variants = meta.type<{ args: DialogArgs }>().story({
   tags: ['!autodocs'],
   args: { size: 'md' },
   argTypes: { size: { control: 'select', options: ['sm', 'md', 'lg'] } },
-  parameters: { openpencil: { variants: { size: 'Size' }, cell: { width: 800, height: 240 } } },
+  parameters: { opencanvas: { variants: { size: 'Size' }, cell: { width: 800, height: 240 } } },
   render: (args: DialogArgs) => ({
     components: { AppDialog, AppButton },
     setup: () => ({ args, open: ref(true) }),

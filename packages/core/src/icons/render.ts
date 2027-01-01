@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { BLACK } from '@open-pencil/scene-graph/constants'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { BLACK } from '@opencanvas/scene-graph/constants'
 import {
   centerGlyph,
   iconGlyph,
@@ -15,10 +15,10 @@ import {
   withIconTint,
   type IconOptions,
   type IconPaint
-} from '@open-pencil/scene-graph/icons'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { transformVectorNetwork } from '@open-pencil/scene-graph/vector-network'
+} from '@opencanvas/scene-graph/icons'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { transformVectorNetwork } from '@opencanvas/scene-graph/vector-network'
 
 import { createPlacedVector, vectorizedPathPaints } from '#core/vector/vectorize/placement'
 

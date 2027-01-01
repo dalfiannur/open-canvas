@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 import {
   getNodeLocalMatrix,
   getWorldHandles,
   localTransformFromWorld,
   type NodePlacement
-} from '@open-pencil/scene-graph/coordinate'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/coordinate'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const rounded = (matrix: readonly number[]) =>
   matrix.map((value) => Math.round(value * 1e6) / 1e6 + 0)

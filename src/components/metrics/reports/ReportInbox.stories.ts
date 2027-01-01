@@ -6,7 +6,7 @@ import type {
   ReportDetail,
   ReportInboxFilter,
   ReportStatus
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 import preview from '#storybook/preview'
 

@@ -1,20 +1,12 @@
 import { escapeUTF8 } from 'entities'
 import { compact } from 'es-toolkit/array'
 
-import { IS_BROWSER, WEB_APP_ORIGIN } from '@/constants'
+import { IS_BROWSER } from '@/constants'
 
 /** Origins Open Canvas may run from when calling S3 from the browser. */
 export const CLOUD_CORS_STATIC_ORIGINS = [
-  // Exact production origin — providers without partial-wildcard support
-  // (e.g. R2) need it verbatim even when CORS is configured from dev.
-  WEB_APP_ORIGIN,
-  // Wildcards: any openpencil.dev subdomain (staging, demo, …), Cloudflare
-  // Pages PR previews, and any local dev port. S3/B2 allow one '*' per origin.
-  // collectCloudCORSOrigins() also appends the current origin, so strict
-  // providers still get an exact match for wherever the app is running when
-  // CORS is applied.
-  'https://*.openpencil.dev',
-  'https://*.openpencil-app.pages.dev',
+  // Any local dev port: S3 and B2 allow one '*' per origin. collectCloudCORSOrigins() also
+  // appends the origin the app runs from, so strict providers such as R2 get an exact match.
   'http://localhost:*',
   'http://127.0.0.1:*'
 ] as const
@@ -105,7 +97,7 @@ export function isLikelyCORSOrNetworkError(error: unknown): boolean {
 }
 
 export function formatBrowserCORSHelpMessage(): string {
-  const origin = IS_BROWSER ? window.location.origin : WEB_APP_ORIGIN
+  const origin = IS_BROWSER ? window.location.origin : 'this app'
   return (
     `The browser could not reach this bucket from ${origin}. ` +
     'Your bucket may not allow requests from this site, or the endpoint may be unavailable. ' +

@@ -3,15 +3,15 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { createEditorWithRenderer, disposeFlattenEditors } from '#core-tests/helpers/flatten'
 import { measuredVectorSubtraction } from '#core-tests/helpers/vector-boolean'
 
-import { computeAllLayouts } from '@open-pencil/core/layout'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import { computeAllLayouts } from '@opencanvas/core/layout'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 import {
   collectResizeDescendants,
   computeConstrainedResizeChanges
-} from '@open-pencil/scene-graph/resize'
-import { slideRows } from '@open-pencil/scene-graph/slides'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph/resize'
+import { slideRows } from '@opencanvas/scene-graph/slides'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { booleanResultBounds } from '#core/canvas/boolean'
 import { createDocumentGraph } from '#core/editor/document-settings'

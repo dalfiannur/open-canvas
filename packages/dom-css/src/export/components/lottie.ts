@@ -1,6 +1,6 @@
 import dedent from 'dedent'
 
-import { es, jsx, vue } from '@open-pencil/emit'
+import { es, jsx, vue } from '@opencanvas/emit'
 
 import { claimName } from '../storybook/names'
 import type { ComponentElement, ComponentNode } from './model'

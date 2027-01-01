@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { assertSignedVersion, signedVersion } from '#release/native/signature'
 
-const asset = 'OpenPencil.app.tar.gz'
+const asset = 'Open Canvas.app.tar.gz'
 
 test('reads the version the Tauri CLI records in the trusted comment', () => {
   expect(signedVersion(`timestamp:1\tfile:${asset}\tversion:0.16.0`)).toBe('0.16.0')

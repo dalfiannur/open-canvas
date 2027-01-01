@@ -2,9 +2,9 @@ import { vi } from 'bun:test'
 
 import * as tauriFs from '@tauri-apps/plugin-fs'
 
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import type { EditorStore } from '@/app/editor/session'
 import * as tauriEnv from '@/app/tauri/env'

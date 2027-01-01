@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { parseWebAddress } from '@open-pencil/core/io/remote'
+import { parseWebAddress } from '@opencanvas/core/io/remote'
 
 describe('parseWebAddress', () => {
   test('takes an address without a scheme as https, a port included', () => {

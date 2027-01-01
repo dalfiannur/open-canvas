@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createSticky, generatedFrameText } from '@open-pencil/scene-graph/generated'
-import { renameChanges, textLayerName } from '@open-pencil/scene-graph/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createSticky, generatedFrameText } from '@opencanvas/scene-graph/generated'
+import { renameChanges, textLayerName } from '@opencanvas/scene-graph/text'
 
 function page(graph: SceneGraph) {
   return graph.getPages()[0].id

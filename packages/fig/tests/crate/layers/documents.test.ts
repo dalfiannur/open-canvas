@@ -4,9 +4,9 @@ import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 import { expectCrateConvertsAsReader, page } from '#fig-tests/helpers/scene-graph-crate/records'
 import { lineNetwork, triangleNetwork } from '#fig-tests/helpers/vector-network'
 
-import { encodeVectorNetworkBlob } from '@open-pencil/fig/node-change'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { encodeVectorNetworkBlob } from '@opencanvas/fig/node-change'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 test('the scene graph crate reads lettering on a path and grows its box as the reader does', async () => {
   // A path's commands: a move to the first point and a line to each of the others.

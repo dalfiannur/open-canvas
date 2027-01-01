@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { LISTING_PARTS, type ListingPart } from '@open-pencil/scene-graph/behaviours'
-import type { ListingRoleControl } from '@open-pencil/vue/controls/behaviour'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { LISTING_PARTS, type ListingPart } from '@opencanvas/scene-graph/behaviours'
+import type { ListingRoleControl } from '@opencanvas/vue/controls/behaviour'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import PanelFieldGroup from '@/components/ui/panel/PanelFieldGroup.vue'
 import PanelSection from '@/components/ui/panel/PanelSection.vue'

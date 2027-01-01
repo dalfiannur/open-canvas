@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { sceneNodeToDesignDocument } from '@open-pencil/dom-css/export'
-import { SceneGraph, type Effect, type SceneNode } from '@open-pencil/scene-graph'
+import { sceneNodeToDesignDocument } from '@opencanvas/dom-css/export'
+import { SceneGraph, type Effect, type SceneNode } from '@opencanvas/scene-graph'
 
 // The canvas draws every Figma blur as a Gaussian of 0.43 × radius. CSS's `blur()` takes that
 // sigma, and a shadow's blur length is twice it.

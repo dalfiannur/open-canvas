@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { tv } from 'tailwind-variants'
 
-import { colorToCSS } from '@open-pencil/scene-graph/color'
-import { useInlineRename } from '@open-pencil/vue/editor/inline-rename'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { colorToCSS } from '@opencanvas/scene-graph/color'
+import { useInlineRename } from '@opencanvas/vue/editor/inline-rename'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { initials } from '@/app/presence/initials'
 import type { FollowTarget } from '@/app/presence/types'

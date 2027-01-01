@@ -21,7 +21,7 @@ test('automatic text direction follows the letters after Arabic-Indic numbers', 
 
 test('complex text fills preserve native paragraph layout', async () => {
   await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
 
@@ -90,7 +90,7 @@ test('complex text fills preserve native paragraph layout', async () => {
 
 test('text decoration styles and OpenType features', async () => {
   await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
 
@@ -209,7 +209,7 @@ test('a decoration takes all the paints of the range that ends it', async () => 
 
 test('text case by character range', async () => {
   await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
     const fills = [
@@ -264,7 +264,7 @@ test('text case by character range', async () => {
 
 test('text case by language', async () => {
   await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const pageId = store.state.currentPageId
     const fills = [

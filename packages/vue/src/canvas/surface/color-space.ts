@@ -1,5 +1,5 @@
-import { IS_BROWSER } from '@open-pencil/core/constants'
-import type { ColorProfile } from '@open-pencil/scene-graph'
+import { IS_BROWSER } from '@opencanvas/core/constants'
+import type { ColorProfile } from '@opencanvas/scene-graph'
 
 /** The drawing-buffer storage API is not in the installed DOM lib yet (Chromium 122+). */
 interface ColorManagedContext {

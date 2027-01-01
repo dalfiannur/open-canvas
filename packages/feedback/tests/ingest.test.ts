@@ -48,10 +48,10 @@ afterAll(async () => {
 })
 
 const SERVED = v.parse(campaignSchema, {
-  id: 'try-cloud',
-  kind: 'cloud',
+  id: 'new-release',
+  kind: 'release',
   placement: 'prompt',
-  content: { en: { title: 'Try Cloud', body: 'Sync your designs.' } },
+  content: { en: { title: 'A new version is out', body: 'See what changed.' } },
   timing: { repeatAfterDays: 30, afterActionDays: null }
 })
 
@@ -165,7 +165,7 @@ describe('ingest', () => {
         json: {
           ...BATCH,
           events: [
-            { name: 'campaign_shown', timestamp: at, campaign: 'try-cloud', placement: 'prompt' },
+            { name: 'campaign_shown', timestamp: at, campaign: 'new-release', placement: 'prompt' },
             { name: 'campaign_acted', timestamp: at, campaign: 'retired', placement: 'prompt' }
           ]
         }
@@ -174,7 +174,7 @@ describe('ingest', () => {
       const body = v.parse(postHogBodySchema, service.fetchCalls[0]?.init?.body)
       expect(
         body.batch.map(({ event, properties }) => [event, properties.campaign, properties.kind])
-      ).toEqual([['campaign_shown', 'try-cloud', 'cloud']])
+      ).toEqual([['campaign_shown', 'new-release', 'release']])
 
       service.fetchCalls.length = 0
       const retired = await service.client.ingest.$post({

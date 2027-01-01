@@ -10,9 +10,9 @@ CLI позволяет изучать документы дизайна без �
 ::: tip Установка
 
 ```sh
-npm install -g @open-pencil/cli
+npm install -g @opencanvas/cli
 # или
-bun add -g @open-pencil/cli
+bun add -g @opencanvas/cli
 ```
 
 :::
@@ -22,13 +22,13 @@ bun add -g @open-pencil/cli
 Количество страниц и объектов, используемые шрифты и размер файла:
 
 ```sh
-openpencil info design.fig
+opencanvas info design.fig
 ```
 
 ## Дерево объектов
 
 ```sh
-openpencil tree design.fig
+opencanvas tree design.fig
 ```
 
 ## Поиск объектов
@@ -36,13 +36,13 @@ openpencil tree design.fig
 По типу:
 
 ```sh
-openpencil find design.fig --type TEXT
+opencanvas find design.fig --type TEXT
 ```
 
 По имени:
 
 ```sh
-openpencil find design.fig --name "Button"
+opencanvas find design.fig --name "Button"
 ```
 
 Параметры можно использовать одновременно.
@@ -52,40 +52,40 @@ openpencil find design.fig --name "Button"
 Селекторы XPath находят объекты по типу, атрибутам и положению в дереве:
 
 ```sh
-openpencil query design.fig "//FRAME"
+opencanvas query design.fig "//FRAME"
 ```
 
 ### По типу
 
 ```sh
-openpencil query design.fig "//TEXT"                    # Все текстовые объекты
-openpencil query design.fig "//COMPONENT"               # Все компоненты
-openpencil query design.fig "//INSTANCE"                # Все экземпляры
+opencanvas query design.fig "//TEXT"                    # Все текстовые объекты
+opencanvas query design.fig "//COMPONENT"               # Все компоненты
+opencanvas query design.fig "//INSTANCE"                # Все экземпляры
 ```
 
 ### По атрибутам
 
 ```sh
-openpencil query design.fig "//FRAME[@width < 300]"     # Фреймы уже 300 пикселей
-openpencil query design.fig "//*[@cornerRadius > 0]"    # Объекты со скруглёнными углами
-openpencil query design.fig "//*[@visible = false]"     # Скрытые объекты
-openpencil query design.fig "//TEXT[@fontSize >= 24]"   # Крупный текст
-openpencil query design.fig "//*[@opacity < 1]"         # Объекты с неполной прозрачностью
+opencanvas query design.fig "//FRAME[@width < 300]"     # Фреймы уже 300 пикселей
+opencanvas query design.fig "//*[@cornerRadius > 0]"    # Объекты со скруглёнными углами
+opencanvas query design.fig "//*[@visible = false]"     # Скрытые объекты
+opencanvas query design.fig "//TEXT[@fontSize >= 24]"   # Крупный текст
+opencanvas query design.fig "//*[@opacity < 1]"         # Объекты с неполной прозрачностью
 ```
 
 ### По имени и содержимому
 
 ```sh
-openpencil query design.fig "//TEXT[contains(@name, 'Button')]"
-openpencil query design.fig "//TEXT[contains(@text, 'Hello')]"
+opencanvas query design.fig "//TEXT[contains(@name, 'Button')]"
+opencanvas query design.fig "//TEXT[contains(@text, 'Hello')]"
 ```
 
 ### По иерархии
 
 ```sh
-openpencil query design.fig "//SECTION//TEXT"            # Текст внутри секций
-openpencil query design.fig "//FRAME/TEXT"               # Непосредственные текстовые потомки фреймов
-openpencil query design.fig "//COMPONENT_SET//INSTANCE"  # Экземпляры внутри наборов компонентов
+opencanvas query design.fig "//SECTION//TEXT"            # Текст внутри секций
+opencanvas query design.fig "//FRAME/TEXT"               # Непосредственные текстовые потомки фреймов
+opencanvas query design.fig "//COMPONENT_SET//INSTANCE"  # Экземпляры внутри наборов компонентов
 ```
 
 ### Доступные атрибуты
@@ -95,14 +95,14 @@ openpencil query design.fig "//COMPONENT_SET//INSTANCE"  # Экземпляры 
 ## Свойства объекта
 
 ```sh
-openpencil node design.fig --id 1:23
+opencanvas node design.fig --id 1:23
 ```
 
 ## Страницы и переменные
 
 ```sh
-openpencil pages design.fig
-openpencil variables design.fig
+opencanvas pages design.fig
+opencanvas variables design.fig
 ```
 
 ## Работа с открытым приложением
@@ -110,24 +110,24 @@ openpencil variables design.fig
 Если настольное приложение запущено, не указывайте путь к файлу. CLI подключится по RPC к открытому документу:
 
 ```sh
-openpencil documents list
-openpencil tree
-openpencil tree --document-id tab-123 --page-id 0:1
-openpencil eval --document-id tab-123 --page-id 0:1 -c "..."
+opencanvas documents list
+opencanvas tree
+opencanvas tree --document-id tab-123 --page-id 0:1
+opencanvas eval --document-id tab-123 --page-id 0:1 -c "..."
 ```
 
-Для автоматизированных процессов сначала вызовите `openpencil documents list --json`, а затем явно передавайте `--document-id` и `--page-id`, не полагаясь на видимую активную вкладку или страницу. Как открывать, сохранять, переключать и закрывать документы, отменять изменения, менять настройки и вызывать любые инструменты редактора, описано в [Controlling the App](/developers/cli/app-control).
+Для автоматизированных процессов сначала вызовите `opencanvas documents list --json`, а затем явно передавайте `--document-id` и `--page-id`, не полагаясь на видимую активную вкладку или страницу. Как открывать, сохранять, переключать и закрывать документы, отменять изменения, менять настройки и вызывать любые инструменты редактора, описано в [Controlling the App](/developers/cli/app-control).
 
 ## Проверка качества
 
 Проверка имён, компоновки, структуры и доступности:
 
 ```sh
-openpencil lint design.fig
-openpencil lint design.pen --preset strict
-openpencil lint design.fig --rule color-contrast
-openpencil lint design.fig --list-rules
-openpencil lint design.fig --fix -o fixed.fig
+opencanvas lint design.fig
+opencanvas lint design.pen --preset strict
+opencanvas lint design.fig --rule color-contrast
+opencanvas lint design.fig --list-rules
+opencanvas lint design.fig --fix -o fixed.fig
 ```
 
 Добавьте `--json`, если результат будет обрабатывать другая программа: каждое сообщение содержит `fix` и `suggestions` в виде данных. `--fix` применяет безопасные исправления — привязывает цвета к подходящим переменным цвета и округляет геометрию до целых пикселей — и записывает результат в файл `.fig`, указанный в `-o`.
@@ -137,5 +137,5 @@ openpencil lint design.fig --fix -o fixed.fig
 Все команды поддерживают `--json`. Результат можно передать `jq`, проверке CI или другой программе:
 
 ```sh
-openpencil tree design.fig --json | jq '.children[] | .name'
+opencanvas tree design.fig --json | jq '.children[] | .name'
 ```

@@ -1,9 +1,9 @@
 import { onScopeDispose, provide, ref, shallowRef } from 'vue'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
-// The app's module that points Core at the files the openPencil() Vite plugin serves.
+// The app's module that points Core at the files the openCanvas() Vite plugin serves.
 import '@/app/editor/canvas/canvaskit'
 import { COLLAB_KEY, useCollab } from '@/app/collab/use'
 import { provideTabEditorStore } from '@/app/editor/active-store'

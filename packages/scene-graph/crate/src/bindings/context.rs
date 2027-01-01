@@ -6,11 +6,11 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
-use open_pencil_fig::Document;
-use open_pencil_fig::expand::OccurrenceId;
-use open_pencil_fig::index::RecordId;
-use open_pencil_fig::model::NodeChange;
-use open_pencil_fig::properties::Properties;
+use opencanvas_fig::Document;
+use opencanvas_fig::expand::OccurrenceId;
+use opencanvas_fig::index::RecordId;
+use opencanvas_fig::model::NodeChange;
+use opencanvas_fig::properties::Properties;
 
 use super::layers::{Layer, Overridden};
 use super::read::consumption_entries;
@@ -219,7 +219,7 @@ impl<'a> Context<'a> {
 fn variables_bound_by(variables: &Variables, record: &NodeChange, found: &mut Vec<Id>) {
     fn visit(
         variables: &Variables,
-        data: &open_pencil_fig::model::VariableData,
+        data: &opencanvas_fig::model::VariableData,
         found: &mut Vec<Id>,
     ) {
         let Some(value) = data.value.as_deref() else {

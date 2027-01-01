@@ -1,14 +1,14 @@
 import type { Image } from '@figma/plugin-typings/plugin-api-standalone'
 import * as v from 'valibot'
 
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 import {
   computeImageHash,
   imageHeader,
   imageSize,
   type ImageMimeType
-} from '@open-pencil/scene-graph/images'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@opencanvas/scene-graph/images'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { graphOf } from '#core/figma-api/graph'
 import { invalid, parseFigma, received } from '#core/figma-api/validation'

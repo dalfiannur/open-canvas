@@ -3,7 +3,7 @@
 
 use std::ops::Range;
 
-use open_pencil_native_model::text::{Item as ListItem, Items, ListType, Segment, Style};
+use opencanvas_native_model::text::{Item as ListItem, Items, ListType, Segment, Style};
 use rune::{
     LineCap, LineHeightMode, Shape, TextStyle,
     text::{measure, measure_line_metrics_styled, measure_styled},
@@ -190,7 +190,7 @@ impl Builder<'_> {
             at: [x, place.y],
             width,
             wrap: false,
-            align: open_pencil_native_model::text::Align::Left,
+            align: opencanvas_native_model::text::Align::Left,
             style,
             fixed_lines: true,
             largest: em,

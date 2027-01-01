@@ -1,13 +1,13 @@
 import { onScopeDispose, shallowRef, type ShallowRef } from 'vue'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import { documentThumbnailSubject } from '@open-pencil/core/io/formats/fig'
+import { resolveEditorProfile } from '@opencanvas/core'
+import { documentThumbnailSubject } from '@opencanvas/core/io/formats/fig'
 import {
   thumbnailFrame,
   tilesCanHoldPage,
   type ThumbnailFrame
-} from '@open-pencil/core/io/formats/raster'
-import { documentThumbnailId } from '@open-pencil/scene-graph/thumbnail'
+} from '@opencanvas/core/io/formats/raster'
+import { documentThumbnailId } from '@opencanvas/scene-graph/thumbnail'
 
 import type { EditorStore } from '@/app/editor/session'
 import {

@@ -1,4 +1,4 @@
-import type { CanvasKit, Image, TypefaceFontProvider } from '@open-pencil/canvaskit'
+import type { CanvasKit, Image, TypefaceFontProvider } from '@opencanvas/canvaskit'
 
 import { NOTO_COLOR_EMOJI_FAMILY } from '#core/text/emoji'
 import { makeParagraphBuilder } from '#core/text/font/collection'

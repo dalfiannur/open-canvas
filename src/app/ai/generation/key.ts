@@ -9,8 +9,8 @@ import {
   type ImageGenerationRequest,
   type ImageGenerator,
   MAX_IMAGE_REFERENCES
-} from '@open-pencil/core/tools'
-import { withDeadline } from '@open-pencil/std/timing'
+} from '@opencanvas/core/tools'
+import { withDeadline } from '@opencanvas/std/timing'
 
 import type { ModelCredentialStore } from '@/app/ai/providers/types'
 import type { FetchFunction } from '@/app/http/types'

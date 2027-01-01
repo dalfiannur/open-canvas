@@ -1,7 +1,7 @@
 import { expect, jest, spyOn, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { fetchStub } from '@opencanvas/test-support/fetch'
 
 import { createS3StorageAdapter } from '@/app/integrations/storage/s3/adapter'
 import { readDownloadStream } from '@/app/integrations/storage/s3/client'

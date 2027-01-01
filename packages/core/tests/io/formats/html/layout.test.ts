@@ -1,18 +1,18 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { sceneGraphFromStyledHTML } from '@open-pencil/core/io/formats/html/layers'
+import { readHTMLDocument } from '@opencanvas/core/io/formats/html/import'
+import { sceneGraphFromStyledHTML } from '@opencanvas/core/io/formats/html/layers'
 import type {
   DesignElement,
   DesignLayout,
   DesignNode,
   DesignStyleDeclaration
-} from '@open-pencil/dom-css'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { layoutSizing } from '@open-pencil/scene-graph/layout'
-import { rect } from '@open-pencil/test-support/geometry'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+} from '@opencanvas/dom-css'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { layoutSizing } from '@opencanvas/scene-graph/layout'
+import { rect } from '@opencanvas/test-support/geometry'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 
 import { fontManager } from '#core/text/font/manager'
 

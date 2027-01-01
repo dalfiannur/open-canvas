@@ -13,14 +13,14 @@ import {
   FigmaAPI,
   type FigmaComponentNode,
   type FigmaComponentSetNode
-} from '@open-pencil/core/figma-api'
-import { exportFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec, type NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { parseVariantName } from '@open-pencil/scene-graph/variant-name'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/figma-api'
+import { exportFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec, type NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { parseVariantName } from '@opencanvas/scene-graph/variant-name'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { cloneSceneGraphForFigExport } from '#core/kiwi/fig/parse/transfer'
 import { releaseFigArchive } from '#core/kiwi/fig/session/archive/access'

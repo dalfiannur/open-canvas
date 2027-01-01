@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
 
-import { nodeToXPath } from '@open-pencil/core/xpath'
+import { nodeToXPath } from '@opencanvas/core/xpath'
 
 import { useComments } from '@/app/comments/use'
 import type { EditorStore } from '@/app/editor/active-store'

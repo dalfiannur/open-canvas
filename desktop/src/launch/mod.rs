@@ -33,19 +33,6 @@ pub struct PendingOpen(Mutex<Vec<PendingOpenFile>>);
 #[derive(Default)]
 pub struct PendingRooms(Mutex<Vec<String>>);
 
-/// Cloud invitations and shared links from `opencanvas://cloud` links, waiting for the frontend.
-#[derive(Default)]
-pub struct PendingCloudLinks(Mutex<Vec<links::CloudLink>>);
-
-#[tauri::command]
-pub fn take_pending_cloud_links(state: tauri::State<PendingCloudLinks>) -> Vec<links::CloudLink> {
-    state
-        .0
-        .lock()
-        .map(|mut pending| pending.drain(..).collect())
-        .unwrap_or_default()
-}
-
 /// Native-test builds take a link through the same path a launch or an opened URL does.
 #[cfg(feature = "native-test")]
 #[tauri::command]
@@ -114,7 +101,6 @@ pub fn queue_open_paths<R: tauri::Runtime>(app: &tauri::AppHandle<R>, paths: Vec
 pub fn queue_deep_links<R: tauri::Runtime>(app: &tauri::AppHandle<R>, urls: &[url::Url]) {
     let mut files = Vec::new();
     let mut rooms = Vec::new();
-    let mut cloud_links = Vec::new();
     for url in urls.iter().filter(|url| links::is_app_link(url)) {
         match links::parse_deep_link(url) {
             Ok(links::DeepLink::Open(open)) => files.push(PendingOpenFile {
@@ -123,8 +109,7 @@ pub fn queue_deep_links<R: tauri::Runtime>(app: &tauri::AppHandle<R>, urls: &[ur
                 deep_link: true,
             }),
             Ok(links::DeepLink::Join(join)) => rooms.push(join.room),
-            Ok(links::DeepLink::Cloud(link)) => cloud_links.push(link),
-            // Cloud links carry a secret in the fragment, so a refused link is not echoed.
+            // A room link is a secret, so a refused link is not echoed.
             Err(error) => eprintln!(
                 "[deep-link] refused {}: {error:?}",
                 url.host_str().unwrap_or("")
@@ -134,22 +119,6 @@ pub fn queue_deep_links<R: tauri::Runtime>(app: &tauri::AppHandle<R>, urls: &[ur
 
     queue_pending(app, files);
     queue_rooms(app, rooms);
-    queue_cloud_links(app, cloud_links);
-}
-
-fn queue_cloud_links<R: tauri::Runtime>(app: &tauri::AppHandle<R>, links: Vec<links::CloudLink>) {
-    if links.is_empty() {
-        return;
-    }
-
-    if let Ok(mut pending) = app.state::<PendingCloudLinks>().0.lock() {
-        pending.extend(links);
-    }
-
-    let _ = app.emit("open-cloud-links", ());
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.set_focus();
-    }
 }
 
 fn queue_rooms<R: tauri::Runtime>(app: &tauri::AppHandle<R>, rooms: Vec<String>) {

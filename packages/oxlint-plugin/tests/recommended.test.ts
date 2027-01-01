@@ -23,18 +23,18 @@ const presetSchema = v.pipe(
 )
 /** Rules that fit only some code, which a project turns on where they apply. */
 const OPT_IN = new Set([
-  '@open-pencil/security/no-dynamic-html',
-  '@open-pencil/data/no-raw-runtime-effect',
-  '@open-pencil/data/no-raw-sql',
-  '@open-pencil/security/no-unvalidated-route-params'
+  '@opencanvas/security/no-dynamic-html',
+  '@opencanvas/data/no-raw-runtime-effect',
+  '@opencanvas/data/no-raw-sql',
+  '@opencanvas/security/no-unvalidated-route-params'
 ])
 
-/** The domain plugins, by the domain each names: `@open-pencil/<domain>`. */
+/** The domain plugins, by the domain each names: `@opencanvas/<domain>`. */
 const PLUGINS = { data, imports, runtime, security, structure, types }
 
-/** Every rule the domain plugins define, by its full `@open-pencil/<domain>/<rule>` ID. */
+/** Every rule the domain plugins define, by its full `@opencanvas/<domain>/<rule>` ID. */
 const PLUGIN_RULES = Object.entries(PLUGINS).flatMap(([domain, plugin]) =>
-  Object.keys(plugin.rules).map((rule) => `@open-pencil/${domain}/${rule}`)
+  Object.keys(plugin.rules).map((rule) => `@opencanvas/${domain}/${rule}`)
 )
 
 async function preset() {
@@ -44,7 +44,7 @@ async function preset() {
 describe('recommended', () => {
   test('turns on every plugin rule but the opt-in ones, and only rules the plugin has', async () => {
     const { rules } = await preset()
-    const enabled = Object.keys(rules).filter((rule) => rule.startsWith('@open-pencil/'))
+    const enabled = Object.keys(rules).filter((rule) => rule.startsWith('@opencanvas/'))
     expect(enabled.toSorted()).toEqual(PLUGIN_RULES.filter((rule) => !OPT_IN.has(rule)).toSorted())
   })
 
@@ -59,7 +59,7 @@ describe('recommended', () => {
     )
     const domains = Object.keys(PLUGINS)
     expect(Object.values(PLUGINS).map((plugin) => plugin.meta?.name)).toEqual(
-      domains.map((domain) => `@open-pencil/${domain}`)
+      domains.map((domain) => `@opencanvas/${domain}`)
     )
     expect(domains).toEqual([...DOMAINS])
     expect(Object.keys(manifest.exports).filter((path) => path !== './recommended')).toEqual(
@@ -73,7 +73,7 @@ describe('recommended', () => {
   })
 
   test('Oxlint accepts it with the plugin and reports built-in and plugin rules', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'open-pencil-oxlint-recommended-'))
+    const directory = await mkdtemp(join(tmpdir(), 'opencanvas-oxlint-recommended-'))
     try {
       const fixture = join(directory, 'fixture.ts')
       await writeFile(
@@ -84,7 +84,7 @@ describe('recommended', () => {
         (diagnostic) => diagnostic.code
       )
       expect(codes).toContain('eslint(eqeqeq)')
-      expect(codes).toContain('@open-pencil/runtime(no-silent-catch)')
+      expect(codes).toContain('@opencanvas/runtime(no-silent-catch)')
     } finally {
       await rm(directory, { recursive: true, force: true })
     }

@@ -1,4 +1,4 @@
-import { cubicPoint } from '@open-pencil/scene-graph/geometry'
+import { cubicPoint } from '@opencanvas/scene-graph/geometry'
 
 import { isLineSegment, segmentToAbsolute, splitCubicAt } from './curve-math'
 import { reindexRegionLoops, remapRegions } from './regions/remap'
@@ -18,8 +18,8 @@ import type {
   VectorRegion,
   VectorSegment,
   VectorVertex
-} from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 function finishSplitSegment(
   network: VectorNetwork,

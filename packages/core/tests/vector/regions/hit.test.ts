@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { VectorNetwork, VectorSegment } from '@open-pencil/scene-graph'
+import type { VectorNetwork, VectorSegment } from '@opencanvas/scene-graph'
 
 import { regionAtPoint, regionHatchPeriod, regionVertexIndices } from '#core/vector/regions/hit'
 

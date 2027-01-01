@@ -13,7 +13,7 @@ const reasons: Record<MCPFailureCode, MCPFailure> = {
   outdated: { code: 'outdated', detail: '0.15.1' },
   'permission-denied': {
     code: 'permission-denied',
-    detail: 'shell command openpencil-mcp-http not allowed by ACL'
+    detail: 'shell command opencanvas-mcp-http not allowed by ACL'
   },
   exited: { code: 'exited', detail: 'code=1 signal=null Error: Cannot find module' },
   'port-in-use': { code: 'port-in-use', detail: '7650' },
@@ -53,7 +53,7 @@ export const Outdated = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByText(/The running MCP server is v0\.15\.1/)).toBeVisible()
-    await expect(canvas.getByText(/npm i -g @open-pencil\/mcp@/)).toBeVisible()
+    await expect(canvas.getByText(/npm i -g @opencanvas\/mcp@/)).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Copy prompt for your agent' })).toBeVisible()
     await expect(canvas.queryByRole('button', { name: 'Restart MCP server' })).toBeNull()
     // The running version is already in the guidance, so it is not repeated under Details.

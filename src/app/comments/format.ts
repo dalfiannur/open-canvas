@@ -146,9 +146,17 @@ export function continueList({ value, start, end }: CommentEdit): CommentEdit | 
   return { value: value.slice(0, start) + inserted + value.slice(end), start: at, end: at }
 }
 
+/**
+ * The text with each link naming a person, as `[@Ana](openpencil://person/<account>)`, as that
+ * name alone. Older versions wrote these links, whose address opens nothing.
+ */
+export function mentionsAsText(text: string): string {
+  return text.replace(/\[((?:\\.|[^\]\\])*)\]\(openpencil:\/\/person\/[\w-]+\)/gu, '$1')
+}
+
 /** A comment's text without its Markdown, for the one-paragraph preview in the comments list. */
 export function commentPreview(text: string): string {
-  return text
+  return mentionsAsText(text)
     .replace(/\[([^\]]*)\]\([^)]*\)/gu, '$1')
     .replace(/(\*\*|~~|\*|~)(\S(?:.*?\S)?)\1/gu, '$2')
     .replace(/^\s*(?:\d+\.|[-*])\s+/gmu, '')

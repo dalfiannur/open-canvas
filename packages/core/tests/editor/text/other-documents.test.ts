@@ -2,11 +2,11 @@ import { expect, test } from 'bun:test'
 
 import { pick } from 'es-toolkit'
 
-import type { CanvasKit } from '@open-pencil/canvaskit'
-import { createEditor } from '@open-pencil/core'
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import { createDeferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { CanvasKit } from '@opencanvas/canvaskit'
+import { createEditor } from '@opencanvas/core'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import { createDeferred } from '@opencanvas/std/async'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { fontManager } from '#core/text/font/manager'
 

@@ -3,8 +3,8 @@ import { parseArgs } from 'node:util'
 
 import { median } from 'es-toolkit/math'
 
-import { createFigDocumentSession } from '@open-pencil/fig'
-import { loadFigDataDecompressor } from '@open-pencil/kiwi/fig/container'
+import { createFigDocumentSession } from '@opencanvas/fig'
+import { loadFigDataDecompressor } from '@opencanvas/kiwi/fig/container'
 
 interface PageTiming {
   name: string

@@ -8,11 +8,11 @@
  */
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { loadFigFixture, readFigFixture } from '@open-pencil/test-support/fig/fixtures'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { loadFigFixture, readFigFixture } from '@opencanvas/test-support/fig/fixtures'
 
 import { exportFigFile } from '#core/io/formats/fig/export'
 import { parseFigFile } from '#core/io/formats/fig/read'

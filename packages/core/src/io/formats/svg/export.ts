@@ -6,10 +6,10 @@ import {
   getWorldMatrix,
   localTransformFromWorld,
   skewMatrix
-} from '@open-pencil/scene-graph/coordinate'
-import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
-import { drawsStroke } from '@open-pencil/scene-graph/geometry'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
+} from '@opencanvas/scene-graph/coordinate'
+import { CSS_BLEND_MODE } from '@opencanvas/scene-graph/css'
+import { drawsStroke } from '@opencanvas/scene-graph/geometry'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
 
 import { isPathTextWithStrokeGeometry } from '#core/canvas/strokes/dispatch'
 import { exportBounds } from '#core/io/formats/raster'
@@ -29,12 +29,12 @@ import { round } from './paths'
 
 export { geometryBlobToSVGPath, nodeOutlinePath, type OutlineNode } from './paths'
 
-import type { ColorProfile, Fill, SceneGraph, SceneNode, Stroke } from '@open-pencil/scene-graph'
-import { paintOrder } from '@open-pencil/scene-graph/layout'
-import { clipsChildren } from '@open-pencil/scene-graph/node-defaults'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import { hasRegionFills } from '@open-pencil/scene-graph/vector-network'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { ColorProfile, Fill, SceneGraph, SceneNode, Stroke } from '@opencanvas/scene-graph'
+import { paintOrder } from '@opencanvas/scene-graph/layout'
+import { clipsChildren } from '@opencanvas/scene-graph/node-defaults'
+import { isDrawnPaint } from '@opencanvas/scene-graph/paints'
+import { hasRegionFills } from '@opencanvas/scene-graph/vector-network'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { booleanOutlines, type SVGBooleanOutlines } from './boolean/outline'
 import { renderMaskedChildren } from './masks'

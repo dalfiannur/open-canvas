@@ -9,26 +9,14 @@ const ROOT_DOCS = new Set([
 const DOC_ASSET = /\.(?:md|png|jpe?g|gif|webp|svg|ico|pdf|woff2?|ttf)$/i
 
 /**
- * `code` runs the full suites, and `cloud` adds the Cloud suites when a change reaches what the
- * Cloud package is built from. `verified`: a merge queue commit whose exact tree already passed its
+ * `code` runs the full suites. `verified`: a merge queue commit whose exact tree already passed its
  * pull request's CI.
  */
-export type ChangeScope = 'docs' | 'code' | 'cloud' | 'verified'
+export type ChangeScope = 'docs' | 'code' | 'verified'
 
-/**
- * Routes a change by its paths. `cloudInputs` lists what the Cloud suites depend on (`cloudInputs`
- * in `cloud-inputs.ts`), or is `'all'` when that list couldn't be read; a change that touches none
- * of them skips those suites.
- */
-export function classifyPaths(
-  paths: readonly string[],
-  cloudInputs: readonly string[] | 'all'
-): Exclude<ChangeScope, 'verified'> {
-  // An empty or unknown diff runs everything.
-  if (paths.length === 0) return 'cloud'
-  if (isDocumentation(paths)) return 'docs'
-  if (cloudInputs === 'all') return 'cloud'
-  return paths.some((path) => touchesInput(path, cloudInputs)) ? 'cloud' : 'code'
+/** Routes a change by its paths; an empty or unknown diff runs the full suites. */
+export function classifyPaths(paths: readonly string[]): Exclude<ChangeScope, 'verified'> {
+  return paths.length > 0 && isDocumentation(paths) ? 'docs' : 'code'
 }
 
 /** Configuration Rust tools read, wherever it is: lints, formatting, and dependency policy. */
@@ -90,14 +78,12 @@ export const CODE_JOBS = [
 ] as const
 /** Code jobs that run only when a change reaches the Rust inputs (`touchesRust`). */
 export const RUST_JOBS = ['native-test-contracts', 'rust-crates', 'native-window'] as const
-export const CLOUD_JOBS = ['cloud-tests', 'cloud-storage'] as const
 export const DOCS_JOB = 'documentation'
 export const ALWAYS_JOBS = ['commit-messages'] as const
 /** The jobs each scope runs besides `ALWAYS_JOBS`; a verified tree runs none of them. */
 const SELECTED_JOBS = new Map<string, readonly string[]>([
   ['docs', [DOCS_JOB]],
   ['code', CODE_JOBS],
-  ['cloud', [...CODE_JOBS, ...CLOUD_JOBS]],
   ['verified', []]
 ] satisfies [ChangeScope, readonly string[]][])
 
@@ -114,7 +100,7 @@ export function gateErrors(needs: Partial<Record<string, JobStatus>>): string[] 
   const scope = detection.outputs?.scope
   const selected = scope ? SELECTED_JOBS.get(scope) : undefined
   if (!selected) return ['Invalid or missing change scope']
-  const runsCode = scope === 'code' || scope === 'cloud'
+  const runsCode = scope === 'code'
   const rust = detection.outputs?.rust
   if (runsCode && rust !== 'true' && rust !== 'false') return ['Invalid or missing Rust routing']
   const required: readonly string[] = [
@@ -122,15 +108,12 @@ export function gateErrors(needs: Partial<Record<string, JobStatus>>): string[] 
     ...selected,
     ...(runsCode && rust === 'true' ? RUST_JOBS : [])
   ]
-  const excluded = [...CODE_JOBS, ...RUST_JOBS, ...CLOUD_JOBS, DOCS_JOB].filter(
-    (job) => !required.includes(job)
-  )
+  const excluded = [...CODE_JOBS, ...RUST_JOBS, DOCS_JOB].filter((job) => !required.includes(job))
   const errors = required
     .filter((job) => needs[job]?.result !== 'success')
     .map((job) => `${job} did not succeed`)
   // Unexpected execution is also a policy failure: docs must not run the full suites, code that
-  // doesn't reach Cloud or Rust skips their jobs, and a verified tree runs nothing it already
-  // passed.
+  // doesn't reach Rust skips its jobs, and a verified tree runs nothing it already passed.
   for (const job of excluded) {
     if (needs[job]?.result !== 'skipped') errors.push(`${job} was not skipped for ${scope} routing`)
   }

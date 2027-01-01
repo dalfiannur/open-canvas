@@ -1,7 +1,7 @@
-import type { GUID } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { orderKeyBetween } from '@open-pencil/scene-graph/order-keys'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { orderKeyBetween } from '@opencanvas/scene-graph/order-keys'
 
 import { entryOf, isVariable, type RecordEntry } from './entry'
 import { patchedRecord, type FigRecordFieldPatch } from './fields'

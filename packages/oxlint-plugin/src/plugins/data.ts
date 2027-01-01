@@ -8,9 +8,9 @@ import { valibotSchemaConventionsRule } from '#oxlint-plugin/rules/quality/valib
 import { noRawSQLRule } from '#oxlint-plugin/rules/sql'
 import { definePlugin } from '@oxlint/plugins'
 
-/** OpenPencil's validation and data rules, named `@open-pencil/data/<rule>`. Every rule is off until a configuration turns it on. */
+/** Open Canvas's validation and data rules, named `@opencanvas/data/<rule>`. Every rule is off until a configuration turns it on. */
 export default definePlugin({
-  meta: { name: '@open-pencil/data' },
+  meta: { name: '@opencanvas/data' },
   rules: {
     'no-hand-rolled-base64': noHandRolledBase64Rule,
     'no-raw-runtime-effect': noRawRuntimeEffectRule,

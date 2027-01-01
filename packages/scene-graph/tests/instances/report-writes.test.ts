@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { hasInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 
 import { observeWrites } from '../helpers/observe'
 

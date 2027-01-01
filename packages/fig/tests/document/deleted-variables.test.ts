@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 
 import { materializeDocument } from '#fig/document/materialize'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const LIGHT = guid(10)
 const DARK = guid(11)
@@ -93,7 +93,7 @@ function paintVariable(extra: Partial<NodeChange> = {}): NodeChange {
   }
 }
 
-test('a variable of a type OpenPencil does not model refuses the file without a reporter', () => {
+test('a variable of a type Open Canvas does not model refuses the file without a reporter', () => {
   expect(() => materializeDocument([...records(), paintVariable()])).toThrow(
     'Unsupported document resource VARIABLE: unsupported type PAINT'
   )

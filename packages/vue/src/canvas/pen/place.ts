@@ -1,7 +1,7 @@
 import { minBy } from 'es-toolkit'
 
-import type { Editor } from '@open-pencil/core'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Editor } from '@opencanvas/core'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { pathPointGrid, placePathPoint, toPathGrid } from '#vue/shared/input/snap/point'
 import type { PointSnapResult } from '#vue/shared/input/snap/resolve'

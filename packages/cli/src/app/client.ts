@@ -1,9 +1,9 @@
 import { request as httpRequest } from 'node:http'
 import type { IncomingMessage } from 'node:http'
 
-import { readDiscoveryFile } from '@open-pencil/mcp/discovery'
-import type { DiscoveryInfo } from '@open-pencil/mcp/discovery'
-import { clientRPCDeadline, platformHasUnixSockets } from '@open-pencil/mcp/transport'
+import { readDiscoveryFile } from '@opencanvas/mcp/discovery'
+import type { DiscoveryInfo } from '@opencanvas/mcp/discovery'
+import { clientRPCDeadline, platformHasUnixSockets } from '@opencanvas/mcp/transport'
 
 import type { AppTarget } from '#cli/app/target'
 

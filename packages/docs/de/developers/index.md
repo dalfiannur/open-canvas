@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Entwickler
-description: Designdateien im Terminal per Skript bearbeiten, einen AI-Agenten den Editor steuern lassen oder einen eigenen Editor auf dem OpenPencil-Kern aufbauen.
+description: Designdateien im Terminal per Skript bearbeiten, einen AI-Agenten den Editor steuern lassen oder einen eigenen Editor auf dem Open Canvas-Kern aufbauen.
 ---
 
 # Entwickler
@@ -10,13 +10,13 @@ Alles, was der Editor kann, steht auch außerhalb des Editors zur Verfügung: im
 
 ## Designdateien per Skript bearbeiten
 
-Die `openpencil`-CLI liest, prüft, exportiert und bearbeitet `.fig`- und `.pen`-Dateien, ohne die App zu öffnen, und gibt JSON für Skripte und CI aus. Läuft die Desktop-Anwendung, steuert dieselbe CLI sie: Dokumente öffnen und speichern, Änderungen rückgängig machen, Einstellungen ändern und jedes Editor-Werkzeug aufrufen.
+Die `opencanvas`-CLI liest, prüft, exportiert und bearbeitet `.fig`- und `.pen`-Dateien, ohne die App zu öffnen, und gibt JSON für Skripte und CI aus. Läuft die Desktop-Anwendung, steuert dieselbe CLI sie: Dokumente öffnen und speichern, Änderungen rückgängig machen, Einstellungen ändern und jedes Editor-Werkzeug aufrufen.
 
 <SdkCardGroup>
   <SdkCard title="Befehlsreferenz" to="/reference/cli" description="Alle Befehle und ihre Optionen." />
   <SdkCard title="Dateien untersuchen" to="/de/developers/cli/inspecting" description="Seiten, Objekte, XPath-Abfragen und Designtoken." />
   <SdkCard title="Export mit der CLI" to="/de/developers/cli/exporting" description="Bilder, JSX, HTML, Designtoken und Storybook-Stories." />
-  <SdkCard title="Skripte" to="/de/developers/cli/scripting" description="Die Figma Plugin API und eine openpencil-API über eval." />
+  <SdkCard title="Skripte" to="/de/developers/cli/scripting" description="Die Figma Plugin API und eine opencanvas-API über eval." />
 </SdkCardGroup>
 
 ## Einen AI-Agenten gestalten lassen
@@ -33,7 +33,7 @@ Wenn Sie stattdessen einen Agenten in der App verwenden möchten, lesen Sie [AI-
 
 ## Einen eigenen Editor bauen
 
-`@open-pencil/vue` ist das Vue SDK, mit dem die App gebaut ist: Editor-Kontext, Zeichenfläche, Auswahl, Befehle und Panels ohne vorgegebenes Erscheinungsbild, die Sie selbst gestalten. Die Bibliotheken des Kerns funktionieren auch ohne Vue, im Browser oder auf einem Server.
+`@opencanvas/vue` ist das Vue SDK, mit dem die App gebaut ist: Editor-Kontext, Zeichenfläche, Auswahl, Befehle und Panels ohne vorgegebenes Erscheinungsbild, die Sie selbst gestalten. Die Bibliotheken des Kerns funktionieren auch ohne Vue, im Browser oder auf einem Server.
 
 <SdkCardGroup>
   <SdkCard title="Vue SDK" to="/de/developers/sdk/" description="Den Editor einbetten oder einen spezialisierten Editor bauen." />

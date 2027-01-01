@@ -1,4 +1,4 @@
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import type * as ThemeModule from '@/app/shell/theme'
 
@@ -13,7 +13,7 @@ test('inline effect settings in light', async ({ page }) => {
   const themeModule = await pageModule<typeof ThemeModule>(page, '/src/app/shell/theme.ts')
   await themeModule.evaluate(async (module) => {
     module.useAppTheme().setTheme('light')
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.openCanvas?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     const id = editor.createShape('RECTANGLE', 100, 100, 180, 120)
     editor.updateNode(id, {
@@ -41,7 +41,7 @@ test('switch an effect to Glass and lay out its settings', async ({ page }) => {
   const themeModule = await pageModule<typeof ThemeModule>(page, '/src/app/shell/theme.ts')
   await themeModule.evaluate(async (module) => {
     module.useAppTheme().setTheme('light')
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.openCanvas?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     const id = editor.createShape('RECTANGLE', 100, 100, 180, 120)
     editor.updateNode(id, {
@@ -90,7 +90,7 @@ test('turn a layer blur progressive and drag where it ends', async ({ page }) =>
   const canvas = new CanvasHelper(page)
   await canvas.waitForInit()
   const id = await page.evaluate(() => {
-    const editor = window.openPencil?.getStore?.()
+    const editor = window.openCanvas?.getStore?.()
     if (!editor) throw new Error('Editor unavailable')
     editor.state.zoom = 1
     editor.state.panX = 0
@@ -112,7 +112,7 @@ test('turn a layer blur progressive and drag where it ends', async ({ page }) =>
     return id
   })
   const blur = () =>
-    page.evaluate((id) => window.openPencil?.getStore?.().graph.getNode(id)?.effects[0], id)
+    page.evaluate((id) => window.openCanvas?.getStore?.().graph.getNode(id)?.effects[0], id)
   const section = page.getByRole('region', { name: 'Effects', exact: true })
   await section.getByRole('button', { name: 'Expand effect settings' }).click()
   await expect(section.getByText('Blur', { exact: true })).toBeVisible()

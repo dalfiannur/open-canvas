@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import { imageDataURL } from '@open-pencil/scene-graph/images'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { Theme } from './app.ts'
 

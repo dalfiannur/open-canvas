@@ -2,8 +2,8 @@ import type { YFields } from '#collab/records'
 import { simpleDiffString } from 'lib0/diff'
 import * as Y from 'yjs'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { readSpecBlock, withSpecBlock } from '@open-pencil/scene-graph/specs'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { readSpecBlock, withSpecBlock } from '@opencanvas/scene-graph/specs'
 
 /**
  * The field of a spec block's layer that holds the block's Markdown as a `Y.Text`, so peers typing

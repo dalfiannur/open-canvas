@@ -1,7 +1,7 @@
 //! Layers drawn to pixels of their own: the box they paint in, the elements of them alone, and
 //! those elements rendered off screen by Rune's renderer, so a picture is what the window shows.
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     document::{Affine, Layer, Page, StrokeSide},
     paint::Effect,
     view::corners,

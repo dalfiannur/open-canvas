@@ -1,7 +1,7 @@
 import { layerClassNames } from '#dom-css/behaviours/states/names'
 import dedent from 'dedent'
 
-import { es, jsx } from '@open-pencil/emit'
+import { es, jsx } from '@opencanvas/emit'
 
 import { freeStyles, progressWidth } from '../fields'
 import type { ComponentElement, ComponentModel, ComponentNode, GeneratedKind } from '../model'

@@ -1,8 +1,8 @@
 import { spyOn } from 'bun:test'
 
-import type { ColorSpace, Image } from '@open-pencil/canvaskit'
-import type { ImageFilters } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { ColorSpace, Image } from '@opencanvas/canvaskit'
+import type { ImageFilters } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { makeAdjustedImageShader } from '#core/canvas/images/adjustments'
 import { bakeFromScan, releaseScan, scanSource } from '#core/canvas/images/baked'

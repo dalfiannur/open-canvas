@@ -1,9 +1,9 @@
 import type { Ref } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import type { VariableCollection, VariableType, VariableValue } from '@open-pencil/scene-graph'
-import { defaultVariableValue } from '@open-pencil/scene-graph/variables'
-import { randomHex } from '@open-pencil/std/random'
+import type { Editor } from '@opencanvas/core'
+import type { VariableCollection, VariableType, VariableValue } from '@opencanvas/scene-graph'
+import { defaultVariableValue } from '@opencanvas/scene-graph/variables'
+import { randomHex } from '@opencanvas/std/random'
 
 export function createVariableCollectionActions(editor: Editor, activeCollectionId: Ref<string>) {
   function setActiveCollection(id: string) {

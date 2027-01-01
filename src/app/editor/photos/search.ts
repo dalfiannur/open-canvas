@@ -1,7 +1,7 @@
 import { useLocalStorage, watchDebounced } from '@vueuse/core'
 import { computed, ref, shallowRef, watch } from 'vue'
 
-import { getStockPhotoProvider, type StockPhotoResult } from '@open-pencil/core/tools'
+import { getStockPhotoProvider, type StockPhotoResult } from '@opencanvas/core/tools'
 
 import { pexelsKeyStatus, unsplashKeyStatus } from '@/app/settings/credentials/media'
 
@@ -17,7 +17,7 @@ export const PHOTO_SERVICES: readonly {
   { id: 'pexels', name: 'Pexels', keyURL: 'https://www.pexels.com/api/' }
 ]
 
-const PHOTO_SERVICE_STORAGE_KEY = 'open-pencil:photo-service'
+const PHOTO_SERVICE_STORAGE_KEY = 'opencanvas:photo-service'
 /** Results a page; a multiple of the picker's three columns. */
 const PHOTOS_PER_PAGE = 24
 /** The square a photo placed from the picker is downloaded to cover; the services' regular width. */

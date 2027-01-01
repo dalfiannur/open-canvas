@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import { createEditor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { applyResize, commitResizePreview } from '#vue/shared/input/resize/apply'
 import { tryStartResize } from '#vue/shared/input/resize/start'

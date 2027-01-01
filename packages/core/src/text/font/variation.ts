@@ -1,13 +1,13 @@
 import { compact, uniq } from 'es-toolkit'
 
-import type { FontVariation } from '@open-pencil/scene-graph'
+import type { FontVariation } from '@opencanvas/scene-graph'
 import {
   namesWeight,
   parseFontStyle,
   styleSpelling,
   styleToWeight,
   type FontFamilyStyle
-} from '@open-pencil/scene-graph/font-style'
+} from '@opencanvas/scene-graph/font-style'
 
 import { tableRecords, type TableRecord } from '#core/text/font/installed/sfnt'
 

@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core'
 
-import { setFigCanvasCompressor } from '@open-pencil/core/io/formats/fig'
+import { setFigCanvasCompressor } from '@opencanvas/core/io/formats/fig'
 
 /**
  * The desktop app compresses a save's document data in Rust, on a blocking thread, since high

@@ -1,5 +1,5 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { BlendMode, SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { BlendMode, SceneGraph, SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { backdropReach } from '#core/canvas/renderer/visual-bounds'

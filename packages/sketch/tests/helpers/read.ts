@@ -1,5 +1,5 @@
-import { parseSketchFile, type SketchLayer, type SketchReadOptions } from '@open-pencil/sketch'
-import { sketchArchive, type ArchiveOptions } from '@open-pencil/test-support/sketch/archive'
+import { parseSketchFile, type SketchLayer, type SketchReadOptions } from '@opencanvas/sketch'
+import { sketchArchive, type ArchiveOptions } from '@opencanvas/test-support/sketch/archive'
 
 /** Reads one page of `layers` and returns the page's nodes from the top, in order. */
 export function readLayers(

@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import type { ConstraintType } from '@open-pencil/scene-graph'
+import type { ConstraintType } from '@opencanvas/scene-graph'
 
 import DesignPanel from '@/components/DesignPanel.vue'
 

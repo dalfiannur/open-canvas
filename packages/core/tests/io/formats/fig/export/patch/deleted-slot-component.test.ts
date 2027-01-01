@@ -1,15 +1,15 @@
 import { beforeAll, expect, test } from 'bun:test'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
 import {
   exportFigFile,
   isFigPagePending,
   parseFigFile,
   populateFigPage
-} from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { createShaderEffect, withShaderPaints } from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { createShaderEffect, withShaderPaints } from '@opencanvas/scene-graph/shaders'
 
 beforeAll(initCodec)
 

@@ -1,4 +1,4 @@
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { APP_VERSION } from '@/app/runtime/version'
 
@@ -6,7 +6,7 @@ import { APP_VERSION } from '@/app/runtime/version'
  * The server's npm package, which someone installs themselves where the app cannot start
  * programs; elsewhere the desktop app runs the copy it ships.
  */
-export const MCP_PACKAGE_NAME = '@open-pencil/mcp'
+export const MCP_PACKAGE_NAME = '@opencanvas/mcp'
 
 /** Installs Open Canvas's MCP server at the version that matches the app. */
 export const MCP_INSTALL_COMMAND = `npm i -g ${MCP_PACKAGE_NAME}@${APP_VERSION}`

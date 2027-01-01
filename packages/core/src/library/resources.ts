@@ -6,28 +6,28 @@ import type {
   Variable,
   VariableCollection,
   VariableCollectionMode
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   collectionAssetKey,
   derivedAssetVersion,
   styleAssetKey,
   variableAssetKey
-} from '@open-pencil/scene-graph/asset-keys'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { copyImages } from '@open-pencil/scene-graph/images'
-import { remapInstanceOverrideState } from '@open-pencil/scene-graph/instances/overrides'
+} from '@opencanvas/scene-graph/asset-keys'
+import { cloneNodeProps } from '@opencanvas/scene-graph/copy'
+import { copyImages } from '@opencanvas/scene-graph/images'
+import { remapInstanceOverrideState } from '@opencanvas/scene-graph/instances/overrides'
 import {
   internalCanvas,
   newSharedStyleId,
   sharedStyleLayers
-} from '@open-pencil/scene-graph/shared-styles'
+} from '@opencanvas/scene-graph/shared-styles'
 import {
   layerDependencies,
   remappedResourceReferences,
   variableDependencies,
   type ResourceReferences
-} from '@open-pencil/scene-graph/transfer'
-import { mapVariableValueReferences } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/transfer'
+import { mapVariableValueReferences } from '@opencanvas/scene-graph/variables'
 
 import { applyLayerChanges } from '#core/figma-api/accessors/utils'
 import { restyleUsers } from '#core/figma-api/styles/apply'

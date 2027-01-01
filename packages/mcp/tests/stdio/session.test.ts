@@ -4,8 +4,8 @@ import type { AddressInfo } from 'node:net'
 
 import type { JSONRPCMessage } from '@modelcontextprotocol/server'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
+import { createDeferred } from '@opencanvas/std/async'
+import { DEADLINE_MS, withDeadline } from '@opencanvas/std/timing'
 
 import { createMCPSession } from '#mcp/stdio/session'
 
@@ -46,7 +46,7 @@ function scripted(replies: (Reply | Promise<Reply>)[], refreshAuth = async () =>
         session: headers?.['mcp-session-id'],
         body,
         version: headers?.['mcp-protocol-version'],
-        resumes: headers?.['x-openpencil-resumes']
+        resumes: headers?.['x-opencanvas-resumes']
       })
       const reply = await replies.shift()
       if (!reply) throw new Error(`No reply queued for ${method}`)

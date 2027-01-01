@@ -1,16 +1,16 @@
 import { groupBy } from 'es-toolkit/array'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { CharacterStyleOverride, DerivedTextGlyph, SceneNode } from '@open-pencil/scene-graph'
-import { faceStyleKey, normalizeFontFamily } from '@open-pencil/scene-graph/font-style'
-import { rangeFontStyle } from '@open-pencil/scene-graph/shared-styles'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { CharacterStyleOverride, DerivedTextGlyph, SceneNode } from '@opencanvas/scene-graph'
+import { faceStyleKey, normalizeFontFamily } from '@opencanvas/scene-graph/font-style'
+import { rangeFontStyle } from '@opencanvas/scene-graph/shared-styles'
 import {
   hasTextList,
   lineHeightPixels,
   paragraphIndexAt,
   textParagraphRanges
-} from '@open-pencil/scene-graph/text'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/text'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import type { FigBlobTable } from '../blobs'
 import type { PlacedTextGlyph, TextDecorationRecord } from '../export/runtime'

@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
@@ -45,8 +45,8 @@ const CHAPTERS = [
 ]
 
 /**
- * A document shaped like the demo tour, which Cloud serves and a unit test cannot fetch: a page
- * of chapter sections side by side, each holding a Hero frame with a layer in it.
+ * A document shaped like the demo tour: a page of chapter sections side by side, each holding a
+ * Hero frame with a layer in it.
  */
 function tourStore(): { store: EditorStore; hero: string } {
   const store = createEditorStore()

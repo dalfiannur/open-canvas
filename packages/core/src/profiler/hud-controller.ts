@@ -1,4 +1,4 @@
-import type { CanvasKit, Canvas, Font } from '@open-pencil/canvaskit'
+import type { CanvasKit, Canvas, Font } from '@opencanvas/canvaskit'
 
 import type { FrameStats } from './frame/stats'
 import { HudRenderer } from './hud-renderer'

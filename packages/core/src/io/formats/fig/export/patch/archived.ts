@@ -1,5 +1,5 @@
-import { figCheckpointNewLayers, figCheckpointRecords } from '@open-pencil/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { figCheckpointNewLayers, figCheckpointRecords } from '@opencanvas/fig'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { readerCheckpoint } from '#core/kiwi/fig/session/document-state'
 

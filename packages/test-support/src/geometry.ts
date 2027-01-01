@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 type FixtureNode = Pick<
   SceneNode,

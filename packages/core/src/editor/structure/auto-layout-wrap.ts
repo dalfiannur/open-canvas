@@ -1,7 +1,7 @@
-import type { LayoutMode, SceneNode } from '@open-pencil/scene-graph'
-import { getAxisAlignedBoundsInParent } from '@open-pencil/scene-graph/coordinate'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
+import type { LayoutMode, SceneNode } from '@opencanvas/scene-graph'
+import { getAxisAlignedBoundsInParent } from '@opencanvas/scene-graph/coordinate'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
 
 import { recordEdit } from '#core/editor/history/edit'
 import { wrapParentId } from '#core/editor/structure/container-wrap'

@@ -3,8 +3,8 @@ import { describe, expect, spyOn, test } from 'bun:test'
 import { asRenderer } from '#core-tests/canvas/helpers'
 import { asPageNode, createAPI } from '#core-tests/helpers/figma-api'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
 
 import { makeBooleanOperationPath } from '#core/canvas/boolean'
 import { NodePathCaches } from '#core/canvas/paths/cache'

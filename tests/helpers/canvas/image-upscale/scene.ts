@@ -1,5 +1,5 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
 
 const TILES: Partial<SceneNode>[] = [
   { x: 40, y: 40, width: 192, height: 128 },

@@ -1,6 +1,6 @@
 import { escapeRegExp } from 'es-toolkit/string'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 
 export interface TextSearchOptions {
   matchCase: boolean

@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { isJSONRPCRequest, type JSONRPCMessage } from '@modelcontextprotocol/server'
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { MCP_VERSION } from '#mcp/server'
 import { createStdioRPCBridge } from '#mcp/stdio/bridge'
@@ -17,7 +17,7 @@ if (process.argv.includes('--version')) {
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
   process.stdout.write(
-    `openpencil-mcp\n\n` +
+    `opencanvas-mcp\n\n` +
       `Start the Open Canvas MCP stdio bridge.\n\n` +
       `Connects to the MCP server via Unix domain socket on macOS/Linux ` +
       `(with TCP fallback) or via TCP on Windows.\n` +
@@ -27,33 +27,33 @@ if (process.argv.includes('--help') || process.argv.includes('-h')) {
       `  --help, -h    Show this help message\n` +
       `  --version     Print the version\n\n` +
       `Environment variables:\n` +
-      `  OPENPENCIL_MCP_SOCKET        Override socket path (auto-discovered from discovery file when unset)\n` +
-      `  OPENPENCIL_MCP_AUTH_TOKEN    Bearer token for RPC auth\n` +
-      `  OPENPENCIL_MCP_ROOT          Optional further restriction on the server's file directories\n` +
+      `  OPENCANVAS_MCP_SOCKET        Override socket path (auto-discovered from discovery file when unset)\n` +
+      `  OPENCANVAS_MCP_AUTH_TOKEN    Bearer token for RPC auth\n` +
+      `  OPENCANVAS_MCP_ROOT          Optional further restriction on the server's file directories\n` +
       `                               (default: use the server configuration)\n` +
-      `  OPENPENCIL_MCP_EVAL          Set to 1 to enable the eval tool\n` +
-      `  OPENPENCIL_MCP_DISABLED_TOOLS Comma-separated tool names to omit; defaults to the app setting\n` +
-      `  OPENPENCIL_MCP_SCOPE         "selection" to read only the selected layers; defaults to the app setting\n`
+      `  OPENCANVAS_MCP_EVAL          Set to 1 to enable the eval tool\n` +
+      `  OPENCANVAS_MCP_DISABLED_TOOLS Comma-separated tool names to omit; defaults to the app setting\n` +
+      `  OPENCANVAS_MCP_SCOPE         "selection" to read only the selected layers; defaults to the app setting\n`
   )
   process.exit(0)
 }
 
 // These headers can only narrow what the server already allows.
 const restrictions: Record<string, string> = {
-  'x-openpencil-stdio': '1',
-  'x-openpencil-scope': parseToolScope(process.env.OPENPENCIL_MCP_SCOPE),
-  'x-openpencil-disabled-tools': process.env.OPENPENCIL_MCP_DISABLED_TOOLS ?? '',
-  'x-openpencil-disable-eval': process.env.OPENPENCIL_MCP_EVAL === '1' ? '0' : '1'
+  'x-opencanvas-stdio': '1',
+  'x-opencanvas-scope': parseToolScope(process.env.OPENCANVAS_MCP_SCOPE),
+  'x-opencanvas-disabled-tools': process.env.OPENCANVAS_MCP_DISABLED_TOOLS ?? '',
+  'x-opencanvas-disable-eval': process.env.OPENCANVAS_MCP_EVAL === '1' ? '0' : '1'
 }
-const root = process.env.OPENPENCIL_MCP_ROOT?.trim()
-if (root) restrictions['x-openpencil-root'] = encodeURIComponent(resolve(root))
+const root = process.env.OPENCANVAS_MCP_ROOT?.trim()
+if (root) restrictions['x-opencanvas-root'] = encodeURIComponent(resolve(root))
 // Auth token: undefined → auto-discover from discovery file, empty string →
 // disable auth, whitespace-only → reject (same fail-fast as index.ts to catch
 // misconfiguration), otherwise → use the trimmed value.
-const rawAuthToken = process.env.OPENPENCIL_MCP_AUTH_TOKEN
+const rawAuthToken = process.env.OPENCANVAS_MCP_AUTH_TOKEN
 if (rawAuthToken !== undefined && rawAuthToken !== '' && rawAuthToken.trim() === '') {
   process.stderr.write(
-    'Error: OPENPENCIL_MCP_AUTH_TOKEN is whitespace-only. Set a real token, or use an empty string to disable auth.\n'
+    'Error: OPENCANVAS_MCP_AUTH_TOKEN is whitespace-only. Set a real token, or use an empty string to disable auth.\n'
   )
   process.exit(1)
 }
@@ -64,7 +64,7 @@ function resolveAuthToken(raw: string | undefined): string | null | undefined {
 }
 const authToken = resolveAuthToken(rawAuthToken)
 
-// OPENPENCIL_MCP_SOCKET is intentionally NOT forwarded as an explicit socketPath.
+// OPENCANVAS_MCP_SOCKET is intentionally NOT forwarded as an explicit socketPath.
 // The bridge reads the socket path from the discovery file (whose `socketPath`
 // field records the override) via auto-discovery. Treating the env var as an
 // explicit pin would prevent the bridge from following discovery updates after

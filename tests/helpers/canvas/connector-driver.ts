@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import type { ConnectorEndpoint } from '@open-pencil/scene-graph'
-import type { Size, Vector } from '@open-pencil/scene-graph/primitives'
+import type { ConnectorEndpoint } from '@opencanvas/scene-graph'
+import type { Size, Vector } from '@opencanvas/scene-graph/primitives'
 
 import { showView } from '#tests/helpers/canvas/page-scene'
 
@@ -29,7 +29,7 @@ export function connectorDriver(page: () => Page) {
   function connectBoxes(rows: readonly { from: Vector; to: Vector }[], size: Size) {
     return page().evaluate(
       ({ pairs, boxSize, fill }) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const pageId = store.state.currentPageId
         const box = (at: Vector) =>
@@ -59,7 +59,7 @@ export function connectorDriver(page: () => Page) {
   ) {
     return page().evaluate(
       ({ specs, fill }) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const ids: Record<string, string> = {}
         for (const spec of specs) {
@@ -81,7 +81,7 @@ export function connectorDriver(page: () => Page) {
     /** Probe: the page's connectors, the last drawn last. */
     connectors(): Promise<ConnectorState[]> {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const onPage = (node: { type: string; parentId: string | null }) =>
           node.type === 'CONNECTOR' && node.parentId === store.state.currentPageId
@@ -117,7 +117,7 @@ export function connectorDriver(page: () => Page) {
       ])
       await page().evaluate(
         ({ ids, capList, targetId }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           ids.forEach((id, row) => {
             store.setConnectorCap([id], 'start', capList[row])
@@ -150,7 +150,7 @@ export function connectorDriver(page: () => Page) {
       )
       await page().evaluate(
         ({ ids, styleList }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           ids.forEach((id, row) => {
             const style = styleList[row]
@@ -171,7 +171,7 @@ export function connectorDriver(page: () => Page) {
      */
     showPinnedEnds() {
       return page().evaluate((fill) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         const page = store.state.currentPageId
         const fills = [fill]

@@ -64,7 +64,7 @@ describe('pinRelease', () => {
   test("moves the fork's revs in a Cargo manifest to the commit it pins", async () => {
     const manifest = join(dir, 'Cargo.toml')
     const old = 'a'.repeat(40)
-    const other = `other = { git = "https://github.com/open-pencil/other", rev = "${old}" }`
+    const other = `other = { git = "https://github.com/opencanvas/other", rev = "${old}" }`
     await writeFile(
       manifest,
       `[patch."https://github.com/upstream/example"]\nexample = { git = "https://github.com/open-pencil/example", rev = "${old}" }\n${other}\n`

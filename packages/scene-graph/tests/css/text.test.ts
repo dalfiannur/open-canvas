@@ -6,8 +6,8 @@ import {
   parseCSSLetterSpacing,
   parseCSSLineHeight,
   resolveCSSFontFamily
-} from '@open-pencil/scene-graph/css'
-import { percentLength, pixelLength } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/css'
+import { percentLength, pixelLength } from '@opencanvas/scene-graph/text'
 
 describe('parseCSSFontFamily', () => {
   test.each([

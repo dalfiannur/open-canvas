@@ -1,4 +1,4 @@
-import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { ComponentPropertyDefinition, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   behaviourContract,
   behaviourOwner,
@@ -15,10 +15,10 @@ import {
   textBinding,
   type Behaviour,
   type ListingPart
-} from '@open-pencil/scene-graph/behaviours'
-import { findComponentPropertyTargets } from '@open-pencil/scene-graph/components'
-import { instanceMainComponent } from '@open-pencil/scene-graph/instances'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+} from '@opencanvas/scene-graph/behaviours'
+import { findComponentPropertyTargets } from '@opencanvas/scene-graph/components'
+import { instanceMainComponent } from '@opencanvas/scene-graph/instances'
+import { slotPropertyId } from '@opencanvas/scene-graph/slots'
 
 /** A boolean value of a control and the property that draws it. */
 export interface BooleanModel {

@@ -1,13 +1,13 @@
 import { expect, test } from 'bun:test'
 import { resolve } from 'node:path'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
-import { materializeDocument } from '@open-pencil/fig'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { absoluteConstraintRecords } from '@open-pencil/test-support/fig/absolute-constraints'
-import { FIXTURES } from '@open-pencil/test-support/paths'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { renderNodesToImage } from '@opencanvas/core/io/formats/raster'
+import { materializeDocument } from '@opencanvas/fig'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { absoluteConstraintRecords } from '@opencanvas/test-support/fig/absolute-constraints'
+import { FIXTURES } from '@opencanvas/test-support/paths'
 test('absolute resize constraints match native Figma pixels', async () => {
   const { graph, sources } = materializeDocument(absoluteConstraintRecords())
   const ck = await getCanvasKit()

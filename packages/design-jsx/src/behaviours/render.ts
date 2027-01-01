@@ -1,7 +1,7 @@
 import { omit } from 'es-toolkit'
 
-import type { NodeType, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { withListingPart } from '@open-pencil/scene-graph/behaviours'
+import type { NodeType, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { withListingPart } from '@opencanvas/scene-graph/behaviours'
 
 import { designJSXProp } from '../definitions'
 import { isTreeNode, type TreeNode } from '../tree'

@@ -1,4 +1,4 @@
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 
@@ -9,7 +9,7 @@ const editor = useEditorSetupWithClear('/?test&no-chrome')
 async function selectLayer(box: Rect, rotation = 0) {
   await editor.page.evaluate(
     ({ box, rotation }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) throw new Error('Open Canvas store not initialized')
       const layer = store.graph.createNode('RECTANGLE', store.state.currentPageId, {
         ...box,

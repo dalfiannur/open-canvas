@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 /** The easing field, its editor popover, and the graph whose handles drag a curve or spring. */
 export default {

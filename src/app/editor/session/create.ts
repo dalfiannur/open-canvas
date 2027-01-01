@@ -1,11 +1,11 @@
 import { shallowReactive } from 'vue'
 
-import { createEditor, LayerThumbnails } from '@open-pencil/core'
-import { BUILTIN_IO_FORMATS, IORegistry } from '@open-pencil/core/io'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { errorMessage } from '@open-pencil/std/errors'
-import { createShaderRasterizer } from '@open-pencil/vue/canvas/surface'
+import { createEditor, LayerThumbnails } from '@opencanvas/core'
+import { BUILTIN_IO_FORMATS, IORegistry } from '@opencanvas/core/io'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { errorMessage } from '@opencanvas/std/errors'
+import { createShaderRasterizer } from '@opencanvas/vue/canvas/surface'
 
 import { useCollabIdentity } from '@/app/collab/identity'
 import { recordPreparationOutcome } from '@/app/diagnostics'
@@ -42,8 +42,8 @@ import { notificationMessages } from '@/app/i18n/notifications'
 import { toast } from '@/app/shell/ui'
 import { IS_TAURI } from '@/constants'
 
-export { EDITOR_TOOLS as TOOLS, TOOL_SHORTCUTS } from '@open-pencil/core'
-export type { EditorToolDef as ToolDef, Tool } from '@open-pencil/core'
+export { EDITOR_TOOLS as TOOLS, TOOL_SHORTCUTS } from '@opencanvas/core'
+export type { EditorToolDef as ToolDef, Tool } from '@opencanvas/core'
 
 function buildEditorStore(initialGraph?: SceneGraph) {
   const graph = initialGraph ?? new SceneGraph()

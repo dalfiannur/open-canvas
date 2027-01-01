@@ -1,5 +1,5 @@
-import type { SkiaRenderer } from '@open-pencil/core/canvas'
-import type { SceneGraph, SceneNode, VectorNetwork } from '@open-pencil/scene-graph'
+import type { SkiaRenderer } from '@opencanvas/core/canvas'
+import type { SceneGraph, SceneNode, VectorNetwork } from '@opencanvas/scene-graph'
 
 import { booleanResultBounds } from '#core/canvas/boolean'
 

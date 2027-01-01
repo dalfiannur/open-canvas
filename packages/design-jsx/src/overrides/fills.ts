@@ -1,22 +1,22 @@
 import * as v from 'valibot'
 
-import type { ColorProfile, Fill, GradientTransform, SceneNode } from '@open-pencil/scene-graph'
+import type { ColorProfile, Fill, GradientTransform, SceneNode } from '@opencanvas/scene-graph'
 import {
   colorSchema,
   colorToFill,
   normalizeColor,
   parseColor,
   tryParseColor
-} from '@open-pencil/scene-graph/color'
-import { withMeshPaints, type MeshGradient, type MeshPaint } from '@open-pencil/scene-graph/mesh'
+} from '@opencanvas/scene-graph/color'
+import { withMeshPaints, type MeshGradient, type MeshPaint } from '@opencanvas/scene-graph/mesh'
 import {
   fillSchema,
   gradientStopSchema,
   paintTransformSchema,
   solidPaintColor
-} from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import type { ShaderPaint, ShaderPreset } from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/paints'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import type { ShaderPaint, ShaderPreset } from '@opencanvas/scene-graph/shaders'
 
 import { withLayerShaders } from './shaders'
 

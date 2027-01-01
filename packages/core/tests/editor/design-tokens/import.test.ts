@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { getSharedStyles } from '@open-pencil/scene-graph/shared-styles'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { parseVariableFormula } from '@open-pencil/scene-graph/variables'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { getSharedStyles } from '@opencanvas/scene-graph/shared-styles'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { parseVariableFormula } from '@opencanvas/scene-graph/variables'
 
 import { exportDesignTokens, type DesignTokenSourceFile } from '#core/io/formats/design-tokens'
 

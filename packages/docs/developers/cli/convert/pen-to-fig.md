@@ -1,18 +1,18 @@
 ---
 title: Convert pen.dev .pen to Figma
-description: Convert a pen.dev (formerly Pencil) .pen file to a Figma .fig file, PDF, SVG, PNG, or code with the free, open-source OpenPencil CLI.
+description: Convert a pen.dev (formerly Pencil) .pen file to a Figma .fig file, PDF, SVG, PNG, or code with the free, open-source Open Canvas CLI.
 ---
 
 # Convert pen.dev .pen to Figma
 
-The OpenPencil CLI turns a `.pen` file from pen.dev, formerly called Pencil, into a `.fig` file that Figma and OpenPencil open, or into a PDF, a picture, or code.
+The Open Canvas CLI turns a `.pen` file from pen.dev, formerly called Pencil, into a `.fig` file that Figma and Open Canvas open, or into a PDF, a picture, or code.
 
-Install the CLI first with `npm install -g @open-pencil/cli`, or put `npx @open-pencil/cli` in place of `openpencil` in every command below. See [Install](./#install).
+Install the CLI first with `npm install -g @opencanvas/cli`, or put `npx @opencanvas/cli` in place of `opencanvas` in every command below. See [Install](./#install).
 
 ## Convert to .fig
 
 ```sh
-openpencil convert design.pen
+opencanvas convert design.pen
 ```
 
 This writes `design.fig` in the current folder; name another path with `-o`. A `.pen` file stores how its layers are laid out rather than their sizes, so the CLI lays them out again, with text measured in its own fonts, before writing.
@@ -22,10 +22,10 @@ This writes `design.fig` in the current folder; name another path with `-o`. A `
 `export` reads the `.pen` file directly:
 
 ```sh
-openpencil export design.pen -f pdf
-openpencil export design.pen -f svg
-openpencil export design.pen -f png -s 2
-openpencil export design.pen -f react -o src/components
+opencanvas export design.pen -f pdf
+opencanvas export design.pen -f svg
+opencanvas export design.pen -f png -s 2
+opencanvas export design.pen -f react -o src/components
 ```
 
 ## What carries over
@@ -44,6 +44,6 @@ Install the fonts the design uses for the closest match. When one is missing, th
 
 ## Questions
 
-**Can I convert back to .pen?** No. OpenPencil reads `.pen` files but does not write them.
+**Can I convert back to .pen?** No. Open Canvas reads `.pen` files but does not write them.
 
-**Can I keep editing with my AI agent?** Yes. Open the `.fig` file in OpenPencil, which your agent can drive. See [Coming from pen.dev](/user-guide/coming-from-pen-dev).
+**Can I keep editing with my AI agent?** Yes. Open the `.fig` file in Open Canvas, which your agent can drive. See [Coming from pen.dev](/user-guide/coming-from-pen-dev).

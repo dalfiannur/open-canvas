@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test'
 
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 export type Theme = 'light' | 'dark'
 /** Whose keyboard the app's menus show. */
@@ -15,7 +15,7 @@ async function loadApp(page: Page, origin: string) {
   // `getStore` throws until the editor has a document.
   await page.waitForFunction(() => {
     try {
-      return Boolean(window.openPencil?.getStore?.())
+      return Boolean(window.openCanvas?.getStore?.())
     } catch {
       return false
     }
@@ -28,7 +28,7 @@ export async function openApp(page: Page, origin: string, theme: Theme) {
   await loadApp(page, origin)
   await page.evaluate(
     (chosen) =>
-      window.openPencil?.test?.automation?.('update_settings', {
+      window.openCanvas?.test?.automation?.('update_settings', {
         settings: { appearance: { theme: chosen } }
       }),
     theme
@@ -40,19 +40,19 @@ export async function openApp(page: Page, origin: string, theme: Theme) {
 /** Replaces the page's layers with `jsx`, selects its outer frame, and centers it at `zoom`. */
 export async function buildScene(page: Page, jsx: string, zoom = 1.4) {
   await page.evaluate(async (source) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.openCanvas?.getStore?.()
+    if (!store) throw new Error('Open Canvas store not initialized')
     for (const layer of store.graph.getChildren(store.state.currentPageId)) {
       store.graph.deleteNode(layer.id)
     }
-    await window.openPencil?.test?.automation?.('tool', {
+    await window.openCanvas?.test?.automation?.('tool', {
       name: 'render',
       args: { jsx: source, x: 0, y: 0 }
     })
   }, jsx)
   await settle(page)
   await page.evaluate((scale) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     const frame = store?.graph.getChildren(store.state.currentPageId).at(0)
     if (!store || !frame) throw new Error('The scene has no frame')
     store.select([frame.id])
@@ -64,8 +64,8 @@ export async function buildScene(page: Page, jsx: string, zoom = 1.4) {
 /** The layer a path of names leads to, from the page down. */
 function layerId(page: Page, path: string[]): Promise<string> {
   return page.evaluate((names) => {
-    const store = window.openPencil?.getStore?.()
-    if (!store) throw new Error('OpenPencil store not initialized')
+    const store = window.openCanvas?.getStore?.()
+    if (!store) throw new Error('Open Canvas store not initialized')
     let id = store.state.currentPageId
     for (const name of names) {
       const layer = store.graph.getChildren(id).find((child) => child.name === name)
@@ -80,7 +80,7 @@ function layerId(page: Page, path: string[]): Promise<string> {
 export async function layerBox(page: Page, path: string[]): Promise<Rect> {
   return page.evaluate(
     (id) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       const canvas = document.querySelector('[data-test-id="canvas-element"]')
       const layer = store?.graph.getNode(id)
       if (!store || !canvas || !layer) throw new Error('The layer is not on the canvas')
@@ -100,7 +100,7 @@ export async function layerBox(page: Page, path: string[]): Promise<Rect> {
 
 export async function selectLayer(page: Page, path: string[]) {
   await page.evaluate(
-    (id) => window.openPencil?.getStore?.()?.select([id]),
+    (id) => window.openCanvas?.getStore?.()?.select([id]),
     await layerId(page, path)
   )
   await settle(page)
@@ -108,7 +108,7 @@ export async function selectLayer(page: Page, path: string[]) {
 
 /** Clears the selection and moves the pointer off the layers, leaving them plain. */
 export async function showPlain(page: Page) {
-  await page.evaluate(() => window.openPencil?.getStore?.()?.clearSelection())
+  await page.evaluate(() => window.openCanvas?.getStore?.()?.clearSelection())
   await page.mouse.move(700, 120)
   await settle(page)
 }

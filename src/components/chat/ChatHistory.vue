@@ -12,8 +12,8 @@ import {
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, ref, watch } from 'vue'
 
-import { searchFold } from '@open-pencil/std/strings'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { searchFold } from '@opencanvas/std/strings'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import AppButton from '@/components/ui/button/AppButton.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'

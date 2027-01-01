@@ -1,9 +1,9 @@
 import type * as v from 'valibot'
 
-import type { NodeChange, VariableAliasValue } from '@open-pencil/kiwi/fig/codec'
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { EASING_CURVES, type Easing, type EasingCurve } from '@open-pencil/scene-graph'
-import { easingPreset } from '@open-pencil/scene-graph/variables'
+import type { NodeChange, VariableAliasValue } from '@opencanvas/kiwi/fig/codec'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { EASING_CURVES, type Easing, type EasingCurve } from '@opencanvas/scene-graph'
+import { easingPreset } from '@opencanvas/scene-graph/variables'
 
 import { float32Decimal } from '../basics'
 import type { SceneNodeToKiwiContext } from '../export/context'

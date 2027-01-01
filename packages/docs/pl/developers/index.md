@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Dla programistów
-description: Automatyzuj pliki projektowe z terminala, pozwól agentowi AI sterować edytorem albo zbuduj własny edytor na silniku OpenPencil.
+description: Automatyzuj pliki projektowe z terminala, pozwól agentowi AI sterować edytorem albo zbuduj własny edytor na silniku Open Canvas.
 ---
 
 # Dla programistów
@@ -10,13 +10,13 @@ Wszystko, co robi edytor, jest dostępne także poza nim: z terminala, dla agent
 
 ## Skrypty dla plików projektowych
 
-CLI `openpencil` odczytuje, sprawdza, eksportuje i edytuje pliki `.fig` i `.pen` bez uruchamiania aplikacji oraz zwraca JSON dla skryptów i CI. Gdy działa aplikacja komputerowa, to samo CLI nią steruje: otwiera i zapisuje dokumenty, cofa zmiany, zmienia ustawienia i wywołuje dowolne narzędzie edytora.
+CLI `opencanvas` odczytuje, sprawdza, eksportuje i edytuje pliki `.fig` i `.pen` bez uruchamiania aplikacji oraz zwraca JSON dla skryptów i CI. Gdy działa aplikacja komputerowa, to samo CLI nią steruje: otwiera i zapisuje dokumenty, cofa zmiany, zmienia ustawienia i wywołuje dowolne narzędzie edytora.
 
 <SdkCardGroup>
   <SdkCard title="Opis poleceń" to="/reference/cli" description="Wszystkie polecenia i ich opcje." />
   <SdkCard title="Przeglądanie dokumentów" to="/pl/developers/cli/inspecting" description="Strony, węzły, zapytania XPath i tokeny projektu." />
   <SdkCard title="Eksport" to="/pl/developers/cli/exporting" description="Obrazy, JSX, HTML, tokeny projektu i historyjki Storybook." />
-  <SdkCard title="Skrypty" to="/pl/developers/cli/scripting" description="Figma Plugin API i API openpencil przez eval." />
+  <SdkCard title="Skrypty" to="/pl/developers/cli/scripting" description="Figma Plugin API i API opencanvas przez eval." />
 </SdkCardGroup>
 
 ## Projektowanie z agentem AI
@@ -33,7 +33,7 @@ Jeśli wolisz używać agenta w aplikacji, zobacz [Czat AI](/pl/user-guide/ai-ch
 
 ## Własny edytor
 
-`@open-pencil/vue` to Vue SDK, na którym zbudowana jest aplikacja: kontekst edytora, obszar roboczy, zaznaczenie, polecenia i panele bez narzuconego wyglądu, które stylujesz samodzielnie. Biblioteki silnika działają bez Vue, w przeglądarce lub na serwerze.
+`@opencanvas/vue` to Vue SDK, na którym zbudowana jest aplikacja: kontekst edytora, obszar roboczy, zaznaczenie, polecenia i panele bez narzuconego wyglądu, które stylujesz samodzielnie. Biblioteki silnika działają bez Vue, w przeglądarce lub na serwerze.
 
 <SdkCardGroup>
   <SdkCard title="Vue SDK" to="/pl/developers/sdk/" description="Osadź edytor albo zbuduj własny, wyspecjalizowany." />

@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer'
 
 import type { Page } from '@playwright/test'
 
-import type { Size } from '@open-pencil/scene-graph/primitives'
+import type { Size } from '@opencanvas/scene-graph/primitives'
 
 export function contrastingBlocksPNG(
   page: Page,
@@ -27,7 +27,7 @@ export function contrastingBlocksPNG(
 export async function exportedPNG(page: Page, nodeIds: string[], scale: number): Promise<Buffer> {
   const bytes = await page.evaluate(
     async ({ ids, exportScale }) => {
-      const store = window.openPencil?.getStore?.()
+      const store = window.openCanvas?.getStore?.()
       if (!store) {
         throw new Error('Open Canvas store not initialized')
       }

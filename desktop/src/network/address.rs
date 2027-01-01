@@ -234,7 +234,7 @@ mod tests {
         for page in [
             "http://localhost:3000/",
             "http://LOCALHOST./",
-            "https://open-pencil.localhost/",
+            "https://opencanvas.localhost/",
             "http://127.0.0.1:8080/",
             "http://192.168.1.10/",
             "http://[::1]/",

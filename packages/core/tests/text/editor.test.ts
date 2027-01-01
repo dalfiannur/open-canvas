@@ -1,11 +1,11 @@
 import { describe, test, expect } from 'bun:test'
 
-import type { CanvasKit, LineMetrics, Paragraph, RectWithDirection } from '@open-pencil/canvaskit'
-import { TextEditor } from '@open-pencil/core/text'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import type { CanvasKit, LineMetrics, Paragraph, RectWithDirection } from '@opencanvas/canvaskit'
+import { TextEditor } from '@opencanvas/core/text'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { TextLayout } from '#core/canvas/text/layout'
 const mockCk = asDouble<CanvasKit>({

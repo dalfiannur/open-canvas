@@ -2,24 +2,24 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { deflateSync } from 'fflate'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer, writeFigArchive } from '@open-pencil/fig'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer, writeFigArchive } from '@opencanvas/fig'
 import {
   getCompiledSchema,
   getSchemaBytes,
   initCodec,
   type NodeChange,
   type Paint
-} from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+} from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 import {
   SHADER_ASSET,
   shaderDefinitionRecords
-} from '@open-pencil/test-support/fig/shader-definition'
-import { collectAllNodes } from '@open-pencil/test-support/fig/traversal'
+} from '@opencanvas/test-support/fig/shader-definition'
+import { collectAllNodes } from '@opencanvas/test-support/fig/traversal'
 
 const SOLID: Paint = {
   type: 'SOLID',

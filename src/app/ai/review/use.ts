@@ -1,6 +1,6 @@
 import { markRaw, ref, type Ref } from 'vue'
 
-import { locale, LOCALE_LABELS } from '@open-pencil/vue/i18n'
+import { locale, LOCALE_LABELS } from '@opencanvas/vue/i18n'
 
 import { prepareImageAttachment } from '@/app/ai/attachment/image/prepare'
 import type { ImageAttachmentDraft } from '@/app/ai/attachment/image/types'

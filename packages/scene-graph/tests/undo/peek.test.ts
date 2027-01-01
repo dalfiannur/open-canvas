@@ -1,12 +1,12 @@
 import { expect, test } from 'bun:test'
 
-import type { UndoEntry } from '@open-pencil/scene-graph/undo'
+import type { UndoEntry } from '@opencanvas/scene-graph/undo'
 import {
   createValueHistory,
   emptyEntry,
   setValue,
   type ValueChange
-} from '@open-pencil/test-support/undo'
+} from '@opencanvas/test-support/undo'
 
 /** A recorded step as the entry it was pushed as, which it is. */
 const asEntry = (step: UndoEntry<ValueChange> | undefined) => step

@@ -1,4 +1,4 @@
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { requestAppExit } from '@/app/document/close/exit'
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'

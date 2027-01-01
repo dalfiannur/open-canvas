@@ -6,7 +6,7 @@ description: Wyszukiwanie problemów z dostępnością, spójnością i struktur
 
 # Sprawdzanie projektów
 
-OpenPencil sprawdza bieżącą stronę w trakcie pracy i wskazuje warstwy, które łamią typowe zasady projektowania: tekst trudny do odczytania, kontrolki zbyt małe, by w nie trafić palcem, kolory, które powinny korzystać ze zmiennej, i odstępy spoza skali.
+Open Canvas sprawdza bieżącą stronę w trakcie pracy i wskazuje warstwy, które łamią typowe zasady projektowania: tekst trudny do odczytania, kontrolki zbyt małe, by w nie trafić palcem, kolory, które powinny korzystać ze zmiennej, i odstępy spoza skali.
 
 ## Wyszukiwanie problemów
 
@@ -62,4 +62,4 @@ Menu ustawień w panelu **Sprawdź** przełącza zestawy reguł:
 
 Pojedynczą regułę wyłączysz z menu jej grupy. Opcja **Włącz wyłączone reguły** w menu ustawień przywraca je. Zestawy i wyłączone reguły są zapamiętywane między sesjami.
 
-Te same reguły można uruchomić z wiersza poleceń przez `openpencil lint`; zobacz [Przeglądanie dokumentów](/pl/developers/cli/inspecting).
+Te same reguły można uruchomić z wiersza poleceń przez `opencanvas lint`; zobacz [Przeglądanie dokumentów](/pl/developers/cli/inspecting).

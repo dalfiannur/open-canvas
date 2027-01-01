@@ -2,7 +2,7 @@
 import { ColorAreaArea, ColorAreaRoot, ColorAreaThumb } from 'reka-ui'
 import { computed, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
 
-import { useColorSpaces } from '@open-pencil/vue/controls/color-model'
+import { useColorSpaces } from '@opencanvas/vue/controls/color-model'
 
 import { AREA_SIZE, saturationBrightnessPixels } from '@/components/color-picker-panel/backgrounds'
 import { useColorPickerPanelContext } from '@/components/color-picker-panel/context'

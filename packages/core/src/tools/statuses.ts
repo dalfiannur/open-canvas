@@ -1,9 +1,9 @@
 import * as v from 'valibot'
 
-import { STATUS_NODE_TYPES } from '@open-pencil/scene-graph/statuses'
+import { STATUS_NODE_TYPES } from '@opencanvas/scene-graph/statuses'
 
 import { graphOf } from '#core/figma-api/graph'
-import { OpenPencilAPI } from '#core/openpencil-api'
+import { OpenCanvasAPI } from '#core/opencanvas-api'
 import { defineTool, toolFailure } from '#core/tools/schema'
 
 export const getStatuses = defineTool({
@@ -17,7 +17,7 @@ export const getStatuses = defineTool({
     status: v.optional(v.pipe(v.string(), v.description('Only layers with this status name')))
   }),
   execute: (figma, { status }) => {
-    const api = new OpenPencilAPI(figma)
+    const api = new OpenCanvasAPI(figma)
     const graph = graphOf(figma)
     const layers = [...graph.getAllNodes()].flatMap((node) => {
       if (!STATUS_NODE_TYPES.has(node.type) || !node.status) return []
@@ -46,7 +46,7 @@ export const setStatus = defineTool({
   }),
   execute: (figma, { node, status }) => {
     try {
-      const api = new OpenPencilAPI(figma)
+      const api = new OpenCanvasAPI(figma)
       api.setStatus(node, status)
       return { node, status: api.getStatus(node) }
     } catch (error) {

@@ -1,6 +1,6 @@
-import type { Canvas, CanvasKit, Surface } from '@open-pencil/canvaskit'
-import type { ColorProfile, SceneGraph } from '@open-pencil/scene-graph'
-import Matrix from '@open-pencil/scene-graph/matrix'
+import type { Canvas, CanvasKit, Surface } from '@opencanvas/canvaskit'
+import type { ColorProfile, SceneGraph } from '@opencanvas/scene-graph'
+import Matrix from '@opencanvas/scene-graph/matrix'
 
 import type { SkiaRenderer } from '#core/canvas'
 import { drawingExport } from '#core/canvas/images/exporting'

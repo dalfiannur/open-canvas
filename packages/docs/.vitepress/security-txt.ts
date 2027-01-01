@@ -8,9 +8,9 @@ const VALID_DAYS = 360
 export function securityTxt(site: string, now: Date): string {
   const expires = new Date(now.getTime() + VALID_DAYS * 24 * 60 * 60 * 1000)
   return [
-    'Contact: https://github.com/open-pencil/open-pencil/security/advisories/new',
+    'Contact: https://github.com/dalfiannur/open-canvas/security/advisories/new',
     `Expires: ${expires.toISOString()}`,
-    'Policy: https://github.com/open-pencil/open-pencil/security/policy',
+    'Policy: https://github.com/dalfiannur/open-canvas/security/policy',
     'Preferred-Languages: en',
     `Canonical: ${site}/.well-known/security.txt`,
     ''

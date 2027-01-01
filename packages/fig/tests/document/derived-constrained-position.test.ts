@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { Matrix, Vector } from '@open-pencil/kiwi/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { ConstraintType, SceneNode } from '@open-pencil/scene-graph'
+import { materializeDocument } from '@opencanvas/fig'
+import type { Matrix, Vector } from '@opencanvas/kiwi/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { ConstraintType, SceneNode } from '@opencanvas/scene-graph'
 
 const guid = (localID: number) => ({ sessionID: 1, localID })
 const at = (x: number, y: number) => ({ m00: 1, m01: 0, m02: x, m10: 0, m11: 1, m12: y })

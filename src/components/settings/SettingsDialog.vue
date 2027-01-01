@@ -7,7 +7,6 @@ import IconBell from '~icons/lucide/bell'
 import IconBlocks from '~icons/lucide/blocks'
 import IconBookOpen from '~icons/lucide/book-open'
 import IconChartNoAxesCombined from '~icons/lucide/chart-no-axes-combined'
-import IconCloud from '~icons/lucide/cloud'
 import IconDatabase from '~icons/lucide/database'
 import IconMessageSquareText from '~icons/lucide/message-square-text'
 import IconPenTool from '~icons/lucide/pen-tool'
@@ -18,10 +17,9 @@ import IconSlidersHorizontal from '~icons/lucide/sliders-horizontal'
 import IconSparkles from '~icons/lucide/sparkles'
 import IconType from '~icons/lucide/type'
 
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
+import { useMessages } from '@opencanvas/vue/i18n'
 
-import { CLOUD_INCLUDED } from '@/app/cloud/integration'
 import {
   settingsDialogOpen,
   registerSettingsNavigation,
@@ -30,7 +28,6 @@ import {
 } from '@/app/settings/dialog'
 import { provideSettingsNavigation } from '@/app/settings/navigation/use'
 import CampaignNoteHost from '@/components/campaigns/CampaignNoteHost.vue'
-import { CloudSettingsSection } from '@/components/cloud/integration'
 import ChatSettingsSection from '@/components/settings/chat/ChatSettingsSection.vue'
 import DiagnosticsSettingsPanel from '@/components/settings/diagnostics/DiagnosticsSettingsPanel.vue'
 import EditorSettingsPanel from '@/components/settings/editor/EditorSettingsPanel.vue'
@@ -85,10 +82,7 @@ const groups = computed<{ label: string; sections: SectionItem[] }[]>(() => [
       { value: 'editor', label: settings.value.editor, icon: IconPenTool },
       { value: 'fonts', label: settings.value.fonts, icon: IconType },
       { value: 'storage', label: settings.value.storage, icon: IconDatabase },
-      { value: 'notifications', label: settings.value.notifications, icon: IconBell },
-      ...(CLOUD_INCLUDED
-        ? [{ value: 'cloud' as const, label: settings.value.cloud, icon: IconCloud }]
-        : [])
+      { value: 'notifications', label: settings.value.notifications, icon: IconBell }
     ]
   },
   {
@@ -207,9 +201,6 @@ function onOpenChange(open: boolean): void {
       </AppTabsContent>
       <AppTabsContent value="notifications" as-child>
         <SettingsPage><NotificationSettingsSection /></SettingsPage>
-      </AppTabsContent>
-      <AppTabsContent v-if="CLOUD_INCLUDED" value="cloud" as-child>
-        <CloudSettingsSection />
       </AppTabsContent>
       <AppTabsContent value="ai" as-child>
         <section class="flex min-h-0 min-w-0 flex-1 flex-col" data-test-id="settings-ai-panel">

@@ -1,10 +1,10 @@
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 import {
   createSceneGeometry,
   pressesTinyLayer,
   selectionHandleRect
-} from '@open-pencil/core/geometry'
-import type { SceneNode } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/geometry'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import type { HitTestFns } from '#vue/shared/input/select/press'
 

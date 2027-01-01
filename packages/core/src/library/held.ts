@@ -3,7 +3,7 @@ import type {
   LibraryAssetRecord,
   LibraryLocation,
   SceneGraph
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 
 import type {
   ComponentLibraryManifest,

@@ -4,9 +4,9 @@ import { computed } from 'vue'
 import {
   useComponentProperties,
   useExposedInstances
-} from '@open-pencil/vue/controls/component-props'
-import { useSlotProperties } from '@open-pencil/vue/controls/slots'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/controls/component-props'
+import { useSlotProperties } from '@opencanvas/vue/controls/slots'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import AssetThumbnail from '@/components/assets-panel/AssetThumbnail.vue'
 import ComponentPropertyControl from '@/components/component-props/ComponentPropertyControl.vue'

@@ -17,10 +17,10 @@ import {
   specBundle,
   specSyntax,
   type SpecBundle
-} from '@open-pencil/comark'
-import type { FigmaAPI } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/comark'
+import type { FigmaAPI } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { cliIO, editDocument } from '#cli/headless'
 import { openHeadlessFigma } from '#cli/tool-data'
@@ -29,11 +29,11 @@ import { openHeadlessFigma } from '#cli/tool-data'
  * A document the Markdown names: the path of a `.fig`, `.pen`, or any other file Open Canvas
  * opens, from `root`, and where the page's visitors fetch it, for a `::canvas` of it.
  */
-export type OpenPencilDocument = string | { path: string; url?: string }
+export type OpenCanvasDocument = string | { path: string; url?: string }
 
-export interface OpenPencilComarkOptions {
+export interface OpenCanvasComarkOptions {
   /** The documents the Markdown names with `doc`, by that name. */
-  documents: Record<string, OpenPencilDocument>
+  documents: Record<string, OpenCanvasDocument>
   /** The folder the paths are read from; the working directory by default. */
   root?: string
 }
@@ -44,9 +44,9 @@ const SPEC_ELEMENT = 'spec'
 const CANVAS_ELEMENT = 'canvas'
 /**
  * The element a `::canvas` becomes, with the document's `src` and the `node` to frame, for the
- * page to draw with `DocumentCanvas` from `@open-pencil/vue/canvas`.
+ * page to draw with `DocumentCanvas` from `@opencanvas/vue/canvas`.
  */
-export const OPEN_PENCIL_CANVAS = 'open-pencil-canvas'
+export const OPEN_CANVAS_CANVAS = 'opencanvas-canvas'
 const CANVAS_HEIGHT = 400
 const DOC_ATTRIBUTE = 'doc'
 
@@ -101,7 +101,7 @@ function serially<T>(work: () => Promise<T>): Promise<T> {
   return run
 }
 
-/** A spec's bundle, as `openpencil export --format spec` writes it. */
+/** A spec's bundle, as `opencanvas export --format spec` writes it. */
 async function bundleOf(graph: SceneGraph, specId: string): Promise<SpecBundle> {
   const result = await cliIO.exportContent('spec', {
     graph,
@@ -185,7 +185,7 @@ async function inlineSpecs(
  * The Comark plugins that render Open Canvas documents in Markdown: a spec's syntax, and each
  * `::instance`, `:token`, `::tokens`, or `::spec` that names a document with `doc` drawn from it
  * when the Markdown is parsed, as an image, a value, a table, or the spec, which any Comark
- * renderer shows. A `::canvas` becomes an `open-pencil-canvas` element for a live canvas. Parse
+ * renderer shows. A `::canvas` becomes an `opencanvas-canvas` element for a live canvas. Parse
  * in Node, at build time or on a server: the documents open with Open Canvas's engine, and a
  * document is read again only once its file changes.
  *
@@ -194,7 +194,7 @@ async function inlineSpecs(
  * ::
  * ```
  */
-export function openPencil(options: OpenPencilComarkOptions): ComarkPlugin[] {
+export function openCanvas(options: OpenCanvasComarkOptions): ComarkPlugin[] {
   const root = options.root ?? process.cwd()
   const opened = new Map<string, { mtime: number; document: Promise<OpenedDocument> }>()
 
@@ -213,7 +213,7 @@ export function openPencil(options: OpenPencilComarkOptions): ComarkPlugin[] {
     if (!url) throw new Error(`A ::canvas of "${doc}" needs the document's url in the options`)
     const { node: frame, height } = v.parse(canvasAttributesSchema, node[1])
     return [
-      OPEN_PENCIL_CANVAS,
+      OPEN_CANVAS_CANVAS,
       {
         class: SPEC_CLASSES.canvas,
         src: url,
@@ -238,7 +238,7 @@ export function openPencil(options: OpenPencilComarkOptions): ComarkPlugin[] {
   }
 
   const documents = defineComarkPlugin(() => ({
-    name: 'open-pencil-documents',
+    name: 'opencanvas-documents',
     post: async (state) => {
       const references = referencesByDocument(state.tree)
       for (const [doc, found] of references) {

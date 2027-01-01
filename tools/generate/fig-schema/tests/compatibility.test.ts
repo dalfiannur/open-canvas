@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 
 import { additions, incompatibleChanges } from '#fig-schema/compatibility'
 
-import { parseSchema } from '@open-pencil/kiwi/schema-runtime'
+import { parseSchema } from '@opencanvas/kiwi/schema-runtime'
 
 const CURRENT = parseSchema(`
 enum Kind {

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 
 import { FigmaAPI } from '#core/figma-api/index'
 import { compileScript } from '#core/tools/analyze/eval/wrap'

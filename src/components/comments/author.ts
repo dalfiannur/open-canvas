@@ -1,5 +1,5 @@
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { useMessages } from '@open-pencil/vue/i18n'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { PEER_COLORS } from '@/constants'
 

@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor, isEmptyDocumentChange } from '@open-pencil/core'
-import { FigmaAPI, type FigmaNodeProxy, type FigmaSlotNode } from '@open-pencil/core/figma-api'
-import { ALL_TOOLS } from '@open-pencil/core/tools'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor, isEmptyDocumentChange } from '@opencanvas/core'
+import { FigmaAPI, type FigmaNodeProxy, type FigmaSlotNode } from '@opencanvas/core/figma-api'
+import { ALL_TOOLS } from '@opencanvas/core/tools'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { captureDocumentChange } from '#core/editor/history/document-change'
 import { graphOf } from '#core/figma-api/graph'

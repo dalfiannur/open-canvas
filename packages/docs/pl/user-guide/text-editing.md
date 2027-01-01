@@ -61,7 +61,7 @@ Przyciski w **Zmiana rozmiaru** w sekcji **Układ** określają, jak pole dopaso
 
 Kliknij nazwę czcionki w sekcji **Typografia** i zacznij pisać, aby wyszukać. Każda czcionka na liście jest pokazana własnym krojem, razem z informacją, skąd pochodzi.
 
-To, jakie czcionki możesz wybrać, zależy od tego, gdzie uruchamiasz OpenPencil:
+To, jakie czcionki możesz wybrać, zależy od tego, gdzie uruchamiasz Open Canvas:
 
 - **Aplikacja desktopowa**: czcionki zainstalowane na komputerze oraz czcionki z Google Fonts, Fontsource, Bunny Fonts i Fontshare. Pobrane czcionki są zachowywane na później.
 - **Przeglądarka**: Fontsource, Bunny Fonts i Fontshare. Chrome i Edge pokazują też czcionki z komputera, gdy na to pozwolisz.
@@ -76,7 +76,7 @@ Czcionkę zmienną, taką jak Inter, można narysować z dowolną grubością, s
 
 ## Gdy brakuje czcionki
 
-Gdy plik używa czcionki, której OpenPencil nie może wczytać, nad płótnem pojawia się komunikat. Otwórz go, aby zobaczyć, których czcionek brakuje i co jest wyświetlane zamiast nich.
+Gdy plik używa czcionki, której Open Canvas nie może wczytać, nad płótnem pojawia się komunikat. Otwórz go, aby zobaczyć, których czcionek brakuje i co jest wyświetlane zamiast nich.
 
 - **Wybierz warstwy** zaznacza tekst, który ich używa.
 - **Ponów ładowanie czcionek** próbuje ponownie, na przykład gdy pozwolisz na dostęp do czcionek komputera albo włączysz inne źródło.

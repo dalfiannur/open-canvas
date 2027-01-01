@@ -1,11 +1,11 @@
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
 
 // The panel's lists, search, inserts and browser controls run in
-// `tests/app/assets-panel/assets-panel.test.ts`; what stays here needs the page's pixels, its
-// drag and drop, or the tour the Cloud gallery serves.
+// `tests/app/assets-panel/assets-panel.test.ts`; what stays here needs the page's pixels or its
+// drag and drop.
 
 test('the library browser draws a component live, and every variant on one canvas', async ({
   page
@@ -15,7 +15,7 @@ test('the library browser draws a component live, and every variant on one canva
   await canvas.waitForInit()
 
   const setId = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const set = store.graph.createNode('COMPONENT_SET', store.state.currentPageId, {
       name: 'Button',
@@ -84,7 +84,7 @@ test('an asset dragged onto the canvas inserts an instance of its component', as
   await canvas.waitForInit()
 
   const componentId = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.state.panX = 0
     store.state.panY = 0
@@ -109,7 +109,7 @@ test('an asset dragged onto the canvas inserts an instance of its component', as
   await canvas.waitForRender()
 
   const inserted = await page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     const selected = store.graph.getNode([...store.state.selectedIds][0] ?? '')
     return { type: selected?.type, componentId: selected?.componentId }
@@ -135,7 +135,7 @@ test('demo exposes component set assets', async ({ page }) => {
     elements.map((element) => element.getAttribute('data-asset-id') ?? '')
   )
   const listed = await page.evaluate((ids) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return ids.map((id) => {
       const node = store.graph.getNode(id)

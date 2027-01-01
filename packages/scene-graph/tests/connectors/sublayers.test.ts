@@ -5,7 +5,7 @@ import {
   connectorLineStyle,
   connectorLineStyleFields,
   connectorStroke
-} from '@open-pencil/scene-graph/connectors'
+} from '@opencanvas/scene-graph/connectors'
 
 describe('connector line style', () => {
   test("FigJam's dash is longer for a thick line", () => {

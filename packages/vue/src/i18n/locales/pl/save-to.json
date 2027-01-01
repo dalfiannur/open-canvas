@@ -1,0 +1,13 @@
+{
+  "heading": "Zapisz w magazynie",
+  "description": "Przechowuj ten projekt w swoim buckecie, zsynchronizowany między Twoimi urządzeniami.",
+  "where": "Lokalizacja",
+  "action": "Zapisz",
+  "name": "Nazwa",
+  "offlineHeading": "Jesteś offline",
+  "offlineDescription": "Połącz się z internetem, aby zapisać w swoim buckecie. Na tym urządzeniu nic się nie zmieniło.",
+  "failedHeading": "Nie udało się zapisać",
+  "failedDescription": "Magazyn nie przyjął pliku. Spróbuj ponownie za chwilę.",
+  "uploading": "Przesyłanie… {sent} z {total}",
+  "note": "Zapisana kopia otwiera się w tej karcie i zapisuje się podczas pracy. Plik na tym urządzeniu pozostaje bez zmian."
+}

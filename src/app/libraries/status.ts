@@ -1,7 +1,7 @@
 import { computed, ref, watch } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
-import { messageStores } from '@open-pencil/vue/i18n'
+import { errorMessage } from '@opencanvas/std/errors'
+import { messageStores } from '@opencanvas/vue/i18n'
 
 import { getActiveEditorStoreOrNull, useEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'
@@ -29,11 +29,11 @@ export interface LibraryIssue {
   problem: LibraryProblem
   /** The library file the document expects, by name, for a library kept in a file. */
   fileName: string | null
-  /** Whether the document says where the library is, as a gallery library it names but can't find. */
+  /** Whether the document says where the library is. */
   placed: boolean
   /**
    * Whether the person can find the library's file: the document can use library files, as one
-   * kept on this computer can, but not one kept in a bucket or a workspace.
+   * kept on this computer can, but not one kept in a bucket.
    */
   locatable: boolean
 }
@@ -57,7 +57,7 @@ async function useFileFor(
     return false
   }
   await keepPickedFile(picked, summary)
-  // A document saved to a bucket or a workspace meanwhile reads no library file.
+  // A document saved to a bucket meanwhile reads no library file.
   if (!usesLibraryFiles(editor)) return false
   placeLibraryFile(editor, libraryId, picked)
   return true
@@ -142,7 +142,7 @@ export function useDocumentLibraryStatus() {
   /** Finds a library file that moved: the person picks it, and the document keeps where it is. */
   function locate(libraryId: string) {
     return act(libraryId, async (editor) => {
-      // A document kept in a bucket or a workspace reads no library file, however it is placed.
+      // A document kept in a bucket reads no library file, however it is placed.
       if (!usesLibraryFiles(editor)) return
       const picked = await pickLibraryFile()
       if (picked) await useFileFor(editor, libraryId, picked)

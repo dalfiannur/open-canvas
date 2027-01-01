@@ -1,7 +1,7 @@
 /**
  * Helpers for lists of any length. Spreading an array into a call's arguments, as in
  * `push(...items)` or `Math.max(...values)`, throws once it holds more than about 120,000 items in
- * Chrome; these take any number (`@open-pencil/data/no-spread-arguments`).
+ * Chrome; these take any number (`@opencanvas/data/no-spread-arguments`).
  */
 
 /** Appends every item of `items` to `target`, in order. */

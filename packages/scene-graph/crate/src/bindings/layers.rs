@@ -5,13 +5,13 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use open_pencil_fig::Document;
-use open_pencil_fig::expand::{
+use opencanvas_fig::Document;
+use opencanvas_fig::expand::{
     Expansion, Layer as Applied, OccurrenceFlags, OccurrenceId, Source, Step,
 };
-use open_pencil_fig::index::RecordId;
-use open_pencil_fig::model::{NodeChange, NodeField, NodeType};
-use open_pencil_fig::properties::{Properties, keeps};
+use opencanvas_fig::index::RecordId;
+use opencanvas_fig::model::{NodeChange, NodeField, NodeType};
+use opencanvas_fig::properties::{Properties, keeps};
 
 use super::fields::Field;
 use super::read::{Bindings, bindings, declared_units};
@@ -108,7 +108,7 @@ pub(super) fn layers(
     document: &Document,
     expansion: &Expansion<'_>,
     properties: &Properties<'_>,
-) -> open_pencil_fig::Result<Vec<Layer>> {
+) -> opencanvas_fig::Result<Vec<Layer>> {
     let records = &document.index.records;
     let ids = &document.index.ids;
     let mut layers = Vec::with_capacity(expansion.occurrences.len());

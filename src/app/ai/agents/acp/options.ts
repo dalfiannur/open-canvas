@@ -9,7 +9,7 @@ import {
 import { mapValues, omit } from 'es-toolkit'
 import * as v from 'valibot'
 
-import type { ModelOption } from '@open-pencil/core/constants'
+import type { ModelOption } from '@opencanvas/core/constants'
 
 /**
  * What an agent says about a session's options: when it opens or resumes one, and after each
@@ -161,7 +161,7 @@ export function agentModelChoices(offered: OfferedSessionOptions): AgentModelCho
  * in which it runs tools on its own (`mode_refused` in `desktop/src/host/acp.rs`). The session
  * stays on the mode it had.
  */
-const modeRefusalSchema = v.object({ data: v.object({ openpencil: v.literal('mode-refused') }) })
+const modeRefusalSchema = v.object({ data: v.object({ opencanvas: v.literal('mode-refused') }) })
 
 export function isModeRefusal(error: unknown): boolean {
   return v.is(modeRefusalSchema, error)

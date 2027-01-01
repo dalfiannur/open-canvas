@@ -1,11 +1,11 @@
-import type { Canvas, Paint } from '@open-pencil/canvaskit'
-import type { ConstraintType, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { Canvas, Paint } from '@opencanvas/canvaskit'
+import type { ConstraintType, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   constraintFrame,
   constraintLayers,
   sharedConstraint
-} from '@open-pencil/scene-graph/constraints'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/constraints'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'
 import type { RotationPreview } from '#core/geometry'

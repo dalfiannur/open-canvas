@@ -1,7 +1,7 @@
 import { compact } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { appendAll } from '@open-pencil/std/arrays'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import {
   subtreeBounds,

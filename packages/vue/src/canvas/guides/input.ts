@@ -1,8 +1,8 @@
 import { watch, type Ref } from 'vue'
 
-import { resolveEditorProfile, type Editor } from '@open-pencil/core'
-import { computeGuideRedline, hitTestGuides } from '@open-pencil/core/canvas'
-import { RULER_SIZE } from '@open-pencil/core/constants'
+import { resolveEditorProfile, type Editor } from '@opencanvas/core'
+import { computeGuideRedline, hitTestGuides } from '@opencanvas/core/canvas'
+import { RULER_SIZE } from '@opencanvas/core/constants'
 
 import { isPastPointerDragThreshold } from '#vue/shared/input/drag-threshold'
 import type { DragGuide, DragState } from '#vue/shared/input/types'

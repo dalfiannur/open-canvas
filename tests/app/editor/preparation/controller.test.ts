@@ -2,7 +2,7 @@ import { describe, expect, jest, test } from 'bun:test'
 
 import { nextTick, shallowRef } from 'vue'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 
 import { createEditorPreparationController } from '@/app/editor/preparation/controller'
 import { createEditorPreparationEvents } from '@/app/editor/preparation/events'

@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { recordInstanceOverride } from '@open-pencil/scene-graph/instances'
-import { hasInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
-import { adjustLayerForNewBinding } from '@open-pencil/scene-graph/variables'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { recordInstanceOverride } from '@opencanvas/scene-graph/instances'
+import { hasInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
+import { adjustLayerForNewBinding } from '@opencanvas/scene-graph/variables'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 function boundLayer(props: Partial<SceneNode>, field: string) {
   const graph = new SceneGraph()

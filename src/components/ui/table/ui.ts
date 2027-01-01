@@ -20,9 +20,6 @@ export function useTableUI(ui?: TableUI) {
     cell: cls.cell({ class: ui?.cell }),
     empty: cls.empty({ class: ui?.empty }),
     refresh: cls.refresh({ class: ui?.refresh }),
-    footer: cls.footer({ class: ui?.footer }),
-    pagination: cls.pagination({ class: ui?.pagination }),
-    range: cls.range({ class: ui?.range }),
-    pages: cls.pages({ class: ui?.pages })
+    footer: cls.footer({ class: ui?.footer })
   }
 }

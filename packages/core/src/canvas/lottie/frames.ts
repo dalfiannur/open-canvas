@@ -1,7 +1,7 @@
-import type { Canvas, CanvasKit, ManagedSkottieAnimation } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isLottieModified, readLottie, type Lottie } from '@open-pencil/scene-graph/lottie'
-import { timelineFrame } from '@open-pencil/scene-graph/motion'
+import type { Canvas, CanvasKit, ManagedSkottieAnimation } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { isLottieModified, readLottie, type Lottie } from '@opencanvas/scene-graph/lottie'
+import { timelineFrame } from '@opencanvas/scene-graph/motion'
 
 import { ResourceCache } from '#core/cache/resource'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

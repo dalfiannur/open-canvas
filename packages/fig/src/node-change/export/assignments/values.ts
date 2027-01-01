@@ -1,4 +1,4 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { SceneNode } from '@opencanvas/scene-graph'
 
 import { getOrCreateNodeGuid, parseGuidOrNull, type SceneNodeToKiwiContext } from '../context'
 import { assignedPropertyGuid } from '../property-copies'

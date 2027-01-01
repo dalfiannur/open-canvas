@@ -1,6 +1,6 @@
-import type { VectorNetwork, VectorSegment, WindingRule } from '@open-pencil/scene-graph'
-import Matrix, { type Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { VectorNetwork, VectorSegment, WindingRule } from '@opencanvas/scene-graph'
+import Matrix, { type Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 
 import { lookup } from './enums'
 import type { FileFormat } from './model'

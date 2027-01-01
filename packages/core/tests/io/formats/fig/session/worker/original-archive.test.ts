@@ -7,10 +7,10 @@ import {
   exportFigFileStream,
   populateFigPage,
   stopFigReaderWorker
-} from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer, readStreamBytes } from '@open-pencil/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer, readStreamBytes } from '@opencanvas/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { FigmaAPI } from '#core/figma-api'
 import { parseFigFileViaWorker } from '#core/io/formats/fig/read'

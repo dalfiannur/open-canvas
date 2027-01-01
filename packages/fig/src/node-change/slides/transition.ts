@@ -1,14 +1,14 @@
 import { omit } from 'es-toolkit/object'
 import * as v from 'valibot'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneNode } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneNode } from '@opencanvas/scene-graph'
 import {
   nextSlide,
   SLIDE_TRANSITION_STYLES,
   type SlideTransition,
   type SlideTransitionTiming
-} from '@open-pencil/scene-graph/slides'
+} from '@opencanvas/scene-graph/slides'
 
 import { float32Decimal } from '../basics'
 import {

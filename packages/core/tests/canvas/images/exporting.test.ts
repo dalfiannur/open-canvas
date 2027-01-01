@@ -16,10 +16,10 @@ import {
   withDecoded
 } from '#core-tests/helpers/adjusted-images'
 
-import type { Image } from '@open-pencil/canvaskit'
-import { SceneGraph, type ImageFilters, type SceneNode } from '@open-pencil/scene-graph'
-import { computeImageHash } from '@open-pencil/scene-graph/images'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Image } from '@opencanvas/canvaskit'
+import { SceneGraph, type ImageFilters, type SceneNode } from '@opencanvas/scene-graph'
+import { computeImageHash } from '@opencanvas/scene-graph/images'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { decodedImageBytes } from '#core/canvas/images/cache'
 import { drawingExport } from '#core/canvas/images/exporting'

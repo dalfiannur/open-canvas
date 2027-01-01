@@ -1,8 +1,8 @@
-import { variableUnit } from '@open-pencil/dom-css/export'
-import type { ColorProfile, Easing, TokenUnit, Variable } from '@open-pencil/scene-graph'
-import { colorToSRGBHex } from '@open-pencil/scene-graph/color'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { easingBezier, isEasing } from '@open-pencil/scene-graph/variables'
+import { variableUnit } from '@opencanvas/dom-css/export'
+import type { ColorProfile, Easing, TokenUnit, Variable } from '@opencanvas/scene-graph'
+import { colorToSRGBHex } from '@opencanvas/scene-graph/color'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { easingBezier, isEasing } from '@opencanvas/scene-graph/variables'
 
 import type { DesignTokenType } from './types'
 

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { createFeedbackClient } from '@open-pencil/feedback/client'
-import type { Report } from '@open-pencil/feedback/contract'
+import { createFeedbackClient } from '@opencanvas/feedback/client'
+import type { Report } from '@opencanvas/feedback/contract'
 
 import { sendReport } from '@/app/reports/send'
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { htmlToDesignDocument } from '@open-pencil/dom-css'
+import { htmlToDesignDocument } from '@opencanvas/dom-css'
 
 import { engineRuntime, engineWithInter } from '../helpers/engine'
 

@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { sceneNodeToKiwi, FigBlobTable } from '@open-pencil/fig/node-change'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { lineHeightPixels, pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { sceneNodeToKiwi, FigBlobTable } from '@opencanvas/fig/node-change'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { lineHeightPixels, pixelLength } from '@opencanvas/scene-graph/text'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { ROOT_GUID, pageId } from './helpers'
 

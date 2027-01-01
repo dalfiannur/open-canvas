@@ -4,7 +4,7 @@ const editor = useEditorSetup()
 
 function getPages() {
   return editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return store.graph.getPages().map((p) => ({ id: p.id, name: p.name }))
   })
@@ -16,7 +16,7 @@ function pageRows() {
 
 test('dragging a page row reorders pages', async () => {
   const currentPageId = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     while (store.graph.getPages().length < 3) store.addPage()
     for (const [index, page] of store.graph.getPages().entries()) {
@@ -39,7 +39,7 @@ test('dragging a page row reorders pages', async () => {
   const pages = await getPages()
   const names = pages.map((page) => page.name)
   const currentAfterReorder = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return store.state.currentPageId
   })

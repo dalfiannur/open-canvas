@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import type { ViewportTransform } from '@open-pencil/core/geometry'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { ViewportTransform } from '@opencanvas/core/geometry'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { expect } from '#tests/e2e/fixtures'
 import type { CanvasHelper } from '#tests/helpers/canvas'
@@ -41,7 +41,7 @@ export async function waitForSettledScene(page: Page) {
   await page.evaluate(
     () =>
       new Promise<void>((resolve) => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         store.requestRepaint()
         const requested = store.state.renderVersion
@@ -72,7 +72,7 @@ export async function canvasAtOrigin(
 }
 
 function sceneSettledInPage(): boolean {
-  const store = window.openPencil?.getStore?.()
+  const store = window.openCanvas?.getStore?.()
   const renderer = store?.canvasRenderers.find((r) => r.tracksSceneSettlement)
   return Boolean(
     store?.state.navigation.phase === 'idle' &&
@@ -100,7 +100,7 @@ export async function settleSceneOnHeldClock(page: Page) {
 /** Loads the fonts of the texts `ids` names, then waits for the scene drawn with them to settle. */
 export async function loadSceneFonts(page: Page, ids: string[]) {
   await page.evaluate(async (textIds) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     await store?.loadFontsForNodes(textIds)
     store?.requestRender()
   }, ids)
@@ -119,7 +119,7 @@ export async function waitForCanvasToFitArea(page: Page) {
     const canvas = document.querySelector<HTMLCanvasElement>(
       '[data-test-id="scene-canvas-element"]'
     )
-    const viewport = window.openPencil?.getStore?.().getViewportSize()
+    const viewport = window.openCanvas?.getStore?.().getViewportSize()
     if (!area || !canvas || !viewport) return false
     const box = area.getBoundingClientRect()
     const width = Math.round(box.right) - Math.round(box.left)
@@ -137,7 +137,7 @@ export async function waitForCanvasToFitArea(page: Page) {
 /** Shows the open page at `view`: its zoom, and where the canvas origin sits in the canvas. */
 export function showView(page: Page, view: ViewportTransform) {
   return page.evaluate((next) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     store.state.zoom = next.zoom
     store.state.panX = next.panX
@@ -164,7 +164,7 @@ export function pageScene<Module>(page: () => Page, moduleURL: string) {
       )
       const built = await scenes.evaluate(
         async (scenes, { url, builder, builderArgs }) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           const scene = scenes[builder]
           if (!scene) throw new Error(`${url} has no scene ${builder}`)
@@ -188,6 +188,6 @@ export async function showScene(
 ): Promise<string> {
   await showView(page, { zoom: 2, panX: 100, panY: 100 })
   const { nodeId } = await build()
-  await page.evaluate((id) => window.openPencil?.getStore?.().select([id]), nodeId)
+  await page.evaluate((id) => window.openCanvas?.getStore?.().select([id]), nodeId)
   return nodeId
 }

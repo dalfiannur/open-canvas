@@ -3,7 +3,7 @@ import { platform } from '@tauri-apps/plugin-os'
 import { createEventHook, useEventListener, useLocalStorage } from '@vueuse/core'
 import { watch } from 'vue'
 
-import type { GenericFontFamily } from '@open-pencil/core/io/formats/html/layers'
+import type { GenericFontFamily } from '@opencanvas/core/io/formats/html/layers'
 import {
   DEFAULT_WEB_FONT_PROVIDER_SETTINGS,
   WEB_FONT_PROVIDER_IDS,
@@ -13,9 +13,9 @@ import {
   type HostFontFamily,
   type LocalFontAccessState,
   type WebFontProviderId
-} from '@open-pencil/core/text'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { locale } from '@open-pencil/vue/i18n'
+} from '@opencanvas/core/text'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { locale } from '@opencanvas/vue/i18n'
 
 import { browserWebFontFetch } from '@/app/editor/fonts/browser-fetch'
 import { appWebFontStore } from '@/app/editor/fonts/cache'

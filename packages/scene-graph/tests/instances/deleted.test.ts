@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { keepUsedMainComponents } from '@open-pencil/scene-graph/instances'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { keepUsedMainComponents } from '@opencanvas/scene-graph/instances'
 
 test('a used set deleted with one of its variants is kept whole, every layer in it', () => {
   const graph = new SceneGraph()

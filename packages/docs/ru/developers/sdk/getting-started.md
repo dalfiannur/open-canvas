@@ -1,6 +1,6 @@
 ---
 title: Начало работы с SDK
-description: Подключение @open-pencil/vue, создание редактора и настройка холста.
+description: Подключение @opencanvas/vue, создание редактора и настройка холста.
 ---
 
 # Начало работы с SDK
@@ -8,25 +8,25 @@ description: Подключение @open-pencil/vue, создание реда�
 ## Установка
 
 ```bash
-bun add @open-pencil/core @open-pencil/vue @open-pencil/canvaskit
+bun add @opencanvas/core @opencanvas/vue @opencanvas/canvaskit
 ```
 
-Холст загружает во время работы `canvaskit.wasm` из `@open-pencil/canvaskit/dist/` и встроенные шрифты; как их раздавать, описано в разделе [Serve the engine’s files](/developers/sdk/getting-started#serve-the-engine-s-files) (на английском).
+Холст загружает во время работы `canvaskit.wasm` из `@opencanvas/canvaskit/dist/` и встроенные шрифты; как их раздавать, описано в разделе [Serve the engine’s files](/developers/sdk/getting-started#serve-the-engine-s-files) (на английском).
 
-SDK находится в монорепозитории OpenPencil и опубликован как пакет `@open-pencil/vue`.
+SDK находится в монорепозитории Open Canvas и опубликован как пакет `@opencanvas/vue`.
 
 ```ts
-import { createEditor } from '@open-pencil/core'
-import { provideEditor } from '@open-pencil/vue'
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
+import { createEditor } from '@opencanvas/core'
+import { provideEditor } from '@opencanvas/vue'
+import { useCanvas } from '@opencanvas/vue/canvas/surface'
 ```
 
 ## Из чего состоит приложение
 
 В приложении на базе SDK можно выделить три уровня:
 
-1. `@open-pencil/core` — движок редактора, не зависящий от конкретного framework;
-2. `@open-pencil/vue` — компонуемые функции и компоненты без предустановленных стилей для Vue;
+1. `@opencanvas/core` — движок редактора, не зависящий от конкретного framework;
+2. `@opencanvas/vue` — компонуемые функции и компоненты без предустановленных стилей для Vue;
 3. ваше приложение — оформление, маршрутизация, работа с файлами и интерфейс продукта.
 
 ## Минимальная настройка
@@ -34,7 +34,7 @@ import { useCanvas } from '@open-pencil/vue/canvas/surface'
 ### 1. Создайте редактор
 
 ```ts
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 
 const editor = createEditor({
   width: 1200,
@@ -46,9 +46,9 @@ const editor = createEditor({
 
 ```vue
 <script setup lang="ts">
-import { provideEditor } from '@open-pencil/vue'
+import { provideEditor } from '@opencanvas/vue'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 const props = defineProps<{
   editor: Editor
@@ -70,8 +70,8 @@ provideEditor(props.editor)
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { useEditor } from '@open-pencil/vue'
+import { useCanvas } from '@opencanvas/vue/canvas/surface'
+import { useEditor } from '@opencanvas/vue'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const editor = useEditor()
@@ -89,8 +89,8 @@ useCanvas(canvasRef, editor)
 После вызова `provideEditor()` дочерние компоненты могут получать сведения о выделении и выполнять команды редактора:
 
 ```ts
-import { useEditorCommands } from '@open-pencil/vue/editor/commands'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
+import { useEditorCommands } from '@opencanvas/vue/editor/commands'
+import { useSelectionState } from '@opencanvas/vue/editor/selection-state'
 
 const selection = useSelectionState()
 const commands = useEditorCommands()
@@ -102,9 +102,9 @@ const commands = useEditorCommands()
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { useEditor } from '@open-pencil/vue'
-import { useSelectionState } from '@open-pencil/vue/editor/selection-state'
+import { useCanvas } from '@opencanvas/vue/canvas/surface'
+import { useEditor } from '@opencanvas/vue'
+import { useSelectionState } from '@opencanvas/vue/editor/selection-state'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const editor = useEditor()

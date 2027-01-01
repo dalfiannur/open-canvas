@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { svgDataURL } from '@open-pencil/scene-graph/images'
+import { svgDataURL } from '@opencanvas/scene-graph/images'
 
 /**
  * An icon drawn in the text color: its SVG markup serves as a mask, so it never runs as

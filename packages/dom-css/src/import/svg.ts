@@ -1,6 +1,6 @@
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { parseCSSAspectRatio, parseCSSNumber } from '@open-pencil/scene-graph/css'
-import { parseSVGViewBoxValue } from '@open-pencil/scene-graph/parse-path'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { parseCSSAspectRatio, parseCSSNumber } from '@opencanvas/scene-graph/css'
+import { parseSVGViewBoxValue } from '@opencanvas/scene-graph/parse-path'
 
 import type { DesignElement, DesignStyleDeclaration } from '../types'
 import { pickStyle } from './css-values'

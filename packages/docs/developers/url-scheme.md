@@ -17,10 +17,10 @@ The app matches `file` against the paths of the open tabs as a whole trailing se
 
 With a node name, the app selects every layer carrying that exact name on the current page and zooms the view to the whole selection. When the current page has none, it switches to the first page that does, loading pages as needed. An unknown name shows a notice and leaves the document open. Opening a file and selecting layers is all the scheme can do.
 
-The web app takes the same link from its own address bar:
+A build of the web app you serve yourself takes the same link from its own address bar:
 
 ```
-https://cloud.openpencil.dev/?file=https://raw.githubusercontent.com/open-pencil/open-pencil/master/tests/fixtures/pencil_button.pen&node=Button/Large/Default
+https://design.example.com/?file=https://raw.githubusercontent.com/dalfiannur/open-canvas/master/tests/fixtures/pencil_button.pen&node=Button/Large/Default
 ```
 
 Here `file` is an absolute `https:` URL ending in `.pen` or `.fig` — the web app has no filesystem, so a relative path, an `http:` URL or any other extension is refused with a console warning and nothing else. The extension is read off the URL's path, so a query string on the linked file changes nothing. A fragment is dropped before the fetch: it never reaches the server, so `…/hikyo.pen#a` and `…/hikyo.pen#b` open one tab, not two. `node` behaves exactly as above: the same exact-name selection and zoom, the same notice when no layer carries the name. Both values are URL-encoded, a literal `+` must be sent as `%2B`, and a repeated key takes its last value, as on the desktop. The link is handled on any route, so `/share/<room>?file=…` and `/demo?file=…` work like `/?file=…`.
@@ -31,12 +31,12 @@ On macOS the scheme belongs to the installed app bundle, so links reach an insta
 
 ## Embedding the web app
 
-A page that frames the web app can open a document in it and keep the file itself, through [`@open-pencil/embed`](https://github.com/open-pencil/open-pencil/tree/master/packages/embed). OpenPencil Cloud's editor pages refuse framing, so this works with a build of the web app you serve yourself, such as the `dist/` of `bun run build`. `embedOpenPencil` puts the frame in place of an element, names the page's origin in the frame's address as `embedder`, and resolves once the frame answers:
+A page that frames the web app can open a document in it and keep the file itself, through [`@opencanvas/embed`](https://github.com/dalfiannur/open-canvas/tree/master/packages/embed). This works with a build of the web app you serve yourself, such as the `dist/` of `bun run build`. `embedOpenCanvas` puts the frame in place of an element, names the page's origin in the frame's address as `embedder`, and resolves once the frame answers:
 
 ```ts
-import { embedOpenPencil } from '@open-pencil/embed'
+import { embedOpenCanvas } from '@opencanvas/embed'
 
-const editor = await embedOpenPencil('#editor', 'https://design.example.com/', {
+const editor = await embedOpenCanvas('#editor', 'https://design.example.com/', {
   save: async ({ file }) => {
     const response = await fetch('/designs/42', { method: 'PUT', body: file })
     if (!response.ok) throw new Error(`The design was not stored (${response.status})`)
@@ -48,10 +48,9 @@ await editor.open(file, { save: true })
 editor.on('edited', ({ edited }) => showUnsavedBadge(edited))
 ```
 
-A page with a frame of its own connects with `connectOpenPencil(iframe, { save })` instead, with `?embedder=<its origin>` in the frame's address.
+A page with a frame of its own connects with `connectOpenCanvas(iframe, { save })` instead, with `?embedder=<its origin>` in the frame's address.
 
 `embedder` must be an `http:` or `https:` origin with nothing after it; anything else, including `*`, is ignored. The app then reads messages only from its parent frame and only from that origin, and posts only to that origin.
 
 `open(file, { save: true })` opens the file in a tab and makes the page its home: saving it, from the menu, the keyboard, autosave, or before the tab closes, calls the page's `save` with a `.fig` file, and the document counts as saved only once `save` returns. A `save` that throws leaves the document unsaved, and the person is told the save failed. Without `save: true` the document saves as a file opened in the browser does. `export()` answers the open document as a `.fig` file and counts it saved, as a download does. The app says `edited` each time the document's edits become, or stop being, unsaved.
 
-A Cloud embed (`/embed/share/<id>` and `/embed/community/<id>`) with `?embedder=` speaks the same protocol: `connectOpenPencil` connects to it, it says `opened` once its document shows, and it refuses `open` and `export`, since it only shows the document.

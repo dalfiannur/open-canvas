@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { defineComponent, h } from 'vue'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { createTestRenderer, hostNode } from '@open-pencil/test-support/vue/renderer'
+import { createDeferred } from '@opencanvas/std/async'
+import { createTestRenderer, hostNode } from '@opencanvas/test-support/vue/renderer'
 
 import { useAutoRefresh } from '#vue/shared/refresh'
 

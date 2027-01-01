@@ -81,7 +81,7 @@ Text copied from a web page pastes as one text layer. When you copy part of a pa
 
 2. Click the canvas outside any text you’re editing and press <Keys mac="⌘ V" other="Ctrl V" />.
 
-OpenPencil turns the boxes and arrows into editable layers, not a flat image. This works for Mermaid flowcharts, not other Mermaid diagram types such as sequence diagrams.
+Open Canvas turns the boxes and arrows into editable layers, not a flat image. This works for Mermaid flowcharts, not other Mermaid diagram types such as sequence diagrams.
 
 ## Copy the Look of a Layer
 

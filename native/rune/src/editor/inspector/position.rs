@@ -1,6 +1,6 @@
 //! The `Position` section: aligning, where the layer is, and how it is turned.
 
-use open_pencil_native_model::{document::Layer, history::Property, layout::flow_of, turn::Turn};
+use opencanvas_native_model::{document::Layer, history::Property, layout::flow_of, turn::Turn};
 use rune::{El, row};
 
 use super::{HALF, ICON_ROOM, iconed, number, pair, pair_with, section};

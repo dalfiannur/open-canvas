@@ -1,4 +1,4 @@
-import type { Fill, StyleRun } from '@open-pencil/scene-graph'
+import type { Fill, StyleRun } from '@opencanvas/scene-graph'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 import styledGlyphs from '#tests/fixtures/styled-saved-glyphs.json' with { type: 'json' }
@@ -11,7 +11,7 @@ const SAVED_ONLY_FONT = 'Unavailable Visual Test Face'
 
 test('saved glyphs remain authoritative with an available font and invalidate on edit', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     const bytes = new Uint8Array(37)
     const view = new DataView(bytes.buffer)
@@ -75,7 +75,7 @@ test('saved glyphs remain authoritative with an available font and invalidate on
     store.requestRender()
   })
   await editor.page.evaluate((fixture) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     store.graph.createNode('TEXT', store.state.currentPageId, {
       ...fixture,
@@ -91,7 +91,7 @@ test('saved glyphs remain authoritative with an available font and invalidate on
     store.requestRender()
   }, styledGlyphs)
   await editor.page.waitForFunction(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     return (
       store?.graph.getChildren(store.state.currentPageId).filter((node) => node.type === 'TEXT')
         .length === 6
@@ -113,7 +113,7 @@ test('saved glyphs remain authoritative with an available font and invalidate on
  */
 test('half-transparent text drawn live in a substitute face keeps its descenders', async () => {
   await editor.page.evaluate((fontFamily) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     const bytes = new Uint8Array(37)
     const view = new DataView(bytes.buffer)
@@ -194,7 +194,7 @@ test('half-transparent text drawn live in a substitute face keeps its descenders
  */
 test('saved emoji glyphs draw the emoji, not their placeholder, in their own colours', async () => {
   await editor.page.evaluate((fontFamily) => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     const outline = (points: [number, number, number][]) => {
       const bytes = new Uint8Array(points.length * 9 + 1)
@@ -315,7 +315,7 @@ test('saved emoji glyphs draw the emoji, not their placeholder, in their own col
  */
 test('typed emoji take a 1 em square and draw their image', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     store.graph.createNode('TEXT', store.state.currentPageId, {
       x: 40,
@@ -343,7 +343,7 @@ test('typed emoji take a 1 em square and draw their image', async () => {
  */
 test('typed keycaps draw their character in a keycap frame', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     store.graph.createNode('TEXT', store.state.currentPageId, {
       x: 40,

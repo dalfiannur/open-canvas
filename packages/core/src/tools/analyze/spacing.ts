@@ -1,7 +1,7 @@
 import { orderBy } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import { counterAxisSpacingOf } from '@open-pencil/scene-graph/layout'
+import { counterAxisSpacingOf } from '@opencanvas/scene-graph/layout'
 
 import { graphOf } from '#core/figma-api/graph'
 import { toolNumber, defineTool } from '#core/tools/schema'

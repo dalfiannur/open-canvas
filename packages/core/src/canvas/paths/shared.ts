@@ -1,4 +1,4 @@
-import type { Path } from '@open-pencil/canvaskit'
+import type { Path } from '@opencanvas/canvaskit'
 
 import type { NodePathCaches } from './cache'
 

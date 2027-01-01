@@ -7,8 +7,8 @@ import type {
 } from '#fig/instance-overrides/occurrence/types'
 import { compact, isEqual, isPlainObject } from 'es-toolkit'
 
-import { guidToString } from '@open-pencil/kiwi/fig/guid'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { guidToString } from '@opencanvas/kiwi/fig/guid'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 /** The raw exports of `packages/fig/crate/src/wasm.rs`. */
 interface FigCrateExports {

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { estimatedLineStep, percentLength, pixelLength } from '@open-pencil/scene-graph/text'
+import { estimatedLineStep, percentLength, pixelLength } from '@opencanvas/scene-graph/text'
 
 // Where no font metrics measure a text (SVG export without a layout, outlines), lines step as the
 // canvas steps them: a percent to whole pixels and a zero height by none (Figma desktop 126), and

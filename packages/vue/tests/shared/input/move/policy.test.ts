@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 
-import type { Editor } from '@open-pencil/core'
+import type { Editor } from '@opencanvas/core'
 
 import { handleMoveMove, handleMoveUp } from '#vue/shared/input/move/drag'
 import { createSelectionMoveDrag } from '#vue/shared/input/select/move'

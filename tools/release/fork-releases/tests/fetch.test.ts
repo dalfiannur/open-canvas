@@ -23,7 +23,7 @@ const download = (release: Release, name: string) => {
 
 async function pin(files: Record<string, string>) {
   const release: Release = {
-    repository: 'open-pencil/example',
+    repository: 'opencanvas/example',
     tag: TAG,
     files: Object.fromEntries(Object.entries(files).map(([n, t]) => [n, sha256(bytes(t))]))
   }
@@ -80,7 +80,7 @@ describe('fetchRelease', () => {
     await writeFile(
       join(dir, 'release.json'),
       JSON.stringify({
-        repository: 'open-pencil/example',
+        repository: 'opencanvas/example',
         tag: 'latest',
         files: { 'module.js': sha256(bytes('module')) }
       })

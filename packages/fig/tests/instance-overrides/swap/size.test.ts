@@ -30,9 +30,9 @@ import {
 } from '#fig-tests/helpers/instance-overrides/swapped-hug/scenes'
 import { interpretInstance } from '#fig/instance-overrides/interpret'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import { materializeDocument } from '@opencanvas/fig'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const lengthAlong = (direction: Direction, size: { width: number; height: number }) =>
   direction === 'HORIZONTAL' ? size.width : size.height

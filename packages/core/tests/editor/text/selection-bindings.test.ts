@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { editingWorldFixture } from '#core-tests/editor/text/helpers'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import { createDefaultSourceMetadata } from '@open-pencil/scene-graph/node-defaults'
-import { sharedStylePatch } from '@open-pencil/scene-graph/shared-styles'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { Fill } from '@opencanvas/scene-graph'
+import { createDefaultSourceMetadata } from '@opencanvas/scene-graph/node-defaults'
+import { sharedStylePatch } from '@opencanvas/scene-graph/shared-styles'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 const BLACK: Fill = { type: 'SOLID', color: { r: 0, g: 0, b: 0, a: 1 }, opacity: 1, visible: true }
 const RED = { r: 1, g: 0, b: 0, a: 1 }

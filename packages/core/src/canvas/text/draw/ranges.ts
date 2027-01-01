@@ -1,12 +1,12 @@
-import type { Canvas, Paint } from '@open-pencil/canvaskit'
+import type { Canvas, Paint } from '@opencanvas/canvaskit'
 import type {
   CharacterStyleOverride,
   Fill,
   SceneGraph,
   SceneNode,
   StyleRun
-} from '@open-pencil/scene-graph'
-import { textVerticalOffset } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph'
+import { textVerticalOffset } from '@opencanvas/scene-graph/text'
 
 import { makeFillPaint } from '#core/canvas/fills/paint'
 import type { SkiaRenderer } from '#core/canvas/renderer/skia'

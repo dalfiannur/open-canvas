@@ -1,11 +1,11 @@
 ---
 title: Componentes
-description: Referencia de los componentes sin estilos de @open-pencil/vue.
+description: Referencia de los componentes sin estilos de @opencanvas/vue.
 ---
 
 # Componentes
 
-`@open-pencil/vue` proporciona componentes sin estilos para el lienzo, la navegación, los paneles de propiedades y campos especializados.
+`@opencanvas/vue` proporciona componentes sin estilos para el lienzo, la navegación, los paneles de propiedades y campos especializados.
 
 ## Lienzo
 

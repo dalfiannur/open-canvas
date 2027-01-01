@@ -1,9 +1,9 @@
-# @open-pencil/taffy
+# @opencanvas/taffy
 
-[Taffy](https://github.com/DioxusLabs/taffy), the Rust flexbox and grid layout engine, compiled to WebAssembly as OpenPencil builds it. A tree of nodes with CSS styles goes to the module in one call and every box comes back in one read, instead of one call per property; leaves you measure, such as text, are measured through a callback on the way.
+[Taffy](https://github.com/DioxusLabs/taffy), the Rust flexbox and grid layout engine, compiled to WebAssembly as Open Canvas builds it. A tree of nodes with CSS styles goes to the module in one call and every box comes back in one read, instead of one call per property; leaves you measure, such as text, are measured through a callback on the way.
 
 ```js
-import { computeLayout, LayoutNode } from '@open-pencil/taffy'
+import { computeLayout, LayoutNode } from '@opencanvas/taffy'
 
 const row = new LayoutNode({ width: 300, height: 100 })
 const icon = new LayoutNode({ width: 24 })
@@ -20,7 +20,7 @@ Styles take CSS's names and initial values. `taffy.js` loads the module, `taffy.
 
 ## Where it comes from
 
-Taffy's source is the `openpencil/taffy` branch of [open-pencil/taffy](https://github.com/open-pencil/taffy/tree/openpencil/taffy): the Taffy commit Blitz pins, plus the fixes listed in its `OPENPENCIL.md` that wait on upstream. Its `openpencil/` folder holds the batched interface and this host. Every push to that branch builds them and releases them as `taffy-<commit>`; `release.json` pins one release, by tag and the SHA-256 of each file, and `bun install` (the workspace's `postinstall`) or this package's `build` fetches it into `dist/`. Nothing here is built locally.
+Taffy's source is the `openpencil/taffy` branch of [open-pencil/taffy](https://github.com/open-pencil/taffy/tree/openpencil/taffy): the Taffy commit Blitz pins, plus the fixes listed in its `OPENPENCIL.md` that wait on upstream. Its `opencanvas/` folder holds the batched interface and this host. Every push to that branch builds them and releases them as `taffy-<commit>`; `release.json` pins one release, by tag and the SHA-256 of each file, and `bun install` (the workspace's `postinstall`) or this package's `build` fetches it into `dist/`. Nothing here is built locally.
 
 To change it, push to the fork's branch, wait for its release, and run `bun run fork:pin packages/taffy taffy-<commit>`.
 

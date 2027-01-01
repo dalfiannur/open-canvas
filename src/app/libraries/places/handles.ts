@@ -1,6 +1,6 @@
 import type { DBSchema } from 'idb'
 
-import type { LibrarySummary } from '@open-pencil/core/library'
+import type { LibrarySummary } from '@opencanvas/core/library'
 
 import { libraryKey } from '@/app/libraries/keys'
 import {

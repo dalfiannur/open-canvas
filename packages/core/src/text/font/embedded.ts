@@ -2,7 +2,7 @@ import {
   faceStyleKey,
   parseFontStyle,
   type FontFaceStyle
-} from '@open-pencil/scene-graph/font-style'
+} from '@opencanvas/scene-graph/font-style'
 
 import { fontManager } from '#core/text/font/manager'
 import { fontFaceName } from '#core/text/font/variation'

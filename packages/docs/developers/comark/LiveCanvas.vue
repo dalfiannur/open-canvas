@@ -9,8 +9,8 @@ defineProps<{ node?: string; src?: string }>()
 
 // The engine loads only in the browser, and only for the live canvas.
 const DocumentCanvas = defineClientComponent(async () => {
-  await import('@open-pencil/core/runtime-assets/install')
-  return (await import('@open-pencil/vue/canvas')).DocumentCanvas
+  await import('@opencanvas/core/runtime-assets/install')
+  return (await import('@opencanvas/vue/canvas')).DocumentCanvas
 })
 
 const { isDark } = useData()

@@ -1,14 +1,14 @@
-import { BUILTIN_IO_FORMATS } from '@open-pencil/core/io'
-import { headlessHTMLReader } from '@open-pencil/core/io/formats/html/import'
+import { BUILTIN_IO_FORMATS } from '@opencanvas/core/io'
+import { headlessHTMLReader } from '@opencanvas/core/io/formats/html/import'
 
 export interface ConvertFormat {
   label: string
   extensions: string[]
-  /** `openpencil` reads it: it can be converted or exported from. */
+  /** `opencanvas` reads it: it can be converted or exported from. */
   reads: boolean
-  /** `openpencil convert` writes it as an editable document. */
+  /** `opencanvas convert` writes it as an editable document. */
   writes: boolean
-  /** `openpencil export` produces it. */
+  /** `opencanvas export` produces it. */
   exports: boolean
 }
 

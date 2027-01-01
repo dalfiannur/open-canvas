@@ -1,10 +1,10 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { copyFills } from '@open-pencil/scene-graph/copy'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { copyFills } from '@opencanvas/scene-graph/copy'
 import {
   fitEnclosingGroups,
   type GroupFit,
   type GroupFitOptions
-} from '@open-pencil/scene-graph/group-bounds'
+} from '@opencanvas/scene-graph/group-bounds'
 
 import { canMakeBooleanSourceNode } from '#core/canvas/boolean'
 import { recordEdit } from '#core/editor/history/edit'

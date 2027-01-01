@@ -1,6 +1,6 @@
-import { compileTailwindCSS, jsxToDesignDocument, type DesignDocument } from '@open-pencil/dom-css'
-import { jsx } from '@open-pencil/dom-css/browser'
-import { designDocumentToSceneGraph } from '@open-pencil/dom-css/scene-graph'
+import { compileTailwindCSS, jsxToDesignDocument, type DesignDocument } from '@opencanvas/dom-css'
+import { jsx } from '@opencanvas/dom-css/browser'
+import { designDocumentToSceneGraph } from '@opencanvas/dom-css/scene-graph'
 import {
   DOM_CSS_COLORS,
   fixtureMatrixCSS,
@@ -10,7 +10,7 @@ import {
   tailwindCardClasses,
   tailwindTextInputClasses,
   tailwindNavClasses
-} from '@open-pencil/test-support/dom-css'
+} from '@opencanvas/test-support/dom-css'
 
 import { expect, test } from '#tests/e2e/fixtures'
 import {
@@ -22,7 +22,7 @@ import {
   setStyledContent
 } from '#tests/helpers/dom-css/browser'
 
-test.describe('@open-pencil/dom-css browser CSS runtime oracle', () => {
+test.describe('@opencanvas/dom-css browser CSS runtime oracle', () => {
   test('resolves Tailwind card variables and calc values in a real browser', async ({ page }) => {
     const css = await compileTailwindCSS(tailwindCardClasses)
     await setStyledContent(
@@ -178,7 +178,7 @@ test.describe('@open-pencil/dom-css browser CSS runtime oracle', () => {
           <span>Open Canvas</span>
           <span class="${badgeClasses.join(' ')}">Beta</span>
         </nav>
-        <input class="${inputClasses.join(' ')}" value="https://openpencil.dev" />
+        <input class="${inputClasses.join(' ')}" value="https://example.com" />
       `
     )
 

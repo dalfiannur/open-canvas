@@ -3,9 +3,9 @@ import { describe, expect, test } from 'bun:test'
 import { symbolDataOf } from '#fig/instance-overrides/types'
 import { sceneNodeToKiwi, FigBlobTable } from '#fig/node-change/index'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { pixelLength } from '@open-pencil/scene-graph/text'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { pixelLength } from '@opencanvas/scene-graph/text'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 describe('exporting an instance’s claims on its layers', () => {
   test('merges edited text into an existing override path', () => {

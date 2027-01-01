@@ -1,11 +1,11 @@
 {
-  "name": "@open-pencil/emit",
+  "name": "@opencanvas/emit",
   "version": "0.19.0-beta.1",
-  "description": "How OpenPencil exporters emit source: JavaScript, TypeScript, and JSX built as ESTree and printed with esrap.",
+  "description": "How Open Canvas exporters emit source: JavaScript, TypeScript, and JSX built as ESTree and printed with esrap.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/open-pencil/open-pencil.git",
+    "url": "git+https://github.com/dalfiannur/open-canvas.git",
     "directory": "packages/emit"
   },
   "funding": "https://ko-fi.com/dannote",
@@ -51,7 +51,7 @@
     "jsesc": "^3.1.0"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@opencanvas/package-artifacts-tools": "workspace:*",
     "@types/bun": "^1.4.5",
     "@types/jsesc": "^3.0.3",
     "tsdown": "^0.23.8",

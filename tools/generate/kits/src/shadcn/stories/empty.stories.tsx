@@ -12,7 +12,7 @@ export default { title: 'shadcn/Empty' }
 
 /** Empty, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => (
     <Empty className="w-96 border">
       <EmptyHeader>

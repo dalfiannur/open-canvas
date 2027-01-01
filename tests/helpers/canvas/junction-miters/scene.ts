@@ -1,7 +1,7 @@
-import { exportBounds } from '@open-pencil/core/io/formats/raster'
-import type { SceneGraph, Stroke } from '@open-pencil/scene-graph'
-import { computeAccurateBounds } from '@open-pencil/scene-graph/geometry'
-import { teardrop, triangleAroundASplitEdge } from '@open-pencil/test-support/junction-networks'
+import { exportBounds } from '@opencanvas/core/io/formats/raster'
+import type { SceneGraph, Stroke } from '@opencanvas/scene-graph'
+import { computeAccurateBounds } from '@opencanvas/scene-graph/geometry'
+import { teardrop, triangleAroundASplitEdge } from '@opencanvas/test-support/junction-networks'
 
 import { solid } from '../paints'
 

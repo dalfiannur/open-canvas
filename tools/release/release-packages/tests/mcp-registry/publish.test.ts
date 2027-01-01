@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { waitUntilServed, withRetries } from '#release/mcp-registry/publish'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 /** A clock that moves only when the code under test sleeps. */
 function clock() {

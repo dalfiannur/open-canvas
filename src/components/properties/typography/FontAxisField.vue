@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { MixedValue } from '@open-pencil/vue/controls/node-props'
-import type { TypographyAxis } from '@open-pencil/vue/controls/typography'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import type { MixedValue } from '@opencanvas/vue/controls/node-props'
+import type { TypographyAxis } from '@opencanvas/vue/controls/typography'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import NumberField from '@/components/inputs/NumberField.vue'
 import AppSelectContent from '@/components/ui/select/AppSelectContent.vue'

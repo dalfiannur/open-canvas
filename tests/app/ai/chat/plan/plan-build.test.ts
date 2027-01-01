@@ -4,9 +4,9 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import { simulateReadableStream } from 'ai'
 import { MockLanguageModelV4 } from 'ai/test'
 
-import { OpenPencilAPI } from '@open-pencil/core/openpencil-api'
-import { readSpecMarkdown } from '@open-pencil/core/specs'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { OpenCanvasAPI } from '@opencanvas/core/opencanvas-api'
+import { readSpecMarkdown } from '@opencanvas/core/specs'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { documentChat, overrideDocumentChatTransports } from '@/app/ai/chat/document'
 import { createToolLoopTransport } from '@/app/ai/transports/tool-loop'
@@ -129,7 +129,7 @@ test('Plan mode writes the plan as a spec, and Build sends it back as the person
   expect(controlNamed('combobox', 'Mode: Plan')).toBeDefined()
 
   // The person rewrites the plan on the canvas before building it.
-  await new OpenPencilAPI(makeFigmaFromStore(store)).setSpecMarkdown(
+  await new OpenCanvasAPI(makeFigmaFromStore(store)).setSpecMarkdown(
     spec.id,
     '# Plan\n\n1. Add a pricing card\n'
   )

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 
 import * as v from 'valibot'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@opencanvas/test-support/fetch'
 
 import * as cache from '@/app/cache'
 import { cachedRemoteJSON } from '@/app/cache/remote'

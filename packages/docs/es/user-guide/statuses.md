@@ -38,8 +38,8 @@ Antes de aplicar, el cuadro de diálogo muestra cuántas capas pasarían de un e
 
 ## Trabajar con archivos de Figma
 
-**Ready for dev** y **Completed** se abren y se guardan como los estados propios de Figma, así que se ven en Figma y en Dev Mode. Siguen siendo de Figma aunque les cambies el nombre, así que **Done** y **Shipped** de las plantillas se guardan como Completed; el cuadro de diálogo marca estos estados. Los demás estados se quedan en el archivo para OpenPencil, y un estado cambiado en Figma prevalece cuando el archivo se vuelve a abrir.
+**Ready for dev** y **Completed** se abren y se guardan como los estados propios de Figma, así que se ven en Figma y en Dev Mode. Siguen siendo de Figma aunque les cambies el nombre, así que **Done** y **Shipped** de las plantillas se guardan como Completed; el cuadro de diálogo marca estos estados. Los demás estados se quedan en el archivo para Open Canvas, y un estado cambiado en Figma prevalece cuando el archivo se vuelve a abrir.
 
 ## Dejar que los agentes lean y pongan estados
 
-El chat de IA y los agentes de programación pueden listar las capas con cada estado y ponerles uno, por ejemplo para encontrar todo lo que sigue en revisión. Los scripts usan `openpencil.statuses` y `openpencil.setStatus`; consulta [Scripts](/es/developers/cli/scripting) y las [herramientas del servidor MCP](/developers/mcp-server#statuses).
+El chat de IA y los agentes de programación pueden listar las capas con cada estado y ponerles uno, por ejemplo para encontrar todo lo que sigue en revisión. Los scripts usan `opencanvas.statuses` y `opencanvas.setStatus`; consulta [Scripts](/es/developers/cli/scripting) y las [herramientas del servidor MCP](/developers/mcp-server#statuses).

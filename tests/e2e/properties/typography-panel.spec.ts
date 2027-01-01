@@ -12,7 +12,7 @@ for (const theme of ['light', 'dark'] as const) {
     const themeModule = await pageModule<typeof ThemeModule>(page, '/src/app/shell/theme.ts')
     const id = await themeModule.evaluate(async (module, mode) => {
       module.useAppTheme().setTheme(mode)
-      const editor = window.openPencil?.getStore?.()
+      const editor = window.openCanvas?.getStore?.()
       if (!editor) throw new Error('Editor unavailable')
       const id = editor.createShape('TEXT', 100, 100, 240, 80)
       editor.updateNode(id, { text: 'Typography review', fontSize: 24 })
@@ -28,7 +28,7 @@ for (const theme of ['light', 'dark'] as const) {
     await expect
       .poll(() =>
         page.evaluate(
-          (id) => window.openPencil?.getStore?.().graph.getNode(id)?.textAlignHorizontal,
+          (id) => window.openCanvas?.getStore?.().graph.getNode(id)?.textAlignHorizontal,
           id
         )
       )
@@ -38,7 +38,7 @@ for (const theme of ['light', 'dark'] as const) {
       .poll(() =>
         page.evaluate(
           (id) =>
-            window.openPencil
+            window.openCanvas
               ?.getStore?.()
               .graph.getNode(id)
               ?.fontFeatures.find((feature) => feature.tag === 'LIGA')?.enabled,

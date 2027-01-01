@@ -17,7 +17,7 @@ describe('untranslated page redirects', () => {
     'index.md',
     'de/index.md',
     'fr/index.md',
-    'cloud/index.md',
+    'developers/comark/index.md',
     'user-guide/files.md',
     'de/user-guide/files.md',
     'development/roadmap.md'
@@ -25,9 +25,9 @@ describe('untranslated page redirects', () => {
 
   test('sends each missing translation to its English page', () => {
     expect(untranslatedPageRedirects(pages, ['de', 'fr'])).toEqual([
-      { from: '/de/cloud', to: '/cloud/', status: 302 },
+      { from: '/de/developers/comark', to: '/developers/comark/', status: 302 },
       { from: '/de/development/roadmap', to: '/development/roadmap', status: 302 },
-      { from: '/fr/cloud', to: '/cloud/', status: 302 },
+      { from: '/fr/developers/comark', to: '/developers/comark/', status: 302 },
       { from: '/fr/development/roadmap', to: '/development/roadmap', status: 302 },
       { from: '/fr/user-guide/files', to: '/user-guide/files', status: 302 }
     ])
@@ -88,7 +88,7 @@ describe('language menu links', () => {
   })
 
   test('go to the language home where the page has no translation', () => {
-    const link = onPage('cloud/ai.md', 'root', ['root'])
+    const link = onPage('development/roadmap.md', 'root', ['root'])
     expect(link('fr')).toBe('/fr/')
   })
 

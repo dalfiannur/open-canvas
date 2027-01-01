@@ -1,8 +1,8 @@
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
-import { cornerRadii, fittedCornerRadii, type CornerRadii } from '@open-pencil/scene-graph/corners'
-import { parseCSSShadows } from '@open-pencil/scene-graph/css'
-import { solidPaintColor } from '@open-pencil/scene-graph/paints'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+import type { Effect, SceneNode } from '@opencanvas/scene-graph'
+import { cornerRadii, fittedCornerRadii, type CornerRadii } from '@opencanvas/scene-graph/corners'
+import { parseCSSShadows } from '@opencanvas/scene-graph/css'
+import { solidPaintColor } from '@opencanvas/scene-graph/paints'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 import type { DesignElement, DesignStyleDeclaration } from '../types'
 import { drawsBorder, padForBorder, paintsBackground } from './box'

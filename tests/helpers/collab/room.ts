@@ -91,9 +91,9 @@ export async function createPeer(browser: Browser, name: string, relayURL: strin
   try {
     const page = await context.newPage()
     await page.goto(relayURLFor('/', relayURL))
-    await page.waitForFunction(() => window.openPencil?.test?.collab !== undefined)
+    await page.waitForFunction(() => window.openCanvas?.test?.collab !== undefined)
     await page.evaluate(
-      (localName) => window.openPencil?.test?.collab?.setLocalName(localName),
+      (localName) => window.openCanvas?.test?.collab?.setLocalName(localName),
       name
     )
     const canvas = new CanvasHelper(page)
@@ -113,7 +113,7 @@ export function collaborationErrors(peer: Peer): string[] {
 /** Joins the room in a tab of its own, as pasting its link does. */
 export async function connect(peer: Peer, roomId = ROOM_ID) {
   await peer.page.evaluate((id) => {
-    const collab = window.openPencil?.test?.collab
+    const collab = window.openCanvas?.test?.collab
     if (!collab) throw new Error('Collaboration bridge unavailable')
     if (!collab.connect(id)) throw new Error(`Not a room ID: ${id}`)
   }, roomId)
@@ -122,7 +122,7 @@ export async function connect(peer: Peer, roomId = ROOM_ID) {
 /** Shares the peer's document into the test room, as Share does. */
 export async function share(peer: Peer, roomId = ROOM_ID) {
   await peer.page.evaluate((id) => {
-    const collab = window.openPencil?.test?.collab
+    const collab = window.openCanvas?.test?.collab
     if (!collab) throw new Error('Collaboration bridge unavailable')
     collab.share(id)
   }, roomId)

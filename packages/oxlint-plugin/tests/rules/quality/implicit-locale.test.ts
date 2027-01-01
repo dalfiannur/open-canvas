@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { lint, ruleDiagnostics } from '#oxlint-plugin-tests/helpers/lint'
 
-const rule = '@open-pencil/runtime/no-implicit-locale'
+const rule = '@opencanvas/runtime/no-implicit-locale'
 const rules = { [rule]: 'error' }
 
-describe('@open-pencil/runtime/no-implicit-locale', () => {
+describe('@opencanvas/runtime/no-implicit-locale', () => {
   test.each([
     'a.localeCompare(b)',
     'a.localeCompare(b, undefined, { numeric: true })',

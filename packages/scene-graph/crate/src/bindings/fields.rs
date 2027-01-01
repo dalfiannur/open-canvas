@@ -2,7 +2,7 @@
 //! (`VARIABLE_BINDING_FIELDS` in `packages/fig/src/node-change/variable/bindings.ts`, and
 //! `packages/scene-graph/src/variables/fields.ts`).
 
-use open_pencil_fig::model::{NodeChange, Paint, VariableField};
+use opencanvas_fig::model::{NodeChange, Paint, VariableField};
 
 /// A layer field a variable binds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]

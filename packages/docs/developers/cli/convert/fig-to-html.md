@@ -1,25 +1,25 @@
 ---
 title: Convert Figma to HTML, React, or Vue
-description: Export a Figma .fig file as HTML and CSS, Tailwind, React components, or Vue components, with design tokens and animations, using the free, open-source OpenPencil CLI.
+description: Export a Figma .fig file as HTML and CSS, Tailwind, React components, or Vue components, with design tokens and animations, using the free, open-source Open Canvas CLI.
 ---
 
 # Convert Figma to HTML, React, or Vue
 
-The OpenPencil CLI writes a `.fig` file's layers as code: an HTML page, a fragment with Tailwind classes, or React and Vue components. Auto layout becomes flexbox and grid, variables become CSS custom properties, and Motion timelines become CSS animations. It runs on your computer without Figma, an account, or a plugin.
+The Open Canvas CLI writes a `.fig` file's layers as code: an HTML page, a fragment with Tailwind classes, or React and Vue components. Auto layout becomes flexbox and grid, variables become CSS custom properties, and Motion timelines become CSS animations. It runs on your computer without Figma, an account, or a plugin.
 
-Install the CLI first with `npm install -g @open-pencil/cli`, or put `npx @open-pencil/cli` in place of `openpencil` in every command below. See [Install](./#install).
+Install the CLI first with `npm install -g @opencanvas/cli`, or put `npx @opencanvas/cli` in place of `opencanvas` in every command below. See [Install](./#install).
 
 ## Convert to an HTML page
 
 ```sh
-openpencil export design.fig -f html --html standalone
+opencanvas export design.fig -f html --html standalone
 ```
 
 This writes `design.html`, a page that opens in any browser. Pick how it is styled with `--css`:
 
 ```sh
-openpencil export design.fig -f html --html standalone --css inline      # plain CSS rules
-openpencil export design.fig -f html --html standalone --css tailwind    # compiled Tailwind classes
+opencanvas export design.fig -f html --html standalone --css inline      # plain CSS rules
+opencanvas export design.fig -f html --html standalone --css tailwind    # compiled Tailwind classes
 ```
 
 Add `--assets external` to write the stylesheet and images as files beside the page instead of inside it.
@@ -29,15 +29,15 @@ Add `--assets external` to write the stylesheet and images as files beside the p
 Without `--html standalone`, the export is the markup alone, ready to paste into a page you already have:
 
 ```sh
-openpencil export design.fig -f html --css tailwind
+opencanvas export design.fig -f html --css tailwind
 ```
 
 ## Convert to React or Vue components
 
 ```sh
-openpencil export design.fig -f react -o src/components
-openpencil export design.fig -f vue --css tailwind
-openpencil export design.fig -f react --node 1:23
+opencanvas export design.fig -f react -o src/components
+opencanvas export design.fig -f vue --css tailwind
+opencanvas export design.fig -f react --node 1:23
 ```
 
 Each top-level layer of the page becomes a component file, or only the layer `--node` names. A component set becomes one component with its variants as props.
@@ -47,9 +47,9 @@ Each top-level layer of the page becomes a component file, or only the layer `--
 An export takes the first page unless you name another:
 
 ```sh
-openpencil pages design.fig
-openpencil export design.fig -f html --page "Marketing"
-openpencil tree design.fig                      # layer IDs for --node
+opencanvas pages design.fig
+opencanvas export design.fig -f html --page "Marketing"
+opencanvas tree design.fig                      # layer IDs for --node
 ```
 
 ## What carries over

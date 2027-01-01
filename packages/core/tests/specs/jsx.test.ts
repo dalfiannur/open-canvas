@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { readSpecMarkdown } from '@open-pencil/core/specs'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { readSpecBlock } from '@open-pencil/scene-graph/specs'
-import { makeSceneGraph } from '@open-pencil/test-support/scene'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { readSpecMarkdown } from '@opencanvas/core/specs'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { readSpecBlock } from '@opencanvas/scene-graph/specs'
+import { makeSceneGraph } from '@opencanvas/test-support/scene'
 
 test('<Spec> draws its Markdown as blocks, and exports as the Markdown it keeps', async () => {
   const graph = makeSceneGraph()

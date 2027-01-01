@@ -1,6 +1,6 @@
 import { defineCommand } from 'citty'
 
-import type { IORegistry } from '@open-pencil/core/io'
+import type { IORegistry } from '@opencanvas/core/io'
 
 import { bold, fmtList, kv } from '#cli/format'
 import { cliIO as io } from '#cli/headless'

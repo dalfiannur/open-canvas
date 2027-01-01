@@ -42,7 +42,7 @@
         "paths": [
           {
             "name": "@/types",
-            "message": "Import types directly from @open-pencil/core."
+            "message": "Import types directly from @opencanvas/core."
           },
           {
             "name": "node:module",
@@ -53,12 +53,12 @@
         "patterns": [
           {
             "group": ["@/engine/*"],
-            "message": "Import from @open-pencil/core unless the module adds platform-specific logic.",
+            "message": "Import from @opencanvas/core unless the module adds platform-specific logic.",
             "allowImportNames": ["loadFont", "listFamilies", "listFonts", "preloadFonts"]
           },
           {
             "group": ["../../packages/*", "../../../packages/*"],
-            "message": "Use the workspace package name (e.g. @open-pencil/core) instead of relative paths to packages/."
+            "message": "Use the workspace package name (e.g. @opencanvas/core) instead of relative paths to packages/."
           }
         ]
       }
@@ -94,7 +94,7 @@
     "vue/prop-name-casing": "error",
     "vue/valid-define-options": "error",
     "vue/valid-next-tick": "error",
-    "@open-pencil/types/no-inline-named-types": [
+    "@opencanvas/types/no-inline-named-types": [
       "error",
       {
         "Vector": "x:number,y:number",
@@ -104,67 +104,67 @@
         "Matrix": "m00:number,m01:number,m02:number,m10:number,m11:number,m12:number"
       }
     ],
-    "@open-pencil/editor/no-structuredclone-scene-arrays": "error",
-    "@open-pencil/vue/icon-direction": "error",
-    "@open-pencil/vue/no-style-blocks": "error",
-    "@open-pencil/vue/no-native-title-attributes": "error",
-    "@open-pencil/vue/no-overlay-content-from-open-state": "error",
-    "@open-pencil/vue/no-raw-overlay-roots": "error",
-    "@open-pencil/vue/no-hardcoded-tip-labels": "error",
-    "@open-pencil/vue/no-raw-svg-in-templates": "error",
-    "@open-pencil/vue/no-ui-helper-calls-in-templates": "error",
-    "@open-pencil/vue/no-large-property-section-components": "error",
-    "@open-pencil/test-ids/no-raw-string-props": "error",
-    "@open-pencil/test-ids/no-dynamic-attributes": "error",
-    "@open-pencil/test-ids/no-helper-bind": "error",
-    "@open-pencil/test-ids/no-invalid-attributes": "error",
-    "@open-pencil/test-ids/no-raw-selectors-in-tests": "error",
-    "@open-pencil/test-ids/no-generated-literals": "error",
-    "@open-pencil/vue/no-browser-side-effects": "error",
-    "@open-pencil/vue/no-document-query-selector": "error",
-    "@open-pencil/editor/no-direct-selection-tool-state-mutation": "error",
-    "@open-pencil/data/no-hardcoded-color-constants": "error",
-    "@open-pencil/tailwind/no-unknown-classes": "error",
-    "@open-pencil/tailwind/no-px-values": "error",
-    "@open-pencil/tailwind/no-physical-sides": "error",
-    "@open-pencil/tailwind/no-interpolated-classes": "error",
-    "@open-pencil/data/no-hand-rolled-color": "error",
-    "@open-pencil/data/no-raw-runtime-effect": "error",
-    "@open-pencil/data/no-hand-rolled-data-url": "error",
-    "@open-pencil/data/no-hand-rolled-std-helpers": "error",
-    "@open-pencil/data/no-provider-id-checks": "error",
-    "@open-pencil/runtime/no-raw-console-format": "off",
-    "@open-pencil/runtime/no-typeof-window-check": "error",
-    "@open-pencil/imports/no-vue-self-package": "error",
-    "@open-pencil/imports/no-cross-package-source": "error",
-    "@open-pencil/imports/no-app-in-packages": "error",
-    "@open-pencil/imports/no-core-framework": "error",
-    "@open-pencil/imports/no-inline-tauri": "error",
-    "@open-pencil/structure/browser-specs-use-fixtures": "error",
-    "@open-pencil/runtime/no-direct-storage-access": "error",
-    "@open-pencil/runtime/no-vite-hot-outside-reload": "error",
-    "@open-pencil/types/no-local-json-object-aliases": "error",
-    "@open-pencil/runtime/no-core-browser-globals": "error",
-    "@open-pencil/editor/no-zoom-in-scene-drawing": "error",
-    "@open-pencil/editor/no-direct-window-internals": "error",
-    "@open-pencil/editor/no-direct-browser-store": "error",
-    "@open-pencil/vue/max-composition-root-lines": [
+    "@opencanvas/editor/no-structuredclone-scene-arrays": "error",
+    "@opencanvas/vue/icon-direction": "error",
+    "@opencanvas/vue/no-style-blocks": "error",
+    "@opencanvas/vue/no-native-title-attributes": "error",
+    "@opencanvas/vue/no-overlay-content-from-open-state": "error",
+    "@opencanvas/vue/no-raw-overlay-roots": "error",
+    "@opencanvas/vue/no-hardcoded-tip-labels": "error",
+    "@opencanvas/vue/no-raw-svg-in-templates": "error",
+    "@opencanvas/vue/no-ui-helper-calls-in-templates": "error",
+    "@opencanvas/vue/no-large-property-section-components": "error",
+    "@opencanvas/test-ids/no-raw-string-props": "error",
+    "@opencanvas/test-ids/no-dynamic-attributes": "error",
+    "@opencanvas/test-ids/no-helper-bind": "error",
+    "@opencanvas/test-ids/no-invalid-attributes": "error",
+    "@opencanvas/test-ids/no-raw-selectors-in-tests": "error",
+    "@opencanvas/test-ids/no-generated-literals": "error",
+    "@opencanvas/vue/no-browser-side-effects": "error",
+    "@opencanvas/vue/no-document-query-selector": "error",
+    "@opencanvas/editor/no-direct-selection-tool-state-mutation": "error",
+    "@opencanvas/data/no-hardcoded-color-constants": "error",
+    "@opencanvas/tailwind/no-unknown-classes": "error",
+    "@opencanvas/tailwind/no-px-values": "error",
+    "@opencanvas/tailwind/no-physical-sides": "error",
+    "@opencanvas/tailwind/no-interpolated-classes": "error",
+    "@opencanvas/data/no-hand-rolled-color": "error",
+    "@opencanvas/data/no-raw-runtime-effect": "error",
+    "@opencanvas/data/no-hand-rolled-data-url": "error",
+    "@opencanvas/data/no-hand-rolled-std-helpers": "error",
+    "@opencanvas/data/no-provider-id-checks": "error",
+    "@opencanvas/runtime/no-raw-console-format": "off",
+    "@opencanvas/runtime/no-typeof-window-check": "error",
+    "@opencanvas/imports/no-vue-self-package": "error",
+    "@opencanvas/imports/no-cross-package-source": "error",
+    "@opencanvas/imports/no-app-in-packages": "error",
+    "@opencanvas/imports/no-core-framework": "error",
+    "@opencanvas/imports/no-inline-tauri": "error",
+    "@opencanvas/structure/browser-specs-use-fixtures": "error",
+    "@opencanvas/runtime/no-direct-storage-access": "error",
+    "@opencanvas/runtime/no-vite-hot-outside-reload": "error",
+    "@opencanvas/types/no-local-json-object-aliases": "error",
+    "@opencanvas/runtime/no-core-browser-globals": "error",
+    "@opencanvas/editor/no-zoom-in-scene-drawing": "error",
+    "@opencanvas/editor/no-direct-window-internals": "error",
+    "@opencanvas/editor/no-direct-browser-store": "error",
+    "@opencanvas/vue/max-composition-root-lines": [
       "error",
       {
         "max": 260
       }
     ],
-    "@open-pencil/editor/no-document-change-capture": "error",
-    "@open-pencil/imports/no-core-self-package": "error",
-    "@open-pencil/editor/no-inline-prompt-constants": "error",
-    "@open-pencil/editor/no-direct-graph-emitter-subscriptions": "error",
-    "@open-pencil/vue/no-on-unmounted-in-composition-roots": "error",
-    "@open-pencil/vue/no-composable-state-wrappers": "error",
-    "@open-pencil/vue/prefer-vueuse-intervals": "error",
-    "@open-pencil/vue/prefer-vueuse-timeouts": "error",
-    "@open-pencil/structure/vue-component-file-pascal-case": "error",
-    "@open-pencil/structure/component-namespace-casing": "error",
-    "@open-pencil/structure/no-mixed-case-acronym-identifiers": [
+    "@opencanvas/editor/no-document-change-capture": "error",
+    "@opencanvas/imports/no-core-self-package": "error",
+    "@opencanvas/editor/no-inline-prompt-constants": "error",
+    "@opencanvas/editor/no-direct-graph-emitter-subscriptions": "error",
+    "@opencanvas/vue/no-on-unmounted-in-composition-roots": "error",
+    "@opencanvas/vue/no-composable-state-wrappers": "error",
+    "@opencanvas/vue/prefer-vueuse-intervals": "error",
+    "@opencanvas/vue/prefer-vueuse-timeouts": "error",
+    "@opencanvas/structure/vue-component-file-pascal-case": "error",
+    "@opencanvas/structure/component-namespace-casing": "error",
+    "@opencanvas/structure/no-mixed-case-acronym-identifiers": [
       "error",
       {
         "ignoredImports": [
@@ -191,14 +191,14 @@
         ]
       }
     ],
-    "@open-pencil/structure/non-component-directories-kebab-case": "error",
-    "@open-pencil/structure/no-component-root-sibling-folder": "error",
-    "@open-pencil/structure/no-flat-kiwi-modules": "error",
-    "@open-pencil/structure/story-exports": "error",
-    "@open-pencil/structure/story-titles": "error",
-    "@open-pencil/runtime/no-bun-globals-in-cli": "error",
-    "@open-pencil/structure/no-top-level-prefixed-test-files": "error",
-    "@open-pencil/editor/no-profile-inputs": "error",
+    "@opencanvas/structure/non-component-directories-kebab-case": "error",
+    "@opencanvas/structure/no-component-root-sibling-folder": "error",
+    "@opencanvas/structure/no-flat-kiwi-modules": "error",
+    "@opencanvas/structure/story-exports": "error",
+    "@opencanvas/structure/story-titles": "error",
+    "@opencanvas/runtime/no-bun-globals-in-cli": "error",
+    "@opencanvas/structure/no-top-level-prefixed-test-files": "error",
+    "@opencanvas/editor/no-profile-inputs": "error",
     "vue/no-deprecated-data-object-declaration": "error",
     "vue/no-deprecated-delete-set": "error",
     "vue/no-deprecated-events-api": "error",
@@ -206,17 +206,17 @@
     "vue/no-deprecated-vue-config-keycodes": "error",
     "vue/no-this-in-before-route-enter": "error",
     "vue/return-in-computed-property": "error",
-    "@open-pencil/data/no-unvalidated-json-parse": "off",
-    "@open-pencil/data/valibot-schema-conventions": "off",
-    "@open-pencil/structure/no-useless-pass-through-wrappers": "off",
-    "@open-pencil/security/no-secret-in-query": "off",
-    "@open-pencil/security/no-secret-logging": "off"
+    "@opencanvas/data/no-unvalidated-json-parse": "off",
+    "@opencanvas/data/valibot-schema-conventions": "off",
+    "@opencanvas/structure/no-useless-pass-through-wrappers": "off",
+    "@opencanvas/security/no-secret-in-query": "off",
+    "@opencanvas/security/no-secret-logging": "off"
   },
   "overrides": [
     {
       "files": ["packages/core/src/**"],
       "rules": {
-        "@open-pencil/imports/no-deep-parent-relative-imports": [
+        "@opencanvas/imports/no-deep-parent-relative-imports": [
           "error",
           {
             "minDepth": 1,
@@ -228,7 +228,7 @@
     {
       "files": ["packages/mcp/src/**"],
       "rules": {
-        "@open-pencil/imports/no-deep-parent-relative-imports": [
+        "@opencanvas/imports/no-deep-parent-relative-imports": [
           "error",
           {
             "minDepth": 1,
@@ -240,7 +240,7 @@
     {
       "files": ["packages/theme/src/**"],
       "rules": {
-        "@open-pencil/imports/no-deep-parent-relative-imports": [
+        "@opencanvas/imports/no-deep-parent-relative-imports": [
           "error",
           {
             "minDepth": 1,
@@ -252,7 +252,7 @@
     {
       "files": ["packages/vue/src/**"],
       "rules": {
-        "@open-pencil/imports/no-deep-parent-relative-imports": [
+        "@opencanvas/imports/no-deep-parent-relative-imports": [
           "error",
           {
             "minDepth": 1,
@@ -264,7 +264,7 @@
     {
       "files": ["packages/cli/src/**"],
       "rules": {
-        "@open-pencil/imports/no-deep-parent-relative-imports": [
+        "@opencanvas/imports/no-deep-parent-relative-imports": [
           "error",
           {
             "minDepth": 1,
@@ -274,80 +274,34 @@
       }
     },
     {
-      "files": ["packages/cloud/src/server/db/migrations/*.ts"],
-      "rules": {
-        "typescript/no-unnecessary-type-assertion": "off"
-      }
-    },
-    {
       "files": ["packages/docs/.vitepress/theme/landing/**/*.{ts,vue}"],
       "rules": {
-        "@open-pencil/imports/no-app-in-packages": "off"
-      }
-    },
-    {
-      "files": ["packages/cloud/src/**/*.ts"],
-      "rules": {
-        "typescript/no-unsafe-assignment": "error",
-        "typescript/no-unsafe-argument": "error",
-        "typescript/no-unsafe-call": "error",
-        "typescript/no-unsafe-member-access": "error",
-        "typescript/no-unsafe-return": "error",
-        "typescript/switch-exhaustiveness-check": "error",
-        "typescript/no-deprecated": "error"
-      }
-    },
-    {
-      "files": ["packages/cloud/src/server/**/*.ts"],
-      "rules": {
-        "@open-pencil/data/no-raw-sql": "error",
-        "@open-pencil/security/no-dynamic-html": "error"
-      }
-    },
-    {
-      "files": ["packages/cloud/src/server/**/*.ts", "packages/cloud/src/admin/**/*.ts"],
-      "rules": {
-        "@open-pencil/security/no-unvalidated-route-params": "error"
+        "@opencanvas/imports/no-app-in-packages": "off"
       }
     },
     {
       "files": ["packages/core/src/canvas/sksl/compile.ts"],
       "rules": {
-        "@open-pencil/data/no-raw-runtime-effect": "off"
+        "@opencanvas/data/no-raw-runtime-effect": "off"
       }
     },
     {
       "files": ["packages/feedback/src/**/*.ts"],
       "rules": {
-        "@open-pencil/data/no-raw-sql": "error"
+        "@opencanvas/data/no-raw-sql": "error"
       }
     },
     {
-      "files": [
-        "packages/cloud/src/server/db/expressions.ts",
-        "packages/cloud/src/server/db/migrate.ts",
-        "packages/cloud/src/server/db/migrations/**/*.ts"
-      ],
+      "files": ["src/app/collab/**/*.ts"],
       "rules": {
-        "@open-pencil/data/no-raw-sql": "off"
-      }
-    },
-    {
-      "files": [
-        "packages/cloud/src/**/*.ts",
-        "src/app/cloud/**/*.ts",
-        "src/app/collab/**/*.ts",
-        "src/app/integrations/storage/cloud/**/*.ts"
-      ],
-      "rules": {
-        "@open-pencil/security/no-secret-in-query": "error",
-        "@open-pencil/security/no-secret-logging": "error"
+        "@opencanvas/security/no-secret-in-query": "error",
+        "@opencanvas/security/no-secret-logging": "error"
       }
     },
     {
       "files": ["tools/ci/policy/src/**/*.ts"],
       "rules": {
-        "@open-pencil/data/prefer-es-toolkit": "off"
+        "@opencanvas/data/prefer-es-toolkit": "off"
       }
     },
     {
@@ -364,38 +318,33 @@
         "packages/oxlint-plugin/tests/**/*.ts"
       ],
       "rules": {
-        "@open-pencil/test-ids/no-generated-literals": "off",
-        "@open-pencil/data/no-hardcoded-color-constants": "off",
-        "@open-pencil/structure/no-mixed-case-acronym-identifiers": "off"
+        "@opencanvas/test-ids/no-generated-literals": "off",
+        "@opencanvas/data/no-hardcoded-color-constants": "off",
+        "@opencanvas/structure/no-mixed-case-acronym-identifiers": "off"
       }
     },
     {
       "files": ["src/**/*.ts", "packages/*/src/**/*.ts"],
       "rules": {
-        "@open-pencil/structure/no-useless-pass-through-wrappers": "error"
+        "@opencanvas/structure/no-useless-pass-through-wrappers": "error"
       }
     },
     {
       "files": ["**/*.{ts,vue}"],
       "rules": {
-        "@open-pencil/data/no-unvalidated-json-parse": "error"
+        "@opencanvas/data/no-unvalidated-json-parse": "error"
       }
     },
     {
       "files": ["src/**/*.{ts,vue}", "packages/*/src/**/*.{ts,vue}"],
       "rules": {
-        "@open-pencil/data/valibot-schema-conventions": [
-          "error",
-          {
-            "schemaModules": ["/packages/cloud/src/contract/"]
-          }
-        ]
+        "@opencanvas/data/valibot-schema-conventions": "error"
       }
     },
     {
       "files": ["tools/*/*/src/**/*.ts"],
       "rules": {
-        "@open-pencil/data/valibot-schema-conventions": [
+        "@opencanvas/data/valibot-schema-conventions": [
           "error",
           {
             "placement": false
@@ -406,8 +355,7 @@
     {
       "files": [
         "src/**/*.{ts,vue}",
-        "packages/{std,scene-graph,pen,kiwi,fig,core,dom-css,theme,vue}/src/**/*.{ts,vue}",
-        "packages/cloud/src/{client,contract}/**/*.ts"
+        "packages/{std,scene-graph,pen,kiwi,fig,core,dom-css,theme,vue}/src/**/*.{ts,vue}"
       ],
       "rules": {
         "compat/compat": "error"
@@ -431,12 +379,7 @@
       }
     },
     {
-      "files": [
-        "packages/cli/src/**",
-        "packages/mcp/src/**",
-        "packages/cloud/src/runtime/node/**",
-        "packages/cloud/tests/e2e/**"
-      ],
+      "files": ["packages/cli/src/**", "packages/mcp/src/**"],
       "rules": {
         "no-console": "off"
       }
@@ -444,7 +387,7 @@
     {
       "files": ["packages/cli/src/commands/**"],
       "rules": {
-        "@open-pencil/runtime/no-raw-console-format": "error"
+        "@opencanvas/runtime/no-raw-console-format": "error"
       }
     },
     {
@@ -466,25 +409,25 @@
     {
       "files": ["packages/scene-graph/src/constants.ts"],
       "rules": {
-        "@open-pencil/data/no-hardcoded-color-constants": "off"
+        "@opencanvas/data/no-hardcoded-color-constants": "off"
       }
     },
     {
       "files": ["packages/core/src/ai/providers.ts"],
       "rules": {
-        "@open-pencil/data/no-provider-id-checks": "off"
+        "@opencanvas/data/no-provider-id-checks": "off"
       }
     },
     {
       "files": ["packages/scene-graph/src/images.ts"],
       "rules": {
-        "@open-pencil/data/no-hand-rolled-data-url": "off"
+        "@opencanvas/data/no-hand-rolled-data-url": "off"
       }
     },
     {
       "files": ["packages/scene-graph/src/index.ts"],
       "rules": {
-        "@open-pencil/editor/no-direct-graph-emitter-subscriptions": "off"
+        "@opencanvas/editor/no-direct-graph-emitter-subscriptions": "off"
       }
     },
     {

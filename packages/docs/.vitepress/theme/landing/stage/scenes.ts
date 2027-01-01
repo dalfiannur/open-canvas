@@ -1,27 +1,34 @@
-import { BOARD_NAME, BOARD_SECTION } from '@open-pencil/demo-tools/board/names'
-import { CHAPTERS, sectionName, type TourChapter } from '@open-pencil/demo-tools/chapters'
-import { DECK_NAME, DECK_SECTIONS, DECK_STAGE_SLIDE } from '@open-pencil/demo-tools/deck/names'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { slideRows } from '@open-pencil/scene-graph/slides'
+import { BOARD_NAME, BOARD_SECTION } from '@opencanvas/demo-tools/board/names'
+import { CHAPTERS, sectionName, type TourChapter } from '@opencanvas/demo-tools/chapters'
+import { DECK_NAME, DECK_SECTIONS, DECK_STAGE_SLIDE } from '@opencanvas/demo-tools/deck/names'
+import { LANDING_DOCUMENTS, type LandingDocument } from '@opencanvas/demo-tools/landing'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { slideRows } from '@opencanvas/scene-graph/slides'
+import { DEADLINE_MS } from '@opencanvas/std/timing'
 
-import { fetchOfficialExample, fetchOfficialTour } from '@/app/cloud/community/tour'
 import { followAppTheme } from '@/app/demo/theme'
 import type { EditorStore } from '@/app/editor/active-store'
 import { resolvedAppTheme } from '@/app/shell/theme'
 
 /**
- * Each gallery document downloads once, for every stage that shows it, and a stage starts the
- * download as it begins loading, beside the engine, rather than once its canvas is ready.
+ * Each document downloads once, for every stage that shows it, and a stage starts the download as
+ * it begins loading, beside the engine, rather than once its canvas is ready.
  */
-const downloads = new Map<string, Promise<Uint8Array>>()
+const downloads = new Map<LandingDocument, Promise<Uint8Array>>()
 
-function download(name: string, fetch: () => Promise<Uint8Array | null>): Promise<Uint8Array> {
+/** Where the site serves the documents `tools/generate/demo/src/landing/generate.ts` writes. */
+async function fetchDocument(name: LandingDocument): Promise<Uint8Array> {
+  const response = await fetch(`/landing/${LANDING_DOCUMENTS[name]}`, {
+    signal: AbortSignal.timeout(DEADLINE_MS.transfer)
+  })
+  if (!response.ok) throw new Error(`The landing's ${name} answered ${response.status}`)
+  return new Uint8Array(await response.arrayBuffer())
+}
+
+function download(name: LandingDocument): Promise<Uint8Array> {
   const pending = downloads.get(name)
   if (pending) return pending
-  const request = fetch().then((bytes) => {
-    if (!bytes) throw new Error(`The gallery has no "${name}"`)
-    return bytes
-  })
+  const request = fetchDocument(name)
   // A failed download is tried again by the next stage rather than shared.
   request.catch(() => {
     if (downloads.get(name) === request) downloads.delete(name)
@@ -30,13 +37,9 @@ function download(name: string, fetch: () => Promise<Uint8Array | null>): Promis
   return request
 }
 
-const tour = () => download('tour', fetchOfficialTour)
+const tour = () => download('tour')
 
-function example(name: string): () => Promise<Uint8Array> {
-  return () => download(name, () => fetchOfficialExample(name))
-}
-
-/** Opens the tour like any `.fig` file, in the theme the docs site shows, as `/demo` does. */
+/** Opens the tour like any `.fig` file, in the theme the docs site shows. */
 async function openTour(store: EditorStore, bytes: Uint8Array): Promise<void> {
   // A File copies the bytes, so every stage decodes its own.
   await store.openFigFile(new File([Uint8Array.from(bytes)], 'Demo.fig'))
@@ -207,7 +210,7 @@ async function figma(store: EditorStore, bytes: Uint8Array): Promise<void> {
 }
 
 /**
- * The gallery's sprint board, opened as any `.jam` file is, so the stage is a board with
+ * The sprint board, opened as any `.jam` file is, so the stage is a board with
  * FigJam's tools, its planning section filling the canvas above the toolbar.
  */
 async function board(store: EditorStore, bytes: Uint8Array): Promise<void> {
@@ -219,7 +222,7 @@ async function board(store: EditorStore, bytes: Uint8Array): Promise<void> {
 }
 
 /**
- * The gallery's launch deck, opened as any `.deck` file is, so the stage is a deck with its
+ * The launch deck, opened as any `.deck` file is, so the stage is a deck with its
  * filmstrip, on its cover.
  */
 async function deck(store: EditorStore, bytes: Uint8Array): Promise<void> {
@@ -237,7 +240,7 @@ async function deck(store: EditorStore, bytes: Uint8Array): Promise<void> {
 /** Builds a stage's document in its store once the canvas is ready. */
 export type SceneBuilder = (store: EditorStore) => Promise<void>
 
-/** What a stage shows: the gallery document it opens, and how it opens and frames it. */
+/** What a stage shows: the document it opens, and how it opens and frames it. */
 export interface Scene {
   /** Downloads the document, once for every stage that shows it. */
   source: () => Promise<Uint8Array>
@@ -251,8 +254,8 @@ export function sceneBuilder(scene: Scene): SceneBuilder {
 
 export const SCENES = {
   figma: { source: tour, build: figma },
-  board: { source: example(BOARD_NAME), build: board },
-  deck: { source: example(DECK_NAME), build: deck },
+  board: { source: () => download('board'), build: board },
+  deck: { source: () => download('deck'), build: deck },
   // The main player's cover selected: a rectangle large enough to show its corner handles on
   // hover, in a row of instances that each bring their own cover through the artwork slot.
   slots: chapter(CHAPTERS.slots, {

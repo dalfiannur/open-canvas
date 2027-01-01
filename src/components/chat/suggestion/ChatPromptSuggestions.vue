@@ -2,7 +2,7 @@
 import { unrefElement, useTemplateRefsList } from '@vueuse/core'
 import { computed, nextTick, ref, type ComponentPublicInstance } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { PromptSuggestionGroup, PromptSuggestionGroupId } from '@/app/ai/chat/suggestions/list'
 import AppButton from '@/components/ui/button/AppButton.vue'

@@ -4,8 +4,8 @@ import { parse as parseCSS, type CSSStyleRuleLike } from '@acemir/cssom'
 import { parse as parseStylesheet, walk } from 'css-tree'
 import { parse, type DefaultTreeAdapterTypes } from 'parse5'
 
-import { exportHTMLBundle, sceneNodeToDesignDocument } from '@open-pencil/dom-css/export'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { exportHTMLBundle, sceneNodeToDesignDocument } from '@opencanvas/dom-css/export'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 /** A standalone page of `rootId`'s export. */
 async function page(graph: SceneGraph, rootId: string) {

@@ -1,6 +1,6 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { Color, Rect } from '@open-pencil/scene-graph/primitives'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { Color, Rect } from '@opencanvas/scene-graph/primitives'
 
 import { inNodeSpace, withScreenStroke } from '#core/canvas/overlays/outline'
 import type { PageKey } from '#core/canvas/renderer/page-key'

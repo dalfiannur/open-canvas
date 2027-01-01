@@ -1,9 +1,9 @@
 import { describe, expect, test, vi } from 'bun:test'
 
-import { createLibraryRevision } from '@open-pencil/core/library'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { createLibraryRevision } from '@opencanvas/core/library'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import * as places from '@/app/libraries/places/bucket'
 import { bucketLibraries, noteBucketLibrary } from '@/app/libraries/places/bucket'

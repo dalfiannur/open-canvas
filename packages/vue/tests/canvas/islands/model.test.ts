@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { resolvePlayState } from '@open-pencil/core'
+import { resolvePlayState } from '@opencanvas/core'
 import {
   controlRoles,
   isShadowCarrier,
   sceneNodeToDesignDocument
-} from '@open-pencil/dom-css/export'
-import { SceneGraph, type Effect } from '@open-pencil/scene-graph'
-import { emptyBehaviour, withBehaviour, type Behaviour } from '@open-pencil/scene-graph/behaviours'
+} from '@opencanvas/dom-css/export'
+import { SceneGraph, type Effect } from '@opencanvas/scene-graph'
+import { emptyBehaviour, withBehaviour, type Behaviour } from '@opencanvas/scene-graph/behaviours'
 
 import { fieldInputLayers } from '#vue/canvas/islands/controls/fields'
 import { dialogOpen } from '#vue/canvas/islands/controls/overlays'

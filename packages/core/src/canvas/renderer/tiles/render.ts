@@ -1,5 +1,5 @@
-import type { Image as CKImage } from '@open-pencil/canvaskit'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import type { Image as CKImage } from '@opencanvas/canvaskit'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { paintPageBackground } from '#core/canvas/page/background'
 import {

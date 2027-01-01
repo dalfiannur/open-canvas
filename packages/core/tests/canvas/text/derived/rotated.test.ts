@@ -7,9 +7,9 @@ import {
 } from '#core-tests/canvas/text/derived/helpers'
 import { squareCommandsBlob } from '#core-tests/helpers/saved-glyphs'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import { hasRotatedDerivedGlyphs } from '#core/canvas/text/derived'

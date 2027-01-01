@@ -2,7 +2,7 @@ import { afterEach, beforeEach, spyOn, type Mock } from 'bun:test'
 
 import { defineComponent, h, provide, ref, type Component } from 'vue'
 
-import { createMemoryRooms } from '@open-pencil/test-support/collab/memory-transport'
+import { createMemoryRooms } from '@opencanvas/test-support/collab/memory-transport'
 
 import { generateRoomId } from '@/app/collab/awareness'
 import { useCollabIdentity } from '@/app/collab/identity'

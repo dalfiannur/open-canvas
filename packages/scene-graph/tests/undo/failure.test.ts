@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { UndoManager } from '@open-pencil/scene-graph/undo'
+import { UndoManager } from '@opencanvas/scene-graph/undo'
 
 type Write = { key: string; from: number; to: number }
 

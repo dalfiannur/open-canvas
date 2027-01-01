@@ -1,8 +1,8 @@
 import { pick } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { parseCSSNumber } from '@open-pencil/scene-graph/css'
-import { includedStrokeWeights } from '@open-pencil/scene-graph/layout'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { parseCSSNumber } from '@opencanvas/scene-graph/css'
+import { includedStrokeWeights } from '@opencanvas/scene-graph/layout'
 
 import type { DesignStyleDeclaration } from '../types'
 import { pickStyle } from './css-values'

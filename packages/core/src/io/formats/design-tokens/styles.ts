@@ -1,18 +1,18 @@
 import { countBy } from 'es-toolkit/array'
 import { isEmptyObject, isPlainObject } from 'es-toolkit/predicate'
 
-import type { ColorProfile, Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { lineHeightPixels, textLengthPixels } from '@open-pencil/scene-graph/text'
+import type { ColorProfile, Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { lineHeightPixels, textLengthPixels } from '@opencanvas/scene-graph/text'
 import {
   effectBindingField,
   effectBindingTarget,
   type EffectBindingProperty
-} from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph/variables'
 
 import { toFigmaEffect } from '#core/figma-api/effects'
 
 import { pathName, placeTokens, tokenPath, tokenReference } from './paths'
-import { OPENPENCIL_EXTENSION, type DesignToken, type DesignTokenIssue } from './types'
+import { OPENCANVAS_EXTENSION, type DesignToken, type DesignTokenIssue } from './types'
 import { colorTokenValue, dimensionTokenValue, trimNumber } from './values'
 
 /** Where a variable's token sits, for references to it. */
@@ -107,7 +107,7 @@ function typographyToken(
     $type: 'typography',
     $value: typographyValue(node, bound),
     $extensions: {
-      [OPENPENCIL_EXTENSION]: {
+      [OPENCANVAS_EXTENSION]: {
         text: {
           fontFamily: node.fontFamily,
           fontWeight: node.fontWeight,
@@ -216,7 +216,7 @@ function shadowToken(
     own.colorSpace = graph.documentColorSpace
   }
   if (isEmptyObject(own)) return { $type: 'shadow', $value }
-  return { $type: 'shadow', $value, $extensions: { [OPENPENCIL_EXTENSION]: own } }
+  return { $type: 'shadow', $value, $extensions: { [OPENCANVAS_EXTENSION]: own } }
 }
 
 /** Whether a style's token writes a reference for this bound field. */
@@ -277,12 +277,12 @@ export function withOriginalName(
   path: readonly string[]
 ): DesignToken {
   if (pathName(path) === name) return token
-  const own = token.$extensions?.[OPENPENCIL_EXTENSION]
+  const own = token.$extensions?.[OPENCANVAS_EXTENSION]
   return {
     ...token,
     $extensions: {
       ...token.$extensions,
-      [OPENPENCIL_EXTENSION]: { ...(isPlainObject(own) ? own : {}), name }
+      [OPENCANVAS_EXTENSION]: { ...(isPlainObject(own) ? own : {}), name }
     }
   }
 }

@@ -1,15 +1,15 @@
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { pendingFigPageOfNode } from '@open-pencil/core/io/formats/fig'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { pendingFigPageOfNode } from '@opencanvas/core/io/formats/fig'
 import {
   createCanvasKitRasterCodec,
   headlessRenderNodes,
   measureDocumentText,
   measureTextHeadlessly
-} from '@open-pencil/core/io/formats/raster'
-import { ALL_TOOLS, parseToolArgs } from '@open-pencil/core/tools'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { isRecord } from '@open-pencil/std/records'
+} from '@opencanvas/core/io/formats/raster'
+import { ALL_TOOLS, parseToolArgs } from '@opencanvas/core/tools'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { isRecord } from '@opencanvas/std/records'
 
 import { isAppMode, requireFile, rpc } from '#cli/app/client'
 import { appPageTargetRPCArgs, requestedPage, type PageCLIArgs } from '#cli/app/target'

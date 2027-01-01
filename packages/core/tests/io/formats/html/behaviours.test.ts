@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { named } from '#core-tests/helpers/html/kit'
 
-import { readHTMLDocument } from '@open-pencil/core/io/formats/html/import'
-import { behaviourControls } from '@open-pencil/dom-css/export'
-import { missingBindings, readBehaviour } from '@open-pencil/scene-graph/behaviours'
+import { readHTMLDocument } from '@opencanvas/core/io/formats/html/import'
+import { behaviourControls } from '@opencanvas/dom-css/export'
+import { missingBindings, readBehaviour } from '@opencanvas/scene-graph/behaviours'
 
 const TRACK = 'display:flex;width:32px;height:18px;padding:2px;border-radius:9px;border:0'
 const THUMB = 'display:block;width:14px;height:14px;border-radius:7px;background:#fff'

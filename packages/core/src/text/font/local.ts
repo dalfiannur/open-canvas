@@ -1,7 +1,7 @@
 import { compact, differenceWith, groupBy, uniqBy } from 'es-toolkit'
 import { createNanoEvents } from 'nanoevents'
 
-import { normalizeFontFamily, styleSpelling } from '@open-pencil/scene-graph/font-style'
+import { normalizeFontFamily, styleSpelling } from '@opencanvas/scene-graph/font-style'
 
 import { IS_BROWSER } from '#core/constants'
 import type { FamilyFace } from '#core/text/font/faces'

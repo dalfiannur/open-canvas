@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { isLottieModified, readLottie } from '@open-pencil/scene-graph/lottie'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { isLottieModified, readLottie } from '@opencanvas/scene-graph/lottie'
 
 import { dotLottieArchive } from './dotlottie'
 import { readLottieSource, type LottieSource } from './source'

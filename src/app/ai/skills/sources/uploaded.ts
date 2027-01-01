@@ -2,7 +2,7 @@ import { partition } from 'es-toolkit'
 import { unzipSync } from 'fflate'
 import type { DBSchema } from 'idb'
 
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import { APP_DATABASE_NAMES, connectAppDatabase, defineAppDatabase } from '@/app/storage/idb'
 

@@ -1,4 +1,4 @@
-import type { Rect, Vector } from '@open-pencil/scene-graph/primitives'
+import type { Rect, Vector } from '@opencanvas/scene-graph/primitives'
 
 import type { ViewportTransform } from './types'
 

@@ -79,7 +79,7 @@ Tekst skopiowany ze strony internetowej wkleja się jako jedna warstwa tekstowa.
 
 2. Kliknij obszar roboczy poza tekstem, który edytujesz, i naciśnij <Keys mac="⌘ V" other="Ctrl V" />.
 
-OpenPencil zamienia prostokąty i strzałki w edytowalne warstwy, a nie w płaski obraz. Działa to ze schematami blokowymi Mermaid, ale nie z innymi typami diagramów Mermaid, takimi jak diagramy sekwencji.
+Open Canvas zamienia prostokąty i strzałki w edytowalne warstwy, a nie w płaski obraz. Działa to ze schematami blokowymi Mermaid, ale nie z innymi typami diagramów Mermaid, takimi jak diagramy sekwencji.
 
 ## Kopiowanie wyglądu warstwy
 

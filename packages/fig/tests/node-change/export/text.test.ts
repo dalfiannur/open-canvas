@@ -7,8 +7,8 @@ import {
   FigBlobTable
 } from '#fig/node-change/index'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { percentLength, pixelLength } from '@open-pencil/scene-graph/text'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { percentLength, pixelLength } from '@opencanvas/scene-graph/text'
 
 describe('exporting text', () => {
   // Recorded in Figma 126's clipboard: 150% line height as RAW 1.5, 10% letter spacing as PERCENT.

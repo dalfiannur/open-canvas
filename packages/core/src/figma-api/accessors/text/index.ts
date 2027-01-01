@@ -6,12 +6,12 @@ import type {
   SceneNode,
   TextCase,
   TextParagraphSpacingField
-} from '@open-pencil/scene-graph'
+} from '@opencanvas/scene-graph'
 import {
   figmaTextAutoResize,
   textAutoResizeFields,
   type FigmaTextAutoResize
-} from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph/text'
 
 import {
   raw,

@@ -1,4 +1,4 @@
-import type { FontFaceStyle } from '@open-pencil/scene-graph/font-style'
+import type { FontFaceStyle } from '@opencanvas/scene-graph/font-style'
 
 import type { WebFontProviderId } from '#core/text/web-font/resolver'
 

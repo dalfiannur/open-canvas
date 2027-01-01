@@ -10,7 +10,7 @@ import {
 } from 'reka-ui'
 import { tv } from 'tailwind-variants'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { FollowTarget } from '@/app/presence/types'
 import AvatarStack from '@/components/presence/AvatarStack.vue'
@@ -37,7 +37,7 @@ const {
   following: FollowTarget | null
   /** Whether someone else in the room answered, so the room is live. */
   connected?: boolean
-  /** Whether the self menu offers leaving the room, which a stored document's room never does. */
+  /** Whether the self menu offers leaving the room, as it does in one. */
   canLeave?: boolean
 }>()
 

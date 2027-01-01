@@ -7,8 +7,8 @@ import type {
   TextDecoration,
   TextDecorationStyle,
   TextLength
-} from '@open-pencil/scene-graph'
-import { textLengthPixels } from '@open-pencil/scene-graph/text'
+} from '@opencanvas/scene-graph'
+import { textLengthPixels } from '@opencanvas/scene-graph/text'
 
 import { parseFigmaPaints } from '#core/figma-api/paints'
 import { atLeast, finiteNumberSchema, unitIntervalSchema } from '#core/figma-api/schema'

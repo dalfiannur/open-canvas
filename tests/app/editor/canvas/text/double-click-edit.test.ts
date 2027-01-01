@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
-import type { Fill } from '@open-pencil/scene-graph'
+import type { Fill } from '@opencanvas/scene-graph'
 
 import { at } from '#tests/helpers/components/canvas-view'
 import { installLibraryDom, until } from '#tests/helpers/components/libraries'

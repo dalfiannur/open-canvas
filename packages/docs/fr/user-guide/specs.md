@@ -92,7 +92,7 @@ Tapez `/` et le nom d’une variable ou d’une collection pour insérer l’un 
 ## Partager une spécification
 
 - **Copier le Markdown** dans la section Spécification, ou **Copier/Coller en tant que → Copier en Markdown** dans le menu du canevas, copie le Markdown de la spécification.
-- Dans la section **Export**, ajoutez un export et choisissez **MD** pour l’enregistrer en fichier `.md`, ou **Spec bundle** pour enregistrer un fichier `.spec.json` qui contient aussi les valeurs de ses jetons et des images de ses instances, que [`@open-pencil/comark`](https://www.npmjs.com/package/@open-pencil/comark) affiche sur un site web construit avec VitePress, Nuxt Content ou Vue.
+- Dans la section **Export**, ajoutez un export et choisissez **MD** pour l’enregistrer en fichier `.md`, ou **Spec bundle** pour enregistrer un fichier `.spec.json` qui contient aussi les valeurs de ses jetons et des images de ses instances, que [`@opencanvas/comark`](https://www.npmjs.com/package/@opencanvas/comark) affiche sur un site web construit avec VitePress, Nuxt Content ou Vue.
 
 Les blocs copiés depuis une Spec Figma se collent sur le canevas sous forme de spécification de leur Markdown, et une spécification copiée avec **Copier en Markdown** se colle dans une Spec Figma sous forme de ses blocs.
 

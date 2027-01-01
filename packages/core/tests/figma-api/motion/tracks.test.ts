@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { FigmaAPI } from '#core/figma-api'
 import { graphOf } from '#core/figma-api/graph'

@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
+import { createEditor } from '@opencanvas/core'
 import type {
   DesignElement,
   DesignLayout,
   DesignNode,
   DesignStyleDeclaration
-} from '@open-pencil/dom-css'
-import { rect } from '@open-pencil/test-support/geometry'
+} from '@opencanvas/dom-css'
+import { rect } from '@opencanvas/test-support/geometry'
 
 function element(
   computedStyle: DesignStyleDeclaration,
@@ -42,14 +42,14 @@ describe('pasting text from outside', () => {
     const editor = createEditor()
 
     const id = await editor.pasteText('Read the docs.', 0, 0, [
-      { start: 9, length: 4, url: 'https://openpencil.dev' }
+      { start: 9, length: 4, url: 'https://example.com' }
     ])
 
     expect(editor.graph.getNode(id ?? '')?.styleRuns).toEqual([
       {
         start: 9,
         length: 4,
-        style: { hyperlink: { type: 'URL', value: 'https://openpencil.dev' } }
+        style: { hyperlink: { type: 'URL', value: 'https://example.com' } }
       }
     ])
   })

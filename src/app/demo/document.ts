@@ -1,8 +1,7 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { errorMessage } from '@open-pencil/std/errors'
-import { nextFrame } from '@open-pencil/vue/shared/frame'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { errorMessage } from '@opencanvas/std/errors'
+import { nextFrame } from '@opencanvas/vue/shared/frame'
 
-import { fetchOfficialTour } from '@/app/cloud/integration'
 import type { EditorStore } from '@/app/editor/session'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { resolvedAppTheme } from '@/app/shell/theme'
@@ -14,8 +13,15 @@ import { showFirstChapter } from './viewport'
 
 const DEMO_FILE_NAME = 'Demo.fig'
 
-/** Where the tour comes from: the official Cloud server's gallery, by default. */
-export type TourSource = () => Promise<Uint8Array | null>
+/** Reads the tour's bytes. */
+export type TourSource = () => Promise<Uint8Array<ArrayBuffer>>
+
+/** The tour the app ships beside its page, `public/demo.fig`. */
+async function readBundledTour(): Promise<Uint8Array<ArrayBuffer>> {
+  const response = await fetch(`${import.meta.env.BASE_URL}demo.fig`)
+  if (!response.ok) throw new Error('The tour is unavailable')
+  return new Uint8Array(await response.arrayBuffer())
+}
 
 /**
  * Nothing has been opened or edited in the store since it showed `blank`: not on the page in
@@ -31,19 +37,16 @@ function untouched(store: EditorStore, blank: SceneGraph): boolean {
 }
 
 /**
- * Opens the tour from OpenPencil Cloud's gallery like any `.fig` file: decoded off the main
- * thread, behind the canvas loader. Once it is open it follows the app's theme and the view
- * settles on the first chapter. Resolves whether the demo opened: not when the tab was used
- * while it loaded.
+ * Opens the tour like any `.fig` file: decoded off the main thread, behind the canvas loader.
+ * Once it is open it follows the app's theme and the view settles on the first chapter. Resolves
+ * whether the demo opened: not when the tab was used while it loaded.
  */
 export async function openDemoDocument(
   store: EditorStore,
-  source: TourSource = fetchOfficialTour
+  source: TourSource = readBundledTour
 ): Promise<boolean> {
   const blank = store.graph
-  const bytes = await source()
-  if (!bytes) throw new Error('The tour is unavailable')
-  const file = new File([Uint8Array.from(bytes)], DEMO_FILE_NAME)
+  const file = new File([await source()], DEMO_FILE_NAME)
   // A file opened, or a layer drawn, while the demo was loading keeps the tab; the demo never
   // replaces them.
   if (!untouched(store, blank)) return false

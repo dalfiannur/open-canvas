@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { getNodeWorldBounds } from '@open-pencil/scene-graph/coordinate'
+import { getNodeWorldBounds } from '@opencanvas/scene-graph/coordinate'
 
 import { readHTMLDocument } from '#core/io/formats/html/import'
 

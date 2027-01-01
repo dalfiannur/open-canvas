@@ -126,7 +126,7 @@ The copy button above the stylesheet copies every collection as CSS, or as a Tai
 
 ## Import and Export Design Tokens
 
-Variables and styles move between OpenPencil, Figma, and code as [design tokens](https://www.designtokens.org/).
+Variables and styles move between Open Canvas, Figma, and code as [design tokens](https://www.designtokens.org/).
 
 - **Export:** in the stylesheet's copy menu, choose **Export as design tokens**. You get a zip with a file for each mode, which Figma imports as a mode, and the text and effect styles.
 - **Import:** click **Import design tokens** at the top of the window and choose token files or a zip. Files from Figma and Tokens Studio work, and so does a [DESIGN.md](https://github.com/google-labs-code/design.md), whose colors, radii, spacing, type, and motion become a collection named after its design system, with its type as text styles.

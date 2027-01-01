@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useModelRoleAssignments } from '@/app/ai/models/settings/assignments'
 import { AI_MODEL_ROLES, isModelRoleInUse } from '@/app/ai/models/types'

@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Icons
-description: Search open-source icon sets and SF Symbols, insert icons, and swap, recolor, or restyle them in OpenPencil.
+description: Search open-source icon sets and SF Symbols, insert icons, and swap, recolor, or restyle them in Open Canvas.
 ---
 
 # Icons
 
-OpenPencil searches the open-source icon sets published through [Iconify](https://iconify.design), such as Lucide, Material Symbols, Tabler, and Phosphor, and, in the app for Mac, Apple's SF Symbols. A placed icon remembers which icon it is, so you can swap it for another or change its color later, and exports write it as that icon.
+Open Canvas searches the open-source icon sets published through [Iconify](https://iconify.design), such as Lucide, Material Symbols, Tabler, and Phosphor, and, in the app for Mac, Apple's SF Symbols. A placed icon remembers which icon it is, so you can swap it for another or change its color later, and exports write it as that icon.
 
 Searching and placing icons from the open-source sets needs a network connection to the Iconify API. SF Symbols don't.
 
@@ -37,7 +37,7 @@ Selecting a placed icon adds an **Icon** section to the Design panel.
 - **Swap icon** opens the picker and draws the chosen icon in place of the current one. The icon keeps its size, position, and color.
 - **Icon color** changes the color of the icon's own paths. Icons drawn in several fixed colors, such as brand logos, keep those colors and don't show this field.
 
-- **Options** appear for icons from Material Symbols and SF Symbols, which OpenPencil draws itself; see below. Changing one draws the icon again.
+- **Options** appear for icons from Material Symbols and SF Symbols, which Open Canvas draws itself; see below. Changing one draws the icon again.
 
 Each swap, color, or option change is one undo step; dragging in the color picker undoes as a single change.
 
@@ -54,11 +54,11 @@ Material Symbols Outlined, Rounded, and Sharp are drawn from Google's variable f
 
 ## Use SF Symbols {#sf-symbols}
 
-SF Symbols are Apple's icons. Apple licenses them for its own platforms only, so OpenPencil never ships them: macOS draws them, and they are offered only in the [OpenPencil app for Mac](/download) on **macOS 14 Sonoma or later**. In the browser, on Windows and Linux, and on older versions of macOS, the icon picker lists SF Symbols under Apple and says what they need instead of showing them.
+SF Symbols are Apple's icons. Apple licenses them for its own platforms only, so Open Canvas never ships them: macOS draws them, and they are offered only in the [Open Canvas app for Mac](/download) on **macOS 14 Sonoma or later**. In the browser, on Windows and Linux, and on older versions of macOS, the icon picker lists SF Symbols under Apple and says what they need instead of showing them.
 
 To use them:
 
-1. [Download OpenPencil](/download) for macOS and open it. If your Mac runs an older macOS, update it in **System Settings → General → Software Update** first.
+1. [Download Open Canvas](/download) for macOS and open it. If your Mac runs an older macOS, update it in **System Settings → General → Software Update** first.
 2. Open the icon picker, choose **SF Symbols** in the set menu, and search by name or keyword, such as `heart` or `weather`.
 
 The Icon section then offers:
@@ -91,10 +91,10 @@ Resizing the icon or changing its color doesn't count as an edit.
 
 Importing HTML keeps the icons a page draws as icons, in the page's own paths and color:
 
-- Inline SVG marked with `data-icon`, as OpenPencil's HTML export writes it, becomes that icon.
+- Inline SVG marked with `data-icon`, as Open Canvas's HTML export writes it, becomes that icon.
 - Other inline SVG becomes the icon from a popular Iconify set it draws, when it draws one closely enough: it's compared with the icons whose shapes come closest, drawn the same way.
 - Anything else stays artwork.
 
-Matching downloads an index of the popular sets, about 2 MB, and asks Iconify for the icons it compares with by name; the SVG itself is never sent. Without a connection, inline SVG without `data-icon` stays artwork. Turn it off with **Name icons in imported HTML** in **Settings → Editor**, or with `--no-icon-names` in `openpencil import`.
+Matching downloads an index of the popular sets, about 2 MB, and asks Iconify for the icons it compares with by name; the SVG itself is never sent. Without a connection, inline SVG without `data-icon` stays artwork. Turn it off with **Name icons in imported HTML** in **Settings → Editor**, or with `--no-icon-names` in `opencanvas import`.
 
 Icons placed by AI agents, MCP clients, and design JSX are icons in the same way, so the Icon section works on them too.

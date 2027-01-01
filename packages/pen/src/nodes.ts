@@ -5,11 +5,11 @@ import type {
   NodeType,
   SceneGraph,
   SceneNode
-} from '@open-pencil/scene-graph'
-import { CORNER_FIELDS } from '@open-pencil/scene-graph/fields'
-import type { FontFamilyStyle } from '@open-pencil/scene-graph/font-style'
-import { fillSizingFields } from '@open-pencil/scene-graph/layout'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import { CORNER_FIELDS } from '@opencanvas/scene-graph/fields'
+import type { FontFamilyStyle } from '@opencanvas/scene-graph/font-style'
+import { fillSizingFields } from '@opencanvas/scene-graph/layout'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { copyLayers, mergeOverrides } from './copies'
 import { convertEffects } from './effects'

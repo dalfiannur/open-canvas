@@ -3,10 +3,10 @@ import { afterAll, afterEach, describe, expect, test } from 'bun:test'
 import { addOutlineSource, BLACK, patternOf, solid, TILE } from '#core-tests/helpers/patterns'
 import { noop } from 'es-toolkit'
 
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { fontManager } from '@open-pencil/core/text'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { fontManager } from '@opencanvas/core/text'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { SkiaRenderer } from '#core/canvas/renderer/skia'
 import {

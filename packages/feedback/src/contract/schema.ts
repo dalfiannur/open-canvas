@@ -1,6 +1,6 @@
 import * as v from 'valibot'
 
-/** Where official OpenPencil builds send pings, usage stats, and reports. */
+/** Where official Open Canvas builds send pings, usage stats, and reports. */
 export const FEEDBACK_ORIGIN = 'https://feedback.openpencil.dev'
 
 export const PLATFORMS = ['macos', 'windows', 'linux', 'ios', 'android', 'unknown'] as const
@@ -103,15 +103,13 @@ export type ConsentSource = (typeof CONSENT_SOURCES)[number]
 export const CAMPAIGN_PLACEMENTS = [
   /** The corner prompt the donation question uses: one at a time, never twice a launch. */
   'prompt',
-  /** A note at the top of Settings › Cloud, for an install that is signed out. */
-  'settings-cloud',
   /** A note in Settings › Models, beside bringing a provider key. */
   'settings-models',
   /** A note in Settings › Integrations, beside web search. */
   'settings-integrations',
   /** A note in Settings › Usage. */
   'settings-usage',
-  /** A note in the share dialog of a document that is not in Cloud. */
+  /** A note in the share dialog. */
   'share'
 ] as const
 export type CampaignPlacement = (typeof CAMPAIGN_PLACEMENTS)[number]

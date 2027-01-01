@@ -16,7 +16,7 @@
     "types": ["bun"],
     "paths": {
       "#std/*": ["./src/*"],
-      "@open-pencil/std/*": ["./src/*"]
+      "@opencanvas/std/*": ["./src/*"]
     }
   },
   "include": ["src/**/*.ts"],

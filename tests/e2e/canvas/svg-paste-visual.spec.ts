@@ -1,5 +1,5 @@
-import { renderNodesToSVG } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph } from '@open-pencil/scene-graph'
+import { renderNodesToSVG } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph } from '@opencanvas/scene-graph'
 
 import { expect, test, useEditorSetupWithClear, openContext } from '#tests/e2e/fixtures'
 import { waitForSettledScene } from '#tests/helpers/canvas/page-scene'
@@ -52,7 +52,7 @@ const TEXT_SVG = `<svg viewBox="0 0 200 130" width="200" height="130">
 test('pasted SVG text measures and draws as Figma lays it out', async () => {
   await editor.canvas.pasteSVG(TEXT_SVG, 220, 160)
   const layers = await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Open Canvas store not initialized')
     return [...store.graph.getAllNodes()]
       .filter((node) => node.type === 'TEXT')

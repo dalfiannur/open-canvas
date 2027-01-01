@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { BLACK } from '@open-pencil/core/constants'
-import { automaticUnderline } from '@open-pencil/core/text'
-import type { Fill, SceneNode, TextDecoration, TextDecorationStyle } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { panelFieldBase } from '@open-pencil/theme'
-import { MIXED, type MixedValue } from '@open-pencil/vue/controls/node-props'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { useRetainedPopup } from '@open-pencil/vue/lifecycle/retention'
+import { BLACK } from '@opencanvas/core/constants'
+import { automaticUnderline } from '@opencanvas/core/text'
+import type { Fill, SceneNode, TextDecoration, TextDecorationStyle } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { panelFieldBase } from '@opencanvas/theme'
+import { MIXED, type MixedValue } from '@opencanvas/vue/controls/node-props'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { useRetainedPopup } from '@opencanvas/vue/lifecycle/retention'
 
 import ColorPicker from '@/components/ColorPicker/ColorPicker.vue'
 import NumberField from '@/components/inputs/NumberField.vue'

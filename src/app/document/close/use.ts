@@ -2,7 +2,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import { useEventListener } from '@vueuse/core'
 import { onMounted, onScopeDispose } from 'vue'
 
-import { errorMessage } from '@open-pencil/std/errors'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { confirmAppExit, pageAsksBeforeLeaving } from '@/app/document/close/exit'
 import { notificationMessages } from '@/app/i18n/notifications'

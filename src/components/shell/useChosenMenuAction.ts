@@ -1,6 +1,6 @@
 import { shallowRef } from 'vue'
 
-import type { MenuEntry } from '@open-pencil/vue/editor/menu-model'
+import type { MenuEntry } from '@opencanvas/vue/editor/menu-model'
 
 import { runMenuAction } from '@/app/shell/menu/entry'
 

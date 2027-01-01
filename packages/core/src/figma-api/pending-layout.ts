@@ -1,9 +1,9 @@
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   createSceneMutationImpact,
   recordSceneMutations,
   type SceneMutationImpact
-} from '@open-pencil/scene-graph/mutation-impact'
+} from '@opencanvas/scene-graph/mutation-impact'
 
 import { createLayoutRunner } from '#core/layout/mutations'
 

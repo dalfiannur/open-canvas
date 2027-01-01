@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * OpenPencil's interface as a document, drawn from its Storybook stories: a page per component,
+ * Open Canvas's interface as a document, drawn from its Storybook stories: a page per component,
  * each set a story declares drawn in rows of its variants in every interaction state it shows,
  * and again at rest in the Light mode of the variables, as instances.
  */

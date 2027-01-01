@@ -1,14 +1,14 @@
 import { isEqual, pick } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
 import {
   MIN_RESCALE,
   scaledSnapshotChanges,
   scaleRoots,
   snapshotScale
-} from '@open-pencil/scene-graph/scaling'
-import type { UndoSide } from '@open-pencil/scene-graph/undo'
+} from '@opencanvas/scene-graph/scaling'
+import type { UndoSide } from '@opencanvas/scene-graph/undo'
 
 import { isEmptyDocumentChange, type DocumentChange } from '#core/editor/history/document-change'
 import { recordEdit } from '#core/editor/history/edit'

@@ -6,7 +6,7 @@ import {
   createIndexedDBFontStore,
   type IndexedDBFontStore,
   type WebFontStore
-} from '@open-pencil/core/text'
+} from '@opencanvas/core/text'
 
 import {
   readCacheBytes,

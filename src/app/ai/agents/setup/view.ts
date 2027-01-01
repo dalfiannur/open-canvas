@@ -1,4 +1,4 @@
-import { type ACPAgentDef } from '@open-pencil/core/constants'
+import { type ACPAgentDef } from '@opencanvas/core/constants'
 
 import { isSignedIn } from '@/app/ai/agents/acp/auth/status'
 import { MCP_INSTALL_COMMAND } from '@/app/automation/mcp/failure'
@@ -31,7 +31,7 @@ export interface PiSetupState {
   supported: boolean
   checked: boolean
   scanning: boolean
-  /** The `openpencil-harness` companion that runs Pi. */
+  /** The `opencanvas-harness` companion that runs Pi. */
   companion: boolean
   companionOutdated: boolean
   companionCommand: string

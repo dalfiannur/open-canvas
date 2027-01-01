@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Développeurs
-description: Automatisez les fichiers de design depuis le terminal, laissez un agent AI piloter l’éditeur ou construisez votre propre éditeur sur le moteur OpenPencil.
+description: Automatisez les fichiers de design depuis le terminal, laissez un agent AI piloter l’éditeur ou construisez votre propre éditeur sur le moteur Open Canvas.
 ---
 
 # Développeurs
@@ -10,13 +10,13 @@ Tout ce que fait l’éditeur est aussi disponible en dehors : depuis le termina
 
 ## Automatiser les fichiers de design
 
-La CLI `openpencil` lit, vérifie, exporte et modifie les fichiers `.fig` et `.pen` sans ouvrir l’application, et produit du JSON pour les scripts et la CI. Quand l’application de bureau est lancée, la même CLI la pilote : ouvrir et enregistrer des documents, annuler, modifier les réglages et appeler n’importe quel outil de l’éditeur.
+La CLI `opencanvas` lit, vérifie, exporte et modifie les fichiers `.fig` et `.pen` sans ouvrir l’application, et produit du JSON pour les scripts et la CI. Quand l’application de bureau est lancée, la même CLI la pilote : ouvrir et enregistrer des documents, annuler, modifier les réglages et appeler n’importe quel outil de l’éditeur.
 
 <SdkCardGroup>
   <SdkCard title="Référence des commandes" to="/reference/cli" description="Toutes les commandes et leurs options." />
   <SdkCard title="Examiner des fichiers" to="/fr/developers/cli/inspecting" description="Pages, nœuds, requêtes XPath et variables de design." />
   <SdkCard title="Exporter" to="/fr/developers/cli/exporting" description="Images, JSX, HTML, variables de design et stories Storybook." />
-  <SdkCard title="Scripting" to="/fr/developers/cli/scripting" description="La Figma Plugin API et une API openpencil via eval." />
+  <SdkCard title="Scripting" to="/fr/developers/cli/scripting" description="La Figma Plugin API et une API opencanvas via eval." />
 </SdkCardGroup>
 
 ## Laisser un agent AI concevoir
@@ -33,7 +33,7 @@ Pour utiliser plutôt un agent dans l’application, voir [Chat avec l’AI](/fr
 
 ## Construire votre propre éditeur
 
-`@open-pencil/vue` est le Vue SDK avec lequel l’application est construite : contexte de l’éditeur, canevas, sélection, commandes et panneaux sans styles que vous habillez vous-même. Les bibliothèques du moteur fonctionnent sans Vue, dans le navigateur ou sur un serveur.
+`@opencanvas/vue` est le Vue SDK avec lequel l’application est construite : contexte de l’éditeur, canevas, sélection, commandes et panneaux sans styles que vous habillez vous-même. Les bibliothèques du moteur fonctionnent sans Vue, dans le navigateur ou sur un serveur.
 
 <SdkCardGroup>
   <SdkCard title="Vue SDK" to="/fr/developers/sdk/" description="Intégrer l’éditeur ou en construire un spécialisé." />

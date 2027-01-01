@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, jest, test, vi } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
-import { asDouble } from '@open-pencil/test-support/doubles'
-import { libraryResourcesPastedTwice } from '@open-pencil/test-support/library'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
+import { asDouble } from '@opencanvas/test-support/doubles'
+import { libraryResourcesPastedTwice } from '@opencanvas/test-support/library'
 
 import { autosaveFilesEnabled, setAutosaveFilesEnabled } from '@/app/document/autosave/preferences'
 import * as saveTargets from '@/app/document/io/save/targets'
@@ -20,13 +20,13 @@ import * as tauriEnv from '@/app/tauri/env'
 
 import { settle } from '#tests/helpers/async'
 
-const CLOUD = { providerId: 'cloud', containerId: 'workspace', documentId: 'document' }
+const STORED = { providerId: 's3-compatible', documentId: 'document' }
 
 let store: EditorStore
 
 function storedDocument() {
   store = createEditorStore(new SceneGraph())
-  store.setStorageDocumentSource(CLOUD, 'Untitled')
+  store.setStorageDocumentSource(STORED, 'Untitled')
   return store
 }
 
@@ -72,7 +72,7 @@ describe('opening a document', () => {
     await initCodec()
     const saved = await exportFigFile(libraryResourcesPastedTwice())
     store = createEditorStore(await parseFigFile(saved.slice().buffer))
-    store.setStorageDocumentSource(CLOUD, 'Nuxt UI v4')
+    store.setStorageDocumentSource(STORED, 'Nuxt UI v4')
     expect(store.hasUnsavedChanges()).toBe(true)
   })
 
@@ -160,7 +160,7 @@ describe('a save to storage that fails', () => {
     })
     const pick = vi.spyOn(saveTargets, 'chooseBrowserFigSaveHandle').mockResolvedValue(chosen)
     try {
-      const toStorage = store.saveFigFileToStorage({ providerId: 'cloud', containerId: 'team' })
+      const toStorage = store.saveFigFileToStorage({ providerId: 's3-compatible' })
       await reached.promise
       const savingAs = store.saveFigFileAs()
       upload.reject(new Error('The upload failed'))
@@ -187,7 +187,7 @@ describe('a save to storage that fails', () => {
       return upload.promise
     })
     try {
-      const toStorage = store.saveFigFileToStorage({ providerId: 'cloud', containerId: 'team' })
+      const toStorage = store.saveFigFileToStorage({ providerId: 's3-compatible' })
       await reached.promise
       store.renameDocument('Checkout')
       upload.reject(new Error('The upload failed'))

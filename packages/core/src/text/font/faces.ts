@@ -5,7 +5,7 @@ import {
   parseFontStyle,
   standardStyleName,
   type FontFaceStyle
-} from '@open-pencil/scene-graph/font-style'
+} from '@opencanvas/scene-graph/font-style'
 
 import { fontAxes } from './variation'
 

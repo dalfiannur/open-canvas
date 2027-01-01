@@ -2,8 +2,8 @@ import { afterAll, afterEach, beforeAll, expect, mock, test } from 'bun:test'
 
 import { defineComponent, h, type PropType } from 'vue'
 
-import { expectDefined } from '@open-pencil/test-support/assert'
-import * as canvasSurface from '@open-pencil/vue/canvas/surface'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import * as canvasSurface from '@opencanvas/vue/canvas/surface'
 
 import type { EditorStore } from '@/app/editor/session'
 import { createEditorStore } from '@/app/editor/session/create'
@@ -31,15 +31,15 @@ beforeAll(async () => {
   await installCanvasDom()
   // The presentation draws its slide on a WebGL canvas it starts without a way to fail, which
   // happy-dom cannot give; what the test checks is the deck's keys, not that drawing.
-  // oxlint-disable-next-line @open-pencil/runtime/no-module-mocking -- Leaves the presentation's WebGL surface out, which a test window has none of; `afterAll` puts the module back.
-  void mock.module('@open-pencil/vue/canvas/surface', () => ({
+  // oxlint-disable-next-line @opencanvas/runtime/no-module-mocking -- Leaves the presentation's WebGL surface out, which a test window has none of; `afterAll` puts the module back.
+  void mock.module('@opencanvas/vue/canvas/surface', () => ({
     ...surface,
     useCanvas: () => undefined
   }))
 })
 afterAll(async () => {
-  // oxlint-disable-next-line @open-pencil/runtime/no-module-mocking -- Undoes the `beforeAll`.
-  void mock.module('@open-pencil/vue/canvas/surface', () => surface)
+  // oxlint-disable-next-line @opencanvas/runtime/no-module-mocking -- Undoes the `beforeAll`.
+  void mock.module('@opencanvas/vue/canvas/surface', () => surface)
   await uninstallDom()
 })
 

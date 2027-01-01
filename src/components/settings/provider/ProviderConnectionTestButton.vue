@@ -2,7 +2,7 @@
 import { tv } from 'tailwind-variants'
 import { computed } from 'vue'
 
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import type { ProviderConnectionTestFailureReason } from '@/app/ai/models/connection-test'
 import AppButton from '@/components/ui/button/AppButton.vue'
@@ -42,8 +42,6 @@ const failures = computed<Record<Exclude<ProviderConnectionTestFailureReason, 'u
     'api-type': ai.value.connectionTestAPITypeMismatch,
     'browser-network': ai.value.connectionTestBrowserNetworkFailed,
     network: ai.value.connectionTestNetworkFailed,
-    'cloud-unavailable': ai.value.cloudAIUnavailable,
-    'cloud-credits-exhausted': ai.value.connectionTestCloudCreditsExhausted,
     'missing-endpoint': settings.value.connectionTestMissingEndpoint,
     'endpoint-not-ready': settings.value.connectionTestEndpointNotReady,
     'no-tool-calling': settings.value.connectionTestNoToolCalling

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 
-import { repoPath } from '@open-pencil/test-support/paths'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 import { expect, test, useEditorSetupWithClear } from '#tests/e2e/fixtures'
 import { connectorDriver } from '#tests/helpers/canvas/connector-driver'

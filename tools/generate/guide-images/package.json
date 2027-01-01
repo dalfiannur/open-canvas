@@ -1,14 +1,14 @@
 {
-  "name": "@open-pencil/guide-images-tools",
+  "name": "@opencanvas/guide-images-tools",
   "private": true,
   "type": "module",
   "imports": {
     "#guide-images/*": "./src/*.ts"
   },
   "dependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
-    "@open-pencil/scene-graph": "workspace:*",
-    "@open-pencil/vue": "workspace:*",
+    "@opencanvas/package-artifacts-tools": "workspace:*",
+    "@opencanvas/scene-graph": "workspace:*",
+    "@opencanvas/vue": "workspace:*",
     "@playwright/test": "^1.65.2",
     "sharp": "0.35.6",
     "valibot": "^1.5.0",

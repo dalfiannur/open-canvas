@@ -12,8 +12,8 @@ import {
   encodeMessage,
   getSchemaBytes,
   initCodec
-} from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+} from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 const IMAGE_BYTES = 256 * 1024
 const IMAGE_COUNT = 4

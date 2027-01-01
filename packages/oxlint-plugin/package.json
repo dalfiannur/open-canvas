@@ -1,7 +1,7 @@
 {
-  "name": "@open-pencil/oxlint-plugin",
+  "name": "@opencanvas/oxlint-plugin",
   "version": "0.19.0-beta.1",
-  "description": "OpenPencil's code conventions as Oxlint rules: validated JSON, Valibot schema placement, no broad casts, no silent catches, no secrets in logs or URLs, and more.",
+  "description": "Open Canvas's code conventions as Oxlint rules: validated JSON, Valibot schema placement, no broad casts, no silent catches, no secrets in logs or URLs, and more.",
   "keywords": [
     "lint",
     "oxlint",
@@ -10,7 +10,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/open-pencil/open-pencil.git",
+    "url": "git+https://github.com/dalfiannur/open-canvas.git",
     "directory": "packages/oxlint-plugin"
   },
   "funding": "https://ko-fi.com/dannote",
@@ -92,6 +92,6 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*"
+    "@opencanvas/package-artifacts-tools": "workspace:*"
   }
 }

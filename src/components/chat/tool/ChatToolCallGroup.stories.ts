@@ -109,7 +109,7 @@ const searched = part({
   }
 })
 
-const UNSPLASH_REFERRAL = '?utm_source=openpencil&utm_medium=referral'
+const UNSPLASH_REFERRAL = '?utm_source=opencanvas&utm_medium=referral'
 
 function stockPhoto(sourceId: string, photographer: string, description: string) {
   return {

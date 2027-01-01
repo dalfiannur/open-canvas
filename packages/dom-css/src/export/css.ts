@@ -7,13 +7,13 @@ import type {
   SceneNode,
   Stroke,
   TextLength
-} from '@open-pencil/scene-graph'
-import { blurSigma } from '@open-pencil/scene-graph/blur'
-import { colorToCSS, colorToHex, colorToProfileCSS } from '@open-pencil/scene-graph/color'
-import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
-import { gradientPoint } from '@open-pencil/scene-graph/gradient'
-import { isDrawnPaint } from '@open-pencil/scene-graph/paints'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph'
+import { blurSigma } from '@opencanvas/scene-graph/blur'
+import { colorToCSS, colorToHex, colorToProfileCSS } from '@opencanvas/scene-graph/color'
+import { CSS_BLEND_MODE } from '@opencanvas/scene-graph/css'
+import { gradientPoint } from '@opencanvas/scene-graph/gradient'
+import { isDrawnPaint } from '@opencanvas/scene-graph/paints'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import type { DesignStyleDeclaration } from '../types'
 

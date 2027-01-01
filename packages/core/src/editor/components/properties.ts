@@ -1,11 +1,11 @@
-import type { ComponentPropertyDefinition, SceneNode } from '@open-pencil/scene-graph'
+import type { ComponentPropertyDefinition, SceneNode } from '@opencanvas/scene-graph'
 import {
   applyComponentPropertyValue,
   componentPropertyDefinitions,
   findComponentPropertyTargets,
   recordAssignmentOverride,
   resolveComponentPropertyValue
-} from '@open-pencil/scene-graph/components'
+} from '@opencanvas/scene-graph/components'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import { recordEdit } from '#core/editor/history/edit'

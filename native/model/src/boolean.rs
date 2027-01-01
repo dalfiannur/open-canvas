@@ -3,7 +3,7 @@
 
 use kurbo::{BezPath, Cap, Join, PathEl, Point, Shape as _, Stroke, StrokeOpts};
 use linesweeper::{BinaryOp, FillRule, binary_op};
-use open_pencil_fig::model::{BooleanOperation as Filed, NodeChange};
+use opencanvas_fig::model::{BooleanOperation as Filed, NodeChange};
 
 use crate::document::{Affine, Layer, Outline, PathCommand, Shape, StrokeSide};
 

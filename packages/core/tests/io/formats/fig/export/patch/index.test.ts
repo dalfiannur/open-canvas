@@ -16,11 +16,11 @@ import {
   exportFigFile,
   populateAllFigPages,
   populateFigPage
-} from '@open-pencil/core/io/formats/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { cloneNodeProps } from '@open-pencil/scene-graph/copy'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/io/formats/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { cloneNodeProps } from '@opencanvas/scene-graph/copy'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import {
   hasPendingReaderPages,

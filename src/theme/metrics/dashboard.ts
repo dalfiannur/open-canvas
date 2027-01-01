@@ -1,6 +1,6 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
-/** The metrics dashboard: a bar like Cloud's console, then cards on a grid. */
+/** The metrics dashboard: a bar, then cards on a grid. */
 export const metricsDashboardTheme = {
   slots: {
     page: 'chart-theme flex h-full min-h-0 flex-col overflow-hidden bg-canvas text-surface',
@@ -11,7 +11,7 @@ export const metricsDashboardTheme = {
     main: 'min-w-0 flex-1 overflow-y-auto',
     inner:
       'mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 transition-opacity md:px-6 data-[loading=true]:opacity-60',
-    tiles: 'grid grid-cols-2 gap-4 lg:grid-cols-4',
+    tiles: 'grid grid-cols-2 gap-4 lg:grid-cols-3',
     row: 'grid gap-4 lg:grid-cols-2',
     usage: 'flex flex-col gap-4',
     breakdown: 'grid gap-6 md:grid-cols-2',

@@ -1,11 +1,11 @@
 ---
 title: Composables
-description: Основные composables пакета @open-pencil/vue.
+description: Основные composables пакета @opencanvas/vue.
 ---
 
 # Composables
 
-Ниже перечислены composables, которые чаще всего нужны при работе с `@open-pencil/vue`.
+Ниже перечислены composables, которые чаще всего нужны при работе с `@opencanvas/vue`.
 
 ## Контекст и холст
 

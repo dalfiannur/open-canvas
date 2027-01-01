@@ -1,12 +1,12 @@
 ---
 pageClass: guide
 title: Zdjęcia
-description: Wypełnij warstwę darmowym zdjęciem stockowym z Unsplash lub Pexels w OpenPencil.
+description: Wypełnij warstwę darmowym zdjęciem stockowym z Unsplash lub Pexels w Open Canvas.
 ---
 
 # Zdjęcia
 
-OpenPencil przeszukuje darmowe biblioteki zdjęć [Unsplash](https://unsplash.com) i [Pexels](https://www.pexels.com) z poziomu wypełnienia obrazem warstwy. Oba serwisy pozwalają każdemu korzystać ze zdjęć za darmo i oba wymagają do wyszukiwania klucza API, który także jest darmowy. Klucz zostaje na Twoim urządzeniu.
+Open Canvas przeszukuje darmowe biblioteki zdjęć [Unsplash](https://unsplash.com) i [Pexels](https://www.pexels.com) z poziomu wypełnienia obrazem warstwy. Oba serwisy pozwalają każdemu korzystać ze zdjęć za darmo i oba wymagają do wyszukiwania klucza API, który także jest darmowy. Klucz zostaje na Twoim urządzeniu.
 
 Wyszukiwanie i używanie zdjęć wymaga połączenia z serwisem, który przeszukujesz.
 
@@ -27,6 +27,6 @@ Pexels wstrzymał wydawanie nowych kluczy API. Jeśli masz już klucz Pexels, na
 
 ## Autorzy i klucze
 
-Unsplash i Pexels proszą, aby podpisywać zdjęcia nazwiskami ich autorów; okno wyboru podaje autora każdego zdjęcia. OpenPencil powiadamia Unsplash, gdy używasz jednego z jego zdjęć, tak jak wymagają tego warunki jego API.
+Unsplash i Pexels proszą, aby podpisywać zdjęcia nazwiskami ich autorów; okno wyboru podaje autora każdego zdjęcia. Open Canvas powiadamia Unsplash, gdy używasz jednego z jego zdjęć, tak jak wymagają tego warunki jego API.
 
 Klucze zmienisz lub usuniesz w **Ustawienia → Media**. Narzędzie zdjęć stockowych w czacie AI używa tych samych kluczy.

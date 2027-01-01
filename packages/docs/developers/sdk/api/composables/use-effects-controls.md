@@ -19,7 +19,7 @@ It provides helpers for:
 ## Usage
 
 ```ts
-import { useEffectsControls } from '@open-pencil/vue/controls/effects'
+import { useEffectsControls } from '@opencanvas/vue/controls/effects'
 
 const effects = useEffectsControls()
 ```

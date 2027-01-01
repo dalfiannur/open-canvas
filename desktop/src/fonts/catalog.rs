@@ -167,7 +167,7 @@ mod tests {
 
     fn temp_font(name: &str, bytes: &[u8]) -> PathBuf {
         let path =
-            std::env::temp_dir().join(format!("open-pencil-{}-{name}.ttf", std::process::id()));
+            std::env::temp_dir().join(format!("opencanvas-{}-{name}.ttf", std::process::id()));
         File::create(&path).unwrap().write_all(bytes).unwrap();
         path
     }

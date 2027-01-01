@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use open_pencil_fig::model::{Hyperlink, NodeChange};
+use opencanvas_fig::model::{Hyperlink, NodeChange};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 

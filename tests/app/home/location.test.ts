@@ -1,12 +1,18 @@
-import { describe, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'bun:test'
 
-import { homeLocation, homeLocationChosen, type HomeLocation } from '@/app/home/location'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
-describe('Home location', () => {
-  test('keeps Trash as a place Home can show', () => {
-    const trash: HomeLocation = { kind: 'trash' }
-    homeLocation.value = trash
-    expect(homeLocation.value).toEqual(trash)
-    expect(homeLocationChosen.value).toBe(true)
-  })
+import { homeLocation, type HomeLocation } from '@/app/home/location'
+
+afterEach(() => {
+  homeLocation.value = { kind: 'recent' }
+})
+
+test('a place an older version saved that Home no longer has reads as Recent', () => {
+  homeLocation.value = { kind: 'storage' }
+  expect(homeLocation.value).toEqual({ kind: 'storage' })
+  for (const place of [{ kind: 'workspace', id: 'design' }, { kind: 'trash' }]) {
+    homeLocation.value = asDouble<HomeLocation>(place)
+    expect(homeLocation.value).toEqual({ kind: 'recent' })
+  }
 })

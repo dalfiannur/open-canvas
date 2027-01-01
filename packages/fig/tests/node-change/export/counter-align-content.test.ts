@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { nodeChangeToProps, sceneNodeToKiwi, FigBlobTable } from '#fig/node-change/index'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 const wrapping = { layoutMode: 'HORIZONTAL', layoutWrap: 'WRAP', itemSpacing: 8 } as const
 

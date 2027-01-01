@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { sep } from 'node:path'
 
-import { resolveWorkspaceRoot } from '@open-pencil/package-artifacts-tools'
+import { resolveWorkspaceRoot } from '@opencanvas/package-artifacts-tools'
 
 import {
   isHeavyUnitTest,
@@ -15,12 +15,7 @@ import {
 
 const REPO_ROOT = await resolveWorkspaceRoot(import.meta.dir)
 // Packages whose tests run in their own CI job instead of the unit shards.
-const OWN_SUITES = [
-  'packages/harness/',
-  'packages/feedback/',
-  'packages/cloud/',
-  'packages/oxlint-plugin/'
-]
+const OWN_SUITES = ['packages/harness/', 'packages/feedback/', 'packages/oxlint-plugin/']
 
 async function discover(pattern: string): Promise<string[]> {
   // Bun returns native separators, while shard paths use forward slashes.

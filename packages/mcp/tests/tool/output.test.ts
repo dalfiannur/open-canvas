@@ -4,7 +4,7 @@ import { mkdir, open, readFile, realpath, rm, symlink, writeFile } from 'node:fs
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
-import { MAX_REMOTE_FILE_BYTES } from '@open-pencil/core/io/remote'
+import { MAX_REMOTE_FILE_BYTES } from '@opencanvas/core/io/remote'
 
 import { readInsideRoot, resolveSafePath, writeInsideRoot } from '#mcp/tool/output'
 

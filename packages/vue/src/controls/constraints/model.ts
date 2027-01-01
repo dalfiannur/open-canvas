@@ -1,4 +1,4 @@
-import type { ConstraintType } from '@open-pencil/scene-graph'
+import type { ConstraintType } from '@opencanvas/scene-graph'
 
 import type { MIXED } from '#vue/controls/node-props/use'
 

@@ -8,13 +8,13 @@ description: Audit colors, typography, spacing, and repeated patterns in .fig fi
 The `analyze` commands audit a design from the terminal — find inconsistencies, extract the real palette, spot components waiting to be extracted. They run the same analysis tools as MCP and the app's AI, on one page: the page a file opens on, or the app's current page, unless `--page` or `--page-id` names another.
 
 ```sh
-openpencil analyze colors design.fig --page "Components"
+opencanvas analyze colors design.fig --page "Components"
 ```
 
 ## Colors
 
 ```sh
-openpencil analyze colors design.fig
+opencanvas analyze colors design.fig
 ```
 
 Finds every solid fill, stroke, and shadow color on the page, counts usage, and shows a visual histogram. A color bound to a variable is listed with the variable's name:
@@ -29,7 +29,7 @@ Finds every solid fill, stroke, and shadow color on the page, counts usage, and 
 ## Typography
 
 ```sh
-openpencil analyze typography design.fig
+opencanvas analyze typography design.fig
 ```
 
 Lists every font family, size, and weight combination with usage counts. Useful for spotting one-off text styles that should be consolidated.
@@ -37,7 +37,7 @@ Lists every font family, size, and weight combination with usage counts. Useful 
 ## Spacing
 
 ```sh
-openpencil analyze spacing design.fig
+opencanvas analyze spacing design.fig
 ```
 
 Audits gap, wrap gap, and padding values across auto-layout frames, and marks values off the `--grid` (default 8). Helps identify spacing scale inconsistencies — e.g. a stray `13px` gap among otherwise `8/16/24` values.
@@ -45,7 +45,7 @@ Audits gap, wrap gap, and padding values across auto-layout frames, and marks va
 ## Clusters
 
 ```sh
-openpencil analyze clusters design.fig
+opencanvas analyze clusters design.fig
 ```
 
 Finds repeated node patterns that could be extracted into components. Instances are left out, since they already are components:
@@ -60,7 +60,7 @@ Finds repeated node patterns that could be extracted into components. Instances 
 All analyze commands support `--json`, which prints the tool's result as MCP returns it:
 
 ```sh
-openpencil analyze colors design.fig --json
+opencanvas analyze colors design.fig --json
 ```
 
 Pipe into `jq`, feed into CI checks, or use in scripts that enforce design token budgets.

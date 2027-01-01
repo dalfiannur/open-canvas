@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, expect, test, vi } from 'bun:test'
 
-import { asDouble } from '@open-pencil/test-support/doubles'
-import type { EditorCommandId } from '@open-pencil/vue/editor/commands'
+import { asDouble } from '@opencanvas/test-support/doubles'
+import type { EditorCommandId } from '@opencanvas/vue/editor/commands'
 
 import type { EditorStore } from '@/app/editor/active-store'
 import { runFocusedCommand } from '@/app/shell/commands/focused'

@@ -65,22 +65,32 @@ export function resetStorageProviderRegistryForTests(replacement?: StorageProvid
   registry = replacement ?? storageProviderRegistry
 }
 
-/** An adapter for one location: its provider, profile, and container. */
+/**
+ * Whether this build has the location's provider. An older version's documents may live with one
+ * it lacks; this device's copies are then all there is of them, so nothing may drop them.
+ */
+export function storageProviderAvailable(location: StorageLocation): boolean {
+  return registry.has(location.providerId)
+}
+
+/** An adapter for one location: its provider and profile. */
 export function createStorageAdapter(location: StorageLocation): StorageAdapter {
   return registry.createAdapter(location.providerId, {
     preferences: readStoragePreferences(location.providerId),
     credentials: appCredentialServices.resolver,
-    profileId: storageProfileId(location),
-    containerId: location.containerId
+    profileId: storageProfileId(location)
   })
 }
 
 /**
  * An adapter for a location that is ready to use, for background work. Throws
- * `StorageUnavailableError` while the location still needs settings or credentials; providers
- * that sign in rather than store fields throw it from their own calls.
+ * `StorageUnavailableError` while the location still needs settings or credentials, or names a
+ * provider this build does not have.
  */
 export async function openStorageAdapter(location: StorageLocation): Promise<StorageAdapter> {
+  if (!storageProviderAvailable(location)) {
+    throw new StorageUnavailableError(`Unknown storage provider: ${location.providerId}`)
+  }
   const provider = registry.get(location.providerId)
   const required = provider.preferenceFields.filter((field) => field.required)
   const preferences = readStoragePreferences(location.providerId)

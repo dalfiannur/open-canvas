@@ -1,12 +1,12 @@
 {
-  "name": "@open-pencil/mcp-sidecar-tools",
+  "name": "@opencanvas/mcp-sidecar-tools",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "bun test tests"
   },
   "dependencies": {
-    "@open-pencil/package-artifacts-tools": "workspace:*",
+    "@opencanvas/package-artifacts-tools": "workspace:*",
     "valibot": "^1.5.0"
   }
 }

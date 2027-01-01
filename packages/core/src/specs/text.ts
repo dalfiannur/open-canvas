@@ -6,15 +6,15 @@ import type {
   SceneNode,
   TextListType,
   TextParagraphStyle
-} from '@open-pencil/scene-graph'
-import { SPEC_CODE_FONT_FAMILY } from '@open-pencil/scene-graph/generated'
+} from '@opencanvas/scene-graph'
+import { SPEC_CODE_FONT_FAMILY } from '@opencanvas/scene-graph/generated'
 import {
   paragraphCount,
   paragraphStyleAt,
   PLAIN_PARAGRAPH,
   withListType
-} from '@open-pencil/scene-graph/text'
-import { appendAll } from '@open-pencil/std/arrays'
+} from '@opencanvas/scene-graph/text'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import {
   BLOCK_TAGS,

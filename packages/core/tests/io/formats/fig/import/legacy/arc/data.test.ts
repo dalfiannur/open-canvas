@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { canvas, doc, node } from '#core-tests/io/formats/fig/import/legacy/helpers'
 
-import { materializeDocument } from '@open-pencil/fig'
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { materializeDocument } from '@opencanvas/fig'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 describe('fig-import: arc data', () => {
   test('partial ellipse', () => {

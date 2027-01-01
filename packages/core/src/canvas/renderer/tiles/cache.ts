@@ -1,5 +1,5 @@
-import type { Image as CKImage } from '@open-pencil/canvaskit'
-import { intersectVisualBounds } from '@open-pencil/scene-graph/geometry'
+import type { Image as CKImage } from '@opencanvas/canvaskit'
+import { intersectVisualBounds } from '@opencanvas/scene-graph/geometry'
 
 import { ResourceCache } from '#core/cache/resource'
 

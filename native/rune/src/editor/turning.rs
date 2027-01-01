@@ -3,7 +3,7 @@
 
 use std::sync::OnceLock;
 
-use open_pencil_native_model::{
+use opencanvas_native_model::{
     history::Property,
     turn::{Turn, angle, rotated_to, turned},
 };

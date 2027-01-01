@@ -1,11 +1,11 @@
 import { isEqual, noop } from 'es-toolkit'
 
-import type { ColorProfile, Effect, SceneNode, SceneGraph, Fill } from '@open-pencil/scene-graph'
-import { toExtendedSRGB } from '@open-pencil/scene-graph/color'
-import { unionVisualBounds, type VisualBounds } from '@open-pencil/scene-graph/geometry'
-import type { Mat3 } from '@open-pencil/scene-graph/matrix'
-import type { Color, Rect, Vector } from '@open-pencil/scene-graph/primitives'
-import { slotPropertyId } from '@open-pencil/scene-graph/slots'
+import type { ColorProfile, Effect, SceneNode, SceneGraph, Fill } from '@opencanvas/scene-graph'
+import { toExtendedSRGB } from '@opencanvas/scene-graph/color'
+import { unionVisualBounds, type VisualBounds } from '@opencanvas/scene-graph/geometry'
+import type { Mat3 } from '@opencanvas/scene-graph/matrix'
+import type { Color, Rect, Vector } from '@opencanvas/scene-graph/primitives'
+import { slotPropertyId } from '@opencanvas/scene-graph/slots'
 
 import { createImageFilterCache, createMaskFilterCache } from '#core/canvas/effects'
 import { createGlassMapCache } from '#core/canvas/glass/map'
@@ -68,8 +68,8 @@ import type {
   Surface,
   TextureSource,
   TypefaceFontProvider
-} from '@open-pencil/canvaskit'
-import type { PathTrim } from '@open-pencil/scene-graph/motion'
+} from '@opencanvas/canvaskit'
+import type { PathTrim } from '@opencanvas/scene-graph/motion'
 
 import { drawingScreen } from '#core/canvas/dither/render'
 import * as Effects from '#core/canvas/effects'

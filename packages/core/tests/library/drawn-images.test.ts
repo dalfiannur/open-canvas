@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createLibraryRevision, materializeLibraryAsset } from '@open-pencil/core/library'
-import { SceneGraph, type Fill } from '@open-pencil/scene-graph'
+import { createLibraryRevision, materializeLibraryAsset } from '@opencanvas/core/library'
+import { SceneGraph, type Fill } from '@opencanvas/scene-graph'
 
 const STROKE_IMAGE = 'stroke-image'
 const POSTER = 'video-poster'

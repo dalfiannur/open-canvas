@@ -11,14 +11,14 @@ import {
 } from 'reka-ui'
 import { computed, useTemplateRef, watch } from 'vue'
 
-import type { ViewportTransform } from '@open-pencil/core/geometry'
-import { useCanvasVirtualReference } from '@open-pencil/vue/canvas/overlays'
+import type { ViewportTransform } from '@opencanvas/core/geometry'
+import { useCanvasVirtualReference } from '@opencanvas/vue/canvas/overlays'
 import {
   SPEC_INSERT_SECTIONS,
   specInsertOptions,
   type SpecInsertOption
-} from '@open-pencil/vue/canvas/text-edit'
-import { useMessages } from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/canvas/text-edit'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import { useEditorStore } from '@/app/editor/active-store'
 import { useMenuUI } from '@/components/ui/menu/menu'

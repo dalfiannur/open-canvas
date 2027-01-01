@@ -1,6 +1,6 @@
 import { shallowReadonly, shallowRef, watch } from 'vue'
 
-import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
+import { useDocumentWorkspace } from '@opencanvas/vue/document/workspace'
 
 import type { RecoverySnapshotMeta } from '@/app/document/recovery'
 import { recoveryEnabled } from '@/app/document/recovery/preferences'

@@ -23,15 +23,14 @@ import {
 
 export { isTabIdFromAnotherPageLoad } from '@/app/tabs/id'
 export { openFileInNewTab } from '@/app/tabs/open/file'
-export { readFigBytes } from '@/app/tabs/open/fig'
 export {
   discardRecoverySnapshot,
   listRecoverySnapshots,
   RecoveryCopyUnavailableError,
   restoreRecoverySnapshot
 } from '@/app/tabs/open/recovery'
-export { onTabDocumentReplaced, onTabDocumentShown } from '@/app/tabs/open/show'
-export { openStorageDocumentInNewTab, reloadStorageDocumentInTab } from '@/app/tabs/open/storage'
+export { onTabDocumentShown } from '@/app/tabs/open/show'
+export { openStorageDocumentInNewTab } from '@/app/tabs/open/storage'
 export {
   activeTab,
   allTabs,

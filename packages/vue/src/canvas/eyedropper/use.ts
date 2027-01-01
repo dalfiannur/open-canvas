@@ -10,9 +10,9 @@ import {
   type ShallowRef
 } from 'vue'
 
-import { scenePixelColor } from '@open-pencil/core'
-import type { Editor, ScenePixels } from '@open-pencil/core'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import { scenePixelColor } from '@opencanvas/core'
+import type { Editor, ScenePixels } from '@opencanvas/core'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 import { sampleEyedropperPixels } from './sample'
 

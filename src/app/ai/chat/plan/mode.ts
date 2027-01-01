@@ -1,7 +1,7 @@
 import { getToolName, isToolUIPart, type UIMessage } from 'ai'
 import * as v from 'valibot'
 
-import { toolChangesDocument, type ToolDef } from '@open-pencil/core/tools'
+import { toolChangesDocument, type ToolDef } from '@opencanvas/core/tools'
 
 import { messageMetadata } from '@/app/ai/chat/metadata'
 

@@ -8,8 +8,8 @@ import IconLucidePanelLeft from '~icons/lucide/panel-left'
 import IconLucidePanelRight from '~icons/lucide/panel-right'
 import IconLucidePanelTop from '~icons/lucide/panel-top'
 
-import { resolveEditorProfile } from '@open-pencil/core'
-import type { PlacedStatusLabel } from '@open-pencil/core/canvas'
+import { resolveEditorProfile } from '@opencanvas/core'
+import type { PlacedStatusLabel } from '@opencanvas/core/canvas'
 import {
   AUTO_LAYOUT_PADDING_EDITOR_OFFSET_X,
   AUTO_LAYOUT_PADDING_EDITOR_OFFSET_Y,
@@ -17,19 +17,19 @@ import {
   COMPONENT_LABEL_ICON_SIZE,
   SECTION_TITLE_GAP,
   SECTION_TITLE_HEIGHT
-} from '@open-pencil/core/constants'
-import { screenToWorld, worldToScreen, type ViewportTransform } from '@open-pencil/core/geometry'
-import { PlayIslands, useCanvasInput } from '@open-pencil/vue/canvas'
-import { useCanvasDrop } from '@open-pencil/vue/canvas/drop'
-import { useEyedropperLoupe } from '@open-pencil/vue/canvas/eyedropper'
-import { useCanvasIssueMarkers } from '@open-pencil/vue/canvas/issues'
-import { useCanvasVirtualReference } from '@open-pencil/vue/canvas/overlays'
-import { useCanvasStatusLabels } from '@open-pencil/vue/canvas/statuses'
-import { useCanvas } from '@open-pencil/vue/canvas/surface'
-import { useTextEdit } from '@open-pencil/vue/canvas/text-edit'
-import { toolCursor } from '@open-pencil/vue/editor/tool-cursor'
-import { useViewportKind } from '@open-pencil/vue/editor/viewport-kind'
-import { autoLayoutValueAnchor, type AutoLayoutValueField } from '@open-pencil/vue/shared/input'
+} from '@opencanvas/core/constants'
+import { screenToWorld, worldToScreen, type ViewportTransform } from '@opencanvas/core/geometry'
+import { PlayIslands, useCanvasInput } from '@opencanvas/vue/canvas'
+import { useCanvasDrop } from '@opencanvas/vue/canvas/drop'
+import { useEyedropperLoupe } from '@opencanvas/vue/canvas/eyedropper'
+import { useCanvasIssueMarkers } from '@opencanvas/vue/canvas/issues'
+import { useCanvasVirtualReference } from '@opencanvas/vue/canvas/overlays'
+import { useCanvasStatusLabels } from '@opencanvas/vue/canvas/statuses'
+import { useCanvas } from '@opencanvas/vue/canvas/surface'
+import { useTextEdit } from '@opencanvas/vue/canvas/text-edit'
+import { toolCursor } from '@opencanvas/vue/editor/tool-cursor'
+import { useViewportKind } from '@opencanvas/vue/editor/viewport-kind'
+import { autoLayoutValueAnchor, type AutoLayoutValueField } from '@opencanvas/vue/shared/input'
 
 import { useAIChat } from '@/app/ai/chat/use'
 import { useEditorStore } from '@/app/editor/active-store'

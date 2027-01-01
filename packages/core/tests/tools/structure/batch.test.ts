@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 import { setup, tool } from '#core-tests/helpers/atomic-tool'
 
-import { executeAtomicTool } from '@open-pencil/core'
+import { executeAtomicTool } from '@opencanvas/core'
 
 const batchUpdate = tool('batch_update')
 

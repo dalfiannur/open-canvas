@@ -8,9 +8,7 @@ export function storageProfileId(location: StorageLocation): string {
 
 export function sameStorageLocation(first: StorageLocation, second: StorageLocation): boolean {
   return (
-    first.providerId === second.providerId &&
-    storageProfileId(first) === storageProfileId(second) &&
-    first.containerId === second.containerId
+    first.providerId === second.providerId && storageProfileId(first) === storageProfileId(second)
   )
 }
 
@@ -25,6 +23,5 @@ export function sameStorageDocument(
 export function storageLocationOf(source: StorageLocation): StorageLocation {
   const location: StorageLocation = { providerId: source.providerId }
   if (source.profileId !== undefined) location.profileId = source.profileId
-  if (source.containerId !== undefined) location.containerId = source.containerId
   return location
 }

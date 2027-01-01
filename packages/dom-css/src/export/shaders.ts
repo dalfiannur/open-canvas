@@ -1,12 +1,12 @@
 import { pick } from 'es-toolkit'
 
-import type { Effect, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { imageDataURL } from '@open-pencil/scene-graph/images'
+import type { Effect, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { imageDataURL } from '@opencanvas/scene-graph/images'
 import {
   AROUND_SHADER_FRAME,
   shaderEffectFrame,
   shaderOfPaint
-} from '@open-pencil/scene-graph/shaders'
+} from '@opencanvas/scene-graph/shaders'
 
 import type { DesignElement, DesignNode, DesignStyleDeclaration } from '../types'
 import { becomeContainingBlock, boxPlacement } from './position'

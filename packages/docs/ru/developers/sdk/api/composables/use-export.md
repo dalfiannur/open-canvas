@@ -17,7 +17,7 @@ description: Управление настройками экспорта — м
 ## Использование
 
 ```ts
-import { useExport } from '@open-pencil/vue/document/export'
+import { useExport } from '@opencanvas/vue/document/export'
 
 const exportState = useExport()
 ```

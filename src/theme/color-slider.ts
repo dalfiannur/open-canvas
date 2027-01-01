@@ -1,4 +1,4 @@
-import { focusStyles } from '@open-pencil/theme'
+import { focusStyles } from '@opencanvas/theme'
 
 import { CHECKERBOARD_BACKGROUND } from '@/theme/paint/checkerboard'
 

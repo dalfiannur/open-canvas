@@ -4,7 +4,7 @@
 
 use std::collections::HashMap;
 
-use open_pencil_fig::{
+use opencanvas_fig::{
     Document as FigDocument,
     index::{RecordFlags, RecordId},
     model::{NodeChange, StyleId, StyleType},
@@ -200,7 +200,7 @@ impl Style {
         };
         let held = &fig.index.records[record];
         let paints = if kind == StyleKind::Paint {
-            let mut load = |image: &open_pencil_fig::model::Image| images.load(fig, image);
+            let mut load = |image: &opencanvas_fig::model::Image| images.load(fig, image);
             every_paint(fields.fill_paints(), &mut load)
                 .map(|((fill, blend), shown)| Entry { fill, blend, shown })
                 .collect()
@@ -247,7 +247,7 @@ fn style_records(fig: &FigDocument) -> impl Iterator<Item = RecordId> + '_ {
 pub(crate) fn read_styles(
     fig: &FigDocument,
     images: &mut Images,
-) -> open_pencil_fig::Result<Vec<Style>> {
+) -> opencanvas_fig::Result<Vec<Style>> {
     let mut styles = Vec::new();
     for at in style_records(fig) {
         let fields = fig.record(at)?;
@@ -262,7 +262,7 @@ pub(crate) fn read_styles(
 pub(crate) struct Keys(HashMap<String, u64>);
 
 impl Keys {
-    pub(crate) fn read(fig: &FigDocument) -> open_pencil_fig::Result<Self> {
+    pub(crate) fn read(fig: &FigDocument) -> opencanvas_fig::Result<Self> {
         let mut keys = HashMap::new();
         for at in style_records(fig) {
             if let Some(key) = fig.record(at)?.key() {

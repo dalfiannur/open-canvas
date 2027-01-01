@@ -79,7 +79,7 @@ Le texte copié depuis une page web est collé comme un seul calque de texte. Lo
 
 2. Cliquez sur le canevas en dehors de tout texte en cours de modification, puis appuyez sur <Keys mac="⌘ V" other="Ctrl V" />.
 
-OpenPencil transforme les cases et les flèches en calques modifiables, et non en image plate. Cela fonctionne avec les organigrammes Mermaid, pas avec les autres types de diagrammes Mermaid comme les diagrammes de séquence.
+Open Canvas transforme les cases et les flèches en calques modifiables, et non en image plate. Cela fonctionne avec les organigrammes Mermaid, pas avec les autres types de diagrammes Mermaid comme les diagrammes de séquence.
 
 ## Copier l’apparence d’un calque
 

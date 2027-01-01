@@ -2,7 +2,7 @@ import { describe, expect, it, jest } from 'bun:test'
 
 import { noop } from '@vueuse/core'
 
-import type { TreeNode } from '@open-pencil/design-jsx'
+import type { TreeNode } from '@opencanvas/design-jsx'
 
 import { createPreviewController, type PreviewArtifact } from '@/app/ai/preview/controller'
 import {

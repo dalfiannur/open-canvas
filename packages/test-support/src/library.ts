@@ -1,7 +1,7 @@
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { createDefaultNode } from '@open-pencil/scene-graph/node-defaults'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { internalCanvas, newSharedStyleId } from '@open-pencil/scene-graph/shared-styles'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { createDefaultNode } from '@opencanvas/scene-graph/node-defaults'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { internalCanvas, newSharedStyleId } from '@opencanvas/scene-graph/shared-styles'
 
 /** A solid fill of `color`, as a style or a layer carries one. */
 export function solidFill(color: Color) {

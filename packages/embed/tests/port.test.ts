@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import { connectWith, FRAME, PAGE, windows } from '#embed-tests/connect'
 import { readEmbedderOrigin, serveEmbedder } from '#embed/frame'
-import { connectOpenPencil } from '#embed/page'
+import { connectOpenCanvas } from '#embed/page'
 
-import { createDeferred } from '@open-pencil/std/async'
-import { FakeWindow, pair, settle } from '@open-pencil/test-support/embed/windows'
+import { createDeferred } from '@opencanvas/std/async'
+import { FakeWindow, pair, settle } from '@opencanvas/test-support/embed/windows'
 
 describe('readEmbedderOrigin', () => {
   test('reads an origin, with or without the trailing slash', () => {
@@ -76,17 +76,17 @@ describe('a frame and its page', () => {
     frameWindow.posted.length = 0
     pageWindow.addEventListener('message', (event) => replies.push(event.data))
     toFrame.postMessage(
-      { openpencil: 1, id: 'x', method: 'open', params: { file: 'bytes' } },
+      { opencanvas: 1, id: 'x', method: 'open', params: { file: 'bytes' } },
       FRAME
     )
     await settle()
-    expect(replies).toContainEqual({ openpencil: 1, reply: 'x', error: 'open got bad arguments' })
+    expect(replies).toContainEqual({ opencanvas: 1, reply: 'x', error: 'open got bad arguments' })
   })
 
   test('hears only its peer, from its origin, and posts only to that origin', async () => {
     const { frame, pageWindow, frameWindow, toPage } = await connectWith({ save: false })
     const open = {
-      openpencil: 1,
+      opencanvas: 1,
       id: 'x',
       method: 'open',
       params: { file: new File(['x'], 'design.fig') }
@@ -137,7 +137,7 @@ describe('a frame and its page', () => {
       }
     })
     const connect = () =>
-      connectOpenPencil(
+      connectOpenCanvas(
         { contentWindow: toFrame, src: `${FRAME}/?embedder=${PAGE}` },
         { listener: pageWindow }
       )
@@ -181,10 +181,10 @@ describe('a frame and its page', () => {
     const early = windows()
     serveEmbedder({ origin: PAGE, listener: early.frameWindow, page: early.toPage, handlers: {} })
     await settle()
-    await connectOpenPencil(early.element, { listener: early.pageWindow })
+    await connectOpenCanvas(early.element, { listener: early.pageWindow })
 
     const late = windows()
-    const connecting = connectOpenPencil(late.element, { listener: late.pageWindow })
+    const connecting = connectOpenCanvas(late.element, { listener: late.pageWindow })
     await settle()
     serveEmbedder({ origin: PAGE, listener: late.frameWindow, page: late.toPage, handlers: {} })
     await connecting
@@ -193,7 +193,7 @@ describe('a frame and its page', () => {
   test('stops waiting for a frame that never answers once its signal aborts', async () => {
     const { pageWindow, element } = windows()
     const controller = new AbortController()
-    const connecting = connectOpenPencil(element, {
+    const connecting = connectOpenCanvas(element, {
       listener: pageWindow,
       signal: controller.signal
     })

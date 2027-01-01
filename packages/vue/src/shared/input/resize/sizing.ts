@@ -1,13 +1,13 @@
 import { pick } from 'es-toolkit'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   axisSizing,
   axisSizingUpdates,
   relativeSizeField,
   type LayoutSizingAxis
-} from '@open-pencil/scene-graph/layout'
-import type { Rect } from '@open-pencil/scene-graph/primitives'
+} from '@opencanvas/scene-graph/layout'
+import type { Rect } from '@opencanvas/scene-graph/primitives'
 
 const SIZING_FIELDS = [
   'primaryAxisSizing',

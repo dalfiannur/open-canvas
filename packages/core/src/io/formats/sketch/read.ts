@@ -1,5 +1,5 @@
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import type { FontFaceStyle } from '@open-pencil/scene-graph/font-style'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import type { FontFaceStyle } from '@opencanvas/scene-graph/font-style'
 import {
   buildSketchGraph,
   readSketchArchive,
@@ -7,7 +7,7 @@ import {
   sketchFontNames,
   type SketchArchive,
   type SketchContents
-} from '@open-pencil/sketch'
+} from '@opencanvas/sketch'
 
 import type { ReadDocumentInput } from '#core/io/types'
 import { layOutPreparedText } from '#core/layout'

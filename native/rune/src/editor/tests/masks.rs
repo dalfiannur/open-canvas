@@ -1,6 +1,6 @@
 //! Using layers as masks from the keys and the panel, and taking the masks off.
 
-use open_pencil_native_model::compose::Mask;
+use opencanvas_native_model::compose::Mask;
 
 use super::{booleans::squares, *};
 

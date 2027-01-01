@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test'
 
 import type { LanguageModel } from 'ai'
 
-import { ACP_AGENTS } from '@open-pencil/core/constants'
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { ACP_AGENTS } from '@opencanvas/core/constants'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import type { AgentQuestion } from '@/app/ai/agents/acp/oneoff'
 import type { AIModelRuntime } from '@/app/ai/models/runtime'

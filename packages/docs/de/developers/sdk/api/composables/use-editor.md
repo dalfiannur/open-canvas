@@ -1,6 +1,6 @@
 ---
 title: useEditor
-description: Auf die mit provideEditor bereitgestellte OpenPencil-Editorinstanz zugreifen.
+description: Auf die mit provideEditor bereitgestellte Open Canvas-Editorinstanz zugreifen.
 ---
 
 # useEditor

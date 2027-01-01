@@ -14,16 +14,16 @@ import {
 
 import { uniq } from 'es-toolkit'
 
-import { vectorElement } from '@open-pencil/core/io'
+import { vectorElement } from '@opencanvas/core/io'
 import {
   exportStorybook,
   STORYBOOK_FRAMEWORKS,
   type StorybookFile,
   type StoryFormat,
   type StorybookFramework
-} from '@open-pencil/dom-css'
-import { appendAll } from '@open-pencil/std/arrays'
-import { errorMessage } from '@open-pencil/std/errors'
+} from '@opencanvas/dom-css'
+import { appendAll } from '@opencanvas/std/arrays'
+import { errorMessage } from '@opencanvas/std/errors'
 
 import { requireFile } from '#cli/app/client'
 import { requestedPage } from '#cli/app/target'
@@ -227,7 +227,7 @@ async function writeStories(
   await mkdir(outputDir, { recursive: true })
   // Staged next to the output so a failed write leaves the previous export in place,
   // and in a dot folder, which Storybook's story globs skip.
-  const staging = await mkdtemp(join(outputDir, '.openpencil-export-'))
+  const staging = await mkdtemp(join(outputDir, '.opencanvas-export-'))
   try {
     for (const story of files) {
       await mkdir(dirname(join(staging, story.path)), { recursive: true })

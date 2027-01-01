@@ -8,12 +8,12 @@ import {
   variantRecords
 } from '#core-tests/helpers/fig/component-sets'
 
-import { buildFigmaClipboardHTML } from '@open-pencil/core/clipboard'
-import { FigmaAPI, type FigmaInstanceNode } from '@open-pencil/core/figma-api'
-import { parseFigmaClipboard } from '@open-pencil/fig/clipboard'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { buildConnectorSublayers } from '@open-pencil/scene-graph/connectors'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { buildFigmaClipboardHTML } from '@opencanvas/core/clipboard'
+import { FigmaAPI, type FigmaInstanceNode } from '@opencanvas/core/figma-api'
+import { parseFigmaClipboard } from '@opencanvas/fig/clipboard'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import { buildConnectorSublayers } from '@opencanvas/scene-graph/connectors'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { createEditor } from '#core/editor'
 

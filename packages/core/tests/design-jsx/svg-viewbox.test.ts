@@ -1,17 +1,17 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
 
-import { SkiaRenderer } from '@open-pencil/core/canvas'
-import { getCanvasKit } from '@open-pencil/core/canvaskit'
-import { renderJSX } from '@open-pencil/core/design-jsx'
+import { SkiaRenderer } from '@opencanvas/core/canvas'
+import { getCanvasKit } from '@opencanvas/core/canvaskit'
+import { renderJSX } from '@opencanvas/core/design-jsx'
 import {
   comparePNGs,
   createCanvasKitRasterCodec,
   renderNodesToImage
-} from '@open-pencil/core/io/formats/raster'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/core/io/formats/raster'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 /** The icon box of nonzero-origin SVG artwork, committed so CI compares pixels and does not rewrite it. */
 const VIEWBOX_SNAPSHOT = join(import.meta.dir, 'snapshots', 'svg-nonzero-viewbox-origin.png')

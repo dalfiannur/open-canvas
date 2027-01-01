@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from 'bun:test'
 
 import { nextTick, ref } from 'vue'
 
-import { ACP_AGENTS, type ACPAgentDef } from '@open-pencil/core/constants'
+import { ACP_AGENTS, type ACPAgentDef } from '@opencanvas/core/constants'
 
 import { createAgentAccounts, type AgentAccount } from '@/app/ai/agents/setup/accounts'
 import { createAgentDiscovery, type DetectedAgent } from '@/app/ai/agents/setup/discovery'
@@ -33,7 +33,7 @@ describe('useAgentSetup', () => {
     })
     const discovery = createAgentDiscovery({
       enabled: true,
-      lookup: async () => lookup('npm', ...(installed ? ['openpencil-harness'] : [])),
+      lookup: async () => lookup('npm', ...(installed ? ['opencanvas-harness'] : [])),
       install: async () => undefined,
       installHarness
     })
@@ -183,7 +183,7 @@ function piState(overrides: Partial<PiSetupState> = {}): PiSetupState {
     scanning: false,
     companion: true,
     companionOutdated: false,
-    companionCommand: 'npm i -g @open-pencil/harness@1.0.0',
+    companionCommand: 'npm i -g @opencanvas/harness@1.0.0',
     npm: true,
     installingCompanion: false,
     defaultModel: null,
@@ -412,15 +412,12 @@ describe('piSetupView', () => {
     expect(piSetupView(piState({ ...missing, checked: false })).problem).toBeNull()
     const view = piSetupView(piState(missing))
     expect(view.problem).toBe('needs-npm')
-    expect(view.manualCommands).toEqual(['npm i -g @open-pencil/harness@1.0.0'])
+    expect(view.manualCommands).toEqual(['npm i -g @opencanvas/harness@1.0.0'])
   })
 
   test('adds the MCP server command only where the app cannot start programs', () => {
     const view = piSetupView(piState({ supported: false, companion: false, npm: false }))
-    expect(view.manualCommands).toEqual([
-      'npm i -g @open-pencil/harness@1.0.0',
-      MCP_INSTALL_COMMAND
-    ])
+    expect(view.manualCommands).toEqual(['npm i -g @opencanvas/harness@1.0.0', MCP_INSTALL_COMMAND])
   })
 
   test('reports a failed companion installation, which the agent panel ignores', () => {
@@ -432,7 +429,7 @@ describe('piSetupView', () => {
 
 describe('usePiSetup', () => {
   test('checks Pi each time the editor switches to it', async () => {
-    const scan = mock(async () => lookup('npm', 'openpencil-harness'))
+    const scan = mock(async () => lookup('npm', 'opencanvas-harness'))
     const discovery = createAgentDiscovery({
       enabled: true,
       lookup: scan,

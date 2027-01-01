@@ -3,8 +3,8 @@ import { describe, expect, test } from 'bun:test'
 import type { LanguageModel } from 'ai'
 import * as v from 'valibot'
 
-import { AI_PROVIDERS, providerKind } from '@open-pencil/core/constants'
-import type { AIProviderID } from '@open-pencil/core/constants'
+import { AI_PROVIDERS, providerKind } from '@opencanvas/core/constants'
+import type { AIProviderID } from '@opencanvas/core/constants'
 
 import { resolveLanguageModelID } from '@/app/ai/models/language-model'
 import { resolveProviderModel } from '@/app/ai/models/reasoning/floors'
@@ -363,7 +363,7 @@ describe('model provider registry', () => {
   })
 
   test('sends WebP tool images only where the provider itself documents WebP input', () => {
-    // An endpoint behind a compatible API, a router, or Cloud may not decode WebP.
+    // An endpoint behind a compatible API or a router may not decode WebP.
     const documented = new Set<AIProviderID>(['anthropic', 'openai', 'google', 'deepseek'])
     for (const { id } of AI_PROVIDERS) {
       expect({ id, webp: providerTakesWebPImages(id) }).toEqual({ id, webp: documented.has(id) })

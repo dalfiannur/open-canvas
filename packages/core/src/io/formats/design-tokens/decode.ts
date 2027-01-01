@@ -10,14 +10,14 @@ import {
   type TokenUnit,
   type VariableScope,
   type VariableType
-} from '@open-pencil/scene-graph'
-import { convertColor, tryParseColor } from '@open-pencil/scene-graph/color'
-import { parseCSSNumber } from '@open-pencil/scene-graph/css'
-import type { Color } from '@open-pencil/scene-graph/primitives'
-import { easingForBezier, ROOT_FONT_SIZE_PX } from '@open-pencil/scene-graph/variables'
+} from '@opencanvas/scene-graph'
+import { convertColor, tryParseColor } from '@opencanvas/scene-graph/color'
+import { parseCSSNumber } from '@opencanvas/scene-graph/css'
+import type { Color } from '@opencanvas/scene-graph/primitives'
+import { easingForBezier, ROOT_FONT_SIZE_PX } from '@opencanvas/scene-graph/variables'
 
 import type { ReadToken } from './read'
-import { OPENPENCIL_EXTENSION } from './types'
+import { OPENCANVAS_EXTENSION } from './types'
 
 /** A `{group.token}` reference, as its path segments. */
 export function referencePath(value: unknown): string[] | null {
@@ -312,7 +312,7 @@ export function decodeVariableToken(
 ): DecodedVariable | DecodeFailure {
   const tokenType = variableTypeOf(token)
   if (tokenType === 'unsupported-type' || tokenType === 'invalid-value') return tokenType
-  const own = v.safeParse(ownFieldsSchema, token.extensions[OPENPENCIL_EXTENSION])
+  const own = v.safeParse(ownFieldsSchema, token.extensions[OPENCANVAS_EXTENSION])
   const fields = own.success ? own.output : {}
   // A duration is a timing, unless Open Canvas wrote it for a number kept in ms or s.
   const type = token.type === 'duration' && !fields.unit ? 'TIMING' : tokenType

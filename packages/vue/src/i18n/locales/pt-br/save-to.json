@@ -1,0 +1,13 @@
+{
+  "heading": "Salvar no armazenamento",
+  "description": "Mantenha este design no seu bucket de armazenamento, sincronizado entre seus dispositivos.",
+  "where": "Local",
+  "action": "Salvar",
+  "name": "Nome",
+  "offlineHeading": "Você está off-line",
+  "offlineDescription": "Conecte-se à internet para salvar no seu bucket. Nada foi alterado neste dispositivo.",
+  "failedHeading": "Não foi possível salvar",
+  "failedDescription": "Seu armazenamento não aceitou o arquivo. Tente novamente em instantes.",
+  "uploading": "Enviando… {sent} de {total}",
+  "note": "A cópia salva abre nesta aba e é salva enquanto você trabalha. O arquivo neste dispositivo permanece como está."
+}

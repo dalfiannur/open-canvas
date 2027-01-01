@@ -3,7 +3,7 @@ import { isEqual } from 'es-toolkit'
 import { computed, reactive, ref, toRaw, watch } from 'vue'
 import type { Ref } from 'vue'
 
-import type { AIProviderID } from '@open-pencil/core/constants'
+import type { AIProviderID } from '@opencanvas/core/constants'
 
 import { apiKeyStatus, refreshAIProviderStatus } from '@/app/ai/chat/storage'
 import {
@@ -56,10 +56,6 @@ export function useModelProfileEditor({ profileId, keyInput, labels: ai }: Profi
     providerDef,
     isACP,
     isHarness,
-    isCloud,
-    cloudWorkspaces,
-    cloudState,
-    retryCloud,
     supportsThinking,
     providerDisplayName,
     modelOptions,
@@ -177,7 +173,6 @@ export function useModelProfileEditor({ profileId, keyInput, labels: ai }: Profi
       draft.customModelID,
       draft.customAPIType,
       draft.modelID,
-      draft.cloudWorkspaceId,
       draft.huggingFaceEndpoint
     ],
     resetConnectionTest
@@ -200,10 +195,6 @@ export function useModelProfileEditor({ profileId, keyInput, labels: ai }: Profi
     providerDef,
     isACP,
     isHarness,
-    isCloud,
-    cloudWorkspaces,
-    cloudState,
-    retryCloud,
     agentModelState: selection.agentModelState,
     retryAgentModels: selection.retryAgentModels,
     supportsThinking,

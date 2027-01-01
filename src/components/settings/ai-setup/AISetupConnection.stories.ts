@@ -1,6 +1,6 @@
 import { expect, userEvent, within } from 'storybook/test'
 
-import { ACP_AGENTS, type ACPAgentID } from '@open-pencil/core/constants'
+import { ACP_AGENTS, type ACPAgentID } from '@opencanvas/core/constants'
 
 import type { AgentAccount } from '@/app/ai/agents/setup/accounts'
 import type { DetectedAgent } from '@/app/ai/agents/setup/discovery'
@@ -66,7 +66,7 @@ function piSetup(overrides: Partial<PiSetupState>): PiSetupState {
     scanning: false,
     companion: false,
     companionOutdated: false,
-    companionCommand: 'npm i -g @open-pencil/harness@0.15.1',
+    companionCommand: 'npm i -g @opencanvas/harness@0.15.1',
     npm: true,
     installingCompanion: false,
     defaultModel: null,
@@ -182,7 +182,7 @@ export const CodingAgentNeedsAdapter = meta.story({
     await expect(canvas.queryByText(/MCP server/)).toBeNull()
     await expect(canvas.getByRole('link', { name: 'Learn more' })).toHaveAttribute(
       'href',
-      'https://openpencil.dev/programmable/coding-agents#codex'
+      'https://github.com/dalfiannur/open-canvas/blob/master/packages/docs/user-guide/coding-agents.md#codex'
     )
   }
 })
@@ -196,7 +196,7 @@ export const CodingAgentNeedsNpm = meta.story({
     const canvas = within(canvasElement)
     await expect(canvas.getByText('npm i -g @agentclientprotocol/claude-agent-acp')).toBeVisible()
     await expect(canvas.queryByRole('button', { name: 'Install adapter' })).toBeNull()
-    await expect(canvas.queryByText(/@open-pencil\/mcp/)).toBeNull()
+    await expect(canvas.queryByText(/@opencanvas\/mcp/)).toBeNull()
   }
 })
 export const CodingAgentSignedIn = meta.story({
@@ -329,6 +329,6 @@ export const PiNeedsNpm = meta.story({
   args: { providerID: 'harness:pi', recommended: false, piSetup: piSetup({ npm: false }) },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByText(/npm i -g @open-pencil\/harness@/)).toBeVisible()
+    await expect(canvas.getByText(/npm i -g @opencanvas\/harness@/)).toBeVisible()
   }
 })

@@ -5,8 +5,8 @@ import { mkdir, readFile } from 'node:fs/promises'
 import type { BrowserContext, Request, Route } from '@playwright/test'
 import * as v from 'valibot'
 
-import { writeFileAtomic } from '@open-pencil/core/node/fs'
-import { repoPath } from '@open-pencil/test-support/paths'
+import { writeFileAtomic } from '@opencanvas/core/node/fs'
+import { repoPath } from '@opencanvas/test-support/paths'
 
 /** Hosts a browser test reaches: the test servers. */
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
@@ -16,7 +16,7 @@ const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
  * Outside the repository's sources; CI keeps the folder between runs. Delete it to download again.
  * The name's version changes with what an entry keeps, so older entries download again.
  */
-const CACHE = repoPath('node_modules/.cache/open-pencil-network-v2')
+const CACHE = repoPath('node_modules/.cache/opencanvas-network-v2')
 
 const cachedSchema = v.object({
   url: v.string(),
@@ -30,10 +30,7 @@ const ENDED = /Test ended|disposed|has been closed|Target closed/
 /** Requests the browser tests could neither answer from the cache nor download, in order. */
 export const blockedRequests: string[] = []
 
-/**
- * The headers a cached answer keeps: what a browser needs to read it across origins, and what
- * the Cloud API's contract requires of an answer, such as its gallery's caching.
- */
+/** The headers a cached answer keeps: what a browser needs to read it across origins. */
 const KEPT_HEADERS = ['content-type', 'access-control-allow-origin', 'cache-control']
 
 /** A request's cache entry: its method, address, and body, as calls to one address differ by body. */

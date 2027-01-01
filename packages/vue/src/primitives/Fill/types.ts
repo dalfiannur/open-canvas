@@ -1,7 +1,7 @@
 import type { PrimitiveProps } from 'reka-ui'
 
-import type { Fill } from '@open-pencil/scene-graph'
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Fill } from '@opencanvas/scene-graph'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 export type FillCategory = 'SOLID' | 'GRADIENT' | 'IMAGE'
 

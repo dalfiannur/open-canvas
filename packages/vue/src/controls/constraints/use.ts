@@ -1,12 +1,12 @@
 import { uniqBy } from 'es-toolkit/array'
 import { computed, shallowRef } from 'vue'
 
-import type { ConstraintType } from '@open-pencil/scene-graph'
+import type { ConstraintType } from '@opencanvas/scene-graph'
 import {
   constraintLayers,
   isConstraintEligible,
   sharedConstraint
-} from '@open-pencil/scene-graph/constraints'
+} from '@opencanvas/scene-graph/constraints'
 
 import {
   toggleConstraintPin,

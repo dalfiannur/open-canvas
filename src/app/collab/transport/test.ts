@@ -1,4 +1,4 @@
-import { type CollabRoomTransport, createActionRegistry } from '@open-pencil/collab'
+import { type CollabRoomTransport, createActionRegistry } from '@opencanvas/collab'
 
 import { appRuntimeConfig } from '@/app/runtime/config'
 import { COLLAB_APP_ID, IS_BROWSER } from '@/constants'

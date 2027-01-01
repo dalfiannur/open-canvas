@@ -2,7 +2,7 @@ import {
   embedClipboardImages,
   encodeFigmaClipboard,
   type FigmaClipboardAssetType
-} from '@open-pencil/fig/clipboard'
+} from '@opencanvas/fig/clipboard'
 import {
   FigBlobTable,
   figmaLineHeight,
@@ -13,19 +13,19 @@ import {
   sceneNodeToKiwi,
   makeDocumentNodeChange,
   makeCanvasNodeChange
-} from '@open-pencil/fig/node-change'
-import type { GUID } from '@open-pencil/kiwi/fig'
-import { initCodec, type NodeChange as KiwiNodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
+} from '@opencanvas/fig/node-change'
+import type { GUID } from '@opencanvas/kiwi/fig'
+import { initCodec, type NodeChange as KiwiNodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
 import {
   collectionAssetKey,
   derivedAssetVersion,
   variableAssetKey
-} from '@open-pencil/scene-graph/asset-keys'
-import { fractionalPosition } from '@open-pencil/scene-graph/order-keys'
-import { ownsSlotContent } from '@open-pencil/scene-graph/slots'
-import { appendAll } from '@open-pencil/std/arrays'
-import { randomInt } from '@open-pencil/std/random'
+} from '@opencanvas/scene-graph/asset-keys'
+import { fractionalPosition } from '@opencanvas/scene-graph/order-keys'
+import { ownsSlotContent } from '@opencanvas/scene-graph/slots'
+import { appendAll } from '@opencanvas/std/arrays'
+import { randomInt } from '@opencanvas/std/random'
 
 import {
   assignComponentPropertyGuids,

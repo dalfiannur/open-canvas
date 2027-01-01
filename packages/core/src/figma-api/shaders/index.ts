@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import type { Effect, Fill, SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isFigmaShaderPaint } from '@open-pencil/scene-graph/paints'
-import { isFigmaShaderEffect } from '@open-pencil/scene-graph/shaders'
+import type { Effect, Fill, SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { isFigmaShaderPaint } from '@opencanvas/scene-graph/paints'
+import { isFigmaShaderEffect } from '@opencanvas/scene-graph/shaders'
 
 import { invalid } from '#core/figma-api/validation'
 

@@ -2,13 +2,13 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 
 import { archiveOfRecords } from '#core-tests/helpers/fig/archive'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { parseFigBuffer } from '@open-pencil/fig'
-import { initCodec, type NodeChange, type Paint } from '@open-pencil/kiwi/fig/codec'
-import type { SceneGraph } from '@open-pencil/scene-graph'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
-import { collectAllNodes } from '@open-pencil/test-support/fig/traversal'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { parseFigBuffer } from '@opencanvas/fig'
+import { initCodec, type NodeChange, type Paint } from '@opencanvas/kiwi/fig/codec'
+import type { SceneGraph } from '@opencanvas/scene-graph'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
+import { collectAllNodes } from '@opencanvas/test-support/fig/traversal'
 
 import { FigmaAPI } from '#core/figma-api'
 

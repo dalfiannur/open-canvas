@@ -8,8 +8,6 @@ description: Modifiez un fichier ensemble en temps réel, discutez en appel voca
 
 Partagez un fichier, et toutes les personnes qui ont le lien le modifient avec vous en même temps. Vous voyez les curseurs et les sélections de chacun, ainsi que les agents IA que chacun utilise. Les personnes se connectent directement entre elles, sans compte.
 
-Pour des fichiers hébergés sur un serveur, avec connexion, partage et historique des versions, utilisez [OpenPencil Cloud](/cloud/).
-
 ## Partager un fichier
 
 1. Cliquez sur **Partager** en haut à droite.
@@ -28,7 +26,7 @@ Vous rejoignez la salle sous un nom inventé, comme *Teal Fox*. Changez-le dans 
 
 Aucun serveur ne conserve le fichier : il se trouve sur les ordinateurs des personnes qui sont passées dans la salle. Une salle ne s’ouvre donc que lorsque l’une d’elles est en ligne. En attendant, l’onglet indique qu’il attend, et le fichier s’ouvre dès qu’une personne qui l’a rejoint la salle. Une salle où vous êtes déjà allé s’ouvre immédiatement à partir de votre propre copie, et vos modifications se synchronisent quand les autres reviennent.
 
-Les modifications de différentes personnes fusionnent, même quand deux personnes déplacent ou réordonnent des calques en même temps. Tout le monde doit avoir une version récente d’OpenPencil pour être dans la même salle.
+Les modifications de différentes personnes fusionnent, même quand deux personnes déplacent ou réordonnent des calques en même temps. Tout le monde doit avoir une version récente d’Open Canvas pour être dans la même salle.
 
 **Quitter la salle**, dans le panneau de partage, met fin à votre participation. Le fichier reste ouvert sous forme de copie que vous pouvez enregistrer.
 

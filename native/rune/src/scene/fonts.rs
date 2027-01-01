@@ -3,7 +3,7 @@
 
 use std::{collections::HashMap, sync::LazyLock};
 
-use open_pencil_native_model::text::Font;
+use opencanvas_native_model::text::Font;
 use rune::Family;
 
 use super::{Builder, INTER};

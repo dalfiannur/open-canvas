@@ -27,7 +27,7 @@
   "generateImageSubmit": "생성",
   "generateImageFailed": "이미지를 생성할 수 없습니다.",
   "generateImageSetupHeading": "이미지 생성 설정",
-  "generateImageSetupDescription": "이미지를 생성하려면 OpenAI, Google, ChatGPT, OpenPencil Cloud처럼 이미지를 만드는 제공업체의 디자인 모델이 필요합니다.",
+  "generateImageSetupDescription": "이미지를 생성하려면 OpenAI, Google, ChatGPT처럼 이미지를 만드는 제공업체의 디자인 모델이 필요합니다.",
   "photoService": "사진 서비스",
   "photoCredit": "{service}의 {photographer} 사진",
   "photoKeyHeading": "{service} 연결",

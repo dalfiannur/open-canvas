@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'bun:test'
 
-import { fetchStub } from '@open-pencil/test-support/fetch'
+import { fetchStub } from '@opencanvas/test-support/fetch'
 
 import { overrideDocumentChatTransports } from '@/app/ai/chat/document'
 import { aiModelSettings, designModelProfile } from '@/app/ai/models'

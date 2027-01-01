@@ -1,8 +1,8 @@
-import type { Effect, SceneNode } from '@open-pencil/scene-graph'
-import { widestBlurRadius } from '@open-pencil/scene-graph/blur'
-import { CSS_BLEND_MODE } from '@open-pencil/scene-graph/css'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import { maxOf } from '@open-pencil/std/arrays'
+import type { Effect, SceneNode } from '@opencanvas/scene-graph'
+import { widestBlurRadius } from '@opencanvas/scene-graph/blur'
+import { CSS_BLEND_MODE } from '@opencanvas/scene-graph/css'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import { maxOf } from '@opencanvas/std/arrays'
 
 import { subtreeRenderBounds } from '#core/geometry/render-bounds'
 import { shadowSpread, showsBackgroundBlur } from '#core/geometry/shadows'

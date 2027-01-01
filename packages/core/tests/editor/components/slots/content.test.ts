@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { ownsSlotContent, slotPropertyId } from '@open-pencil/scene-graph/slots'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import { createEditor } from '@opencanvas/core'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { ownsSlotContent, slotPropertyId } from '@opencanvas/scene-graph/slots'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 /** A Card component whose `Body` slot holds `Default`, an instance of it, and a free layer. */
 function setup() {

@@ -1,6 +1,6 @@
 import valueParser, { type FunctionNode, type Node } from 'postcss-value-parser'
 
-import { appendAll } from '@open-pencil/std/arrays'
+import { appendAll } from '@opencanvas/std/arrays'
 
 import { MAX_GRID_TRACKS } from '../layout/limits'
 import type { GridTrack } from '../types'

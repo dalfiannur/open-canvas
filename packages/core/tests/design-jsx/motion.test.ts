@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 
-import { renderJSX } from '@open-pencil/core/design-jsx'
-import { sceneNodeToJSX } from '@open-pencil/design-jsx'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
-import { SHAPE_ADDRESS } from '@open-pencil/scene-graph/motion'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import { renderJSX } from '@opencanvas/core/design-jsx'
+import { sceneNodeToJSX } from '@opencanvas/design-jsx'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
+import { SHAPE_ADDRESS } from '@opencanvas/scene-graph/motion'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 interface LayerMotion {
   name: string

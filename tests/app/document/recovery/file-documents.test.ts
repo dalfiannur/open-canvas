@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { createDeferred } from '@open-pencil/std/async'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { createDeferred } from '@opencanvas/std/async'
 
 import { createMemoryRecoveryStore } from '@/app/document/recovery/memory'
 import { resetRecoveryStoreForTests } from '@/app/document/recovery/store'
@@ -69,7 +69,7 @@ describe('recovery of a document opened from a file', () => {
     })
     const sources = async () => (await recovery.list()).map((copy) => copy.source)
     try {
-      const toStorage = store.saveFigFileToStorage({ providerId: 'cloud', containerId: 'team' })
+      const toStorage = store.saveFigFileToStorage({ providerId: 's3-compatible' })
       await reached.promise
       store.markDocumentChanged()
       await store.persistRecoveryNow()

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { PenNode } from '@open-pencil/pen'
-import { expectDefined, getNodeOrThrow } from '@open-pencil/test-support/assert'
+import type { PenNode } from '@opencanvas/pen'
+import { expectDefined, getNodeOrThrow } from '@opencanvas/test-support/assert'
 
 import { parseDocument } from './helpers/document'
 

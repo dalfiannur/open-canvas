@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { es, html } from '@open-pencil/emit'
+import { es, html } from '@opencanvas/emit'
 
 describe('style elements', () => {
   test('keep a closing tag in a value inside the stylesheet', () => {

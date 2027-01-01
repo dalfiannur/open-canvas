@@ -2,9 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { compact } from 'es-toolkit/array'
 
-import { FigmaAPI } from '@open-pencil/core/figma-api'
-import { createSVGNodes } from '@open-pencil/core/io/formats/svg'
-import { SceneGraph, type SceneNode } from '@open-pencil/scene-graph'
+import { FigmaAPI } from '@opencanvas/core/figma-api'
+import { createSVGNodes } from '@opencanvas/core/io/formats/svg'
+import { SceneGraph, type SceneNode } from '@opencanvas/scene-graph'
 
 /**
  * Each tree is what Figma 126 built from the same markup, pasted as text and through

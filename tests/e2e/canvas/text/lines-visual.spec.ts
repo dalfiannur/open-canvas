@@ -5,7 +5,7 @@ const editor = useEditorSetupWithClear('/?test&no-chrome&no-rulers')
 
 test('places and truncates lines of mixed sizes as Figma does', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     const big = (start: number, length: number) => ({ start, length, style: { fontSize: 36 } })
     const wrapping = 'Small words LARGE then wraps onto more lines'
@@ -107,7 +107,7 @@ test('places and truncates lines of mixed sizes as Figma does', async () => {
     store.requestRender()
   })
   await editor.page.waitForFunction(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     return (
       store?.graph.getChildren(store.state.currentPageId).filter((node) => node.type === 'TEXT')
         .length === 8
@@ -124,7 +124,7 @@ test('places and truncates lines of mixed sizes as Figma does', async () => {
 
 test('steps lines by a fractional line height as Figma does', async () => {
   const heights = await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     const tint = {
       type: 'SOLID' as const,
@@ -183,7 +183,7 @@ test('steps lines by a fractional line height as Figma does', async () => {
 
 test('sets lines on one baseline at a line height of zero, as Figma does', async () => {
   const heights = await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     // Figma desktop 126 sets every line on one baseline at 0 px and at 2% of 14 px, which rounds
     // to none, and makes the text 0 px tall; at 0.3 px it steps them by 0.3 px and 1 px tall.
@@ -233,7 +233,7 @@ test('sets lines on one baseline at a line height of zero, as Figma does', async
 
 test('draws a text 0 px tall placed on the page, by its glyphs', async () => {
   const heights = await editor.page.evaluate(async () => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     // With nothing around it, the text's own bounds decide what the canvas draws: its glyphs
     // reach past its box, which has no height.
@@ -274,7 +274,7 @@ test('draws a text 0 px tall placed on the page, by its glyphs', async () => {
 
 test('truncates wrapped text to the lines its fixed height holds, as Figma does', async () => {
   await editor.page.evaluate(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     if (!store) throw new Error('Missing editor')
     // Three lines at 200 px: two fit 47 px, the last cut with an ellipsis; all three fit 64 px.
     for (const [x, height] of [
@@ -313,7 +313,7 @@ test('truncates wrapped text to the lines its fixed height holds, as Figma does'
     store.requestRender()
   })
   await editor.page.waitForFunction(() => {
-    const store = window.openPencil?.getStore?.()
+    const store = window.openCanvas?.getStore?.()
     return (
       store?.graph.getChildren(store.state.currentPageId).filter((node) => node.type === 'TEXT')
         .length === 2

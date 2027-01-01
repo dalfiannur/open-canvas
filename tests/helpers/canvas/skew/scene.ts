@@ -1,5 +1,5 @@
-import { ISOMETRIC_FACES } from '@open-pencil/core/geometry'
-import type { SceneGraph } from '@open-pencil/scene-graph'
+import { ISOMETRIC_FACES } from '@opencanvas/core/geometry'
+import type { SceneGraph } from '@opencanvas/scene-graph'
 
 import { solid } from '../paints'
 

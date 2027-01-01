@@ -1,4 +1,4 @@
-import type { ConstraintType, SceneNode } from '@open-pencil/scene-graph'
+import type { ConstraintType, SceneNode } from '@opencanvas/scene-graph'
 
 /**
  * Sketch's `resizingConstraint` keeps one bit per edge and size, cleared where the layer is pinned

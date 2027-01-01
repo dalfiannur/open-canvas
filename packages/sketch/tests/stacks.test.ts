@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { parseSketchFile } from '@open-pencil/sketch'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { repoPath } from '@open-pencil/test-support/paths'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { parseSketchFile } from '@opencanvas/sketch'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { repoPath } from '@opencanvas/test-support/paths'
 import {
   frame as box,
   group,
@@ -12,7 +12,7 @@ import {
   stackLayout,
   symbolInstance,
   symbolMaster
-} from '@open-pencil/test-support/sketch/archive'
+} from '@opencanvas/test-support/sketch/archive'
 
 import { readLayers } from './helpers/read'
 

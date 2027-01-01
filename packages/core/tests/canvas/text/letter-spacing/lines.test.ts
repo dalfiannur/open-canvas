@@ -21,9 +21,9 @@ import {
   type Props
 } from '#core-tests/helpers/text/letter-spacing'
 
-import type { StyleRun, TextLength } from '@open-pencil/scene-graph'
-import { maxOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+import type { StyleRun, TextLength } from '@opencanvas/scene-graph'
+import { maxOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { measureTextAsDrawn } from '#core/canvas/text'
 

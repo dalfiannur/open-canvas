@@ -1,7 +1,7 @@
 import { onScopeDispose, shallowRef, type ShallowRef } from 'vue'
 
-import type { Editor } from '@open-pencil/core'
-import { renderNodesToImage } from '@open-pencil/core/io/formats/raster'
+import type { Editor } from '@opencanvas/core'
+import { renderNodesToImage } from '@opencanvas/core/io/formats/raster'
 
 /** The pixels a filmstrip picture is across: twice its width in a wide panel. */
 const FILMSTRIP_WIDTH = 480

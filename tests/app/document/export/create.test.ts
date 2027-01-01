@@ -1,9 +1,9 @@
 import { afterEach, expect, test, vi } from 'bun:test'
 
-import { createEditor } from '@open-pencil/core'
-import { IORegistry, svgFormat } from '@open-pencil/core/io'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { asDouble } from '@open-pencil/test-support/doubles'
+import { createEditor } from '@opencanvas/core'
+import { IORegistry, svgFormat } from '@opencanvas/core/io'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { asDouble } from '@opencanvas/test-support/doubles'
 
 import { createDocumentExportActions } from '@/app/document/export/create'
 import * as capability from '@/app/document/io/capability'

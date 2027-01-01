@@ -1,7 +1,7 @@
 import { sha256 } from '@noble/hashes/sha2.js'
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 
-import { untilAborted } from '@open-pencil/std/timing'
+import { untilAborted } from '@opencanvas/std/timing'
 
 import type { WebFontStore } from '#core/text/font/sources'
 import { sfntFont } from '#core/text/font/woff2'

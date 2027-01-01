@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { Color } from '@open-pencil/scene-graph/primitives'
+import type { Color } from '@opencanvas/scene-graph/primitives'
 
 /** Layers to sample from and paint into. */
 export function eyedropperDriver(page: () => Page) {
@@ -8,7 +8,7 @@ export function eyedropperDriver(page: () => Page) {
     /** The first selected layer's id, if any. */
     selectedId() {
       return page().evaluate(() => {
-        const store = window.openPencil?.getStore?.()
+        const store = window.openCanvas?.getStore?.()
         if (!store) throw new Error('Open Canvas store not initialized')
         return [...store.state.selectedIds][0] ?? null
       })
@@ -18,7 +18,7 @@ export function eyedropperDriver(page: () => Page) {
     setFill(id: string, color: Color) {
       return page().evaluate(
         ([nodeId, value]) => {
-          const store = window.openPencil?.getStore?.()
+          const store = window.openCanvas?.getStore?.()
           if (!store) throw new Error('Open Canvas store not initialized')
           store.updateNodeWithUndo(nodeId, {
             fills: [{ type: 'SOLID', color: value, opacity: 1, visible: true }]

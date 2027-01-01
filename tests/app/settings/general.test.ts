@@ -91,14 +91,14 @@ test('language can be changed from General settings and persists', async () => {
   expect(chosen(comboboxNamed(document.body, 'Анимации'))).toBe('Как в системе')
 
   // The window opened again after a reload reads the language and theme the person kept.
-  expect(storedItem('open-pencil-locale')).toBe('ru')
+  expect(storedItem('opencanvas-locale')).toBe('ru')
   panel.unmount()
   mounted = await openSettings('general')
   expect(testId('settings-language').textContent).toContain('Русский')
 
   await chooseOption(mounted, testId('settings-language'), 'English')
   expect(dialogText()).toContain('Settings')
-  expect(storedItem('open-pencil-locale')).toBe('en')
+  expect(storedItem('opencanvas-locale')).toBe('en')
   expect(chosen(comboboxNamed(document.body, 'Theme'))).toBe('Dark')
   expect(chosen(comboboxNamed(document.body, 'Animations'))).toBe('Follow system')
 })
@@ -115,7 +115,7 @@ test('Arabic mirrors the interface until mirroring is turned off', async () => {
   await click(panel, testId('settings-mirror-interface'))
   expect(interfaceDirection()).toBe('ltr')
   expect(restoredPreferences().appearance.mirrorInterface).toBe(false)
-  expect(storedItem('open-pencil-locale')).toBe('ar')
+  expect(storedItem('opencanvas-locale')).toBe('ar')
 
   await click(panel, testId('settings-mirror-interface'))
   expect(interfaceDirection()).toBe('rtl')

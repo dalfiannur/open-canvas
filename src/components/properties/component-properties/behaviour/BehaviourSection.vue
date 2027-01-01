@@ -3,16 +3,16 @@ import { until } from '@vueuse/core'
 import { tv } from 'tailwind-variants'
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
 
-import type { Easing } from '@open-pencil/scene-graph'
-import type { BehaviourKind, InteractionState } from '@open-pencil/scene-graph/behaviours'
-import { linkTheme } from '@open-pencil/theme'
+import type { Easing } from '@opencanvas/scene-graph'
+import type { BehaviourKind, InteractionState } from '@opencanvas/scene-graph/behaviours'
+import { linkTheme } from '@opencanvas/theme'
 import type {
   BehaviourControl,
   BehaviourNumberControl,
   BehaviourPartControl,
   BehaviourValueControl
-} from '@open-pencil/vue/controls/behaviour'
-import { useMessages, useLocale } from '@open-pencil/vue/i18n'
+} from '@opencanvas/vue/controls/behaviour'
+import { useMessages, useLocale } from '@opencanvas/vue/i18n'
 
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppCollapsible from '@/components/ui/collapsible/AppCollapsible.vue'

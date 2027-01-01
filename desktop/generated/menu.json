@@ -55,17 +55,6 @@
         "feature": "document"
       },
       {
-        "id": "save-version",
-        "label": "Save to Version History…",
-        "accelerator": "CmdOrCtrl+Alt+S",
-        "feature": "cloud-document"
-      },
-      {
-        "id": "version-history",
-        "label": "Show Version History",
-        "feature": "cloud-document"
-      },
-      {
         "type": "separator"
       },
       {

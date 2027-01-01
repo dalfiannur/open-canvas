@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 
-import { SceneGraph } from '@open-pencil/scene-graph'
-import { paintOrder } from '@open-pencil/scene-graph/layout'
-import { SOLID_FILL } from '@open-pencil/test-support/scene'
+import { SceneGraph } from '@opencanvas/scene-graph'
+import { paintOrder } from '@opencanvas/scene-graph/layout'
+import { SOLID_FILL } from '@opencanvas/test-support/scene'
 
 /** A row of two squares overlapping by 20, stacked first on top or last on top. */
 function overlappingRow(firstOnTop: boolean) {

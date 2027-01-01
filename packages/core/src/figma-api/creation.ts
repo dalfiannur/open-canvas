@@ -1,8 +1,8 @@
 import type { SlideNode } from '@figma/plugin-typings/plugin-api-standalone'
 
-import type { NodeType } from '@open-pencil/scene-graph'
-import { createConnector, freeEndpoint } from '@open-pencil/scene-graph/connectors'
-import { slideRows } from '@open-pencil/scene-graph/slides'
+import type { NodeType } from '@opencanvas/scene-graph'
+import { createConnector, freeEndpoint } from '@opencanvas/scene-graph/connectors'
+import { slideRows } from '@opencanvas/scene-graph/slides'
 
 import type { InterfaceTheme } from '#core/constants'
 import { layerTheme, newLayerDefaults } from '#core/editor/shapes/defaults'
@@ -100,7 +100,7 @@ export abstract class FigmaCreateMethods extends FigmaStyleMethods {
   }
 
   /** The layers Figma makes from SVG markup, on the current page at its origin. */
-  // eslint-disable-next-line @open-pencil/structure/no-mixed-case-acronym-identifiers -- Figma Plugin API name.
+  // eslint-disable-next-line @opencanvas/structure/no-mixed-case-acronym-identifiers -- Figma Plugin API name.
   createNodeFromSvg(svg: string): FigmaFrameNode {
     const node = createSVGNodes(graphOf(this), this.currentPageId, svg, { keepEmpty: true })
     if (!node) throw new Error('in createNodeFromSvg: Failed to convert SVG file')

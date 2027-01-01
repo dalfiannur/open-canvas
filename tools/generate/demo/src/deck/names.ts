@@ -1,4 +1,4 @@
-/** The deck's name in the gallery. */
+/** The deck's name, which the docs landing opens it under. */
 export const DECK_NAME = 'Lumen 2 launch'
 
 /** The slide the docs landing opens the deck on. */

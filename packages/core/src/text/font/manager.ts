@@ -2,16 +2,16 @@
 
 import { uniq } from 'es-toolkit/array'
 
-import type { CanvasKit, TypefaceFontProvider } from '@open-pencil/canvaskit'
-import type { FontVariation, SceneGraph } from '@open-pencil/scene-graph'
+import type { CanvasKit, TypefaceFontProvider } from '@opencanvas/canvaskit'
+import type { FontVariation, SceneGraph } from '@opencanvas/scene-graph'
 import {
   faceLoadKey,
   namesWeight,
   normalizeFontFamily,
   parseFontStyle,
   type FontFaceStyle
-} from '@open-pencil/scene-graph/font-style'
-import { DEADLINE_MS, withDeadline } from '@open-pencil/std/timing'
+} from '@opencanvas/scene-graph/font-style'
+import { DEADLINE_MS, withDeadline } from '@opencanvas/std/timing'
 
 import { DEFAULT_FONT_FAMILY, IS_BROWSER } from '#core/constants'
 import {
@@ -303,7 +303,7 @@ export class FontManager {
     return this.bundled.postScriptFace(postscriptName)
   }
 
-  /** Lets a host that bundles `@open-pencil/core/assets` itself say where each file ended up. */
+  /** Lets a host that bundles `@opencanvas/core/assets` itself say where each file ended up. */
   setBundledFontLocator(locate: BundledFontLocator | null): void {
     this.bundled.setLocator(locate)
   }

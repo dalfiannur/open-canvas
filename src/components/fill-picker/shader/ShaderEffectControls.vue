@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import { type ShaderDefinition, type ShaderPropControl } from '@open-pencil/core/shaders'
-import { colorToHexRaw, parseColor } from '@open-pencil/scene-graph/color'
-import type { Color, Vector } from '@open-pencil/scene-graph/primitives'
-import type { ShaderComponent } from '@open-pencil/scene-graph/shaders'
-import { provideColorSpace } from '@open-pencil/vue/controls/color-model'
-import { fillStops, seedStops, shaderStops, stopsFill } from '@open-pencil/vue/controls/shader'
-import { useMessages } from '@open-pencil/vue/i18n'
-import { inputChecked } from '@open-pencil/vue/shared/dom-events'
+import { type ShaderDefinition, type ShaderPropControl } from '@opencanvas/core/shaders'
+import { colorToHexRaw, parseColor } from '@opencanvas/scene-graph/color'
+import type { Color, Vector } from '@opencanvas/scene-graph/primitives'
+import type { ShaderComponent } from '@opencanvas/scene-graph/shaders'
+import { provideColorSpace } from '@opencanvas/vue/controls/color-model'
+import { fillStops, seedStops, shaderStops, stopsFill } from '@opencanvas/vue/controls/shader'
+import { useMessages } from '@opencanvas/vue/i18n'
+import { inputChecked } from '@opencanvas/vue/shared/dom-events'
 
 import ColorInput from '@/components/ColorPicker/ColorInput.vue'
 import GradientEditor from '@/components/fill-picker/GradientEditor.vue'

@@ -1,8 +1,8 @@
 import * as v from 'valibot'
 
-import { AI_PROVIDERS, REASONING_EFFORTS } from '@open-pencil/core/constants'
-import type { AIProviderID, ModelOption, ReasoningEffort } from '@open-pencil/core/constants'
-import { DAY_MS, DEADLINE_MS } from '@open-pencil/std/timing'
+import { AI_PROVIDERS, REASONING_EFFORTS } from '@opencanvas/core/constants'
+import type { AIProviderID, ModelOption, ReasoningEffort } from '@opencanvas/core/constants'
+import { DAY_MS, DEADLINE_MS } from '@opencanvas/std/timing'
 
 import { modelOptionsSchema } from '@/app/ai/models/catalog/schema'
 import { cachedChatGPTModels } from '@/app/ai/providers/chatgpt/catalog'

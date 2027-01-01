@@ -13,7 +13,7 @@ export default { title: 'shadcn/Pagination' }
 
 /** Pagination, as one variant. */
 export const Default = {
-  parameters: { openpencil: {} },
+  parameters: { opencanvas: {} },
   render: () => (
     <Pagination className="w-fit">
       <PaginationContent>

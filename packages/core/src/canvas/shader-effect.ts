@@ -1,7 +1,7 @@
-import type { Canvas } from '@open-pencil/canvaskit'
-import type { SceneGraph, SceneNode } from '@open-pencil/scene-graph'
-import { isLayerContainer } from '@open-pencil/scene-graph/node-defaults'
-import { shaderEffectFrame } from '@open-pencil/scene-graph/shaders'
+import type { Canvas } from '@opencanvas/canvaskit'
+import type { SceneGraph, SceneNode } from '@opencanvas/scene-graph'
+import { isLayerContainer } from '@opencanvas/scene-graph/node-defaults'
+import { shaderEffectFrame } from '@opencanvas/scene-graph/shaders'
 
 import { paintFills } from './fills/paint'
 import type { SkiaRenderer } from './renderer/skia'

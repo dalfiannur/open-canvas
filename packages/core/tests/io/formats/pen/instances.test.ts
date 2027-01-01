@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 
-import { exportFigFile, parseFigFile } from '@open-pencil/core/io/formats/fig'
-import { layoutAuthoredNodes } from '@open-pencil/core/layout'
-import { initCodec } from '@open-pencil/kiwi/fig/codec'
-import { parsePenFile, type PenDocument, type PenNode } from '@open-pencil/pen'
+import { exportFigFile, parseFigFile } from '@opencanvas/core/io/formats/fig'
+import { layoutAuthoredNodes } from '@opencanvas/core/layout'
+import { initCodec } from '@opencanvas/kiwi/fig/codec'
+import { parsePenFile, type PenDocument, type PenNode } from '@opencanvas/pen'
 
 const button: PenNode = {
   id: 'button',

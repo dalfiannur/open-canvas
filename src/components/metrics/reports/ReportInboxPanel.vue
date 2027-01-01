@@ -4,7 +4,7 @@ import type {
   ReportDetail,
   ReportInboxFilter,
   ReportStatus
-} from '@open-pencil/feedback/contract'
+} from '@opencanvas/feedback/contract'
 
 import type { ReportSaveState } from '@/app/metrics/reports'
 import AppButton from '@/components/ui/button/AppButton.vue'

@@ -1,8 +1,8 @@
 import { isEqual } from 'es-toolkit'
 
-import type { SceneNode } from '@open-pencil/scene-graph'
-import { insertAll } from '@open-pencil/std/arrays'
-import { compareCodeUnits } from '@open-pencil/std/strings'
+import type { SceneNode } from '@opencanvas/scene-graph'
+import { insertAll } from '@opencanvas/std/arrays'
+import { compareCodeUnits } from '@opencanvas/std/strings'
 
 import {
   PADDING_FIELDS,

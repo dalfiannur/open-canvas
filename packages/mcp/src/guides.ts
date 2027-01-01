@@ -1,5 +1,5 @@
-import { CODEGEN_PROMPT } from '@open-pencil/core/tools'
-import { JSX_REFERENCE } from '@open-pencil/design-jsx'
+import { CODEGEN_PROMPT } from '@opencanvas/core/tools'
+import { JSX_REFERENCE } from '@opencanvas/design-jsx'
 
 /** Guidance an agent reads before a kind of work, from a tool that answers it as `{ [field]: text }`. */
 export type MCPGuide = {
@@ -10,9 +10,8 @@ export type MCPGuide = {
 }
 
 /**
- * The guides an MCP client calls for, each a tool that needs no editor: the local server and a Cloud
- * server list the same ones, so an agent with nothing installed still writes JSX that `render`
- * accepts.
+ * The guides an MCP client calls for, each a tool that needs no editor, so an agent
+ * writes JSX that `render` accepts.
  */
 export const MCP_GUIDES: readonly MCPGuide[] = [
   {

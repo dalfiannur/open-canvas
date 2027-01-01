@@ -1,9 +1,9 @@
 import { isEqual } from 'es-toolkit'
 import { computed, ref, watch } from 'vue'
 
-import { providerKind } from '@open-pencil/core/constants'
+import { providerKind } from '@opencanvas/core/constants'
 
-import { refreshGenerators } from '@/app/ai/generation'
+import { refreshImageGenerator } from '@/app/ai/generation'
 import {
   designCustomAPIType,
   designCustomBaseURL,
@@ -16,10 +16,8 @@ import {
   modelConnectionCredentialRef,
   modelCredentialRevision
 } from '@/app/ai/models'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
 import { refreshWebSearchProvider } from '@/app/ai/search'
 import { enabledSkills } from '@/app/ai/skills/library'
-import { cloudAIAvailable } from '@/app/cloud/integration'
 import { appCredentialServices, browserCredentialsRemembered } from '@/app/settings/credentials/app'
 import {
   credentialPersistenceRevision,
@@ -52,10 +50,6 @@ export const isConfigured = computed(() => {
   if (isACPProvider.value) return canRunHostProcesses()
   // Pi can use the CLI's own sign-in, so a key is optional.
   if (isHarnessProvider.value) return canRunHostProcesses()
-  // Cloud's AI service needs no key: the Home server's sign-in and a workspace stand in for one.
-  if (providerID.value === OPENPENCIL_AI_PROVIDER) {
-    return cloudAIAvailable.value && Boolean(designModelConnection.value?.cloudWorkspaceId)
-  }
   if (apiKeyStatus.value !== 'configured') return false
   const needsBaseURL =
     providerID.value === 'openai-compatible' ||
@@ -130,8 +124,6 @@ export function registerAIChatEffects(mark: { transport: () => void; harness: ()
   watch(customAPIType, markTransportDirty)
   watch(customBaseURL, markTransportDirty)
   watch(maxOutputTokens, markTransportDirty)
-  // Signing in or out of the Home server makes Cloud's AI service available or not.
-  watch(cloudAIAvailable, markTransportDirty)
   watch(credentialPersistenceRevision, () => {
     void refreshAIProviderStatus()
     markTransportDirty()
@@ -156,25 +148,19 @@ export function registerAIChatEffects(mark: { transport: () => void; harness: ()
     void refreshAIProviderStatus()
     markTransportDirty()
   })
-  // `search_web` follows the saved Exa key and the Design model's Cloud workspace, and image and
-  // vector generation the workspace alone, for the chat and for agents reaching Open Canvas's tools.
+  // `search_web` follows the saved Exa key, and image generation the Design model's connection,
+  // for the chat and for agents reaching Open Canvas's tools.
+  watch(exaKeyStatus, () => void refreshWebSearchProvider(), { immediate: true })
   watch(
     () =>
       [
-        exaKeyStatus.value,
-        cloudAIAvailable.value,
         designModelConnection.value?.id,
         designModelConnection.value?.providerID,
-        designModelConnection.value?.cloudWorkspaceId,
         designModelConnection.value?.huggingFaceImageEndpoint,
         designModelConnection.value?.customBaseURL,
         designModelConnection.value?.imageModel
       ] as const,
-    () => {
-      const connection = designModelConnection.value ?? null
-      void refreshWebSearchProvider(connection)
-      void refreshGenerators(connection)
-    },
+    () => refreshImageGenerator(designModelConnection.value),
     { immediate: true }
   )
 }

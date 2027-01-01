@@ -1,5 +1,5 @@
-import { findInstanceAncestor } from '@open-pencil/scene-graph/instances'
-import { setInstanceOverride } from '@open-pencil/scene-graph/instances/overrides'
+import { findInstanceAncestor } from '@opencanvas/scene-graph/instances'
+import { setInstanceOverride } from '@opencanvas/scene-graph/instances/overrides'
 
 import { assertNodeEditable } from '#core/editor/capabilities'
 import {

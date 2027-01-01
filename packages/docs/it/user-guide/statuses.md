@@ -38,8 +38,8 @@ Prima di applicare, la finestra mostra quanti livelli passerebbero da uno stato 
 
 ## Lavorare con i file di Figma
 
-**Ready for dev** e **Completed** si aprono e si salvano come gli stati di Figma, quindi compaiono in Figma e in Dev Mode. Restano di Figma anche se rinominati, quindi **Done** e **Shipped** dei modelli si salvano come Completed; la finestra segnala questi stati. Gli altri stati restano nel file per OpenPencil, e uno stato cambiato in Figma prevale quando il file viene riaperto.
+**Ready for dev** e **Completed** si aprono e si salvano come gli stati di Figma, quindi compaiono in Figma e in Dev Mode. Restano di Figma anche se rinominati, quindi **Done** e **Shipped** dei modelli si salvano come Completed; la finestra segnala questi stati. Gli altri stati restano nel file per Open Canvas, e uno stato cambiato in Figma prevale quando il file viene riaperto.
 
 ## Far leggere e impostare gli stati agli agenti
 
-La chat IA e gli agenti di programmazione possono elencare i livelli con ciascuno stato e impostarli, per esempio per trovare tutto ciò che è ancora in revisione. Gli script usano `openpencil.statuses` e `openpencil.setStatus`; vedi [Scripting](/it/developers/cli/scripting) e gli [strumenti del server MCP](/developers/mcp-server#statuses).
+La chat IA e gli agenti di programmazione possono elencare i livelli con ciascuno stato e impostarli, per esempio per trovare tutto ciò che è ancora in revisione. Gli script usano `opencanvas.statuses` e `opencanvas.setStatus`; vedi [Scripting](/it/developers/cli/scripting) e gli [strumenti del server MCP](/developers/mcp-server#statuses).

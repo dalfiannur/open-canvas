@@ -4,7 +4,7 @@ import { serializeHTML } from '#dom-css/export/html'
 import { sceneNodeToDesignDocument } from '#dom-css/export/projection'
 import { sceneNodesToTailwindJSX } from '#dom-css/export/tailwind-jsx'
 
-import { SceneGraph, type Fill, type SceneNode, type Stroke } from '@open-pencil/scene-graph'
+import { SceneGraph, type Fill, type SceneNode, type Stroke } from '@opencanvas/scene-graph'
 
 import { BLUE_500, designSystem } from './token-fixtures'
 

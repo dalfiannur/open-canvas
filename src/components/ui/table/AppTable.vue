@@ -5,8 +5,8 @@ import { skeleton } from '@/components/ui/feedback/skeleton'
 import { useTableUI, type TableUI } from './ui'
 
 /**
- * The frame of a table: it scrolls sideways when its columns do not fit, holds a footer such as
- * the pages under the rows, and while newer rows load shows a pulsing bar along its top edge.
+ * The frame of a table: it scrolls sideways when its columns do not fit, holds a footer under the
+ * rows, and while newer rows load shows a pulsing bar along its top edge.
  */
 const {
   label,

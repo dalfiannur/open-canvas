@@ -3,10 +3,10 @@ import { expect, test } from 'bun:test'
 import { figArchiveOf } from '#fig-tests/helpers/fig-fixtures'
 import { materializeDocument, materializeFigArchive } from '#fig/document/materialize'
 
-import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
-import type { MotionPreset } from '@open-pencil/scene-graph/motion'
-import { expectDefined } from '@open-pencil/test-support/assert'
-import { guid } from '@open-pencil/test-support/fig/guid'
+import type { NodeChange } from '@opencanvas/kiwi/fig/codec'
+import type { MotionPreset } from '@opencanvas/scene-graph/motion'
+import { expectDefined } from '@opencanvas/test-support/assert'
+import { guid } from '@opencanvas/test-support/fig/guid'
 
 const INTERNAL = guid(2, 20000001)
 const ASSET = { key: 'motion-preset-position', version: '66:64' }

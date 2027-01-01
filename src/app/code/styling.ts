@@ -1,11 +1,11 @@
 import { useLocalStorage } from '@vueuse/core'
 import { computed } from 'vue'
 
-import { COMPONENT_STYLINGS, type ComponentStyling } from '@open-pencil/dom-css/export'
+import { COMPONENT_STYLINGS, type ComponentStyling } from '@opencanvas/dom-css/export'
 
 // Kept under a new key, written only once a styling is chosen: the old one held the earlier
 // default for everyone who opened the tab, which no choice of theirs set.
-const stored = useLocalStorage<string>('open-pencil:code-styling-choice', 'tailwind', {
+const stored = useLocalStorage<string>('opencanvas:code-styling-choice', 'tailwind', {
   writeDefaults: false
 })
 

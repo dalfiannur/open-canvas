@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 
 import { defineCommand } from 'citty'
 
-import type { DesignTokensResult } from '@open-pencil/core/tools'
+import type { DesignTokensResult } from '@opencanvas/core/tools'
 
 import { fmtList } from '#cli/format'
 import { loadToolResult } from '#cli/tool-data'

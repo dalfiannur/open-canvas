@@ -8,7 +8,7 @@ export interface Deferred<T> {
 
 /**
  * A promise whose settlement is owned by the caller: `Promise.withResolvers()`, which is newer
- * than the browsers OpenPencil supports.
+ * than the browsers Open Canvas supports.
  */
 export function createDeferred<T>(): Deferred<T> {
   let resolve: Deferred<T>['resolve'] = () => undefined

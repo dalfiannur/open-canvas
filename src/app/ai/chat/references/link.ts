@@ -1,8 +1,9 @@
 /**
- * References to things in Open Canvas, written in chat text as Markdown links with the
- * `openpencil:` scheme: `[Hero](openpencil://node/12:34)`. People insert them from the
- * composer and the model cites what it touched with them; the chat shows them as chips. A
- * command chosen from `/` is one too, named by the command (`./command.ts`).
+ * References to things in Open Canvas, written in chat text as Markdown links:
+ * `[Hero](openpencil://node/12:34)`. The scheme keeps the app's first name because saved chats
+ * hold it. People insert them from the composer and the model cites what it touched with them;
+ * the chat shows them as chips. A command chosen from `/` is one too, named by the command
+ * (`./command.ts`).
  */
 export type ChatReferenceKind = 'node' | 'page' | 'skill' | 'command'
 

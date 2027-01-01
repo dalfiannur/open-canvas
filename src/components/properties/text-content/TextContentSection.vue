@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useMessages } from '@open-pencil/vue/i18n'
+import { useMessages } from '@opencanvas/vue/i18n'
 
 import VariableBoundRow from '@/components/properties/binding/VariableBoundRow.vue'
 import PropertyBoundField from '@/components/properties/component-properties/PropertyBoundField.vue'

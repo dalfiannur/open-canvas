@@ -4,20 +4,20 @@ import {
   computeContentBounds,
   coverFrame,
   thumbnailFrame
-} from '@open-pencil/core/io/formats/raster'
+} from '@opencanvas/core/io/formats/raster'
 import {
   SceneGraph,
   type Effect,
   type NodeType,
   type SceneNode,
   type Stroke
-} from '@open-pencil/scene-graph'
-import { blurReach, shadowReach } from '@open-pencil/scene-graph/blur'
-import { getWorldMatrix } from '@open-pencil/scene-graph/coordinate'
-import Matrix from '@open-pencil/scene-graph/matrix'
-import type { Vector } from '@open-pencil/scene-graph/primitives'
-import { maxOf, minOf } from '@open-pencil/std/arrays'
-import { expectDefined } from '@open-pencil/test-support/assert'
+} from '@opencanvas/scene-graph'
+import { blurReach, shadowReach } from '@opencanvas/scene-graph/blur'
+import { getWorldMatrix } from '@opencanvas/scene-graph/coordinate'
+import Matrix from '@opencanvas/scene-graph/matrix'
+import type { Vector } from '@opencanvas/scene-graph/primitives'
+import { maxOf, minOf } from '@opencanvas/std/arrays'
+import { expectDefined } from '@opencanvas/test-support/assert'
 
 import { RenderedBoundsCache } from '#core/canvas/renderer/visual-bounds'
 

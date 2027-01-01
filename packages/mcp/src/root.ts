@@ -9,7 +9,7 @@ export function resolveMCPRoot(value: string | undefined, runtimePlatform = plat
 }
 
 /**
- * The folders file tools may use, from `OPENPENCIL_MCP_ROOT`: one folder, or several separated
+ * The folders file tools may use, from `OPENCANVAS_MCP_ROOT`: one folder, or several separated
  * by the platform's path list separator (`:`, or `;` on Windows), as `PATH` lists them. Several
  * must all be absolute; a list that is not stops the server rather than widening access.
  */
@@ -18,11 +18,11 @@ export function readMCPRoots(
   paths: typeof path.win32 = path
 ): string | string[] {
   const entries = compact(
-    (env.OPENPENCIL_MCP_ROOT ?? '').split(paths.delimiter).map((entry) => entry.trim())
+    (env.OPENCANVAS_MCP_ROOT ?? '').split(paths.delimiter).map((entry) => entry.trim())
   )
   if (entries.length <= 1) return resolveMCPRoot(entries[0])
   if (!entries.every((entry) => paths.isAbsolute(entry)))
-    throw new Error('OPENPENCIL_MCP_ROOT must list absolute folders when it names several')
+    throw new Error('OPENCANVAS_MCP_ROOT must list absolute folders when it names several')
   return entries
 }
 

@@ -1,4 +1,4 @@
-/** The board's name in the gallery, where the docs landing finds it. */
+/** The board's name, which the docs landing opens it under. */
 export const BOARD_NAME = 'Sprint board'
 
 /** The section the docs landing frames. */

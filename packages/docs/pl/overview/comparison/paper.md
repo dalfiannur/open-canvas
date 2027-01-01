@@ -11,28 +11,28 @@ description: Czym różnią się OpenPencil, edytor projektów o otwartym kodzie
 
 |                        | OpenPencil                                                                                        | Paper                                                                  |
 | ---------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Licencja               | Otwarty kod: MIT (edytor), Apache 2.0 (serwer Cloud)                                              | Zamknięta                                                              |
-| Cena                   | Za darmo; plany Cloud dodają miejsce, edytorów i kredyty AI                                       | Darmowy plan ze 100 wywołaniami MCP tygodniowo; Pro za edytora         |
-| Platformy              | Aplikacja na macOS, Windows i Linux oraz przeglądarka                                             | Aplikacja na macOS, Windows i Linux oraz przeglądarka                  |
-| Gdzie są pliki         | Na Twoim urządzeniu, we własnym zasobniku danych albo w OpenPencil Cloud                          | Usługa Paper                                                           |
-| Własny hosting         | Serwer OpenPencil Cloud                                                                           | —                                                                      |
+| Licencja               | Otwarty kod, MIT                                                                                  | Zamknięta                                                              |
+| Cena                   | Za darmo                                                                                          | Darmowy plan ze 100 wywołaniami MCP tygodniowo; Pro za edytora         |
+| Platformy              | Aplikacja na macOS, Windows i Linux                                                               | Aplikacja na macOS, Windows i Linux oraz przeglądarka                  |
+| Gdzie są pliki         | Na Twoim urządzeniu albo we własnym zasobniku danych                                              | Usługa Paper                                                           |
+| Własny hosting         | —                                                                                                 | —                                                                      |
 | Figma                  | Otwiera i zapisuje pliki `.fig`; kopiowanie i wklejanie w obie strony                             | Wklejanie z Figmy                                                      |
-| Wbudowane AI           | Asystent w czacie z ponad 100 narzędziami projektowymi; własne klucze dostawców lub kredyty Cloud | Generowanie obrazów i SVG; praca nad projektem przez zewnętrznych agentów |
+| Wbudowane AI           | Asystent w czacie z ponad 100 narzędziami projektowymi; własne klucze dostawców                   | Generowanie obrazów i SVG; praca nad projektem przez zewnętrznych agentów |
 | Agenci programistyczni | Serwer MCP oraz Claude Code, Codex, Cursor i inni działający wewnątrz edytora                     | Lokalne i zdalne serwery MCP                                           |
 | Skrypty                | CLI bez interfejsu i skrypty zgodne z Figma Plugin API                                            | CLI dla jego serwera MCP                                               |
 | Eksport kodu           | Design JSX, HTML, Vue i React z CSS lub Tailwind                                                  | React z CSS lub Tailwind                                               |
 | Eksport                | PNG, JPG, WEBP, SVG i `.fig`; PDF z CLI                                                           | PNG, SVG, PDF i wideo                                                  |
-| Współpraca             | Pokoje peer-to-peer albo OpenPencil Cloud z komentarzami i historią wersji                        | Edycja w czasie rzeczywistym z członkami zespołu i agentami oraz komentarze |
+| Współpraca             | Pokoje peer-to-peer z komentarzami i rozmowami głosowymi                                          | Edycja w czasie rzeczywistym z członkami zespołu i agentami oraz komentarze |
 
 ## Pliki i hosting
 
-Paper przechowuje projekty we własnej usłudze. OpenPencil zapisuje zwykłe pliki `.fig`, które otwiera też Figma, i pozwala trzymać je na Twoim urządzeniu, we własnym [zasobniku danych](/user-guide/cloud-storage) albo w [OpenPencil Cloud](/cloud/) — hostowanym lub na [serwerze utrzymywanym przez Twój zespół](/cloud/self-hosting/). Otwiera pliki Figma bezpośrednio, podczas gdy Paper przyjmuje warstwy wklejone z Figmy.
+Paper przechowuje projekty we własnej usłudze. OpenPencil zapisuje zwykłe pliki `.fig`, które otwiera też Figma, i pozwala trzymać je na Twoim urządzeniu albo we własnym [zasobniku danych](/user-guide/cloud-storage). Otwiera pliki Figma bezpośrednio, podczas gdy Paper przyjmuje warstwy wklejone z Figmy.
 
 ## AI i agenci
 
 Oba narzędzia są stworzone dla agentów. Paper podłącza zewnętrznych agentów, takich jak Claude Code lub Cursor, przez swój serwer MCP, a darmowy plan pozwala na 100 wywołań MCP tygodniowo.
 
-OpenPencil ma [asystenta AI](/pl/user-guide/ai-chat) wewnątrz edytora, korzystającego z Twojego klucza dostawcy lub kredytów Cloud, a ponad 100 narzędzi jest dostępnych dla zewnętrznych agentów przez [serwer MCP](/developers/mcp-server) bez limitów wywołań. Aplikacja na komputer może też uruchamiać [agentów programistycznych](/user-guide/coding-agents) wewnątrz edytora, każdego z własnym kursorem na obszarze roboczym. [CLI](/pl/developers/cli/inspecting) i [`eval`](/pl/developers/cli/scripting) działają na dokumentach w ogóle bez otwierania edytora.
+OpenPencil ma [asystenta AI](/pl/user-guide/ai-chat) wewnątrz edytora, korzystającego z Twojego klucza dostawcy, a ponad 100 narzędzi jest dostępnych dla zewnętrznych agentów przez [serwer MCP](/developers/mcp-server) bez limitów wywołań. Aplikacja na komputer może też uruchamiać [agentów programistycznych](/user-guide/coding-agents) wewnątrz edytora, każdego z własnym kursorem na obszarze roboczym. [CLI](/pl/developers/cli/inspecting) i [`eval`](/pl/developers/cli/scripting) działają na dokumentach w ogóle bez otwierania edytora.
 
 ## Gdzie Paper ma przewagę
 

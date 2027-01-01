@@ -10,9 +10,9 @@ import ModelProviders from '#docs/theme/components/ModelProviders.vue'
 
 # Modelli e provider
 
-La [chat IA](./ai-chat) usa un modello che colleghi tu: un [agente di programmazione](./coding-agents) che hai già, una chiave API di un provider, il tuo account [OpenPencil Cloud](/cloud/ai) o un tuo server. Con una chiave API o un tuo server, le richieste vanno direttamente dall’app al provider, e un agente di programmazione usa la propria connessione. L’IA di OpenPencil Cloud passa per il servizio di Cloud, che inoltra ogni richiesta al provider del modello che usa.
+La [chat IA](./ai-chat) usa un modello che colleghi tu: un [agente di programmazione](./coding-agents) che hai già, una chiave API di un provider o un tuo server. Con una chiave API o un tuo server, le richieste vanno direttamente dall’app al provider, e un agente di programmazione usa la propria connessione.
 
-Aggiungi un modello da **Impostazioni → Modelli**, oppure lascia che lo faccia la configurazione guidata. In una nuova installazione, accedere a OpenPencil Cloud con un piano che include l’IA lo configura da solo; un modello che hai già configurato resta com’è.
+Aggiungi un modello da **Impostazioni → Modelli**, oppure lascia che lo faccia la configurazione guidata.
 
 La configurazione guidata assegna inoltre a ogni tipo di lavoro il modello che il provider consiglia per quel lavoro, a meno che ciò che hai già assegnato non funzioni ancora: **Agente di design** gestisce la chat, **Revisione** critica i design a partire dagli screenshot, **Attività rapide** svolge lavori veloci come dare un nome alle chat, e **Visione** legge le immagini. La Visione viene configurata solo quando dici di voler lavorare con le immagini. Un agente di programmazione che dichiara di leggere le immagini, come Claude Code o Codex, le legge da sé quando è l’Agente di design. Un provider il cui modello principale non legge immagini, come DeepSeek o Z.ai, rivede i design, e legge le immagini quando lo chiedi, con uno dei suoi modelli che lo fa, se ne ha uno. Puoi cambiarli tutti in **Assegnazioni** in **Impostazioni → Modelli**.
 

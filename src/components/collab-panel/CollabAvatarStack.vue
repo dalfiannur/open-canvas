@@ -11,7 +11,7 @@ const collab = useCollabPanelContext()
     :rows="collab.presenceRows"
     :following="collab.following"
     :connected="collab.state.status === 'live'"
-    :can-leave="collab.state.canLeave"
+    :can-leave="collab.state.inRoom"
     @follow="collab.follow"
     @rename="collab.renameLocalAgent"
     @leave="collab.disconnect"

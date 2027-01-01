@@ -131,11 +131,7 @@ export const noSecretInQueryRule = defineRule({
   }
 })
 
-/** Cloud's structured logger, which writes to the console too. */
-const LOG_FUNCTIONS = new Set(['logCloud'])
-
 function isLogCall(callee: ESTree.Node): boolean {
-  if (callee.type === 'Identifier') return LOG_FUNCTIONS.has(callee.name)
   if (callee.type !== 'MemberExpression') return false
   if (callee.object.type !== 'Identifier' || callee.object.name !== 'console') return false
   const method = staticMemberName(callee)

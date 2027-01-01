@@ -14,8 +14,7 @@ The first time, guided setup asks what you'd like the AI to help with and what y
 
 - a [coding agent](./coding-agents) you have, such as Claude Code or Codex, in the desktop app;
 - an account with an AI provider, such as OpenRouter, Anthropic, OpenAI, or Google, or your ChatGPT plan;
-- a model running on your computer or your company's server;
-- your [OpenPencil Cloud](/cloud/ai) account.
+- a model running on your computer or your company's server.
 
 [Models and Providers](./models-and-providers) lists what each one needs. To run setup again, open **Settings → Models → Run guided setup**.
 

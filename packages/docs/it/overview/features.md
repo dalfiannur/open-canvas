@@ -99,8 +99,6 @@ La connessione peer-to-peer WebRTC non richiede un server centrale. Condividi un
 
 **Desktop:** Tauri v2, con programmi di installazione di circa 20 MB (l’AppImage per Linux include più componenti ed è più grande), per macOS, Windows e Linux, con menu nativi, uso senza rete e salvataggio automatico.
 
-**Web:** [cloud.openpencil.dev](https://cloud.openpencil.dev), installabile come PWA e adattato agli schermi touch.
-
 ## Caricamento alternativo da Google Fonts
 
 Se un font non è disponibile localmente, OpenPencil lo scarica automaticamente da Google Fonts. Non è necessaria l’installazione manuale.

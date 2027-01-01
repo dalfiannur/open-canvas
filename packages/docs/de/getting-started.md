@@ -1,21 +1,16 @@
 ---
 pageClass: guide
 title: Erste Schritte
-description: Öffne OpenPencil im Browser oder auf deinem Computer, finde dich zurecht und erstelle ein erstes Design.
+description: Installiere OpenPencil, finde dich zurecht und erstelle ein erstes Design.
 ---
 
 # Erste Schritte
 
-OpenPencil ist ein Design-Editor für Bildschirme, vom einzelnen Button bis zur ganzen App. Er öffnet und speichert Figma-Dateien und läuft im Browser oder als Desktop-App.
+OpenPencil ist ein Design-Editor für Bildschirme, vom einzelnen Button bis zur ganzen App. Er öffnet und speichert Figma-Dateien und läuft als Desktop-App.
 
 ## OpenPencil öffnen
 
-- **Im Browser:** Geh zu [cloud.openpencil.dev](https://cloud.openpencil.dev). Du musst nichts installieren.
-- **Auf deinem Computer:** Lade die App für macOS, Windows oder Linux von der [Download-Seite](/de/download). Auf dem Mac kannst du sie auch mit Homebrew installieren: `brew install --cask openpencil`.
-
-::: tip Umgezogen von app.openpencil.dev
-Die Web-App ist nach cloud.openpencil.dev umgezogen. Dateien, die du im Browser unter [app.openpencil.dev](https://app.openpencil.dev) gespeichert hast, bleiben dort, bis die Adresse weiterleitet: Öffne sie, um die Dateien in der Cloud zu speichern oder herunterzuladen.
-:::
+Lade die App für macOS, Windows oder Linux von der [Download-Seite](/de/download). Auf dem Mac kannst du sie auch mit Homebrew installieren: `brew install --cask openpencil`.
 
 ## Systemanforderungen
 

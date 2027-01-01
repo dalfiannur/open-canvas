@@ -1,10 +1,7 @@
 /** An aspect ratio as width to height, such as `16:9`. */
 export type AspectRatio = `${number}:${number}`
 
-/**
- * The longest prompt a generation takes, in characters: what Open Canvas's services accept
- * (`MAX_PROMPT_LENGTH` in `@open-pencil/cloud/contract`).
- */
+/** The longest prompt a generation takes, in characters. */
 export const MAX_GENERATION_PROMPT_LENGTH = 4_000
 
 /** The most reference layers `generate_image` takes in one call, whatever the generator. */
@@ -18,7 +15,7 @@ export interface ImageGenerationRequest {
 }
 
 /**
- * Where `generate_image` sends prompts, such as OpenPencil Cloud or the person's ChatGPT plan,
+ * Where `generate_image` sends prompts, such as the person's ChatGPT plan,
  * and what it can draw. A generator that will not draw throws `GenerationRefusedError` with the
  * reason to pass on.
  */

@@ -3,9 +3,9 @@ import { AI_PROVIDERS, HARNESS_PROVIDER_ID, type AIProviderDef } from '@open-pen
 
 /**
  * The providers the AI chat offers, as the app's own catalog lists them, so the page shows what
- * the model picker does. Pi is a coding agent and Cloud's AI has a page of its own.
+ * the model picker does. Pi is a coding agent, which has a page of its own.
  */
-const SEPARATE: ReadonlySet<string> = new Set([HARNESS_PROVIDER_ID, 'openpencil'])
+const SEPARATE: ReadonlySet<string> = new Set([HARNESS_PROVIDER_ID])
 
 function models(provider: AIProviderDef): string {
   const names = provider.models.map((model) => model.name)

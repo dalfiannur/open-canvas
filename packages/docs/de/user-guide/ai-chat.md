@@ -14,8 +14,7 @@ Beim ersten Mal fragt dich die geführte Einrichtung, wobei die KI dir helfen so
 
 - einen [Coding-Agenten](./coding-agents), den du hast, etwa Claude Code oder Codex, in der Desktop-App;
 - ein Konto bei einem KI-Anbieter, etwa OpenRouter, Anthropic, OpenAI oder Google, oder deinen ChatGPT-Tarif;
-- ein Modell, das auf deinem Computer oder dem Server deiner Firma läuft;
-- dein Konto bei [OpenPencil Cloud](/cloud/ai).
+- ein Modell, das auf deinem Computer oder dem Server deiner Firma läuft.
 
 [Modelle und Anbieter](./models-and-providers) listet auf, was jede Möglichkeit braucht. Um die Einrichtung erneut zu starten, öffne **Einstellungen → Modelle → Geführte Einrichtung starten**.
 

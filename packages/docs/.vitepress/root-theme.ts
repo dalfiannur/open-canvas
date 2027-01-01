@@ -3,13 +3,7 @@ import type { DefaultTheme } from 'vitepress'
 import { EN, EN_PROG } from './labels.ts'
 import { localeLink } from './locales/fallbacks.ts'
 import { sdkSidebar } from './sdk/sidebar.ts'
-import {
-  cloudSidebar,
-  developersSidebar,
-  docsSidebar,
-  sectionMatch,
-  USER_REFERENCE_PAGES
-} from './sidebars.ts'
+import { developersSidebar, docsSidebar, sectionMatch, USER_REFERENCE_PAGES } from './sidebars.ts'
 
 const DEVELOPERS_NAV = { reference: 'Reference', development: 'Contributing' }
 
@@ -21,7 +15,6 @@ export const rootThemeConfig = (): DefaultTheme.Config => ({
   nav: [
     { text: 'Docs', link: '/getting-started', activeMatch: sectionMatch('').docs },
     { text: 'Developers', link: '/developers/', activeMatch: sectionMatch('').developers },
-    { text: 'Cloud', link: '/cloud/', activeMatch: '^/cloud/' },
     { text: 'Download', link: '/download' }
   ],
 
@@ -35,11 +28,10 @@ export const rootThemeConfig = (): DefaultTheme.Config => ({
     '/developers/': developersSidebar('', DEVELOPERS_NAV, EN, EN_PROG),
     '/reference/': developersSidebar('', DEVELOPERS_NAV, EN, EN_PROG),
     '/development/': developersSidebar('', DEVELOPERS_NAV, EN, EN_PROG),
-    '/cloud/': cloudSidebar(),
     '/': docsSidebar('', 'Reference', EN, EN_PROG)
   },
 
-  // From 1320px wide GitHub is a button of its own beside the editor's instead
+  // From 1320px wide GitHub is a button of its own instead
   // (`theme/site/GitHubButton.vue`); narrower, the menus list it here.
   socialLinks: [
     { icon: 'github', link: 'https://github.com/open-pencil/open-pencil', ariaLabel: 'GitHub' },

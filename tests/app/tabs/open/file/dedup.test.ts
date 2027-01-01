@@ -17,7 +17,6 @@ import {
   createTab,
   getActiveStore,
   getTabsSnapshot,
-  onTabDocumentReplaced,
   openFileInNewTab,
   showNewTab,
   switchAdjacentTab,
@@ -161,16 +160,6 @@ describe('openFileInNewTab deduplication', () => {
     const pinned = [home, design]
     expect(withHomePinned(pinned, () => createTab())).toBe(pinned)
     expect(ids(withHomePinned([design, home], () => createTab()))).toEqual([home.id, design.id])
-  })
-
-  test('tells listeners when an untouched tab takes another document', async () => {
-    const untouched = getActiveStore()
-    const replaced: unknown[] = []
-    const { off } = onTabDocumentReplaced((store) => replaced.push(store))
-    await settle(openFileInNewTab(new File([], 'design.fig'), { path: '/tmp/reused.fig' }))
-    off()
-    expect(getActiveStore() === untouched).toBe(true)
-    expect(replaced.includes(untouched)).toBe(true)
   })
 
   test('opens a file from Home in a tab of its own, leaving Home as it is', async () => {

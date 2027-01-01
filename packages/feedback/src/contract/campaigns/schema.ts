@@ -39,7 +39,7 @@ const versionSchema = v.pipe(v.string(), v.regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]
  */
 export const campaignSchema = v.strictObject({
   id: campaignIdSchema,
-  /** What it is about, such as `donation` or `cloud`, for counting what people act on. */
+  /** What it is about, such as `donation` or `release`, for counting what people act on. */
   kind: campaignIdSchema,
   /** A placement this build may not know; it then ignores the campaign. */
   placement: v.pipe(v.string(), v.maxLength(64)),
@@ -63,9 +63,7 @@ export const campaignSchema = v.strictObject({
       apps: v.optional(v.array(v.picklist(APP_KINDS))),
       platforms: v.optional(v.array(v.picklist(PLATFORMS))),
       minVersion: v.optional(versionSchema),
-      maxVersion: v.optional(versionSchema),
-      /** Whether the install is signed in to OpenPencil Cloud. */
-      cloud: v.optional(v.picklist(['signed-in', 'signed-out']))
+      maxVersion: v.optional(versionSchema)
     }),
     {}
   ),

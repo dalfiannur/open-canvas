@@ -70,52 +70,20 @@ watch(open, (isOpen) => {
 function selectSection(value: string | number) {
   if (value === 'browse' || value === 'updates') section.value = value
 }
-/** The document's own place's libraries, then the community gallery's under a heading of their own. */
-/**
- * The libraries Browse lists, in sections: the document's own place's, titled by where they are,
- * where library files offer Add library file… as a list in Settings offers its Add; then the
- * community gallery's. A section with nothing in it is left out, but for library files, which
- * still offer to add one.
- */
-const libraryGroups = computed(() => {
-  const community = service.communityLibraryIds.value
-  const summaries = service.summaries.value
-  const messages = libraryMessages.value
-  const own = summaries.filter((library) => !community.has(library.libraryId))
-  return [
-    {
-      id: 'own',
-      ...ownSectionText(),
-      addsFiles: filesAvailable.value,
-      libraries: own
-    },
-    {
-      id: 'community',
-      title: messages.communityLibraries,
-      description: messages.communityLibrariesDescription,
-      addsFiles: false,
-      libraries: summaries.filter((library) => community.has(library.libraryId))
-    }
-  ].filter((group) => group.libraries.length > 0 || group.addsFiles)
-})
-
-/** How the document's own libraries are titled: by the place it reaches them in. */
-function ownSectionText(): { title: string; description: string } {
+const libraries = service.summaries
+/** How the document's libraries are titled: by the place it reaches them in. */
+const sectionText = computed(() => {
   const messages = libraryMessages.value
   if (filesAvailable.value) {
     return { title: messages.libraryFiles, description: messages.libraryFilesDescription }
   }
-  if (service.places.workspaceOf(editor)) {
-    return { title: messages.libraryInWorkspace, description: '' }
-  }
   return { title: documentBucket(editor) ? messages.libraryInBucket : '', description: '' }
-}
-/** Where the document finds a library, under its name: a file's path, its bucket or workspace. */
+})
+/** Where the document finds a library, under its name: a file's path, or its bucket. */
 function libraryPlace(libraryId: string): string {
   const location = service.locationOf(editor, libraryId)
   if (location?.kind === 'file') return location.path
   if (location?.kind === 'bucket') return libraryMessages.value.libraryInBucket
-  if (location?.kind === 'cloud') return libraryMessages.value.libraryInWorkspace
   return ''
 }
 
@@ -171,76 +139,71 @@ function reviewUpdate(group: (typeof visibleUpdateGroups.value)[number]) {
       </AppTabsList>
       <AppTabsContent value="browse" as-child>
         <AppDialogBody>
-          <!-- Sections spaced as Settings spaces its own. -->
-          <div class="flex flex-col gap-6">
-            <SettingsSection v-for="group in libraryGroups" :key="group.id">
-              <template v-if="group.title" #title>{{ group.title }}</template>
-              <template v-if="group.description" #description>{{ group.description }}</template>
-              <!-- A list's own Add, as Settings lists offer theirs: beside its title. -->
-              <template v-if="group.addsFiles" #actions>
-                <AppButton
-                  variant="outline"
-                  data-test-id="library-add-file"
-                  @click="addLibraryFile"
+          <SettingsSection v-if="libraries.length > 0 || filesAvailable">
+            <template v-if="sectionText.title" #title>{{ sectionText.title }}</template>
+            <template v-if="sectionText.description" #description>
+              {{ sectionText.description }}
+            </template>
+            <!-- A list's own Add, as Settings lists offer theirs: beside its title. -->
+            <template v-if="filesAvailable" #actions>
+              <AppButton variant="outline" data-test-id="library-add-file" @click="addLibraryFile">
+                <template #leading><icon-lucide-plus class="size-3.5" /></template>
+                {{ libraryMessages.addLibraryFile }}
+              </AppButton>
+            </template>
+            <div
+              v-for="library in libraries"
+              :key="library.libraryId"
+              class="flex items-center gap-3 border-b border-border py-3"
+            >
+              <icon-lucide-library class="size-4 text-component" />
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-xs text-surface">{{ library.name }}</p>
+                <p
+                  v-if="libraryPlace(library.libraryId)"
+                  class="truncate text-3xs text-muted"
+                  data-test-id="library-place"
                 >
-                  <template #leading><icon-lucide-plus class="size-3.5" /></template>
-                  {{ libraryMessages.addLibraryFile }}
-                </AppButton>
-              </template>
-              <div
-                v-for="library in group.libraries"
-                :key="library.libraryId"
-                class="flex items-center gap-3 border-b border-border py-3"
-              >
-                <icon-lucide-library class="size-4 text-component" />
-                <div class="min-w-0 flex-1">
-                  <p class="truncate text-xs text-surface">{{ library.name }}</p>
-                  <p
-                    v-if="libraryPlace(library.libraryId)"
-                    class="truncate text-3xs text-muted"
-                    data-test-id="library-place"
-                  >
-                    {{ libraryPlace(library.libraryId) }}
-                  </p>
-                  <p class="text-3xs text-muted">
-                    {{ libraryMessages.libraryAssetCount(library.assetCount) }}
-                    <template v-if="library.license">
-                      · {{ libraryMessages.libraryLicense({ license: library.license }) }}
-                    </template>
-                  </p>
-                </div>
-                <IconButton
-                  :label="browserMessages.browseLibrary"
-                  data-test-id="library-browse"
-                  @click="browseLibrary(library.libraryId)"
-                >
-                  <icon-lucide-square-arrow-out-up-right class="size-4" />
-                </IconButton>
-                <IconButton
-                  v-if="editor.graph.enabledLibraries.get(library.libraryId)?.enabled"
-                  :label="libraryMessages.preferLibrary"
-                  @click="preferLibrary(library.libraryId)"
-                >
-                  <icon-lucide-star class="size-4" />
-                </IconButton>
-                <AppButton variant="outline" @click="toggleLibrary(library.libraryId)">
-                  {{
-                    editor.graph.enabledLibraries.get(library.libraryId)?.enabled
-                      ? libraryMessages.disableLibrary
-                      : libraryMessages.enableLibrary
-                  }}
-                </AppButton>
+                  {{ libraryPlace(library.libraryId) }}
+                </p>
+                <p class="text-3xs text-muted">
+                  {{ libraryMessages.libraryAssetCount(library.assetCount) }}
+                  <template v-if="library.license">
+                    · {{ libraryMessages.libraryLicense({ license: library.license }) }}
+                  </template>
+                </p>
               </div>
-              <AppPlaceholder
-                v-if="group.libraries.length === 0"
-                size="compact"
-                :fill="false"
-                :label="libraryMessages.noLibraryFiles"
-              />
-            </SettingsSection>
-          </div>
+              <IconButton
+                :label="browserMessages.browseLibrary"
+                data-test-id="library-browse"
+                @click="browseLibrary(library.libraryId)"
+              >
+                <icon-lucide-square-arrow-out-up-right class="size-4" />
+              </IconButton>
+              <IconButton
+                v-if="editor.graph.enabledLibraries.get(library.libraryId)?.enabled"
+                :label="libraryMessages.preferLibrary"
+                @click="preferLibrary(library.libraryId)"
+              >
+                <icon-lucide-star class="size-4" />
+              </IconButton>
+              <AppButton variant="outline" @click="toggleLibrary(library.libraryId)">
+                {{
+                  editor.graph.enabledLibraries.get(library.libraryId)?.enabled
+                    ? libraryMessages.disableLibrary
+                    : libraryMessages.enableLibrary
+                }}
+              </AppButton>
+            </div>
+            <AppPlaceholder
+              v-if="libraries.length === 0"
+              size="compact"
+              :fill="false"
+              :label="libraryMessages.noLibraryFiles"
+            />
+          </SettingsSection>
           <AppPlaceholder
-            v-if="!loading && libraryGroups.length === 0"
+            v-if="!loading && libraries.length === 0 && !filesAvailable"
             :label="libraryMessages.noLibraries"
             size="compact"
           />

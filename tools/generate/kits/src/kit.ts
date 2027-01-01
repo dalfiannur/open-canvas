@@ -118,8 +118,8 @@ export interface KitMarks {
   /** Props for an element whose layer shows the mode `name` of the kit's variables. */
   mode: (name: string) => { id: string }
   /**
-   * Props for an element that becomes the document's thumbnail, the picture the gallery and link
-   * previews show, placed beside what the page `page` holds.
+   * Props for an element that becomes the document's thumbnail, the picture file lists
+   * show, placed beside what the page `page` holds.
    */
   thumbnail: (page: string) => { id: string }
   /**

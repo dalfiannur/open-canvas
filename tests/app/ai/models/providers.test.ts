@@ -363,7 +363,7 @@ describe('model provider registry', () => {
   })
 
   test('sends WebP tool images only where the provider itself documents WebP input', () => {
-    // An endpoint behind a compatible API, a router, or Cloud may not decode WebP.
+    // An endpoint behind a compatible API or a router may not decode WebP.
     const documented = new Set<AIProviderID>(['anthropic', 'openai', 'google', 'deepseek'])
     for (const { id } of AI_PROVIDERS) {
       expect({ id, webp: providerTakesWebPImages(id) }).toEqual({ id, webp: documented.has(id) })

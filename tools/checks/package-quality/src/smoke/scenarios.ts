@@ -25,11 +25,6 @@ export const runtimeScenarios: RuntimeScenario[] = [
     code: "const { interpretInstance, materializeInstance } = await import('@open-pencil/fig/instance-overrides'); if (typeof interpretInstance !== 'function' || typeof materializeInstance !== 'function') throw new Error('Fig instance override subpath failed')"
   },
   {
-    // Cloud's emails are Vue components, so a consumer must get them compiled.
-    name: 'Cloud email',
-    code: "const { EMAIL_SAMPLES, renderTransactionalEmail } = await import('@open-pencil/cloud/email'); const email = await renderTransactionalEmail(EMAIL_SAMPLES[0], 'de'); if (!/lang=.de./.test(email.html) || !email.text.includes('Homepage')) throw new Error('Cloud email smoke failed')"
-  },
-  {
     name: 'SceneGraph package',
     code: "const { SceneGraph } = await import('@open-pencil/scene-graph'); const graph = new SceneGraph(); if (graph.getPages().length !== 1) throw new Error('SceneGraph package smoke failed')"
   },
@@ -88,10 +83,6 @@ export const runtimeScenarios: RuntimeScenario[] = [
   {
     name: 'Oxlint recommended configuration',
     code: "const { default: preset } = await import('@open-pencil/oxlint-plugin/recommended'); if (preset.rules['@open-pencil/runtime/no-silent-catch'] !== 'error' || !preset.plugins.includes('typescript')) throw new Error('Oxlint recommended configuration smoke failed')"
-  },
-  {
-    name: 'Cloud contract',
-    code: "const { CLOUD_SERVICES_TOKEN_AUDIENCE, creditWalletSchema } = await import('@open-pencil/cloud/contract'); const { safeParse } = await import('valibot'); if (CLOUD_SERVICES_TOKEN_AUDIENCE !== 'openpencil-services' || !safeParse(creditWalletSchema, { balance: 5, buckets: [] }).success) throw new Error('Cloud contract smoke failed')"
   },
   {
     name: 'XPath query',

@@ -4,15 +4,9 @@ export const es: LandingMessages = {
   hero: {
     title: 'Diseña sin ataduras.',
     lede: 'Un editor de diseño de código abierto que abre tus archivos de Figma, funciona en tu equipo y permite que tú o tu agente de IA controléis cada capa.',
-    open: 'Hacer el recorrido',
     download: 'Descargar',
     github: 'GitHub',
     productHunt: '#4 Producto del día en Product Hunt'
-  },
-  connect: {
-    title: 'Diseña desde Claude, ChatGPT o tu agente de programación',
-    detail: 'Añade esta dirección como conector y pide un diseño. Gratis y sin cuenta.',
-    guide: 'Guía de configuración'
   },
   loading: 'Cargando el editor',
   features: {
@@ -134,7 +128,6 @@ export const es: LandingMessages = {
     shipped: {
       label: 'Publicado',
       entries: [
-        { title: 'OpenPencil Cloud, también autoalojado' },
         { title: 'Pizarras al estilo de FigJam' },
         { title: 'Páginas web desde una URL como capas' },
         { title: 'Agent Skills y subagentes' },
@@ -153,9 +146,7 @@ export const es: LandingMessages = {
         { title: 'Archivos de Sketch' },
         { title: 'Color Display P3' },
         { title: 'Degradados de malla y efectos de shader' },
-        { title: 'Bibliotecas en Cloud y de la comunidad' },
-        { title: 'ChatGPT, Claude y Grok conectados a Cloud' },
-        { title: 'El editor y los documentos compartidos, incrustados en tu sitio' },
+        { title: 'El editor, incrustado en tu sitio' },
         { title: 'Un minimapa del lienzo' }
       ]
     },
@@ -164,7 +155,7 @@ export const es: LandingMessages = {
       entries: [
         {
           title: 'Generación de imágenes y SVG',
-          detail: 'Imágenes e iconos generados con créditos de Cloud.'
+          detail: 'Imágenes e iconos generados a partir de una descripción.'
         },
         {
           title: 'Fidelidad con Figma',
@@ -172,8 +163,7 @@ export const es: LandingMessages = {
         },
         {
           title: 'Plantillas para presentaciones',
-          detail:
-            'Plantillas y temas para presentaciones, y presentar en directo en una sala de Cloud.'
+          detail: 'Plantillas y temas para presentaciones.'
         },
         {
           title: 'Importar sitios web',
@@ -188,14 +178,6 @@ export const es: LandingMessages = {
         {
           title: 'Agentes que trabajan como diseñadores',
           detail: 'Reúne referencias, compara variantes lado a lado y sigue puliendo.'
-        },
-        {
-          title: 'Inicio de sesión único',
-          detail: 'OIDC y SSO para equipos, con cuentas de servicio y webhooks.'
-        },
-        {
-          title: 'Proyectos y carpetas',
-          detail: 'Organiza los espacios de Cloud, con plantillas y búsqueda.'
         }
       ]
     },
@@ -217,37 +199,6 @@ export const es: LandingMessages = {
       ]
     }
   },
-  cloud: {
-    badge: 'Ya disponible',
-    title: 'OpenPencil Cloud',
-    lede: 'El espacio de diseño de tu equipo, alojado por nosotros. Todos editan los mismos archivos en directo, los comparten con un enlace y diseñan con IA pagada con los créditos del plan, sin nada que instalar ni mantener. Empieza gratis con 300 MB y exporta tus archivos como .fig cuando quieras.',
-    signUp: 'Prueba OpenPencil Cloud',
-    plans: 'Ver planes',
-    community: 'Ver archivos de la comunidad',
-    features: [
-      {
-        title: 'Sincronización en tiempo real',
-        detail: 'Cada cambio llega a todo el equipo al instante, en cualquier dispositivo.'
-      },
-      {
-        title: 'Enlaces y comentarios',
-        detail: 'Envía un enlace para revisar un diseño y coméntalo directamente en el lienzo.'
-      },
-      {
-        title: 'Historial de versiones',
-        detail: 'Versiones con nombre y guardados automáticos para ver, restaurar o copiar.'
-      },
-      {
-        title: 'IA incluida en tu plan',
-        detail:
-          'Agentes que diseñan contigo, pagados con los créditos de tu plan, sin claves de API.'
-      },
-      {
-        title: 'Autoalójalo',
-        detail: 'Ejecuta el mismo servidor en tu propia infraestructura, con licencia Apache 2.0.'
-      }
-    ]
-  },
   faq: {
     title: 'Preguntas',
     items: [
@@ -260,32 +211,24 @@ export const es: LandingMessages = {
       {
         question: '¿Es gratis?',
         answer:
-          'La app es gratuita y de código abierto bajo la licencia MIT, sin cuenta y sin periodo de prueba. OpenPencil Cloud es opcional: empieza gratis con 300 MB, y los planes de pago añaden almacenamiento y créditos de IA.',
-        more: 'Ver planes'
+          'La app es gratuita y de código abierto bajo la licencia MIT, sin cuenta y sin periodo de prueba.'
       },
       {
         question: '¿Necesito una clave de API o créditos de IA?',
         answer:
-          'No si ya pagas un agente. Claude Code, Codex, Cursor y otros clientes MCP manejan OpenPencil con la suscripción que ya tienes, y OpenPencil no cobra nada. El chat integrado usa tu propia clave de cualquier proveedor, o créditos de un plan de Cloud.',
+          'No si ya pagas un agente. Claude Code, Codex, Cursor y otros clientes MCP manejan OpenPencil con la suscripción que ya tienes, y OpenPencil no cobra nada. El chat integrado usa tu propia clave de cualquier proveedor.',
         more: 'Modelos y proveedores'
-      },
-      {
-        question:
-          '¿Puedo usarlo con Claude o ChatGPT en lugar de sus propias herramientas de diseño?',
-        answer:
-          'Sí. Añade la dirección de Cloud como conector y el asistente diseña sobre un lienzo real: lo que crea son capas editables que puedes cambiar a mano, guardar como archivo y exportar a .fig, código o PDF.',
-        more: 'Conectar un agente'
       },
       {
         question: '¿Adónde van mis archivos?',
         answer:
-          'A ningún sitio, salvo que tú lo decidas. Los documentos son archivos en tu disco. Un agente emparejado sin cuenta edita el documento abierto en tu navegador, y el servidor no guarda ningún diseño. Los archivos llegan a Cloud solo cuando los guardas allí, y ese servidor puedes alojarlo tú mismo.',
+          'A ningún sitio, salvo que tú lo decidas. Los documentos son archivos en tu disco o en tu propio bucket de almacenamiento. Un agente edita el documento abierto en la app de tu equipo.',
         more: 'Privacidad'
       },
       {
         question: '¿Con qué agentes funciona?',
         answer:
-          'Claude Code, Cursor, Windsurf, Codex, Gemini CLI y cualquier otro cliente MCP, además de ChatGPT, Claude y Grok mediante un conector. Reciben las mismas herramientas que el agente integrado.',
+          'Claude Code, Cursor, Windsurf, Codex, Gemini CLI y cualquier otro cliente MCP. Reciben las mismas herramientas que el agente integrado.',
         more: 'Agentes de programación'
       },
       {
@@ -296,8 +239,7 @@ export const es: LandingMessages = {
       },
       {
         question: '¿Dónde funciona?',
-        answer:
-          'Como app de escritorio en macOS, Windows y Linux, y en cualquier navegador actual sin instalar nada.',
+        answer: 'Como app de escritorio en macOS, Windows y Linux.',
         more: 'Descargar'
       },
       {
@@ -311,8 +253,7 @@ export const es: LandingMessages = {
   closing: {
     title: 'Llévate tus diseños contigo.',
     download: 'Descargar OpenPencil',
-    docs: 'Leer la documentación',
-    cloud: 'Prueba OpenPencil Cloud'
+    docs: 'Leer la documentación'
   },
   clipboard: {
     copy: 'Copiar',
@@ -381,11 +322,6 @@ export const es: LandingMessages = {
         title: 'Homebrew',
         detail:
           'La app de macOS firmada, desde el cask oficial. Homebrew revisa cada actualización, así que puede llegar un poco más tarde que aquí.'
-      },
-      web: {
-        title: 'En el navegador',
-        detail: 'El mismo editor en cloud.openpencil.dev, sin instalar nada.',
-        action: 'Abrir la app web'
       },
       cli: {
         title: 'Línea de comandos',

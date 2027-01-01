@@ -31,8 +31,8 @@ function desktopFetch(): FetchFunction | undefined {
 
 /**
  * `runtime.credentials` is the connection's store, for providers whose sign-in refreshes; a
- * `runtime.fetch`, such as Cloud's AI service's, replaces the desktop fetch. The provider SDKs
- * load with the first request, not with the editor.
+ * `runtime.fetch` replaces the desktop fetch. The provider SDKs load with the first request, not
+ * with the editor.
  */
 export async function createLanguageModel(
   config: ModelConfig,

@@ -34,11 +34,6 @@ test('public imports retain separate bounded Node and Bun invocations and their 
         name: '@open-pencil/core',
         version: '1.0.0',
         exports: { './runtime-assets/install': './dist/runtime-assets/install.js' }
-      },
-      {
-        name: '@open-pencil/cloud',
-        version: '1.0.0',
-        exports: { './runtime/cloudflare': './dist/runtime-cloudflare.js' }
       }
     ],
     '/fixture',
@@ -85,15 +80,15 @@ test('every installed command is run, read from the manifests rather than a list
       bin: { 'openpencil-harness': './dist/stdio.mjs' }
     },
     {
-      name: '@open-pencil/cloud',
+      name: '@fixture/server',
       version: '1.0.0',
-      bin: { 'openpencil-services': './services.mjs', 'openpencil-cloud': './server.mjs' }
+      bin: { 'fixture-worker': './worker.mjs', 'fixture-server': './server.mjs' }
     }
   ]
   expect(packageBinaries(manifests)).toEqual([
-    'openpencil-cloud',
+    'fixture-server',
+    'fixture-worker',
     'openpencil-harness',
-    'openpencil-services',
     'tool'
   ])
   const requests: CommandRequest[] = []
@@ -103,10 +98,10 @@ test('every installed command is run, read from the manifests rather than a list
   })
   expect(requests.filter(({ command }) => command === 'bun')).toHaveLength(4)
   expect(requests.filter(({ command }) => command === 'node').map(({ args }) => args)).toEqual([
-    [join('/fixture', 'node_modules', '.bin', 'openpencil-cloud'), '--help'],
+    [join('/fixture', 'node_modules', '.bin', 'fixture-server'), '--help'],
+    [join('/fixture', 'node_modules', '.bin', 'fixture-worker'), '--help'],
     // The companion answers the app's version check instead of help.
     [join('/fixture', 'node_modules', '.bin', 'openpencil-harness'), '--version'],
-    [join('/fixture', 'node_modules', '.bin', 'openpencil-services'), '--help'],
     [join('/fixture', 'node_modules', '.bin', 'tool'), '--help']
   ])
 })

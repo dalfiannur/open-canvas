@@ -101,8 +101,6 @@ La collaboration fonctionne directement entre participants via WebRTC et ne néc
 
 **Bureau :** Tauri v2, avec des installeurs d’environ 20 Mo (l’AppImage Linux embarque davantage et pèse plus lourd), pour macOS, Windows et Linux, avec menus natifs, fonctionnement hors ligne et enregistrement automatique.
 
-**Web :** [cloud.openpencil.dev](https://cloud.openpencil.dev), installable comme PWA et adapté aux écrans tactiles.
-
 ## Chargement de secours depuis Google Fonts
 
 Si une police n’est pas disponible localement, OpenPencil la télécharge automatiquement depuis Google Fonts. Aucune installation manuelle n’est nécessaire.

@@ -8,7 +8,6 @@ import {
   publishableLibraryAssets,
   readPublishedLibraryRevision,
   readSourceLibraryPublication,
-  writeSourceLibraryPublication,
   type ComponentLibraryRevision,
   type LibraryAssetChange,
   type LibraryCatalog,
@@ -24,7 +23,6 @@ import {
 
 import { ownEditorStore } from '@/app/editor/active-store'
 import type { EditorStore } from '@/app/editor/session'
-import type { LibraryPublicationState } from '@/app/libraries/catalog/cloud'
 import {
   documentLibraryFile,
   keepPickedFile,
@@ -47,28 +45,6 @@ export class LibraryNotSavedError extends Error {
   }
 }
 
-/**
- * The target, a Cloud workspace, took the version, but the document could not be saved: the
- * version is published, and the document keeps it until it is saved.
- */
-export class LibraryPublishedNotSavedError extends Error {
-  readonly revision: ComponentLibraryRevision
-  constructor(revision: ComponentLibraryRevision, options?: ErrorOptions) {
-    super('The library was published, but its file could not be saved', options)
-    this.name = 'LibraryPublishedNotSavedError'
-    this.revision = revision
-  }
-}
-
-/**
- * Where a document's publication goes besides the document itself: its Cloud workspace, which
- * lists it to the workspace, or the one catalog a test supplies; none for a file or a bucket
- * document, which is the library itself.
- */
-export type PublicationTarget = LibraryCatalog & {
-  publicationState?(libraryId: string): Promise<LibraryPublicationState>
-}
-
 export interface PublishSelectedInput {
   libraryId: string
   name: string
@@ -78,38 +54,24 @@ export interface PublishSelectedInput {
 }
 
 /**
- * The library the document is published as, brought up to date with a target that keeps one
- * library per document, as a Cloud workspace does: a newer revision there is the document's own,
- * from a publish whose answer was lost, so it becomes the one the next publish follows. Null when
- * the library's ID belongs to another document, as it does for a copy of the library's file,
- * which then publishes as a library of its own.
+ * The library the document is published as; null when the library's ID belongs to another document
+ * of its bucket, as it does for a copy of the library's file, which then publishes as a library of
+ * its own.
  */
-export async function reconcilePublication(
-  asked: EditorStore,
-  target: PublicationTarget | null
-): Promise<SourceLibraryPublication | null> {
-  const editor = ownEditorStore(asked)
+async function ownPublication(editor: EditorStore): Promise<SourceLibraryPublication | null> {
   const publication = readSourceLibraryPublication(editor.graph)
   if (!publication) return null
-  if (await takenInBucket(editor, publication.libraryId, publication)) return null
-  const state = await target?.publicationState?.(publication.libraryId)
-  if (!state) return publication
-  if (state.owner === 'other') return null
-  if (state.owner === 'none' || !state.revisionId || state.revisionId === publication.revisionId)
-    return publication
-  const current = { ...publication, revisionId: state.revisionId }
-  writeSourceLibraryPublication(editor.graph, current)
-  return current
+  return (await takenInBucket(editor, publication.libraryId, publication)) ? null : publication
 }
 
 /**
  * The version the document last published: the one it keeps itself, or, for a document that
- * published before documents kept it, the target's. Null for such a document with no target, as a
- * library file is, which then publishes its assets anew under the same ID.
+ * published before documents kept it, the target's. Null for such a document with no target,
+ * which then publishes its assets anew under the same ID.
  */
 async function previousPublished(
   editor: EditorStore,
-  target: PublicationTarget | null,
+  target: LibraryCatalog | null,
   publication: SourceLibraryPublication
 ): Promise<ComponentLibraryRevision | null> {
   const kept = await readPublishedLibraryRevision(editor.graph)
@@ -128,10 +90,10 @@ export function newPublicationChanges(editor: EditorStore): LibraryAssetChange[]
 
 export async function discoverPublicationChanges(
   asked: EditorStore,
-  target: PublicationTarget | null
+  target: LibraryCatalog | null
 ): Promise<{ publication: SourceLibraryPublication | null; changes: LibraryAssetChange[] }> {
   const editor = ownEditorStore(asked)
-  const publication = await reconcilePublication(editor, target)
+  const publication = await ownPublication(editor)
   if (!publication) return { publication: null, changes: [] }
   const previous = await previousPublished(editor, target, publication)
   if (!previous) return { publication, changes: newPublicationChanges(editor) }
@@ -142,15 +104,15 @@ export async function discoverPublicationChanges(
 /** The publication `input` makes of the document, on the version it published before or anew. */
 async function publicationInput(
   editor: EditorStore,
-  target: PublicationTarget | null,
+  target: LibraryCatalog | null,
   input: PublishSelectedInput
 ): Promise<PublishLibraryInput> {
   if (await takenInBucket(editor, input.libraryId)) {
     throw new Error(`Another document in this bucket publishes ${input.libraryId}`)
   }
-  const reconciled = await reconcilePublication(editor, target)
+  const own = await ownPublication(editor)
   // Published under another ID, as a copy of a library's file is, the document starts a library.
-  const publication = reconciled?.libraryId === input.libraryId ? reconciled : null
+  const publication = own?.libraryId === input.libraryId ? own : null
   const previous = publication && (await previousPublished(editor, target, publication))
   if (!publication || !previous) {
     const assetIds = publishableLibraryAssets(editor.graph)
@@ -214,13 +176,14 @@ function keepPublicationEntries(editor: EditorStore): () => void {
 
 /**
  * Publishes the document as a library: the version goes into the document itself, and to the
- * target where there is one. A document with somewhere to write is saved, so the file is the
- * library, and its place notes it: a bucket notes which of its documents publishes the library,
- * and this computer keeps the library file to offer it in Browse libraries.
+ * target where there is one: the one catalog a test supplies. A document with somewhere to write
+ * is saved, so the file is the library, and its place notes it: a bucket notes which of its
+ * documents publishes the library, and this computer keeps the library file to offer it in Browse
+ * libraries.
  */
 export async function publishDocumentLibrary(
   asked: EditorStore,
-  target: PublicationTarget | null,
+  target: LibraryCatalog | null,
   input: PublishSelectedInput
 ): Promise<ComponentLibraryRevision> {
   // The document itself, which the publication stays with though another tab comes to the front.
@@ -246,13 +209,11 @@ export async function publishDocumentLibrary(
   }
   const saved = await whileSavingPublication(editor, () => editor.saveFigFile()).catch(
     (error: unknown) => {
-      if (target) throw new LibraryPublishedNotSavedError(revision, { cause: error })
       unpublish()
       throw error
     }
   )
   if (!saved) {
-    if (target) throw new LibraryPublishedNotSavedError(revision)
     unpublish()
     throw new LibraryNotSavedError()
   }

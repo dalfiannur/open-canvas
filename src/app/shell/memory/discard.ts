@@ -27,7 +27,7 @@ export function forgetFrozenSession(): void {
 /**
  * After the browser discarded this page in the back, which is not a crash and not the person
  * closing it, reopens the unsaved work the frozen page copied for recovery, as Chrome brings the
- * page itself back. Documents saved to their files or Cloud are left closed.
+ * page itself back. Documents saved to their files or storage are left closed.
  */
 export async function restoreDiscardedSession(): Promise<void> {
   const session = frozenSession.value

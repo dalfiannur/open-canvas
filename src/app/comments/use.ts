@@ -1,5 +1,5 @@
 import { createEventHook, createGlobalState } from '@vueuse/core'
-import { computed, ref, watch, type WritableComputedRef } from 'vue'
+import { computed, ref, type WritableComputedRef } from 'vue'
 
 import {
   commentAnchor,
@@ -14,7 +14,6 @@ import {
 import type { Vector } from '@open-pencil/scene-graph/primitives'
 
 import { useCollabIdentity } from '@/app/collab/identity'
-import { roomForStore } from '@/app/collab/rooms'
 import { useActiveEditorStoreRef } from '@/app/editor/active-store'
 import type { PagePoint } from '@/app/editor/pages/point'
 import { setCommentsOnCanvas } from '@/app/settings/preferences/apply'
@@ -24,8 +23,7 @@ import {
   type CommentPreferences
 } from '@/app/settings/preferences/store'
 
-import { commentsKeptElsewhere, followDocumentComments } from './document'
-import type { MentionPerson } from './mentions/links'
+import { followDocumentComments } from './document'
 import { createOpenComments } from './open'
 
 /** A comment preference the list and menus read and change in place. */
@@ -51,7 +49,7 @@ export const useComments = createGlobalState(() => {
   const storeRef = useActiveEditorStoreRef()
 
   const open = createOpenComments()
-  const { activeThreadId, draft, draftText, draftPicked, replyDraftOf, setReplyDraft } = open
+  const { activeThreadId, draft, draftText, replyDraftOf, setReplyDraft } = open
   /** Deleting asks first; the confirmation dialog listens for which thread. */
   const deleteRequested = createEventHook<string>()
   const listQuery = ref('')
@@ -64,51 +62,10 @@ export const useComments = createGlobalState(() => {
   const documentComments = followDocumentComments(storeRef, open.swap)
   const { threads, mutate, update, pinPosition } = documentComments
 
-  /**
-   * Who writes here: who the document's tab is in its room, such as a Cloud member under their
-   * account, or this device's own identity outside one.
-   */
-  const me = computed(() => {
-    const store = storeRef.value
-    const own = store ? roomForStore(store)?.identity : undefined
-    return { name: own?.name.value ?? identity.name.value, color: own?.color ?? identity.color }
-  })
-
-  /**
-   * Whether this tab may write comments: anywhere the document keeps them, and where a server
-   * keeps them, as it allows, which a guest on a link never is.
-   */
-  const kept = computed(() => {
-    const store = storeRef.value
-    return store ? commentsKeptElsewhere.value.get(store) : undefined
-  })
-  const canComment = computed(() => kept.value?.canComment ?? true)
-
-  /** Whether someone else wrote in the thread since this account read it, where a server keeps. */
-  function isUnread(threadId: string): boolean {
-    return kept.value?.unread.has(threadId) ?? false
-  }
-
-  /** Whether this tab may delete the thread, or a reply of it; anything where the file keeps them. */
-  function canDelete(threadId: string, replyId?: string): boolean {
-    return kept.value ? kept.value.canDelete(threadId, replyId) : true
-  }
-
-  /** Whom a comment may name: the people the server lets see the document; nobody elsewhere. */
-  function mentionable(): Promise<readonly MentionPerson[]> {
-    return kept.value?.people() ?? Promise.resolve([])
-  }
-
-  // An open thread is read, including what arrives while it is open.
-  watch(
-    () => [activeThreadId.value, kept.value] as const,
-    ([threadId, current]) => {
-      if (threadId && current?.unread.has(threadId)) current.markRead(threadId)
-    }
-  )
+  /** Who writes here, as the person is in every room. */
+  const me = computed(() => ({ name: identity.name.value, color: identity.color }))
 
   function startDraft(at: PagePoint) {
-    if (!canComment.value) return
     activeThreadId.value = null
     draft.value = at
   }
@@ -130,7 +87,7 @@ export const useComments = createGlobalState(() => {
     const place = draft.value
     const body = text.trim()
     const store = documentComments.store()
-    if (!store || !place || !body || !canComment.value) return
+    if (!store || !place || !body) return
     const thread = createCommentThread(store.graph, {
       pageId: place.pageId,
       at: place,
@@ -146,19 +103,18 @@ export const useComments = createGlobalState(() => {
   /** A dragged pin lands on whatever is under it now, as in Figma. */
   function movePin(threadId: string, at: Vector) {
     const store = documentComments.store()
-    if (!store || !canComment.value) return
+    if (!store) return
     update(threadId, (thread) => ({ ...thread, ...commentAnchor(store.graph, thread.pageId, at) }))
   }
 
   function reply(threadId: string, text: string) {
     const body = text.trim()
-    if (!body || !canComment.value) return
+    if (!body) return
     const entry = createCommentReply(me.value, body, now())
     update(threadId, (thread) => replyToCommentThread(thread, entry))
   }
 
   function setResolved(threadId: string, resolved: boolean) {
-    if (!canComment.value) return
     update(threadId, (thread) => resolveCommentThread(thread, resolved, now()))
     // A resolved thread leaves the canvas unless resolved comments are shown.
     if (resolved && !listShowResolved.value && activeThreadId.value === threadId) {
@@ -172,13 +128,11 @@ export const useComments = createGlobalState(() => {
   }
 
   function confirmDelete(threadId: string) {
-    if (!canComment.value) return
     update(threadId, deleteCommentThread)
     if (activeThreadId.value === threadId) activeThreadId.value = null
   }
 
   function deleteReply(threadId: string, replyId: string) {
-    if (!canComment.value) return
     update(threadId, (thread) => deleteCommentReply(thread, replyId))
   }
 
@@ -205,15 +159,10 @@ export const useComments = createGlobalState(() => {
     activeThreadId,
     draft,
     draftText,
-    draftPicked,
     replyDraftOf,
     setReplyDraft,
     onDeleteRequested: deleteRequested.on,
     author: computed(() => me.value.name),
-    canComment,
-    isUnread,
-    canDelete,
-    mentionable,
     showOnCanvas,
     listQuery,
     listShowResolved,

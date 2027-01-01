@@ -3,7 +3,6 @@ import { afterEach, expect, test, vi } from 'bun:test'
 import 'fake-indexeddb/auto'
 import { effectScope } from 'vue'
 
-import { MemoryLibraryCatalog } from '@open-pencil/core/library'
 import { asDouble } from '@open-pencil/test-support/doubles'
 
 import { setActiveEditorStore, useActiveEditorStoreRef } from '@/app/editor/active-store'
@@ -20,7 +19,6 @@ let editor: EditorStore | undefined
 
 afterEach(() => {
   scope.stop()
-  useLibraryService().places.useCommunity(null)
   active.value = before
   editor?.dispose()
   vi.restoreAllMocks()
@@ -50,10 +48,7 @@ test('offers to find a missing library’s file in a document kept on this compu
 test('offers no file to a document kept in a bucket, which reads none', async () => {
   vi.spyOn(tauriEnv, 'isTauri').mockReturnValue(true)
   editor = createEditorStore()
-  editor.setStorageDocumentSource(
-    { providerId: 's3', containerId: 'team', documentId: 'doc' },
-    'Screens'
-  )
+  editor.setStorageDocumentSource({ providerId: 's3', documentId: 'doc' }, 'Screens')
 
   const status = await stripOf(editor)
 
@@ -62,24 +57,24 @@ test('offers no file to a document kept in a bucket, which reads none', async ()
   ])
 })
 
-test('says a gallery library the document names is gone, not that it names no place', async () => {
+test('keeps a library of a gallery an older version read, and says it is out of reach', async () => {
   editor = createEditorStore()
-  editor.graph.enabledLibraries.set('kit', {
+  const binding = {
     libraryId: 'kit',
     revisionId: 'r1',
     enabled: true,
     location: { kind: 'community' }
-  })
-  // The gallery no longer publishes it.
-  useLibraryService().places.useCommunity(new MemoryLibraryCatalog())
+  } as const
+  editor.graph.enabledLibraries.set('kit', binding)
   setActiveEditorStore(editor)
   scope = effectScope()
   const status = scope.run(() => useDocumentLibraryStatus())
   await useLibraryService().refresh(editor)
 
   expect(status?.issues.value.map((issue) => [issue.problem, issue.placed])).toEqual([
-    ['missing', true]
+    ['elsewhere', true]
   ])
+  expect(editor.graph.enabledLibraries.get('kit')).toEqual(binding)
 })
 
 test('places no file a person located once the document went to a bucket meanwhile', async () => {
@@ -103,10 +98,7 @@ test('places no file a person located once the document went to a bucket meanwhi
   )
   // While the picked file is kept, the document is saved to a bucket.
   vi.spyOn(libraryFiles, 'keepPickedFile').mockImplementation(async () => {
-    document.setStorageDocumentSource(
-      { providerId: 's3', containerId: 'team', documentId: 'doc' },
-      'Doc'
-    )
+    document.setStorageDocumentSource({ providerId: 's3', documentId: 'doc' }, 'Doc')
   })
   setActiveEditorStore(editor)
   scope = effectScope()

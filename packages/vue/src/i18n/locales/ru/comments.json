@@ -27,10 +27,5 @@
   "clusterCount": "Комментарии: {count}",
   "commentDeleted": "Комментарий удалён",
   "hideComments": "Скрыть комментарии",
-  "mentionPeople": "Кого упомянуть",
-  "unread": "Не прочитано",
-  "notifyMention": "Упоминания в комментариях",
-  "notifyReply": "Ответы на ваши комментарии",
-  "notifyReplyHint": "Кто-то отвечает в ветке комментариев, где вы писали.",
   "notifyTitle": "{author} · {document}"
 }

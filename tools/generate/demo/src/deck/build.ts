@@ -6,7 +6,7 @@ import { prepareGraphFonts } from '@open-pencil/core/text'
 import { withMeasuredText, withMeasuringRenderer } from '../build'
 import { createDeck } from './slides'
 
-/** The deck as `.deck` bytes, as the gallery publishes it. */
+/** The deck as `.deck` bytes, as the docs landing opens it. */
 export async function buildDemoDeck(): Promise<Uint8Array> {
   return withMeasuringRenderer((renderer) =>
     withMeasuredText(renderer, async () => {

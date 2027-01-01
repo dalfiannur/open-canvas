@@ -6,8 +6,7 @@ export const storageMessageDefaults = {
   loadingDocuments: 'Loading documents…',
   notConfigured: 'Configure storage before using this workspace.',
   providerS3: 'S3 bucket',
-  notAServer:
-    'Documents and libraries are kept in your bucket, with no server in between. To host Open Canvas for a team, run OpenPencil Cloud.',
+  notAServer: 'Documents and libraries are kept in your bucket, with no server in between.',
   providerR2: 'Cloudflare R2',
   providerAmazonS3: 'Amazon S3',
   providerBackblaze: 'Backblaze B2',

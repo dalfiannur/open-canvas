@@ -49,9 +49,7 @@ export const PACKAGE_ALIASES: Record<string, string> = {
   '#cli/': 'packages/cli/src/',
   '#mcp/': 'packages/mcp/src/',
   '#feedback/': 'packages/feedback/src/',
-  '#feedback-tests/': 'packages/feedback/tests/',
-  '#cloud/': 'packages/cloud/src/',
-  '#cloud-tests/': 'packages/cloud/tests/'
+  '#feedback-tests/': 'packages/feedback/tests/'
 }
 
 export const PACKAGE_ALIAS_OWNERS: Record<string, string> = {
@@ -66,9 +64,7 @@ export const PACKAGE_ALIAS_OWNERS: Record<string, string> = {
   '#cli/': 'packages/cli/',
   '#mcp/': 'packages/mcp/',
   '#feedback/': 'packages/feedback/',
-  '#feedback-tests/': 'packages/feedback/tests/',
-  '#cloud/': 'packages/cloud/',
-  '#cloud-tests/': 'packages/cloud/tests/'
+  '#feedback-tests/': 'packages/feedback/tests/'
 }
 
 function normalizePath(filePath: string) {

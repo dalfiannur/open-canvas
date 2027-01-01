@@ -8,8 +8,6 @@ description: Modifica un file insieme ad altri in tempo reale, parla in una chia
 
 Condividi un file, e chiunque abbia il link lo modifica con te nello stesso momento. Vedete i cursori e le selezioni gli uni degli altri, e gli agenti IA che ciascuno di voi esegue. Le persone si collegano direttamente tra loro, senza un account.
 
-Per i file che si trovano su un server, con accesso, condivisione e cronologia delle versioni, usa [OpenPencil Cloud](/cloud/).
-
 ## Condividere un file
 
 1. Fai clic su **Condividi** in alto a destra.

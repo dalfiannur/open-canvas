@@ -35,7 +35,7 @@ Images in pasted layers are fetched from Figma, so the Figma file they come from
 - **Styles.** You can apply and detach styles, but not yet create or edit them. Use [variables](./variables) for new colors and sizes.
 - **Fonts.** The desktop app uses the fonts on your computer. In the browser, Chrome and Edge can use them too once you allow it. See [Choose a Font](./text-editing#choose-a-font).
 - **Prototyping** isn't here yet. Components can [work like controls](./components#make-a-component-work-like-a-control) in preview, such as a switch that flips.
-- **Version history** is for files on [OpenPencil Cloud](/cloud/).
+- **Version history** isn't here yet. Save a copy of the file to keep an earlier state.
 
 The [Figma Feature Matrix](/reference/figma-compatibility) lists every Figma feature and how far OpenPencil supports it.
 

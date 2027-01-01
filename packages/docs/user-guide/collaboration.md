@@ -8,8 +8,6 @@ description: Edit a file together in real time, talk in a voice call, and follow
 
 Share a file, and everyone with the link edits it with you at the same time. You see each other's cursors and selections, and the AI agents each of you runs. People connect to each other directly, without an account.
 
-For files that live on a server, with sign-in, sharing, and version history, use [OpenPencil Cloud](/cloud/).
-
 ## Share a File
 
 1. Click **Share** at the top right.

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ComarkPlugin, MarkdownDocument } from 'comark'
+import type { MarkdownDocument } from 'comark'
 import { tv } from 'tailwind-variants'
 import { computed, provide, shallowRef, watch, type Component } from 'vue'
 
@@ -19,7 +19,6 @@ const {
   density = 'compact',
   highlightCode = false,
   components,
-  plugins,
   class: className
 } = defineProps<{
   content: string
@@ -29,8 +28,6 @@ const {
   highlightCode?: boolean
   /** Inline components the content uses, written `:name[text]{attributes}`. */
   components?: Record<string, Component>
-  /** Comark plugins of this renderer's own, such as one making mentions their component. */
-  plugins?: readonly ComarkPlugin[]
   class?: string
 }>()
 
@@ -42,20 +39,18 @@ provide(MARKDOWN_ANIMATING, animating)
 const parsed = shallowRef<MarkdownDocument | null>(null)
 let parser: Promise<MarkdownParser> | undefined
 let parserHighlights = highlightCode
-let parserPlugins = plugins
 
 watch(
-  () => [content, streaming.value, highlightCode, plugins] as const,
-  async ([text, isStreaming, highlight, own], _previous, onCleanup) => {
+  () => [content, streaming.value, highlightCode] as const,
+  async ([text, isStreaming, highlight], _previous, onCleanup) => {
     // A parse that finishes after newer content arrived would show the older text.
     let stale = false
     onCleanup(() => {
       stale = true
     })
-    if (!parser || parserHighlights !== highlight || parserPlugins !== own) {
-      parser = createMarkdownParser(highlight, undefined, own)
+    if (!parser || parserHighlights !== highlight) {
+      parser = createMarkdownParser(highlight)
       parserHighlights = highlight
-      parserPlugins = own
     }
     const parse = await parser
     const next = await parse(text, { streaming: isStreaming })

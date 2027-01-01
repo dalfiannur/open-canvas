@@ -6,16 +6,6 @@ import { aiMessageDefaults } from '#vue/i18n/messages/ai'
 import { planMessageDefaults } from '#vue/i18n/messages/ai/plan'
 import { suggestionMessageDefaults } from '#vue/i18n/messages/ai/suggestions'
 import { automationMessageDefaults } from '#vue/i18n/messages/automation'
-import { cloudMessageDefaults } from '#vue/i18n/messages/cloud/editor'
-import { cloudEmbedMessageDefaults } from '#vue/i18n/messages/cloud/embed'
-import { cloudPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal'
-import { appPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/apps'
-import { communityPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/community'
-import { personPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/person'
-import { planPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/plan'
-import { requestPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/requests'
-import { accessTokenPortalMessageDefaults } from '#vue/i18n/messages/cloud/portal/tokens'
-import { cloudWidgetMessageDefaults } from '#vue/i18n/messages/cloud/widget'
 import { codeMessageDefaults } from '#vue/i18n/messages/code'
 import { collaborationMessageDefaults } from '#vue/i18n/messages/collaboration'
 import { commandMessageDefaults } from '#vue/i18n/messages/commands'
@@ -29,6 +19,7 @@ import { figJamMessageDefaults } from '#vue/i18n/messages/figjam'
 import { filesMessageDefaults } from '#vue/i18n/messages/files'
 import { findMessageDefaults } from '#vue/i18n/messages/find'
 import { fontsMessageDefaults } from '#vue/i18n/messages/fonts'
+import { homeMessageDefaults } from '#vue/i18n/messages/home'
 import { mediaMessageDefaults } from '#vue/i18n/messages/media'
 import { menuMessageDefaults } from '#vue/i18n/messages/menu'
 import { pageMessageDefaults } from '#vue/i18n/messages/pages'
@@ -42,6 +33,7 @@ import { typographyPanelMessageDefaults } from '#vue/i18n/messages/panels/typogr
 import { permissionMessageDefaults } from '#vue/i18n/messages/permission'
 import { recoveryMessageDefaults } from '#vue/i18n/messages/recovery'
 import { renameMessageDefaults } from '#vue/i18n/messages/rename'
+import { saveToMessageDefaults } from '#vue/i18n/messages/save-to'
 import { settingsMessageDefaults } from '#vue/i18n/messages/settings'
 import { shapeMessageDefaults } from '#vue/i18n/messages/shapes'
 import { slideMessageDefaults } from '#vue/i18n/messages/slides'
@@ -62,16 +54,6 @@ export const messageDefaults = {
   'ai/plan': planMessageDefaults,
   'ai/suggestions': suggestionMessageDefaults,
   automation: automationMessageDefaults,
-  'cloud/editor': cloudMessageDefaults,
-  'cloud/embed': cloudEmbedMessageDefaults,
-  'cloud/portal': cloudPortalMessageDefaults,
-  'cloud/portal/apps': appPortalMessageDefaults,
-  'cloud/portal/community': communityPortalMessageDefaults,
-  'cloud/portal/person': personPortalMessageDefaults,
-  'cloud/portal/plan': planPortalMessageDefaults,
-  'cloud/portal/requests': requestPortalMessageDefaults,
-  'cloud/portal/tokens': accessTokenPortalMessageDefaults,
-  'cloud/widget': cloudWidgetMessageDefaults,
   code: codeMessageDefaults,
   collaboration: collaborationMessageDefaults,
   commands: commandMessageDefaults,
@@ -85,6 +67,7 @@ export const messageDefaults = {
   files: filesMessageDefaults,
   find: findMessageDefaults,
   fonts: fontsMessageDefaults,
+  home: homeMessageDefaults,
   media: mediaMessageDefaults,
   menu: menuMessageDefaults,
   pages: pageMessageDefaults,
@@ -98,6 +81,7 @@ export const messageDefaults = {
   permission: permissionMessageDefaults,
   recovery: recoveryMessageDefaults,
   rename: renameMessageDefaults,
+  'save-to': saveToMessageDefaults,
   settings: settingsMessageDefaults,
   shapes: shapeMessageDefaults,
   slides: slideMessageDefaults,

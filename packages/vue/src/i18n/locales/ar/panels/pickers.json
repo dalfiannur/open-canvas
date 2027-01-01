@@ -27,7 +27,7 @@
   "generateImageSubmit": "إنشاء",
   "generateImageFailed": "تعذّر إنشاء الصورة.",
   "generateImageSetupHeading": "إعداد إنشاء الصور",
-  "generateImageSetupDescription": "يتطلب إنشاء الصور نموذج تصميم يدعمه مزوّد مثل OpenAI أو Google أو ChatGPT أو OpenPencil Cloud.",
+  "generateImageSetupDescription": "يتطلب إنشاء الصور نموذج تصميم يدعمه مزوّد مثل OpenAI أو Google أو ChatGPT.",
   "photoService": "خدمة الصور",
   "photoCredit": "صورة بواسطة {photographer} على {service}",
   "photoKeyHeading": "ربط {service}",

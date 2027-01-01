@@ -98,27 +98,23 @@ export type MarkdownParser = ReturnType<typeof createSerializedMarkdownParser>
 /**
  * The parser for one renderer. A highlighting parse that fails, as when one of Shiki's grammars
  * cannot load, resets the highlighter, so the next reply with code tries again, and this one
- * renders without highlighting rather than not at all. A renderer's own plugins, such as one
- * that turns comment mentions into their component, run before the security plugin, which then
- * checks what they made like the rest.
+ * renders without highlighting rather than not at all.
  */
 export async function createMarkdownParser(
   highlightCode: boolean,
-  load: () => Promise<MarkdownHighlighting | null> = loadHighlighting,
-  own: readonly ComarkPlugin[] = []
+  load: () => Promise<MarkdownHighlighting | null> = loadHighlighting
 ): Promise<MarkdownParser> {
-  const used = [...own, ...plugins]
   const plain = createSerializedMarkdownParser({
     registerDefaultPlugins: false,
     autoClose,
-    plugins: used
+    plugins
   })
   const highlight = highlightCode ? await load() : null
   if (!highlight) return plain
   const highlighted = createSerializedMarkdownParser({
     registerDefaultPlugins: false,
     autoClose,
-    plugins: [...used, highlight.plugin]
+    plugins: [...plugins, highlight.plugin]
   })
   return async (markdown, options) => {
     try {

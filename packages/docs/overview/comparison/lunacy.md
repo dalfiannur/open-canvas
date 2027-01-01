@@ -11,15 +11,15 @@ description: How OpenPencil and Lunacy, two free desktop design editors that ope
 
 |                     | OpenPencil                                                                                  | Lunacy                                                                    |
 | ------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| License             | Open source: MIT (editor), Apache 2.0 (Cloud server)                                        | Proprietary freeware                                                      |
-| Price               | Free; Cloud plans add storage, editors, and AI credits                                      | Free; paid plans for cloud and team features and unattributed graphics    |
-| Platforms           | Desktop app for macOS, Windows, and Linux, and the browser                                  | Desktop app for macOS, Windows, and Linux, and the browser                |
+| License             | Open source, MIT                                                                            | Proprietary freeware                                                      |
+| Price               | Free                                                                                        | Free; paid plans for cloud and team features and unattributed graphics    |
+| Platforms           | Desktop app for macOS, Windows, and Linux                                                   | Desktop app for macOS, Windows, and Linux, and the browser                |
 | Native format       | Figma `.fig`                                                                                | `.free` and Sketch `.sketch`                                              |
 | `.fig` files        | Opens and saves them; copy and paste with Figma both ways                                   | Opens them                                                                |
 | Works offline       | Yes                                                                                         | Yes, with local documents                                                 |
-| Collaboration       | Peer-to-peer rooms, or OpenPencil Cloud with comments and version history                   | Lunacy's cloud or a private cloud, with comments                          |
-| Self-hosting        | OpenPencil Cloud server                                                                     | Private cloud on your own servers, with a paid license                    |
-| Built-in AI         | Chat assistant with 100+ design tools; your own provider keys or Cloud credits              | AI chat on Icons8's service, plus image tools                             |
+| Collaboration       | Peer-to-peer rooms with comments and voice calls                                            | Lunacy's cloud or a private cloud, with comments                          |
+| Self-hosting        | —                                                                                           | Private cloud on your own servers, with a paid license                    |
+| Built-in AI         | Chat assistant with 100+ design tools; your own provider keys                               | AI chat on Icons8's service, plus image tools                             |
 | Coding agents       | MCP server, plus Claude Code, Codex, Cursor, and others running inside the editor           | MCP server                                                                |
 | Scripting           | Headless CLI and Figma Plugin API–compatible scripting                                      | Plugins through its MCP API                                               |
 | Code export         | Design JSX, HTML, Vue, and React with CSS or Tailwind                                       | CSS inspection                                                            |
@@ -32,11 +32,11 @@ Lunacy opens `.fig` files and saves its own `.free` format or Sketch files, so a
 
 ## Open Source and Hosting
 
-Lunacy is free to use but closed source, and running its private cloud on your own servers takes a paid license. OpenPencil's code is open, and documents can stay on your device, in your own [storage bucket](/user-guide/cloud-storage), or on [OpenPencil Cloud](/cloud/), including a [server your team runs](/cloud/self-hosting/).
+Lunacy is free to use but closed source, and running its private cloud on your own servers takes a paid license. OpenPencil's code is open, and documents stay on your device or in your own [storage bucket](/user-guide/cloud-storage).
 
 ## AI and Automation
 
-Lunacy's AI chat runs on Icons8's service without needing an API key. OpenPencil's [AI assistant](/user-guide/ai-chat) uses your own provider key or Cloud credits, and more than 100 tools are open to coding agents through the [MCP server](/developers/mcp-server). The [CLI](/developers/cli/inspecting) inspects, lints, and exports documents without opening the editor, and [`eval`](/developers/cli/scripting) runs scripts written against the Figma Plugin API.
+Lunacy's AI chat runs on Icons8's service without needing an API key. OpenPencil's [AI assistant](/user-guide/ai-chat) uses your own provider key, and more than 100 tools are open to coding agents through the [MCP server](/developers/mcp-server). The [CLI](/developers/cli/inspecting) inspects, lints, and exports documents without opening the editor, and [`eval`](/developers/cli/scripting) runs scripts written against the Figma Plugin API.
 
 ## Where Lunacy Is Ahead
 

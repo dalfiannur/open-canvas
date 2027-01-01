@@ -36,10 +36,10 @@ async function promptAt(now: number, available: Campaign[]) {
 
 function served(fields: Partial<v.InferInput<typeof campaignSchema>>): Campaign {
   return v.parse(campaignSchema, {
-    id: 'try-cloud',
-    kind: 'cloud',
+    id: 'donate',
+    kind: 'donation',
     placement: 'prompt',
-    content: { en: { title: 'Try Cloud', body: 'Sync your designs.' } },
+    content: { en: { title: 'Donate', body: 'Keep it free.' } },
     timing: { repeatAfterDays: 30, afterActionDays: null },
     ...fields
   })
@@ -59,35 +59,35 @@ describe('campaigns in the app', () => {
     dismissCampaign(offer, 'prompt', shown)
     expect(promptCampaign.value).toBeNull()
     expect(await promptAt(shown + 14 * DAY - 1, [offer])).toBeNull()
-    expect(await promptAt(shown + 14 * DAY, [offer])).toBe('try-cloud')
+    expect(await promptAt(shown + 14 * DAY, [offer])).toBe('donate')
 
     const acted = shown + 14 * DAY
     actOnCampaign(offer, 'prompt', campaignContent(offer, 'en'), acted)
     expect(promptCampaign.value).toBeNull()
     expect(await promptAt(acted + 364 * DAY, [offer])).toBeNull()
-    expect(await promptAt(acted + 365 * DAY, [offer])).toBe('try-cloud')
+    expect(await promptAt(acted + 365 * DAY, [offer])).toBe('donate')
   })
 
   test('shows one prompt a launch, and a week passes between prompts', async () => {
     startCampaignClock(FIRST_RUN)
-    const cloud = served({ priority: 1 })
+    const donation = served({ priority: 1 })
     const release = served({ id: 'release', kind: 'release' })
-    const both = [release, cloud]
+    const both = [release, donation]
     const now = FIRST_RUN + 10 * DAY
-    expect(await promptAt(now, both)).toBe('try-cloud')
+    expect(await promptAt(now, both)).toBe('donate')
     // The same launch shows nothing more.
     await offerCampaignPrompt(now, both)
-    expect(promptCampaign.value?.id).toBe('try-cloud')
+    expect(promptCampaign.value?.id).toBe('donate')
     expect(await promptAt(now + 7 * DAY - 1, [release])).toBeNull()
     expect(await promptAt(now + 7 * DAY, [release])).toBe('release')
   })
 
   test('shows served campaigns only while the daily ping is on', () => {
-    const cloud = served({})
-    receiveCampaigns({ campaigns: [cloud] })
-    expect(campaigns.value.map((campaign) => campaign.id)).toContain('try-cloud')
+    const donation = served({})
+    receiveCampaigns({ campaigns: [donation] })
+    expect(campaigns.value.map((campaign) => campaign.id)).toContain('donate')
     appPreferences.value.sharing.dailyPing = false
-    expect(campaigns.value.map((campaign) => campaign.id)).not.toContain('try-cloud')
+    expect(campaigns.value.map((campaign) => campaign.id)).not.toContain('donate')
   })
 
   test('two offers at once show one prompt', async () => {
@@ -97,7 +97,7 @@ describe('campaigns in the app', () => {
       offerCampaignPrompt(now, [served({})]),
       offerCampaignPrompt(now, [served({ id: 'release', kind: 'release' })])
     ])
-    expect(promptCampaign.value?.id).toBe('try-cloud')
+    expect(promptCampaign.value?.id).toBe('donate')
   })
 
   test('keeps the preferences plain, so they can be cloned and saved', async () => {
@@ -114,17 +114,17 @@ describe('campaigns in the app', () => {
   test("a note shows its placement's served campaign, beside a prompt, until dismissed", async () => {
     startCampaignClock(FIRST_RUN)
     const now = FIRST_RUN + 10 * DAY
-    const note = served({ id: 'cloud-models', placement: 'settings-models' })
+    const note = served({ id: 'models-note', placement: 'settings-models' })
     const available = [served({}), note]
     await offerCampaignPrompt(now, available)
-    expect(promptCampaign.value?.id).toBe('try-cloud')
+    expect(promptCampaign.value?.id).toBe('donate')
 
-    expect((await campaignNote('settings-models', now, available))?.id).toBe('cloud-models')
-    expect(await campaignNote('settings-cloud', now, available)).toBeNull()
+    expect((await campaignNote('settings-models', now, available))?.id).toBe('models-note')
+    expect(await campaignNote('settings-usage', now, available)).toBeNull()
     dismissCampaign(note, 'settings-models', now)
     expect(await campaignNote('settings-models', now + DAY, available)).toBeNull()
     expect((await campaignNote('settings-models', now + 31 * DAY, available))?.id).toBe(
-      'cloud-models'
+      'models-note'
     )
   })
 })

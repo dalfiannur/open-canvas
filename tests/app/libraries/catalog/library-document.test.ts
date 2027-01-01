@@ -144,7 +144,7 @@ describe('a library a bucket document holds', () => {
       getDocumentRevision: async () => (stored.bytes ? '"etag-1"' : null),
       getDocument: async () => {
         if (!stored.bytes) throw new Error('Document not found')
-        return { bytes: stored.bytes, metadata: { name: 'Kit', updatedAt: '' } }
+        return stored.bytes
       }
     })
     const catalog = new LibraryDocumentCatalog(bucketLibraryDocument(adapter, 'kit-document'))

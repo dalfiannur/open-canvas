@@ -55,7 +55,6 @@ Einige Seiten zeigen die Tastenkürzel für deine Tastatur, die du am Ende der S
 - [Exportieren](./exporting) — Bilder, PDF, Folien und Kopieren in andere Apps
 - [Folien](./slides) — eine Präsentation erstellen, animieren und mit Sprechernotizen vorführen
 - [Zusammenarbeit](./collaboration) — eine Datei gemeinsam mit anderen bearbeiten
-- [OpenPencil Cloud](/cloud/) — Dateien in OpenPencil Cloud oder auf dem Server deines Teams
 - [Cloud-Speicher](/user-guide/cloud-storage) — Dateien und Bibliotheken in deinem eigenen S3-kompatiblen Bucket
 
 ## Über OpenPencil

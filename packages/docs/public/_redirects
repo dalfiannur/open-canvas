@@ -1,7 +1,3 @@
-# Cloud's plans: the pricing page is billing's own, on its own address, where a visitor signed in
-# to Cloud is known as it opens.
-/pricing https://billing.openpencil.dev/pricing 302
-
 # Legacy documentation routes
 /guide/getting-started /getting-started 301
 /guide/features /overview/features 301
@@ -78,13 +74,6 @@
 /it/developers/sdk/api/advanced/use-color-variable-binding /developers/sdk/api/advanced/use-color-binding-provider 301
 /pl/developers/sdk/api/advanced/use-color-variable-binding /developers/sdk/api/advanced/use-color-binding-provider 301
 /ru/developers/sdk/api/advanced/use-color-variable-binding /developers/sdk/api/advanced/use-color-binding-provider 301
-
-# OpenPencil Cloud moved to its own section
-/user-guide/openpencil-cloud /cloud/ 301
-/reference/self-hosting-cloud /cloud/self-hosting/ 301
-/overview/legal/terms /cloud/legal/terms 301
-/overview/legal/privacy /cloud/legal/privacy 301
-/overview/legal/subprocessors /cloud/legal/subprocessors 301
 
 # The Programmable section became Developers; its pages about using the editor joined the user guide
 /programmable/ai-chat /user-guide/ai-chat 301

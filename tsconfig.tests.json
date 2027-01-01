@@ -26,7 +26,6 @@
       "#mcp/*": ["./packages/mcp/src/*"],
       "@open-pencil/harness": ["./packages/harness/src/index.ts"],
       "#feedback/*": ["./packages/feedback/src/*"],
-      "@open-pencil/cloud/*": ["./packages/cloud/src/*"],
       "#dom-css/*": ["./packages/dom-css/src/*"],
       "#tests/*": ["./tests/*"],
       "#docs-config/*": ["./packages/docs/.vitepress/*"],
@@ -61,8 +60,6 @@
       "#sketch/*": ["./packages/sketch/src/*"],
       "@open-pencil/sketch": ["./packages/sketch/src/index.ts"],
       "#cli-tests/*": ["./packages/cli/tests/*"],
-      "#cloud/*": ["./packages/cloud/src/*"],
-      "#cloud-tests/*": ["./packages/cloud/tests/*"],
       "#oxlint-plugin/*": ["./packages/oxlint-plugin/src/*"],
       "#oxlint-plugin-tests/*": ["./packages/oxlint-plugin/tests/*"]
     },

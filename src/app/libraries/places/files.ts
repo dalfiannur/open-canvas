@@ -62,8 +62,8 @@ function browserKeepsFiles(): boolean {
 
 /**
  * Whether the document can use library files: one kept on this computer, on the desktop or in a
- * browser that can be given files. A document kept in a bucket or a workspace uses libraries kept
- * there, which others who open it reach too.
+ * browser that can be given files. A document kept in a bucket uses libraries kept there, which
+ * others who open it reach too.
  */
 export function usesLibraryFiles(editor: EditorStore): boolean {
   return !editor.getStorageBinding() && (isTauri() || browserKeepsFiles())

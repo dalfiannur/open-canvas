@@ -8,7 +8,6 @@ export type AIChatFailureReason =
   | 'authentication'
   | 'forbidden'
   | 'insufficient-credit'
-  | 'cloud-credits-exhausted'
   | 'context-limit'
   | 'model-not-found'
   | 'agent-not-installed'
@@ -24,8 +23,6 @@ export type AIChatFailure = {
   detail?: string
   statusCode?: number
   retryable?: boolean
-  /** With `cloud-credits-exhausted`: when the workspace's allowance renews, if the service said. */
-  resetsAt?: string
 }
 
 export type ProviderErrorShape = {

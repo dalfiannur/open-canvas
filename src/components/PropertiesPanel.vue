@@ -7,11 +7,9 @@ import { resolveEditorProfile } from '@open-pencil/core'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { useAIChat } from '@/app/ai/chat/use'
-import { isVersionHistoryOpen } from '@/app/cloud/integration'
 import { useEditorStore } from '@/app/editor/active-store'
 import { countIssues } from '@/app/editor/design-check/issues'
 import ChatPanel from '@/components/chat/ChatPanel.vue'
-import { CloudVersionHistory } from '@/components/cloud/integration'
 import propertiesTabsTheme from '@/theme/panel/properties-tabs'
 
 import CodePanel from './CodePanel.vue'
@@ -34,8 +32,6 @@ const store = useEditorStore()
 const tabStyles = propertiesTabs()
 /** The Comment tool turns the sidebar into the comments list, as in Figma; the tabs keep their state. */
 const commenting = computed(() => store.state.activeTool === 'COMMENT')
-/** Version history takes the sidebar while it is open, for the document and a version alike. */
-const history = computed(() => isVersionHistoryOpen(store))
 
 /** Whether the document has design lint: a board has none, as FigJam has none. */
 const lints = computed(() => resolveEditorProfile(store.state).lint)
@@ -64,13 +60,8 @@ const problemCount = computed(() => {
     class="flex min-w-0 flex-1 flex-col overflow-hidden border-s border-border bg-panel"
     style="contain: paint layout style"
   >
-    <CloudVersionHistory v-if="history" />
-    <CommentsPanel v-else-if="commenting" />
-    <TabsRoot
-      v-show="!commenting && !history"
-      v-model="activeTab"
-      class="flex min-h-0 flex-1 flex-col"
-    >
+    <CommentsPanel v-if="commenting" />
+    <TabsRoot v-show="!commenting" v-model="activeTab" class="flex min-h-0 flex-1 flex-col">
       <TabsList :class="tabStyles.list()">
         <TabsTrigger
           value="design"

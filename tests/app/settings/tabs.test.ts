@@ -65,7 +65,7 @@ test('settings tabs associate panels and support vertical keyboard navigation', 
     ['editor', 'fonts'],
     ['fonts', 'storage'],
     ['storage', 'notifications'],
-    ['cloud', 'ai']
+    ['notifications', 'ai']
   ] as const) {
     pressKey(testId(`settings-section-${from}`), 'ArrowDown')
     await settleFully(panel)

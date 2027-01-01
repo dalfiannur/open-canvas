@@ -7,7 +7,6 @@ import { computed } from 'vue'
 import type { DonationSource, MetricsSnapshot } from '@open-pencil/feedback/contract'
 
 import {
-  formatBytes,
   formatCount,
   formatCountry,
   formatDay,
@@ -36,7 +35,6 @@ import RetentionChart from './RetentionChart.vue'
 import StepReturns from './StepReturns.vue'
 import type {
   DailyActiveDay,
-  DailyCloud,
   DailyContributors,
   DailyInstalls,
   DailyNpm,
@@ -58,9 +56,8 @@ const DONATION_SOURCES: Record<DonationSource, string> = {
 
 /**
  * Day-to-day numbers in one place: anonymous daily pings and Cloudflare visits for reach,
- * PostHog for what the installs that share stats do, GitHub and Cloud for growth, and the
- * repository's activity. The range scopes everything below it; `snapshot` already holds only
- * those days.
+ * PostHog for what the installs that share stats do, and GitHub for growth and the repository's
+ * activity. The range scopes everything below it; `snapshot` already holds only those days.
  */
 const {
   host,
@@ -152,10 +149,6 @@ const covered = (rows: { day: string }[]) =>
 const added = (daily: Growth) => (daily.length ? sumBy(daily, (day) => day.added) : undefined)
 const growthDetail = (daily: Growth) => (daily.length ? covered(daily) : 'no daily history yet')
 const fullTrend = (daily: Growth) => trendOf(daily, (day) => day.added)
-const cloud = computed(() => snapshot.cloud)
-const signUps = computed(() =>
-  cloud.value?.days.length ? sumBy(cloud.value.days, (day) => day.signUps) : undefined
-)
 
 // What the steps can't vouch for: replayed pings recede, and pings from versions without steps,
 // which nothing can check, take a faint warning color so the two never read as one grey.
@@ -170,21 +163,11 @@ const INSTALL_SERIES: DailySeries<keyof DailyActiveDay & string>[] = [
   { key: 'desktop', name: 'Desktop', color: 'var(--color-chart-1)' },
   { key: 'web', name: 'Web', color: 'var(--color-chart-2)' }
 ]
-// The web app keeps the web installs' color at either address; the site takes the next one.
+// The web app keeps the web installs' color; the site takes the next one.
 const VISIT_SERIES: DailySeries<keyof DailyVisits & string>[] = [
   { key: 'site', name: 'openpencil.dev', color: 'var(--color-chart-3)' },
-  { key: 'cloud', name: 'cloud.openpencil.dev', color: 'var(--color-chart-1)' },
   { key: 'app', name: 'app.openpencil.dev', color: 'var(--color-chart-2)' }
 ]
-const CLOUD_ACCOUNT_SERIES: DailySeries<'activeAccounts' | 'signUps'>[] = [
-  { key: 'activeAccounts', name: 'Active accounts', color: 'var(--color-chart-1)' },
-  { key: 'signUps', name: 'Sign-ups', color: 'var(--color-chart-3)' }
-]
-const CLOUD_DOCUMENT_SERIES: DailySeries<keyof DailyCloud & ('documentsCreated' | 'revisions')>[] =
-  [
-    { key: 'revisions', name: 'Saves', color: 'var(--color-chart-1)' },
-    { key: 'documentsCreated', name: 'Documents created', color: 'var(--color-chart-3)' }
-  ]
 const CONTRIBUTOR_SERIES: DailySeries<'community' | 'team'>[] = [
   { key: 'community', name: 'Community', color: 'var(--color-chart-1)' },
   { key: 'team', name: 'Team', color: 'var(--color-chart-3)' }
@@ -265,7 +248,7 @@ const uncheckedShare = computed(() => {
 const reachedEditor = computed(() => {
   const visits = sumBy(
     snapshot.visits.filter((day) => fullDaySet.value.has(day.day)),
-    (day) => day.app + day.cloud
+    (day) => day.app
   )
   const web = sumBy(
     snapshot.dailyActive.filter((day) => fullDaySet.value.has(day.day)),
@@ -362,17 +345,6 @@ const sharingNote = computed(() => {
             :change="added(snapshot.github.stars.daily)"
             :detail="growthDetail(snapshot.github.stars.daily)"
             :trend="fullTrend(snapshot.github.stars.daily)"
-          />
-          <MetricsTile
-            label="Cloud accounts"
-            :value="cloud?.totals?.accounts ?? null"
-            :change="signUps"
-            :detail="
-              cloud
-                ? `${covered(cloud.days)} · as of ${cloud.totals ? formatDay(cloud.totals.day) : 'the first snapshot'}`
-                : 'not recorded yet'
-            "
-            :trend="cloud ? trendOf(cloud.days, (day) => day.signUps) : undefined"
           />
         </div>
 
@@ -570,66 +542,29 @@ const sharingNote = computed(() => {
 
         <section :class="ui.section()" aria-labelledby="metrics-growth">
           <h2 id="metrics-growth" :class="ui.sectionHeading()">Growth</h2>
-          <div :class="ui.row()">
-            <MetricsCard
-              heading="GitHub"
-              :note="
-                snapshot.github.referrers.day
-                  ? `Repository views per day, and the sites that sent visitors in the 14 days to ${formatDay(snapshot.github.referrers.day)}`
-                  : 'Repository views per day'
-              "
-            >
-              <DailyChart
-                label="Repository views and unique visitors"
-                :days="snapshot.github.traffic"
-                :series="TRAFFIC_SERIES"
-                :today="snapshot.today"
-                :height="200"
-              />
-              <BarList
-                class="text-xs"
-                :data="snapshot.github.referrers.top"
-                :value-formatter="formatCount"
-                :row-height="28"
-                :is-animation-active="false"
-              />
-            </MetricsCard>
-            <MetricsCard
-              heading="Cloud"
-              note="Counts from OpenPencil Cloud per finished day. Active accounts signed in or saved a revision; editing in a shared room alone is not counted."
-            >
-              <template v-if="cloud?.totals" #aside>
-                {{ formatCount(cloud.totals.documents) }} documents ·
-                {{ formatBytes(cloud.totals.storageBytes) }}
-              </template>
-              <template v-if="cloud">
-                <DailyChart
-                  label="Cloud's active accounts and sign-ups per day"
-                  :days="cloud.days"
-                  :series="CLOUD_ACCOUNT_SERIES"
-                  :today="snapshot.today"
-                  :height="160"
-                />
-                <h4 :class="ui.sectionLabel()">Documents</h4>
-                <DailyChart
-                  label="Cloud saves and documents created per day"
-                  :days="cloud.days"
-                  :series="CLOUD_DOCUMENT_SERIES"
-                  :today="snapshot.today"
-                  :height="160"
-                />
-              </template>
-              <AppPlaceholder
-                v-else
-                size="compact"
-                :fill="false"
-                label="Not recorded yet"
-                description="The nightly snapshot at 00:05 UTC reads Cloud's counts, its past days included."
-              >
-                <template #icon><icon-lucide-cloud class="size-4" /></template>
-              </AppPlaceholder>
-            </MetricsCard>
-          </div>
+          <MetricsCard
+            heading="GitHub"
+            :note="
+              snapshot.github.referrers.day
+                ? `Repository views per day, and the sites that sent visitors in the 14 days to ${formatDay(snapshot.github.referrers.day)}`
+                : 'Repository views per day'
+            "
+          >
+            <DailyChart
+              label="Repository views and unique visitors"
+              :days="snapshot.github.traffic"
+              :series="TRAFFIC_SERIES"
+              :today="snapshot.today"
+              :height="200"
+            />
+            <BarList
+              class="text-xs"
+              :data="snapshot.github.referrers.top"
+              :value-formatter="formatCount"
+              :row-height="28"
+              :is-animation-active="false"
+            />
+          </MetricsCard>
         </section>
 
         <section :class="ui.section()" aria-labelledby="metrics-packages">

@@ -4,13 +4,14 @@ import { isEmptyObject } from 'es-toolkit'
 import { isValid } from 'js-base64'
 import * as v from 'valibot'
 
-import { searchResponseSchema, type SearchResult } from '@open-pencil/cloud/contract'
 import {
   photoPlacementOutputSchema,
   photoSearchOutputSchema,
   type StockPhoto
 } from '@open-pencil/core/tools'
 import { isRecord } from '@open-pencil/std/records'
+
+import { searchResponseSchema, type SearchResult } from '@/app/ai/search/schema'
 
 export type ChatMessagePart = UIMessagePart<UIDataTypes, UITools>
 export type ToolCallPart = Extract<ChatMessagePart, { toolCallId: string }>

@@ -4,7 +4,6 @@ import { computed, ref, watch } from 'vue'
 
 import {
   AI_PROVIDERS,
-  DEFAULT_AI_MODEL,
   DEFAULT_AI_PROVIDER,
   type AIProviderID,
   providerKind
@@ -12,7 +11,9 @@ import {
 
 import type { AgentChoices } from '@/app/ai/agents/acp/options'
 import { agentCapabilities, isAgentProvider } from '@/app/ai/models/agent'
+import { DEFAULT_MAX_OUTPUT_TOKENS, freshModelSettings } from '@/app/ai/models/fresh'
 import { profileModelID } from '@/app/ai/models/language-model'
+import { assignmentsWithoutRemovedProvider } from '@/app/ai/models/removed-provider'
 import {
   readAIModelSettingsStorage,
   readLegacyAIModelStorage,
@@ -35,10 +36,6 @@ import {
 } from '@/app/ai/models/types'
 import { HUGGING_FACE_CREDENTIAL_PROFILE } from '@/app/ai/providers/huggingface/credential'
 
-const LEGACY_CONNECTION_ID = 'connection-default'
-const LEGACY_MODEL_ID: AIModelProfileId = 'model-default'
-export const DEFAULT_MAX_OUTPUT_TOKENS = 16_384
-
 function isProviderID(value: unknown): value is AIProviderID {
   return (
     typeof value === 'string' &&
@@ -52,7 +49,6 @@ const connectionSchema = v.object({
   customBaseURL: v.fallback(v.string(), ''),
   customAPIType: v.fallback(v.picklist(['completions', 'responses']), 'completions'),
   credentialProfileId: v.pipe(v.string(), v.minLength(1)),
-  cloudWorkspaceId: v.fallback(v.optional(v.string()), undefined),
   huggingFaceEndpoint: v.fallback(v.optional(v.string()), undefined),
   huggingFaceImageEndpoint: v.fallback(v.optional(v.string()), undefined),
   imageModel: v.fallback(v.optional(v.string()), undefined)
@@ -190,10 +186,10 @@ export function parseAIModelSettings(value: unknown): AIModelSettings | null {
   const models = stored.output.models
     .map((profile) => parseProfile(profile, connectionIds))
     .filter((profile) => profile !== null)
+  const rawAssignments = assignmentsWithoutRemovedProvider(stored.output, connections, models)
   if (!models.length) return null
   hydrateCapabilities(models, connections)
   const modelIds = new Set(models.map((profile) => profile.id))
-  const rawAssignments = stored.output.assignments
   const rawDesign = typeof rawAssignments.design === 'string' ? rawAssignments.design : ''
   const design = rawDesign.startsWith('model-') ? (rawDesign as AIModelProfileId) : models[0].id
   const resolvedDesign = modelIds.has(design) ? design : models[0].id
@@ -211,47 +207,43 @@ export function parseAIModelSettings(value: unknown): AIModelSettings | null {
 }
 
 function legacySettings(): AIModelSettings {
+  const { connection, model, assignments } = freshModelSettings()
   const storedProvider = readLegacyAIModelStorage('ai-provider')
   const providerID = isProviderID(storedProvider) ? storedProvider : DEFAULT_AI_PROVIDER
   const provider = AI_PROVIDERS.find((definition) => definition.id === providerID)
-  const modelID = readLegacyAIModelStorage('ai-model') ?? provider?.defaultModel ?? DEFAULT_AI_MODEL
+  const modelID = readLegacyAIModelStorage('ai-model') ?? provider?.defaultModel ?? model.modelID
   const customModelID = readLegacyAIModelStorage('ai-custom-model') ?? ''
   const displayModel = profileModelID({ modelID, customModelID })
   const name = displayModel
     ? provider?.models.find((model) => model.id === displayModel)?.name || displayModel
-    : 'Design model'
+    : model.name
   const maxOutputTokens = Number(readLegacyAIModelStorage('ai-max-output-tokens'))
   const curatedCapabilities = customModelID ? null : curatedModelCapabilities(providerID, modelID)
   return {
     version: 1,
     connections: [
       {
-        id: LEGACY_CONNECTION_ID,
+        ...connection,
         providerID,
         customBaseURL: readLegacyAIModelStorage('ai-base-url') ?? '',
         customAPIType:
-          readLegacyAIModelStorage('ai-api-type') === 'responses' ? 'responses' : 'completions',
-        credentialProfileId: 'default'
+          readLegacyAIModelStorage('ai-api-type') === 'responses' ? 'responses' : 'completions'
       }
     ],
     models: [
       {
-        id: LEGACY_MODEL_ID,
+        ...model,
         name,
-        connectionId: LEGACY_CONNECTION_ID,
         modelID,
         customModelID,
         maxOutputTokens: Number.isFinite(maxOutputTokens)
           ? maxOutputTokens
           : DEFAULT_MAX_OUTPUT_TOKENS,
-        thinkingLevel: 'default',
-        capabilities: curatedCapabilities ?? ['tools']
+        capabilities: curatedCapabilities ?? model.capabilities
       }
     ],
     assignments: {
-      design: LEGACY_MODEL_ID,
-      review: 'design',
-      fast: 'design',
+      ...assignments,
       vision: curatedCapabilities?.includes('vision') ? 'design' : null
     }
   }
@@ -316,7 +308,6 @@ function connectionMatchesDraft(
     connection.providerID === draft.providerID &&
     connection.customBaseURL === draft.customBaseURL.trim() &&
     connection.customAPIType === draft.customAPIType &&
-    (connection.cloudWorkspaceId ?? '') === (draft.cloudWorkspaceId ?? '') &&
     (connection.huggingFaceEndpoint ?? '') === (draft.huggingFaceEndpoint ?? '') &&
     (connection.huggingFaceImageEndpoint ?? '') === (draft.huggingFaceImageEndpoint ?? '')
   )
@@ -347,7 +338,6 @@ function connectionForDraft(draft: AIModelProfileDraft): AIModelConnection {
     customAPIType: draft.customAPIType,
     credentialProfileId:
       draft.providerID === 'huggingface-endpoints' ? HUGGING_FACE_CREDENTIAL_PROFILE : id,
-    cloudWorkspaceId: draft.cloudWorkspaceId || undefined,
     huggingFaceEndpoint: draft.huggingFaceEndpoint || undefined,
     huggingFaceImageEndpoint: draft.huggingFaceImageEndpoint || undefined,
     imageModel: draft.imageModel?.trim() || undefined
@@ -369,7 +359,6 @@ function draftForProfile(
     customModelID: profile.customModelID,
     customBaseURL: connection.customBaseURL,
     customAPIType: connection.customAPIType,
-    cloudWorkspaceId: connection.cloudWorkspaceId,
     huggingFaceEndpoint: connection.huggingFaceEndpoint,
     huggingFaceImageEndpoint: connection.huggingFaceImageEndpoint,
     imageModel: connection.imageModel,
@@ -393,7 +382,6 @@ function newProfileDraft(connection: AIModelConnection | null): AIModelProfileDr
     customModelID: '',
     customBaseURL: connection?.customBaseURL ?? '',
     customAPIType: connection?.customAPIType ?? 'completions',
-    cloudWorkspaceId: connection?.cloudWorkspaceId,
     huggingFaceEndpoint: connection?.huggingFaceEndpoint,
     huggingFaceImageEndpoint: connection?.huggingFaceImageEndpoint,
     imageModel: connection?.imageModel,

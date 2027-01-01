@@ -1,8 +1,8 @@
-import { holdsUnkeptEdits, type ClosableDocument } from './controller'
+import type { ClosableDocument } from './controller'
 import { requestDocumentClose } from './prompt'
 
 interface OpenDocument extends ClosableDocument {
-  state: { documentName: string; roomKeepsEdits: boolean }
+  state: { documentName: string }
   persistRecoveryNow(): Promise<void>
   discardRecovery(): Promise<void>
 }
@@ -19,7 +19,7 @@ export async function confirmAllDocuments(
       current.length === documents.length &&
       current.every(
         (document) =>
-          documents.includes(document) && (discarded.has(document) || !holdsUnkeptEdits(document))
+          documents.includes(document) && (discarded.has(document) || !document.hasUnsavedChanges())
       )
     )
   }

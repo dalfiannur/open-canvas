@@ -11,15 +11,15 @@ description: Wie sich OpenPencil und Lunacy, zwei kostenlose Desktop-Design-Edit
 
 |                     | OpenPencil                                                                                            | Lunacy                                                                                       |
 | ------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Lizenz              | Open Source: MIT (Editor), Apache 2.0 (Cloud-Server)                                                  | Proprietäre Freeware                                                                         |
-| Preis               | Kostenlos; Cloud-Tarife bieten zusätzlich Speicher, Editoren und KI-Guthaben                          | Kostenlos; kostenpflichtige Tarife für Cloud- und Teamfunktionen und Grafiken ohne Namensnennung |
-| Plattformen         | Desktop-App für macOS, Windows und Linux sowie Browser                                                | Desktop-App für macOS, Windows und Linux sowie Browser                                       |
+| Lizenz              | Open Source, MIT                                                                                      | Proprietäre Freeware                                                                         |
+| Preis               | Kostenlos                                                                                             | Kostenlos; kostenpflichtige Tarife für Cloud- und Teamfunktionen und Grafiken ohne Namensnennung |
+| Plattformen         | Desktop-App für macOS, Windows und Linux                                                              | Desktop-App für macOS, Windows und Linux sowie Browser                                       |
 | Natives Format      | Figma `.fig`                                                                                          | `.free` und Sketch `.sketch`                                                                 |
 | `.fig`-Dateien      | Öffnet und speichert sie; Kopieren und Einfügen mit Figma in beide Richtungen                         | Öffnet sie                                                                                   |
 | Offline nutzbar     | Ja                                                                                                    | Ja, mit lokalen Dokumenten                                                                   |
-| Zusammenarbeit      | Peer-to-Peer-Räume oder OpenPencil Cloud mit Kommentaren und Versionsverlauf                          | Cloud von Lunacy oder eine private Cloud, mit Kommentaren                                    |
-| Self-Hosting        | OpenPencil-Cloud-Server                                                                               | Private Cloud auf eigenen Servern, mit kostenpflichtiger Lizenz                              |
-| Integrierte KI      | Chat-Assistent mit über 100 Designwerkzeugen; eigene Anbieterschlüssel oder Cloud-Guthaben            | KI-Chat über den Dienst von Icons8, dazu Bildwerkzeuge                                       |
+| Zusammenarbeit      | Peer-to-Peer-Räume mit Kommentaren und Sprachanrufen                                                  | Cloud von Lunacy oder eine private Cloud, mit Kommentaren                                    |
+| Self-Hosting        | —                                                                                                     | Private Cloud auf eigenen Servern, mit kostenpflichtiger Lizenz                              |
+| Integrierte KI      | Chat-Assistent mit über 100 Designwerkzeugen; eigene Anbieterschlüssel                                | KI-Chat über den Dienst von Icons8, dazu Bildwerkzeuge                                       |
 | Coding-Agenten      | MCP-Server sowie Claude Code, Codex, Cursor und andere, die im Editor laufen                          | MCP-Server                                                                                   |
 | Skripte             | Headless-CLI und mit der Figma Plugin API kompatible Skripte                                          | Plugins über seine MCP-API                                                                   |
 | Codeexport          | Design JSX, HTML, Vue und React mit CSS oder Tailwind                                                 | CSS-Inspektion                                                                               |
@@ -32,11 +32,11 @@ Lunacy öffnet `.fig`-Dateien und speichert im eigenen `.free`-Format oder als S
 
 ## Open Source und Hosting
 
-Lunacy ist kostenlos nutzbar, aber Closed Source, und seine private Cloud auf eigenen Servern zu betreiben erfordert eine kostenpflichtige Lizenz. Der Code von OpenPencil ist offen, und Dokumente können auf dem eigenen Gerät, im eigenen [Storage-Bucket](/user-guide/cloud-storage) oder in [OpenPencil Cloud](/cloud/) bleiben, auch auf einem [vom eigenen Team betriebenen Server](/cloud/self-hosting/).
+Lunacy ist kostenlos nutzbar, aber Closed Source, und seine private Cloud auf eigenen Servern zu betreiben erfordert eine kostenpflichtige Lizenz. Der Code von OpenPencil ist offen, und Dokumente bleiben auf dem eigenen Gerät oder im eigenen [Storage-Bucket](/user-guide/cloud-storage).
 
 ## KI und Automatisierung
 
-Der KI-Chat von Lunacy läuft über den Dienst von Icons8 und braucht keinen API-Schlüssel. Der [KI-Assistent](/de/user-guide/ai-chat) von OpenPencil nutzt einen eigenen Anbieterschlüssel oder Cloud-Guthaben, und über 100 Werkzeuge stehen Coding-Agenten über den [MCP-Server](/developers/mcp-server) offen. Die [CLI](/de/developers/cli/inspecting) untersucht, prüft und exportiert Dokumente, ohne den Editor zu öffnen, und [`eval`](/de/developers/cli/scripting) führt Skripte aus, die gegen die Figma Plugin API geschrieben sind.
+Der KI-Chat von Lunacy läuft über den Dienst von Icons8 und braucht keinen API-Schlüssel. Der [KI-Assistent](/de/user-guide/ai-chat) von OpenPencil nutzt einen eigenen Anbieterschlüssel, und über 100 Werkzeuge stehen Coding-Agenten über den [MCP-Server](/developers/mcp-server) offen. Die [CLI](/de/developers/cli/inspecting) untersucht, prüft und exportiert Dokumente, ohne den Editor zu öffnen, und [`eval`](/de/developers/cli/scripting) führt Skripte aus, die gegen die Figma Plugin API geschrieben sind.
 
 ## Wo Lunacy voraus ist
 

@@ -20,7 +20,7 @@ import { LibraryAccessError, LibraryFileMissingError } from './library-document'
 /**
  * Why a document can't read a library it uses: the app may not read its file yet, the file is not
  * where the document says, the document can't reach that kind of place (a file from a bucket
- * document, another workspace, a bucket not set up here), or the place can't be read now.
+ * document, a bucket not set up here), or the place can't be read now.
  */
 export type LibraryProblem = 'access' | 'missing' | 'elsewhere' | 'unavailable'
 

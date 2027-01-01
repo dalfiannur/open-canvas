@@ -35,7 +35,7 @@ Obrazy we wklejonych warstwach są pobierane z Figmy, więc plik Figmy, z które
 - **Style.** Możesz stosować i odłączać style, ale nie możesz jeszcze ich tworzyć ani edytować. Do nowych kolorów i rozmiarów używaj [zmiennych](./variables).
 - **Czcionki.** Aplikacja desktopowa używa czcionek zainstalowanych na komputerze. W przeglądarce Chrome i Edge też mogą z nich korzystać, gdy na to zezwolisz. Zobacz [Wybieranie czcionki](./text-editing#wybieranie-czcionki).
 - **Prototypowania** jeszcze nie ma. W podglądzie komponenty mogą [działać jak kontrolki](./components#zamiana-komponentu-w-kontrolke), na przykład przełącznik, który się przestawia.
-- **Historia wersji** jest dostępna dla plików w [OpenPencil Cloud](/cloud/).
+- **Historii wersji** jeszcze nie ma. Zapisz kopię pliku, aby zachować wcześniejszy stan.
 
 [Zgodność z Figmą](/pl/reference/figma-compatibility) zawiera listę wszystkich funkcji Figmy i tego, w jakim stopniu OpenPencil je obsługuje.
 

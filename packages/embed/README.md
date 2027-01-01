@@ -1,6 +1,6 @@
 # @open-pencil/embed
 
-The messages between an OpenPencil frame and the page around it, for the self-hosted web app and Cloud embeds alike. It depends only on [Valibot](https://valibot.dev), [ufo](https://github.com/unjs/ufo), and `@open-pencil/std`.
+The messages between an OpenPencil frame and the page around it, for the self-hosted web app. It depends only on [Valibot](https://valibot.dev), [ufo](https://github.com/unjs/ufo), and `@open-pencil/std`.
 
 `embedOpenPencil` puts an OpenPencil frame in place of an element, names your page as its `embedder`, and resolves once the frame answers:
 
@@ -32,6 +32,6 @@ For a frame your page already has, `connectOpenPencil(iframe, { save })` connect
 | `opened({ name })` | frame event | The frame shows a document. |
 | `edited({ edited })` | frame event | The document's edits are, or are no longer, unsaved. |
 
-A request that fails rejects with `EmbedRequestError` and the other side's reason. Cloud embeds, which only show a document, connect and say `opened`, and refuse `open` and `export`.
+A request that fails rejects with `EmbedRequestError` and the other side's reason.
 
 Each side reads only messages from the window it talks to and from the origin it was given, and posts only to that origin. Files cross as `File` objects, so nothing your page holds is detached.

@@ -3,6 +3,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 
 import { expectDefined } from '@open-pencil/test-support/assert'
 
+import { useCollabIdentity } from '@/app/collab/identity'
 import { shareDocument } from '@/app/collab/rooms'
 import { createEditorStore, type EditorStore } from '@/app/editor/session'
 import { addAgent, presenceOf } from '@/app/presence/registry'
@@ -141,7 +142,7 @@ test('an MCP session shows as an agent at the layers it touches, to collaborator
     PresenceAvatars,
     {
       rows: presenceRows(
-        { name: 'Guest', color: guest.session.identity.color, agents: [] },
+        { name: 'Guest', color: useCollabIdentity().color, agents: [] },
         guest.session.peers.value,
         () => undefined
       ),

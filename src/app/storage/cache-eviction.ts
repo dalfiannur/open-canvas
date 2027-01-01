@@ -1,5 +1,6 @@
 import { compareCodeUnits } from '@open-pencil/std/strings'
 
+import { storageProviderAvailable } from '@/app/integrations/storage/runtime'
 import { getLocalCanvasStore } from '@/app/storage/local-store'
 
 /** Keep at most this much cached fig data on device (metas/thumbs are tiny and stay). */
@@ -7,8 +8,8 @@ export const FIG_CACHE_BUDGET_BYTES = 500 * 1024 * 1024
 
 /**
  * Evict least-recently-opened fig blobs until the cache fits the budget.
- * Only fully synced, non-tombstoned, not-currently-open canvases qualify —
- * evicting never loses data, it just forces a re-download on next open.
+ * Only fully synced, non-tombstoned, not-currently-open canvases of a provider this build has
+ * qualify — evicting never loses data, it just forces a re-download on next open.
  * Returns the number of evicted figs.
  */
 export async function evictLocalFigCache(
@@ -31,6 +32,7 @@ export async function evictLocalFigCache(
     }
     totalBytes += size
     if (m.tombstoned || m.syncStatus !== 'synced' || excludeIds.has(m.id)) continue
+    if (!storageProviderAvailable(m)) continue
     candidates.push({
       id: m.id,
       size,

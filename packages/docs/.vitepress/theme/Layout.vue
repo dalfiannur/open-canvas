@@ -4,7 +4,6 @@ import DefaultTheme from 'vitepress/theme'
 import { onMounted, watch } from 'vue'
 
 import GitHubButton from './site/GitHubButton.vue'
-import OpenAppButton from './site/OpenAppButton.vue'
 import ShortcutsSetting from './site/ShortcutsSetting.vue'
 import SiteFooter from './site/SiteFooter.vue'
 import SupportBanner from './site/SupportBanner.vue'
@@ -13,7 +12,7 @@ import ThemeButton from './site/ThemeButton.vue'
 const { page, site } = useData()
 
 /*
- * Some sections, such as Cloud, are English only. The built site redirects a translated address
+ * Some pages are English only. The built site redirects a translated address
  * with no page to the English one (`locales/fallbacks.ts`); this does the same where those rules
  * are not served, such as the dev server.
  */
@@ -37,8 +36,8 @@ onMounted(() =>
 )
 </script>
 
-<!-- The default layout with the donation banner above the header, the editor as the header's
-     button, GitHub and the theme beside it, and the site footer in place of VitePress's one-line
+<!-- The default layout with the donation banner above the header, GitHub and the theme as
+     header buttons, and the site footer in place of VitePress's one-line
      footer. -->
 <template>
   <DefaultTheme.Layout>
@@ -48,10 +47,6 @@ onMounted(() =>
     <template #nav-bar-content-after>
       <ThemeButton />
       <GitHubButton />
-      <OpenAppButton place="bar" />
-    </template>
-    <template #nav-screen-content-after>
-      <OpenAppButton place="screen" />
     </template>
     <template #sidebar-nav-after>
       <ShortcutsSetting />
@@ -65,8 +60,8 @@ onMounted(() =>
 <style>
 /*
  * From 1320px the header shows its settings as icons, instead of folding them into ⋯ below 1280px
- * as VitePress does: language, theme, and Discord, each a tile on hover, then the GitHub and
- * editor buttons. VitePress's theme switch gives way to the icon. Narrower, there is no room for
+ * as VitePress does: language, theme, and Discord, each a tile on hover, then the GitHub
+ * button. VitePress's theme switch gives way to the icon. Narrower, there is no room for
  * them beside the links, and VitePress's own ⋯ and menu stay.
  */
 .VPNavBar .content-body .theme-button,
@@ -109,10 +104,6 @@ onMounted(() =>
 
   .VPNavBar .content-body .github {
     order: 4;
-  }
-
-  .VPNavBar .content-body .open-app {
-    order: 5;
   }
 
   /* The links a little closer, so the longest locales fit beside the full search box. */

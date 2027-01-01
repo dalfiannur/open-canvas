@@ -1,15 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import {
-  decodeAutomationMessage,
-  encodeAutomationMessage,
-  type AutomationMessage
-} from '@open-pencil/collab/automation'
+import * as v from 'valibot'
 
-const encoder = new TextEncoder()
+import { automationMessageTextSchema, type AutomationMessage } from '@open-pencil/collab/automation'
 
 describe('automation messages', () => {
-  test('carry each kind of message through a room payload unchanged', () => {
+  test('read each kind of message from its JSON unchanged', () => {
     const messages: AutomationMessage[] = [
       { type: 'register' },
       { type: 'request', id: 'call-1', command: 'tool', args: { name: 'get_page_tree' } },
@@ -20,7 +16,7 @@ describe('automation messages', () => {
       { type: 'response', id: 'call-2', ok: false, error: 'Node 9:9 not found' }
     ]
     for (const message of messages) {
-      expect(decodeAutomationMessage(encodeAutomationMessage(message))).toEqual(message)
+      expect(v.parse(automationMessageTextSchema, JSON.stringify(message))).toEqual(message)
     }
   })
 
@@ -31,7 +27,7 @@ describe('automation messages', () => {
       '{"type":"call","id":"x"}',
       '{"type":"request","id":""}'
     ]) {
-      expect(decodeAutomationMessage(encoder.encode(text))).toBeNull()
+      expect(v.safeParse(automationMessageTextSchema, text).success).toBe(false)
     }
   })
 })

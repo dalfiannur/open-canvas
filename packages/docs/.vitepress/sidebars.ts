@@ -213,7 +213,6 @@ export const developmentSidebar = (
     items: [
       { text: 'AI Chat Replies', link: '/development/ai-chat' },
       { text: 'Behaviours and Preview', link: '/development/behaviours-and-preview' },
-      { text: 'Cloud Architecture', link: '/development/cloud' },
       { text: 'Demo Tour', link: '/development/demo-tour' },
       { text: 'Document Identity', link: '/development/document-identity' },
       { text: 'Navigation Performance', link: '/development/navigation-performance' },
@@ -221,43 +220,6 @@ export const developmentSidebar = (
       { text: 'Renderer Lifecycle', link: '/development/renderer-lifecycle' },
       { text: 'Renderer Profiler', link: '/development/renderer-profiler' },
       { text: 'Vector Conversion', link: '/development/vector-conversion' }
-    ]
-  }
-]
-
-/** OpenPencil Cloud, in English only: using it, running a server, and the hosted service's legal documents. */
-export const cloudSidebar = (): DefaultTheme.SidebarItem[] => [
-  {
-    text: 'Using Cloud',
-    items: [
-      { text: 'Overview', link: '/cloud/' },
-      { text: 'Connect a Server', link: '/cloud/connect' },
-      { text: 'Your Account', link: '/cloud/account' },
-      { text: 'Connected Apps', link: '/cloud/apps' },
-      { text: 'Documents', link: '/cloud/documents' },
-      { text: 'Sharing and Teams', link: '/cloud/sharing' },
-      { text: 'AI on Cloud', link: '/cloud/ai' },
-      { text: 'Support', link: '/cloud/support' }
-    ]
-  },
-  {
-    text: 'Self-hosting',
-    items: [
-      { text: 'Install and Configure', link: '/cloud/self-hosting/' },
-      { text: 'Access and Features', link: '/cloud/self-hosting/features' },
-      { text: 'Cloudflare Workers', link: '/cloud/self-hosting/cloudflare' },
-      { text: 'Storage and Email', link: '/cloud/self-hosting/storage-and-email' },
-      { text: 'AI Services', link: '/cloud/self-hosting/ai-services' },
-      { text: 'Operations', link: '/cloud/self-hosting/operations' }
-    ]
-  },
-  {
-    // The hosted service's own documents: a Cloud server someone else runs has its own.
-    text: 'Hosted Service Legal',
-    items: [
-      { text: 'Terms of Service', link: '/cloud/legal/terms' },
-      { text: 'Privacy Policy', link: '/cloud/legal/privacy' },
-      { text: 'Subprocessors', link: '/cloud/legal/subprocessors' }
     ]
   }
 ]

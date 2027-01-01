@@ -14,8 +14,7 @@ La prima volta, la configurazione guidata ti chiede in cosa vorresti che l’IA 
 
 - un [agente di programmazione](./coding-agents) che hai, come Claude Code o Codex, nell’app desktop;
 - un account presso un provider IA, come OpenRouter, Anthropic, OpenAI o Google, o il tuo piano ChatGPT;
-- un modello in esecuzione sul tuo computer o sul server della tua azienda;
-- il tuo account [OpenPencil Cloud](/cloud/ai).
+- un modello in esecuzione sul tuo computer o sul server della tua azienda.
 
 [Modelli e provider](./models-and-providers) elenca cosa serve per ciascuno. Per ripetere la configurazione, apri **Impostazioni → Modelli → Avvia la configurazione guidata**.
 

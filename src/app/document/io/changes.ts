@@ -62,8 +62,6 @@ export function createDocumentChanges(editor: Editor) {
    * many saves in progress hold it.
    */
   const capturedHistory = new Map<number, { history: string | undefined; saves: number }>()
-  /** How many changes the document already had elsewhere are being applied. */
-  let adopting = 0
 
   function changedSince(saved: number, stepId: string | undefined): boolean {
     if (revision.value === saved) return false
@@ -86,9 +84,7 @@ export function createDocumentChanges(editor: Editor) {
   }
   const contentChanged = () => {
     if (editor.graph.isApplyingImportedState || editor.isSyncingComponents()) return
-    // A room's changes, applied as no edit of ours, are still edits to the document.
     editedAt.value = Date.now()
-    if (adopting > 0) return
     revision.value++
     contentRevision = revision.value
     const at = contentRevision
@@ -182,15 +178,6 @@ export function createDocumentChanges(editor: Editor) {
       if (captured && --captured.saves === 0) capturedHistory.delete(version)
     },
     markChanged: changed,
-    /** Applies changes the document already has elsewhere, such as its room's, as no edit. */
-    adopt: <T>(apply: () => T): T => {
-      adopting++
-      try {
-        return apply()
-      } finally {
-        adopting--
-      }
-    },
     dispose: () => {
       for (const unsubscribe of unsubscribers) unsubscribe()
     }

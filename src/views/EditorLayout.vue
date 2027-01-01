@@ -1,15 +1,10 @@
 <script setup lang="ts">
 import { useEventListener } from '@vueuse/core'
-import { onMounted, onScopeDispose, onUnmounted, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { onMounted, onScopeDispose, watch } from 'vue'
 
 import { provideLibraryAssetSource } from '@open-pencil/vue/controls/library-assets'
 import { useMessages } from '@open-pencil/vue/i18n'
 
-import { watchCloudAISetup } from '@/app/ai/providers/openpencil/setup'
-import { makeFigmaFromStore } from '@/app/automation/bridge/figma-factory'
-import { createAutomationCommandHandlers } from '@/app/automation/bridge/handlers'
-import { startCloud } from '@/app/cloud/integration'
 import { useAutosaveFeedback } from '@/app/document/autosave/feedback'
 import { useDocumentCloseProtection } from '@/app/document/close/use'
 import { endRecoverySession, startRecoverySession } from '@/app/document/recovery/session'
@@ -33,11 +28,9 @@ import { toast } from '@/app/shell/ui'
 import { useRestartApprovals } from '@/app/shell/updater/approvals'
 import { scheduleStartupUpdateCheck } from '@/app/shell/updater/check'
 import { useWebUpdates } from '@/app/shell/updater/web'
-import { openSaveTo } from '@/app/storage/save-to/session'
 import { kickSyncEngine } from '@/app/storage/sync'
 import { activeTab, documentStores, prepareForReload } from '@/app/tabs'
 import CampaignPromptHost from '@/components/campaigns/CampaignPromptHost.vue'
-import { CloudHosts } from '@/components/cloud/integration'
 import OpenURLDialog from '@/components/document/open-url/OpenURLDialog.vue'
 import UnsavedChangesDialog from '@/components/document/UnsavedChangesDialog.vue'
 import LibraryBrowserDialog from '@/components/libraries/browser/LibraryBrowserDialog.vue'
@@ -54,11 +47,10 @@ import AppToaster from '@/components/shell/AppToaster.vue'
 import VoiceCallAudio from '@/components/voice-call/VoiceCallAudio.vue'
 
 /**
- * The editor app around its workspace: the services that run while it is open, such as Cloud
- * sessions, autosave, recovery, updates, and sync, and the dialogs any of its views can open.
+ * The editor app around its workspace: the services that run while it is open, such as autosave,
+ * recovery, updates, and sync, and the dialogs any of its views can open.
  */
 const updates = useMessages('updates')
-const router = useRouter()
 
 provideEditorStore(useFollowingEditorStore())
 provideLibraryAssetSource(useLibraryService().assetSource)
@@ -108,15 +100,6 @@ onMounted(() => {
   void offerCrashReports()
   void scheduleStartupUpdateCheck(updates)
   void kickSyncEngine()
-  onUnmounted(
-    startCloud({
-      leaveLinkAddress: () => router.isReady().then(() => router.replace('/')),
-      saveTo: (store, serverId) => openSaveTo(store, { profileId: serverId }),
-      handleAutomationRequest: createAutomationCommandHandlers(makeFigmaFromStore).handleRequest
-    })
-  )
-  // Signing in to a Cloud plan with AI sets the models up, so nobody has to choose one.
-  onUnmounted(watchCloudAISetup())
 })
 </script>
 
@@ -127,7 +110,6 @@ onMounted(() => {
   <SettingsDialog />
   <AISetupDialog />
   <SaveToHost />
-  <CloudHosts />
   <UnsavedChangesDialog />
   <OpenURLDialog />
   <LibraryManagerDialog v-model="libraryManagerOpen" :initial-section="libraryManagerSection" />

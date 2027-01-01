@@ -35,7 +35,7 @@ Les images des calques collés sont récupérées depuis Figma : vous devez don
 - **Styles.** Vous pouvez appliquer et détacher des styles, mais pas encore en créer ni en modifier. Utilisez des [variables](./variables) pour les nouvelles couleurs et tailles.
 - **Polices.** L’app de bureau utilise les polices de votre ordinateur. Dans le navigateur, Chrome et Edge peuvent aussi les utiliser une fois que vous l’avez autorisé. Voir [Choisir une police](./text-editing#choisir-une-police).
 - **Le prototypage** n’est pas encore disponible. Les composants peuvent [fonctionner comme des commandes](./components#faire-fonctionner-un-composant-comme-une-commande) en aperçu, par exemple un interrupteur qui bascule.
-- **L’historique des versions** est réservé aux fichiers sur [OpenPencil Cloud](/cloud/).
+- **L’historique des versions** n’existe pas encore. Enregistrez une copie du fichier pour garder un état antérieur.
 
 La page [Compatibilité avec Figma](/fr/reference/figma-compatibility) liste chaque fonctionnalité de Figma et le niveau de prise en charge dans OpenPencil.
 

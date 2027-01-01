@@ -27,7 +27,7 @@
   "generateImageSubmit": "Создать",
   "generateImageFailed": "Не удалось создать изображение.",
   "generateImageSetupHeading": "Настройте создание изображений",
-  "generateImageSetupDescription": "Для создания изображений нужна модель дизайна, провайдер которой рисует изображения, например OpenAI, Google, ChatGPT или OpenPencil Cloud.",
+  "generateImageSetupDescription": "Для создания изображений нужна модель дизайна, провайдер которой рисует изображения, например OpenAI, Google или ChatGPT.",
   "photoService": "Фотосервис",
   "photoCredit": "Фото: {photographer}, {service}",
   "photoKeyHeading": "Подключить {service}",

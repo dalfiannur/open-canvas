@@ -1,8 +1,5 @@
-/**
- * Which design tools read a design, build one, and change it. A Cloud server that pairs an agent
- * with an editor says the same, from the tool list its build generates.
- */
-export const DESIGN_TOOLS_INSTRUCTIONS =
+/** Which design tools read a design, build one, and change it. */
+const DESIGN_TOOLS_INSTRUCTIONS =
   'Read with get_page_tree, get_node, and describe; build layers from JSX with render, and change them with update_node and the set_* tools. Call get_authoring_reference before writing JSX for render. Keep a page to one feature or flow: before building screens unrelated to what a page holds, call create_page and render with its id as parent_id, keeping variants of one screen together and never moving existing content unasked.'
 
 /**

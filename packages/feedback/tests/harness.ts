@@ -81,17 +81,6 @@ export async function createTestService() {
     ACCESS_TEAM_DOMAIN: 'https://openpencil.cloudflareaccess.com',
     ACCESS_AUD: 'admin-audience',
     POSTHOG_PERSONAL_KEY: 'phx_test',
-    CLOUD_SERVICE_TOKEN: 'cloud-service-token',
-    // Cloud's Worker as its service binding reaches it: through the same outside world as the
-    // rest, so tests answer it with `respond` like any other request.
-    CLOUD: {
-      async fetch(input: RequestInfo | URL, init?: RequestInit) {
-        return services.fetch(input, init)
-      },
-      connect() {
-        throw new Error('The test Cloud binding has no sockets')
-      }
-    },
     // The built dashboard page as the asset binding serves it, at its file path only.
     ASSETS: {
       async fetch(input: RequestInfo | URL) {

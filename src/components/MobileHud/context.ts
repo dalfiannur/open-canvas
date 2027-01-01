@@ -9,7 +9,6 @@ import IconZoomIn from '~icons/lucide/zoom-in'
 import { useEditorCommands } from '@open-pencil/vue/editor/commands'
 import { useMessages } from '@open-pencil/vue/i18n'
 
-import { isCloudBinding, openCloudShare, saveDocument } from '@/app/cloud/integration'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/app/collab/use'
 import { saveWithFeedback } from '@/app/document/io/save/feedback'
 import { useActiveEditorStoreRef, useEditorStore } from '@/app/editor/active-store'
@@ -73,7 +72,7 @@ function createMobileHudContext() {
       icon: IconSave,
       label: 'Save',
       action: () =>
-        void saveWithFeedback(() => saveDocument(store), {
+        void saveWithFeedback(() => store.saveFigFile(), {
           key: store,
           isOpen: () => getTabForStore(store) !== undefined,
           hasUnsavedChanges: () => store.hasUnsavedChanges()
@@ -98,16 +97,10 @@ function createMobileHudContext() {
   )
 
   /**
-   * Shares the document. A Cloud document opens its share dialog, where its server decides who
-   * may open it. Anything else goes into a room, shared first if it is not in one, never a room it
-   * opened, and its link goes out through the system share sheet, or is copied without one.
+   * Shares the document in a room, its own if it is in none yet, and sends the room's link through
+   * the system share sheet, or copies it without one.
    */
   async function share() {
-    // A Cloud document shares through its server; signed out, there is nothing to open yet.
-    if (isCloudBinding(store.getStorageBinding())) {
-      openCloudShare(store)
-      return
-    }
     if (!collab) return
     const roomId = collabState.value.roomId ?? collab.shareCurrentDoc()
     if (!roomId) return

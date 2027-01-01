@@ -1,0 +1,13 @@
+{
+  "heading": "Im Speicher sichern",
+  "description": "Bewahre dieses Design in deinem Speicher-Bucket auf, synchron auf allen deinen Geräten.",
+  "where": "Ort",
+  "action": "Speichern",
+  "name": "Name",
+  "offlineHeading": "Du bist offline",
+  "offlineDescription": "Stelle eine Internetverbindung her, um in deinem Bucket zu speichern. Auf diesem Gerät hat sich nichts geändert.",
+  "failedHeading": "Speichern fehlgeschlagen",
+  "failedDescription": "Dein Speicher hat die Datei nicht angenommen. Versuche es gleich noch einmal.",
+  "uploading": "Wird hochgeladen… {sent} von {total}",
+  "note": "Die gespeicherte Kopie öffnet sich in diesem Tab und speichert beim Arbeiten. Die Datei auf diesem Gerät bleibt unverändert."
+}

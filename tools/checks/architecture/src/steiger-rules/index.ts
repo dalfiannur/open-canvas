@@ -28,7 +28,7 @@ import {
 
 /**
  * The longest sibling folder a file's name starts with, as `folder-` or, for a plural folder, its
- * singular: `cloud-portal-settings.ts` belongs in `cloud-portal/` even beside `cloud/`.
+ * singular: `sign-in-form.ts` belongs in `sign-in/` even beside `sign/`.
  */
 function domainFolderFor(stem: string, folders: Set<string>) {
   let best: { folder: string; prefix: string } | undefined
@@ -49,7 +49,7 @@ const preferDomainFoldersOverFilenamePrefixes: Rule = {
       const folderRel = relativePath(root.path, folder.path)
       const children = folder.children ?? []
       // A folder names a domain its prefixed sibling files belong in, but is not one of them:
-      // `cloud-portal/` beside `cloud/` is a domain of its own already.
+      // `sign-in/` beside `sign/` is a domain of its own already.
       const folders = new Set(
         children
           .filter((child) => child.type === 'folder')
@@ -316,7 +316,7 @@ const noNonUIImportsInSharedUI = createImportRule(
 )
 
 // The editor's root, router, and the views its routes load together, the desktop Software Update and permission windows'
-// page entries, a deck's presenter window's page entry, the Cloud portal's entry and router, and the metrics dashboard's and MCP document widget's entries.
+// page entries, a deck's presenter window's page entry, and the metrics dashboard's entry.
 const VIEW_ENTRYPOINTS = new Set([
   'src/App.vue',
   'src/main.ts',
@@ -325,10 +325,7 @@ const VIEW_ENTRYPOINTS = new Set([
   'src/updater/main.ts',
   'src/permission/main.ts',
   'src/presenter/main.ts',
-  'src/cloud/main.ts',
-  'src/cloud/router.ts',
-  'src/metrics/main.ts',
-  'src/widget/main.ts'
+  'src/metrics/main.ts'
 ])
 
 const noViewsImportedOutsideEntry = createImportRule(
@@ -340,38 +337,30 @@ const noViewsImportedOutsideEntry = createImportRule(
   }
 )
 
-// The Cloud portal and the MCP document widget are served by the Cloud server on their own, and the
-// metrics dashboard by the feedback Worker; all reuse the app's UI, never the editor, so their builds stay small.
-const CLOUD_PORTAL_SOURCES = [
-  'src/cloud/',
-  'src/views/cloud/',
-  'src/app/cloud-portal/',
-  'src/components/cloud-portal/',
-  'src/theme/cloud-portal/',
+// The feedback Worker serves the metrics dashboard on its own; it reuses the app's UI, never the
+// editor, so its build stays small.
+const METRICS_SOURCES = [
   'src/metrics/',
   'src/views/metrics/',
   'src/app/metrics/',
   'src/components/metrics/',
-  'src/theme/metrics/',
-  'src/widget/',
-  'src/views/widget/',
-  'src/app/widget/'
+  'src/theme/metrics/'
 ]
 const EDITOR_ONLY_MODULES = ['src/app/editor/', 'src/app/shell/']
-// The read-only document viewer brings the editor with it, so these pages load it lazily, through
-// `defineAsyncComponent(() => import(...))`, and never import it statically.
+// The read-only document viewer brings the editor with it, so the dashboard loads it lazily, through
+// `defineAsyncComponent(() => import(...))`, and never imports it statically.
 const LAZY_EDITOR_MODULES = ['src/components/document-viewer/', 'src/app/document-viewer/']
 
-const noEditorImportsInCloudPortal = createImportRule(
-  'open-pencil/no-editor-imports-in-cloud-portal',
+const noEditorImportsInMetrics = createImportRule(
+  'open-pencil/no-editor-imports-in-metrics',
   (sourceRel, specifier, resolved) => {
-    if (!CLOUD_PORTAL_SOURCES.some((prefix) => sourceRel.startsWith(prefix))) return null
+    if (!METRICS_SOURCES.some((prefix) => sourceRel.startsWith(prefix))) return null
     const editorOnly =
       specifier.startsWith('@open-pencil/canvaskit') ||
       EDITOR_ONLY_MODULES.some((prefix) => resolved?.startsWith(prefix)) ||
       LAZY_EDITOR_MODULES.some((prefix) => resolved?.startsWith(prefix))
     if (!editorOnly) return null
-    return 'The Cloud portal and the metrics dashboard must not import editor sessions, CanvasKit, or the app shell, so their standalone builds stay small; open the document viewer lazily with defineAsyncComponent.'
+    return 'The metrics dashboard must not import editor sessions, CanvasKit, or the app shell, so its standalone build stays small; open the document viewer lazily with defineAsyncComponent.'
   }
 )
 
@@ -524,7 +513,7 @@ export const openPencilArchitecturePlugin = {
     noAppImportsComponentsOrViews,
     noComponentsImportViews,
     noViewsImportedOutsideEntry,
-    noEditorImportsInCloudPortal,
+    noEditorImportsInMetrics,
     sdkOnlyImportsInEmbed,
     noTailwindVariantsInThemes,
     noNonUIImportsInSharedUI,

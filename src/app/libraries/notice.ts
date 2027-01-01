@@ -15,7 +15,6 @@ import { getTabForStore, switchTab } from '@/app/tabs/state'
 async function noticeLibraryUpdates(editor: EditorStore): Promise<void> {
   if (![...editor.graph.enabledLibraries.values()].some((binding) => binding.enabled)) return
   const service = useLibraryService()
-  // A Cloud document reads its own workspace's libraries.
   service.bindEditor(editor)
   let current: boolean
   try {

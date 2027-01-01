@@ -11,7 +11,6 @@ import type { CampaignCount } from './types'
 
 const PLACEMENTS: Record<CampaignPlacement, string> = {
   prompt: 'corner prompt',
-  'settings-cloud': 'Settings › Cloud',
   'settings-models': 'Settings › Models',
   'settings-integrations': 'Settings › Integrations',
   'settings-usage': 'Settings › Usage',

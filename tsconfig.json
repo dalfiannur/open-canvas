@@ -29,8 +29,6 @@
       "#mcp/*": ["./packages/mcp/src/*"],
       "@open-pencil/harness": ["./packages/harness/src/index.ts"],
       "#feedback/*": ["./packages/feedback/src/*"],
-      "@open-pencil/cloud/*": ["./packages/cloud/src/*"],
-      "#cloud/*": ["./packages/cloud/src/*"],
       "#dom-css/*": ["./packages/dom-css/src/*"],
       "#tests/*": ["./tests/*"],
       "#docs-config/*": ["./packages/docs/.vitepress/*"],

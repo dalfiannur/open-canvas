@@ -11,25 +11,25 @@ Figma è lo strumento di design di interfacce più diffuso e funziona come servi
 
 |                       | OpenPencil                                                                                                  | Figma                                                                              |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Licenza               | Open source: MIT (editor), Apache 2.0 (server Cloud)                                                        | Servizio proprietario                                                              |
-| Prezzo                | Gratuito, senza limiti di file; i piani Cloud aggiungono spazio di archiviazione, editor e crediti AI       | Piano gratuito con 3 file di design per team; piani a pagamento per postazione     |
-| Dove risiedono i file | Sul tuo dispositivo, nel tuo bucket di archiviazione o su OpenPencil Cloud                                  | Sui server di Figma; si può salvare una copia locale `.fig` un file alla volta     |
+| Licenza               | Open source, MIT                                                                                            | Servizio proprietario                                                              |
+| Prezzo                | Gratuito, senza limiti di file                                                                              | Piano gratuito con 3 file di design per team; piani a pagamento per postazione     |
+| Dove risiedono i file | Sul tuo dispositivo o nel tuo bucket di archiviazione                                                       | Sui server di Figma; si può salvare una copia locale `.fig` un file alla volta     |
 | Uso offline           | Sì                                                                                                          | Solo nei file già aperti                                                           |
-| Self-hosting          | Server di OpenPencil Cloud                                                                                  | —                                                                                  |
-| Piattaforme           | App desktop per macOS, Windows e Linux, e browser                                                           | App desktop per macOS e Windows, e browser                                         |
+| Self-hosting          | —                                                                                                           | —                                                                                  |
+| Piattaforme           | App desktop per macOS, Windows e Linux                                                                      | App desktop per macOS e Windows, e browser                                         |
 | File `.fig`           | Li apre e li salva; copia e incolla con Figma in entrambe le direzioni                                      | Nativi                                                                             |
-| AI integrata          | Assistente in chat con oltre 100 strumenti di design; le chiavi dei tuoi provider o i crediti Cloud         | AI di Figma con crediti mensili per postazione                                     |
+| AI integrata          | Assistente in chat con oltre 100 strumenti di design; le chiavi dei tuoi provider                           | AI di Figma con crediti mensili per postazione                                     |
 | Agenti di programmazione | Server MCP che legge e scrive i design, più agenti eseguiti dentro l’editor                              | Server MCP che legge e modifica i design, con limiti di chiamate in base alla postazione |
 | Scripting             | CLI headless e scripting compatibile con la Figma Plugin API                                                | Plugin dentro l’app                                                                |
 | Codice                | Design JSX, HTML, Vue e React con CSS o Tailwind, inclusi                                                   | Ispezione del codice su tutti i piani; Dev Mode sulle postazioni a pagamento       |
-| Collaborazione        | Stanze peer-to-peer, oppure OpenPencil Cloud con commenti e cronologia delle versioni                       | Modifica in tempo reale, commenti e cronologia delle versioni                      |
+| Collaborazione        | Stanze peer-to-peer con commenti e chiamate vocali                                                          | Modifica in tempo reale, commenti e cronologia delle versioni                      |
 | Prototipazione        | Comportamenti dei componenti dal vivo; flussi e transizioni sono nella [roadmap](/development/roadmap)      | Flussi, interazioni e smart animate                                                |
 
 ## I tuoi file
 
 In Figma i documenti risiedono nel cloud di Figma. **Save local copy** scarica un `.fig` alla volta, senza commenti né cronologia delle versioni, e il proprietario del file può disattivarlo.
 
-OpenPencil conserva un `.fig` come un normale file sul tuo disco. Puoi aprirlo, modificarlo e rimandarlo a chi usa Figma. I file complessi possono apparire diversi quando vengono riaperti in Figma, quindi conserva l’originale finché non hai controllato il risultato. Anche copiare livelli in Figma e incollarli in OpenPencil funziona, in entrambe le direzioni. Per condividere i documenti, tienili nel tuo [bucket compatibile con S3](/user-guide/cloud-storage) o su [OpenPencil Cloud](/cloud/), sia il servizio ospitato sia un [server gestito dal tuo team](/cloud/self-hosting/). Consulta [Compatibilità con Figma](/it/reference/figma-compatibility) per sapere cosa si apre e si salva fedelmente oggi.
+OpenPencil conserva un `.fig` come un normale file sul tuo disco. Puoi aprirlo, modificarlo e rimandarlo a chi usa Figma. I file complessi possono apparire diversi quando vengono riaperti in Figma, quindi conserva l’originale finché non hai controllato il risultato. Anche copiare livelli in Figma e incollarli in OpenPencil funziona, in entrambe le direzioni. Per condividere i documenti, tienili nel tuo [bucket compatibile con S3](/user-guide/cloud-storage). Consulta [Compatibilità con Figma](/it/reference/figma-compatibility) per sapere cosa si apre e si salva fedelmente oggi.
 
 ## Offline e Linux
 
@@ -39,7 +39,7 @@ Figma non ha una modalità offline: senza connessione puoi continuare a modifica
 
 Le funzioni AI di Figma usano i modelli forniti da Figma e consumano crediti mensili per postazione, e il server MCP di Figma permette agli agenti di programmazione di leggere e modificare i design entro limiti di chiamate che dipendono dalla postazione.
 
-L’[assistente AI](/it/user-guide/ai-chat) di OpenPencil funziona con la tua chiave per Anthropic, OpenAI, Google AI, OpenRouter o qualsiasi endpoint compatibile, senza limiti da parte nostra, oppure con i crediti inclusi in un piano OpenPencil Cloud. Agenti di programmazione come Claude Code, Codex e Cursor ottengono oltre 100 strumenti tramite il [server MCP](/developers/mcp-server) e possono creare e modificare design. La [CLI](/it/developers/cli/inspecting) ispeziona, verifica ed esporta file `.fig` senza aprire l’editor, e [`eval`](/it/developers/cli/scripting) esegue su di essi script scritti per la Figma Plugin API.
+L’[assistente AI](/it/user-guide/ai-chat) di OpenPencil funziona con la tua chiave per Anthropic, OpenAI, Google AI, OpenRouter o qualsiasi endpoint compatibile, senza limiti da parte nostra. Agenti di programmazione come Claude Code, Codex e Cursor ottengono oltre 100 strumenti tramite il [server MCP](/developers/mcp-server) e possono creare e modificare design. La [CLI](/it/developers/cli/inspecting) ispeziona, verifica ed esporta file `.fig` senza aprire l’editor, e [`eval`](/it/developers/cli/scripting) esegue su di essi script scritti per la Figma Plugin API.
 
 ## Dove Figma è avanti
 

@@ -10,8 +10,6 @@ import {
   type ModelConfig
 } from '@/app/ai/models/language-model'
 import { createInferenceEndpointsClient } from '@/app/ai/providers/huggingface/api'
-import { cloudCreditRefusal } from '@/app/ai/providers/openpencil/failure'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
 import type { ModelProviderRuntime } from '@/app/ai/providers/types'
 import { isTauri } from '@/app/tauri/env'
 import { tauriFetch } from '@/app/tauri/http'
@@ -37,8 +35,6 @@ export type ProviderConnectionTestFailureReason =
   | 'api-type'
   | 'browser-network'
   | 'network'
-  | 'cloud-unavailable'
-  | 'cloud-credits-exhausted'
   | 'unknown'
 
 function isCompatibleProvider(providerID: ModelConfig['providerID']): boolean {
@@ -116,10 +112,6 @@ function classifyError(
   error: unknown,
   providerID: ModelConfig['providerID']
 ): ProviderConnectionTestFailureReason {
-  // The workspace's plan holds Cloud's credits, not a provider account to top up.
-  if (providerID === OPENPENCIL_AI_PROVIDER && cloudCreditRefusal(error)) {
-    return 'cloud-credits-exhausted'
-  }
   if (isInsufficientCreditError(error)) return 'insufficient-credit'
   const text = errorText(error).toLowerCase()
   // An engine started without tool support refuses the request that offers a tool.
@@ -155,7 +147,7 @@ async function endpointRunning(
  * Sends a one-token request, or for an Inference Endpoint one that calls a tool, since whether it
  * can depends on how it was deployed. A test of a saved credential passes its store in `runtime`, so a
  * sign-in the request refreshes keeps the new tokens instead of leaving a spent refresh token
- * saved; a `runtime` with its own fetch, such as Cloud's AI service, is used instead of the default.
+ * saved; a `runtime` with its own fetch is used instead of the default.
  */
 export async function testProviderConnection(
   config: ModelConfig,

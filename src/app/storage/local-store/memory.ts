@@ -12,7 +12,6 @@ export function createMemoryLocalCanvasStore(): LocalCanvasStore {
   const metas = new Map<string, LocalCanvasMeta>()
   const figs = new Map<string, Uint8Array>()
   const thumbs = new Map<string, Uint8Array>()
-  const covers = new Map<string, { revision: number; bytes: Uint8Array }>()
 
   return {
     async listMetas(includeTombstones = false) {
@@ -31,11 +30,6 @@ export function createMemoryLocalCanvasStore(): LocalCanvasStore {
     async readThumb(id: string) {
       const bytes = thumbs.get(id)
       return bytes ? new Uint8Array(bytes) : null
-    },
-
-    async readCover(id: string, revision: number) {
-      const cover = covers.get(id)
-      return cover?.revision === revision ? new Uint8Array(cover.bytes) : null
     },
 
     async writeCanvas(input: LocalCanvasWriteInput) {
@@ -60,11 +54,6 @@ export function createMemoryLocalCanvasStore(): LocalCanvasStore {
 
       const meta = buildWriteMeta(input, existing, hasThumb)
       metas.set(input.id, meta)
-      if (input.coverBytes?.byteLength) {
-        covers.set(input.id, { revision: meta.revision, bytes: new Uint8Array(input.coverBytes) })
-      } else {
-        covers.delete(input.id)
-      }
       return meta
     },
 
@@ -130,7 +119,6 @@ export function createMemoryLocalCanvasStore(): LocalCanvasStore {
       metas.delete(id)
       figs.delete(id)
       thumbs.delete(id)
-      covers.delete(id)
       return true
     },
 
@@ -138,7 +126,6 @@ export function createMemoryLocalCanvasStore(): LocalCanvasStore {
       metas.clear()
       figs.clear()
       thumbs.clear()
-      covers.clear()
     }
   }
 }

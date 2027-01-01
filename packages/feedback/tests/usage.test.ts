@@ -44,7 +44,7 @@ function answerPostHog() {
         ['campaign_shown', 'donation prompt', 24],
         ['campaign_dismissed', 'donation prompt', 16],
         ['campaign_acted', 'donation prompt', 2],
-        ['campaign_shown', 'cloud-trial share', 40],
+        ['campaign_shown', 'new-release share', 40],
         ['campaign_shown', 'retired nowhere', 5],
         ['donate_clicked', 'menu', 3],
         ['donate_clicked', 'settings', 4]
@@ -92,7 +92,7 @@ describe('metrics usage from PostHog', () => {
       ],
       // A placement this Worker does not know is left out rather than failing the page.
       campaigns: [
-        { campaign: 'cloud-trial', placement: 'share', shown: 40, dismissed: 0, acted: 0 },
+        { campaign: 'new-release', placement: 'share', shown: 40, dismissed: 0, acted: 0 },
         { campaign: 'donation', placement: 'prompt', shown: 24, dismissed: 16, acted: 2 }
       ],
       donations: [

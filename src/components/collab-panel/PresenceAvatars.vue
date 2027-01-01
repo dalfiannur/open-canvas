@@ -37,7 +37,7 @@ const {
   following: FollowTarget | null
   /** Whether someone else in the room answered, so the room is live. */
   connected?: boolean
-  /** Whether the self menu offers leaving the room, which a stored document's room never does. */
+  /** Whether the self menu offers leaving the room, as it does in one. */
   canLeave?: boolean
 }>()
 

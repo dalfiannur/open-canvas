@@ -33,9 +33,6 @@ const SKIPPED: Record<string, string> = {
   'app-chat-message--ends-in-code': 'measures whether the copy button meets the text lines',
   'app-chat-tool-calls--running-calls':
     'finds the turning spinner as an svg, which the window draws as an icon-* element',
-  'app-cloud-portal-picture--crop': 'waits for the picture to decode, which the window never does',
-  'app-cloud-portal-picture--unreadable':
-    'waits for the picture to fail to decode, which the window never does',
   'design-system-layout-panel-foundation--state-matrix':
     'asserts control heights from the app stylesheet, which the window does not load',
   'vue-sdk-primitives-numberfield--state-matrix':

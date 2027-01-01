@@ -1,6 +1,6 @@
 # Embed
 
-The messages between an OpenPencil frame and the page around it. The self-hosted web app (`src/app/document/io/embedder.ts`) and Cloud embeds (`src/views/embed/EmbedView.vue`) speak the same protocol through this package, and host pages connect with `embedOpenPencil` or `connectOpenPencil`.
+The messages between an OpenPencil frame and the page around it. The self-hosted web app (`src/app/document/io/embedder.ts`) speaks the protocol through this package, and host pages connect with `embedOpenPencil` or `connectOpenPencil`.
 
 - The package depends on `@open-pencil/std`, Valibot, and ufo only, never Vue or app code, so a host page installs nothing else (`packages/embed/package.json`).
 - Addresses are read and built with ufo (`getQuery`, `parseURL`, `withQuery`), and only an origin's final form comes from `URL`, since that is how the browser writes `MessageEvent.origin` (`src/frame.ts`).

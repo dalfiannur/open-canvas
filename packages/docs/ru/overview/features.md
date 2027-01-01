@@ -116,8 +116,6 @@ openpencil eval design.fig -c "..."     # Figma Plugin API
 
 **Настольное приложение:** Tauri v2, установщики около 20 МБ (AppImage для Linux включает больше и весит больше), версии для macOS, Windows и Linux, системные меню, работа без сети и автосохранение.
 
-**Веб-приложение:** [cloud.openpencil.dev](https://cloud.openpencil.dev), установка как PWA и интерфейс для сенсорных экранов.
-
 ```sh
 brew install --cask openpencil
 ```

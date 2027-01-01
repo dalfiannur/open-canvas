@@ -209,7 +209,7 @@ export function bucketLibraryDocument(
   adapter: StorageAdapter,
   documentId: string
 ): LibraryDocumentSource {
-  const read = async () => (await adapter.getDocument(documentId)).bytes
+  const read = () => adapter.getDocument(documentId)
   return {
     // The document's own bytes mark its version, not its metadata, which outlives a delete that
     // removed only the document.

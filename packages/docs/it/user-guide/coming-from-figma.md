@@ -35,7 +35,7 @@ Le immagini nei livelli incollati vengono scaricate da Figma, quindi il file Fig
 - **Stili.** Puoi applicare e scollegare gli stili, ma non ancora crearli o modificarli. Usa le [variabili](./variables) per nuovi colori e dimensioni.
 - **Font.** L’app desktop usa i font del tuo computer. Nel browser possono usarli anche Chrome ed Edge, dopo che lo hai consentito. Vedi [Scegliere un font](./text-editing#scegliere-un-font).
 - **La prototipazione** non c’è ancora. I componenti possono [funzionare come controlli](./components#far-funzionare-un-componente-come-un-controllo) in anteprima, come un interruttore che scatta.
-- **La cronologia delle versioni** è disponibile per i file su [OpenPencil Cloud](/cloud/).
+- **La cronologia delle versioni** non c’è ancora. Salva una copia del file per conservare uno stato precedente.
 
 La [Matrice funzionalità Figma](/it/reference/figma-compatibility) elenca ogni funzionalità di Figma e fino a che punto OpenPencil la supporta.
 

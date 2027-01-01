@@ -32,6 +32,7 @@ describe('site footer', () => {
       column.links.map((link) => link.href)
     )
     expect(hrefs).toContain('/de/download')
-    expect(hrefs).toContain('/cloud/legal/terms')
+    expect(hrefs).toContain('/de/overview/privacy')
+    expect(hrefs).toContain('/getting-started')
   })
 })

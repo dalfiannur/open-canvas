@@ -30,7 +30,6 @@ export type CampaignContext = {
   /** When the install first ran. */
   installedAt: number
   build: Pick<Build, 'version' | 'platform' | 'app'>
-  cloud: 'signed-in' | 'signed-out'
   /** What the install did with each campaign, kept on the device and never sent. */
   records: Readonly<Record<string, CampaignRecordPreferences>>
   /** When any campaign last showed as a prompt, and whether one has this launch. */
@@ -38,15 +37,14 @@ export type CampaignContext = {
   promptedThisLaunch: boolean
 }
 
-function inAudience(campaign: ScheduledCampaign, { build, cloud }: CampaignContext): boolean {
-  const { apps, platforms, minVersion, maxVersion, cloud: wanted } = campaign.audience
+function inAudience(campaign: ScheduledCampaign, { build }: CampaignContext): boolean {
+  const { apps, platforms, minVersion, maxVersion } = campaign.audience
   if (apps && !apps.includes(build.app)) return false
   if (platforms && !platforms.includes(build.platform)) return false
   const range = compact([minVersion && `>=${minVersion}`, maxVersion && `<=${maxVersion}`]).join(
     ' '
   )
-  if (range && !satisfies(build.version, range, { includePrerelease: true })) return false
-  return !wanted || wanted === cloud
+  return !range || satisfies(build.version, range, { includePrerelease: true })
 }
 
 function isDue(

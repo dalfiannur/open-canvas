@@ -46,11 +46,11 @@ describe('search_web tool', () => {
   test("passes a provider's refusal on, and hides any other failure's details", async () => {
     setWebSearchProvider({
       async search() {
-        throw new WebSearchRefusedError('The workspace is out of Open Canvas credits.')
+        throw new WebSearchRefusedError('The Exa key is out of credits.')
       }
     })
     expect(await search({ query: 'grids' })).toEqual({
-      error: 'The workspace is out of Open Canvas credits.'
+      error: 'The Exa key is out of credits.'
     })
     setWebSearchProvider({
       async search() {

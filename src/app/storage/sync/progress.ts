@@ -1,9 +1,6 @@
 import { ref } from 'vue'
 
-/**
- * Per-canvas upload progress (0..1) while a putCanvas job is in flight.
- * Drives the card badge fill on the Cloud Workspace grid.
- */
+/** Per-canvas upload progress (0..1) while a putCanvas job is in flight, for whoever follows it. */
 export const uploadProgressByCanvas = ref<ReadonlyMap<string, number>>(new Map())
 
 export function setUploadProgress(canvasId: string, fraction: number | null) {

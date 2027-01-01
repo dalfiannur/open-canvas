@@ -75,14 +75,12 @@
   "cancel": "إلغاء",
   "libraryDestinationFile": "هذا الملف",
   "libraryDestinationBucket": "هذا الملف، مُدرج في حاويته",
-  "libraryDestinationWorkspace": "هذا الملف، مُدرج في مساحة عمله",
   "addLibraryFile": "إضافة ملف مكتبة…",
   "libraryFiles": "ملفات المكتبات",
   "noLibraryFiles": "لا توجد ملفات مكتبات بعد",
   "libraryFilesDescription": "مكتبات منشورة من ملفات على هذا الكمبيوتر. يتذكر الملف الذي يستخدم إحداها مكانها.",
   "libraryFileNotPublished": "لم ينشر ذلك الملف مكتبة بعد",
   "libraryInBucket": "في هذه الحاوية",
-  "libraryInWorkspace": "في مساحة العمل هذه",
   "libraryStatusOne": "تعذّرت قراءة {name}. تُرسم مكوّناتها من النسخ الموجودة في هذا الملف.",
   "libraryStatusMany": {
     "zero": "لا توجد مكتبات تعذّرت قراءتها.",
@@ -103,11 +101,7 @@
   "retryLibrary": "إعادة المحاولة",
   "libraryFileIsAnother": "ينشر ذلك الملف مكتبة أخرى: {name}",
   "libraryFileNameTaken": "يستخدم هذا المتصفح بالفعل ملفًا آخر باسم {name} لهذه المكتبة. أعد تسمية أحدهما وحاول مجددًا.",
-  "communityLibraries": "المجتمع",
-  "communityLibrariesDescription": "ينشرها معرض OpenPencil Cloud ليستخدمها أي مستند. تظهر الإصدارات الجديدة التي ينشرها المعرض كتحديثات.",
   "preferLibrary": "تفضيل هذه المكتبة",
-  "viewLibraryInCommunity": "عرض المكتبة في المجتمع",
-  "libraryPublishedNotSaved": "تم نشر المكتبة، لكن تعذّر حفظ الملف. احفظه للاحتفاظ بالإصدار في الملف.",
   "libraryIdTakenInBucket": "مستند آخر في هذه الحاوية ينشر {id}. انشر هذه المكتبة بمعرّف آخر.",
   "libraryNotNoted": "لا تستطيع المستندات الأخرى في الحاوية رؤية هذا الإصدار من {name} بعد"
 }

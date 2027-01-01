@@ -18,9 +18,8 @@ const state = useHeldContent(
   <SaveToDialog
     v-if="saveToSession"
     v-model:name="saveToSession.name"
-    v-model:destination="saveToSession.chosen"
     :open="saveToSession.open"
-    :destinations="saveToSession.destinations"
+    :destination="saveToSession.destination.label"
     :state="state ?? saveToSession.state"
     @update:open="(open) => !open && closeSaveTo()"
     @save="confirmSaveTo"

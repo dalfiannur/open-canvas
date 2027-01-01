@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import IconCloud from '~icons/lucide/cloud'
+import IconDatabase from '~icons/lucide/database'
 import IconFileOutput from '~icons/lucide/file-output'
 import IconHardDrive from '~icons/lucide/hard-drive'
 import IconScale from '~icons/lucide/scale'
@@ -9,7 +9,7 @@ import { useLandingMessages } from '../content/messages'
 const messages = useLandingMessages()
 
 /** One per item, in the order every locale lists them: local, storage, formats, license. */
-const ICONS = [IconHardDrive, IconCloud, IconFileOutput, IconScale]
+const ICONS = [IconHardDrive, IconDatabase, IconFileOutput, IconScale]
 </script>
 
 <template>

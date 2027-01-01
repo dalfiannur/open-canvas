@@ -55,7 +55,6 @@ Certaines pages affichent les raccourcis de votre clavier, que vous pouvez chang
 - [Exportation](./exporting) — images, PDF, diapositives et copie vers d’autres applications
 - [Diapositives](./slides) — créer une présentation, l’animer et la présenter avec des notes
 - [Collaboration](./collaboration) — modifier un fichier à plusieurs
-- [OpenPencil Cloud](/cloud/) — des fichiers sur OpenPencil Cloud ou sur le serveur de votre équipe
 - [Stockage cloud](/user-guide/cloud-storage) — des fichiers et des bibliothèques dans votre propre bucket compatible S3
 
 ## À propos d’OpenPencil

@@ -41,7 +41,7 @@ const vectorProvider = computed(() =>
     </template>
     <SettingsPage>
       <div class="flex flex-col gap-6">
-        <!-- A campaign's note, such as web search coming with Cloud. -->
+        <!-- A campaign's note. -->
         <slot name="campaign" />
         <SettingsSection>
           <template #title>{{ media.stockPhotos }}</template>

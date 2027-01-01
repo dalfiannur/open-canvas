@@ -97,8 +97,6 @@ export function createEditorStoreModules(
     markDocumentSaved: documentIO.markDocumentSaved,
     /** Counts the document changed by something outside its history, so it gets saved. */
     markDocumentChanged: documentIO.markDocumentChanged,
-    /** Applies changes the document already has elsewhere, such as its room's, as no edit. */
-    adoptChanges: documentIO.adoptChanges,
     saveFigFile: documentIO.saveFigFile,
     saveFigFileAs: documentIO.saveFigFileAs,
     getDocumentFilePath: documentIO.getDocumentFilePath,

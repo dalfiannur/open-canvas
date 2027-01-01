@@ -4,10 +4,7 @@ import type { StorageLocation } from '@/app/integrations/storage'
 import { rememberRecentStorageDocument } from '@/app/recent-files'
 import { createDocumentTab } from '@/app/tabs'
 
-/**
- * Starts a design or a board that lives in a Cloud workspace or the storage bucket from its first
- * edit.
- */
+/** Starts a design or a board that lives in the storage bucket from its first edit. */
 export async function createStoredDocument(
   location: StorageLocation,
   kind: DocumentKind = 'design'

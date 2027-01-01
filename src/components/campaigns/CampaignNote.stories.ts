@@ -5,7 +5,6 @@ import type { CampaignContent } from '@open-pencil/feedback/contract'
 import { provideCollabPanel } from '@/components/collab-panel/context'
 import ShareOrJoinRoom from '@/components/collab-panel/ShareOrJoinRoom.vue'
 import { shareButton } from '@/components/collab-panel/ui'
-import CloudSettingsPanel from '@/components/settings/cloud/CloudSettingsPanel.vue'
 import SettingsPage from '@/components/settings/layout/SettingsPage.vue'
 import MediaSettingsPanel from '@/components/settings/media/MediaSettingsPanel.vue'
 import ModelsPanel from '@/components/settings/models/ModelsPanel.vue'
@@ -23,30 +22,30 @@ import type { CampaignViewArgs } from './types'
  * own page, so a note at the top of a tab is composed above it here with the page's padding.
  */
 const placements = {
-  cloud: {
-    title: 'OpenPencil Cloud',
-    body: 'Sign in to keep your designs **in sync across devices**, share a link and edit together live, and use AI and web search with monthly credits.',
-    action: { label: 'Create a free account', url: 'https://openpencil.dev/pricing' }
+  donation: {
+    title: 'Open Canvas is free',
+    body: 'Donations keep it **free and open source** for everyone.',
+    action: { label: 'Donate', url: 'https://openpencil.dev/donate' }
   },
   models: {
-    title: 'No API key?',
-    body: 'Use Open Canvas’s AI with Cloud credits — no provider account needed. [How credits work](https://openpencil.dev/pricing)',
-    action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
+    title: 'Which model should I pick?',
+    body: 'We compared how models design. [Read the results](https://openpencil.dev/programmable/ai-chat)',
+    action: { label: 'See the comparison', url: 'https://openpencil.dev/programmable/ai-chat' }
   },
   integrations: {
-    title: 'Web search included',
-    body: 'Web search is included with OpenPencil Cloud — no Exa key needed.',
-    action: { label: 'See plans', url: 'https://openpencil.dev/pricing' }
+    title: 'Photos in your designs',
+    body: 'Add a photo service and place its pictures straight from the fill picker.',
+    action: { label: 'Learn more', url: 'https://openpencil.dev/getting-started' }
   },
   usage: {
-    title: 'One bill for AI',
-    body: 'With Cloud, AI is billed in credits instead of per-provider keys.',
-    action: { label: 'See plans', url: 'https://openpencil.dev/pricing' }
+    title: 'Spend less on AI',
+    body: 'A few habits keep long chats short.',
+    action: { label: 'Read the tips', url: 'https://openpencil.dev/programmable/ai-chat' }
   },
   share: {
-    title: 'Share with a link',
-    body: 'Sharing a link needs OpenPencil Cloud. Your file stays yours; Cloud keeps it in sync.',
-    action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
+    title: 'Tell us how you work together',
+    body: 'Two minutes of questions about sharing and editing together.',
+    action: { label: 'Take the survey', url: 'https://openpencil.dev/getting-started' }
   }
 } satisfies Record<string, CampaignContent>
 
@@ -63,14 +62,14 @@ const note = `
 /** A Settings tab: the real panel, with the note in its `campaign` slot, where it scrolls with the page. */
 const settingsTab = (panel: string) => `
   <div class="flex h-140 w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-panel">
-    <${panel}><template #campaign>${note}</template></${panel.split(' ')[0]}>
+    <${panel}><template #campaign>${note}</template></${panel}>
   </div>`
 
 const meta = preview.type<{ args: Args }>().meta({
   title: 'App/Shell/Campaign Note',
   component: CampaignNote,
   tags: ['autodocs'],
-  args: { content: placements.cloud, kind: 'cloud', onDismiss: fn(), onAct: fn() },
+  args: { content: placements.donation, kind: 'donation', onDismiss: fn(), onAct: fn() },
   render: (args) => ({
     components: { CampaignNote },
     setup: () => ({ args }),
@@ -82,25 +81,16 @@ const meta = preview.type<{ args: Args }>().meta({
 export const Note = meta.story({
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('button', { name: 'Create a free account' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Donate' }))
     await expect(args.onAct).toHaveBeenCalled()
     await userEvent.click(canvas.getByRole('button', { name: 'Dismiss' }))
     await expect(args.onDismiss).toHaveBeenCalled()
   }
 })
 
-/** `settings-cloud`: at the top of Settings › Cloud, for an install that is signed out. */
-export const SettingsCloud = meta.story({
-  render: (args) => ({
-    components: { CampaignNote, CloudSettingsPanel },
-    setup: () => ({ args }),
-    template: settingsTab('CloudSettingsPanel :servers="[]"')
-  })
-})
-
 /** `settings-models`: in Settings › Models, beside bringing a provider key. */
 export const SettingsModels = meta.story({
-  args: { content: placements.models },
+  args: { content: placements.models, kind: 'guide' },
   render: (args) => ({
     components: { CampaignNote, ModelsPanel },
     setup: () => ({ args }),
@@ -110,7 +100,7 @@ export const SettingsModels = meta.story({
 
 /** `settings-integrations`: in Settings › Integrations, beside web search. */
 export const SettingsIntegrations = meta.story({
-  args: { content: placements.integrations },
+  args: { content: placements.integrations, kind: 'guide' },
   render: (args) => ({
     components: { CampaignNote, MediaSettingsPanel },
     setup: () => ({ args }),
@@ -120,7 +110,7 @@ export const SettingsIntegrations = meta.story({
 
 /** `settings-usage`: in Settings › Usage, under its heading, above the usage history. */
 export const SettingsUsage = meta.story({
-  args: { content: placements.usage },
+  args: { content: placements.usage, kind: 'guide' },
   render: (args) => ({
     components: { CampaignNote, SettingsPage, UsageSettingsPanel },
     setup: () => ({ args }),
@@ -134,11 +124,11 @@ export const SettingsUsage = meta.story({
 })
 
 /**
- * `share`: in the Share popover of a document that is not in Cloud, above sharing it live. The
- * popover's surface is drawn open here around the real popover content.
+ * `share`: in the Share popover, above sharing the document live. The popover's surface is drawn
+ * open here around the real popover content.
  */
 export const Share = meta.story({
-  args: { content: placements.share },
+  args: { content: placements.share, kind: 'survey' },
   render: (args) => ({
     components: { CampaignNote, ShareOrJoinRoom },
     setup() {

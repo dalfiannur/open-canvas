@@ -13,21 +13,7 @@ import {
   type ProviderConnectionTestFailureReason,
   type ProviderConnectionTestResult
 } from '@/app/ai/models/connection-test'
-import { cloudModelConfig } from '@/app/ai/providers/openpencil/model'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
-import { cloudAIClient } from '@/app/cloud/integration'
 import type { CredentialStatus } from '@/app/settings/credentials/types'
-
-/** Tests Cloud's AI service with the Home server's sign-in, which needs no key. */
-async function testCloudConnection(
-  target: AIModelProfileDraft
-): Promise<ProviderConnectionTestResult> {
-  const workspaceId = target.cloudWorkspaceId ?? ''
-  const client = cloudAIClient(workspaceId)
-  if (!client) return { ok: false, reason: 'cloud-unavailable' }
-  const cloud = cloudModelConfig(client, target.modelID, workspaceId)
-  return testProviderConnection(cloud.config, cloud.runtime)
-}
 
 interface ConnectionOptions {
   draft: AIModelProfileDraft
@@ -110,10 +96,7 @@ export function useProfileConnection({ draft, keyInput }: ConnectionOptions) {
     connectionTestStatus.value = 'testing'
     connectionTestReason.value = null
     try {
-      const result =
-        target.providerID === OPENPENCIL_AI_PROVIDER
-          ? await testCloudConnection(target)
-          : await testKeyConnection(target, replacement, request)
+      const result = await testKeyConnection(target, replacement, request)
       if (!result || !current(request)) return
       connectionTestStatus.value = result.ok ? 'success' : 'error'
       connectionTestReason.value = result.ok ? null : result.reason

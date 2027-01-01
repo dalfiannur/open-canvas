@@ -1,7 +1,7 @@
 // A page that frames the browser app can hand it a document and keep it, through
 // `@open-pencil/embed`: it names its own origin with `?embedder=<origin>`, opens a file, hears when
 // the document's edits are unsaved, and keeps the file each time the document is saved, or asks
-// for it. Cloud embeds speak the same protocol (`src/views/embed/EmbedView.vue`).
+// for it.
 import { watch } from 'vue'
 
 import { serveEmbedder, type EmbedListener, type EmbedPeer } from '@open-pencil/embed'

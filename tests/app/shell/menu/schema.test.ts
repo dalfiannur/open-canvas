@@ -82,7 +82,6 @@ describe('APP_MENU_SCHEMA', () => {
     expect(ids.slice(0, 4)).toEqual(['new', 'new-board', 'new-tab', 'open'])
     expect(ids).not.toContain('browse-files')
     expect(ids).toContain('save-to')
-    expect(ids).not.toContain('save-to-cloud')
   })
 
   // Last on every platform, as each one expects; getting help is never a File command.

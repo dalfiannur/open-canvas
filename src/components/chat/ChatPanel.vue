@@ -29,14 +29,11 @@ import {
 } from '@/app/ai/review/run'
 import { useChatReview } from '@/app/ai/review/use'
 import { didHitStepLimit } from '@/app/ai/tools'
-import { cloudBillingURL } from '@/app/cloud/integration'
 import { useEditorStore } from '@/app/editor/active-store'
-import { useDateFormat } from '@/app/i18n/date'
 import { openSettingsDialog } from '@/app/settings/dialog'
-import { openExternalLink, toast } from '@/app/shell/ui'
+import { toast } from '@/app/shell/ui'
 import ChatContextMeter from '@/components/chat/ChatContextMeter.vue'
 import ChatContextWarning from '@/components/chat/ChatContextWarning.vue'
-import ChatCreditBalance from '@/components/chat/ChatCreditBalance.vue'
 import ChatFollowAgentsToggle from '@/components/chat/ChatFollowAgentsToggle.vue'
 import ChatHistory from '@/components/chat/ChatHistory.vue'
 import ChatInput from '@/components/chat/ChatInput.vue'
@@ -66,7 +63,6 @@ const { compactAgent, failure: chatFailure, clearFailure: clearChatFailure } = s
 const { queuedMessages, removeQueuedMessage, enqueueMessage, takeNextMessage } = queue
 const ai = useMessages('ai')
 const plans = useMessages('ai/plan')
-const dates = useDateFormat()
 const runLocation = useChatRunLocation()
 
 const compaction = useChatCompaction({
@@ -94,7 +90,6 @@ const submission = useChatSubmission({
     openSettings: ai.value.openProviderSettingsAction,
     requestFailed: ai.value.chatRequestFailed,
     visionUnavailable: ai.value.visionModelUnavailable,
-    cloudUnavailable: ai.value.chatCloudUnavailable,
     runSetup: ai.value.aiSetupRun,
     agentSetup: {
       'companion-missing': ai.value.chatPiCompanionMissing,
@@ -362,15 +357,6 @@ async function saveTrace(id: string) {
   }
 }
 
-/**
- * A Cloud that bills sells more credits; a self-hosted one has only the allowance its
- * administrator set, which renews or is raised.
- */
-function cloudCreditsMessage(resetsAt: string | undefined): string {
-  if (cloudBillingURL.value) return ai.value.chatCloudCreditsExhausted
-  if (!resetsAt) return ai.value.chatCloudAllowanceUsed
-  return ai.value.chatCloudAllowanceUsedUntil({ date: dates.format(resetsAt, 'dayTime') })
-}
 const failureMessage = computed(() => {
   switch (chatFailure.value?.reason) {
     case 'authentication':
@@ -379,8 +365,6 @@ const failureMessage = computed(() => {
       return ai.value.chatForbidden
     case 'insufficient-credit':
       return ai.value.chatInsufficientCredit
-    case 'cloud-credits-exhausted':
-      return cloudCreditsMessage(chatFailure.value.resetsAt)
     case 'model-not-found':
       return ai.value.chatModelNotFound
     case 'agent-not-installed':
@@ -473,13 +457,9 @@ async function compactAndRetry(failedId: string | undefined): Promise<void> {
   if (await compaction.compact({ trigger: 'manual', before: request.id })) retryFailed(failedId)
 }
 function failureAction(failedId: string | undefined): { label: string; run: () => void } {
-  const billingURL = cloudBillingURL.value
   // A request past the window goes again once the conversation is compacted.
   if (chatFailure.value?.reason === 'context-limit') {
     return { label: ai.value.compactAndRetry, run: () => void compactAndRetry(failedId) }
-  }
-  if (chatFailure.value?.reason === 'cloud-credits-exhausted' && billingURL) {
-    return { label: ai.value.manageCloudPlanAction, run: () => void openExternalLink(billingURL) }
   }
   return failureHasSettingsAction.value
     ? { label: ai.value.openProviderSettingsAction, run: () => openSettingsDialog('ai') }
@@ -561,10 +541,7 @@ function handleStop() {
           :used="context.used.value"
           :context-window="context.limits.value.contextWindow"
           :compacts-at="context.compactsAt.value"
-          :replying="status === 'streaming' || status === 'submitted'"
         />
-        <!-- Without a known window there is no meter, and Cloud credits show on their own. -->
-        <ChatCreditBalance v-else :replying="status === 'streaming' || status === 'submitted'" />
         <ChatFollowAgentsToggle />
       </template>
     </ChatHistory>

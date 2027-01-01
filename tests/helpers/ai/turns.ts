@@ -94,7 +94,6 @@ export function useTurnTestEditor() {
           openSettings: '',
           requestFailed: '',
           visionUnavailable: '',
-          cloudUnavailable: '',
           runSetup: '',
           agentSetup: {
             'companion-missing': '',

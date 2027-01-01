@@ -13,7 +13,6 @@ const SOURCES = import.meta.glob([
   '/src/app/ai/chat/history/idb.ts',
   '/src/app/ai/chat/metadata.ts',
   '/src/app/ai/models/index.ts',
-  '/src/app/cloud/community/tour.ts',
   '/src/app/code/sandbox/evaluate.ts',
   '/src/app/demo/document.ts',
   '/src/app/document/io/url/render/page.ts',

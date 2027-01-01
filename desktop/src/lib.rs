@@ -136,7 +136,6 @@ pub fn run() {
         .manage(network::oauth::OAuthLoopbacks::default())
         .manage(launch::PendingRooms::default())
         .manage(NativeMenuState(Mutex::new(NativeMenuInputs::default())))
-        .manage(launch::PendingCloudLinks::default())
         .manage(host::HostProcesses::default())
         .manage(files::grants::FileGrants::default())
         .manage(host::permission::Permissions::default())
@@ -218,7 +217,6 @@ pub fn run() {
             system::env::sharing_disabled_by_env,
             system::crash::take_last_panic,
             updates::check_for_update,
-            launch::take_pending_cloud_links,
             system::env::webview_version
         ])
         .plugin(tauri_plugin_opener::init())

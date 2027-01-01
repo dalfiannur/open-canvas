@@ -4,8 +4,8 @@ import { expect, test } from '#tests/e2e/fixtures'
 import { CanvasHelper } from '#tests/helpers/canvas'
 
 // The panel's lists, search, inserts and browser controls run in
-// `tests/app/assets-panel/assets-panel.test.ts`; what stays here needs the page's pixels, its
-// drag and drop, or the tour the Cloud gallery serves.
+// `tests/app/assets-panel/assets-panel.test.ts`; what stays here needs the page's pixels or its
+// drag and drop.
 
 test('the library browser draws a component live, and every variant on one canvas', async ({
   page

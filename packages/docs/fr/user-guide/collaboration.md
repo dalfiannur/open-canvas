@@ -8,8 +8,6 @@ description: Modifiez un fichier ensemble en temps réel, discutez en appel voca
 
 Partagez un fichier, et toutes les personnes qui ont le lien le modifient avec vous en même temps. Vous voyez les curseurs et les sélections de chacun, ainsi que les agents IA que chacun utilise. Les personnes se connectent directement entre elles, sans compte.
 
-Pour des fichiers hébergés sur un serveur, avec connexion, partage et historique des versions, utilisez [OpenPencil Cloud](/cloud/).
-
 ## Partager un fichier
 
 1. Cliquez sur **Partager** en haut à droite.

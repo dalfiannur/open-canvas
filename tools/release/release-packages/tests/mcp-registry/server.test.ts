@@ -28,7 +28,7 @@ describe('releaseServer', () => {
   })
 
   test('keeps the hosted endpoints beside the package', () => {
-    const remotes = [{ type: 'streamable-http', url: 'https://cloud.example.test/mcp' }]
+    const remotes = [{ type: 'streamable-http', url: 'https://design.example.test/mcp' }]
     expect(releaseServer(json({ ...server, remotes }), json(manifest))).toMatchObject({ remotes })
   })
 

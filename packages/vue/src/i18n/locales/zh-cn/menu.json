@@ -105,8 +105,6 @@
   "exportSelectionAsFig": "将所选内容导出为 .fig",
   "togglePreview": "预览",
   "saveTo": "保存到…",
-  "showVersionHistory": "显示版本历史",
-  "saveToVersionHistory": "保存到版本历史…",
   "reportProblem": "报告问题…",
   "documentation": "Open Canvas 文档",
   "keyboardShortcuts": "键盘快捷键",

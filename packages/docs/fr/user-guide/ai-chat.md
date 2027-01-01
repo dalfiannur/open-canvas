@@ -14,8 +14,7 @@ La première fois, la configuration guidée vous demande pour quoi vous aimeriez
 
 - un [agent de code](./coding-agents) que vous avez, comme Claude Code ou Codex, dans l’app de bureau ;
 - un compte chez un fournisseur d’IA, comme OpenRouter, Anthropic, OpenAI ou Google, ou votre abonnement ChatGPT ;
-- un modèle qui tourne sur votre ordinateur ou sur le serveur de votre entreprise ;
-- votre compte [OpenPencil Cloud](/cloud/ai).
+- un modèle qui tourne sur votre ordinateur ou sur le serveur de votre entreprise .
 
 [Modèles et fournisseurs](./models-and-providers) indique ce dont chacun a besoin. Pour relancer la configuration, ouvrez **Paramètres → Modèles → Lancer la configuration guidée**.
 

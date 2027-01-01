@@ -4,9 +4,6 @@ import type { SiteMessages } from './messages'
 export type FooterLink = { label: string; href: string }
 export type FooterColumn = { title: string; links: FooterLink[] }
 
-/** The editor on the web. */
-export const APP_URL = 'https://cloud.openpencil.dev'
-
 const SECURITY_POLICY = 'https://github.com/open-pencil/open-pencil/security/policy'
 const DISCORD = 'https://discord.gg/4wXc9fuZfm'
 
@@ -15,18 +12,14 @@ export const DONATE_URL = 'https://ko-fi.com/dannote'
 
 /**
  * The footer's link columns for a docs locale. Pages that have a translation link inside the
- * locale; the Cloud and legal pages exist only in English, so every locale links to those.
+ * locale.
  */
 export function footerColumns(messages: SiteMessages, localeIndex: string): FooterColumn[] {
   const translated = (path: string) => (localeIndex === 'root' ? path : `/${localeIndex}${path}`)
   return [
     {
       title: messages.product,
-      links: [
-        { label: messages.openApp, href: APP_URL },
-        { label: messages.download, href: translated(LINKS.downloadPage) },
-        { label: messages.cloud, href: '/cloud/' }
-      ]
+      links: [{ label: messages.download, href: translated(LINKS.downloadPage) }]
     },
     {
       title: messages.resources,
@@ -42,10 +35,8 @@ export function footerColumns(messages: SiteMessages, localeIndex: string): Foot
     {
       title: messages.legal,
       links: [
-        { label: messages.terms, href: '/cloud/legal/terms' },
-        { label: messages.privacy, href: '/cloud/legal/privacy' },
-        { label: messages.security, href: SECURITY_POLICY },
-        { label: messages.reportAbuse, href: '/cloud/support#get-help-with-the-hosted-service' }
+        { label: messages.privacy, href: translated(LINKS.privacy) },
+        { label: messages.security, href: SECURITY_POLICY }
       ]
     }
   ]

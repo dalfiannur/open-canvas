@@ -14,8 +14,7 @@ La primera vez, la configuración guiada te pregunta en qué quieres que te ayud
 
 - un [agente de programación](./coding-agents) que tengas, como Claude Code o Codex, en la app de escritorio;
 - una cuenta con un proveedor de IA, como OpenRouter, Anthropic, OpenAI o Google, o tu plan de ChatGPT;
-- un modelo que se ejecute en tu ordenador o en el servidor de tu empresa;
-- tu cuenta de [OpenPencil Cloud](/cloud/ai).
+- un modelo que se ejecute en tu ordenador o en el servidor de tu empresa.
 
 [Modelos y proveedores](./models-and-providers) indica lo que necesita cada uno. Para volver a ejecutar la configuración, abre **Ajustes → Modelos → Iniciar la configuración guiada**.
 

@@ -102,7 +102,7 @@ export function buildDemoGraph(renderer: SkiaRenderer): Promise<SceneGraph> {
   })
 }
 
-/** The demo document as `.fig` bytes, as `/demo` opens it. */
+/** The demo document as `.fig` bytes, as the docs landing opens it. */
 export async function buildDemoDocument(): Promise<Uint8Array> {
   return withMeasuringRenderer(async (renderer) => {
     const graph = await buildDemoGraph(renderer)

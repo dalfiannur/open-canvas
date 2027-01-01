@@ -51,10 +51,6 @@ export interface FeedbackBindings {
   ACCESS_TEAM_DOMAIN: string
   /** The Access application's audience tag; a token for any other application is refused. */
   ACCESS_AUD: string
-  /** OpenPencil Cloud's Worker, whose internal API reports its daily usage counts. */
-  CLOUD: Fetcher
-  /** Cloud's read-only usage report token, `OPENPENCIL_CLOUD_USAGE_TOKEN` on the Cloud Worker. */
-  CLOUD_SERVICE_TOKEN: string
   /** PostHog's app host for its query API, which is not the ingestion host. */
   POSTHOG_APP_HOST: string
   POSTHOG_PROJECT_ID: string

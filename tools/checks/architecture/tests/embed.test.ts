@@ -45,6 +45,6 @@ describe('embed imports', () => {
   })
 
   test('leave the rest of the app alone', () => {
-    expect(embedImportViolation('src/app/cloud/links.ts', '@/app/shell/ui', null)).toBeNull()
+    expect(embedImportViolation('src/app/collab/links.ts', '@/app/shell/ui', null)).toBeNull()
   })
 })

@@ -8,8 +8,6 @@ description: Eine Datei gemeinsam in Echtzeit bearbeiten, in einem Sprachanruf r
 
 Teile eine Datei, und alle mit dem Link bearbeiten sie gleichzeitig mit dir. Ihr seht gegenseitig eure Cursor und Auswahlen sowie die KI-Agenten, die jede und jeder von euch ausführt. Die Personen verbinden sich direkt miteinander, ohne Konto.
 
-Für Dateien, die auf einem Server liegen, mit Anmeldung, Freigabe und Versionsverlauf, nutze [OpenPencil Cloud](/cloud/).
-
 ## Eine Datei teilen
 
 1. Klicke oben rechts auf **Teilen**.

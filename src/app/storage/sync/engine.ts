@@ -12,15 +12,13 @@ import {
   activeStorageProviderID,
   openStorageAdapter,
   storageLocationOf,
-  StorageDocumentInTrashError,
-  StorageRevisionConflictError,
   StorageUnavailableError
 } from '@/app/integrations/storage'
 import { evictLocalFigCache } from '@/app/storage/cache-eviction'
 import { getLocalCanvasStore } from '@/app/storage/local-store'
 import { getOutbox } from '@/app/storage/sync/outbox'
 import { setUploadProgress } from '@/app/storage/sync/progress'
-import { setPendingSyncCount, setSyncUI, syncUIState } from '@/app/storage/sync/status'
+import { setSyncUI, syncUIState } from '@/app/storage/sync/status'
 import { isParkedJob, PARKED_ATTEMPT_AT, type OutboxJob } from '@/app/storage/sync/types'
 import { emitStorageWorkspaceEvent } from '@/app/storage/workspace/events'
 
@@ -84,13 +82,9 @@ async function runJob(job: OutboxJob): Promise<void> {
   if (!meta.hasFig) return
   const fig = await store.readFig(job.canvasId)
   if (!fig || fig.byteLength === 0) throw new Error('Local document missing for sync')
-  const cover = await store.readCover(job.canvasId, meta.revision)
-  // A save between these reads would pair one file with another's cover; its own job uploads it.
-  if ((await store.getMeta(job.canvasId))?.revision !== meta.revision) return
   setUploadProgress(job.canvasId, 0)
-  let written: { revision: string | null }
   try {
-    written = await adapter.putDocument(
+    await adapter.putDocument(
       job.canvasId,
       fig,
       {
@@ -99,15 +93,10 @@ async function runJob(job: OutboxJob): Promise<void> {
       },
       ({ transferredBytes, totalBytes }) => {
         if (totalBytes) setUploadProgress(job.canvasId, transferredBytes / totalBytes)
-      },
-      { baseRevision: meta.remoteRevision ?? null, cover }
+      }
     )
   } finally {
     setUploadProgress(job.canvasId, null)
-  }
-  // Later local edits build on what was just stored, even when they arrived mid-upload.
-  if (written.revision !== null) {
-    await store.updateMeta(job.canvasId, { remoteRevision: written.revision })
   }
   // Only mark synced if still on this revision and no other pending work for newer rev
   const latest = await store.getMeta(job.canvasId)
@@ -117,8 +106,7 @@ async function runJob(job: OutboxJob): Promise<void> {
       {
         syncStatus: 'synced',
         lastSyncedAt: new Date().toISOString(),
-        lastSyncError: null,
-        conflictRevision: null
+        lastSyncError: null
       },
       { expectedRevision: job.revision }
     )
@@ -134,7 +122,6 @@ async function runJob(job: OutboxJob): Promise<void> {
 async function pumpOnce(): Promise<void> {
   const outbox = getOutbox()
   const jobs = await outbox.list()
-  setPendingSyncCount(jobs.length)
 
   if (jobs.length === 0) {
     if (isOnline()) setSyncUI('idle')
@@ -151,8 +138,8 @@ async function pumpOnce(): Promise<void> {
   // Single-flight globally for simplicity (large figs)
   const job = jobs.find((j) => j.nextAttemptAt <= now)
   if (!job) {
-    // Nothing is due, so the state stays as the last job left it, such as a save waiting in Trash;
-    // once only work waiting for the person is left, the queue has settled on those failures.
+    // Nothing is due, so the state stays as the last job left it; once only work waiting for the
+    // person is left, the queue has settled on those failures.
     if (jobs.every(isParkedJob) && syncUIState.value === 'syncing') setSyncUI('error')
     const delay = nextSyncWakeDelay(jobs, now)
     if (delay != null) scheduleWake(delay)
@@ -164,7 +151,6 @@ async function pumpOnce(): Promise<void> {
     await runJob(job)
     await outbox.remove(job.id)
     const remaining = await outbox.list()
-    setPendingSyncCount(remaining.length)
     if (remaining.length === 0) setSyncUI('idle')
     else scheduleWake(50)
   } catch (error) {
@@ -176,52 +162,14 @@ async function pumpOnce(): Promise<void> {
       retryable
     })
     const message = errorMessage(error)
-    if (error instanceof StorageRevisionConflictError) {
-      // Both versions stay: the local bytes on this device, the newer one on the provider.
-      // The job waits for the person to choose, and other work carries on.
-      await getLocalCanvasStore().updateMeta(job.canvasId, {
-        syncStatus: 'conflict',
-        conflictRevision: error.currentRevision,
-        lastSyncError: null
-      })
-      await outbox.update({ ...job, nextAttemptAt: PARKED_ATTEMPT_AT })
-      const conflicted = await getLocalCanvasStore().getMeta(job.canvasId)
-      if (conflicted) {
-        emitStorageWorkspaceEvent({
-          ...storageLocationOf(conflicted),
-          documentId: job.canvasId,
-          kind: 'changed'
-        })
-      }
-      scheduleWake(50)
-      return
-    }
-    if (error instanceof StorageDocumentInTrashError) {
-      // Saves wait for the person to restore the file and try again, which wakes parked work.
-      await getLocalCanvasStore().updateMeta(job.canvasId, {
-        syncStatus: 'trashed',
-        lastSyncError: message
-      })
-      await outbox.update({ ...job, nextAttemptAt: PARKED_ATTEMPT_AT })
-      const trashed = await getLocalCanvasStore().getMeta(job.canvasId)
-      if (trashed) {
-        emitStorageWorkspaceEvent({
-          ...storageLocationOf(trashed),
-          documentId: job.canvasId,
-          kind: 'changed'
-        })
-      }
-      setSyncUI('error', message)
-      // Other work carries on: the next pump finds the queue's next due job and wakes for it.
-      scheduleWake(50)
-      return
-    }
     if (error instanceof StorageUnavailableError) {
       await outbox.update({
         ...job,
         nextAttemptAt: PARKED_ATTEMPT_AT
       })
       setSyncUI('error', message)
+      // Other work carries on: a document of a provider this build lacks must not hold it up.
+      scheduleWake(50)
       return
     }
 
@@ -332,12 +280,4 @@ export async function resumeStorageSync(): Promise<void> {
   await Promise.all(jobs.map((job) => outbox.update({ ...job, nextAttemptAt: now })))
   if (jobs.length > 0) setSyncUI('syncing')
   void kickSyncEngine()
-}
-
-/** After credentials cleared — drop local mirror + outbox (optional safety). */
-export async function clearStorageLocalMirror(): Promise<void> {
-  await getLocalCanvasStore().clearAll()
-  await getOutbox().clear()
-  setPendingSyncCount(0)
-  setSyncUI('idle')
 }

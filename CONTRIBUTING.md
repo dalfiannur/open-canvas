@@ -23,7 +23,7 @@ bun run tauri dev     # Desktop app (requires Rust)
 
 The first Portless run creates and trusts a local HTTPS certificate. Linked Git worktrees receive branch-prefixed URLs such as `https://fix-ui.open-pencil.localhost` and matching `https://fix-ui.mcp.open-pencil.localhost` MCP bridges with isolated ports and socket files, so concurrent servers do not compete for port 1420. Run `bunx portless doctor` if routing or certificate trust fails.
 
-The prefix comes from the branch the server starts on, without anything before a `/` (`fix/cloud-sync` serves `cloud-sync.open-pencil.localhost`), and the Cloud dev server trusts only that editor origin. To test other code at the same URL, start it from a throwaway branch of the same name, such as `git switch -c dev/<prefix> <commit>` (`-C` resets that branch if it exists, so use it only on a branch holding nothing of yours), with `bun install` and `bun run build:packages` run on that branch first, and do not switch branches under a running server.
+The prefix comes from the branch the server starts on, without anything before a `/` (`fix/room-sync` serves `room-sync.open-pencil.localhost`). To test other code at the same URL, start it from a throwaway branch of the same name, such as `git switch -c dev/<prefix> <commit>` (`-C` resets that branch if it exists, so use it only on a branch holding nothing of yours), with `bun install` and `bun run build:packages` run on that branch first, and do not switch branches under a running server.
 
 The repository also works in any [Dev Container](https://containers.dev/)-compatible tool: the container pins Bun, installs dependencies, and forwards port 1420; start with `bun run dev`. It covers the web editor, packages, CLI, and automated checks. Native Tauri development needs [Rust](https://rustup.rs/) and the [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/) on the host.
 
@@ -94,7 +94,7 @@ CodeRabbit may flag PR description or readability issues for maintainers to revi
 
 ## Licensing
 
-A contribution is licensed under the license of the files it changes, as [`REUSE.toml`](./REUSE.toml) maps them: MIT for most of the repository, and Apache-2.0 for OpenPencil Cloud's server, relay, administration, and the pages it serves (section 5 of the Apache License). New files under those paths take the same license.
+A contribution is licensed under the license of the files it changes, as [`REUSE.toml`](./REUSE.toml) maps them: MIT for the repository's own code.
 
 ## Commits
 
@@ -110,7 +110,7 @@ The Commit messages check flags known AI co-author identities in newly introduce
 
 The **Commit messages** CI job checks every commit introduced by a PR, including docs-only PRs. It does not lint existing base-branch history or GitHub's synthetic merge commit. The aggregate CI result requires this job to pass.
 
-Use `type(optional-scope): short description`, for example `fix(MCP): preserve connection settings`. Scope a change that stays within one package or product area, named as its folder (`fig`, `core`, `canvas`, `cloud`) or product (`MCP`, `CLI`); leave a change that spans several unscoped. Allowed types are `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `build`, `ci`, and `chore`. Keep subjects short, imperative, and narrowly scoped; explain rationale in the body. Keep headers within 100 characters and omit a trailing period. Product names retain their casing (DOM/CSS, HTML, JSX, Tailwind, Kiwi, `.fig`, MCP, CLI, AI, ACP, i18n); bodies and footers may contain long lines. Release commits use exactly `Release vX.Y.Z`, or `Release vX.Y.Z-beta.N` for a pre-release.
+Use `type(optional-scope): short description`, for example `fix(MCP): preserve connection settings`. Scope a change that stays within one package or product area, named as its folder (`fig`, `core`, `canvas`, `collab`) or product (`MCP`, `CLI`); leave a change that spans several unscoped. Allowed types are `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `build`, `ci`, and `chore`. Keep subjects short, imperative, and narrowly scoped; explain rationale in the body. Keep headers within 100 characters and omit a trailing period. Product names retain their casing (DOM/CSS, HTML, JSX, Tailwind, Kiwi, `.fig`, MCP, CLI, AI, ACP, i18n); bodies and footers may contain long lines. Release commits use exactly `Release vX.Y.Z`, or `Release vX.Y.Z-beta.N` for a pre-release.
 
 PR titles follow the same convention because GitHub uses them as merge subjects. The separate **PR title** workflow checks new and updated PRs, including title edits, without rerunning the full CI suite. Title validation disables commitlint's default merge/revert exceptions. Release titles and commits retain the exact `Release vX.Y.Z` (or `-beta.N`) convention.
 

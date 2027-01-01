@@ -24,8 +24,6 @@ export const menuMessageDefaults = {
   save: 'Save',
   saveAs: 'Save as…',
   saveTo: 'Save to…',
-  showVersionHistory: 'Show version history',
-  saveToVersionHistory: 'Save to version history…',
   exportSelection: 'Export selection…',
   exportSelectionAsPNG: 'Export selection as PNG',
   exportSelectionAsSVG: 'Export selection as SVG',

@@ -13,9 +13,8 @@ export interface CommentAuthor {
 }
 
 /**
- * A new thread's or reply's ID: a UUID, so a server that keeps comments, as Cloud does, takes the
- * ID the editor chose and a retried request finds the comment it already made. Files from older
- * versions keep their own IDs.
+ * A new thread's or reply's ID: a UUID, so people commenting at once never choose the same one.
+ * Files from older versions keep their own IDs.
  */
 function newCommentId(): string {
   return crypto.randomUUID()

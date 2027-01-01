@@ -27,7 +27,7 @@
   "generateImageSubmit": "Genera",
   "generateImageFailed": "Impossibile generare l'immagine.",
   "generateImageSetupHeading": "Configura la generazione di immagini",
-  "generateImageSetupDescription": "La generazione di immagini richiede un modello di design il cui provider crei immagini, come OpenAI, Google, ChatGPT o OpenPencil Cloud.",
+  "generateImageSetupDescription": "La generazione di immagini richiede un modello di design il cui provider crei immagini, come OpenAI, Google o ChatGPT.",
   "photoService": "Servizio di foto",
   "photoCredit": "Foto di {photographer} su {service}",
   "photoKeyHeading": "Collega {service}",

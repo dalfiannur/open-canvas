@@ -3,7 +3,7 @@ import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import { useHead } from '@unhead/vue'
 import { whenever } from '@vueuse/core'
-import { computed, onMounted, onUnmounted, provide, ref, watch } from 'vue'
+import { onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { readEmbedderOrigin } from '@open-pencil/embed'
@@ -19,7 +19,6 @@ import { startMCPRuntime, stopMCPRuntime } from '@/app/automation/mcp/runtime'
 import { startWebMCP } from '@/app/automation/webmcp/runtime'
 import { exposeCollaborationActions } from '@/app/browser-bridge'
 import { offerCampaignPrompt, startCampaignClock } from '@/app/campaigns'
-import { openingCloudLink, shownEditorStore, versionPreviewKey } from '@/app/cloud/integration'
 import { useJoinRoom } from '@/app/collab/join'
 import { bindDesktopRoomLinks } from '@/app/collab/room/links'
 import { COLLAB_KEY, useCollab } from '@/app/collab/use'
@@ -28,7 +27,6 @@ import { startEmbedderBridge } from '@/app/document/io/embedder'
 import { openPendingFiles } from '@/app/document/io/pending-open'
 import type { PendingOpenFile } from '@/app/document/io/pending-open'
 import { openWebLinkFromLocation, withoutWebLinkParams } from '@/app/document/io/web-link'
-import { setActiveEditorStore } from '@/app/editor/active-store'
 import { focusNodesByName } from '@/app/editor/selection/focus'
 import { notificationMessages } from '@/app/i18n/notifications'
 import { appRuntimeConfig } from '@/app/runtime/config'
@@ -54,44 +52,17 @@ import { syncTabAddress } from '@/app/tabs/address'
 import { isTauri } from '@/app/tauri/env'
 import { offerUsageStatsPrompt, startSharing, usageStatsPrompt } from '@/app/telemetry'
 import ColorSpaceBanner from '@/components/canvas/ColorSpaceBanner.vue'
-import {
-  CloudCreditsBanner,
-  CloudCommunityBanner,
-  CloudEditorUpdateBanner,
-  CloudMovingBanner,
-  CloudVersionDialog
-} from '@/components/cloud/integration'
 import CommandPalette from '@/components/commands/CommandPalette.vue'
 import { useWarmWorkspaces } from '@/components/editor/useWarmWorkspaces'
 import FileApiBanner from '@/components/FileApiBanner.vue'
 import HomeWorkspace from '@/components/home/HomeWorkspace.vue'
 import RenameSelectionDialog from '@/components/selection/RenameSelectionDialog.vue'
-import LoadingScreen from '@/components/shell/LoadingScreen.vue'
 import TabBar from '@/components/tabs/TabBar.vue'
 import { IS_BROWSER } from '@/constants'
 
 const route = useRoute()
-/**
- * The active tab as it shows: a version of its document being previewed takes the document's
- * place, in a workspace of its own, until the history goes back to the document.
- */
-const shown = computed(() => {
-  const tab = activeTab.value
-  if (!tab) return null
-  return {
-    tab: { ...tab, store: shownEditorStore(tab.store) },
-    key: tab.id + versionPreviewKey(tab.store)
-  }
-})
 const { workspaceFor, include: warmWorkspaces } = useWarmWorkspaces(() =>
-  shown.value?.tab.kind === 'document' ? shown.value : null
-)
-// Shortcuts, menus, and the clipboard act on what the tab shows.
-watch(
-  () => shown.value?.tab.store,
-  (store) => {
-    if (store) setActiveEditorStore(store)
-  }
+  activeTab.value?.kind === 'document' ? activeTab.value.id : null
 )
 const router = useRouter()
 const createdInitialTab = tabCount() === 0
@@ -105,13 +76,6 @@ watch(
   (pins) => {
     if (pins) ensureHomeTab()
   }
-)
-/**
- * A Cloud link's first tab is Home, beside which the document it opens gets its own tab; Home is
- * also where a link that fails or waits for a sign-in leaves the person, never an empty document.
- */
-const opensCloudLink = ['documentId', 'shareId', 'invitationId'].some(
-  (param) => typeof route.params[param] === 'string'
 )
 const collaboration = useMessages('collaboration')
 const joinRoomFromInput = useJoinRoom()
@@ -129,7 +93,7 @@ function openFirstTab(): Tab {
     // A link that fails leaves the person on Home, not in an empty design.
     if (pinHome) return createHomeTab()
   }
-  return showHomeFirst || opensCloudLink ? createHomeTab() : createTab()
+  return showHomeFirst ? createHomeTab() : createTab()
 }
 
 // Block-scoped so the view does not keep the first tab's store after that tab closes.
@@ -170,16 +134,11 @@ if (welcomeShown) {
     { once: true }
   )
 } else {
-  // Asked once the window shows what it opened, not over the loading screen.
-  whenever(
-    () => !openingCloudLink.value,
-    async () => {
-      await sharingStarted
-      offerUsageStatsPrompt('prompt')
-      if (showsCampaigns && !usageStatsPrompt.value) void offerCampaignPrompt()
-    },
-    { once: true, immediate: true }
-  )
+  void (async () => {
+    await sharingStarted
+    offerUsageStatsPrompt('prompt')
+    if (showsCampaigns && !usageStatsPrompt.value) void offerCampaignPrompt()
+  })()
 }
 
 useHead({ title: route.meta.demo ? 'Demo' : undefined })
@@ -322,28 +281,22 @@ onUnmounted(() => {
   <div data-test-id="editor-root" class="flex h-screen w-screen flex-col">
     <!-- First, because on the desktop it can be the window's title bar (`src/app/shell/title-bar`). -->
     <TabBar />
-    <CloudMovingBanner />
     <FileApiBanner />
     <ColorSpaceBanner />
-    <CloudCreditsBanner />
-    <CloudEditorUpdateBanner />
-    <CloudCommunityBanner />
     <RenameSelectionDialog />
     <CommandPalette />
     <HomeWorkspace
       v-show="activeTab && activeTab.kind !== 'document'"
       @new-document="createDocumentTab"
     />
-    <CloudVersionDialog />
     <!-- Tabs shown lately keep their editor, so coming back finds it as it was left. -->
     <KeepAlive :include="warmWorkspaces">
       <component
-        :is="workspaceFor(shown.key)"
-        v-if="shown && shown.tab.kind === 'document'"
-        :key="shown.key"
-        :tab="shown.tab"
+        :is="workspaceFor(activeTab.id)"
+        v-if="activeTab?.kind === 'document'"
+        :key="activeTab.id"
+        :tab="activeTab"
       />
     </KeepAlive>
-    <LoadingScreen v-if="openingCloudLink" />
   </div>
 </template>

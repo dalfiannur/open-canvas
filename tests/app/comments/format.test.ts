@@ -9,6 +9,7 @@ import {
   commentPreview,
   continueList,
   formatComment,
+  mentionsAsText,
   type CommentEdit
 } from '@/app/comments/format'
 
@@ -88,5 +89,11 @@ describe('comment formatting', () => {
     expect(
       commentPreview('Make **this** *bigger*, see [docs](https://x.dev)\n- one\n- ~~two~~')
     ).toBe('Make this bigger, see docs one two')
+  })
+
+  test('shows a mention an older version wrote as the name alone', () => {
+    const text = 'Hi [@Ann \\[ops\\] \\*](openpencil://person/acc-ann), see [it](https://x.dev)'
+    expect(mentionsAsText(text)).toBe('Hi @Ann \\[ops\\] \\*, see [it](https://x.dev)')
+    expect(commentPreview('[@Ana](openpencil://person/acc-ana) done')).toBe('@Ana done')
   })
 })

@@ -10,9 +10,9 @@ import ModelProviders from '#docs/theme/components/ModelProviders.vue'
 
 # Modelle und Anbieter
 
-Der [KI-Chat](./ai-chat) verwendet ein Modell, das du verbindest: einen [Coding-Agenten](./coding-agents), den du schon hast, einen API-Schlüssel eines Anbieters, dein Konto bei [OpenPencil Cloud](/cloud/ai) oder deinen eigenen Server. Mit einem API-Schlüssel oder deinem eigenen Server gehen Anfragen direkt von der App zum Anbieter, und ein Coding-Agent nutzt seine eigene Verbindung. Die KI von OpenPencil Cloud läuft über Clouds eigenen Dienst, der jede Anfrage an den Modellanbieter weiterleitet, den er nutzt.
+Der [KI-Chat](./ai-chat) verwendet ein Modell, das du verbindest: einen [Coding-Agenten](./coding-agents), den du schon hast, einen API-Schlüssel eines Anbieters oder deinen eigenen Server. Mit einem API-Schlüssel oder deinem eigenen Server gehen Anfragen direkt von der App zum Anbieter, und ein Coding-Agent nutzt seine eigene Verbindung.
 
-Füge ein Modell unter **Einstellungen → Modelle** hinzu oder lass das die geführte Einrichtung erledigen. Bei einer frischen Installation richtet sich die KI von selbst ein, wenn du dich bei OpenPencil Cloud mit einem Tarif anmeldest, der KI enthält; ein Modell, das du schon eingerichtet hast, bleibt, wie es ist.
+Füge ein Modell unter **Einstellungen → Modelle** hinzu oder lass das die geführte Einrichtung erledigen.
 
 Die geführte Einrichtung gibt außerdem jeder Art von Arbeit das Modell, das der Anbieter dafür empfiehlt, außer deine bisherige Zuweisung funktioniert noch: **Design-Agent** führt den Chat, **Prüfung** kritisiert Designs anhand von Screenshots, **Schnelle Aufgaben** erledigt kleine Arbeiten wie das Benennen von Chats, und **Vision** liest Bilder. Vision wird nur eingerichtet, wenn du angibst, dass du mit Bildern arbeiten willst. Ein Coding-Agent, der angibt, Bilder zu lesen, wie Claude Code oder Codex, liest sie selbst, wenn er der Design-Agent ist. Ein Anbieter, dessen Hauptmodell keine Bilder liest, etwa DeepSeek oder Z.ai, prüft Designs und liest Bilder, wenn du darum bittest, mit einem seiner Modelle, das das kann, sofern er eines hat. Du kannst jede Zuweisung unter **Zuweisungen** in **Einstellungen → Modelle** ändern.
 

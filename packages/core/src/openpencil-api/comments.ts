@@ -43,7 +43,7 @@ export interface NewComment {
   author?: string
 }
 
-/** Scripts and agents comment as themselves, marked as an agent so Cloud names whom it wrote for. */
+/** Scripts and agents comment as themselves, marked as an agent. */
 function author(name: string | undefined): CommentAuthor {
   const agent = name?.trim() || DEFAULT_COMMENT_AUTHOR
   return { name: agent, agent }

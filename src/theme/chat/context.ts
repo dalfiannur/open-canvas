@@ -20,7 +20,6 @@ export default {
     bar: 'h-1.5 overflow-hidden rounded-full bg-border',
     barValue: 'h-full rounded-full bg-accent data-[full=true]:bg-warning',
     note: 'leading-snug text-muted',
-    credits: 'flex items-center justify-between gap-2 text-muted',
     warning:
       'mx-2.5 mb-1 flex items-center gap-2 rounded-md border border-warning-border bg-warning-bg px-2.5 py-1.5 text-2xs text-warning',
     warningLabel: 'min-w-0 flex-1 truncate'

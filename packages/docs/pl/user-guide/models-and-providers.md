@@ -10,9 +10,9 @@ import ModelProviders from '#docs/theme/components/ModelProviders.vue'
 
 # Modele i dostawcy
 
-[Czat AI](./ai-chat) korzysta z modelu, który podłączysz: [agenta programistycznego](./coding-agents), którego już masz, klucza API od dostawcy, konta [OpenPencil Cloud](/cloud/ai) albo własnego serwera. Z kluczem API albo własnym serwerem żądania trafiają prosto z aplikacji do dostawcy, a agent programistyczny korzysta z własnego połączenia. AI w OpenPencil Cloud działa przez własną usługę Cloud, która przekazuje każde żądanie do dostawcy modelu, z którego korzysta.
+[Czat AI](./ai-chat) korzysta z modelu, który podłączysz: [agenta programistycznego](./coding-agents), którego już masz, klucza API od dostawcy albo własnego serwera. Z kluczem API albo własnym serwerem żądania trafiają prosto z aplikacji do dostawcy, a agent programistyczny korzysta z własnego połączenia.
 
-Dodaj model w **Ustawienia → Modele** albo pozwól, żeby zrobiła to konfiguracja z przewodnikiem. Po świeżej instalacji zalogowanie się do OpenPencil Cloud z planem, który obejmuje AI, konfiguruje wszystko samo; model, który już masz skonfigurowany, zostaje bez zmian.
+Dodaj model w **Ustawienia → Modele** albo pozwól, żeby zrobiła to konfiguracja z przewodnikiem.
 
 Konfiguracja z przewodnikiem przypisuje też każdemu rodzajowi pracy model zalecany przez dostawcę, chyba że to, co już przypisano, nadal działa: **Agent projektowy** obsługuje czat, **Recenzja** ocenia projekty na podstawie zrzutów ekranu, **Szybkie zadania** wykonują drobne prace, takie jak nadawanie nazw czatom, a **Wizja** odczytuje obrazy. **Wizja** jest konfigurowana tylko wtedy, gdy powiesz, że chcesz pracować z obrazami. Agent kodujący, który deklaruje odczytywanie obrazów, taki jak Claude Code albo Codex, odczytuje je sam, gdy jest Agentem projektowym. Dostawca, którego główny model nie odczytuje obrazów, na przykład DeepSeek albo Z.ai, recenzuje projekty i odczytuje obrazy, gdy o to poprosisz, jednym ze swoich modeli, który to potrafi, o ile taki ma. Każde z tych przypisań możesz zmienić w sekcji **Przypisania** w **Ustawienia → Modele**.
 

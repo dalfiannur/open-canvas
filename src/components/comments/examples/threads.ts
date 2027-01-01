@@ -33,7 +33,7 @@ export const discussed: CommentThread = {
   ]
 }
 
-/** A reply that names someone, as the composer sends a mention. */
+/** A reply that names someone, as older versions wrote a mention. */
 export const mentioned: CommentThread = {
   ...discussed,
   id: 'c_4',

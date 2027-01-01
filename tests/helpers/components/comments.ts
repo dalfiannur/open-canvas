@@ -134,7 +134,6 @@ export async function placeComment(
   typeIntoInput(composer, text)
   await workspace.settle()
   pressKey(composer, 'Enter')
-  // Sending reads the mentions first, so the thread opens a moment later.
   await until(() => thread() !== null)
   await workspace.settle()
 }

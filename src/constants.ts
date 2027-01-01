@@ -80,16 +80,6 @@ export const ROOM_STATUS_TICK_MS = 500
 export const WEB_APP_ORIGIN = 'https://app.openpencil.dev'
 /** The privacy page: every request the app makes, and every usage event and field. */
 export const PRIVACY_URL = 'https://openpencil.dev/overview/privacy'
-/**
- * The hosted OpenPencil Cloud server, offered first when connecting. An official deployment's own
- * editor build names that deployment, such as staging.
- */
-export const OFFICIAL_CLOUD_URL =
-  (typeof __OPENPENCIL_OFFICIAL_CLOUD_URL__ === 'string' && __OPENPENCIL_OFFICIAL_CLOUD_URL__) ||
-  'https://cloud.openpencil.dev'
-/** Whether this is the editor a Cloud server serves on its own address (`bun run build:cloud`). */
-export const IS_CLOUD_SITE =
-  typeof __OPENPENCIL_CLOUD_SITE__ === 'boolean' && __OPENPENCIL_CLOUD_SITE__
 /** Where the desktop app's installers are published. */
 export const DESKTOP_DOWNLOAD_URL = 'https://github.com/dalfiannur/open-canvas/releases'
 export const NODE_DOWNLOAD_URL = 'https://nodejs.org/en/download'
@@ -100,8 +90,6 @@ export const NODE_DOWNLOAD_URL = 'https://nodejs.org/en/download'
  */
 const DOCS_ORIGIN = 'https://openpencil.dev'
 export const MCP_SERVER_DOCS_URL = `${DOCS_ORIGIN}/programmable/mcp-server`
-/** The guide to OpenPencil Cloud, linked from the Cloud server's own pages. */
-export const CLOUD_DOCS_URL = `${DOCS_ORIGIN}/cloud/`
 export const WEBMCP_DOCS_URL = `${MCP_SERVER_DOCS_URL}#webmcp`
 export const MCP_CONNECTIONS_DOCS_URL = `${DOCS_ORIGIN}/programmable/ai-chat#external-mcp-connections`
 /** The Help menu's links: the guides, the shortcut reference, the community, and the source. */

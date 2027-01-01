@@ -13,7 +13,7 @@ let sections: SceneNode[][]
 let slides: SceneNode[]
 
 beforeAll(async () => {
-  // The .deck the gallery publishes.
+  // The .deck the docs landing opens.
   graph = await readFigFile(new File([(await buildDemoDeck()).slice()], 'Lumen 2 launch.deck'))
   populateAllFigPages(graph)
   const [page] = graph.getPages()

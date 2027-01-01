@@ -33,7 +33,7 @@ export const pickerPanelMessageDefaults = {
   generateImageFailed: 'The image could not be generated.',
   generateImageSetupHeading: 'Set up image generation',
   generateImageSetupDescription:
-    'Generating images needs a Design model whose provider draws them, such as OpenAI, Google, ChatGPT, or OpenPencil Cloud.',
+    'Generating images needs a Design model whose provider draws them, such as OpenAI, Google, or ChatGPT.',
   photoService: 'Photo service',
   /** The picker's credit for a photo, as the services ask to be credited. */
   photoCredit: params('Photo by {photographer} on {service}'),

@@ -48,7 +48,7 @@ describe('@open-pencil/security/no-secret-in-query', () => {
 describe('@open-pencil/security/no-secret-logging', () => {
   test.each([
     'console.log(token)',
-    "console.error('[Cloud]', session.accessToken)",
+    "console.error('[Sync]', session.accessToken)",
     "console.warn(request.headers['cookie'])",
     'console.debug(shareSecret)',
     'console.info(authorization)',
@@ -56,20 +56,18 @@ describe('@open-pencil/security/no-secret-logging', () => {
     'console.log({ token })',
     'console.log({ sessionCookie: value })',
     "console.log('x: ' + session.accessToken)",
-    'console.log(...[token])',
-    "logCloud('warn', 'Signing in failed', { token })"
+    'console.log(...[token])'
   ])('rejects %s', async (source) => {
     expect(await diagnostics('@open-pencil/security/no-secret-logging', source)).toHaveLength(1)
   })
 
   test.each([
-    "console.error('[Cloud] Email worker failed:', error)",
+    "console.error('[Sync] Email worker failed:', error)",
     'console.log(documentId)',
     'logger.info(token)',
     'console.log(tokenCount)',
     `console.log(\`\${tokenizer.name}\`)`,
-    'console.log({ documentId, size })',
-    "logCloud('error', 'Request failed', { requestId, error: loggedError(error) })"
+    'console.log({ documentId, size })'
   ])('accepts %s', async (source) => {
     expect(await diagnostics('@open-pencil/security/no-secret-logging', source)).toHaveLength(0)
   })

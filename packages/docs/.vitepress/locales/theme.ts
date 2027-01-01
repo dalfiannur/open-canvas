@@ -28,8 +28,6 @@ export const localeThemeConfig = (
       link: `${prefix}/developers/`,
       activeMatch: sectionMatch(prefix).developers
     },
-    // English only until translated.
-    { text: nav.cloud, link: '/cloud/', activeMatch: '^/cloud/' },
     { text: nav.download, link: `${prefix}/download` }
   ],
   sidebar: {

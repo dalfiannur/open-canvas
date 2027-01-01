@@ -89,26 +89,13 @@ export interface RepoItemTable {
   updatedAt: string
 }
 
-export interface CloudUsageTable {
-  day: string
-  signUps: number
-  activeAccounts: number
-  documentsCreated: number
-  revisions: number
-  /** Totals at the end of the day; `null` on days filled in from Cloud's records. */
-  accounts: number | null
-  documents: number | null
-  workspaces: number | null
-  storageBytes: number | null
-}
-
 export interface NpmDownloadsTable {
   day: string
   package: string
   downloads: number
 }
 
-/** The D1 tables `migrations/` creates, in Kysely's camelCase. */
+/** The D1 tables the service uses, as `migrations/` creates them, in Kysely's camelCase. */
 export interface FeedbackDatabase {
   usagePings: UsagePingTable
   pingNetworks: PingNetworkTable
@@ -121,6 +108,5 @@ export interface FeedbackDatabase {
   sitePages: SitePagesTable
   siteCountries: SiteCountriesTable
   repoItems: RepoItemTable
-  cloudUsage: CloudUsageTable
   npmDownloads: NpmDownloadsTable
 }

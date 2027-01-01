@@ -6,7 +6,7 @@ Porównanie funkcji Figma Design z obecnymi możliwościami OpenPencil.
 ✅ Obsługiwane — działa w pełnym zakresie · 🟡 Częściowo — podstawowe działanie istnieje, ale brakuje części funkcji · 🔲 Brak
 :::
 
-**Pokrycie:** uwzględniono 128 ze 156 funkcji Figmy — 112 ✅ obsługiwanych, 16 🟡 częściowych i 28 🔲 niezaimplementowanych. Aktualizacja: 2026-10-27.
+**Pokrycie:** uwzględniono 127 ze 156 funkcji Figmy — 112 ✅ obsługiwanych, 15 🟡 częściowych i 29 🔲 niezaimplementowanych. Aktualizacja: 2026-10-27.
 
 ## Interfejs i nawigacja
 
@@ -167,7 +167,7 @@ Połączenia, wyzwalacze, działania, animacje, nakładki, przewijanie, przepły
 | Schowek Figmy | ✅ | Kopiowanie i wklejanie binarnego Kiwi |
 | Import Sketch | ✅ | Pliki `.sketch` od formatu pliku 121: symbole i nadpisania, symbole z bibliotek, style współdzielone, zmienne koloru, Smart Layout i stosy jako auto-layout tam, gdzie układa warstwy tak jak Sketch; wklejanie warstw ze Sketcha w aplikacji na macOS |
 | Obrazy, SVG i PDF | ✅ | PNG, JPG, WEBP, SVG, PDF z osadzonymi czcionkami, gdy ich pliki da się osadzić, PPTX i draw.io |
-| Historia wersji | 🟡 | Dokumenty OpenPencil Cloud (wersja zapoznawcza): zapisywanie nazwanych wersji, przeglądanie, podgląd, przywracanie i powielanie; niedostępne dla plików lokalnych |
+| Historia wersji | 🔲 | Wersje pliku nie są zapisywane |
 | Kopiowanie zasobów | ✅ | Tekst, SVG, PNG, JSX i schowek Figmy |
 
 ## Plugin API, współpraca i tryb programisty

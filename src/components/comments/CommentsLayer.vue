@@ -43,18 +43,10 @@ const CARD_GAP = 8
 
 const store = useEditorStore()
 const comments = useComments()
-const { canComment } = comments
 
-/** Whether the open thread's reply may be deleted here. */
-function canDeleteReply(replyId: string): boolean {
-  const thread = activePin.value?.thread
-  return !!thread && comments.canDelete(thread.id, replyId)
-}
-
-/** What a pin says to assistive technology: who wrote what, and whether it is new to you. */
+/** What a pin says to assistive technology: who wrote what. */
 function pinLabel(thread: CommentThread): string {
-  const label = `${author.name(thread.author)}: ${commentPreview(thread.text)}`
-  return comments.isUnread(thread.id) ? `${messages.value.unread}, ${label}` : label
+  return `${author.name(thread.author)}: ${commentPreview(thread.text)}`
 }
 const messages = useMessages('comments')
 const author = useCommentAuthor()
@@ -65,7 +57,7 @@ const draftCls = usePopoverUI({ content: ui.draftCard() })
 const { activeThreadId, draft, showOnCanvas, listShowResolved } = comments
 const commenting = computed(() => store.state.activeTool === 'COMMENT')
 
-const { draftText, draftPicked } = comments
+const { draftText } = comments
 
 const draftComposer = useTemplateRef<{ focus: () => void }>('draftComposer')
 const threadCard = useTemplateRef<{ focus: () => void }>('threadCard')
@@ -299,7 +291,6 @@ function closeCard() {
             :active="activeThreadId === pin.thread.id"
             :resolved="pin.thread.resolved"
             :dragging="pin.dragging"
-            :unread="comments.isUnread(pin.thread.id)"
             :style="{ left: `${pin.left}px`, top: `${pin.top}px` }"
             :aria-label="pinLabel(pin.thread)"
             :data-thread-id="pin.thread.id"
@@ -346,16 +337,12 @@ function closeCard() {
           @open-auto-focus="onCardOpen"
           @interact-outside="keepThroughTabLeave"
         >
-          <!-- One composer per draft, so the picks it holds are always its own draft's. -->
           <CommentComposer
             v-if="draftAt"
             ref="draftComposer"
-            :key="`${draftAt.pageId}:${draftAt.x}:${draftAt.y}`"
             v-model="draftText"
-            v-model:picked="draftPicked"
             bare
             :label="messages.addComment"
-            :mentionable="comments.mentionable"
             @submit="postDraft"
             @cancel="closeCard"
           />
@@ -364,16 +351,13 @@ function closeCard() {
             ref="threadCard"
             :draft="comments.replyDraftOf(activePin.thread.id)"
             :thread="activePin.thread"
-            :read-only="!canComment"
-            :mentionable="comments.mentionable"
-            :can-delete-reply="canDeleteReply"
             @close="closeCard"
             @resolve="comments.setResolved"
             @reply="comments.reply"
             @draft="comments.setReplyDraft"
             @delete-reply="comments.deleteReply"
           >
-            <template v-if="canComment" #menu>
+            <template #menu>
               <CommentActionsMenu :thread="activePin.thread" kind="dropdown" />
             </template>
           </CommentThreadCard>

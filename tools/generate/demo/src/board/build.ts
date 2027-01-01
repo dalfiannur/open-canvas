@@ -38,7 +38,7 @@ const BOARD = `
 </Section>
 `
 
-/** The board as `.jam` bytes, as the gallery publishes it and the docs landing opens it. */
+/** The board as `.jam` bytes, as the docs landing opens it. */
 export async function buildDemoBoard(): Promise<Uint8Array> {
   return withMeasuringRenderer((renderer) =>
     withMeasuredText(renderer, async () => {

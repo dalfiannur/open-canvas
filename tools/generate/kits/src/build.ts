@@ -247,8 +247,3 @@ function placeThumbnail(graph: SceneGraph, node: SceneNode): void {
 export function exportKit(graph: SceneGraph): Promise<Uint8Array> {
   return exportFigFile(graph, { renderHeadlessThumbnail: true })
 }
-
-/** The kit as a `.fig` file, as the gallery publishes it. */
-export async function buildKit(kit: KitDefinition): Promise<Uint8Array> {
-  return exportKit(await buildKitGraph(kit))
-}

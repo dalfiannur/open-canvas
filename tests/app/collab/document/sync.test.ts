@@ -146,9 +146,7 @@ describe('document data in a room', () => {
 
   test('a peer that joins takes the libraries and color space without sending its own back', async () => {
     await withRoom(
-      async ({ host, guest, guestSession }) => {
-        // Taking the room's document is no edit of the guest's own.
-        expect([...guestSession.saves.counts().values()]).toHaveLength(1)
+      async ({ host, guest }) => {
         for (const store of [host, guest]) {
           expect(store.graph.enabledLibraries.get('lib-1')?.revisionId).toBe('rev-1')
           expect(store.graph.documentColorSpace).toBe('display-p3')
@@ -196,15 +194,6 @@ describe('document data in a room', () => {
       host.setDocumentKind('slides')
       await settle()
       expect([guest.graph.documentKind, guest.state.documentKind]).toEqual(['slides', 'slides'])
-    })
-  })
-
-  test('a color space change is an edit the room has not saved', async () => {
-    await withRoom(async ({ host, hostSession }) => {
-      hostSession.saves.markSaved(hostSession.saves.counts())
-      expect(hostSession.saves.unsaved()).toBe(false)
-      host.setDocumentColorSpace('display-p3')
-      expect(hostSession.saves.unsaved()).toBe(true)
     })
   })
 

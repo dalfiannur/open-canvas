@@ -24,11 +24,11 @@ class TestStorageAdapter implements StorageAdapter {
   }
 
   getDocument() {
-    return Promise.resolve({ bytes: new Uint8Array(), revision: null })
+    return Promise.resolve(new Uint8Array())
   }
 
   putDocument() {
-    return Promise.resolve({ revision: null })
+    return Promise.resolve()
   }
 
   deleteDocument() {

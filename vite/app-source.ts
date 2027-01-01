@@ -72,7 +72,7 @@ export function appSourceConfig(): AppSourceConfig {
       inlineScriptPlugin(),
       // The app's canvas module imports the module that points Core at the engine's files.
       openPencil({ inject: false }),
-      // The app's own logos, `~icons/ai/*`, such as Cloud's sign-in providers.
+      // The app's own logos, `~icons/ai/*`, such as the AI providers'.
       Icons({ compiler: 'vue3', customCollections: { ai: aiIconCollection() } }),
       Components({ dirs: [], dts: false, resolvers: [IconsResolver({ prefix: 'icon' })] })
     ]

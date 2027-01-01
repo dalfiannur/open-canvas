@@ -20,13 +20,13 @@ import * as tauriEnv from '@/app/tauri/env'
 
 import { settle } from '#tests/helpers/async'
 
-const CLOUD = { providerId: 'cloud', containerId: 'workspace', documentId: 'document' }
+const STORED = { providerId: 's3-compatible', documentId: 'document' }
 
 let store: EditorStore
 
 function storedDocument() {
   store = createEditorStore(new SceneGraph())
-  store.setStorageDocumentSource(CLOUD, 'Untitled')
+  store.setStorageDocumentSource(STORED, 'Untitled')
   return store
 }
 
@@ -72,7 +72,7 @@ describe('opening a document', () => {
     await initCodec()
     const saved = await exportFigFile(libraryResourcesPastedTwice())
     store = createEditorStore(await parseFigFile(saved.slice().buffer))
-    store.setStorageDocumentSource(CLOUD, 'Nuxt UI v4')
+    store.setStorageDocumentSource(STORED, 'Nuxt UI v4')
     expect(store.hasUnsavedChanges()).toBe(true)
   })
 
@@ -160,7 +160,7 @@ describe('a save to storage that fails', () => {
     })
     const pick = vi.spyOn(saveTargets, 'chooseBrowserFigSaveHandle').mockResolvedValue(chosen)
     try {
-      const toStorage = store.saveFigFileToStorage({ providerId: 'cloud', containerId: 'team' })
+      const toStorage = store.saveFigFileToStorage({ providerId: 's3-compatible' })
       await reached.promise
       const savingAs = store.saveFigFileAs()
       upload.reject(new Error('The upload failed'))
@@ -187,7 +187,7 @@ describe('a save to storage that fails', () => {
       return upload.promise
     })
     try {
-      const toStorage = store.saveFigFileToStorage({ providerId: 'cloud', containerId: 'team' })
+      const toStorage = store.saveFigFileToStorage({ providerId: 's3-compatible' })
       await reached.promise
       store.renameDocument('Checkout')
       upload.reject(new Error('The upload failed'))

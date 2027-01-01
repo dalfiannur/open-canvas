@@ -9,7 +9,6 @@ export default {
     footer: 'flex shrink-0 flex-col gap-0.5 border-t border-border p-2',
     header: 'flex h-7 shrink-0 items-center justify-between pe-0.5 ps-2',
     title: 'text-2xs font-semibold text-muted',
-    actions: 'flex items-center gap-0.5',
     items: 'flex flex-col gap-0.5',
     item: [
       'group flex h-7 w-full shrink-0 cursor-pointer items-center gap-2 rounded border-none bg-transparent px-2 text-start text-xs text-muted transition-colors hover:bg-hover hover:text-surface data-[active=true]:bg-hover data-[active=true]:text-surface',
@@ -17,7 +16,6 @@ export default {
     ],
     icon: 'size-3.5 shrink-0',
     label: 'min-w-0 flex-1 truncate',
-    trailing: 'flex shrink-0 items-center gap-1.5 text-2xs text-muted tabular-nums',
-    attention: 'size-3.5 text-warning'
+    trailing: 'flex shrink-0 items-center gap-1.5 text-2xs text-muted tabular-nums'
   }
 } as const

@@ -55,7 +55,6 @@ Alcune pagine mostrano le scorciatoie per la tua tastiera, che puoi cambiare in 
 - [Esportazione](./exporting) — immagini, PDF, slide e copia in altre app
 - [Diapositive](./slides) — creare una presentazione, animarla e presentarla con le note del relatore
 - [Collaborazione](./collaboration) — modificare un file insieme ad altre persone
-- [OpenPencil Cloud](/cloud/) — file su OpenPencil Cloud o sul server del tuo team
 - [Archiviazione cloud](/user-guide/cloud-storage) — file e librerie nel tuo bucket compatibile con S3
 
 ## Informazioni su OpenPencil

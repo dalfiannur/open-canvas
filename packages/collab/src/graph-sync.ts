@@ -18,7 +18,6 @@ import {
   type FileLoadOutcome
 } from './file-pages'
 import { decodeNodeFromYjs, DOCUMENT_NODE_FIELDS, syncEncodedNodeToYMap } from './node/codec'
-import { FILE_LOAD_ORIGIN } from './saves'
 import {
   claimRoot,
   markTreeFormat,
@@ -38,7 +37,6 @@ import {
   createSharedTree,
   isLocalEditEmpty,
   keepSharedLayers,
-  mergeLocalEdit,
   pageOf,
   recordLocalLayers,
   writeLocalPlacement,
@@ -65,8 +63,6 @@ type YjsObserverOptions = {
   editor: CollabEditor
   ynodes: YNodes
   yimages: YImages
-  /** Whether the room names an image by reference, which keeps it when its bytes leave. */
-  hasImageRef?: (name: string) => boolean
   getSuppressYjsEvents: () => boolean
   setSuppressGraphSync: (value: boolean) => void
   applyYjsToGraph: (events: Y.YEvent<Y.Map<unknown>>[]) => void
@@ -77,8 +73,6 @@ type YjsGraphSyncOptions = {
   getYdoc: () => Y.Doc | null
   getYnodes: () => YNodes | null
   getYimages: () => YImages | null
-  /** Takes an image a layer uses to share some other way; false writes its bytes into the room. */
-  shareImage?: (name: string, bytes: Uint8Array) => boolean
   setSuppressYjsEvents: (value: boolean) => void
   /**
    * Called after the room's layers reach the graph, which may have removed some, such as the page
@@ -196,7 +190,6 @@ export function registerYjsObservers({
   editor,
   ynodes,
   yimages,
-  hasImageRef,
   getSuppressYjsEvents,
   setSuppressGraphSync,
   applyYjsToGraph
@@ -223,7 +216,7 @@ export function registerYjsObservers({
         if (change.action === 'add' || change.action === 'update') {
           const data = yimages.get(key)
           if (data) editor.graph.images.set(key, new Uint8Array(data))
-        } else if (!hasImageRef?.(key)) {
+        } else {
           editor.graph.images.delete(key)
         }
       }
@@ -246,13 +239,10 @@ export function createYjsGraphSync({
   getYdoc,
   getYnodes,
   getYimages,
-  shareImage,
   setSuppressYjsEvents,
   onApplied
 }: YjsGraphSyncOptions) {
   let shared: SharedTree | null = null
-  /** Edits made before this peer knew the room's root, which the room did not take. */
-  let heldBack = createLocalEdit()
   /** The room's layers on pages this peer has not loaded from its file yet. */
   const waiting = createHeldBackLayers()
   const isPagePending = (pageId: string | undefined) =>
@@ -282,7 +272,7 @@ export function createYjsGraphSync({
         continue
       }
       const data = graph.images.get(imageHash)
-      if (data && !shareImage?.(imageHash, data)) {
+      if (data) {
         localYimages.set(imageHash, data)
       }
     }
@@ -295,7 +285,6 @@ export function createYjsGraphSync({
     const ynodes = getYnodes()
     if (!ydoc || !ynodes) return
     const tree = sharedTreeOf(ydoc)
-    if (tree.rootId === null) mergeLocalEdit(heldBack, edit)
     setSuppressYjsEvents(true)
     try {
       ydoc.transact(() => {
@@ -365,7 +354,6 @@ export function createYjsGraphSync({
         claimRoot(ydoc.getMap('meta'), graph.rootId)
         markTreeFormat(ydoc.getMap('meta'))
       })
-      heldBack = createLocalEdit()
       recordLocalLayers(sharedTreeOf(ydoc), ynodes, ydoc.getMap('meta'), ynodes.keys())
     } catch (error) {
       logCollabSyncError('Failed to sync document', error)
@@ -541,44 +529,7 @@ export function createYjsGraphSync({
     ydoc.transact(() => {
       syncLocalEdit(send)
       markRoomPages(ydoc, outcome.sentPages)
-    }, FILE_LOAD_ORIGIN)
-  }
-
-  /**
-   * Writes the edits made before the room's root was known, once this peer's document follows
-   * that root, as a stored document's tab does: what was drawn while the room loaded joins it.
-   */
-  function syncHeldBackEdits() {
-    const ydoc = getYdoc()
-    const rootId = ydoc ? readRoot(ydoc.getMap('meta')) : undefined
-    if (!ydoc || rootId === undefined || isLocalEditEmpty(heldBack)) return
-    const tree = sharedTreeOf(ydoc)
-    if (tree.rootId === null) tree.setRoot(rootId)
-    const edit = heldBack
-    heldBack = createLocalEdit()
-    syncLocalEdit(edit)
-  }
-
-  /**
-   * Removes the layers under the document's root that the room does not hold. A stored document
-   * opened in several tabs numbers its layers afresh each time, so its copies of layers the room
-   * already has would otherwise sit beside the room's own.
-   */
-  function dropLayersOutsideRoom() {
-    const graph = getEditor().graph
-    const ynodes = getYnodes()
-    if (!ynodes) return
-    const outside: string[] = []
-    const visit = (id: string) => {
-      for (const childId of graph.getNode(id)?.childIds ?? []) {
-        if (ynodes.has(childId)) visit(childId)
-        else outside.push(childId)
-      }
-    }
-    visit(graph.rootId)
-    for (const id of outside) graph.deleteNode(id)
-    // The page the tab was on may have been the file's own; it moves to one of the room's.
-    if (outside.length > 0) onApplied?.()
+    })
   }
 
   return {
@@ -586,8 +537,6 @@ export function createYjsGraphSync({
     syncLocalEdit,
     syncAllNodesToYjs,
     applyYjsToGraph,
-    syncHeldBackEdits,
-    dropLayersOutsideRoom,
     settleLoad,
     syncLoadedInstances,
     sendLoad

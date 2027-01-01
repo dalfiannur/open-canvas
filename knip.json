@@ -9,6 +9,5 @@
     "/src/app/tabs/index.ts",
     "#core/*"
   ],
-  "ignoreDependencies": ["cloudflare", "@better-auth/core"],
   "ignoreBinaries": ["figma-use", "identify", "magick", "open", "osascript"]
 }

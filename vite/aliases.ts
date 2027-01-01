@@ -1,35 +1,12 @@
 import { resolve } from 'node:path'
 
-/**
- * The modules a build without Cloud (`VITE_OPENPENCIL_CLOUD=off`) uses instead of Cloud's two
- * entry points, so nothing else of Cloud is bundled. They precede the `@` alias, which would
- * otherwise resolve these paths first.
- */
-function cloudOffAliases(rootDir: string) {
-  return [
-    {
-      find: /^@\/app\/cloud\/integration$/,
-      replacement: resolve(rootDir, 'src/app/cloud/integration/off/index.ts')
-    },
-    {
-      find: /^@\/app\/cloud\/integration\/storage$/,
-      replacement: resolve(rootDir, 'src/app/cloud/integration/off/storage.ts')
-    },
-    {
-      find: /^@\/components\/cloud\/integration$/,
-      replacement: resolve(rootDir, 'src/components/cloud/integration/off.ts')
-    }
-  ]
-}
-
-export function createOpenPencilAliases(rootDir: string, options: { cloud?: boolean } = {}) {
+export function createOpenPencilAliases(rootDir: string) {
   const emptyNodeModule = resolve(rootDir, 'vite/empty-node-module.ts')
 
   return [
     { find: /^fs$/, replacement: emptyNodeModule },
     { find: /^path$/, replacement: emptyNodeModule },
     { find: /^node:process$/, replacement: resolve(rootDir, 'vite/node-process.ts') },
-    ...(options.cloud === false ? cloudOffAliases(rootDir) : []),
     { find: '@', replacement: resolve(rootDir, 'src') },
     { find: '#storybook', replacement: resolve(rootDir, '.storybook') },
     { find: '#vue', replacement: resolve(rootDir, 'packages/vue/src') },
@@ -67,11 +44,6 @@ export function createOpenPencilAliases(rootDir: string, options: { cloud?: bool
     { find: '@open-pencil/scene-graph', replacement: resolve(rootDir, 'packages/scene-graph/src') },
     { find: '#std', replacement: resolve(rootDir, 'packages/std/src') },
     { find: '@open-pencil/std', replacement: resolve(rootDir, 'packages/std/src') },
-    { find: '#cloud', replacement: resolve(rootDir, 'packages/cloud/src') },
-    {
-      find: /^@open-pencil\/cloud\/(contract|client|email)$/,
-      replacement: resolve(rootDir, 'packages/cloud/src/$1/index.ts')
-    },
     { find: '#comark', replacement: resolve(rootDir, 'packages/comark/src') },
     {
       find: /^@open-pencil\/comark$/,

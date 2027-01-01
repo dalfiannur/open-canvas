@@ -5,7 +5,6 @@ import { join, relative, sep } from 'node:path'
 import { compact } from 'es-toolkit/array'
 import * as v from 'valibot'
 
-import { emailMessageDefaults } from '@open-pencil/cloud/email'
 import type { JSONObject } from '@open-pencil/std/json'
 import {
   LOCALE_DIR_NAMES,
@@ -17,9 +16,6 @@ import {
 import { hasMixedLatinAndCjk, hasShortcutText, placeholders } from './quality'
 
 const LOCALES_DIR = 'packages/vue/src/i18n/locales'
-/** Cloud's email, translated apart from the app because the server can't load the app's files. */
-const EMAIL_LOCALES_DIR = 'packages/cloud/src/email/locales'
-const EMAIL_NAMESPACE = 'email'
 const REQUIRED_INDEX_FILE = 'index.ts'
 const TRANSLATION_BASELINE_PATH = 'tools/checks/i18n/translation-baseline.txt'
 const MIXED_SCRIPT_BASELINE_PATH = 'tools/checks/i18n/mixed-script-baseline.txt'
@@ -231,38 +227,6 @@ for (const [locale, dir] of expectedLocaleDirs) {
     console.error(`\n${locale}:`)
     for (const key of missing.sort()) console.error(`  missing: ${key}`)
     for (const key of extra.sort()) console.error(`  extra:   ${key}`)
-  }
-}
-
-const emailFiles = readdirSync(EMAIL_LOCALES_DIR).sort()
-const emailFileDiff = sameMembers(
-  emailFiles,
-  TRANSLATED_LOCALES.map((locale) => `${LOCALE_DIR_NAMES[locale]}.json`)
-)
-for (const file of emailFileDiff.missing) report(`Missing email locale file '${file}'.`)
-for (const file of emailFileDiff.extra) report(`Unexpected email locale file '${file}'.`)
-
-for (const locale of TRANSLATED_LOCALES) {
-  const path = join(EMAIL_LOCALES_DIR, `${LOCALE_DIR_NAMES[locale]}.json`)
-  if (!existsSync(path)) continue
-  const data = readJSONObject(path)
-  const missing: string[] = []
-  const { translated, total } = checkMessages(
-    locale,
-    EMAIL_NAMESPACE,
-    emailMessageDefaults,
-    data,
-    missing
-  )
-  const extra = Object.keys(data)
-    .filter((key) => !(key in emailMessageDefaults))
-    .map((key) => `${EMAIL_NAMESPACE}.${key}`)
-  console.log(`${locale} email: ${translated}/${total} translated`)
-  if (missing.length > 0 || extra.length > 0) {
-    hasErrors = true
-    console.error(`\n${locale} email:`)
-    for (const key of missing) console.error(`  missing: ${key}`)
-    for (const key of extra) console.error(`  extra:   ${key}`)
   }
 }
 

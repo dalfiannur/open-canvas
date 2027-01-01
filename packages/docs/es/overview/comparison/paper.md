@@ -11,28 +11,28 @@ description: En qué se diferencian OpenPencil, un editor de diseño de código 
 
 |                          | OpenPencil                                                                                                   | Paper                                                                          |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| Licencia                 | Código abierto: MIT (editor), Apache 2.0 (servidor Cloud)                                                    | Propietaria                                                                    |
-| Precio                   | Gratis; los planes de Cloud añaden almacenamiento, editores y créditos de IA                                 | Plan gratuito con 100 llamadas MCP a la semana; Pro por editor                 |
-| Plataformas              | Aplicación de escritorio para macOS, Windows y Linux, y el navegador                                         | Aplicación de escritorio para macOS, Windows y Linux, y el navegador           |
-| Dónde viven los archivos | En tu dispositivo, en tu propio bucket de almacenamiento o en OpenPencil Cloud                               | El servicio de Paper                                                           |
-| Autoalojamiento          | Servidor de OpenPencil Cloud                                                                                 | —                                                                              |
+| Licencia                 | Código abierto, MIT                                                                                          | Propietaria                                                                    |
+| Precio                   | Gratis                                                                                                       | Plan gratuito con 100 llamadas MCP a la semana; Pro por editor                 |
+| Plataformas              | Aplicación de escritorio para macOS, Windows y Linux                                                         | Aplicación de escritorio para macOS, Windows y Linux, y el navegador           |
+| Dónde viven los archivos | En tu dispositivo o en tu propio bucket de almacenamiento                                                    | El servicio de Paper                                                           |
+| Autoalojamiento          | —                                                                                                            | —                                                                              |
 | Figma                    | Abre y guarda archivos `.fig`; copiar y pegar en ambos sentidos                                              | Pegar desde Figma                                                              |
-| IA integrada             | Asistente de chat con más de 100 herramientas de diseño; tus propias claves de proveedor o créditos de Cloud | Generación de imágenes y SVG; trabajo de diseño mediante agentes externos      |
+| IA integrada             | Asistente de chat con más de 100 herramientas de diseño; tus propias claves de proveedor                     | Generación de imágenes y SVG; trabajo de diseño mediante agentes externos      |
 | Agentes de código        | Servidor MCP, además de Claude Code, Codex, Cursor y otros ejecutándose dentro del editor                    | Servidores MCP locales y remotos                                               |
 | Scripts                  | CLI sin interfaz y scripts compatibles con la Figma Plugin API                                               | CLI para su servidor MCP                                                       |
 | Exportación de código    | Design JSX, HTML, Vue y React con CSS o Tailwind                                                             | React con CSS o Tailwind                                                       |
 | Exportación              | PNG, JPG, WEBP, SVG y `.fig`; PDF desde la CLI                                                               | PNG, SVG, PDF y vídeo                                                          |
-| Colaboración             | Salas peer-to-peer, u OpenPencil Cloud con comentarios e historial de versiones                              | Edición en tiempo real con compañeros y agentes, y comentarios                 |
+| Colaboración             | Salas peer-to-peer con comentarios y llamadas de voz                                                         | Edición en tiempo real con compañeros y agentes, y comentarios                 |
 
 ## Archivos y alojamiento
 
-Paper guarda los diseños en su propio servicio. OpenPencil guarda archivos `.fig` normales que Figma también abre, y te deja tenerlos en tu dispositivo, en tu propio [bucket de almacenamiento](/user-guide/cloud-storage) o en [OpenPencil Cloud](/cloud/), alojado o en un [servidor gestionado por tu equipo](/cloud/self-hosting/). Abre archivos de Figma directamente, mientras que Paper recibe capas pegadas desde Figma.
+Paper guarda los diseños en su propio servicio. OpenPencil guarda archivos `.fig` normales que Figma también abre, y te deja tenerlos en tu dispositivo o en tu propio [bucket de almacenamiento](/user-guide/cloud-storage). Abre archivos de Figma directamente, mientras que Paper recibe capas pegadas desde Figma.
 
 ## IA y agentes
 
 Ambos están hechos para agentes. Paper conecta agentes externos como Claude Code o Cursor a través de su servidor MCP, y su plan gratuito permite 100 llamadas MCP a la semana.
 
-OpenPencil tiene un [asistente de IA](/es/user-guide/ai-chat) dentro del editor, que usa tu propia clave de proveedor o créditos de Cloud, y más de 100 herramientas están abiertas a agentes externos a través del [servidor MCP](/developers/mcp-server) sin límites de llamadas. La aplicación de escritorio también puede ejecutar [agentes de código](/user-guide/coding-agents) dentro del editor, cada uno con su propio cursor en el lienzo. La [CLI](/es/developers/cli/inspecting) y [`eval`](/es/developers/cli/scripting) trabajan con documentos sin abrir el editor en absoluto.
+OpenPencil tiene un [asistente de IA](/es/user-guide/ai-chat) dentro del editor, que usa tu propia clave de proveedor, y más de 100 herramientas están abiertas a agentes externos a través del [servidor MCP](/developers/mcp-server) sin límites de llamadas. La aplicación de escritorio también puede ejecutar [agentes de código](/user-guide/coding-agents) dentro del editor, cada uno con su propio cursor en el lienzo. La [CLI](/es/developers/cli/inspecting) y [`eval`](/es/developers/cli/scripting) trabajan con documentos sin abrir el editor en absoluto.
 
 ## Dónde va por delante Paper
 

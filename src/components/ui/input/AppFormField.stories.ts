@@ -44,14 +44,3 @@ export const Standard = meta.story({
     )
   }
 })
-
-/** The larger size of a Cloud server's own sign-in pages. */
-export const Large = meta.story({
-  render: () => ({
-    components: { AppFormField, AppInput, AppTextarea },
-    setup: () => ({ name: ref('Design'), email: ref('designer@'), reason: ref('') }),
-    template: `<div class="flex max-w-sm flex-col gap-4 bg-panel p-6">${fields
-      .replaceAll('<AppFormField ', '<AppFormField size="lg" ')
-      .replaceAll('<AppInput ', '<AppInput size="lg" ')}</div>`
-  })
-})

@@ -274,40 +274,9 @@
       }
     },
     {
-      "files": ["packages/cloud/src/server/db/migrations/*.ts"],
-      "rules": {
-        "typescript/no-unnecessary-type-assertion": "off"
-      }
-    },
-    {
       "files": ["packages/docs/.vitepress/theme/landing/**/*.{ts,vue}"],
       "rules": {
         "@open-pencil/imports/no-app-in-packages": "off"
-      }
-    },
-    {
-      "files": ["packages/cloud/src/**/*.ts"],
-      "rules": {
-        "typescript/no-unsafe-assignment": "error",
-        "typescript/no-unsafe-argument": "error",
-        "typescript/no-unsafe-call": "error",
-        "typescript/no-unsafe-member-access": "error",
-        "typescript/no-unsafe-return": "error",
-        "typescript/switch-exhaustiveness-check": "error",
-        "typescript/no-deprecated": "error"
-      }
-    },
-    {
-      "files": ["packages/cloud/src/server/**/*.ts"],
-      "rules": {
-        "@open-pencil/data/no-raw-sql": "error",
-        "@open-pencil/security/no-dynamic-html": "error"
-      }
-    },
-    {
-      "files": ["packages/cloud/src/server/**/*.ts", "packages/cloud/src/admin/**/*.ts"],
-      "rules": {
-        "@open-pencil/security/no-unvalidated-route-params": "error"
       }
     },
     {
@@ -323,22 +292,7 @@
       }
     },
     {
-      "files": [
-        "packages/cloud/src/server/db/expressions.ts",
-        "packages/cloud/src/server/db/migrate.ts",
-        "packages/cloud/src/server/db/migrations/**/*.ts"
-      ],
-      "rules": {
-        "@open-pencil/data/no-raw-sql": "off"
-      }
-    },
-    {
-      "files": [
-        "packages/cloud/src/**/*.ts",
-        "src/app/cloud/**/*.ts",
-        "src/app/collab/**/*.ts",
-        "src/app/integrations/storage/cloud/**/*.ts"
-      ],
+      "files": ["src/app/collab/**/*.ts"],
       "rules": {
         "@open-pencil/security/no-secret-in-query": "error",
         "@open-pencil/security/no-secret-logging": "error"
@@ -384,12 +338,7 @@
     {
       "files": ["src/**/*.{ts,vue}", "packages/*/src/**/*.{ts,vue}"],
       "rules": {
-        "@open-pencil/data/valibot-schema-conventions": [
-          "error",
-          {
-            "schemaModules": ["/packages/cloud/src/contract/"]
-          }
-        ]
+        "@open-pencil/data/valibot-schema-conventions": "error"
       }
     },
     {
@@ -406,8 +355,7 @@
     {
       "files": [
         "src/**/*.{ts,vue}",
-        "packages/{std,scene-graph,pen,kiwi,fig,core,dom-css,theme,vue}/src/**/*.{ts,vue}",
-        "packages/cloud/src/{client,contract}/**/*.ts"
+        "packages/{std,scene-graph,pen,kiwi,fig,core,dom-css,theme,vue}/src/**/*.{ts,vue}"
       ],
       "rules": {
         "compat/compat": "error"
@@ -431,12 +379,7 @@
       }
     },
     {
-      "files": [
-        "packages/cli/src/**",
-        "packages/mcp/src/**",
-        "packages/cloud/src/runtime/node/**",
-        "packages/cloud/tests/e2e/**"
-      ],
+      "files": ["packages/cli/src/**", "packages/mcp/src/**"],
       "rules": {
         "no-console": "off"
       }

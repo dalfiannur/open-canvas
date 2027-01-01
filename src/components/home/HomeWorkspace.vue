@@ -8,8 +8,7 @@ import { searchFold } from '@open-pencil/std/strings'
 import { useDocumentWorkspace } from '@open-pencil/vue/document/workspace'
 import { useMessages } from '@open-pencil/vue/i18n'
 
-import { CLOUD_INCLUDED, CLOUD_STORAGE_PROVIDER_ID } from '@/app/cloud/integration'
-import { useHomeLocations } from '@/app/home/locations'
+import { homeLocation } from '@/app/home/location'
 import { useDateFormat } from '@/app/i18n/date'
 import {
   activeStorageProviderID,
@@ -31,11 +30,6 @@ import { createStoredDocument } from '@/app/storage/workspace/create'
 import { activeStorageLocation, createStorageWorkspaceSource } from '@/app/storage/workspace/source'
 import { openStorageDocumentInNewTab } from '@/app/tabs'
 import { recoverable } from '@/app/tabs/recovery'
-import {
-  CloudSharedSection,
-  CloudTrashSection,
-  CloudWorkspaceSection
-} from '@/components/cloud/integration'
 import DocumentDeleteDialog from '@/components/home/document/DocumentDeleteDialog.vue'
 import DocumentEntry from '@/components/home/document/DocumentEntry.vue'
 import { ofKind, type DocumentKindFilter } from '@/components/home/document/filter'
@@ -60,12 +54,9 @@ const kindFilter = useLocalStorage<DocumentKindFilter>('open-pencil:home-files-k
 const query = ref('')
 const openError = ref<string | null>(null)
 const storageConfigured = ref(storagePreferencesComplete(activeStorageProviderID.value))
-const places = useHomeLocations()
 
-/** A new document lands in the place Home shows: a Cloud workspace, the bucket, or a local file. */
+/** A new document lands in the place Home shows: the bucket, or a local file. */
 function newDocument(kind: DocumentKind) {
-  // Until Cloud answers, the chosen workspace is unknown, and a local file is not what was meant.
-  if (places.settling.value) return
   const target = newDesignTarget.value
   if (target) void createStoredDocument(target.location, kind)
   else emit('new-document', kind)
@@ -75,14 +66,21 @@ const workspace = useRecentFilesWorkspace()
 
 const documents = workspace.documents
 
+/** The documents only this device has, which show even while storage cannot be listed. */
+const documentsOnlyHere = shallowRef<readonly StorageDocument[]>([])
 const storageWorkspace = useDocumentWorkspace<StorageDocument>({
   source: createStorageWorkspaceSource((snapshot) => {
     storageConfigured.value = snapshot.configured
+    documentsOnlyHere.value = snapshot.documents.filter((document) => document.location)
   }),
   refreshInterval: 60_000,
   previewConcurrency: 6
 })
-const storageDocuments = storageWorkspace.documents
+const storageDocuments = computed(() =>
+  storageWorkspace.documents.value.length > 0
+    ? storageWorkspace.documents.value
+    : documentsOnlyHere.value
+)
 const storageLocation = computed(() => activeStorageLocation())
 const deletingStorageDocument = shallowRef<StorageDocument | null>(null)
 function documentMenu(document: StorageDocument) {
@@ -130,37 +128,14 @@ const sidebarStorage = computed(() => {
   return { label: bucket || storage.value.workspace, detail: storageDescription.value }
 })
 /** Where New design creates, named on the button; a local file when this is null. */
-const newDesignTarget = computed<{ location: StorageLocation; label: string } | null>(() => {
-  const workspace = places.workspace.value
-  const serverId = places.serverId.value
-  if (workspace && serverId && workspace.role !== 'viewer' && !workspace.public) {
-    return {
-      location: {
-        providerId: CLOUD_STORAGE_PROVIDER_ID,
-        profileId: serverId,
-        containerId: workspace.id
-      },
-      label: workspace.name
-    }
-  }
-  // Shared documents belong to other people's workspaces, Trash to none, and what is made in the
-  // community gallery is public at once, so a new one goes to the person's own.
-  const own = places.workspaces.value.find((entry) => entry.role !== 'viewer' && !entry.public)
-  const kind = places.location.value.kind
-  if ((kind === 'shared' || kind === 'trash' || workspace?.public) && own && serverId) {
-    return {
-      location: { providerId: CLOUD_STORAGE_PROVIDER_ID, profileId: serverId, containerId: own.id },
-      label: own.name
-    }
-  }
-  if (places.location.value.kind === 'storage' && storageConfigured.value) {
-    return {
-      location: { providerId: activeStorageProviderID.value },
-      label: sidebarStorage.value.label
-    }
-  }
-  return null
-})
+const newDesignTarget = computed<{ location: StorageLocation; label: string } | null>(() =>
+  homeLocation.value.kind === 'storage' && storageConfigured.value
+    ? {
+        location: { providerId: activeStorageProviderID.value },
+        label: sidebarStorage.value.label
+      }
+    : null
+)
 const storagePreviewURL = storageWorkspace.previewURL
 const vStoragePreview = storageWorkspace.previewDirective
 const normalizedQuery = computed(() => searchFold(query.value.trim()))
@@ -188,7 +163,7 @@ const filteredRecoverable = computed(() =>
 // storage has none to count while its first listing loads. Unsaved work shows in every place.
 const noSearchMatches = computed(() => {
   if (!normalizedQuery.value || filteredRecoverable.value.length > 0) return false
-  if (places.location.value.kind !== 'storage') return searchedRecentFiles.value.length === 0
+  if (homeLocation.value.kind !== 'storage') return searchedRecentFiles.value.length === 0
   return (
     filteredStorageDocuments.value.length === 0 &&
     !(storageLoading.value && storageDocuments.value.length === 0)
@@ -210,7 +185,7 @@ async function openRecent(document: RecentDocument): Promise<void> {
 async function openStorageDocument(document: StorageDocument): Promise<void> {
   openError.value = null
   try {
-    await openStorageDocumentInNewTab(document)
+    await openStorageDocumentInNewTab(document, document.location)
   } catch (error) {
     if (isAbortError(error)) return
     openError.value = errorMessage(error)
@@ -228,39 +203,23 @@ function formattedDate(updatedAt: string): string {
   <HomeLayout data-test-id="recent-files-home">
     <template #sidebar>
       <HomeSidebar
-        :cloud="CLOUD_INCLUDED"
-        :active="places.active.value"
-        :account="places.account.value"
-        :checking="places.checking.value"
-        :workspaces="places.workspaces.value"
+        :active="homeLocation"
         :storage="sidebarStorage"
-        @select="places.select"
-        @connect="places.connect"
-        @open-account="places.openAccount"
-        @storage-settings="places.storageSettings"
+        @select="(location) => (homeLocation = location)"
+        @storage-settings="openSettingsDialog('storage')"
         @settings="openSettingsDialog()"
-        @switch-server="places.connect"
-        @new-workspace="places.newWorkspace"
-        @sign-out="places.signOut"
       />
     </template>
     <HomeSearchActions
       v-model="query"
       :destination="newDesignTarget?.label ?? null"
-      :creating-disabled="places.settling.value"
       @new-document="newDocument"
     >
       <template #location>
         <HomeLocationMenu
-          :cloud="CLOUD_INCLUDED"
-          :active="places.active.value"
-          :account="places.account.value"
-          :checking="places.checking.value"
-          :workspaces="places.workspaces.value"
+          :active="homeLocation"
           :storage="sidebarStorage"
-          @select="places.select"
-          @connect="places.connect"
-          @new-workspace="places.newWorkspace"
+          @select="(location) => (homeLocation = location)"
         />
       </template>
     </HomeSearchActions>
@@ -268,166 +227,147 @@ function formattedDate(updatedAt: string): string {
     <p v-if="openError" class="mb-4 text-xs text-error" role="alert">{{ openError }}</p>
     <!-- Unsaved work is this device's, so it shows in every place. -->
     <RecoverySection :view="view" :snapshots="filteredRecoverable" />
-    <!-- Nothing until Cloud says which workspace Home opens on. -->
-    <template v-if="places.settling.value" />
-    <CloudWorkspaceSection
-      v-else-if="places.workspace.value && places.serverId.value"
-      :server-id="places.serverId.value"
-      :workspace="places.workspace.value"
-      :query="normalizedQuery"
-    />
-    <CloudSharedSection
-      v-else-if="places.location.value.kind === 'shared' && places.serverId.value"
-      :server-id="places.serverId.value"
-      :query="normalizedQuery"
-    />
-    <CloudTrashSection
-      v-else-if="places.location.value.kind === 'trash' && places.serverId.value"
-      :server-id="places.serverId.value"
-      :query="normalizedQuery"
-    />
-    <template v-else>
-      <p
-        v-if="noSearchMatches"
-        class="rounded-lg border border-dashed border-border px-4 py-8 text-center text-xs text-muted"
-      >
-        {{ files.noMatchingFiles({ query: query.trim() }) }}
-      </p>
+    <p
+      v-if="noSearchMatches"
+      class="rounded-lg border border-dashed border-border px-4 py-8 text-center text-xs text-muted"
+    >
+      {{ files.noMatchingFiles({ query: query.trim() }) }}
+    </p>
 
-      <RecentFilesSection
-        v-if="!noSearchMatches && places.location.value.kind === 'recent'"
-        v-model:view="view"
-        v-model:kind="kindFilter"
-        :workspace="workspace"
-        :documents="filteredRecentFiles"
-        :query="normalizedQuery"
-        @open="openRecent"
-      />
+    <RecentFilesSection
+      v-if="!noSearchMatches && homeLocation.kind === 'recent'"
+      v-model:view="view"
+      v-model:kind="kindFilter"
+      :workspace="workspace"
+      :documents="filteredRecentFiles"
+      :query="normalizedQuery"
+      @open="openRecent"
+    />
 
-      <section v-if="places.location.value.kind === 'storage'">
-        <div class="mb-3 flex items-start gap-3">
-          <div class="min-w-0">
-            <h2 class="text-base font-semibold">{{ storage.workspace }}</h2>
-            <p class="mt-0.5 truncate text-xs text-muted sm:whitespace-normal">
-              {{ storageDescription }}
-            </p>
-          </div>
-          <div class="ms-auto flex shrink-0 items-center gap-1">
-            <IconButton
-              :label="common.refresh"
-              class="size-10 sm:size-7"
-              @click="storageWorkspace.refresh"
-            >
-              <icon-lucide-refresh-cw class="size-3.5" />
-            </IconButton>
-            <IconButton
-              :label="settings.title"
-              class="size-10 sm:size-7"
-              @click="openSettingsDialog('storage')"
-            >
-              <icon-lucide-settings-2 class="size-3.5" />
-            </IconButton>
-          </div>
+    <section v-if="homeLocation.kind === 'storage'">
+      <div class="mb-3 flex items-start gap-3">
+        <div class="min-w-0">
+          <h2 class="text-base font-semibold">{{ storage.workspace }}</h2>
+          <p class="mt-0.5 truncate text-xs text-muted sm:whitespace-normal">
+            {{ storageDescription }}
+          </p>
         </div>
-
-        <div
-          v-if="storageLoading && storageDocuments.length === 0"
-          class="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))]"
-          role="status"
-          :aria-label="storage.loadingWorkspace"
-        >
-          <div
-            v-for="index in 3"
-            :key="index"
-            class="min-w-0 animate-pulse motion-reduce:animate-none"
+        <div class="ms-auto flex shrink-0 items-center gap-1">
+          <IconButton
+            :label="common.refresh"
+            class="size-10 sm:size-7"
+            @click="storageWorkspace.refresh"
           >
-            <div class="aspect-video rounded-lg border border-border bg-panel-field" />
-            <div class="mt-2 h-3 w-2/3 rounded bg-panel-field" />
-            <div class="mt-1.5 h-2.5 w-1/3 rounded bg-panel-field" />
-          </div>
+            <icon-lucide-refresh-cw class="size-3.5" />
+          </IconButton>
+          <IconButton
+            :label="settings.title"
+            class="size-10 sm:size-7"
+            @click="openSettingsDialog('storage')"
+          >
+            <icon-lucide-settings-2 class="size-3.5" />
+          </IconButton>
         </div>
+      </div>
 
-        <div
-          v-else-if="storageError && storageDocuments.length === 0"
-          class="rounded-lg border border-error/40 px-4 py-6 text-center"
-          role="alert"
-        >
-          <template v-if="credentialAccess.paused.value">
-            <p class="text-xs text-error">{{ credentials.accessPaused }}</p>
-            <AppButton
-              variant="outline"
-              class="mt-3"
-              :loading="credentialAccess.busy.value"
-              data-test-id="home-storage-retry-access"
-              @click="retryCredentialAccess"
-            >
-              {{ credentials.retryAccess }}
-            </AppButton>
-          </template>
-          <template v-else>
-            <p class="text-xs text-error">{{ storageError }}</p>
-            <AppButton variant="outline" class="mt-3" @click="storageWorkspace.refresh">
-              {{ common.refresh }}
-            </AppButton>
-          </template>
-        </div>
-
-        <div
-          v-else-if="filteredStorageDocuments.length && view === 'grid'"
-          class="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))]"
-        >
-          <DocumentEntry
-            v-for="document in filteredStorageDocuments"
-            :key="document.id"
-            v-storage-preview="document.id"
-            :name="document.name"
-            :kind="document.kind"
-            :metadata="formattedDate(document.updatedAt)"
-            :previewURL="storagePreviewURL(document.id)"
-            :menu="documentMenu(document)"
-            @open="openStorageDocument(document)"
-            @delete="deletingStorageDocument = document"
-          />
-        </div>
-
-        <div
-          v-else-if="filteredStorageDocuments.length"
-          class="overflow-hidden rounded-lg border border-border"
-        >
-          <DocumentEntry
-            v-for="document in filteredStorageDocuments"
-            :key="document.id"
-            view="list"
-            :name="document.name"
-            :kind="document.kind"
-            :metadata="formattedDate(document.updatedAt)"
-            :menu="documentMenu(document)"
-            @open="openStorageDocument(document)"
-            @delete="deletingStorageDocument = document"
-          />
-        </div>
-
-        <div
-          v-else-if="!storageConfigured"
-          class="rounded-lg border border-dashed border-border px-4 py-4 text-center text-xs text-muted sm:py-6"
-        >
-          <p>{{ storage.notConfigured }}</p>
-          <AppButton variant="outline" class="mt-3" @click="openSettingsDialog('storage')">
-            {{ settings.title }}
+      <!-- Beside the documents only this device has, which need no storage to open. -->
+      <div
+        v-if="storageError && !storageLoading && storageWorkspace.documents.value.length === 0"
+        class="mb-4 rounded-lg border border-error/40 px-4 py-6 text-center"
+        role="alert"
+      >
+        <template v-if="credentialAccess.paused.value">
+          <p class="text-xs text-error">{{ credentials.accessPaused }}</p>
+          <AppButton
+            variant="outline"
+            class="mt-3"
+            :loading="credentialAccess.busy.value"
+            data-test-id="home-storage-retry-access"
+            @click="retryCredentialAccess"
+          >
+            {{ credentials.retryAccess }}
           </AppButton>
-        </div>
+        </template>
+        <template v-else>
+          <p class="text-xs text-error">{{ storageError }}</p>
+          <AppButton variant="outline" class="mt-3" @click="storageWorkspace.refresh">
+            {{ common.refresh }}
+          </AppButton>
+        </template>
+      </div>
 
+      <div
+        v-if="storageLoading && storageDocuments.length === 0"
+        class="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))]"
+        role="status"
+        :aria-label="storage.loadingWorkspace"
+      >
         <div
-          v-else-if="!normalizedQuery"
-          class="rounded-lg border border-dashed border-border px-4 py-4 text-center text-xs text-muted sm:py-6"
+          v-for="index in 3"
+          :key="index"
+          class="min-w-0 animate-pulse motion-reduce:animate-none"
         >
-          {{ storage.emptyStorageWorkspace }}
+          <div class="aspect-video rounded-lg border border-border bg-panel-field" />
+          <div class="mt-2 h-3 w-2/3 rounded bg-panel-field" />
+          <div class="mt-1.5 h-2.5 w-1/3 rounded bg-panel-field" />
         </div>
-        <DocumentDeleteDialog
-          v-model:document="deletingStorageDocument"
-          :location="storageLocation"
+      </div>
+
+      <div
+        v-else-if="filteredStorageDocuments.length && view === 'grid'"
+        class="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))]"
+      >
+        <DocumentEntry
+          v-for="document in filteredStorageDocuments"
+          :key="document.id"
+          v-storage-preview="document.id"
+          :name="document.name"
+          :kind="document.kind"
+          :metadata="formattedDate(document.updatedAt)"
+          :previewURL="storagePreviewURL(document.id)"
+          :menu="documentMenu(document)"
+          @open="openStorageDocument(document)"
+          @delete="deletingStorageDocument = document"
         />
-      </section>
-    </template>
+      </div>
+
+      <div
+        v-else-if="filteredStorageDocuments.length"
+        class="overflow-hidden rounded-lg border border-border"
+      >
+        <DocumentEntry
+          v-for="document in filteredStorageDocuments"
+          :key="document.id"
+          view="list"
+          :name="document.name"
+          :kind="document.kind"
+          :metadata="formattedDate(document.updatedAt)"
+          :menu="documentMenu(document)"
+          @open="openStorageDocument(document)"
+          @delete="deletingStorageDocument = document"
+        />
+      </div>
+
+      <div
+        v-else-if="!storageConfigured"
+        class="rounded-lg border border-dashed border-border px-4 py-4 text-center text-xs text-muted sm:py-6"
+      >
+        <p>{{ storage.notConfigured }}</p>
+        <AppButton variant="outline" class="mt-3" @click="openSettingsDialog('storage')">
+          {{ settings.title }}
+        </AppButton>
+      </div>
+
+      <div
+        v-else-if="!normalizedQuery && !storageError"
+        class="rounded-lg border border-dashed border-border px-4 py-4 text-center text-xs text-muted sm:py-6"
+      >
+        {{ storage.emptyStorageWorkspace }}
+      </div>
+      <DocumentDeleteDialog
+        v-model:document="deletingStorageDocument"
+        :location="storageLocation"
+      />
+    </section>
   </HomeLayout>
 </template>

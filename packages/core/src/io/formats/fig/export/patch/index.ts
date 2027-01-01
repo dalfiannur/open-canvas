@@ -451,8 +451,7 @@ async function buildPatch(
   runtime: FigNodeChangeExportRuntime,
   info: FigArchiveRecordInfo,
   changes: ArchiveChangeSummary,
-  archived: ArchiveRecords,
-  withoutComments = false
+  archived: ArchiveRecords
 ): Promise<{
   patch: FigRecordPatch
   graph: SceneGraph
@@ -470,14 +469,12 @@ async function buildPatch(
     recordOwners: archived.byGuid,
     archiveRecordIds: info.recordIds,
     archiveResourceIds: changes.resourceIds,
-    unreadVariables: info.unreadVariables,
-    withoutComments
+    unreadVariables: info.unreadVariables
   })
   const records = writeRecords(setup, plan, new Set(info.recordIds))
   if (!records) return null
-  // The document's own fields, its plugin data among them, are written on the document record,
-  // and so is leaving out comments the archive may hold.
-  if (changes.documentChanged || changes.touched.has(graph.rootId) || withoutComments)
+  // The document's own fields, its plugin data among them, are written on the document record.
+  if (changes.documentChanged || changes.touched.has(graph.rootId))
     records.unshift(documentRecord(setup, info))
   if (plan.replaceVariables) {
     const internalPage = graph.getPages(true).find((page) => page.internalOnly)
@@ -565,7 +562,7 @@ export async function writePatchedFigFile(
   })
   const archived = { ...records, keptUsedUnloaded }
   const info = await archive.info()
-  const built = await buildPatch(source, runtime, info, changes, archived, options.withoutComments)
+  const built = await buildPatch(source, runtime, info, changes, archived)
   if (!built) return null
   const extras = await figFileExtras(built.graph, built.images, built.imageNames, options)
   const archivedImages = new Set(info.imageHashes.map((hash) => `images/${hash}`))

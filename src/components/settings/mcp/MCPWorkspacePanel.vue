@@ -10,7 +10,6 @@ import { webmcpRuntime } from '@/app/automation/webmcp/runtime'
 import { useSettingsFormGuard } from '@/app/settings/navigation/use'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
-import { CloudAgentPairingSection } from '@/components/cloud/integration'
 import ToolAccessSettingsPanel from '@/components/settings/tool-access/ToolAccessSettingsPanel.vue'
 import PanelDrillIn from '@/components/ui/panel/PanelDrillIn.vue'
 
@@ -54,8 +53,6 @@ onUnmounted(() => {
       <MCPConnectionsSection>
         <MCPSettingsPanel />
         <MCPFoldersSection v-if="foldersShown" />
-        <!-- Where the editor's Cloud server pairs tabs with agents, which needs no account. -->
-        <CloudAgentPairingSection />
         <!-- WebMCP serves agents built into a browser; the desktop webview has neither the API nor an agent. -->
         <WebMCPSettingsPanel v-if="!isTauri()" v-model="webmcpMode" :state="webmcpRuntime" />
       </MCPConnectionsSection>

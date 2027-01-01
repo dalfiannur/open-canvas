@@ -15,7 +15,6 @@ export type AIProviderID =
   | 'opencode-go'
   | 'anthropic-compatible'
   | 'huggingface-endpoints'
-  | 'openpencil'
   | 'harness:pi'
   | `acp:${ACPAgentID}`
 
@@ -563,14 +562,6 @@ export const AI_PROVIDERS: AIProviderDef[] = [
     models: [],
     // The endpoint is chosen from the account's list, which fills the model in.
     supportsCustomModel: true
-  },
-  {
-    id: 'openpencil',
-    name: 'OpenPencil Cloud',
-    keyPlaceholder: '',
-    keyURL: '',
-    defaultModel: '',
-    models: []
   }
 ]
 

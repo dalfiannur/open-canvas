@@ -42,8 +42,6 @@ const failures = computed<Record<Exclude<ProviderConnectionTestFailureReason, 'u
     'api-type': ai.value.connectionTestAPITypeMismatch,
     'browser-network': ai.value.connectionTestBrowserNetworkFailed,
     network: ai.value.connectionTestNetworkFailed,
-    'cloud-unavailable': ai.value.cloudAIUnavailable,
-    'cloud-credits-exhausted': ai.value.connectionTestCloudCreditsExhausted,
     'missing-endpoint': settings.value.connectionTestMissingEndpoint,
     'endpoint-not-ready': settings.value.connectionTestEndpointNotReady,
     'no-tool-calling': settings.value.connectionTestNoToolCalling

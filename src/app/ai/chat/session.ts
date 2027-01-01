@@ -28,8 +28,6 @@ import {
   type AIModelProfileId
 } from '@/app/ai/models'
 import { profileModelID, resolveLanguageModelID } from '@/app/ai/models/language-model'
-import { cloudCreditRefusal } from '@/app/ai/providers/openpencil/failure'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
 import { forgetAgentChat, linkAgentChat } from '@/app/ai/reply/run'
 import { settleMessage } from '@/app/ai/reply/settle'
 import { harnessSkills } from '@/app/ai/skills/harness'
@@ -430,16 +428,7 @@ export function createChatSessionManager({
           const signInOnly = AI_PROVIDERS.some(
             (provider) => provider.id === chatProviderID && provider.signInOnly
           )
-          const classified = classifyAIChatError(reportedError, { signInOnly })
-          const refusal =
-            chatProviderID === OPENPENCIL_AI_PROVIDER ? cloudCreditRefusal(reportedError) : null
-          failure.value = refusal
-            ? {
-                ...classified,
-                reason: 'cloud-credits-exhausted',
-                resetsAt: refusal.resetsAt ?? undefined
-              }
-            : classified
+          failure.value = classifyAIChatError(reportedError, { signInOnly })
           const { errorName, errorCode, message, stack } = diagnosticErrorDetails(diagnosedError)
           recordChatFailed({ errorName, errorCode, message, stack }, diagnosticContext)
         },

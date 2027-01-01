@@ -20,9 +20,6 @@ export default {
     empty: 'px-4 py-8',
     /** A bar that pulses along the top edge while newer rows load. */
     refresh: 'pointer-events-none absolute inset-x-0 top-0 z-10',
-    footer: 'border-t border-border px-4 py-1.5',
-    pagination: 'flex items-center justify-between gap-2 text-2xs text-muted',
-    range: 'tabular-nums',
-    pages: 'flex items-center gap-0.5'
+    footer: 'border-t border-border px-4 py-1.5'
   }
 } as const

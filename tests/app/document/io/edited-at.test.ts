@@ -6,7 +6,7 @@ import { createShaderPaint, withShaderPaints } from '@open-pencil/scene-graph/sh
 
 import { createDocumentChanges } from '@/app/document/io/changes'
 
-test('edits, undo, renames, and a room note when the document was edited; opening does not', () => {
+test('edits, undo, and renames note when the document was edited; opening does not', () => {
   const editor = createEditor()
   const changes = createDocumentChanges(editor)
   const at = (time: number) => setSystemTime(new Date(time))
@@ -30,13 +30,6 @@ test('edits, undo, renames, and a room note when the document was edited; openin
     at(4_000)
     editor.graph.updateNode(id, { name: 'Renamed' })
     expect(changes.editedAt()).toBe(4_000)
-
-    // A room's change is an edit to the document, though not one of ours to save.
-    changes.markSaved()
-    at(5_000)
-    changes.adopt(() => editor.graph.updateNode(id, { name: 'Renamed in the room' }))
-    expect(changes.editedAt()).toBe(5_000)
-    expect(changes.hasUnsavedChanges()).toBe(false)
 
     // Another document replacing it has no edit here yet, and clearing history is none.
     at(6_000)

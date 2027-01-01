@@ -1,0 +1,13 @@
+{
+  "heading": "Enregistrer dans le stockage",
+  "description": "Conservez ce design dans votre bucket de stockage, synchronisé sur tous vos appareils.",
+  "where": "Emplacement",
+  "action": "Enregistrer",
+  "name": "Nom",
+  "offlineHeading": "Vous êtes hors ligne",
+  "offlineDescription": "Connectez-vous à internet pour enregistrer dans votre bucket. Rien n’a changé sur cet appareil.",
+  "failedHeading": "Échec de l’enregistrement",
+  "failedDescription": "Votre stockage n’a pas accepté le fichier. Réessayez dans un instant.",
+  "uploading": "Envoi… {sent} sur {total}",
+  "note": "La copie enregistrée s’ouvre dans cet onglet et s’enregistre pendant que vous travaillez. Le fichier sur cet appareil reste tel quel."
+}

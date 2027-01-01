@@ -1,21 +1,16 @@
 ---
 pageClass: guide
 title: Rozpoczęcie pracy
-description: Otwórz OpenPencil w przeglądarce lub na komputerze, poznaj edytor i zrób pierwszy projekt.
+description: Zainstaluj OpenPencil, poznaj edytor i zrób pierwszy projekt.
 ---
 
 # Rozpoczęcie pracy
 
-OpenPencil to edytor do projektowania ekranów, od jednego przycisku po całą aplikację. Otwiera i zapisuje pliki Figma, a działa w przeglądarce lub jako aplikacja desktopowa.
+OpenPencil to edytor do projektowania ekranów, od jednego przycisku po całą aplikację. Otwiera i zapisuje pliki Figma, a działa jako aplikacja desktopowa.
 
 ## Otwieranie OpenPencil
 
-- **W przeglądarce:** wejdź na [cloud.openpencil.dev](https://cloud.openpencil.dev). Nie musisz niczego instalować.
-- **Na komputerze:** pobierz aplikację na macOS, Windows lub Linuksa ze [strony pobierania](/pl/download). Na Macu możesz ją też zainstalować przez Homebrew: `brew install --cask openpencil`.
-
-::: tip Przeniesiono z app.openpencil.dev
-Aplikacja webowa przeniosła się na cloud.openpencil.dev. Pliki zapisane w przeglądarce pod adresem [app.openpencil.dev](https://app.openpencil.dev) zostaną tam, dopóki ten adres nie zacznie przekierowywać: otwórz go, aby zapisać je w Cloud lub pobrać.
-:::
+Pobierz aplikację na macOS, Windows lub Linuksa ze [strony pobierania](/pl/download). Na Macu możesz ją też zainstalować przez Homebrew: `brew install --cask openpencil`.
 
 ## Wymagania systemowe
 

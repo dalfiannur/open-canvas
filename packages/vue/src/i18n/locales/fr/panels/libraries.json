@@ -67,14 +67,12 @@
   "cancel": "Annuler",
   "libraryDestinationFile": "Ce fichier",
   "libraryDestinationBucket": "Ce fichier, répertorié dans son bucket",
-  "libraryDestinationWorkspace": "Ce fichier, répertorié dans son espace de travail",
   "addLibraryFile": "Ajouter un fichier de bibliothèque…",
   "libraryFiles": "Fichiers de bibliothèque",
   "noLibraryFiles": "Aucun fichier de bibliothèque pour l’instant",
   "libraryFilesDescription": "Bibliothèques publiées depuis des fichiers de cet ordinateur. Un fichier qui en utilise une se souvient de son emplacement.",
   "libraryFileNotPublished": "Ce fichier n’a pas encore publié de bibliothèque",
   "libraryInBucket": "Dans ce bucket",
-  "libraryInWorkspace": "Dans cet espace de travail",
   "libraryStatusOne": "Impossible de lire {name}. Ses composants sont dessinés à partir des copies de ce fichier.",
   "libraryStatusMany": {
     "one": "Impossible de lire {count} bibliothèque. Ses composants sont dessinés à partir des copies de ce fichier.",
@@ -91,11 +89,7 @@
   "retryLibrary": "Réessayer",
   "libraryFileIsAnother": "Ce fichier publie une autre bibliothèque : {name}",
   "libraryFileNameTaken": "Ce navigateur utilise déjà un autre {name} pour cette bibliothèque. Renommez l’un d’eux et réessayez.",
-  "communityLibraries": "Communauté",
-  "communityLibrariesDescription": "Publiées par la galerie OpenPencil Cloud pour tout document. Les nouvelles versions publiées par la galerie apparaissent comme des mises à jour.",
   "preferLibrary": "Privilégier cette bibliothèque",
-  "viewLibraryInCommunity": "Voir la bibliothèque dans la communauté",
-  "libraryPublishedNotSaved": "La bibliothèque est publiée, mais le fichier n’a pas pu être enregistré. Enregistrez-le pour conserver la version dans le fichier.",
   "libraryIdTakenInBucket": "Un autre document de ce bucket publie {id}. Publiez cette bibliothèque sous un autre identifiant.",
   "libraryNotNoted": "Les autres documents du bucket ne voient pas encore cette version de {name}"
 }

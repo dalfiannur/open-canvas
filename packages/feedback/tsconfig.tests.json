@@ -5,10 +5,7 @@
     "paths": {
       "#feedback/*": ["./src/*"],
       "#feedback-tests/*": ["./tests/*"],
-      "@open-pencil/std/*": ["../std/src/*"],
-      "@open-pencil/cloud/contract": ["../cloud/src/contract/index.ts"],
-      "@open-pencil/cloud/email": ["../cloud/src/email/index.ts"],
-      "#cloud/*": ["../cloud/src/*"]
+      "@open-pencil/std/*": ["../std/src/*"]
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "worker-configuration.d.ts"]

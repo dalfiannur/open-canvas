@@ -1,13 +1,10 @@
 import { resolve } from 'node:path'
 
 import type { PluginOption } from 'vite'
-import { viteSingleFile } from 'vite-plugin-singlefile'
 
-import { cloudSitePlugin } from './cloud-site.ts'
 import { browserTestPlugin } from './e2e.ts'
 import { metricsBrandPlugin } from './metrics.ts'
 import { openPencilPwaPlugin } from './pwa.ts'
-import { widgetLocalesPlugin } from './widget.ts'
 
 /** What one `vite build --mode …` builds, and how it differs from the others. */
 export type BuildMode = {
@@ -19,14 +16,8 @@ export type BuildMode = {
   publicDir: boolean
   /** Whether a release build writes hidden source maps for error reports. */
   sourcemaps: boolean
-  /** Whether agents can automate its development server: only the editor's, never a Cloud site's. */
+  /** Whether agents can automate its development server: only the editor's. */
   automation: boolean
-  /**
-   * What a Cloud server serves on its own address. Its development server answers only the files
-   * it has, so the server falls back to the editor for the rest, and keeps its own dependency cache
-   * so it runs beside the editor's in the same checkout.
-   */
-  cloudSite: boolean
   /** The plugins only this build adds. */
   plugins: () => PluginOption[]
 }
@@ -53,22 +44,9 @@ const BUILD_MODES = {
     publicDir: true,
     sourcemaps: true,
     automation: true,
-    cloudSite: false,
     // The editor ships inside the desktop app, which has no service worker or web manifest; the
     // plugin's modules stay for the code that registers a worker in a browser.
     plugins: () => [openPencilPwaPlugin({ disable: true })]
-  },
-  // `--mode cloud`: what a Cloud server serves on its own address, the editor and the server's
-  // own pages (`pages/cloud.html`).
-  cloud: {
-    pages: { main: EDITOR_PAGE, cloud: 'pages/cloud.html', presenter: PRESENTER_PAGE },
-    outDir: 'dist-cloud',
-    base: '/',
-    publicDir: true,
-    sourcemaps: true,
-    automation: false,
-    cloudSite: true,
-    plugins: () => [openPencilPwaPlugin(), cloudSitePlugin()]
   },
   // `--mode metrics`: only the metrics dashboard, which the feedback Worker serves under /admin
   // behind Cloudflare Access.
@@ -79,7 +57,6 @@ const BUILD_MODES = {
     publicDir: false,
     sourcemaps: false,
     automation: false,
-    cloudSite: false,
     plugins: () => [metricsBrandPlugin((outDir) => resolve(outDir, '..'))]
   },
   // `--mode e2e`: the editor as the browser tests load it, built in development mode
@@ -94,20 +71,7 @@ const BUILD_MODES = {
     publicDir: true,
     sourcemaps: false,
     automation: true,
-    cloudSite: false,
     plugins: () => [openPencilPwaPlugin({ disable: true }), browserTestPlugin()]
-  },
-  // `--mode widget`: only the MCP document widget, as one HTML document with everything inside,
-  // which a Cloud server serves to MCP Apps clients as the widget's resource.
-  widget: {
-    pages: { widget: 'pages/widget.html' },
-    outDir: 'dist-widget',
-    base: '/',
-    publicDir: false,
-    sourcemaps: true,
-    automation: false,
-    cloudSite: false,
-    plugins: () => [viteSingleFile(), widgetLocalesPlugin()]
   }
 } satisfies Record<string, BuildMode>
 

@@ -9,7 +9,7 @@ import type { SceneGraph } from '@open-pencil/scene-graph'
 let graph: SceneGraph
 
 beforeAll(async () => {
-  // The .jam the docs landing opens from the gallery.
+  // The .jam the docs landing opens.
   graph = await readFigFile(new File([(await buildDemoBoard()).slice()], 'Sprint board.jam'))
   populateAllFigPages(graph)
 })

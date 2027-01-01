@@ -58,8 +58,7 @@ function savedDesktopDocument() {
   source.setDocumentKeeper({ keep: async () => undefined })
   const state = Object.assign(editor.state, {
     documentName: 'Cover',
-    autosaveEnabled: false,
-    roomKeepsEdits: false
+    autosaveEnabled: false
   })
   const actions = createDocumentSourceActions({
     editor,

@@ -36,15 +36,15 @@ test('classifier reads real Git deletions and renames without losing the origina
     env: { ...process.env, CI_BASE_SHA: base, GITHUB_OUTPUT: output }
   })
   expect(result.exitCode).toBe(0)
-  // This repository has no manifests to read the Cloud or Rust inputs from, so every check runs.
-  expect(await readFile(output, 'utf8')).toBe('scope=cloud\nrust=true\npr-run=\n')
+  // This repository has no manifests to read the Rust inputs from, so the Rust jobs run.
+  expect(await readFile(output, 'utf8')).toBe('scope=code\nrust=true\npr-run=\n')
 
   const failed = Bun.spawnSync([process.execPath, command], {
     cwd: root,
     env: { ...process.env, CI_BASE_SHA: 'invalid', GITHUB_OUTPUT: output }
   })
   expect(failed.exitCode).not.toBe(0)
-  expect(await readFile(output, 'utf8')).toBe('scope=cloud\nrust=true\npr-run=\n')
+  expect(await readFile(output, 'utf8')).toBe('scope=code\nrust=true\npr-run=\n')
 })
 
 test('a pull request is measured from the base its merge commit merges into', async () => {
@@ -78,6 +78,6 @@ test('a pull request is measured from the base its merge commit merges into', as
   // The merge queue's base is exact, so it is used as given.
   expect(classify('merge_group').exitCode).toBe(0)
   expect(await readFile(output, 'utf8')).toBe(
-    'scope=docs\nrust=false\npr-run=\nscope=cloud\nrust=true\npr-run=\n'
+    'scope=docs\nrust=false\npr-run=\nscope=code\nrust=true\npr-run=\n'
   )
 })

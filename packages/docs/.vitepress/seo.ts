@@ -24,9 +24,9 @@ const SOFTWARE_APPLICATION = {
   '@type': 'SoftwareApplication',
   name: 'OpenPencil',
   applicationCategory: 'DesignApplication',
-  operatingSystem: 'Windows, macOS, Linux, Web',
+  operatingSystem: 'Windows, macOS, Linux',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  url: 'https://cloud.openpencil.dev',
+  url: BASE,
   description:
     'Open-source design editor that opens Figma .fig files, runs locally, and is programmable by you or your AI agent.',
   softwareVersion: version,

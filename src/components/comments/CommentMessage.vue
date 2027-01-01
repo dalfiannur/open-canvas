@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import type { Color } from '@open-pencil/scene-graph/primitives'
 
-import { COMMENT_MENTION, mentionPlugin } from '@/app/comments/mentions/plugin'
+import { mentionsAsText } from '@/app/comments/format'
 import RelativeTime from '@/components/date/RelativeTime.vue'
 import MarkdownContent from '@/components/markdown/MarkdownContent.vue'
 import PersonAvatar from '@/components/presence/PersonAvatar.vue'
 
 import { useCommentAuthor } from './author'
-import CommentMention from './CommentMention.vue'
 import { comments } from './ui'
 
 /** One message of a thread: who wrote it, when, and what. */
@@ -22,9 +21,6 @@ defineSlots<{ actions?(): unknown }>()
 
 const who = useCommentAuthor()
 const ui = comments()
-// Mentions render as names in the accent; other links stay links.
-const components = { [COMMENT_MENTION]: CommentMention }
-const plugins = [mentionPlugin()]
 </script>
 
 <template>
@@ -35,11 +31,6 @@ const plugins = [mentionPlugin()]
       <RelativeTime :at="at" :class="ui.messageTime()" />
       <span v-if="$slots.actions" :class="ui.messageActions()"><slot name="actions" /></span>
     </div>
-    <MarkdownContent
-      :content="text"
-      :components="components"
-      :plugins="plugins"
-      :class="ui.messageText()"
-    />
+    <MarkdownContent :content="mentionsAsText(text)" :class="ui.messageText()" />
   </article>
 </template>

@@ -40,7 +40,6 @@ export interface RecentStorageDocument {
   kind: 'storage'
   providerId: StorageProviderID
   profileId?: string
-  containerId?: string
   documentId: string
   name: string
   updatedAt: string
@@ -173,16 +172,6 @@ export function forgetRecentFile(path: string): void {
 
 export function forgetRecentStorageDocument(binding: StorageDocumentBinding): void {
   forgetRecentDocument(storageDocumentId(binding))
-}
-
-/** Forgets the stored documents of one storage profile, such as a Cloud server signed out of. */
-export function forgetRecentStorageProfile(providerId: StorageProviderID, profileId: string): void {
-  recentDocuments.value = normalizedRecentDocuments().filter(
-    (document) =>
-      document.kind !== 'storage' ||
-      document.providerId !== providerId ||
-      storageProfileId(document) !== profileId
-  )
 }
 
 /** An entry as it was when checked: one opened or saved again since then is a new version. */

@@ -105,8 +105,6 @@
   "exportSelectionAsFig": "Экспортировать выделение как .fig",
   "togglePreview": "Просмотр",
   "saveTo": "Сохранить в…",
-  "showVersionHistory": "Показать историю версий",
-  "saveToVersionHistory": "Сохранить в историю версий…",
   "reportProblem": "Сообщить о проблеме…",
   "documentation": "Документация Open Canvas",
   "keyboardShortcuts": "Сочетания клавиш",

@@ -3,7 +3,6 @@ import { afterEach, describe, expect, test, vi } from 'bun:test'
 import {
   createLibraryRevision,
   keepLibraryPublication,
-  MemoryLibraryCatalog,
   readPublishedLibraryRevision,
   readSourceLibraryPublication,
   writeSourceLibraryPublication
@@ -26,7 +25,6 @@ import { noteKeptPublicationOnceUploaded } from '@/app/libraries/publish/bucket'
 import {
   discoverPublicationChanges,
   LibraryNotSavedError,
-  LibraryPublishedNotSavedError,
   publishDocumentLibrary
 } from '@/app/libraries/publish/document'
 import { toast } from '@/app/shell/ui'
@@ -422,21 +420,6 @@ describe('publishing a library file', () => {
     emitStorageWorkspaceEvent({ providerId: 's3', documentId: 'kit-document', kind: 'synced' })
 
     expect(await said.promise).toContain('kit')
-  })
-
-  test('keeps a version its workspace took though the file can’t be saved, and says so', async () => {
-    const editor = libraryDocument()
-    const workspace = new MemoryLibraryCatalog()
-    editor.hasWritableSource = () => true
-    editor.saveFigFile = () => Promise.resolve(false)
-
-    const failure = await publishDocumentLibrary(editor, workspace, everything).catch(
-      (error: unknown) => error
-    )
-
-    expect(failure).toBeInstanceOf(LibraryPublishedNotSavedError)
-    const [listed] = await workspace.listLibraries()
-    expect(readSourceLibraryPublication(editor.graph)?.revisionId).toBe(listed?.latestRevisionId)
   })
 
   test('says when Browse can’t offer the published file under its name', async () => {

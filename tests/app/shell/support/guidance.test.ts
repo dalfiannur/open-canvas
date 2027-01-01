@@ -174,7 +174,7 @@ describe('boot failure guidance', () => {
 })
 
 describe('problem report without the report service', () => {
-  // Help → Report a Problem in a build that sends no reports, such as a self-hosted Cloud's editor.
+  // Help → Report a Problem in a build that sends no reports, such as one from source.
   test('opens the bug report form with the platform and environment filled in', () => {
     const url = new URL(
       problemReportIssueURL(
@@ -190,10 +190,10 @@ describe('problem report without the report service', () => {
 
   test('names a browser elsewhere than the web app without its address', () => {
     const url = new URL(
-      problemReportIssueURL(environment({ os: 'linux', browser: 'firefox' }), 'cloud')
+      problemReportIssueURL(environment({ os: 'linux', browser: 'firefox' }), 'other')
     )
     expect(url.searchParams.get('platform')).toBe('Web (self-hosted or other address)')
-    expect(url.searchParams.get('logs')).toContain('Editor: served by a Cloud server')
+    expect(url.searchParams.get('logs')).toContain('Editor: another address')
     const official = new URL(
       problemReportIssueURL(environment({ os: 'linux', browser: 'firefox' }), 'web-app')
     )

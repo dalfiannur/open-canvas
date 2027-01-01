@@ -10,8 +10,6 @@ import { resolveLanguageModelID } from '@/app/ai/models/language-model'
 import { resolveProviderModel } from '@/app/ai/models/reasoning/floors'
 import { designModelConnection, designModelProfile } from '@/app/ai/models/store'
 import type { ResolvedAIModelRole } from '@/app/ai/models/types'
-import { cloudContextWindow } from '@/app/ai/providers/openpencil/context'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
 
 import { compactionOf, messagesSinceCompaction } from './marker'
 
@@ -21,15 +19,11 @@ export interface ContextLimits {
   maxOutputTokens: number
 }
 
-/** A model's context window from its catalog: Cloud's for its own service, else the provider's. */
+/** A model's context window from its provider's catalog. */
 async function contextWindowOf(
   providerID: AIProviderID,
-  modelID: string,
-  cloudWorkspaceId: string | undefined
+  modelID: string
 ): Promise<number | undefined> {
-  if (providerID === OPENPENCIL_AI_PROVIDER) {
-    return cloudWorkspaceId ? cloudContextWindow(cloudWorkspaceId, modelID) : undefined
-  }
   const listed = await resolveProviderModel(providerID, modelID)
   return listed?.contextWindow ?? (await resolveModelsDevModel(providerID, modelID))?.contextWindow
 }
@@ -49,7 +43,7 @@ export async function contextLimitsOf({
     modelID: profile.modelID,
     customModelID: profile.customModelID
   })
-  const contextWindow = await contextWindowOf(providerID, modelID, connection.cloudWorkspaceId)
+  const contextWindow = await contextWindowOf(providerID, modelID)
   return contextWindow ? { contextWindow, maxOutputTokens: profile.maxOutputTokens } : null
 }
 

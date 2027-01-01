@@ -19,7 +19,7 @@ registerInterfaceFont()
 // As playwright.config.ts does: test IDs are `data-test-id` throughout the app.
 configure({ testIdAttribute: 'data-test-id' })
 
-// As src/boot.ts does: pages such as the Cloud portal's set their title through useHead.
+// As src/boot.ts does: views set their title through useHead.
 setup((app) => {
   app.use(createHead())
 })

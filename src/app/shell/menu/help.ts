@@ -12,7 +12,6 @@ import type { UpdaterMessages } from '@/app/shell/updater/messages'
 import {
   COMMUNITY_URL,
   DOCS_URL,
-  IS_CLOUD_SITE,
   KEYBOARD_SHORTCUTS_URL,
   releaseNotesURL,
   REPOSITORY_URL,
@@ -27,14 +26,13 @@ function open(url: string) {
 
 /** Where this editor was loaded from, for the bug report's platform. */
 function editorSite(): EditorSite {
-  if (IS_CLOUD_SITE) return 'cloud'
   return globalThis.location.origin === WEB_APP_ORIGIN ? 'web-app' : 'other'
 }
 
 /**
  * Report a Problem: the app's own dialog where the build sends reports, which official releases
- * do; elsewhere, such as a self-hosted Cloud's editor or a build from source, the bug report form
- * on GitHub with the version and platform filled in.
+ * do; elsewhere, such as a build from source, the bug report form on GitHub with the version and
+ * platform filled in.
  */
 function reportProblem() {
   if (REPORTS_ENABLED) {

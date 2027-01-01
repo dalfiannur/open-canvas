@@ -35,7 +35,7 @@ Bilder in eingefügten Ebenen werden von Figma geladen, daher musst du die Figma
 - **Stile.** Du kannst Stile anwenden und lösen, aber noch nicht erstellen oder bearbeiten. Nimm für neue Farben und Größen [Variablen](./variables).
 - **Schriften.** Die Desktop-App verwendet die Schriften auf deinem Computer. Im Browser können Chrome und Edge sie ebenfalls verwenden, sobald du es erlaubst. Siehe [Schrift wählen](./text-editing#eine-schrift-wahlen).
 - **Prototyping** gibt es noch nicht. Komponenten können in der Vorschau [wie Steuerelemente funktionieren](./components#eine-komponente-wie-ein-bedienelement-funktionieren-lassen), etwa ein Schalter, der umklappt.
-- **Versionsverlauf** gibt es für Dateien in [OpenPencil Cloud](/cloud/).
+- Einen **Versionsverlauf** gibt es noch nicht. Speichere eine Kopie der Datei, um einen früheren Stand zu behalten.
 
 Die [Figma-Funktionsmatrix](/de/reference/figma-compatibility) listet jede Figma-Funktion auf und wie weit OpenPencil sie unterstützt.
 

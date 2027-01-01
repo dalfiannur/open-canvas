@@ -8,8 +8,6 @@ description: Edita un archivo en equipo en tiempo real, habla en una llamada de 
 
 Comparte un archivo y todas las personas que tengan el enlace lo editarán contigo al mismo tiempo. Veis los cursores y las selecciones de los demás, y los agentes de IA que ejecuta cada uno. Las personas se conectan entre sí directamente, sin cuenta.
 
-Para archivos que se guardan en un servidor, con inicio de sesión, uso compartido e historial de versiones, usa [OpenPencil Cloud](/cloud/).
-
 ## Compartir un archivo
 
 1. Haz clic en **Compartir**, arriba a la derecha.

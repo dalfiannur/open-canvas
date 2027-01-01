@@ -14,8 +14,7 @@ Za pierwszym razem konfiguracja z przewodnikiem pyta, w czym AI ma ci pomagać i
 
 - z [agenta programistycznego](./coding-agents), którego masz, na przykład Claude Code lub Codex, w aplikacji desktopowej;
 - z konta u dostawcy AI, takiego jak OpenRouter, Anthropic, OpenAI lub Google, albo z planu ChatGPT;
-- z modelu działającego na twoim komputerze lub na serwerze firmy;
-- z konta [OpenPencil Cloud](/cloud/ai).
+- z modelu działającego na twoim komputerze lub na serwerze firmy.
 
 Strona [Modele i dostawcy](./models-and-providers) opisuje, czego potrzebuje każda z tych opcji. Aby ponownie uruchomić konfigurację, otwórz **Ustawienia → Modele → Uruchom konfigurację z przewodnikiem**.
 

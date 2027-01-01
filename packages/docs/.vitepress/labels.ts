@@ -85,7 +85,6 @@ export interface NavLabels {
   reference: string
   /** Heads the contributor pages in the Developers sidebar. */
   development: string
-  cloud: string
 }
 
 export const EN_PROG: ProgrammableLabels = {

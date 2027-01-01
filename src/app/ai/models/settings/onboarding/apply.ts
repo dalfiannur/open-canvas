@@ -3,6 +3,7 @@ import { uniq } from 'es-toolkit'
 import { AI_PROVIDERS } from '@open-pencil/core/constants'
 
 import { isAgentProvider } from '@/app/ai/models/agent'
+import { DEFAULT_MAX_OUTPUT_TOKENS, isFreshModel } from '@/app/ai/models/fresh'
 import { profileModelID } from '@/app/ai/models/language-model'
 import type {
   AIModelConnection,
@@ -13,15 +14,10 @@ import type {
 
 import {
   isOnboardingAccess,
-  ONBOARDING_SERVER_PROVIDER,
   type OnboardingAccess,
   type OnboardingPlan,
   type PlannedModel
 } from './plan'
-
-const DEFAULT_MAX_OUTPUT_TOKENS = 16_384
-/** The profile a fresh install starts with before anything is configured. */
-const PLACEHOLDER_PROFILE_ID = 'model-default'
 
 /** Details entered while connecting; only a server needs an address and its own model ID. */
 export interface OnboardingConnectionDetails {
@@ -49,21 +45,16 @@ function recommendedMaxOutputTokens(providerID: string, modelID: string): number
   return model?.recommendedMaxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS
 }
 
-function isPlaceholder(settings: AIModelSettings, profile: AIModelProfile): boolean {
-  if (profile.id !== PLACEHOLDER_PROFILE_ID || profileModelID(profile)) return false
-  const connection = settings.connections.find((candidate) => candidate.id === profile.connectionId)
-  return connection?.providerID === ONBOARDING_SERVER_PROVIDER && !connection.customBaseURL
-}
-
 function isUnusedPlaceholder(settings: AIModelSettings, profile: AIModelProfile): boolean {
   return (
-    isPlaceholder(settings, profile) && !Object.values(settings.assignments).includes(profile.id)
+    isFreshModel(settings.connections, profile) &&
+    !Object.values(settings.assignments).includes(profile.id)
   )
 }
 
 /** True while the settings hold only the empty profile a fresh install starts with. */
 export function isUnconfiguredModelSettings(settings: AIModelSettings): boolean {
-  return settings.models.length === 1 && isPlaceholder(settings, settings.models[0])
+  return settings.models.length === 1 && isFreshModel(settings.connections, settings.models[0])
 }
 
 /**

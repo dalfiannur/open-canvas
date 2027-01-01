@@ -54,10 +54,6 @@ const {
   providerDef,
   isACP,
   isHarness,
-  isCloud,
-  cloudWorkspaces,
-  cloudState,
-  retryCloud,
   agentModelState,
   retryAgentModels,
   supportsCustomModel,
@@ -102,16 +98,6 @@ const customModelPlaceholder = computed(() => {
 const feedback = useModelProfileFeedback(profile, keyInput, settings)
 const { errors: fieldErrors } = feedback
 const busy = computed(() => saving.value || connectionTestStatus.value === 'testing')
-const cloudWorkspaceOptions = computed(() =>
-  cloudWorkspaces.value.map((workspace) => ({ value: workspace.id, label: workspace.name }))
-)
-const cloudNotice = computed(() => {
-  if (cloudState.value === 'unavailable') return ai.value.cloudAIUnavailable
-  if (cloudState.value === 'workspaces-failed') return ai.value.cloudAIWorkspacesFailed
-  if (cloudState.value === 'no-workspace') return ai.value.cloudAINoWorkspace
-  if (cloudState.value === 'catalog-failed') return ai.value.cloudAICatalogFailed
-  return null
-})
 const agentModelHint = computed(() => {
   if (agentModelState.value === 'loading') return ai.value.agentModelsLoading
   return agentModelState.value === 'failed' ? ai.value.agentModelsFailed : undefined
@@ -231,39 +217,6 @@ async function remove() {
             />
           </div>
 
-          <div
-            v-if="isCloud && cloudNotice"
-            class="flex items-start justify-between gap-2"
-            data-test-id="settings-cloud-ai-notice"
-          >
-            <p class="text-xs leading-relaxed text-muted">{{ cloudNotice }}</p>
-            <AppButton
-              v-if="cloudState === 'catalog-failed' || cloudState === 'workspaces-failed'"
-              variant="outline"
-              size="sm"
-              @click="retryCloud"
-            >
-              {{ ai.retryRequest }}
-            </AppButton>
-          </div>
-
-          <ProviderSettingsField
-            v-if="isCloud && cloudWorkspaceOptions.length"
-            :label="ai.cloudWorkspace"
-            :hint="ai.cloudWorkspaceHint"
-            v-slot="{ control }"
-            :error="fieldErrors.cloudWorkspace"
-          >
-            <AppSelect
-              v-bind="control"
-              :model-value="draft.cloudWorkspaceId ?? ''"
-              :label="ai.cloudWorkspace"
-              :options="cloudWorkspaceOptions"
-              data-test-id="settings-cloud-ai-workspace"
-              @update:model-value="draft.cloudWorkspaceId = String($event)"
-            />
-          </ProviderSettingsField>
-
           <ProviderSettingsField
             v-if="modelOptions.length && !isHarness && !isHuggingFace"
             :label="ai.modelID"
@@ -374,7 +327,7 @@ async function remove() {
               @sign-out="clearKey"
             />
             <ProviderSettingsKeyField
-              v-else-if="!isCloud"
+              v-else
               v-model="keyInput"
               :label="ai.apiKey"
               :saved="hasExistingKey"

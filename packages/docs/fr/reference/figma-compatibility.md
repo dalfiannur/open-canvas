@@ -6,7 +6,7 @@ Comparaison entre les fonctions de Figma Design et l’état actuel d’OpenPenc
 ✅ Pris en charge — fonctionne de bout en bout · 🟡 Partiel — le comportement principal existe, mais certaines fonctions manquent · 🔲 Non implémenté
 :::
 
-**Couverture :** 128 fonctions sur 156 examinées — 112 ✅ complètes, 16 🟡 partielles et 28 🔲 en attente. Mise à jour : 2026-10-27.
+**Couverture :** 127 fonctions sur 156 examinées — 112 ✅ complètes, 15 🟡 partielles et 29 🔲 en attente. Mise à jour : 2026-10-27.
 
 ## Interface et navigation
 
@@ -73,7 +73,7 @@ Connexions, déclencheurs, actions, animations, superpositions, défilement, par
 | Copier vers Figma | ✅ | Produit un binaire Kiwi lisible par Figma |
 | Importer Sketch | ✅ | Fichiers `.sketch` à partir du format de fichier 121 : symboles et remplacements, symboles de bibliothèque, styles partagés, variables de couleur, Smart Layout et piles en disposition automatique là où elle place les calques comme Sketch ; calques collés depuis Sketch dans l’app macOS |
 | Export image/SVG/PDF | ✅ | PNG, JPG, WEBP, SVG, PDF avec polices intégrées lorsque leurs fichiers peuvent l’être, PPTX et draw.io |
-| Historique des versions | 🟡 | Documents OpenPencil Cloud (en préversion) : versions nommées, consultation, aperçu, restauration et duplication ; pas pour les fichiers locaux |
+| Historique des versions | 🔲 | Aucune version d’un fichier n’est conservée |
 | Ressources entre outils | ✅ | Presse-papiers Figma et copie en texte/SVG/PNG/JSX |
 
 ## API de plugins et scripts

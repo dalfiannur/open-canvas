@@ -55,7 +55,6 @@ Algunas páginas muestran los atajos de tu teclado, que puedes cambiar al final 
 - [Exportar](./exporting) — imágenes, PDF, diapositivas y copiar en otras apps
 - [Diapositivas](./slides) — crea una presentación, anímala y preséntala con notas del orador
 - [Colaboración](./collaboration) — edita un archivo junto con otras personas
-- [OpenPencil Cloud](/cloud/) — archivos en OpenPencil Cloud o en el servidor de tu equipo
 - [Almacenamiento en la nube](/user-guide/cloud-storage) — archivos y bibliotecas en tu propio bucket compatible con S3
 
 ## Acerca de OpenPencil

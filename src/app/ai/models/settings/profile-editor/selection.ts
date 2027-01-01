@@ -16,10 +16,8 @@ import { useProviderModelCatalog } from '@/app/ai/models/catalog/use'
 import { profileModelID } from '@/app/ai/models/language-model'
 import { modelPickerOptions, type ModelPickerLabels } from '@/app/ai/models/picker/options'
 import { supportsThinkingLevel } from '@/app/ai/models/thinking'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
 
 import { HOST_AGENT_MODELS, useAgentModelSelection, type AgentModelSource } from './agent'
-import { useCloudModelSelection } from './cloud'
 
 /** The texts the profile's model and option selects show. */
 export type ProfileSelectionLabels = ModelPickerLabels & {
@@ -56,13 +54,9 @@ export function useProfileModelSelection(
   const catalogProviderID = computed(() => draft.providerID)
   const fallbackModels = computed(() => providerDef.value.models)
   const { models: providerModels } = useProviderModelCatalog(catalogProviderID, fallbackModels)
-  const cloud = useCloudModelSelection(draft, (modelID) => updateModel(modelID))
   const isACP = computed(() => providerKind(draft.providerID) === 'acp')
   const agent = useAgentModelSelection(draft, agents)
-  const availableModels = computed(() => {
-    if (cloud.isCloud.value) return cloud.models.value
-    return isACP.value ? agent.models.value : providerModels.value
-  })
+  const availableModels = computed(() => (isACP.value ? agent.models.value : providerModels.value))
   const isHarness = computed(() => providerKind(draft.providerID) === 'harness')
   const supportsThinking = computed(() => supportsThinkingLevel(draft.providerID))
   /**
@@ -233,7 +227,6 @@ export function useProfileModelSelection(
     draft.customBaseURL = ''
     draft.customAPIType = 'completions'
     draft.agentChoices = {}
-    if (providerID !== OPENPENCIL_AI_PROVIDER) draft.cloudWorkspaceId = undefined
     draft.huggingFaceEndpoint = undefined
     draft.huggingFaceImageEndpoint = undefined
     draft.imageModel = undefined
@@ -281,10 +274,6 @@ export function useProfileModelSelection(
     providerDef,
     isACP,
     isHarness,
-    isCloud: cloud.isCloud,
-    cloudWorkspaces: cloud.workspaces,
-    cloudState: cloud.state,
-    retryCloud: cloud.retry,
     agentModelState: agent.state,
     retryAgentModels: agent.retry,
     customModelSelected,

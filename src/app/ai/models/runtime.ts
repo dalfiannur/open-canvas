@@ -12,10 +12,7 @@ import {
 import { resolveProviderModel } from '@/app/ai/models/reasoning/floors'
 import { modelConnection, resolveAIModelRole } from '@/app/ai/models/store'
 import type { AIModelConnection, AIModelRole, ResolvedAIModelRole } from '@/app/ai/models/types'
-import { cloudModelConfig } from '@/app/ai/providers/openpencil/model'
-import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
 import type { ModelCredentialStore } from '@/app/ai/providers/types'
-import { cloudAIClient } from '@/app/cloud/integration'
 import { appCredentialServices } from '@/app/settings/credentials/app'
 import {
   initializeCredentialMigration,
@@ -95,23 +92,6 @@ export function modelConnectionCredentialStore(connectionId: string): ModelCrede
   }
 }
 
-/** Cloud's AI service is unavailable: signed out, no service, or no workspace chosen. */
-export class CloudAIUnavailableError extends Error {
-  override readonly name = 'CloudAIUnavailableError'
-
-  constructor() {
-    super('OpenPencil Cloud AI is unavailable')
-  }
-}
-
-async function openPencilLanguageModel(resolved: ResolvedAIModelRole): Promise<LanguageModel> {
-  const workspaceId = resolved.connection.cloudWorkspaceId ?? ''
-  const client = cloudAIClient(workspaceId)
-  if (!client) throw new CloudAIUnavailableError()
-  const { config, runtime } = cloudModelConfig(client, resolved.profile.modelID, workspaceId)
-  return createLanguageModel(config, runtime)
-}
-
 export async function createAIModelRuntime(role: AIModelRole): Promise<AIModelRuntime | null> {
   const resolved = resolveAIModelRole(role)
   if (!resolved) return null
@@ -129,10 +109,6 @@ export async function createAIModelRuntime(role: AIModelRole): Promise<AIModelRu
     const agent = acpAgentFor(resolved.connection.providerID)
     if (!agent) throw new Error(`Unknown ACP agent: ${resolved.connection.providerID}`)
     return { kind, role: resolved, agent, model: profileModelID(resolved.profile) }
-  }
-
-  if (resolved.connection.providerID === OPENPENCIL_AI_PROVIDER) {
-    return { kind: 'direct', role: resolved, model: await openPencilLanguageModel(resolved) }
   }
 
   const apiKey = await resolveModelConnectionAPIKey(resolved.connection.id)

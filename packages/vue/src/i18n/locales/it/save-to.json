@@ -1,0 +1,13 @@
+{
+  "heading": "Salva nello spazio di archiviazione",
+  "description": "Conserva questo design nel tuo bucket di archiviazione, sincronizzato tra i tuoi dispositivi.",
+  "where": "Posizione",
+  "action": "Salva",
+  "name": "Nome",
+  "offlineHeading": "Sei offline",
+  "offlineDescription": "Connettiti a internet per salvare nel tuo bucket. Su questo dispositivo non è cambiato nulla.",
+  "failedHeading": "Impossibile salvare",
+  "failedDescription": "Il tuo spazio di archiviazione non ha accettato il file. Riprova tra un momento.",
+  "uploading": "Caricamento… {sent} di {total}",
+  "note": "La copia salvata si apre in questa scheda e si salva mentre lavori. Il file su questo dispositivo resta com’è."
+}

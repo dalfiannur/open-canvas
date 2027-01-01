@@ -74,12 +74,7 @@ const MODEL_PROVIDER_ADAPTERS = {
   'anthropic-compatible': createAnthropicCompatibleAdapter({
     baseURL: (config) => config.customBaseURL
   }),
-  'huggingface-endpoints': huggingFaceAdapter,
-  // The base URL and the token-carrying fetch come from Cloud's AI service, not from settings.
-  openpencil: createOpenAICompatibleAdapter({
-    baseURL: (config) => config.customBaseURL,
-    mode: 'chat'
-  })
+  'huggingface-endpoints': huggingFaceAdapter
 } satisfies Record<DirectProviderID, ModelProviderAdapter>
 
 function isDirectProviderID(providerID: AIProviderID): providerID is DirectProviderID {

@@ -1,7 +1,7 @@
 /**
- * The stored theme setting, shared by the editor, the Cloud server's pages, and the boot splash
- * every page draws before its script loads (`src/splash/theme.ts`), so they all start in one
- * theme. It depends on nothing, so the splash's inlined script stays small.
+ * The stored theme setting, shared by the editor and the boot splash every page draws before its
+ * script loads (`src/splash/theme.ts`), so they all start in one theme. It depends on nothing, so
+ * the splash's inlined script stays small.
  */
 export const APP_THEMES = ['dark', 'light', 'auto'] as const
 export type AppTheme = (typeof APP_THEMES)[number]

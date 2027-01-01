@@ -101,8 +101,6 @@ Die Zusammenarbeit erfolgt direkt zwischen den Teilnehmern über WebRTC und ben�
 
 **Desktop:** Tauri v2, mit Installationsprogrammen von rund 20 MB (das Linux-AppImage bringt mehr mit und ist größer), für macOS, Windows und Linux, mit nativen Menüs, Offlinebetrieb und automatischem Speichern.
 
-**Web:** [cloud.openpencil.dev](https://cloud.openpencil.dev), als PWA installierbar und für Touch-Bedienung optimiert.
-
 ## Ersatzweise Google Fonts laden
 
 Ist eine Schrift nicht lokal verfügbar, lädt OpenPencil sie automatisch von Google Fonts. Eine manuelle Installation ist nicht erforderlich.

@@ -11,14 +11,14 @@ OpenPencil und Penpot sind beide Open-Source-Designwerkzeuge, die sich anstelle 
 
 |                      | OpenPencil                                                                                           | Penpot                                               |
 | -------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Lizenz               | MIT (Editor), Apache 2.0 (Cloud-Server)                                                              | MPL 2.0                                              |
+| Lizenz               | MIT                                                                                                  | MPL 2.0                                              |
 | Figma-`.fig`-Dateien | Öffnet und speichert sie; Kopieren und Einfügen mit Figma in beide Richtungen                        | Werden von einem Plugin in Figma konvertiert         |
-| Plattformen          | Desktop-App für macOS, Windows und Linux sowie Browser                                               | Browser                                              |
+| Plattformen          | Desktop-App für macOS, Windows und Linux                                                             | Browser                                              |
 | Offline nutzbar      | Ja; Dokumente können auf dem eigenen Gerät bleiben                                                   | Benötigt seinen Server                               |
-| Konten               | Zum Bearbeiten nicht nötig; optional für Cloud                                                       | Erforderlich                                         |
-| Zusammenarbeit       | Peer-to-Peer-Räume ohne Konto oder OpenPencil Cloud mit Freigabe, Kommentaren und Versionsverlauf    | Serverbasiert, mit Freigabe, Kommentaren und Verlauf |
-| Self-Hosting         | OpenPencil-Cloud-Server                                                                              | Docker-Bereitstellung                                |
-| Integrierte KI       | Chat-Assistent mit über 100 Designwerkzeugen; eigener Anbieterschlüssel oder Cloud-Guthaben          | —                                                    |
+| Konten               | Nicht nötig                                                                                          | Erforderlich                                         |
+| Zusammenarbeit       | Peer-to-Peer-Räume ohne Konto, mit Kommentaren und Sprachanrufen                                     | Serverbasiert, mit Freigabe, Kommentaren und Verlauf |
+| Self-Hosting         | —                                                                                                    | Docker-Bereitstellung                                |
+| Integrierte KI       | Chat-Assistent mit über 100 Designwerkzeugen; eigener Anbieterschlüssel                              | —                                                    |
 | Agenten und Skripte  | MCP-Server, Headless-CLI und mit der Figma Plugin API kompatible Skripte                             | MCP-Server und Plugin API                            |
 | Layout               | Automatische Anordnung mit Flexbox und CSS Grid                                                      | Flex- und Grid-Layout                                |
 | Designtoken          | Variablen mit Modi; Import und Export von W3C-Designtoken                                            | Native Designtoken                                   |
@@ -41,11 +41,11 @@ Penpot hat einen offiziellen MCP-Server, über den Coding-Agenten an seinen Date
 
 Penpot besteht aus Client und Server: Dokumente liegen auf einer Penpot-Instanz, entweder der gehosteten oder einer selbst mit Docker bereitgestellten, und alle melden sich dort an.
 
-OpenPencil braucht weder Server noch Konto: Dokumente können auf dem eigenen Gerät bleiben. Für gemeinsames Bearbeiten lässt sich ein [Peer-to-Peer-Raum](/de/user-guide/collaboration) ohne Konto und ohne eigenes Hosting öffnen, mit Live-Cursorn, Folgemodus und Sprachanrufen. Für gemeinsamen Speicher, Berechtigungen, Kommentare und Versionsverlauf gibt es [OpenPencil Cloud](/cloud/): den gehosteten Dienst oder einen [vom eigenen Team betriebenen Server](/cloud/self-hosting/) aus demselben Open-Source-Code.
+OpenPencil braucht weder Server noch Konto: Dokumente können auf dem eigenen Gerät bleiben. Für gemeinsames Bearbeiten lässt sich ein [Peer-to-Peer-Raum](/de/user-guide/collaboration) ohne Konto und ohne eigenes Hosting öffnen, mit Live-Cursorn, Folgemodus und Sprachanrufen. Für gemeinsamen Speicher lassen sich Dokumente im eigenen [S3-kompatiblen Bucket](/user-guide/cloud-storage) ablegen.
 
 ## Desktop-App
 
-OpenPencil hat eine native Desktop-App für macOS, Windows und Linux mit nativen Menüs, Offline-Bearbeitung und automatischem Speichern. Außerdem läuft es im Browser unter [cloud.openpencil.dev](https://cloud.openpencil.dev). Penpot läuft im Browser.
+OpenPencil hat eine native Desktop-App für macOS, Windows und Linux mit nativen Menüs, Offline-Bearbeitung und automatischem Speichern. Penpot läuft im Browser.
 
 ## Wo Penpot voraus ist
 

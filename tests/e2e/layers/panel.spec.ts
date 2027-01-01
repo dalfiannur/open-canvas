@@ -6,8 +6,8 @@ import { openTour } from '#tests/helpers/demo'
 
 const editor = useEditorSetup('/demo?test')
 
-test.beforeAll(async ({ tour }) => {
-  await openTour(editor.page, tour)
+test.beforeAll(async () => {
+  await openTour(editor.page)
 })
 
 function layerRows() {

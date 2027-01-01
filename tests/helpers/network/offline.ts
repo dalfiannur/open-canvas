@@ -30,10 +30,7 @@ const ENDED = /Test ended|disposed|has been closed|Target closed/
 /** Requests the browser tests could neither answer from the cache nor download, in order. */
 export const blockedRequests: string[] = []
 
-/**
- * The headers a cached answer keeps: what a browser needs to read it across origins, and what
- * the Cloud API's contract requires of an answer, such as its gallery's caching.
- */
+/** The headers a cached answer keeps: what a browser needs to read it across origins. */
 const KEPT_HEADERS = ['content-type', 'access-control-allow-origin', 'cache-control']
 
 /** A request's cache entry: its method, address, and body, as calls to one address differ by body. */

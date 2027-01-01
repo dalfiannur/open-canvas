@@ -4,7 +4,6 @@ import { useId } from 'vue'
 
 import { settingsTheme } from '@open-pencil/theme'
 
-import { useSettingsSectionHeading } from './heading'
 import SettingsResetButton from './SettingsResetButton.vue'
 
 const ui = tv(settingsTheme)()
@@ -19,16 +18,15 @@ const { modified = false } = defineProps<{
 }>()
 const emit = defineEmits<{ reset: [] }>()
 const headingId = useId()
-const heading = useSettingsSectionHeading()
 </script>
 
 <template>
   <section :class="ui.section()" :aria-labelledby="$slots.title ? headingId : undefined">
     <div :class="ui.sectionHeader()">
       <div :class="ui.sectionText()">
-        <component :is="heading" v-if="$slots.title" :id="headingId" :class="ui.sectionTitle()">
+        <h3 v-if="$slots.title" :id="headingId" :class="ui.sectionTitle()">
           <slot name="title" />
-        </component>
+        </h3>
         <p v-if="$slots.description" :class="ui.sectionDescription()">
           <slot name="description" />
         </p>

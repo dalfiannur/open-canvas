@@ -17,7 +17,7 @@ export async function fetchMetricsSnapshot(range: MetricsRange): Promise<Metrics
     query: { start: range.start, end: range.end }
   })
   if (response.status !== 200) throw new Error(`The metrics API answered ${response.status}`)
-  // Checked against the contract before use, as Cloud's client does with its answers.
+  // Checked against the contract before use.
   const parsed = v.safeParse(
     v.pipe(v.string(), v.parseJson(), metricsSnapshotSchema),
     await response.text()

@@ -16,12 +16,10 @@ OpenPencil moves fast, so parts of this page may be out of date. The [changelog]
 ## Current focus
 
 - Improve `.fig` import/export fidelity against real Figma files and Figma's own rendering.
-- Make OpenPencil Cloud dependable for teams: sync, rooms, sharing, version history, billing, and self-hosted operation that recover from interrupted writes, expired credentials, and provider failures.
 - Keep large design systems responsive in the browser and desktop app.
-- Take presentations further: templates and themes, and presenting live in a Cloud room.
-- Add design services to OpenPencil Cloud, paid from a plan's credits: image and SVG generation first, then design references and other context for agents.
+- Take presentations further: templates and themes, and presenting live in a room.
 - Treat the scene graph as a programmable design document: every important read, write, export, diff, and validation operation should be reachable through UI, CLI, MCP, and SDK surfaces.
-- Keep local files and local-first workflows first-class beside OpenPencil Cloud and self-hosted servers.
+- Keep local files and local-first workflows first-class.
 
 ## Recently delivered
 
@@ -32,11 +30,10 @@ v0.18.0-beta.1 (December 2026) shipped:
 - Specs: Markdown documents on the canvas.
 - Sketch files, with symbols, shared styles, colour variables, and Smart Layout, and pasting from Sketch in the macOS app.
 - Display P3 documents, drawn, blended, and exported in their color profile.
-- Libraries on OpenPencil Cloud and from the community gallery, starting with shadcn/ui, with styles and variables usable on their own.
-- ChatGPT, Claude, Grok, and coding agents connected to Cloud over OAuth and MCP, also without an account, and shared documents embedded in other sites.
+- Library styles and variables usable on their own.
 - Shader effects, mesh gradient fills, popover, select, and dialog behaviours, easing and timing variables, checklists, a canvas minimap, and a Korean interface.
 
-v0.17.0 (November 2026) shipped OpenPencil Cloud with a self-hosted server, boards saved as `.jam`, web pages opened from a URL as layers, Agent Skills and subagents, variable formulas, variable fonts with Material Symbols and SF Symbols, Figma's glass, progressive blur, noise, and texture effects, image adjustments, the Scale tool, and a much faster canvas with auto layout on Taffy and PDF export through Skia.
+v0.17.0 (November 2026) shipped boards saved as `.jam`, web pages opened from a URL as layers, Agent Skills and subagents, variable formulas, variable fonts with Material Symbols and SF Symbols, Figma's glass, progressive blur, noise, and texture effects, image adjustments, the Scale tool, and a much faster canvas with auto layout on Taffy and PDF export through Skia.
 
 v0.16.0 (October 2026) shipped comments, shared rooms with voice calls, slots, component properties and behaviours with a live preview, shader fills, the Lint tab, variable modes on layers, the pencil tool, W3C design tokens, and Vue and React code in the Code tab.
 
@@ -49,7 +46,7 @@ See the [changelog](https://github.com/open-pencil/open-pencil/blob/master/CHANG
 Decks, presenting with a presenter's window, slide transitions and animations, Figma Slides files, and PDF, PowerPoint, and HTML export shipped in v0.18.0 ([Slides](/user-guide/slides)). Still to come:
 
 - Templates and themes.
-- Live presenting in a Cloud room with a follow mode for the audience.
+- Live presenting in a room with a follow mode for the audience.
 
 ### Website import
 
@@ -79,15 +76,6 @@ Decks, presenting with a presenter's window, slide transitions and animations, F
 - Broaden right-to-left, CJK, and mixed-script visual fixtures beyond Arabic.
 - Build a portable-font strategy for reproducible documents across machines, including curated redistributable fonts, embedded or linked document fonts, and licensing metadata ([#502](https://github.com/open-pencil/open-pencil/issues/502), [#503](https://github.com/open-pencil/open-pencil/issues/503)).
 
-### Cloud and self-hosting
-
-- Enterprise identity through standard OIDC/SSO, service accounts, and documented webhooks for workspace, document, membership, comment, and version events.
-- Workspace organization with projects, folders, templates, and search, while preserving stable document identity.
-- Retention controls, audit logs, and data-residency options for Cloud and self-hosted servers.
-- Guided self-hosted upgrades, backups, and health monitoring.
-- Let documents move between device-only, OpenPencil Cloud, self-hosted, and user-owned storage without losing identity or history.
-- Keep bring-your-own-key AI available beside OpenPencil services' credits, for Cloud and self-hosted users alike.
-
 ### Agent workflows
 
 - Work with agents the way you would with a designer: collect references, draft alternatives side by side, compare them, and keep refining the one you choose.
@@ -114,10 +102,10 @@ Decks, presenting with a presenter's window, slide transitions and animations, F
 
 ### Mobile
 
-- A companion app for iOS and Android: open Cloud and local documents, view and present them, follow a room live, reply to comments and mentions, and get the notifications the desktop app sends, such as an agent waiting for permission.
+- A companion app for iOS and Android: open local documents, view and present them, follow a room live, reply to comments and mentions, and get the notifications the desktop app sends, such as an agent waiting for permission.
 - Mirror the desktop selection or a frame on a phone, as a device preview while designing for mobile.
 - Design on phones and tablets: the editor on Android (in progress, [#1593](https://github.com/open-pencil/open-pencil/pull/1593)) and iPadOS, with touch and pencil input, panels laid out for small screens, and saving through the system's document picker.
-- Share the editor, document model, and Cloud client with the desktop and web apps through Tauri's mobile targets rather than building a separate native editor.
+- Share the editor and document model with the desktop app through Tauri's mobile targets rather than building a separate native editor.
 
 ### SDK and editor extensions
 
@@ -135,8 +123,8 @@ Decks, presenting with a presenter's window, slide transitions and animations, F
 
 ## Non-goals
 
-- Mandatory accounts or a cloud-only document model. OpenPencil Cloud, self-hosted backends, and user-owned remote storage must remain optional alongside local files.
-- A hosted service that requires OpenPencil to proxy users' AI provider keys: bring-your-own-key AI stays available, with OpenPencil services' credits as an option rather than the only path.
+- Accounts, or a cloud-only document model. User-owned remote storage must remain optional alongside local files.
+- A service that proxies people's AI provider keys: requests go straight from the app to the provider.
 - Read-only automation surfaces that cannot modify documents.
 - Feature work that sacrifices `.fig` import/export fidelity for convenience.
 
@@ -230,7 +218,7 @@ Figma's design documentation groups features into these areas:
 | Variables bound to fills/strokes                     |     ✅ |     ✅ |      ✅ |                ✅ |      ✅ | Common color bindings render and edit.                                                                                                                                                                                                                                                                                                           |
 | Variables bound to text/layout/visibility/effects    |      ◐ |      ◐ |       ◐ |                 ◐ |      ✅ | Text content and numeric layout bindings resolve on read; colour, numeric, text, and visibility bindings also re-resolve when a variable or mode changes, font family ones do not. Effect bindings are not modelled.                                                                                                                             |
 | Variables in prototypes / expressions / conditionals |      — |      — |       — |                 — |       — | Depends on prototype system, which is not implemented.                                                                                                                                                                                                                                                                                           |
-| Libraries / publish / update review                  |      ↩ |      — |       ◐ |                 ↩ |       — | Figma library metadata survives round-trip. OpenPencil supports its own component-library publishing, catalogs, revision previews, linked-instance updates, Cloud workspace libraries, and community libraries, not synchronization with Figma-hosted libraries.                                                                                 |
+| Libraries / publish / update review                  |      ↩ |      — |       ◐ |                 ↩ |       — | Figma library metadata survives round-trip. OpenPencil supports its own component-library publishing, catalogs, revision previews, and linked-instance updates, not synchronization with Figma-hosted libraries.                                                                                 |
 | Prototype flows / starting points                    |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
 | Prototype hotspots / triggers / actions              |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
 | Prototype overlays / scroll-to                       |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
@@ -240,7 +228,7 @@ Figma's design documentation groups features into these areas:
 | Dev Mode inspect / measurements / annotations        |      — |      ◐ |       ◐ |                 — |       ◐ | OpenPencil has CLI/MCP inspection and Option/Alt distance overlays, but not Figma Dev Mode annotations or its full UI.                                                                                                                                                                                                                           |
 | Code Connect / dev resources / ready-for-dev         |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
 | Comments                                             |      — |     ✅ |      ✅ |                 — |       — | OpenPencil has its own comments pinned to layers, not Figma-compatible metadata.                                                                                                                                                                                                                                                                 |
-| Version history / branches                           |      — |      — |       ◐ |                 — |       — | OpenPencil Cloud keeps its own named versions and autosaves; branches are not modeled.                                                                                                                                                                                                                                                           |
+| Version history / branches                           |      — |      — |       — |                 — |       — | Not modeled.                                                                                                                                                                                                                                                                                                                                     |
 | Real-time collaboration                              |      — |     ✅ |      ✅ |                 — |       — | OpenPencil has its own P2P collaboration, not Figma-compatible metadata.                                                                                                                                                                                                                                                                         |
 
 ## Raw Kiwi metadata coverage

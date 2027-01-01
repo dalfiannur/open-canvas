@@ -45,8 +45,8 @@ const CHAPTERS = [
 ]
 
 /**
- * A document shaped like the demo tour, which Cloud serves and a unit test cannot fetch: a page
- * of chapter sections side by side, each holding a Hero frame with a layer in it.
+ * A document shaped like the demo tour: a page of chapter sections side by side, each holding a
+ * Hero frame with a layer in it.
  */
 function tourStore(): { store: EditorStore; hero: string } {
   const store = createEditorStore()

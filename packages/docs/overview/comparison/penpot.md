@@ -11,14 +11,14 @@ OpenPencil and Penpot are both open-source design tools you can use instead of F
 
 |                    | OpenPencil                                                                                  | Penpot                                              |
 | ------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| License            | MIT (editor), Apache 2.0 (Cloud server)                                                     | MPL 2.0                                             |
+| License            | MIT                                                                                         | MPL 2.0                                             |
 | Figma `.fig` files | Opens and saves them; copy and paste with Figma both ways                                   | Converted by a plugin that runs in Figma            |
-| Where it runs      | Desktop app for macOS, Windows, and Linux, and the browser                                  | Browser                                             |
+| Where it runs      | Desktop app for macOS, Windows, and Linux                                                   | Browser                                             |
 | Works offline      | Yes; documents can stay on your device                                                      | Needs its server                                    |
-| Accounts           | Not needed to edit; optional for Cloud                                                      | Needed                                              |
-| Collaboration      | Peer-to-peer rooms with no account, or OpenPencil Cloud with sharing, comments, and history | Server-based, with sharing, comments, and history   |
-| Self-hosting       | OpenPencil Cloud server                                                                     | Docker deployment                                   |
-| Built-in AI        | Chat assistant with 100+ design tools; bring your own provider key or use Cloud credits     | —                                                   |
+| Accounts           | Not needed                                                                                  | Needed                                              |
+| Collaboration      | Peer-to-peer rooms with no account, with comments and voice calls                           | Server-based, with sharing, comments, and history   |
+| Self-hosting       | —                                                                                           | Docker deployment                                   |
+| Built-in AI        | Chat assistant with 100+ design tools; bring your own provider key                          | —                                                   |
 | Agents and scripts | MCP server, headless CLI, and Figma Plugin API–compatible scripting                         | MCP server and Plugin API                           |
 | Layout             | Auto layout with flexbox and CSS Grid                                                       | Flex and grid layout                                |
 | Design tokens      | Variables with modes; W3C design tokens import and export                                   | Native design tokens                                |
@@ -41,11 +41,11 @@ Penpot has an official MCP server that lets coding agents work on its files, and
 
 Penpot is a client and server: documents live on a Penpot instance, either the hosted one or one you deploy with Docker, and everyone signs in to it.
 
-OpenPencil needs no server or account: documents can stay on your device. To edit together you can open a [peer-to-peer room](/user-guide/collaboration) with no account and nothing to host, with live cursors, follow mode, and voice calls. For shared storage, permissions, comments, and version history, use [OpenPencil Cloud](/cloud/): the hosted service or a [server your team runs](/cloud/self-hosting/) from the same open-source code.
+OpenPencil needs no server or account: documents can stay on your device. To edit together you can open a [peer-to-peer room](/user-guide/collaboration) with no account and nothing to host, with live cursors, follow mode, and voice calls. For shared storage, keep documents in your own [S3-compatible bucket](/user-guide/cloud-storage).
 
 ## Desktop App
 
-OpenPencil has a native desktop app for macOS, Windows, and Linux, with native menus, offline editing, and autosave. It also runs in the browser at [cloud.openpencil.dev](https://cloud.openpencil.dev). Penpot runs in the browser.
+OpenPencil has a native desktop app for macOS, Windows, and Linux, with native menus, offline editing, and autosave. Penpot runs in the browser.
 
 ## Where Penpot Is Ahead
 

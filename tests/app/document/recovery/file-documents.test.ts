@@ -69,7 +69,7 @@ describe('recovery of a document opened from a file', () => {
     })
     const sources = async () => (await recovery.list()).map((copy) => copy.source)
     try {
-      const toStorage = store.saveFigFileToStorage({ providerId: 'cloud', containerId: 'team' })
+      const toStorage = store.saveFigFileToStorage({ providerId: 's3-compatible' })
       await reached.promise
       store.markDocumentChanged()
       await store.persistRecoveryNow()

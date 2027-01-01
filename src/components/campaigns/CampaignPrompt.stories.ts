@@ -8,16 +8,16 @@ import CampaignPrompt from './CampaignPrompt.vue'
 import type { CampaignViewArgs } from './types'
 
 /** Campaign copy is the server's; these stand in for what it would send. */
-const cloudOffer: CampaignContent = {
-  title: 'Try OpenPencil Cloud',
-  body: 'Keep your designs **in sync across devices**, share a link, and edit together live. AI and web search come with monthly credits. [See plans](https://openpencil.dev/pricing)',
-  action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
+const donationAsk: CampaignContent = {
+  title: 'Open Canvas is free',
+  body: 'Donations keep it **free and open source** for everyone. [Where the money goes](https://openpencil.dev/donate)',
+  action: { label: 'Donate', url: 'https://openpencil.dev/donate' }
 }
 
 const disallowedLink: CampaignContent = {
-  title: 'Try OpenPencil Cloud',
-  body: 'Read more on [our partner’s site](https://example.com), or at https://example.com/cloud. Only [openpencil.dev](https://openpencil.dev/pricing) opens as a link.',
-  action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
+  title: 'Open Canvas is free',
+  body: 'Read more on [our partner’s site](https://example.com), or at https://example.com/donate. Only [openpencil.dev](https://openpencil.dev/donate) opens as a link.',
+  action: { label: 'Donate', url: 'https://openpencil.dev/donate' }
 }
 
 type Args = CampaignViewArgs
@@ -26,7 +26,7 @@ const meta = preview.type<{ args: Args }>().meta({
   title: 'App/Shell/Campaign Prompt',
   component: CampaignPrompt,
   tags: ['autodocs'],
-  args: { content: cloudOffer, kind: 'cloud', onDismiss: fn(), onAct: fn() },
+  args: { content: donationAsk, kind: 'donation', onDismiss: fn(), onAct: fn() },
   render: (args) => ({
     components: { CampaignPrompt },
     setup: () => ({ args }),
@@ -42,11 +42,11 @@ const meta = preview.type<{ args: Args }>().meta({
   })
 })
 
-export const CloudOffer = meta.story({
+export const DonationAsk = meta.story({
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(await canvas.findByRole('link', { name: 'See plans' })).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: 'Try Cloud' }))
+    await expect(await canvas.findByRole('link', { name: 'Where the money goes' })).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Donate' }))
     await expect(args.onAct).toHaveBeenCalled()
     await userEvent.click(canvas.getByRole('button', { name: 'Not now' }))
     await expect(args.onDismiss).toHaveBeenCalled()
@@ -80,9 +80,9 @@ export const DisallowedLink = meta.story({
 export const MarkupStaysText = meta.story({
   args: {
     content: {
-      title: 'Try OpenPencil Cloud',
+      title: 'Open Canvas is free',
       body: 'Plain <b>HTML</b> stays text. ![A tracking pixel](https://example.com/pixel.png) :iframe{src="https://example.com"}',
-      action: { label: 'Try Cloud', url: 'https://openpencil.dev/pricing' }
+      action: { label: 'Donate', url: 'https://openpencil.dev/donate' }
     }
   },
   play: async ({ canvasElement }) => {

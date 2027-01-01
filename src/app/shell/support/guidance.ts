@@ -93,27 +93,19 @@ function issueLink(
   return { label: 'Report a problem', url: `${ISSUE_URL}?${params.toString()}` }
 }
 
-/**
- * Where a browser loaded the editor: the official web app, a Cloud server's own address, or
- * somewhere else, such as a build from source.
- */
-export type EditorSite = 'web-app' | 'cloud' | 'other'
-
-const EDITOR_SITE_DETAILS: Record<Exclude<EditorSite, 'web-app'>, string> = {
-  cloud: 'Editor: served by a Cloud server',
-  other: 'Editor: another address'
-}
+/** Where a browser loaded the editor: the official web app, or elsewhere, such as a build from source. */
+export type EditorSite = 'web-app' | 'other'
 
 /**
  * A new GitHub issue on the bug report form, filled in with the app's version and platform: where
- * a build that sends no reports of their own, such as a self-hosted Cloud's editor, points people.
+ * a build that sends no reports of its own, such as one from source, points people.
  * A browser elsewhere than the web app is named as such, never by its address, which the public
  * issue would show.
  */
 export function problemReportIssueURL(env: SupportEnvironment, site: EditorSite): string {
   const elsewhere = env.host === 'browser' && site !== 'web-app'
   const details = elsewhere
-    ? [EDITOR_SITE_DETAILS[site], ...environmentDetails(env)]
+    ? ['Editor: another address', ...environmentDetails(env)]
     : environmentDetails(env)
   return issueLink(env, 'bug: ', details, elsewhere ? SELF_HOSTED_WEB_PLATFORM : undefined).url
 }

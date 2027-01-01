@@ -1,14 +1,26 @@
 import { useLocalStorage } from '@vueuse/core'
+import { computed } from 'vue'
 
-import { storageProviderRegistry } from './providers'
+import { S3_STORAGE_PROVIDER, storageProviderRegistry } from './providers'
 import type { StorageFieldID, StorageProviderID } from './types'
 
 export type StoragePreferences = Record<StorageProviderID, Record<StorageFieldID, string>>
 
-export const activeStorageProviderID = useLocalStorage<StorageProviderID>(
+const storedProviderID = useLocalStorage<StorageProviderID>(
   'open-pencil:storage:provider',
-  's3-compatible'
+  S3_STORAGE_PROVIDER.id
 )
+
+/** The provider storage uses; one an older version saved that this build lacks reads as the bucket. */
+export const activeStorageProviderID = computed<StorageProviderID>({
+  get: () =>
+    storageProviderRegistry.has(storedProviderID.value)
+      ? storedProviderID.value
+      : S3_STORAGE_PROVIDER.id,
+  set: (id) => {
+    storedProviderID.value = id
+  }
+})
 
 const storedPreferences = useLocalStorage<StoragePreferences>('open-pencil:storage:preferences', {})
 

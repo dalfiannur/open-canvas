@@ -179,12 +179,9 @@ export const metricsSnapshotSchema = v.object({
   /** The first day each stable version sent a ping, within the range. */
   releases: v.array(v.object({ day: isoDaySchema, version: v.string() })),
   /**
-   * Cloudflare visits each finished day to the website, the web app's old address, and the Cloud
-   * site it moved to; today is not recorded yet.
+   * Cloudflare visits each finished day to the website and the web app; today is not recorded yet.
    */
-  visits: v.array(
-    v.object({ day: isoDaySchema, site: countSchema, app: countSchema, cloud: countSchema })
-  ),
+  visits: v.array(v.object({ day: isoDaySchema, site: countSchema, app: countSchema })),
   website: v.object({ pages: v.array(rankedCountSchema), countries: v.array(rankedCountSchema) }),
   github: v.object({
     stars: v.object({ total: v.nullable(countSchema), daily: v.array(dailyGrowthSchema) }),
@@ -231,33 +228,6 @@ export const metricsSnapshotSchema = v.object({
       )
     })
   }),
-  /**
-   * OpenPencil Cloud's counts per finished day, and its totals at the end of the range's last
-   * snapshot; `null` before the first snapshot recorded any.
-   */
-  cloud: v.nullable(
-    v.object({
-      days: v.array(
-        v.object({
-          day: isoDaySchema,
-          signUps: countSchema,
-          /** Accounts that signed in or saved a revision; editing in a shared room alone is not seen. */
-          activeAccounts: countSchema,
-          documentsCreated: countSchema,
-          revisions: countSchema
-        })
-      ),
-      totals: v.nullable(
-        v.object({
-          day: isoDaySchema,
-          accounts: countSchema,
-          documents: countSchema,
-          workspaces: countSchema,
-          storageBytes: countSchema
-        })
-      )
-    })
-  ),
   /**
    * npm downloads of the organization's packages per finished day, and each package's in the
    * range; empty until the first snapshot.

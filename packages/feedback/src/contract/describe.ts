@@ -56,7 +56,7 @@ const EVENT_DESCRIPTIONS: {
     properties: { source: 'Where: the question the app asks, the File menu, or Settings.' }
   },
   campaign_shown: {
-    description: 'One of our messages, such as an offer to try OpenPencil Cloud, was shown.',
+    description: 'One of our messages, such as a request for donations, was shown.',
     properties: {
       campaign:
         'Which of our messages, by the name the server gave it; only names it still serves are kept.',

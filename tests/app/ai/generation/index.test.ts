@@ -1,42 +1,35 @@
 import { describe, expect, test } from 'bun:test'
 
-import { generatorsFor } from '@/app/ai/generation'
+import { imageGeneratorFor } from '@/app/ai/generation'
 
-describe('generators for the Design model', () => {
-  test("a ChatGPT model draws images through the person's plan, and no vectors", async () => {
-    const generators = await generatorsFor({ id: 'chatgpt-connection', providerID: 'chatgpt' })
-    expect(generators.image?.maxReferences).toBe(5)
-    expect(generators.image?.aspectRatios).toContain('16:9')
-    expect(generators.vector).toBeNull()
+describe('image generator for the Design model', () => {
+  test("a ChatGPT model draws images through the person's plan", () => {
+    const generator = imageGeneratorFor({ id: 'chatgpt-connection', providerID: 'chatgpt' })
+    expect(generator?.maxReferences).toBe(5)
+    expect(generator?.aspectRatios).toContain('16:9')
   })
 
-  test('OpenAI and Google keys draw images with references, and no vectors', async () => {
-    const openai = await generatorsFor({ id: 'openai-connection', providerID: 'openai' })
-    expect(openai.image?.aspectRatios).toEqual(['1:1', '3:2', '2:3'])
-    expect(openai.image?.maxReferences).toBe(5)
-    expect(openai.vector).toBeNull()
-    const google = await generatorsFor({ id: 'google-connection', providerID: 'google' })
-    expect(google.image?.aspectRatios).toContain('16:9')
-    expect(google.vector).toBeNull()
+  test('OpenAI and Google keys draw images with references', () => {
+    const openai = imageGeneratorFor({ id: 'openai-connection', providerID: 'openai' })
+    expect(openai?.aspectRatios).toEqual(['1:1', '3:2', '2:3'])
+    expect(openai?.maxReferences).toBe(5)
+    const google = imageGeneratorFor({ id: 'google-connection', providerID: 'google' })
+    expect(google?.aspectRatios).toContain('16:9')
   })
 
-  test('an OpenAI-compatible server draws only once an image model is named, and takes no references', async () => {
+  test('an OpenAI-compatible server draws only once an image model is named, and takes no references', () => {
     const connection = {
       id: 'local',
       providerID: 'openai-compatible',
       customBaseURL: 'http://localhost:8080/v1'
     } as const
-    expect(await generatorsFor(connection)).toEqual({ image: null, vector: null })
-    const named = await generatorsFor({ ...connection, imageModel: 'sdxl' })
-    expect(named.image?.aspectRatios).toContain('16:9')
-    expect(named.image?.maxReferences).toBeUndefined()
-    expect(named.vector).toBeNull()
+    expect(imageGeneratorFor(connection)).toBeNull()
+    const named = imageGeneratorFor({ ...connection, imageModel: 'sdxl' })
+    expect(named?.aspectRatios).toContain('16:9')
+    expect(named?.maxReferences).toBeUndefined()
   })
 
-  test('a provider without generation offers neither', async () => {
-    expect(await generatorsFor({ id: 'anthropic-connection', providerID: 'anthropic' })).toEqual({
-      image: null,
-      vector: null
-    })
+  test('a provider without generation draws nothing', () => {
+    expect(imageGeneratorFor({ id: 'anthropic-connection', providerID: 'anthropic' })).toBeNull()
   })
 })

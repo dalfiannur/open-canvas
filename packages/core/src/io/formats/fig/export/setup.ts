@@ -359,8 +359,6 @@ export interface FigExportSetupOptions {
   archiveResourceIds?: ReadonlySet<string>
   /** Records the document never read, which the write keeps, so nothing new takes their GUIDs. */
   unreadVariables?: readonly FigUnreadVariable[]
-  /** Leaves the document's comments out of its record. */
-  withoutComments?: boolean
 }
 
 /**
@@ -379,7 +377,7 @@ export async function prepareFigExport(
   const documentNc = makeDocumentNodeChange(docGuid, graph.documentColorSpace)
   const rootNode = graph.getNode(graph.rootId)
   if (rootNode) Object.assign(documentNc, rootNode.source.fig.rawNodeFields)
-  applyDocumentPluginData(documentNc, graph, { withoutComments: options.withoutComments })
+  applyDocumentPluginData(documentNc, graph)
 
   const pages = graph.getPages(true)
   const nodeIdToGuid = new Map<string, GUID>()
@@ -516,11 +514,6 @@ export interface FigFileExtrasOptions extends FigThumbnailOptions {
   pageId?: string
   /** The name `meta.json` records for the file. */
   documentName?: string
-  /**
-   * Leaves the document's comments out of the file, for a server that keeps them itself, as
-   * Cloud does; the file is then never the opened archive as it was.
-   */
-  withoutComments?: boolean
 }
 
 /**

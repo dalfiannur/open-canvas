@@ -16,7 +16,7 @@ import { clearToasts } from '#tests/helpers/toasts'
 
 /** Autosave's wait after the last edit. */
 const EDIT_SAVE_DELAY_MS = 3_000
-const CLOUD = { providerId: 'cloud', containerId: 'workspace', documentId: 'document' }
+const STORED = { providerId: 's3-compatible', documentId: 'document' }
 
 const stores: EditorStore[] = []
 
@@ -119,7 +119,7 @@ describe('autosave of a document opened from a file', () => {
     const file = await openFileDocument()
     const stored = createEditorStore(new SceneGraph())
     stores.push(stored)
-    stored.setStorageDocumentSource(CLOUD, 'Untitled')
+    stored.setStorageDocumentSource(STORED, 'Untitled')
     stored.setAutosave(false)
     stored.setAutosave(true)
     await nextTick()

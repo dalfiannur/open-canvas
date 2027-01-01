@@ -17,7 +17,6 @@ import {
 import { initCodec } from '@open-pencil/kiwi/fig/codec'
 import type { NodeChange } from '@open-pencil/kiwi/fig/codec'
 import type { SceneGraph } from '@open-pencil/scene-graph'
-import { readComments } from '@open-pencil/scene-graph/comments'
 import { fractionalPosition } from '@open-pencil/scene-graph/order-keys'
 import type { GUID } from '@open-pencil/scene-graph/primitives'
 import { appendAll } from '@open-pencil/std/arrays'
@@ -130,13 +129,11 @@ export async function exportFigFileStream(
 ): Promise<ReadableStream<Uint8Array>> {
   // An archive whose images Figma cannot read is written whole rather than reused.
   const reuseArchive = await archiveImagesNamedForFigma(sourceGraph)
-  // The document's comments may be in the opened archive, and this write leaves them out.
-  const dropsComments = !!options.withoutComments && readComments(sourceGraph).length > 0
   // A read that left out an instance whose component would contain itself changed the document,
   // and the archive still holds that instance.
   const repairedLoops = (readerCheckpoint(sourceGraph)?.droppedRecordIds?.length ?? 0) > 0
   const originalArchive =
-    reuseArchive && !dropsComments && !repairedLoops ? await originalFigArchive(sourceGraph) : null
+    reuseArchive && !repairedLoops ? await originalFigArchive(sourceGraph) : null
   if (originalArchive) {
     const reused = options.documentName
       ? renameFigArchive(originalArchive, options.documentName)
@@ -186,7 +183,6 @@ async function writeFigFile(
   }
   const archived = await figArchive(sourceGraph)?.info()
   const setup = await prepareFigExport(graph, runtime, {
-    withoutComments: options.withoutComments,
     // Records read from the file keep their GUIDs, slot content among them, and new ones start
     // past every GUID the file holds.
     recordOwners: checkpoint && figCheckpointRecords(checkpoint),

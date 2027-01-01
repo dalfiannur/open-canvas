@@ -1,3 +1,3 @@
 - Open Canvas Cloud is removed: its server, accounts, shared workspaces, and cloud comments. Documents it kept on your device still open from Home → Storage.
-- Packages are `@opencanvas/*` instead of `@open-pencil/*`, the command line is `opencanvas`, scripts use the `opencanvas` global in `eval`, and environment variables start with `OPENCANVAS_`.
+- Packages are `@opencanvas/*` instead of `@open-pencil/*`, the command line is `opencanvas`, scripts use the `opencanvas` global in `eval` and name the built-in shaders `opencanvas.<Type>`, and environment variables start with `OPENCANVAS_`.
 - Collaboration rooms need the same version on every side: an app from before the rename cannot join a room opened in this one.

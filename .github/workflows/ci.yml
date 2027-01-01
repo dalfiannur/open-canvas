@@ -207,7 +207,8 @@ jobs:
       - uses: ./.github/actions/setup/workspace
         with:
           pr-run: ${{ needs.changes.outputs.pr-run }}
-          packages: '@opencanvas/core'
+          # The tooling tests type-check a story, which reaches the app and so the collab package.
+          packages: '@opencanvas/core @opencanvas/collab'
 
       - name: Validate generated brand assets
         run: bun run check:icons

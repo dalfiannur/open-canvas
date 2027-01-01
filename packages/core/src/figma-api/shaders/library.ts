@@ -32,7 +32,7 @@ import type { FigmaShader, FigmaShaderEffect, ShaderSite, ShaderWrites } from '.
  * stacked, as its `properties`. Their properties are the components' props, keyed by name and
  * holding the library's own values: positions from 0 to 1 and colours as CSS strings.
  */
-const SHADER_ID_PREFIX = 'openpencil.'
+const SHADER_ID_PREFIX = 'opencanvas.'
 export const SHADER_PRESET_ID = `${SHADER_ID_PREFIX}preset`
 
 /** Whether `id` names one of Open Canvas's own shaders. */

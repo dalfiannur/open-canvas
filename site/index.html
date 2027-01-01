@@ -826,7 +826,7 @@
         </a>
         <nav aria-label="Main">
           <a href="#features">Features</a>
-          <a href="#cli">CLI &amp; MCP</a>
+          <a href="#mcp">MCP</a>
           <a href="#download">Download</a>
           <a class="gh" href="https://github.com/dalfiannur/open-canvas">GitHub</a>
         </nav>
@@ -947,37 +947,37 @@
         </div>
       </section>
 
-      <section id="cli" class="split">
+      <section id="mcp" class="split">
         <div>
-          <div class="eyebrow">// cli &amp; mcp</div>
+          <div class="eyebrow">// mcp</div>
           <h2>Treat designs like code.</h2>
           <p>
-            Inspect, query, lint, and export design files without opening the editor, using the
-            OpenPencil CLI from <code>@open-pencil/cli</code>.
+            Open Canvas carries its own MCP server. Agents query layers with XPath, read them as
+            JSX, and lint the document you have open.
           </p>
           <p>
-            The running app serves MCP locally at <code>http://127.0.0.1:7650/mcp</code>, with
+            It listens only on your machine, at <code>http://127.0.0.1:7650/mcp</code>, with
             authentication on by default.
           </p>
         </div>
         <div class="terminal">
-          <header aria-hidden="true"><i></i><i></i><i></i><span>bash</span></header>
-          <pre><code><span class="line typed"><span class="p">$</span> npm install -g @open-pencil/cli</span>
+          <header aria-hidden="true"><i></i><i></i><i></i><span>agent → open-canvas</span></header>
+          <pre><code><span class="line c"># find layers with XPath</span>
+<span class="line typed"><span class="p">›</span> query_nodes</span>
+<span class="line typed">  selector: <span class="s">"//FRAME[@width &lt; 300]"</span></span>
+<span class="line c">  { count: 1, nodes: [{ id: "1:23",</span>
+<span class="line c">    name: "Card", type: "FRAME" }] }</span>
 
-<span class="line typed"><span class="p">$</span> openpencil tree design.fig</span>
-<span class="line c">[0] [page] "Getting started" (0:46566)</span>
-<span class="line c">  [0] [section] "" (0:46567)</span>
-<span class="line c">    [0] [frame] "Body" (0:46568)</span>
+<span class="line c"># read a layer as JSX</span>
+<span class="line typed"><span class="p">›</span> get_jsx</span>
+<span class="line typed">  id: <span class="s">"1:23"</span></span>
 
-<span class="line c"># find layers with XPath</span>
-<span class="line typed"><span class="p">$</span> openpencil query design.fig <span class="s">"//FRAME[@width &lt; 300]"</span></span>
+<span class="line c"># contrast, touch targets, spacing</span>
+<span class="line typed"><span class="p">›</span> lint</span>
 
-<span class="line c"># design to code</span>
-<span class="line typed"><span class="p">$</span> openpencil export design.fig -f tailwind-jsx</span>
-
-<span class="line c"># naming, layout, accessibility</span>
-<span class="line typed"><span class="p">$</span> openpencil lint design.fig --preset strict</span>
-<span class="line"><span class="p">$</span><span class="caret"></span></span></code></pre>
+<span class="line c"># apply the safe fixes</span>
+<span class="line typed"><span class="p">›</span> lint_fix</span>
+<span class="line"><span class="p">›</span><span class="caret"></span></span></code></pre>
         </div>
       </section>
 
@@ -1031,12 +1031,9 @@
 
     <footer>
       <div class="wrap">
+        <span>Open Canvas, an open-source design editor.</span>
         <span>
-          An independent fork of
-          <a href="https://github.com/open-pencil/open-pencil">OpenPencil</a> by Danila Poyarkov.
-        </span>
-        <span>
-          <a href="https://openpencil.dev">OpenPencil guides</a> ·
+          <a href="https://github.com/dalfiannur/open-canvas/issues">Report an issue</a> ·
           <a href="https://github.com/dalfiannur/open-canvas/blob/master/LICENSE">MIT License</a>
         </span>
       </div>

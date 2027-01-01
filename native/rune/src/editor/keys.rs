@@ -23,6 +23,7 @@ impl Editor {
             Key::Command('k' | 'K') if event.mods.alt && event.mods.shift => self.go_to_main(tx),
             Key::Command('k') if event.mods.alt => self.create_component(tx),
             Key::Command('b') if event.mods.alt => self.detach_instances(tx),
+            Key::Command('m') if event.mods.alt => self.toggle_mask(tx),
             Key::Command('c') => {
                 self.copy();
             }

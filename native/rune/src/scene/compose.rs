@@ -3,7 +3,7 @@
 use open_pencil_native_model::{
     compose::{Blend, Mask, mask_runs},
     document::{Affine, Layer},
-    paint::{Effect, Fill, blur_sigma},
+    paint::{Effect, Fill, Rgba, blur_sigma},
     view::corners,
 };
 
@@ -73,10 +73,10 @@ impl Builder<'_> {
                 Some(Mask::Outline) => {
                     self.layer(&shape_of(mask), parent, inner, 1.0, &mut mask_items);
                 }
-                kind => {
-                    if kind == Some(Mask::Luminance) {
-                        self.notes.note("luminance mask: masks by opacity alone");
-                    }
+                Some(Mask::Luminance) => {
+                    self.layer(&light_of(mask), parent, inner, 1.0, &mut mask_items);
+                }
+                Some(Mask::Alpha) | None => {
                     self.layer(mask, parent, inner, 1.0, &mut mask_items);
                 }
             }
@@ -109,21 +109,54 @@ pub(super) fn blended(blend: Blend, bounds: Bounds, mut items: Vec<Item>, out: &
     }
 }
 
-/// An outline mask as it masks: its shape alone, however opaque its fills are.
+/// A vector mask as it masks: its shape and what it holds, however opaque they paint, and
+/// though they paint nothing.
 fn shape_of(mask: &Layer) -> Layer {
-    let mut shape = mask.clone();
-    for fill in &mut shape.fills {
-        match fill {
-            Fill::Solid(color) | Fill::Approximate(color) => color.0[3] = 1.0,
-            Fill::Gradient { stops, .. } => {
-                for stop in stops {
-                    stop.color.0[3] = 1.0;
+    fn solid(layer: &mut Layer) {
+        layer.opacity = 1.0;
+        for fill in layer.fills.iter_mut().chain(&mut layer.strokes) {
+            match fill {
+                Fill::Solid(color) | Fill::Approximate(color) => color.0[3] = 1.0,
+                Fill::Gradient { stops, .. } => {
+                    for stop in stops {
+                        stop.color.0[3] = 1.0;
+                    }
                 }
+                Fill::Image(image) => image.opacity = 1.0,
             }
-            Fill::Image(image) => image.opacity = 1.0,
         }
+        // A group has no shape of its own.
+        if layer.fills.is_empty() && layer.strokes.is_empty() && layer.children.is_empty() {
+            layer.fills.push(Fill::Solid(Rgba([1.0; 4])));
+        }
+        layer.children.iter_mut().for_each(solid);
     }
+    let mut shape = mask.clone();
+    solid(&mut shape);
     shape
+}
+
+/// A luminance mask as it masks: each color as opaque as it is light. An image keeps its own
+/// opacity.
+fn light_of(mask: &Layer) -> Layer {
+    fn lit(color: &mut Rgba) {
+        let [red, green, blue, alpha] = color.0;
+        let light = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+        color.0 = [1.0, 1.0, 1.0, alpha * light];
+    }
+    fn light(layer: &mut Layer) {
+        for fill in layer.fills.iter_mut().chain(&mut layer.strokes) {
+            match fill {
+                Fill::Solid(color) | Fill::Approximate(color) => lit(color),
+                Fill::Gradient { stops, .. } => stops.iter_mut().for_each(|s| lit(&mut s.color)),
+                Fill::Image(_) => {}
+            }
+        }
+        layer.children.iter_mut().for_each(light);
+    }
+    let mut lighted = mask.clone();
+    light(&mut lighted);
+    lighted
 }
 
 /// Grows `bounds`, as `[left, top, right, bottom]`, to hold what a mask paints.

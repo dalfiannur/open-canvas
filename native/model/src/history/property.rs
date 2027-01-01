@@ -8,6 +8,7 @@ use super::{
 };
 use crate::boolean::BooleanOp;
 use crate::{
+    compose::Mask,
     document::{Affine, Layer, StrokeSide},
     layout::Constraint,
     layout::{Sizing, Stack},
@@ -76,6 +77,8 @@ pub enum Property {
     Shown(PaintList, usize, bool),
     /// Whether a frame clips what it holds.
     Clips(bool),
+    /// Whether a layer masks the siblings above it, and by what of it.
+    Mask(Option<Mask>),
     /// Which boolean operation a layer is.
     Operation(BooleanOp),
     /// How the layer follows its frame's sides, across then down, as the frame is resized.
@@ -173,6 +176,7 @@ impl Property {
             Self::StrokeWeight(_) => "stroke weight",
             Self::StrokeSide(_) => "stroke position",
             Self::Clips(_) => "clipping",
+            Self::Mask(_) => "mask",
             Self::Operation(_) => "boolean operation",
             Self::Constraints(_) => "constraints",
             Self::PageName(_) => "page name",
@@ -274,6 +278,7 @@ impl Property {
                 }
                 swap(clips, &mut layer.clips);
             }
+            Self::Mask(mask) => swap(mask, &mut layer.mask),
             Self::Operation(op) => {
                 let Some(held) = &mut layer.boolean else {
                     return false;

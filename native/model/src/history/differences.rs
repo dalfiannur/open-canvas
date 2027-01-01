@@ -120,6 +120,10 @@ pub(crate) fn differences(layer: &Layer, other: &Layer) -> Vec<Property> {
     if layer.place.constraints != other.place.constraints {
         found.push(Property::Constraints(layer.place.constraints));
     }
+    // An instance's layers mask as its component's do.
+    if layer.mask != other.mask && !layer.in_instance {
+        found.push(Property::Mask(layer.mask));
+    }
     if layer.clips != other.clips {
         found.push(Property::Clips(layer.clips));
     }

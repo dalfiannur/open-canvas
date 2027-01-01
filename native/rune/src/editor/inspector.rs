@@ -393,7 +393,7 @@ impl Editor {
                     .child(icon(&icons::CHEVRON, 14.0).color(t.muted))
                     .child(el().grow(1.0))
                     .children(actions.into_iter().chain(componentry))
-                    .child(self.dummy(&icons::MASK, "Use as mask", "Masking"))
+                    .child(self.mask_button())
                     .child(self.dummy(&icons::CODE, "Code", "Dev Mode")),
             )
             .child(rule(t.border))
@@ -505,6 +505,7 @@ impl Editor {
         sections.push(self.position_section(overlays));
         sections.push(self.layout_section(layer, overlays));
         sections.push(self.appearance_section(layer, overlays));
+        sections.extend(self.mask_section(layer, overlays));
         sections.extend(self.type_section(layer, overlays));
         // A group paints nothing of its own.
         if !layer.fits_children || layer.boolean.is_some() {

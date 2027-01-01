@@ -19,6 +19,7 @@ mod inspector;
 mod keys;
 mod layers;
 mod leave;
+mod masks;
 mod nudge;
 mod pages;
 mod points;
@@ -438,7 +439,13 @@ impl Editor {
         if changed && self.history.followed() {
             self.rasters.clear();
         }
-        if changed && matches!(property, Property::Order(_)) {
+        // A mask shown or hidden keeps other rows to it, or lets them go.
+        let masks = matches!(property, Property::Visible(_))
+            && self
+                .current_page()
+                .and_then(|page| page.layer(id))
+                .is_some_and(|layer| layer.mask.is_some());
+        if changed && (masks || matches!(property, Property::Order(_))) {
             self.reorder_tree();
         }
         changed
@@ -506,7 +513,11 @@ impl Editor {
         // A page deleted again, or one that was added and is taken back.
         self.leave_removed_page();
         self.rasters.clear();
-        if self.history.restructured() || self.history.reshaped() {
+        let masks = self.current_page().is_some_and(|page| {
+            let mut travelled = self.history.travelled().iter();
+            travelled.any(|&id| page.layer(id).is_some_and(|layer| layer.mask.is_some()))
+        });
+        if masks || self.history.restructured() || self.history.reshaped() {
             self.reorder_tree();
         }
         // A removal made again leaves nothing to show.

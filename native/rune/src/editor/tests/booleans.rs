@@ -5,7 +5,7 @@ use open_pencil_native_model::{boolean::BooleanOp, create::NewLayer, layout::Unm
 use super::*;
 
 /// Two overlapping squares of side 100 on the page, selected.
-fn squares(rt: &mut Runtime<Editor>) -> Vec<u32> {
+pub(super) fn squares(rt: &mut Runtime<Editor>) -> Vec<u32> {
     let editor = &mut rt.state;
     let document = editor.document.as_mut().unwrap();
     let ids: Vec<u32> = [[7000.0, 0.0], [7050.0, 50.0]]

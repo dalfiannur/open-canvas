@@ -139,6 +139,22 @@ impl Document {
         })
     }
 
+    /// Whether layers of a page can be made masks, or stop being them: those inside an instance
+    /// mask as its component's layers do.
+    ///
+    /// # Errors
+    /// Why they cannot.
+    pub fn maskable(&self, page: usize, ids: &[u32]) -> Result<(), Refusal> {
+        let missing = || Refusal::Failed("there is no such layer".into());
+        let shown = self.pages.get(page).ok_or_else(missing)?;
+        for &id in ids {
+            if shown.layer(id).ok_or_else(missing)?.in_instance {
+                return Err(Refusal::InsideInstance);
+            }
+        }
+        Ok(())
+    }
+
     /// Whether a layer of a page is a group, a frame, or a section whose layers can be put in
     /// its place.
     ///

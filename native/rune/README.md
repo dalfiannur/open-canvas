@@ -29,7 +29,7 @@ selected layer its size.
 > [!NOTE]
 > Parts of the interface are there ahead of what they do, and say so when used: `Agents`,
 > `Tools`, `Variables`, `Prototype`, sharing and presenting, the scale, pen, pencil, arrow,
-> section, and slice tools, comments, actions, Dev Mode, searching assets, masks, grid styles,
+> section, and slice tools, comments, actions, Dev Mode, searching assets, grid styles,
 > and JPG, SVG, and PDF export.
 
 ## What it does
@@ -56,7 +56,7 @@ selected layer its size.
 - Draws drop shadows, inner shadows of boxes and circles, and layer and background blurs.
 - Draws only the layers that show: those outside the view, those under half a screen point, and
   strokes thinner than a twentieth of one are left out of a frame.
-- Masks the layers above an alpha or outline mask, and composites every blend mode of paints and
+- Masks the layers above an alpha, vector, or luminance mask, and composites every blend mode of paints and
   layers: Multiply, Screen, Lighten, and Linear dodge by the GPU's blend functions, the rest by a
   shader reading what lies under, with the W3C formulas.
 - Pans with the wheel, middle drag, or space and drag; zooms with `Ctrl`
@@ -199,6 +199,12 @@ selected layer its size.
   operations, groups, and texts one vector, painted as the topmost of them is; one layer keeps its
   name and turn. A text is flattened from the glyphs Figma saved for it, so one typed or edited
   here cannot be. Frames, sections, components, and instances are not flattened.
+- `Ctrl+Alt+M`, or the button in the header of the panel, makes the selected layer a mask of the
+  ones above it, or several layers a `Mask group` whose bottom one masks the rest, and takes
+  masks off again. `Mask` chooses what lets them through: how opaque it paints (`Alpha`), its
+  shape (`Vector`), or how light and opaque it paints (`Luminance`, which takes an image by its
+  opacity alone). The tree marks the layers a mask holds, and a click goes through what it cuts
+  away. Layers inside instances mask as their component's do.
 - `H` takes the hand, with which a drag moves the view; `V` or `Escape` puts it away.
 - Adds a drop shadow with `+` beside `Effects`, over the ones the layer has, and removes an effect
   with `−`. A press on its name opens its kind (drop shadow, inner shadow, layer blur, or
@@ -283,7 +289,7 @@ nothing is saved and a message over the canvas names the layer and the property.
 - A view that shows all of a very large page still paints all of it: in a release build the first
   page of the Material 3 fixture takes about a third of a second a frame and that of the Nuxt UI
   fixture about half a second, against a few milliseconds and about ten once zoomed to 100%.
-- Pattern fills are not drawn, and a luminance mask masks by its opacity alone.
+- Pattern fills are not drawn.
 - A font that is neither installed nor on Google Fonts, such as SF Pro, is set in Inter. No font
   is read from the file or from a folder beside it.
 - Fonts downloaded from Google Fonts come without their small capitals, so small caps show only

@@ -44,6 +44,7 @@ pub(super) enum Popup {
     Boolean,
     ExportFormat(usize),
     StrokeSide,
+    MaskKind,
     /// What a right click on the page at this index offers.
     Page(usize),
     /// The constraint of an axis: across, or down.

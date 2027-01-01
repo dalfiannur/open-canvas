@@ -72,6 +72,7 @@ icons! {
     COLLAPSE: r#"<path d="M3 4.500h10M6 8h7M6 11.500h7" stroke="currentColor"/>"#;
     MORE: r#"<circle cx="3.500" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="12.500" cy="8" r="1" fill="currentColor"/>"#;
     PLAY: r#"<path d="M4.500 3l8.500 5-8.500 5z" stroke="currentColor" fill="none" stroke-linejoin="round"/>"#;
+    MASKED: r#"<path d="M5 2.500v8.500h7 M9.500 8.500L12 11l-2.500 2.500" stroke="currentColor" fill="none"/>"#;
     MASK: r#"<circle cx="9" cy="7" r="4.500" stroke="currentColor" fill="none"/><path d="M4 7.500H2.500v6h6V12" stroke="currentColor" fill="none" stroke-dasharray="1.500 1"/>"#;
     CODE: r#"<path d="M5.500 4.500L2 8l3.500 3.500 M10.500 4.500L14 8l-3.500 3.500" stroke="currentColor" fill="none"/>"#;
     STYLES: r#"<circle cx="5" cy="5" r="1.600" stroke="currentColor" fill="none"/><circle cx="11" cy="5" r="1.600" stroke="currentColor" fill="none"/><circle cx="5" cy="11" r="1.600" stroke="currentColor" fill="none"/><circle cx="11" cy="11" r="1.600" stroke="currentColor" fill="none"/>"#;

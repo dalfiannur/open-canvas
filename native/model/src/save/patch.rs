@@ -533,6 +533,15 @@ impl<'d> Patch<'d> {
             | Property::PageRemoved(_)
             | Property::PagePosition(_) => {}
             Property::Clips(clips) => fields.set("frameMaskDisabled", boolean(!clips))?,
+            Property::Mask(mask) => {
+                fields.set("mask", boolean(mask.is_some()))?;
+                if let Some(mask) = mask {
+                    let filed = choice(fields, "maskType", mask.filed())?;
+                    fields.set("maskType", filed)?;
+                }
+                // The older way of saying an outline mask, which would say otherwise.
+                fields.remove("maskIsOutline");
+            }
             // The geometry saved for it is that of the operation and operands it had.
             Property::Operation(op) => {
                 let filed = choice(fields, "booleanOperation", op.filed())?;

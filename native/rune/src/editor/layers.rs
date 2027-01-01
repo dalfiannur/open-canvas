@@ -1,6 +1,7 @@
 //! The shown page's layers as the tree of the left sidebar holds them.
 
 use open_pencil_native_model::{
+    compose::mask_runs,
     document::{Layer, Page, Shape},
     layout::Direction,
     paint::Fill,
@@ -19,6 +20,8 @@ pub(super) struct Node {
     pub(super) icon: &'static Icon,
     /// A component or an instance, which Figma shows purple.
     pub(super) component: bool,
+    /// Kept to what a mask below it covers.
+    pub(super) masked: bool,
     /// Whether layers can be dropped into it.
     holds: bool,
 }
@@ -48,14 +51,16 @@ pub(super) fn model(page: &Page) -> TreeModel<Node> {
 }
 
 fn insert(tree: &mut TreeModel<Node>, parent: Option<&str>, layers: &[Layer]) {
-    for layer in layers.iter().rev() {
+    let runs = mask_runs(layers);
+    for (at, layer) in layers.iter().enumerate().rev() {
         let key = layer.id.to_string();
-        tree.insert(parent, key.clone(), node(layer));
+        let masked = runs.iter().any(|run| (run.masked..run.end).contains(&at));
+        tree.insert(parent, key.clone(), node(layer, masked));
         insert(tree, Some(&key), &layer.children);
     }
 }
 
-fn node(layer: &Layer) -> Node {
+fn node(layer: &Layer, masked: bool) -> Node {
     let label = if layer.name.is_empty() {
         &layer.kind
     } else {
@@ -65,6 +70,7 @@ fn node(layer: &Layer) -> Node {
         id: layer.id,
         label: label.clone(),
         visible: layer.visible,
+        masked,
         icon: icon(layer),
         component: matches!(layer.kind.as_str(), "Symbol" | "Instance") || set(layer),
         holds: !layer.in_instance && matches!(layer.kind.as_str(), "Frame" | "Symbol" | "Section"),
@@ -125,7 +131,7 @@ pub(super) fn reorder(tree: &TreeModel<Node>, page: &Page) -> TreeModel<Node> {
 /// Shows a layer's name and visibility as they are now.
 pub(super) fn refresh(tree: &mut TreeModel<Node>, layer: &Layer) {
     if let Some(shown) = tree.get_mut(&layer.id.to_string()) {
-        *shown = node(layer);
+        *shown = node(layer, shown.masked);
     }
 }
 

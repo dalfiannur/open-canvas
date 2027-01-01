@@ -357,6 +357,7 @@ mod duplicated;
 mod flattened;
 mod grouped;
 mod hidden;
+mod masked;
 mod moved;
 mod paged;
 mod painted;

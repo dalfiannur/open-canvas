@@ -98,6 +98,27 @@ pub enum Mask {
 }
 
 impl Mask {
+    pub const ALL: [Self; 3] = [Self::Alpha, Self::Outline, Self::Luminance];
+
+    /// As Figma names it.
+    #[must_use]
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Alpha => "Alpha",
+            Self::Outline => "Vector",
+            Self::Luminance => "Luminance",
+        }
+    }
+
+    /// The member of a `.fig` file's `maskType`.
+    pub(crate) fn filed(self) -> &'static str {
+        match self {
+            Self::Alpha => "ALPHA",
+            Self::Outline => "OUTLINE",
+            Self::Luminance => "LUMINANCE",
+        }
+    }
+
     #[must_use]
     pub fn of(kind: Option<&MaskType>) -> Self {
         match kind {

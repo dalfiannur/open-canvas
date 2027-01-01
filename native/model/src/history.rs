@@ -136,6 +136,7 @@ fn reflows(page: &Page, id: u32, value: &Property) -> bool {
         | Property::Component(_)
         | Property::Shown(PaintList::Fills, ..)
         | Property::Clips(_)
+        | Property::Mask(_)
         | Property::Constraints(_)
         | Property::PageName(_)
         | Property::PageColor(_)
@@ -378,7 +379,8 @@ impl History {
         })
     }
 
-    /// Whether the step last made or taken back changed which layers there are, or their order.
+    /// Whether the step last made or taken back changed which layers there are, their order, or
+    /// which of them mask which.
     #[must_use]
     pub fn restructured(&self) -> bool {
         [self.done.last(), self.undone.last()]
@@ -390,7 +392,10 @@ impl History {
             .any(|value| {
                 matches!(
                     value,
-                    Property::Order(_) | Property::Removed(_) | Property::Moved(_)
+                    Property::Order(_)
+                        | Property::Removed(_)
+                        | Property::Moved(_)
+                        | Property::Mask(_)
                 )
             })
     }

@@ -6,6 +6,7 @@ use open_pencil_native_model::{
     align::{Arrangement, Edge},
     autolayout::{Mode, mode_of},
     boolean::BooleanOp,
+    compose::Mask,
     create::NewLayer,
     document::StrokeSide,
     history::History,
@@ -47,6 +48,8 @@ pub(in crate::editor) enum Command {
     ZoomActual,
     Group,
     Ungroup,
+    Mask,
+    MaskKind(Mask),
     Flatten,
     Boolean(BooleanOp),
     AutoLayout,
@@ -117,6 +120,7 @@ const OBJECT: &[Item] = &[
     ("Group selection", "Ctrl+G", Command::Group),
     ("Ungroup", "Ctrl+Shift+G", Command::Ungroup),
     ("Frame selection", "Ctrl+Alt+G", Command::FrameSelection),
+    ("Use as mask", "Ctrl+Alt+M", Command::Mask),
     ("Add auto layout", "Shift+A", Command::AutoLayout),
     ("Create component", "Ctrl+Alt+K", Command::CreateComponent),
     ("Detach instance", "Ctrl+Alt+B", Command::Detach),
@@ -283,6 +287,8 @@ impl Editor {
             Command::Ungroup => self.ungroup(tx),
             Command::Boolean(op) => self.boolean(op, tx),
             Command::Flatten => self.flatten(tx),
+            Command::Mask => self.toggle_mask(tx),
+            Command::MaskKind(kind) => self.set_mask_kind(kind),
             Command::AutoLayout => self.auto_layout(tx),
             Command::Restack(to) => self.restack(to),
             Command::Arrange(arrangement) => self.arrange(arrangement),
@@ -318,6 +324,10 @@ impl Editor {
             Command::StrokeSide(side) => {
                 let now = self.selected_layer().map(|layer| layer.stroke_side);
                 item = item.radio(now == Some(side));
+            }
+            Command::MaskKind(kind) => {
+                let now = self.selected_layer().and_then(|layer| layer.mask);
+                item = item.radio(now == Some(kind));
             }
             Command::Constrain(axis, constraint) => {
                 let now = self.constraints().map(|held| held[axis]);

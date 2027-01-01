@@ -114,7 +114,7 @@ impl Editor {
         style.padding = 8.0;
         style.guides = false;
         style.selected = t.selected;
-        let (faint, component, text) = (t.faint, t.component, t.text);
+        let (faint, component, text, muted) = (t.faint, t.component, t.text, t.muted);
         Tree::new(
             |editor: &Self| &editor.tree,
             |editor: &mut Self| &mut editor.tree,
@@ -128,10 +128,15 @@ impl Editor {
                 (true, true) => component,
                 (true, false) => text,
             };
-            TreeItem::new(node.label.clone())
+            let item = TreeItem::new(node.label.clone())
                 .icon(node.icon)
                 .icon_color(ink)
-                .label_color(ink)
+                .label_color(ink);
+            if node.masked {
+                item.leading(icon(&icons::MASKED, 12.0).color(muted))
+            } else {
+                item
+            }
         })
         .on_drag_payload(|editor: &Self, key: &str| {
             editor

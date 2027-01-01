@@ -1,5 +1,6 @@
 //! Where a canvas looks at a page, and what of the page is under a point.
 
+use crate::compose::mask_runs;
 use crate::document::{Affine, Layer, Page, Shape};
 
 const MIN_ZOOM: f32 = 0.01;
@@ -177,19 +178,35 @@ const FLAT_REACH: f64 = 4.0;
 #[must_use]
 pub fn hit_near(page: &Page, [x, y]: [f64; 2], reach: f64) -> Option<u32> {
     fn walk(layers: &[Layer], parent: &Affine, x: f64, y: f64, reach: f64) -> Option<u32> {
-        for layer in layers.iter().rev() {
-            if !layer.visible {
-                continue;
-            }
-            let world = parent.then_after(&layer.transform);
-            let inside = world.inverse().is_some_and(|inverse| {
+        let holds = |layer: &Layer, world: &Affine| {
+            world.inverse().is_some_and(|inverse| {
                 let (lx, ly) = inverse.apply(x, y);
                 let within = |at: f64, side: f64| {
                     let beside = if side < 0.5 { reach } else { 0.0 };
                     (-beside..=side + beside).contains(&at)
                 };
                 within(lx, layer.size[0]) && within(ly, layer.size[1])
-            });
+            })
+        };
+        let runs = mask_runs(layers);
+        for (at, layer) in layers.iter().enumerate().rev() {
+            if !layer.visible {
+                continue;
+            }
+            // Nothing of a masked layer shows off its masks.
+            let cut = runs
+                .iter()
+                .find(|run| (run.masked..run.end).contains(&at))
+                .is_some_and(|run| {
+                    !layers[run.start..run.masked]
+                        .iter()
+                        .any(|mask| holds(mask, &parent.then_after(&mask.transform)))
+                });
+            if cut {
+                continue;
+            }
+            let world = parent.then_after(&layer.transform);
+            let inside = holds(layer, &world);
             // A frame that clips shows nothing of its children past its own box.
             if layer.clips && !inside {
                 continue;

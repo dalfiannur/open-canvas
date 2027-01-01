@@ -26,6 +26,7 @@ mod export;
 mod grouping;
 mod hover;
 mod layout;
+mod masks;
 mod nudge;
 mod paint;
 mod props;
